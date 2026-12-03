@@ -1,0 +1,31 @@
+<div class="blko-overlay" aria-hidden="true"></div>
+<aside class="blko-drawer blko-cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="blko-drawer__head blko-cart-drawer__head">
+    <h2>Your cart <span data-blko-cart-count aria-label="items"></span></h2>
+    <button class="blko-iconbtn" type="button" data-blko-close aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <!-- Blocko block: free-gift, data: /apps/blocko/offers in Liquid -->
+  <div class="blko-cart-gift" id="app-free-gift" data-blko-app="free-gift" data-blko-state-root="gift"><p data-blko-ship-msg aria-live="polite">Free shipping over $50.</p><div class="blko-ship-bar" aria-hidden="true"><span data-blko-ship-bar></span></div></div>
+  <div class="blko-drawer__body blko-cart-drawer__body">
+    <div class="blko-cart-empty" data-blko-cart-empty><h3>Your cart is thirsty.</h3><p>Pick a flavor and let the fizz begin.</p><ul class="blko-bestrow" aria-label="Bestsellers"><li><a href="product.html?h=classic-grape"><img src="../assets/img/can-classic-grape.webp" alt="Classic Grape can" width="560" height="736" loading="lazy"><span>Classic Grape</span></a></li><li><a href="product.html?h=cream-soda"><img src="../assets/img/can-cream-soda.webp" alt="Cream Soda can" width="560" height="736" loading="lazy"><span>Cream Soda</span></a></li><li><a href="product.html?h=strawberry-vanilla"><img src="../assets/img/can-strawberry-vanilla.webp" alt="Strawberry Vanilla can" width="560" height="736" loading="lazy"><span>Strawberry Vanilla</span></a></li><li><a href="product.html?h=cherry-cola"><img src="../assets/img/can-cherry-cola.webp" alt="Cherry Cola can" width="560" height="736" loading="lazy"><span>Cherry Cola</span></a></li></ul><a class="blko-btn" href="collection.html" data-track="cta-cart-empty-shop">Shop flavors</a></div>
+    <ul class="blko-cart-lines" data-blko-cart-lines aria-label="Cart items"></ul>
+    <!-- Blocko block: Cart recommendations, data: /apps/blocko/recommendations in Liquid -->
+    <section class="blko-cart-recs" data-blko-app="cart-upsell" data-blko-upsell hidden aria-labelledby="drawer-recs-title"><div class="blko-cart-recs__head"><h3 id="drawer-recs-title">You might also like</h3><div class="blko-cart-recs__nav"><button type="button" class="blko-cart-recs__arrow" data-upsell-step="-1" aria-label="Previous suggestion" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="blko-cart-recs__arrow" data-upsell-step="1" aria-label="Next suggestion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="blko-cart-recs__row" data-blko-upsell-row></div></section>
+    <div class="blko-cart-accordions" data-blko-cart-foot hidden>
+      <details class="blko-cart-acc"><summary><span>Add a note</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="drawer-note">Order note</label><textarea id="drawer-note" class="blko-textarea" rows="2" placeholder="A note for your order"></textarea></div></details>
+      <details class="blko-cart-acc"><summary><span>Discount code</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="drawer-discount">Discount code</label><div class="blko-cart-code"><input id="drawer-discount" class="blko-input" type="text" autocomplete="off" placeholder="Enter code"><button class="blko-btn blko-btn--ghost" type="button" data-track="cta-cart-apply-code">Apply</button></div></div></details>
+      <details class="blko-cart-acc"><summary><span>Gift message</span></summary><div class="blko-cart-acc__body"><label for="drawer-gift">Message for the recipient</label><textarea id="drawer-gift" class="blko-textarea" rows="2" placeholder="Make it fizzy!"></textarea></div></details>
+    </div>
+  </div>
+  <div class="blko-drawer__foot blko-cart-drawer__foot" data-blko-cart-footer hidden>
+    <p class="blko-cart-sub"><span>Subtotal</span><strong data-blko-subtotal aria-live="polite">$0.00</strong></p>
+    <!-- Liquid: checkout = <button type="submit" name="checkout" form="cart">, View cart = routes.cart_url -->
+    <a class="blko-btn blko-btn--block blko-cart-checkout" href="cart.html" data-track="cta-cart-checkout">Secure checkout<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
+    <a class="blko-cart-view" href="cart.html" data-track="cta-cart-view">View cart</a>
+    <ul class="blko-cart-promise">
+      <li data-blko-mock><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg><span><span data-mock-avg>4.3</span> stars, <span data-mock-count>12</span> reviews</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Skip or cancel anytime</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>45-day taste guarantee</span></li>
+    </ul>
+  </div>
+</aside>

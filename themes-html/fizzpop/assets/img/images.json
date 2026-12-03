@@ -1,0 +1,1653 @@
+{
+ "note": "Product photos converted to WebP (quality 50-82, <=250 KB, alpha kept). Unsplash URLs HEAD-checked 200 on 2026-12-03. New page/replacement imagery added 2026-12-03; all listed new files are unique.",
+ "images": [
+  {
+   "type": "local",
+   "file": "img/can-pomegranate-sparkle.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Pomegranate Sparkle",
+   "size": [
+    560,
+    741
+   ],
+   "kb": 56,
+   "source": "raw/olipop/images/pomegranate-sparkle-6g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-orange-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Orange Cream",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 70,
+   "source": "raw/olipop/images/orange-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-orange-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Orange Cream",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 29,
+   "source": "raw/olipop/images/OC-PDP-Horizontal-Desktop_080725_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-crisp-apple.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Crisp Apple",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 80,
+   "source": "raw/olipop/images/crisp-apple-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-crisp-apple.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Crisp Apple",
+   "size": [
+    800,
+    800
+   ],
+   "kb": 38,
+   "source": "raw/olipop/images/PDP-Square1_new_asset.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-classic-grape.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Classic Grape",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 83,
+   "source": "raw/olipop/images/classic-grape-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-strawberry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Strawberry Vanilla",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 91,
+   "source": "raw/olipop/images/strawberry-vanilla-9g-olipop_gallery-main-image_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-strawberry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Strawberry Vanilla",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 33,
+   "source": "raw/olipop/images/SV-TOP.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-vintage-cola.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Vintage Cola",
+   "size": [
+    560,
+    737
+   ],
+   "kb": 75,
+   "source": "raw/olipop/images/Vintage-Cola_cgi-main-image_061625_84ac52fc-9456-436c-9346-2eab840e8220.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-vintage-cola.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Vintage Cola",
+   "size": [
+    800,
+    800
+   ],
+   "kb": 60,
+   "source": "raw/olipop/images/vintage-cola-9g-olipop_gallery-image_lifestyle-0726_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-ginger-ale.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Ginger Ale",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 83,
+   "source": "raw/olipop/images/ginger-ale-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-cream-soda.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Cream Soda",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 80,
+   "source": "raw/olipop/images/cream-soda-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-cream-soda.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Cream Soda",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 42,
+   "source": "raw/olipop/images/CS-TOP.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-classic-root-beer.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Classic Root Beer",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 85,
+   "source": "raw/olipop/images/classic-root-beer-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-citrus-rush.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Citrus Rush",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 72,
+   "source": "raw/olipop/images/citrus-rush-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-citrus-rush.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Citrus Rush",
+   "size": [
+    800,
+    800
+   ],
+   "kb": 59,
+   "source": "raw/olipop/images/citrus-rush-9g-olipop_OLIPOP_RFG_12oz_CR_GLASSCAN_1x1_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-lemon-lime.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Lemon Lime",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 85,
+   "source": "raw/olipop/images/lemon-lime-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-cherry-cola.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Cherry Cola",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 89,
+   "source": "raw/olipop/images/cherry-cola-9g-olipop_gallery-main-image_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-raspberry-sherbet.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Raspberry Sherbet",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 63,
+   "source": "raw/olipop/images/raspberry-sherbert_omni-pdp_single.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-raspberry-sherbet.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Raspberry Sherbet",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 69,
+   "source": "raw/olipop/images/RS-PDP-Horizontal-Desktop.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-blackberry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Blackberry Vanilla",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 78,
+   "source": "raw/olipop/images/blackberry-vanilla-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-blackberry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Blackberry Vanilla",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 42,
+   "source": "raw/olipop/images/BV-PDP-Horizontal-Desktop_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-shirley-temple.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Shirley Temple",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 57,
+   "source": "raw/olipop/images/shirley-temple-6g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-shirley-temple.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Shirley Temple",
+   "size": [
+    800,
+    800
+   ],
+   "kb": 39,
+   "source": "raw/olipop/images/shirley-temple-6g-olipop_gallery-lifesyle_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/pack-fruity-fun-variety-pack.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "pack: Fruity Fun Variety Pack",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 73,
+   "source": "raw/olipop/images/fruity-fun-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/pack-favorites-variety-pack.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "pack: Favorites Variety Pack",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 78,
+   "source": "raw/olipop/images/favorites-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/pack-classic-soda-variety-pack.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "pack: Classic Soda Variety Pack",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 76,
+   "source": "raw/olipop/images/classic-soda-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-peaches-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Peaches & Cream",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 80,
+   "source": "raw/olipop/images/peaches-and-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-peaches-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Peaches & Cream",
+   "size": [
+    800,
+    401
+   ],
+   "kb": 25,
+   "source": "raw/olipop/images/OC-PDP-Horizontal_v2.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-watermelon-lime.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Watermelon Lime",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 84,
+   "source": "raw/olipop/images/watermelon-lime-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-banana-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Banana Cream",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 82,
+   "source": "raw/olipop/images/banana-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-banana-cream.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Banana Cream",
+   "size": [
+    800,
+    571
+   ],
+   "kb": 19,
+   "source": "raw/olipop/images/5_CollectionspageHoverimage_1120x800_b39089bb-29e7-4038-a323-033b9c629be5_new_asset.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-orange-squeeze.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Orange Squeeze",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 82,
+   "source": "raw/olipop/images/orange-squeeze-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-orange-squeeze.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Orange Squeeze",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 26,
+   "source": "raw/olipop/images/OS-TOP_new_asset.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-doctor-goodwin.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Doctor Goodwin",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 76,
+   "source": "raw/olipop/images/doctor-goodwin-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-doctor-goodwin.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Doctor Goodwin",
+   "size": [
+    800,
+    800
+   ],
+   "kb": 58,
+   "source": "raw/olipop/images/doctor-goodwin-9g-olipop_DG-Hover_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-tropical-punch.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Tropical Punch",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 82,
+   "source": "raw/olipop/images/tropical-punch-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-tropical-punch.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Tropical Punch",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 67,
+   "source": "raw/olipop/images/TP-TOP.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-cherry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Cherry Vanilla",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 80,
+   "source": "raw/olipop/images/cherry-vanilla-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-cherry-vanilla.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Cherry Vanilla",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 18,
+   "source": "raw/olipop/images/CV-TOP.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/can-ginger-lemon.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "can: Ginger Lemon",
+   "size": [
+    560,
+    736
+   ],
+   "kb": 75,
+   "source": "raw/olipop/images/ginger-lemon-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/alt-ginger-lemon.webp",
+   "format": "webp",
+   "page": "catalog (product, collection, cards)",
+   "slot": "alt: Ginger Lemon",
+   "size": [
+    800,
+    400
+   ],
+   "kb": 22,
+   "source": "raw/olipop/images/GL-TOP_new_asset.png",
+   "credit": "OLIPOP product photo, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/hero-cans-armful.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "hero",
+   "size": [
+    880,
+    1105
+   ],
+   "kb": 175,
+   "source": "raw/olipop/images/15_12ozCanBundel_Editorial-FINAL_2_1.png",
+   "credit": "OLIPOP photo, internal only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-stack.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "whats-inside split",
+   "size": [
+    1000,
+    1211
+   ],
+   "kb": 113,
+   "source": "raw/olipop/images/13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "credit": "OLIPOP photo, internal only"
+  },
+  {
+   "type": "remote",
+   "url": "https://images.unsplash.com/photo-1573500883698-e3ef47a95feb?w=600&q=70&auto=format&fit=crop",
+   "status": 200,
+   "page": "index",
+   "slot": "mood tile berry",
+   "size": [
+    600,
+    750
+   ],
+   "credit": "Unsplash"
+  },
+  {
+   "type": "remote",
+   "url": "https://images.unsplash.com/photo-1623084921164-4a8c5c37a912?w=600&q=70&auto=format&fit=crop",
+   "status": 200,
+   "page": "index",
+   "slot": "mood tile citrus",
+   "size": [
+    600,
+    750
+   ],
+   "credit": "Unsplash"
+  },
+  {
+   "type": "remote",
+   "url": "https://images.unsplash.com/photo-1683166263544-e754e85c3e7c?w=600&q=70&auto=format&fit=crop",
+   "status": 200,
+   "page": "index",
+   "slot": "mood tile melon",
+   "size": [
+    600,
+    750
+   ],
+   "credit": "Unsplash"
+  },
+  {
+   "type": "remote",
+   "url": "https://images.unsplash.com/photo-1616434963473-030c8f1ce663?w=600&q=70&auto=format&fit=crop",
+   "status": 200,
+   "page": "index",
+   "slot": "mood tile peach",
+   "size": [
+    600,
+    750
+   ],
+   "credit": "Unsplash"
+  },
+  {
+   "type": "remote",
+   "url": "https://images.unsplash.com/photo-1678982545152-2e4c6beefbc6?w=900&q=70&auto=format&fit=crop",
+   "status": 200,
+   "page": "index",
+   "slot": "subscribe split",
+   "size": [
+    900,
+    760
+   ],
+   "credit": "Unsplash"
+  },
+  {
+   "type": "reserved",
+   "note": "Verified 200, unused: 1517094014682-694379ea076d (orange slice in sparkling water). Not viewed, check subject before use: 1696739696228-eee49592ff07, 1559159281-067766c94fea."
+  },
+  {
+   "type": "unsplash",
+   "url": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09",
+   "page": "sustainability",
+   "slot": "giving back split",
+   "alt": "Hands holding a fern",
+   "checked": "200 on 2026-12-03"
+  },
+  {
+   "type": "unsplash",
+   "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
+   "page": "careers",
+   "slot": "culture split",
+   "alt": "Coworkers laughing over laptops",
+   "checked": "200 on 2026-12-03"
+  },
+  {
+   "type": "local",
+   "file": "img/mood-berry.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "mood berry",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 228,
+   "source": "own",
+   "raw_source": "raw/olipop/images/dc-baltimore_Flavor_Header_Image_CG_Desktop.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/mood-citrus.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "mood citrus",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 48,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-lemonlime_0651-122317a_1_2.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/mood-tropical.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "mood tropical",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 97,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-tropical_0375-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/mood-creamy.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "mood creamy",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 94,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-strawberry_0540-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/split-subscribe.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "split subscribe",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 80,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-vintagecola_0090-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/split-rewards.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "split rewards",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 36,
+   "source": "own",
+   "raw_source": "raw/olipop/images/summer-giveaway-ended-m.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/tile-9g.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "tile 9g",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 122,
+   "source": "own",
+   "raw_source": "raw/olipop/images/9g-CG-fiber-education.png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/tile-6g.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "tile 6g",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 82,
+   "source": "own",
+   "raw_source": "raw/olipop/images/6g-CG-fiber-education_44256d5f-f7c8-4f76-8a1a-3708d6e2d49f.png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/tile-minis.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "tile minis",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 79,
+   "source": "own",
+   "raw_source": "raw/olipop/images/ResultsFF-2026.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/careers-team.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "careers team",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 133,
+   "source": "own",
+   "raw_source": "raw/olipop/images/careers.png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/sustain-recycle.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "sustain recycle",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 171,
+   "source": "own",
+   "raw_source": "raw/olipop/images/BTS-circle.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-1.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 1",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 187,
+   "source": "own",
+   "raw_source": "raw/olipop/images/13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-2.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 2",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 232,
+   "source": "own",
+   "raw_source": "raw/olipop/images/variety-lp-main-product.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-3.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 3",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 229,
+   "source": "own",
+   "raw_source": "raw/olipop/images/dc-baltimore_Landing_Header_Image_Desktop.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-4.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 4",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 40,
+   "source": "own",
+   "raw_source": "raw/olipop/images/FFVP-PDP-Horizontal_new_asset.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-5.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 5",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 47,
+   "source": "own",
+   "raw_source": "raw/olipop/images/FVP-PDP-Horizontal_new_asset.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/group-6.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "group 6",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 42,
+   "source": "own",
+   "raw_source": "raw/olipop/images/PDP-Horizontal_new_asset.webp",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-1.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 1",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 241,
+   "source": "own",
+   "raw_source": "raw/olipop/images/15_12ozCanBundel_Editorial-FINAL_2_1.png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-2.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 2",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 43,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-lemonlime_0651-122317a_1_2.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-3.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 3",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 114,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-vintagecola_0090-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-4.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 4",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 91,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-orange_0444-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-5.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 5",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 107,
+   "source": "own",
+   "raw_source": "raw/olipop/images/Olipop-strawberry_0540-crop_1.jpg",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/armful-6.webp",
+   "format": "webp",
+   "page": "shared",
+   "slot": "armful 6",
+   "size": [
+    1800,
+    1200
+   ],
+   "kb": 160,
+   "source": "own",
+   "raw_source": "raw/olipop/images/MeetYourMatch-fiber-education..png",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/split-inside.webp",
+   "format": "webp",
+   "page": "index",
+   "slot": "Soda with a job split",
+   "size": [
+    1200,
+    1500
+   ],
+   "kb": 99,
+   "source": "composite",
+   "raw_source": "assets/img/can-classic-grape.webp; assets/img/can-strawberry-vanilla.webp; assets/img/can-orange-cream.webp",
+   "generation_prompt": null,
+   "credit": "Real OLIPOP cutouts composited for internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-blog-d.webp",
+   "format": "webp",
+   "page": "blog",
+   "slot": "banner blog d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 151,
+   "source": "crisp-apple-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset.webp",
+   "raw_source": "raw/olipop/images/crisp-apple-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset.webp",
+   "alt": "Crisp Apple can on a colorful holiday dessert table with jellies, macarons and candy",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-blog-m.webp",
+   "format": "webp",
+   "page": "blog",
+   "slot": "banner blog m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 215,
+   "source": "crisp-apple-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset.webp",
+   "raw_source": "raw/olipop/images/crisp-apple-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset.webp",
+   "alt": "Crisp Apple can on a colorful holiday dessert table with jellies, macarons and candy",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-education-d.webp",
+   "format": "webp",
+   "page": "education",
+   "slot": "banner education d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 75,
+   "source": "citrus-rush-6g-olipop_OLIPOP_SS_12oz_CR_GLASSCAN_1x1_new_asset.webp",
+   "raw_source": "raw/olipop/images/citrus-rush-6g-olipop_OLIPOP_SS_12oz_CR_GLASSCAN_1x1_new_asset.webp",
+   "alt": "Citrus Rush can beside a tall iced glass with a striped straw on a mint green ice backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-education-m.webp",
+   "format": "webp",
+   "page": "education",
+   "slot": "banner education m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 184,
+   "source": "citrus-rush-6g-olipop_OLIPOP_SS_12oz_CR_GLASSCAN_1x1_new_asset.webp",
+   "raw_source": "raw/olipop/images/citrus-rush-6g-olipop_OLIPOP_SS_12oz_CR_GLASSCAN_1x1_new_asset.webp",
+   "alt": "Citrus Rush can beside a tall iced glass with a striped straw on a mint green ice backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-sustainability-d.webp",
+   "format": "webp",
+   "page": "sustainability",
+   "slot": "banner sustainability d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 107,
+   "source": "orange-cream-minis-olipop_product-card-hover-state_d618a124-2769-48af-9f14-25823f9a4fe3.webp",
+   "raw_source": "raw/olipop/images/orange-cream-minis-olipop_product-card-hover-state_d618a124-2769-48af-9f14-25823f9a4fe3.webp",
+   "alt": "Smiling girl outdoors in the sun holding an Orange Cream can on a playground swing",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-sustainability-m.webp",
+   "format": "webp",
+   "page": "sustainability",
+   "slot": "banner sustainability m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 179,
+   "source": "orange-cream-minis-olipop_product-card-hover-state_d618a124-2769-48af-9f14-25823f9a4fe3.webp",
+   "raw_source": "raw/olipop/images/orange-cream-minis-olipop_product-card-hover-state_d618a124-2769-48af-9f14-25823f9a4fe3.webp",
+   "alt": "Smiling girl outdoors in the sun holding an Orange Cream can on a playground swing",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-ingredients-d.webp",
+   "format": "webp",
+   "page": "ingredients",
+   "slot": "banner ingredients d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 57,
+   "source": "cream-soda-6g-OLIPOP_SS_12oz_CS_CANGLASS_Full_new_asset.webp",
+   "raw_source": "raw/olipop/images/cream-soda-6g-OLIPOP_SS_12oz_CS_CANGLASS_Full_new_asset.webp",
+   "alt": "Cream Soda can and a fizzy glass resting on a large cream-colored flower petal under blue sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-ingredients-m.webp",
+   "format": "webp",
+   "page": "ingredients",
+   "slot": "banner ingredients m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 106,
+   "source": "cream-soda-6g-OLIPOP_SS_12oz_CS_CANGLASS_Full_new_asset.webp",
+   "raw_source": "raw/olipop/images/cream-soda-6g-OLIPOP_SS_12oz_CS_CANGLASS_Full_new_asset.webp",
+   "alt": "Cream Soda can and a fizzy glass resting on a large cream-colored flower petal under blue sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-rewards-d.webp",
+   "format": "webp",
+   "page": "rewards",
+   "slot": "banner rewards d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 82,
+   "source": "vintage-cola-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset_11cd221b-417d-45b6-a3df-1154c1fec3f4.webp",
+   "raw_source": "raw/olipop/images/vintage-cola-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset_11cd221b-417d-45b6-a3df-1154c1fec3f4.webp",
+   "alt": "Vintage Cola can inside a festive snow globe with glowing holiday lights behind it",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-rewards-m.webp",
+   "format": "webp",
+   "page": "rewards",
+   "slot": "banner rewards m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 121,
+   "source": "vintage-cola-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset_11cd221b-417d-45b6-a3df-1154c1fec3f4.webp",
+   "raw_source": "raw/olipop/images/vintage-cola-holiday-9g-olipop_PDP_gallery-02-lifestyle-image-01_new_asset_11cd221b-417d-45b6-a3df-1154c1fec3f4.webp",
+   "alt": "Vintage Cola can inside a festive snow globe with glowing holiday lights behind it",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-bundle-builder-d.webp",
+   "format": "webp",
+   "page": "bundle-builder",
+   "slot": "banner bundle-builder d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 182,
+   "source": "variety-lp-main-product.jpg",
+   "raw_source": "raw/olipop/images/variety-lp-main-product.jpg",
+   "alt": "Hand picking a Cherry Vanilla can from an open OLIPOP shipping box packed with mixed cans",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-bundle-builder-m.webp",
+   "format": "webp",
+   "page": "bundle-builder",
+   "slot": "banner bundle-builder m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 237,
+   "source": "variety-lp-main-product.jpg",
+   "raw_source": "raw/olipop/images/variety-lp-main-product.jpg",
+   "alt": "Hand picking a Cherry Vanilla can from an open OLIPOP shipping box packed with mixed cans",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-subscription-d.webp",
+   "format": "webp",
+   "page": "subscription",
+   "slot": "banner subscription d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 45,
+   "source": "FVP-PDP-Horizontal_new_asset.webp",
+   "raw_source": "raw/olipop/images/FVP-PDP-Horizontal_new_asset.webp",
+   "alt": "Blue OLIPOP Favorites variety pack box on a soft sky blue backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-subscription-m.webp",
+   "format": "webp",
+   "page": "subscription",
+   "slot": "banner subscription m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 76,
+   "source": "FVP-PDP-Horizontal_new_asset.webp",
+   "raw_source": "raw/olipop/images/FVP-PDP-Horizontal_new_asset.webp",
+   "alt": "Blue OLIPOP Favorites variety pack box on a soft sky blue backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-press-d.webp",
+   "format": "webp",
+   "page": "press",
+   "slot": "banner press d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 39,
+   "source": "PDP-Horizontal_new_asset.webp",
+   "raw_source": "raw/olipop/images/PDP-Horizontal_new_asset.webp",
+   "alt": "OLIPOP Classic Soda variety pack box shot on a pale pink studio backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-press-m.webp",
+   "format": "webp",
+   "page": "press",
+   "slot": "banner press m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 68,
+   "source": "PDP-Horizontal_new_asset.webp",
+   "raw_source": "raw/olipop/images/PDP-Horizontal_new_asset.webp",
+   "alt": "OLIPOP Classic Soda variety pack box shot on a pale pink studio backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-quality-d.webp",
+   "format": "webp",
+   "page": "quality",
+   "slot": "banner quality d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 93,
+   "source": "strawberry-vanila-6g-olipop_OLIPOP_SS_12oz_SV_4PK_Full_new_asset_dd97fff6-050a-4041-9efb-57b18d6b58f5.webp",
+   "raw_source": "raw/olipop/images/strawberry-vanila-6g-olipop_OLIPOP_SS_12oz_SV_4PK_Full_new_asset_dd97fff6-050a-4041-9efb-57b18d6b58f5.webp",
+   "alt": "Strawberry Vanilla can and 4-pack sitting on a giant strawberry against a blue sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-quality-m.webp",
+   "format": "webp",
+   "page": "quality",
+   "slot": "banner quality m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 144,
+   "source": "strawberry-vanila-6g-olipop_OLIPOP_SS_12oz_SV_4PK_Full_new_asset_dd97fff6-050a-4041-9efb-57b18d6b58f5.webp",
+   "raw_source": "raw/olipop/images/strawberry-vanila-6g-olipop_OLIPOP_SS_12oz_SV_4PK_Full_new_asset_dd97fff6-050a-4041-9efb-57b18d6b58f5.webp",
+   "alt": "Strawberry Vanilla can and 4-pack sitting on a giant strawberry against a blue sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-about-d.webp",
+   "format": "webp",
+   "page": "about",
+   "slot": "banner about d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 79,
+   "source": "id-me.webp",
+   "raw_source": "raw/olipop/images/id-me.webp",
+   "alt": "Friends laughing at an outdoor table with OLIPOP Vintage Cola and Strawberry Vanilla cans",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-about-m.webp",
+   "format": "webp",
+   "page": "about",
+   "slot": "banner about m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 159,
+   "source": "id-me.webp",
+   "raw_source": "raw/olipop/images/id-me.webp",
+   "alt": "Friends laughing at an outdoor table with OLIPOP Vintage Cola and Strawberry Vanilla cans",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-careers-d.webp",
+   "format": "webp",
+   "page": "careers",
+   "slot": "banner careers d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 84,
+   "source": "careers.png",
+   "raw_source": "raw/olipop/images/careers.png",
+   "alt": "Three smiling teammates in OLIPOP shirts posing together against a blue backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-careers-m.webp",
+   "format": "webp",
+   "page": "careers",
+   "slot": "banner careers m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 157,
+   "source": "careers.png",
+   "raw_source": "raw/olipop/images/careers.png",
+   "alt": "Three smiling teammates in OLIPOP shirts posing together against a blue backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-faq-d.webp",
+   "format": "webp",
+   "page": "faq",
+   "slot": "banner faq d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 49,
+   "source": "PDP-Square1_new_asset.png",
+   "raw_source": "raw/olipop/images/PDP-Square1_new_asset.png",
+   "alt": "Crisp Apple can balanced on a shiny red apple on a bright pink background",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-faq-m.webp",
+   "format": "webp",
+   "page": "faq",
+   "slot": "banner faq m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 79,
+   "source": "PDP-Square1_new_asset.png",
+   "raw_source": "raw/olipop/images/PDP-Square1_new_asset.png",
+   "alt": "Crisp Apple can balanced on a shiny red apple on a bright pink background",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-why-us-d.webp",
+   "format": "webp",
+   "page": "why-us",
+   "slot": "banner why-us d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 66,
+   "source": "13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "raw_source": "raw/olipop/images/13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "alt": "Stacked OLIPOP cans, Cherry Cola on top of Classic Grape and Root Beer, against a bright sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-why-us-m.webp",
+   "format": "webp",
+   "page": "why-us",
+   "slot": "banner why-us m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 124,
+   "source": "13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "raw_source": "raw/olipop/images/13_12ozGroupStack_CG-CRB-SV-CS-CC-FINAL_2.png",
+   "alt": "Stacked OLIPOP cans, Cherry Cola on top of Classic Grape and Root Beer, against a bright sky",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-list-collections-d.webp",
+   "format": "webp",
+   "page": "list-collections",
+   "slot": "banner list-collections d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 113,
+   "source": "download_1.webp",
+   "raw_source": "raw/olipop/images/download_1.webp",
+   "alt": "Seven OLIPOP flavors stacked in a pyramid on a warm peach backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-list-collections-m.webp",
+   "format": "webp",
+   "page": "list-collections",
+   "slot": "banner list-collections m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 243,
+   "source": "download_1.webp",
+   "raw_source": "raw/olipop/images/download_1.webp",
+   "alt": "Seven OLIPOP flavors stacked in a pyramid on a warm peach backdrop",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-referral-d.webp",
+   "format": "webp",
+   "page": "referral",
+   "slot": "banner referral d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 86,
+   "source": "download.webp",
+   "raw_source": "raw/olipop/images/download.webp",
+   "alt": "Two hands clinking Ginger Lemon OLIPOP cans together on a sunny yellow background",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-referral-m.webp",
+   "format": "webp",
+   "page": "referral",
+   "slot": "banner referral m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 75,
+   "source": "download.webp",
+   "raw_source": "raw/olipop/images/download.webp",
+   "alt": "Two hands clinking Ginger Lemon OLIPOP cans together on a sunny yellow background",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-store-locator-d.webp",
+   "format": "webp",
+   "page": "store-locator",
+   "slot": "banner store-locator d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 214,
+   "source": "dc-baltimore_Landing_Header_Image_Desktop.jpg",
+   "raw_source": "raw/olipop/images/dc-baltimore_Landing_Header_Image_Desktop.jpg",
+   "alt": "Dense shelf-style stack of colorful OLIPOP cans, Vintage Cola, Root Beer, Ginger Lemon and more, viewed up close",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-store-locator-m.webp",
+   "format": "webp",
+   "page": "store-locator",
+   "slot": "banner store-locator m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 230,
+   "source": "dc-baltimore_Landing_Header_Image_Desktop.jpg",
+   "raw_source": "raw/olipop/images/dc-baltimore_Landing_Header_Image_Desktop.jpg",
+   "alt": "Dense shelf-style stack of colorful OLIPOP cans, Vintage Cola, Root Beer, Ginger Lemon and more, viewed up close",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-contact-d.webp",
+   "format": "webp",
+   "page": "contact",
+   "slot": "banner contact d",
+   "size": [
+    2880,
+    800
+   ],
+   "kb": 51,
+   "source": "download_1_9305528c-7040-4687-8a85-d51d4a46b858.png",
+   "raw_source": "raw/olipop/images/download_1_9305528c-7040-4687-8a85-d51d4a46b858.png",
+   "alt": "Woman at a laptop on a video call pouring an Orange Squeeze OLIPOP can into a glass",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "type": "local",
+   "file": "img/banner-contact-m.webp",
+   "format": "webp",
+   "page": "contact",
+   "slot": "banner contact m",
+   "size": [
+    1500,
+    1200
+   ],
+   "kb": 59,
+   "source": "download_1_9305528c-7040-4687-8a85-d51d4a46b858.png",
+   "raw_source": "raw/olipop/images/download_1_9305528c-7040-4687-8a85-d51d4a46b858.png",
+   "alt": "Woman at a laptop on a video call pouring an Orange Squeeze OLIPOP can into a glass",
+   "credit": "OLIPOP-owned photography, internal preview only"
+  },
+  {
+   "file": "img/home-why-lineup.webp",
+   "page": [
+    "index"
+   ],
+   "slot": "why fizzpop lineup",
+   "size": "1600x420",
+   "source": "composite",
+   "prompt": "7 real can cutouts (assets/img/can-*.webp) on a flat ice-blue backdrop, PIL composite"
+  },
+  {
+   "file": "img/home-sub-refill.webp",
+   "page": [
+    "index"
+   ],
+   "slot": "save more: subscribe card",
+   "size": "900x600",
+   "source": "composite",
+   "prompt": "7 real can cutouts in two rows on bubble pink, PIL composite"
+  },
+  {
+   "file": "img/home-rewards-gifts.webp",
+   "page": [
+    "index"
+   ],
+   "slot": "save more: rewards card",
+   "size": "900x600",
+   "source": "own",
+   "raw": "raw/olipop/images/Group_10194.png"
+  },
+  {
+   "file": "img/home-stores-cheers.webp",
+   "page": [
+    "index"
+   ],
+   "slot": "find us in stores split",
+   "size": "1200x800",
+   "source": "own",
+   "raw": "raw/olipop/images/download_2c883fb9-f669-4784-90bd-22a1da50251b.png"
+  },
+  {
+   "file": "chead-cans.webp",
+   "page": "collection",
+   "slot": "collection head thumb",
+   "size": "625x284",
+   "prompt": "composite of 5 can cutouts, transparent background"
+  }
+ ]
+}

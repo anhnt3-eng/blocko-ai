@@ -1,0 +1,50 @@
+---
+title: Log in to your account | fizzpop soda
+description: Log in to your fizzpop account to track orders, manage subscriptions and save addresses. New here? Create a free account in under a minute.
+canonical: account-login.html
+newsletter: false
+---
+<link rel="stylesheet" href="../assets/extra-account.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    
+    <h1 id="ph-title">Welcome back</h1>
+    <p>Log in to see your orders, skip a delivery or swap a flavor.</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-auth blko-auth--solo blko-ps-wide">
+      <div class="blko-card">
+        <h2>Log in</h2>
+        <div>
+          <form data-blko-form novalidate aria-label="Log in">
+            <div class="blko-field">
+  <label for="login-email">Email</label>
+  <input class="blko-input" id="login-email" name="login-email" type="email" autocomplete="email" required>
+  <p class="blko-field__err" id="login-email-err" hidden>Enter a valid email address.</p>
+</div>
+
+            <div class="blko-field">
+  <label for="login-password">Password</label>
+  <input class="blko-input" id="login-password" name="login-password" type="password" autocomplete="current-password" required>
+  <p class="blko-field__err" id="login-password-err" hidden>Enter your password.</p>
+</div>
+
+            <button class="blko-btn blko-btn--block" type="submit" data-track="cta-login-submit">Log in</button>
+          </form>
+          <p class="blko-alert blko-alert--ok" role="status" data-blko-ok hidden>Welcome back! Taking you to your orders.</p>
+<p class="blko-alert blko-alert--err" role="alert" data-blko-err hidden>We could not log you in. Check your email and password.</p>
+
+        </div>
+        <p class="blko-auth__links"><a class="blko-link" href="account-reset-password.html">Forgot password?</a><a class="blko-link" href="account-register.html">Create an account</a></p>
+      </div>
+    </div>
+    <ul class="blko-ps-proof" aria-label="Why join">
+      <li><strong>1 pt per $1</strong><span>Rewards on every order</span></li>
+      <li><strong>15% off</strong><span>when you subscribe</span></li>
+      <li><strong>$50+</strong><span>ships free in the contiguous U.S.</span></li>
+    </ul>
+  </div>
+</section>

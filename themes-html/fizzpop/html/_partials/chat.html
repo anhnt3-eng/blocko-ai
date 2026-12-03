@@ -1,0 +1,75 @@
+<!-- Blocko block: Chatty chat (AI agent + live chat), data: /apps/blocko/faq in Liquid. Agent replies demo-matched from the FAQ below. -->
+<div class="blko-chat" id="app-chat" data-blko-app="chat" data-blko-state-root="chat">
+  <section class="blko-chat__panel" id="blko-chat-panel" role="dialog" aria-label="fizzpop chat" hidden>
+    <header class="blko-chat__head">
+      <h2 class="blko-chat__title">How can we help?</h2>
+      <button class="blko-iconbtn" type="button" data-chat-close aria-label="Close chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="blko-chat__view" data-chat-view="faq">
+      <div class="blko-chat__choices">
+        <button class="blko-chat__choice" type="button" data-chat-go="agent" data-track="cta-chat-agent"><span class="blko-chat__av blko-chat__av--ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></span><span><strong>Ask fizzpop AI</strong><small>Instant answers, any time</small></span></button>
+        <button class="blko-chat__choice" type="button" data-chat-go="convo" data-track="cta-chat-human"><span class="blko-chat__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Talk to our team</strong><small>Replies in a few minutes</small></span></button>
+      </div>
+      <p class="blko-chat__cat blko-chat__cat--lead">Popular questions</p>
+      <form class="blko-chat__search" role="search" data-chat-search-form>
+        <label class="blko-sr" for="chat-q">Search answers</label>
+        <input class="blko-input" id="chat-q" type="search" placeholder="Search answers, like shipping" autocomplete="off" data-chat-search>
+      </form>
+      <p class="blko-chat__count" aria-live="polite" data-chat-count>10 answers</p>
+      <div class="blko-chat__list" data-chat-list>
+        <section data-chat-cat="General"><h3 class="blko-chat__cat">General</h3>
+          <details><summary>What is fizzpop?</summary><p>A prebiotic soda made with plant fiber, botanicals and real fruit juice. Every 12 fl oz can has 6g to 9g of fiber and 50 calories or less.</p></details>
+          <details><summary>What if I do not like it?</summary><p>Ask within 45 days of your online order for a refund on your first try of a new flavor.</p></details>
+        </section>
+        <section data-chat-cat="Storage"><h3 class="blko-chat__cat">Storage</h3>
+          <details><summary>Does it need to be refrigerated?</summary><p>Only the 9g fiber line does, once it arrives. The 6g line and MINIs can live in your pantry. Chill any can before sipping.</p></details>
+          <details><summary>Do cans ship cold?</summary><p>No. Cans travel at room temperature. Chill them 12 to 24 hours before opening.</p></details>
+        </section>
+        <section data-chat-cat="Shipping"><h3 class="blko-chat__cat">Shipping</h3>
+          <details><summary>How much is shipping?</summary><p>Free on every subscription order and on orders of $50 or more in the contiguous U.S.</p></details>
+          <details><summary>Do you ship outside the U.S.?</summary><p>Not yet. We ship within the contiguous United States.</p></details>
+        </section>
+        <section data-chat-cat="Subscription"><h3 class="blko-chat__cat">Subscription</h3>
+          <details><summary>What does subscribing get me?</summary><p>15% off every order, free shipping, early access to new flavors and the freedom to swap, skip or cancel any time.</p></details>
+          <details><summary>How do I skip, swap or cancel?</summary><p>Log in, open your subscription and pick the option.</p></details>
+        </section>
+        <section data-chat-cat="Payment"><h3 class="blko-chat__cat">Payment</h3>
+          <details><summary>Which payment methods work?</summary><p>Major credit cards, Apple Pay, Google Pay, PayPal and Shop Pay.</p></details>
+          <details><summary>How long do refunds take?</summary><p>Usually 3 to 5 business days, depending on your bank.</p></details>
+        </section>
+      </div>
+      <p class="blko-chat__none" data-chat-none hidden>No saved answer matches that. Ask fizzpop AI or our team above.</p>
+    </div>
+    <div class="blko-chat__view blko-chat__view--agent" data-chat-view="agent" hidden>
+      <div class="blko-chat__bar"><button class="blko-chat__backbtn" type="button" data-chat-go="faq" aria-label="Back to questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="blko-chat__av blko-chat__av--ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></span><span><strong>fizzpop AI</strong><small><i class="blko-chat__dot"></i>Online, answers instantly</small></span></div>
+      <div class="blko-chat__thread" data-chat-agent-thread aria-live="polite" tabindex="0" aria-label="Conversation with fizzpop AI">
+        <div class="blko-msg blko-msg--ai">Hi, I am the fizzpop AI assistant. Ask me about flavors, shipping, subscriptions or your order.</div>
+      </div>
+      <form class="blko-chat__compose" data-chat-agent-form>
+        <label class="blko-sr" for="chat-ai-q">Message fizzpop AI</label>
+        <input class="blko-input" id="chat-ai-q" type="text" placeholder="Type your question" autocomplete="off" data-chat-agent-q>
+        <button class="blko-chat__send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
+      </form>
+      <p class="blko-chat__handoff">Need a person? <button class="blko-link blko-linkbtn" type="button" data-chat-go="convo">Talk to our team</button></p>
+    </div>
+    <div class="blko-chat__view" data-chat-view="convo" hidden>
+      <div class="blko-chat__bar"><button class="blko-chat__backbtn" type="button" data-chat-go="faq" aria-label="Back to questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="blko-chat__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>fizzpop team</strong><small>Replies in a few minutes, 8am to 6pm PT</small></span></div>
+      <div class="blko-chat__thread" data-chat-thread data-blko-mock aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+      <form class="blko-chat__form" data-blko-form novalidate data-track="form-chat">
+        <div class="blko-field"><label for="chat-name">Name</label><input class="blko-input" id="chat-name" name="name" autocomplete="name" required><span class="blko-field__err" hidden>Add your name.</span></div>
+        <div class="blko-field"><label for="chat-email">Email</label><input class="blko-input" id="chat-email" name="email" type="email" autocomplete="email" required><span class="blko-field__err" hidden>Enter a valid email.</span></div>
+        <div class="blko-field"><label for="chat-msg">Message</label><textarea class="blko-textarea" id="chat-msg" name="message" rows="3" required style="min-height:88px"></textarea><span class="blko-field__err" hidden>Write a message.</span></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-chat-send">Send message</button>
+      </form>
+      <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>Sent. We usually reply in a few minutes.</p>
+      <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>We could not send that. Check your connection and try again.</p>
+    </div>
+    <p class="blko-mock-note" data-blko-mock-note>Sample data</p>
+  </section>
+  <button class="blko-chat__btn" type="button" aria-expanded="false" aria-controls="blko-chat-panel" data-track="open-chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>Chat</span>
+  </button>
+</div>

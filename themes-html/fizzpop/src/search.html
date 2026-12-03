@@ -1,0 +1,82 @@
+---
+title: Search flavors | fizzpop prebiotic soda
+description: Search fizzpop by flavor, fruit or mood. Try cherry, vanilla or grape, and find prebiotic soda that matches your craving.
+canonical: search.html
+---
+<link rel="stylesheet" href="../assets/extra-system.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Search</li></ol></nav>
+    <h1 id="ph-title">Search</h1>
+    <form class="blko-ps-q" action="search.html" method="get" role="search">
+      <label class="blko-sr" for="q">Search flavors</label>
+      <input class="blko-input" id="q" name="q" type="search" placeholder="Try cherry, vanilla or grape" data-blko-q>
+      <button class="blko-btn" type="submit" data-track="cta-search-go">Search</button>
+    </form>
+  </div>
+</section>
+<section class="blko-section" aria-labelledby="res-title">
+  <div class="blko-container blko-ps-search" data-ps-search>
+    <aside class="blko-ps-facets" aria-label="Filters">
+      <h2 class="blko-sr">Filters</h2>
+      <details class="blko-fgroup" open><summary>Product line</summary><ul>
+          <li><label class="blko-fopt"><input type="checkbox" data-f="line" value="9g"><span>9g fiber</span><em>20</em></label></li>
+          <li><label class="blko-fopt"><input type="checkbox" data-f="line" value="6g"><span>6g fiber</span><em>13</em></label></li>
+          <li><label class="blko-fopt"><input type="checkbox" data-f="line" value="minis"><span>MINIs</span><em>6</em></label></li>
+          <li><label class="blko-fopt"><input type="checkbox" data-f="line" value="variety"><span>Variety packs</span><em>3</em></label></li>
+        </ul></details>
+    </aside>
+    <div>
+      <div class="blko-ps-tabs" role="tablist" aria-label="Result types">
+        <button type="button" role="tab" id="tab-p" aria-selected="true" aria-controls="panel-p">Products <span data-ps-tabn>26</span></button>
+        <button type="button" role="tab" id="tab-a" aria-selected="false" aria-controls="panel-a" tabindex="-1">Articles <span>3</span></button>
+        <button type="button" role="tab" id="tab-g" aria-selected="false" aria-controls="panel-g" tabindex="-1">Pages <span>4</span></button>
+      </div>
+      <div class="blko-ps-panel" id="panel-p" role="tabpanel" aria-labelledby="tab-p">
+        <h2 id="res-title" class="blko-sr" data-blko-search-title>All flavors and packs</h2>
+        <div class="blko-ctool">
+          <p class="blko-ctool__count" aria-live="polite" data-ps-count>26 results</p>
+          <div class="blko-ctool__sort">
+            <label for="ps-sort">Sort by</label>
+            <select class="blko-select" id="ps-sort" data-ps-sort>
+              <option value="featured">Featured</option><option value="az">Name A to Z</option><option value="za">Name Z to A</option><option value="low">Price, low to high</option>
+            </select>
+          </div>
+        </div>
+        <div class="blko-note-box" data-blko-search-none hidden>
+          <h3>No flavors match that. Yet.</h3>
+          <p>Check the spelling, or try one of these.</p>
+          <p class="blko-cluster">
+            <a class="blko-pill" href="search.html?q=cherry">Cherry</a>
+            <a class="blko-pill" href="search.html?q=vanilla">Vanilla</a>
+            <a class="blko-pill" href="search.html?q=cola">Cola</a>
+            <a class="blko-pill" href="search.html?q=lime">Lime</a>
+          </p>
+          <p><a class="blko-btn" href="collection.html" data-track="cta-search-shop">Browse all flavors</a></p>
+        </div>
+        <p class="blko-note-box" data-ps-none hidden>No results with those filters. Clear a filter to see more.</p>
+        <div class="blko-grid blko-grid--3" data-blko-search-grid>
+          {{cards:classic-grape,strawberry-vanilla,cherry-cola,vintage-cola,cream-soda,orange-cream,lemon-lime,peaches-cream,crisp-apple,classic-root-beer,ginger-ale,citrus-rush,blackberry-vanilla,cherry-vanilla,banana-cream,watermelon-lime,tropical-punch,orange-squeeze,ginger-lemon,doctor-goodwin,shirley-temple,raspberry-sherbet,pomegranate-sparkle,favorites-variety-pack,fruity-fun-variety-pack,classic-soda-variety-pack}}
+        </div>
+      </div>
+      <div class="blko-ps-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" hidden>
+        <ul class="blko-ps-links">
+          <li><a href="article.html">9g or 6g? How to pick your fiber line<span>A quick, friendly guide to the fiber lines, MINIs and how to build your first box.</span></a></li>
+          <li><a href="education.html">Fiber 101: 9g vs 6g fiber lines<span>What fiber and prebiotics do, and how the lines differ.</span></a></li>
+          <li><a href="blog.html">The fizz blog<span>Flavor guides, fiber talk and fridge tips.</span></a></li>
+        </ul>
+      </div>
+      <div class="blko-ps-panel" id="panel-g" role="tabpanel" aria-labelledby="tab-g" hidden>
+        <ul class="blko-ps-links">
+          <li><a href="faq.html">FAQ<span>Storage, fiber lines, shipping costs, subscriptions and payments.</span></a></li>
+          <li><a href="page.html">Shipping and delivery<span>Where we ship, how fast and when shipping is free.</span></a></li>
+          <li><a href="rewards.html">fizzpop Rewards<span>Earn points on every sip.</span></a></li>
+          <li><a href="contact.html">Contact<span>Chat, email and help center.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../assets/extra-system.js" defer></script>
+<script src="../assets/pages-shop.js" defer></script>

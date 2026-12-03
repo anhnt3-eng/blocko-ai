@@ -1,0 +1,117 @@
+/* fizzpop design tokens. The ONLY file allowed to contain raw hex. INTERNAL ONLY theme. */
+:root {
+  /* brand */
+  --color-grape: #6a4be8;
+  --color-grape-deep: #4a2fc0;
+  --color-bubble: #f0609f;
+  --color-bubble-deep: #b8226f;
+  --color-ice: #9be7ff;
+  --color-cream: #fff3fb;
+  --color-ink: #2a1b5c;
+  --color-white: #ffffff;
+  --color-muted: #5b4f86;
+  --color-line: #eadff8;
+  --color-success: #0b6b3a;
+  --color-success-soft: #d9f5e3;
+  --color-error: #b3261e;
+  --color-error-soft: #ffe0dd;
+  --color-focus: #2a1b5c;
+  --color-error-on-dark: #ffe3e0; /* error text on ink / gradient surfaces, >= 4.5:1 */
+
+  /* flavor surfaces (light tints, ink text passes AA: min 10:1) */
+  --flavor-grape: #e6dcff;
+  --flavor-berry: #ffd3e4;
+  --flavor-cherry: #ffc9cf;
+  --flavor-citrus: #fff0a8;
+  --flavor-orange: #ffd9b0;
+  --flavor-lime: #d4f5b8;
+  --flavor-cola: #e9cfb8;
+  --flavor-cream: #fff0d0;
+  --flavor-peach: #ffd6c2;
+  --flavor-apple: #e0f2a8;
+  --flavor-banana: #fff3b0;
+  --flavor-tropical: #ffd0a6;
+  --flavor-ginger: #f6e3a8;
+
+  /* roles (pages and components use ONLY these) */
+  --color-primary: var(--color-grape);
+  --color-primary-hover: var(--color-grape-deep);
+  --color-on-primary: var(--color-white);
+  --color-accent: var(--color-bubble-deep);
+  --color-on-accent: var(--color-white);
+  --color-highlight: var(--color-ice);
+  --color-surface-alt: var(--color-cream);
+  --color-surface-dark: var(--color-ink);
+  --color-on-dark: var(--color-white);
+  --color-on-dark-soft: var(--color-white);
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fff0cc;
+  --color-info: #0b5cad;
+  --color-info-soft: #dcecff;
+  --color-sale: #a3175c;
+  --color-overlay: rgba(42, 27, 92, 0.55);
+
+  /* semantic */
+  --color-text: var(--color-ink);
+  --color-text-soft: var(--color-muted);
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-white);
+  --color-on-brand: var(--color-white);
+  --gradient-pop: linear-gradient(135deg, var(--color-grape) 0%, var(--color-bubble-deep) 100%);
+  --gradient-scrim: linear-gradient(90deg, var(--color-overlay) 0%, var(--color-overlay) 45%, transparent 100%); /* legibility scrim only */
+
+  /* shadows + overlays */
+  --shadow-1: 0 6px 24px rgba(106, 75, 232, 0.12);
+  --shadow-2: 0 20px 60px rgba(42, 27, 92, 0.35);
+  --shadow-chip: 0 6px 20px rgba(42, 27, 92, 0.15);
+  --overlay: rgba(42, 27, 92, 0.55);
+  --bubble-fill: rgba(255, 255, 255, 0.14);
+  --bubble-line: rgba(255, 255, 255, 0.35);
+
+  /* fonts */
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* radius */
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+
+  /* type scale (fluid) */
+  --text-xs: 0.8125rem;
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem; /* body 17px */
+  --text-l: clamp(1.125rem, 1.05rem + .4vw, 1.375rem); /* h3 */
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); /* h1 */
+  --text-4xl: clamp(2.75rem, 1.8rem + 4vw, 5rem); /* hero h1 */
+  --text-5xl: clamp(3.25rem, 2rem + 5.5vw, 6.5rem);
+  --text-6xl: clamp(4rem, 2.2rem + 8vw, 9rem); /* display numbers */
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  /* layout */
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --tap: 44px;
+  --control-h: 52px;
+  --control-radius: var(--radius-pill);
+  --control-border: 2px;
+  --header-h: 72px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

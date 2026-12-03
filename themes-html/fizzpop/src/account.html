@@ -1,0 +1,79 @@
+---
+title: Your orders and account | fizzpop soda
+description: See your recent fizzpop orders, check delivery status and reorder your favorite flavors. This page shows a signed-in demo state with sample orders.
+canonical: account.html
+newsletter: false
+---
+<link rel="stylesheet" href="../assets/extra-account.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<link rel="stylesheet" href="../assets/order.css">
+<section class="blko-od-head" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav aria-label="Breadcrumb"><ol class="blko-breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Account</li></ol></nav>
+    <div class="blko-od-head__row" data-blko-mock>
+      <div class="blko-dash-me">
+        <span class="blko-dash-me__avatar" aria-hidden="true">S</span>
+        <div><h1 id="ph-title">Hey, <span data-mock="loyalty.name">Sam</span></h1><p><span class="blko-dash-tier" data-mock="loyalty.tier">Pro</span> member since March 2025 &middot; sam@example.com</p></div>
+      </div>
+      <div class="blko-od-head__acts"><a class="blko-btn" href="collection.html" data-track="cta-account-shop">Shop flavors</a></div>
+    </div>
+  </div>
+</section>
+<section class="blko-section blko-od-sec">
+  <div class="blko-container">
+    <div class="blko-acct">
+      <nav aria-label="Account">
+        <ul class="blko-acct__nav">
+          <li><a href="account.html" aria-current="page">Orders</a></li><li><a href="account-subscriptions.html">Subscriptions</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="account-addresses.html">Addresses</a></li><li><a href="account-login.html">Log out</a></li>
+        </ul>
+      </nav>
+      <div class="blko-acct__main blko-dash">
+        <ul class="blko-dash-stats" data-blko-mock>
+          <li><a href="rewards.html"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span><strong data-mock="loyalty.points">420</strong><small>Reward points</small></span></a></li>
+          <li><a href="account-subscriptions.html"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span><span><strong>Dec 18</strong><small>Next box ships</small></span></a></li>
+          <li><a href="#orders-title"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span><strong>3</strong><small>Orders this year</small></span></a></li>
+        </ul>
+        <!-- Liquid: customer.orders (paginate 10). Sample data below. -->
+        <section class="blko-od-card" aria-labelledby="orders-title" data-blko-mock>
+          <div class="blko-od-card__head"><h2 id="orders-title">Recent orders</h2><p>Free shipping over $50</p></div>
+          <ul class="blko-dash-orders">
+            <li class="blko-dash-order">
+              <ul class="blko-dash-order__pics" aria-hidden="true"><li><img src="{{asset:img/can-classic-grape.webp}}" alt="" width="560" height="736" loading="lazy"></li><li><img src="{{asset:img/can-strawberry-vanilla.webp}}" alt="" width="560" height="736" loading="lazy"></li></ul>
+              <div class="blko-dash-order__info"><h3><a href="account-order.html" data-track="cta-orders-view-1042">Order #1042</a></h3><p>Nov 24, 2026 &middot; 2 items &middot; $71.98</p></div>
+              <span class="blko-od-status ">Delivered</span>
+              <span class="blko-dash-order__go" aria-hidden="true">&rsaquo;</span>
+            </li>
+            <li class="blko-dash-order">
+              <ul class="blko-dash-order__pics" aria-hidden="true"><li><img src="{{asset:img/pack-favorites-variety-pack.webp}}" alt="" width="560" height="736" loading="lazy"></li></ul>
+              <div class="blko-dash-order__info"><h3><a href="account-order.html" data-track="cta-orders-view-1038">Order #1038</a></h3><p>Nov 10, 2026 &middot; 1 item &middot; $30.59</p></div>
+              <span class="blko-od-status blko-od-status--wait">On the way</span>
+              <span class="blko-dash-order__go" aria-hidden="true">&rsaquo;</span>
+            </li>
+            <li class="blko-dash-order">
+              <ul class="blko-dash-order__pics" aria-hidden="true"><li><img src="{{asset:img/can-cherry-cola.webp}}" alt="" width="560" height="736" loading="lazy"></li></ul>
+              <div class="blko-dash-order__info"><h3><a href="account-order.html" data-track="cta-orders-view-1031">Order #1031</a></h3><p>Oct 27, 2026 &middot; 2 items &middot; $71.98</p></div>
+              <span class="blko-od-status ">Delivered</span>
+              <span class="blko-dash-order__go" aria-hidden="true">&rsaquo;</span>
+            </li>
+          </ul>
+        </section>
+        <section class="blko-od-card blko-dash-subs" aria-labelledby="acct-sub" data-blko-app="subscribe-manage" data-blko-state-root="subscription">
+          <div class="blko-od-card__head"><h2 id="acct-sub">Subscriptions</h2><a class="blko-link" href="account-subscriptions.html" data-track="cta-account-manage-subs">Manage all</a></div>
+          <div data-blko-state="subscribed" data-blko-mock>
+            <div class="blko-stack" data-mock-subs></div>
+          </div>
+          <div data-blko-state="none" hidden>
+            <p><strong>No subscription yet.</strong></p>
+            <p class="blko-cta-note">Subscribe to any flavor and save 15% on every box, with free shipping.</p>
+            <a class="blko-btn" href="subscription.html" data-track="cta-account-subscribe">Subscribe and save 15%</a>
+          </div>
+        </section>
+        <ul class="blko-dash-links">
+          <li><a href="account-addresses.html"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><strong>Addresses</strong><small>Home, work and gift addresses</small></span></a></li>
+          <li><a href="wishlist.html"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><strong>Wishlist</strong><small>Flavors you saved for later</small></span></a></li>
+          <li><a href="referral.html"><span class="blko-od-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7"/></svg></span><span><strong>Refer a friend</strong><small>Give $5, get $5</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

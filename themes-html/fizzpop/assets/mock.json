@@ -1,0 +1,200 @@
+{
+  "_note": "Mock data for the HTML design review only. Never shipped: in Liquid every block reads /apps/blocko/*. Inlined into each page by build.py.",
+  "reviews": [
+    {
+      "name": "Maya T.",
+      "rating": 5,
+      "date": "2026-11-18",
+      "flavor": "Strawberry Vanilla",
+      "title": "Tastes like a strawberry sundae",
+      "body": "Cold from the fridge it is dessert in a can. I swapped my afternoon latte for it.",
+      "verified": true
+    },
+    {
+      "name": "Jordan P.",
+      "rating": 5,
+      "date": "2026-11-09",
+      "flavor": "Classic Grape",
+      "title": "Grape that actually tastes like grape",
+      "body": "Not candy-sweet, just proper grape with a lot of fizz. The 12-pack lasted a week at my desk.",
+      "verified": true
+    },
+    {
+      "name": "Priya N.",
+      "rating": 4,
+      "date": "2026-10-30",
+      "flavor": "Cream Soda",
+      "title": "Smooth and a little vanilla-heavy",
+      "body": "Very good. I would like it slightly less sweet, but I will reorder.",
+      "verified": true
+    },
+    {
+      "name": "Chris D.",
+      "rating": 5,
+      "date": "2026-10-22",
+      "flavor": "Cherry Cola",
+      "title": "My cola swap",
+      "body": "Gave up regular cola two months ago. This is the one that made it easy. Subscribe and save made the price fine too. I take one with lunch and one after a workout, and the fiber has been easy on my stomach.",
+      "verified": true
+    },
+    {
+      "name": "Ana L.",
+      "rating": 3,
+      "date": "2026-10-14",
+      "flavor": "Ginger Ale",
+      "title": "Good, not my favorite",
+      "body": "A bit spicy for me. Great with lemon over ice though.",
+      "verified": true
+    },
+    {
+      "name": "Devon K.",
+      "rating": 4,
+      "date": "2026-09-28",
+      "flavor": "Orange Cream",
+      "title": "Creamsicle vibes",
+      "body": "Tastes like the ice cream truck. Wish the cans came colder, but that is on my fridge.",
+      "verified": true,
+      "photo": "img/alt-orange-cream.webp",
+      "photo_alt": "Orange Cream cans on a kitchen counter",
+      "photo_w": 800,
+      "photo_h": 400
+    },
+    {
+      "name": "Riley S.",
+      "rating": 5,
+      "date": "2026-09-17",
+      "flavor": "Lemon Lime",
+      "title": "Crisp and clean",
+      "body": "Best lemon-lime I have had in a can. Zero aftertaste.",
+      "verified": true
+    },
+    {
+      "name": "Sam O.",
+      "rating": 4,
+      "date": "2026-08-30",
+      "flavor": "Crisp Apple",
+      "title": "Tart in a good way",
+      "body": "Reminds me of fresh cider with bubbles. Kids like it too.",
+      "verified": true
+    },
+    {
+      "name": "Taylor B.",
+      "rating": 5,
+      "date": "2026-08-12",
+      "flavor": "Strawberry Vanilla",
+      "title": "Sold on the variety pack first",
+      "body": "Started with a variety pack, now Strawberry Vanilla is a permanent order. Here is my fridge shelf after the first box.",
+      "verified": true,
+      "photo": "img/alt-strawberry-vanilla.webp",
+      "photo_alt": "Strawberry Vanilla cans lined up in a fridge",
+      "photo_w": 800,
+      "photo_h": 400
+    },
+    {
+      "name": "Leah M.",
+      "rating": 3,
+      "date": "2026-07-25",
+      "flavor": "Classic Root Beer",
+      "title": "Decent root beer",
+      "body": "Tasty but milder than old-school root beer. Still a solid pick.",
+      "verified": true
+    },
+    {
+      "name": "Marcus H.",
+      "rating": 5,
+      "date": "2026-06-19",
+      "flavor": "Tropical Punch",
+      "title": "Summer in a can",
+      "body": "Bright, juicy and not too sweet. Perfect after a run.",
+      "verified": true
+    },
+    {
+      "name": "Emma W.",
+      "rating": 4,
+      "date": "2026-05-04",
+      "flavor": "Peaches & Cream",
+      "title": "Peachy",
+      "body": "Soft peach flavor and a creamy finish. Nice with dinner.",
+      "verified": true
+    }
+  ],
+  "loyalty": {
+    "member": {
+      "name": "Sam",
+      "points": 420,
+      "low_points": 120,
+      "tier": "Pro",
+      "next_tier": "VIP",
+      "earned": 1120,
+      "next_at": 1500,
+      "since": "2026-02-14",
+      "email": "sam@example.com"
+    },
+    "rewards": [
+      {
+        "label": "$5 off",
+        "cost": 100
+      },
+      {
+        "label": "$10 off",
+        "cost": 200
+      },
+      {
+        "label": "Free shipping",
+        "cost": 150
+      }
+    ],
+    "referral": {
+      "code": "sam-r-7k2",
+      "link": "https://fizzpop.example/r/sam-r-7k2",
+      "invited": 5,
+      "ordered": 3,
+      "earned": "$15.00"
+    }
+  },
+  "subscriptions": [
+    {
+      "id": "S-2041",
+      "item": "Strawberry Vanilla",
+      "pack": "12-pack, 9g fiber",
+      "price": 30.59,
+      "every": "4 weeks",
+      "next": "2026-12-18",
+      "img": "img/can-strawberry-vanilla.webp"
+    },
+    {
+      "id": "S-2057",
+      "item": "Classic Grape",
+      "pack": "12-pack, 6g fiber",
+      "price": 30.59,
+      "every": "6 weeks",
+      "next": "2027-01-05",
+      "img": "img/can-classic-grape.webp"
+    }
+  ],
+  "chat": {
+    "agent": "Jo from fizzpop",
+    "messages": [
+      {
+        "from": "you",
+        "text": "Hi, does the 9g line need to stay in the fridge?",
+        "time": "10:02"
+      },
+      {
+        "from": "agent",
+        "text": "Hi Sam! Cans ship at room temperature and can sit out for a couple of weeks. Chill them 12 to 24 hours before opening for the best taste.",
+        "time": "10:03"
+      },
+      {
+        "from": "you",
+        "text": "Great, and can I skip a delivery?",
+        "time": "10:03"
+      },
+      {
+        "from": "agent",
+        "text": "Yes. Log in, open your subscription and tap Skip next delivery. I can also do it for you if you like.",
+        "time": "10:04"
+      }
+    ]
+  }
+}

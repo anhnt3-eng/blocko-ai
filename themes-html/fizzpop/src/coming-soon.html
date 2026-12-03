@@ -1,0 +1,54 @@
+---
+title: New Flavor Coming Soon | fizzpop
+description: A new fizzpop flavor is on the way. Join the list for first word on the drop, and grab a current favorite from the lineup while you wait.
+canonical: coming-soon.html
+og_image: img/armful-3.webp
+og_alt: A dark cherry drink on a green checkered table
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Coming soon", "item": "{{base}}/coming-soon.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Coming soon</li></ol></nav>
+    <h1 id="ph-title">Something new is fizzing.</h1>
+    <p>A brand-new flavor is on its way. Join the list and you will hear before everyone else does.</p>
+  </div>
+</section>
+<section class="blko-section" aria-labelledby="cs-title">
+  <div class="blko-container">
+    <div class="blko-split">
+      <div class="blko-split__pic blko-split__pic--wide"><img src="{{asset:img/armful-3.webp}}" alt="A dark cherry drink on a green checkered table" width="1800" height="1200" fetchpriority="high"></div>
+      <div class="blko-split__txt">
+        <p class="blko-eyebrow">Next flavor</p>
+        <h2 id="cs-title">Get the drop alert</h2>
+        <div>
+          <form data-blko-form novalidate aria-label="Drop alert">
+            <div class="blko-field">
+              <label for="cs-email">Email</label>
+              <input class="blko-input" id="cs-email" name="email" type="email" autocomplete="email" required>
+              <p class="blko-field__err" hidden>Enter a valid email address.</p>
+            </div>
+            <button class="blko-btn blko-btn--block" type="submit" data-track="cta-coming-soon-signup">Get the drop alert</button>
+          </form>
+          <p class="blko-alert blko-alert--ok" data-blko-ok hidden>You are in. We will tell you first.</p>
+          <p class="blko-alert blko-alert--err" data-blko-err hidden>We could not send that. Check your connection and try again.</p>
+        </div>
+        <p class="blko-cta-note">Prefer texts? <a class="blko-link" href="signup.html" data-track="link-coming-soon-sms">Use the full sign-up</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="wait-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="wait-title">While you wait</h2><p>Plenty of flavors worth sipping right now.</p></div>
+    <div class="blko-grid blko-grid--4">
+      {{cards:classic-grape,strawberry-vanilla,cherry-cola,peaches-cream}}
+    </div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html" data-track="cta-coming-soon-all">See all 23 flavors</a></div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>

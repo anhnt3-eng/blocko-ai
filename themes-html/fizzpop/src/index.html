@@ -1,0 +1,215 @@
+---
+title: fizzpop | Gut-friendly prebiotic soda, 23 flavors
+description: Prebiotic soda with 9g of fiber, 5g of sugar or less and flavors like Strawberry Vanilla and Cherry Cola. 12-packs from $35.99, free shipping on subscriptions.
+canonical: index.html
+og_type: website
+nav: index.html
+jsonld:
+  [{"@context":"https://schema.org","@type":"Organization","name":"fizzpop","url":"{{base}}/index.html","logo":"{{base}}/assets/img/hero-cans-armful.webp","description":"Prebiotic soda shop with 23 flavors, subscriptions and a rewards program."},
+  {"@context":"https://schema.org","@type":"WebSite","name":"fizzpop","url":"{{base}}/index.html","potentialAction":{"@type":"SearchAction","target":"{{base}}/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}]
+---
+<!-- 1. HERO -->
+<section class="blko-banner blko-banner--hero blko-banner--light" aria-labelledby="hero-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-list-collections-m.webp}}">
+    <img src="{{asset:img/banner-list-collections-d.webp}}" alt="Eight fizzpop flavors stacked in a pyramid on a soft peach backdrop" width="2880" height="800" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <p class="blko-eyebrow">Prebiotic soda</p>
+    <h1 id="hero-title">Soda that loves your gut back.</h1>
+    <p class="blko-banner__lead">Big candy-shop flavors, up to 9g of fiber and 5g of sugar or less per can. Fizzy, fruity and weirdly good for you.</p>
+    <div class="blko-cta-row">
+      <a class="blko-btn" href="collection.html" data-track="cta-hero-shop">Find your flavor</a>
+      <span class="blko-cta-price">12-packs from {{price:classic-grape}}</span>
+    </div>
+    <p class="blko-cta-note">Free shipping on subscriptions and orders over $50 in the contiguous U.S.</p>
+  </div>
+</section>
+
+<!-- 2. STATS -->
+<section class="blko-marquee" aria-label="fizzpop at a glance">
+  <div class="blko-marquee__track"><ul class="blko-marquee__row"><li>Up to 9g of fiber</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>5g of sugar or less</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>23 flavors</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>Subscribe and save 15%</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>Free shipping over $50</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>45-day taste guarantee</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li></ul><ul class="blko-marquee__row" aria-hidden="true"><li>Up to 9g of fiber</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>5g of sugar or less</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>23 flavors</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>Subscribe and save 15%</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>Free shipping over $50</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li><li>45-day taste guarantee</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">✦</span></li></ul></div>
+</section>
+
+<!-- 2. SHOP OUR COLLECTIONS -->
+<section class="blko-section" aria-labelledby="flavors-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="flavors-title">Shop our collections</h2>
+      <p>Start with the fan favorites, or go straight to your fiber line.</p>
+    </div>
+    <div class="blko-home-tabs" role="tablist" aria-label="Collections"><button type="button" role="tab" id="ht-best" aria-controls="hp-best" aria-selected="true" data-home-tab>Bestsellers</button><button type="button" role="tab" id="ht-9g" aria-controls="hp-9g" aria-selected="false" tabindex="-1" data-home-tab>9g fiber</button><button type="button" role="tab" id="ht-6g" aria-controls="hp-6g" aria-selected="false" tabindex="-1" data-home-tab>6g fiber</button><button type="button" role="tab" id="ht-ltd" aria-controls="hp-ltd" aria-selected="false" tabindex="-1" data-home-tab>Limited edition</button><button type="button" role="tab" id="ht-var" aria-controls="hp-var" aria-selected="false" tabindex="-1" data-home-tab>Variety packs</button></div>
+    <div class="blko-home-tabs__panel" role="tabpanel" id="hp-best" aria-labelledby="ht-best">
+      <div class="blko-grid blko-grid--4">
+        {{cards:shirley-temple,crisp-apple,classic-grape,vintage-cola}}
+      </div>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html?c=bestsellers" data-track="cta-home-tab-best">Shop all bestsellers</a></div>
+    </div>
+    <div class="blko-home-tabs__panel" role="tabpanel" id="hp-9g" aria-labelledby="ht-9g" hidden>
+      <div class="blko-grid blko-grid--4">
+        {{cards:blackberry-vanilla,classic-root-beer,cream-soda,strawberry-vanilla}}
+      </div>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html?c=shop-9g-fiber" data-track="cta-home-tab-9g">Shop all 9g fiber</a></div>
+    </div>
+    <div class="blko-home-tabs__panel" role="tabpanel" id="hp-6g" aria-labelledby="ht-6g" hidden>
+      <div class="blko-grid blko-grid--4">
+        {{cards:pomegranate-sparkle,raspberry-sherbet,ginger-ale,cherry-cola}}
+      </div>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html?c=shop-6g-fiber" data-track="cta-home-tab-6g">Shop all 6g fiber</a></div>
+    </div>
+    <div class="blko-home-tabs__panel" role="tabpanel" id="hp-ltd" aria-labelledby="ht-ltd" hidden>
+      <div class="blko-grid blko-grid--4">
+        {{cards:pomegranate-sparkle,raspberry-sherbet,shirley-temple}}
+      </div>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html?c=shop-limited-edition" data-track="cta-home-tab-ltd">Shop all limited edition</a></div>
+    </div>
+    <div class="blko-home-tabs__panel" role="tabpanel" id="hp-var" aria-labelledby="ht-var" hidden>
+      <div class="blko-grid blko-grid--4">
+        {{cards:favorites-variety-pack,fruity-fun-variety-pack,classic-soda-variety-pack}}
+      </div>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="collection.html?c=variety-packs" data-track="cta-home-tab-var">Shop all variety packs</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHY FIZZPOP (why choose us) -->
+<section class="blko-section blko-section--tint blko-why" aria-labelledby="why-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <p class="blko-eyebrow">Why fizzpop?</p>
+      <h2 id="why-title">Feel good and still love the taste.</h2>
+      <p>Soda you crave, built to work for your gut. You never have to pick one.</p>
+    </div>
+    <ul class="blko-why__list">
+      <li><span class="blko-why__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-6.5-7-10.5A7 7 0 0 1 12 3a7 7 0 0 1 7 7.5c0 4-3 7.5-7 10.5z"/><path d="M12 8v8M9 12h6"/></svg></span><h3>Up to 9g of fiber</h3><p>Prebiotic plant fiber in every can, so your soda does more than taste good.</p></li>
+      <li><span class="blko-why__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/></svg></span><h3>5g of sugar or less</h3><p>All the candy-shop flavor of classic soda with a fraction of the sugar.</p></li>
+      <li><span class="blko-why__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/><path d="M12 13v8M9 21h6"/></svg></span><h3>Real botanicals</h3><p>Prebiotics, botanicals and plant fiber. Nothing on the label you need to google.</p></li>
+      <li><span class="blko-why__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg></span><h3>23 flavors</h3><p>From Vintage Cola to Strawberry Vanilla. There is a fizz for every mood.</p></li>
+    </ul>
+    <figure class="blko-why__lineup"><img src="{{asset:img/home-why-lineup.webp}}" alt="Seven fizzpop cans in a row: Lemon Lime, Classic Grape, Classic Root Beer, Strawberry Vanilla, Vintage Cola, Cherry Vanilla and Orange Squeeze" width="1600" height="420" loading="lazy"></figure>
+    <div class="blko-section__foot"><a class="blko-btn" href="collection.html" data-track="cta-why-find">Find your flavor</a></div>
+  </div>
+</section>
+
+<!-- 4. PROOF: reviews (Judge.me) -->
+<!-- Blocko block: Judge.me reviews carousel, data: /apps/blocko/reviews in Liquid -->
+<section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews">
+  <div class="blko-container blko-proof__grid">
+    <div class="blko-proof__sum" data-blko-mock>
+      <p class="blko-eyebrow">Reviews</p>
+      <h2 id="proof-title">Sippers say it best.</h2>
+      <p class="blko-proof__score"><strong data-mock-avg>4.3</strong><span><span class="blko-stars" aria-hidden="true">★★★★☆</span><span>from <span data-mock-count>12</span> reviews</span></span></p>
+      <a class="blko-btn blko-btn--light" href="reviews.html" data-track="cta-proof-reviews">Read all reviews</a>
+    </div>
+    <ul class="blko-proof__list">
+      <li class="blko-proof__card" data-blko-mock>
+        <div class="blko-proof__top"><p class="blko-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><span class="blko-proof__flavor">Strawberry Vanilla</span></div>
+        <h3>“Tastes like a strawberry sundae”</h3>
+        <p class="blko-proof__body">Cold from the fridge it is dessert in a can. I swapped my afternoon latte for it.</p>
+        <div class="blko-proof__by"><span class="blko-proof__av" aria-hidden="true">M</span><span><strong>Maya T.</strong><small>Verified buyer</small></span></div>
+      </li>
+      <li class="blko-proof__card" data-blko-mock>
+        <div class="blko-proof__top"><p class="blko-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><span class="blko-proof__flavor">Cherry Cola</span></div>
+        <h3>“My cola swap”</h3>
+        <p class="blko-proof__body">Gave up regular cola two months ago. This is the one that made it easy. Subscribe and save made the price fine too. I take one with lunch and one after a workout, and the fiber has been easy on my stomach.</p>
+        <div class="blko-proof__by"><span class="blko-proof__av" aria-hidden="true">C</span><span><strong>Chris D.</strong><small>Verified buyer</small></span></div>
+      </li>
+      <li class="blko-proof__card" data-blko-mock>
+        <div class="blko-proof__top"><p class="blko-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><span class="blko-proof__flavor">Lemon Lime</span></div>
+        <h3>“Crisp and clean”</h3>
+        <p class="blko-proof__body">Best lemon-lime I have had in a can. Zero aftertaste.</p>
+        <div class="blko-proof__by"><span class="blko-proof__av" aria-hidden="true">R</span><span><strong>Riley S.</strong><small>Verified buyer</small></span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. SHOP BY FIBER LINE -->
+<section class="blko-section" aria-labelledby="fiber-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="fiber-title">Pick your fiber line</h2>
+      <p>Same fizz energy, different fiber levels. Choose what fits your day.</p>
+    </div>
+    <ul class="blko-flines">
+      <li class="blko-fline">
+        <figure class="blko-fline__media"><img src="{{asset:img/panel-9g.webp}}" alt="Banana Cream can next to a banana and a glass of soft serve on a yellow set" width="800" height="600" loading="lazy"><span class="blko-fline__tag" aria-hidden="true">9g</span></figure>
+        <div class="blko-fline__body">
+          <h3>The full-fiber lineup</h3>
+          <p>20 flavors for when you want the most fiber in your fizz. Think Classic Grape, Cherry Cola and Banana Cream.</p>
+          <p class="blko-fline__price">{{price:classic-grape}} <span class="blko-cta-note">12-pack</span></p>
+          <a class="blko-btn" href="collection.html?c=shop-9g-fiber" data-track="cta-fiber-9g">Shop 9g fiber</a>
+        </div>
+      </li>
+      <li class="blko-fline">
+        <figure class="blko-fline__media"><img src="{{asset:img/panel-6g.webp}}" alt="Shirley Temple can beside a tall iced glass with a cherry on a pink set" width="800" height="600" loading="lazy"><span class="blko-fline__tag" aria-hidden="true">6g</span></figure>
+        <div class="blko-fline__body">
+          <h3>The easy-going line</h3>
+          <p>13 flavors with a lighter fiber load, from Pomegranate Sparkle to Shirley Temple.</p>
+          <p class="blko-fline__price">{{price:pomegranate-sparkle}} <span class="blko-cta-note">12-pack</span></p>
+          <a class="blko-btn" href="collection.html?c=shop-6g-fiber" data-track="cta-fiber-6g">Shop 6g fiber</a>
+        </div>
+      </li>
+      <li class="blko-fline">
+        <figure class="blko-fline__media"><img src="{{asset:img/panel-minis.webp}}" alt="Classic Grape MINI can on top of its purple six-pack box" width="1200" height="900" loading="lazy"><span class="blko-fline__tag" aria-hidden="true">MINI</span></figure>
+        <div class="blko-fline__body">
+          <h3>MINIs, tiny cans big mood</h3>
+          <p>Six smaller cans of Orange Cream, Crisp Apple, Classic Grape, Strawberry Vanilla, Vintage Cola or Ginger Ale.</p>
+          <p class="blko-fline__price">$12.79 <span class="blko-cta-note">6-pack</span></p>
+          <a class="blko-btn" href="collection.html?c=minis" data-track="cta-fiber-minis">Shop MINIs</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. SAVE MORE: subscribe + rewards -->
+<section class="blko-section blko-section--tint" aria-labelledby="save-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="save-title">Sip more, pay less.</h2>
+      <p>Two easy ways to keep the fridge full for less.</p>
+    </div>
+    <div class="blko-save">
+      <article class="blko-save__card blko-save__card--sub" aria-labelledby="sub-title">
+        <img class="blko-save__img" src="{{asset:img/home-sub-refill.webp}}" alt="Seven fizzpop cans lined up in two rows, ready for the fridge" width="900" height="600" loading="lazy">
+        <p class="blko-eyebrow">Subscribe and save</p>
+        <h3 id="sub-title">Never run dry.</h3>
+        <p>Your fridge refills itself. Skip, swap flavors or cancel any time.</p>
+        <ol class="blko-steps"><li>Pick your flavors</li><li>Choose how often they show up</li><li>Save 15% and ship free</li></ol>
+        <div class="blko-cta-row"><a class="blko-btn" href="subscription.html" data-track="cta-subscribe">Start subscribing</a><span class="blko-cta-price">from $30.59 <small class="blko-cta-note">per 12-pack</small></span></div>
+      </article>
+      <article class="blko-save__card blko-save__card--pts" aria-labelledby="rewards-title">
+        <img class="blko-save__img" src="{{asset:img/home-rewards-gifts.webp}}" alt="Gift-wrapped fizzpop four-packs stacked next to a cheerful yeti mascot" width="900" height="600" loading="lazy">
+        <p class="blko-eyebrow">fizzpop Rewards</p>
+        <h3 id="rewards-title">Every sip earns points.</h3>
+        <p>Earn 1 point for every $1 you spend, then trade points for dollars off your next box.</p>
+        <ul class="blko-save__pts"><li><strong>100 pts</strong><span>$5 off</span></li><li><strong>150 pts</strong><span>Free shipping</span></li><li><strong>200 pts</strong><span>$10 off</span></li></ul>
+        <div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="rewards.html" data-track="cta-rewards">Join fizzpop Rewards</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. BLOG -->
+<section class="blko-section" aria-labelledby="blog-title" id="app-blog" data-blko-app="blog">
+  <!-- Blocko block: blog, data: /apps/blocko/articles in Liquid -->
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="blog-title">Fresh off the blog</h2><p>Flavor guides, how-tos and the odd fizz fact.</p></div>
+    <div class="blko-grid blko-grid--3">
+      <article class="blko-post">
+        <img src="{{asset:img/armful-5.webp}}" alt="Hands holding an armful of soda cans" width="800" height="400" loading="lazy">
+        <div class="blko-post__body"><p class="blko-meta">Dec 3, 2026</p><h3><a href="article.html">The variety pack cheat sheet</a></h3><p>Four flavors, twelve cans, three of each. Which box matches your taste?</p><a class="blko-link" href="article.html" data-track="link-home-blog-variety">Read more <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+      <article class="blko-post">
+        <img src="{{asset:img/group-5.webp}}" alt="Stacked soda cans against a sky" width="800" height="400" loading="lazy">
+        <div class="blko-post__body"><p class="blko-meta">Dec 3, 2026</p><h3><a href="article.html">Subscribe, skip, swap: how it works</a></h3><p>Save 15% on every order, ship free and change your mind whenever.</p><a class="blko-link" href="article.html" data-track="link-home-blog-subscribe">Read more <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+      <article class="blko-post">
+        <img src="{{asset:img/group-1.webp}}" alt="Stacked Cherry Cola, Classic Grape and Cream Soda cans against a blue sky" width="800" height="400" loading="lazy">
+        <div class="blko-post__body"><p class="blko-meta">Dec 3, 2026</p><h3><a href="article.html">Tiny cans, big flavor: meet the MINIs</a></h3><p>Six flavors in 6-packs for $12.79. Perfect for lunchboxes and sampling.</p><a class="blko-link" href="article.html" data-track="link-home-blog-minis">Read more <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+    </div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="blog.html" data-track="cta-home-blog-all">Read the blog</a></div>
+  </div>
+</section>

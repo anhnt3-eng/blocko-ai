@@ -1,0 +1,70 @@
+---
+title: Flavor reviews and ratings | fizzpop
+description: Read what fans say about every fizzpop flavor, from Classic Grape to Vintage Cola, and share your own review of your favorite prebiotic soda.
+canonical: reviews.html
+og_image: img/hero-cans-armful.webp
+og_alt: Hands holding an armful of colorful fizzpop soda cans
+jsonld:
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Flavor reviews and ratings | fizzpop", "description": "Read what fans say about every fizzpop flavor, from Classic Grape to Vintage Cola, and share your own review of your favorite prebiotic soda.", "url": "{{base}}/reviews.html", "isPartOf": {"@type": "WebSite", "name": "fizzpop", "url": "{{base}}/index.html"}}
+---
+<link rel="stylesheet" href="../assets/extra-brand.css">
+<link rel="stylesheet" href="../assets/pages-brand.css">
+<section class="blko-banner blko-banner--light" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-reviews-m.webp}}">
+    <img src="{{asset:img/banner-reviews-d.webp}}" alt="Classic Grape, Strawberry Vanilla and Vintage Cola cans standing in a row on a mint backdrop" width="2880" height="800" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Reviews</li></ol></nav>
+    <h1 id="ph-title">Reviews</h1>
+    <p class="blko-banner__lead">Honest sips only. Tell us what you think and help the next person pick.</p>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="r-sum" id="app-reviews" data-blko-app="reviews">
+  <!-- Blocko block: reviews, data: /apps/blocko/reviews in Liquid -->
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="r-sum">What people say</h2></div>
+    <div data-blko-state-root="reviews">
+      <div class="blko-reviews" data-blko-state="filled">
+        <div class="blko-reviews__sum">
+          <p class="blko-reviews__score"><strong data-mock-avg data-blko-mock>4.3</strong> out of 5</p>
+          <p><span class="blko-stars" aria-hidden="true" data-mock-stars data-blko-mock>&#9733;&#9733;&#9733;&#9733;&#9734;</span></p>
+          <p class="blko-cta-note">From <span data-mock-count data-blko-mock>12</span> reviews across our flavors</p>
+          <a class="blko-btn" href="#write" data-track="cta-reviews-write">Write a review</a>
+        </div>
+        <div class="blko-reviews__list" data-mock-reviews aria-live="polite"></div>
+      </div>
+      <div class="blko-reviews" data-blko-state="empty" hidden>
+        <div class="blko-reviews__sum">
+          <p class="blko-reviews__score"><strong>0</strong> reviews</p>
+          <p><span class="blko-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span></p>
+        </div>
+        <div class="blko-reviews__list">
+          <p><strong>No ratings yet.</strong></p>
+          <p class="blko-cta-note">We only show real reviews from real orders. The first one could be yours.</p>
+          <a class="blko-btn" href="#write" data-track="cta-reviews-first">Write the first review</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" id="write" aria-labelledby="r-write">
+  <div class="blko-container blko-narrow">
+    <div class="blko-section__head"><h2 id="r-write">Write a review</h2><p>Takes about a minute. Your email stays private.</p></div>
+    <div class="blko-card">
+      <form data-blko-form novalidate data-track="form-review">
+        <div class="blko-field"><label for="r-flavor">Flavor</label><select class="blko-select" id="r-flavor" name="flavor" required><option value="">Choose a flavor</option><option>Banana Cream</option><option>Blackberry Vanilla</option><option>Cherry Cola</option><option>Cherry Vanilla</option><option>Citrus Rush</option><option>Classic Grape</option><option>Classic Root Beer</option><option>Cream Soda</option><option>Crisp Apple</option><option>Doctor Goodwin</option><option>Ginger Ale</option><option>Ginger Lemon</option><option>Lemon Lime</option><option>Orange Cream</option><option>Orange Squeeze</option><option>Peaches &amp; Cream</option><option>Pomegranate Sparkle</option><option>Raspberry Sherbet</option><option>Shirley Temple</option><option>Strawberry Vanilla</option><option>Tropical Punch</option><option>Vintage Cola</option><option>Watermelon Lime</option></select><span class="blko-field__err" hidden>Pick the flavor you tried.</span></div>
+        <div class="blko-field"><label for="r-rating">Rating</label><select class="blko-select" id="r-rating" name="rating" required><option value="">Choose a rating</option><option value="5">5 stars, obsessed</option><option value="4">4 stars, really good</option><option value="3">3 stars, fine</option><option value="2">2 stars, not for me</option><option value="1">1 star, nope</option></select><span class="blko-field__err" hidden>Choose a star rating.</span></div>
+        <div class="blko-field"><label for="r-title">Headline</label><input class="blko-input" id="r-title" name="title" type="text" required><span class="blko-field__err" hidden>Give your review a headline.</span></div>
+        <div class="blko-field"><label for="r-body">Your review</label><textarea class="blko-textarea" id="r-body" name="body" required></textarea><span class="blko-field__err" hidden>Tell us what you thought.</span></div>
+        <div class="blko-field"><label for="r-name">Name</label><input class="blko-input" id="r-name" name="name" type="text" autocomplete="name" required><span class="blko-field__err" hidden>Add the name to show.</span></div>
+        <div class="blko-field"><label for="r-email">Email</label><input class="blko-input" id="r-email" name="email" type="email" autocomplete="email" required><span class="blko-field__err" hidden>Enter a valid email, like you@email.com.</span></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-reviews-submit">Submit review</button>
+      </form>
+      <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>Thanks. Your review is in and will show once we confirm your order.</p>
+      <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>We could not send that. Check your connection and try again.</p>
+    </div>
+  </div>
+</section>

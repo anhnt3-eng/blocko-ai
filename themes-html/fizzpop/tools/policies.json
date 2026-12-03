@@ -1,0 +1,449 @@
+{
+ "privacy": {
+  "title": "Privacy policy",
+  "updated": "December 1, 2026",
+  "intro": "This policy explains what fizzpop collects when you visit our store or buy our prebiotic soda, how we use it, and the choices you have.",
+  "summary": [
+   "We collect what you give us, basic device info, and some info from partners.",
+   "We use it to ship orders, improve the site, personalize ads, and keep things secure.",
+   "We never need you to hand over more than an order requires. You can ask us to access, fix, or delete your data.",
+   "You can opt out of sale or sharing at any time, and we honor Global Privacy Control."
+  ],
+  "sections": [
+   {
+    "id": "what-we-collect",
+    "h": "What we collect",
+    "html": "<p>We collect three kinds of information.</p><ul><li><strong>Info you give us:</strong> name, email, phone number, shipping and billing address, order details, reviews, and messages to support.</li><li><strong>Device info:</strong> IP address, browser type, pages viewed, and cookie data.</li><li><strong>Partner info:</strong> details from payment providers, shipping carriers, and advertising or analytics partners.</li></ul>"
+   },
+   {
+    "id": "how-we-use-it",
+    "h": "How we use your information",
+    "html": "<p>We use your information to:</p><ul><li>Process and ship orders and manage subscriptions.</li><li>Improve our site and products.</li><li>Personalize what you see, including ads.</li><li>Send marketing emails and texts you agreed to.</li><li>Keep our store secure and prevent fraud.</li><li>Meet legal obligations.</li></ul>"
+   },
+   {
+    "id": "who-we-share-with",
+    "h": "Who we share it with",
+    "html": "<p>We share information with service providers that help us run the store. These include payment processors, shipping carriers, email and SMS tools, analytics tools, and advertising partners. Our store runs on Shopify, so Shopify also processes your data.</p><p>We share only what each provider needs to do its job.</p>"
+   },
+   {
+    "id": "cookies",
+    "h": "Cookies and tracking",
+    "html": "<p>We use cookies to keep your cart, remember your login, measure traffic, and show relevant ads. When you first visit, a cookie consent banner lets you accept or decline non-essential cookies.</p><p>You can also block cookies in your browser. Some parts of the store may not work without them.</p>"
+   },
+   {
+    "id": "your-rights",
+    "h": "Your rights",
+    "html": "<p>You can ask us to:</p><ul><li>Show you the data we hold about you (access).</li><li>Fix anything that is wrong (correct).</li><li>Remove your data (delete).</li><li>Stop selling or sharing your data (opt out).</li></ul><p>These rights apply to residents of California under the CCPA and to residents of other U.S. states with similar laws. Send a request with our <a href='privacy-request.html'>privacy request form</a>. We may need to verify who you are first.</p>"
+   },
+   {
+    "id": "opt-out-gpc",
+    "h": "Opting out of sale and sharing",
+    "html": "<p>You can opt out of the sale or sharing of your personal information through the <a href='privacy-request.html'>privacy request form</a>. We also honor Global Privacy Control signals sent by your browser. We treat them as an opt-out request for that browser.</p>"
+   },
+   {
+    "id": "marketing-sms",
+    "h": "Email and text messages",
+    "html": "<p>We only send marketing emails and texts if you sign up. Every email has an unsubscribe link. For texts, reply <strong>STOP</strong> at any time. Message and data rates may apply. We will still send order and account messages.</p>"
+   },
+   {
+    "id": "children",
+    "h": "Children",
+    "html": "<p>Our site is for people 16 and older. We do not knowingly collect data from children under 13. If we learn we have, we delete it. If you think a child gave us information, <a href='contact.html'>contact us</a>.</p>"
+   },
+   {
+    "id": "storage-retention",
+    "h": "Storage and retention",
+    "html": "<p>We store your data in the United States. We keep it as long as we need it for the purposes above, such as order records, tax rules, and dispute handling. When we no longer need it, we delete or anonymize it.</p>"
+   },
+   {
+    "id": "security",
+    "h": "Security",
+    "html": "<p>We use reasonable safeguards to protect your information. Payments are handled by Shopify Payments, Shop Pay, PayPal, and Apple Pay, so we never see your full card number. No system is perfectly secure, so we cannot promise absolute protection.</p>"
+   },
+   {
+    "id": "changes-contact",
+    "h": "Changes and contact",
+    "html": "<p>We may update this policy. The date at the top shows the latest version. Questions? Email <strong>hello@fizzpop.example</strong> or use our <a href='contact.html'>contact page</a>.</p>"
+   }
+  ]
+ },
+ "terms": {
+  "title": "Terms of service",
+  "updated": "December 1, 2026",
+  "intro": "These terms cover your use of the fizzpop online store and your purchases. By browsing or ordering, you agree to them.",
+  "summary": [
+   "Our store runs on Shopify. You must be old enough to buy and give us accurate info.",
+   "Pricing errors can be cancelled. Discount codes and reward points have no cash value.",
+   "Our drinks are not medical advice. Fiber may cause bloating at first.",
+   "California law governs these terms."
+  ],
+  "sections": [
+   {
+    "id": "about-store",
+    "h": "About our store",
+    "html": "<p>This store is powered by Shopify. When you shop here, you agree to these terms along with our <a href='policy.html'>privacy policy</a>, <a href='policy-shipping.html'>shipping policy</a>, <a href='policy-refund.html'>refund policy</a>, and <a href='policy-subscription.html'>subscription policy</a>.</p>"
+   },
+   {
+    "id": "eligibility",
+    "h": "Eligibility",
+    "html": "<p>You must be at least 16 to use the site. To place an order, you must be 18 or older, or have a parent or guardian do it. We ship only within the contiguous U.S.</p>"
+   },
+   {
+    "id": "accounts",
+    "h": "Accounts",
+    "html": "<p>You can create an account to manage orders, subscriptions, and rewards. Keep your login details private. You are responsible for activity on your account. Tell us right away if you think someone else is using it.</p>"
+   },
+   {
+    "id": "orders-pricing",
+    "h": "Orders and pricing",
+    "html": "<p>An order is an offer to buy. We accept it when we ship it. Prices are in U.S. dollars and may change without notice.</p><p>We try to be accurate, but errors happen. If a price or product detail is wrong, we may cancel the order and refund you in full.</p><p>We accept Shopify Payments, Shop Pay, PayPal, and Apple Pay. You confirm you are allowed to use the payment method you enter.</p>"
+   },
+   {
+    "id": "promotions",
+    "h": "Promotions and discount codes",
+    "html": "<ul><li>One discount code per order.</li><li>Codes have no cash value.</li><li>Codes may have an end date or minimum spend.</li><li>We may cancel codes that are misused.</li></ul>"
+   },
+   {
+    "id": "rewards-points",
+    "h": "Rewards points",
+    "html": "<p>Points from our <a href='rewards.html'>rewards program</a> have no cash value and cannot be sold or transferred. Points may expire after 12 months of account inactivity. We can change or end the program with notice.</p>"
+   },
+   {
+    "id": "product-info-health",
+    "h": "Product information and health",
+    "html": "<p>We do our best to show accurate ingredients, nutrition, and allergen info. Always check the can before you drink. Our drinks are not medical advice and are not meant to treat any condition.</p><p>Ask your doctor if you have a health condition, are pregnant, or take medication. Fiber may cause bloating or gas at first, so start slow.</p>"
+   },
+   {
+    "id": "user-content",
+    "h": "Reviews, user content, and our IP",
+    "html": "<p>If you post a review or photo, you own it. You give us a free, worldwide license to display and use it on our site and marketing. Keep it honest and respectful. We may remove content that breaks these terms.</p><p>The fizzpop name, logo, designs, text, and images belong to us or our licensors. Do not copy or use them without written permission, except for personal, non-commercial use.</p>"
+   },
+   {
+    "id": "prohibited-uses",
+    "h": "Prohibited uses",
+    "html": "<p>Do not:</p><ul><li>Break the law or use the site for fraud.</li><li>Use bots or scrapers, or try to hack the site.</li><li>Resell our products without permission.</li><li>Post harmful or misleading content.</li></ul>"
+   },
+   {
+    "id": "disclaimers-liability",
+    "h": "Disclaimers and limits on liability",
+    "html": "<p>The site and products are provided \"as is\" to the extent the law allows. We do not promise the site will always be available or error free.</p><p>To the extent allowed by law, our total liability for any claim is limited to the amount you paid for the order in question. We are not liable for indirect or consequential losses.</p>"
+   },
+   {
+    "id": "governing-law",
+    "h": "Governing law",
+    "html": "<p>These terms are governed by the laws of the State of California, without regard to conflict of law rules.</p>"
+   },
+   {
+    "id": "changes-contact",
+    "h": "Changes and contact",
+    "html": "<p>We may update these terms. Changes apply when posted. Questions? Email <strong>hello@fizzpop.example</strong> or visit our <a href='contact.html'>contact page</a>.</p>"
+   }
+  ]
+ },
+ "refund": {
+  "title": "Refund policy",
+  "updated": "December 1, 2026",
+  "intro": "We want every can to be great. Here is what happens if something goes wrong, or if you just do not love the taste.",
+  "summary": [
+   "No returns or exchanges on drinks, for food safety.",
+   "Damaged, leaking, wrong, or missing items: tell us within 14 days and we replace or refund.",
+   "Not a fan? Our 45-day taste guarantee refunds one 12-pack, once per customer.",
+   "Refunds take 5 to 10 business days to show up."
+  ],
+  "sections": [
+   {
+    "id": "no-returns",
+    "h": "No returns or exchanges",
+    "html": "<p>We cannot accept returns or exchanges on drinks. Once a can leaves our warehouse, we cannot resell it safely. This protects everyone.</p>"
+   },
+   {
+    "id": "problem-orders",
+    "h": "Damaged, leaking, wrong, or missing items",
+    "html": "<p>If something is off with your order, we will make it right. <a href='contact.html'>Contact us</a> within 14 days of delivery and include:</p><ul><li>Your order number.</li><li>A photo of the problem.</li></ul><p>You do not need to send the items back.</p>"
+   },
+   {
+    "id": "replace-or-refund",
+    "h": "Replacement or refund",
+    "html": "<p>We will either send a replacement or refund you to your original payment method. Tell us which you prefer. If a replacement is out of stock, we will refund you.</p>"
+   },
+   {
+    "id": "taste-guarantee",
+    "h": "45-day taste guarantee",
+    "html": "<p>If you do not like your first order, tell us within 45 days. We will refund one 12-pack. This is limited to one refund per customer. Keep your order number handy.</p>"
+   },
+   {
+    "id": "refund-timing",
+    "h": "When you will get your money",
+    "html": "<p>Refunds go back to your original payment method. They usually take 5 to 10 business days to show up, depending on your bank or card issuer.</p>"
+   },
+   {
+    "id": "subscription-orders",
+    "h": "Subscription orders",
+    "html": "<p>Subscription orders follow the same rules. To avoid future charges, skip or cancel before your next order is processed. See our <a href='policy-subscription.html'>subscription policy</a>.</p>"
+   },
+   {
+    "id": "contact-refunds",
+    "h": "Need help?",
+    "html": "<p>Email <strong>hello@fizzpop.example</strong> or use our <a href='contact.html'>contact page</a>. You can also check delivery on the <a href='track-order.html'>track order page</a>.</p>"
+   }
+  ]
+ },
+ "shipping": {
+  "title": "Shipping policy",
+  "updated": "December 1, 2026",
+  "intro": "Here is where we ship, how long it takes, and what it costs.",
+  "summary": [
+   "We ship to the contiguous U.S. only.",
+   "Free shipping on orders over $50 and on every subscription order.",
+   "Orders ship at room temperature within 1 to 2 business days.",
+   "Delivery usually takes 4 to 7 business days after you are charged."
+  ],
+  "sections": [
+   {
+    "id": "where-we-ship",
+    "h": "Where we ship",
+    "html": "<p>We ship to addresses in the contiguous United States. We do not ship to Alaska, Hawaii, U.S. territories, or outside the U.S. We cannot deliver to PO boxes, so please use a street address.</p>"
+   },
+   {
+    "id": "shipping-costs",
+    "h": "Shipping costs",
+    "html": "<ul><li><strong>Orders over $50:</strong> free shipping.</li><li><strong>Every subscription order:</strong> free shipping.</li><li><strong>Other orders:</strong> the rate is shown at checkout before you pay.</li></ul>"
+   },
+   {
+    "id": "processing-time",
+    "h": "Processing time",
+    "html": "<p>We pack and ship orders within 1 to 2 business days. Business days are Monday to Friday, except holidays. Orders placed on weekends or holidays are processed the next business day.</p>"
+   },
+   {
+    "id": "delivery-times",
+    "h": "Delivery times",
+    "html": "<ul><li><strong>Processing:</strong> 1 to 2 business days.</li><li><strong>Delivery:</strong> usually 4 to 7 business days after your card is charged.</li><li><strong>Total:</strong> plan on about a week from order to doorstep.</li></ul><p>Carrier delays, weather, and busy seasons can add time.</p>"
+   },
+   {
+    "id": "room-temperature",
+    "h": "Room temperature shipping",
+    "html": "<p>All orders ship at room temperature, with no ice packs. The 9g line is best kept refrigerated after it arrives. The 6g line and MINIs are shelf-stable.</p>"
+   },
+   {
+    "id": "multiple-boxes",
+    "h": "Large orders and multiple boxes",
+    "html": "<p>One box fits two cases. Bigger orders may arrive in several boxes, sometimes on different days. Each box has its own tracking number.</p>"
+   },
+   {
+    "id": "tracking",
+    "h": "Tracking your order",
+    "html": "<p>When your order ships, we email you a tracking link. You can also look it up on the <a href='track-order.html'>track order page</a>.</p>"
+   },
+   {
+    "id": "lost-damaged",
+    "h": "Lost or damaged packages",
+    "html": "<p>Check the address you gave us first. If a package is late, lost, or arrives damaged or leaking, <a href='contact.html'>contact us</a> within 14 days. See our <a href='policy-refund.html'>refund policy</a> for what happens next.</p>"
+   }
+  ]
+ },
+ "subscription": {
+  "title": "Subscription policy",
+  "updated": "December 1, 2026",
+  "intro": "Subscribe and save on the sodas you love. Here is how billing, changes, and cancelling work.",
+  "summary": [
+   "Save 15% on every subscription order, with free shipping.",
+   "Choose delivery every 2, 4, 6, or 8 weeks.",
+   "Skip, swap flavors, change dates, or cancel anytime from your account.",
+   "No fees. Make changes before your next order is processed."
+  ],
+  "sections": [
+   {
+    "id": "what-you-get",
+    "h": "What you get",
+    "html": "<ul><li>15% off every order.</li><li>Free shipping on every order.</li><li>A schedule that fits you.</li><li>No commitment and no fees.</li></ul>"
+   },
+   {
+    "id": "delivery-schedule",
+    "h": "Choosing your schedule",
+    "html": "<p>Pick delivery every 2, 4, 6, or 8 weeks. You can change it later on your <a href='subscription.html'>subscription page</a>.</p>"
+   },
+   {
+    "id": "billing-timing",
+    "h": "When you are charged",
+    "html": "<ol><li>We email you a reminder 3 days before your charge.</li><li>We charge your payment method 3 days before your ship date.</li><li>Your order ships and you get a tracking link.</li></ol><p>Payments use the method on file: Shopify Payments, Shop Pay, PayPal, or Apple Pay.</p>"
+   },
+   {
+    "id": "manage-anytime",
+    "h": "Managing your subscription",
+    "html": "<p>From your <a href='account.html'>account page</a>, you can:</p><ul><li>Skip an order.</li><li>Swap flavors.</li><li>Change your delivery date.</li><li>Change how often you receive orders.</li><li>Cancel.</li></ul>"
+   },
+   {
+    "id": "cutoff",
+    "h": "Deadline for changes",
+    "html": "<p>Make changes before your next order is processed. Once the charge happens, that order is on its way and cannot be changed. Your changes will apply to the following order.</p>"
+   },
+   {
+    "id": "cancel",
+    "h": "Cancelling",
+    "html": "<p>Cancel any time from your account page. There is no cancellation fee and no minimum number of orders. If you cancel before the charge, you will not be billed for the next order.</p>"
+   },
+   {
+    "id": "pricing-changes",
+    "h": "Pricing and availability",
+    "html": "<p>Your 15% savings applies to the current price of each item. If a flavor sells out, we may swap in a similar one or skip that item and let you know by email.</p>"
+   },
+   {
+    "id": "refunds-help",
+    "h": "Refunds and help",
+    "html": "<p>Subscription orders follow our <a href='policy-refund.html'>refund policy</a>. Missed the deadline? <a href='contact.html'>Contact us</a> and we will do our best to help.</p>"
+   }
+  ]
+ },
+ "supply": {
+  "title": "Supply chain disclosure",
+  "updated": "December 1, 2026",
+  "intro": "How we check that the people who grow, make and pack our ingredients and cans are treated fairly, as asked by the California Transparency in Supply Chains Act.",
+  "summary": [],
+  "sections": [
+   {
+    "id": "overview",
+    "h": "Our commitment",
+    "html": "<p>fizzpop does not accept forced labor, child labor or human trafficking anywhere in our supply chain. We expect every supplier, co-packer and ingredient grower we work with to meet the same standard.</p>"
+   },
+   {
+    "id": "verification",
+    "h": "Verification",
+    "html": "<p>Before we work with a new supplier, we review how they source materials and hire workers. We repeat the review when we add a new ingredient or a new facility. We do this ourselves; we do not use an outside firm for this step yet.</p>"
+   },
+   {
+    "id": "audits",
+    "h": "Audits",
+    "html": "<p>Our co-packers and can suppliers go through food safety and social compliance audits. Some audits are announced and some are not. When an audit finds a problem, the supplier must send a fix plan and we follow up until it is closed.</p>"
+   },
+   {
+    "id": "certification",
+    "h": "Certification",
+    "html": "<p>Direct suppliers must confirm in writing that the materials they sell us follow the labor and trafficking laws of every country they do business in.</p>"
+   },
+   {
+    "id": "accountability",
+    "h": "Internal accountability",
+    "html": "<p>Our supplier code of conduct applies to our team and to every partner. If an employee or supplier breaks it, we may end the relationship. You can report a concern on our <a href=\"contact.html\">Contact page</a>, and you may stay anonymous.</p>"
+   },
+   {
+    "id": "training",
+    "h": "Training",
+    "html": "<p>Team members who buy ingredients, packaging or services are trained to spot the risks of forced labor and trafficking, and how to raise a concern.</p>"
+   }
+  ]
+ },
+ "accessibility": {
+  "title": "Accessibility",
+  "updated": "",
+  "summary": [],
+  "intro": "fizzpop should work for everyone. Here is what we do, where we are still learning, and how to reach us.",
+  "sections": [
+   {
+    "id": "goal",
+    "h": "Our goal",
+    "html": "<p>We want fizzpop to be easy to use for everyone, including people who use a screen reader, a keyboard, voice control or zoom. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 level AA across the site.</p>"
+   },
+   {
+    "id": "approach",
+    "h": "How we test",
+    "html": "<p>We use automated scans and manual testing with keyboards and screen readers. We check new pages and features before they go live, and we review the whole site every quarter.</p><p>Our checks look for issues like low color contrast, missing image descriptions, unlabeled form fields and anything that traps keyboard focus.</p>"
+   },
+   {
+    "id": "built-in",
+    "h": "What we build in",
+    "html": "<ul><li>A skip link on every page to jump past the menu.</li><li>Every link, menu and form works with a keyboard, with a visible focus ring.</li><li>Text and buttons meet AA contrast, and tap targets are at least 44px.</li><li>Every product and lifestyle photo has a text description.</li><li>Form fields have labels, and errors say what to fix in plain words.</li><li>Animations stay small and switch off when your device asks for less motion.</li></ul>"
+   },
+   {
+    "id": "menu",
+    "h": "Accessibility menu",
+    "html": "<p>Use the accessibility button at the side of every page to change text size, spacing, contrast and color, pause motion and highlight links. Your choices stay on this device.</p>"
+   },
+   {
+    "id": "limits",
+    "h": "Known limits",
+    "html": "<ul><li>Checkout is run by Shopify and follows its own accessibility standard.</li><li>Some partner tools, like reviews and chat, may not meet every standard yet. We push our partners to fix them.</li><li>Some older blog posts may have photos without full descriptions. We are adding them.</li></ul>"
+   },
+   {
+    "id": "feedback",
+    "h": "Tell us what is broken",
+    "html": "<p>If something is hard to use, tell us the page and what you were trying to do. We reply within two business days, and we can take your order by email while we fix it.</p><p>Write to <a href=\"mailto:access@fizzpop.example\">access@fizzpop.example</a> or use our <a href=\"contact.html\">Contact page</a>.</p>"
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact information",
+  "updated": "",
+  "summary": [],
+  "intro": "Who runs fizzpop and how to reach us about an order, a privacy question or a legal matter.",
+  "sections": [
+   {
+    "id": "company",
+    "h": "Company",
+    "html": "<p>fizzpop Beverage Co.<br>2140 Harbor Street, Suite 300<br>Oakland, CA 94607<br>United States</p>"
+   },
+   {
+    "id": "reach",
+    "h": "How to reach us",
+    "html": "<ul><li>Email: <a href=\"mailto:hello@fizzpop.example\">hello@fizzpop.example</a></li><li>Phone: (510) 555-0142, Monday to Friday, 9am to 5pm PT</li><li>Live chat: on every page, same hours</li></ul>"
+   },
+   {
+    "id": "orders",
+    "h": "Orders and subscriptions",
+    "html": "<p>For help with a delivery, a refund or your subscription, use our <a href=\"contact.html\">Contact page</a> and include your order number. You can also <a href=\"track-order.html\">track an order</a> or <a href=\"account-subscriptions.html\">manage your subscriptions</a> yourself.</p>"
+   },
+   {
+    "id": "legal",
+    "h": "Privacy and legal",
+    "html": "<p>Privacy requests: <a href=\"privacy-request.html\">privacy request form</a> or <a href=\"mailto:privacy@fizzpop.example\">privacy@fizzpop.example</a>.<br>Legal notices and service of process: send by mail to the address above, attention Legal Department.</p>"
+   },
+   {
+    "id": "registration",
+    "h": "Business registration",
+    "html": "<ul><li>Registered in the State of California</li><li>Business entity number: 202612345678</li><li>Sales tax permit: 123-456789</li></ul>"
+   }
+  ]
+ },
+ "legal": {
+  "title": "Legal notice",
+  "updated": "",
+  "summary": [],
+  "intro": "The company behind this store, who is responsible for its content, and how intellectual property on this site may be used.",
+  "sections": [
+   {
+    "id": "operator",
+    "h": "Site operator",
+    "html": "<p>This online store is operated by fizzpop Beverage Co., 2140 Harbor Street, Suite 300, Oakland, CA 94607, United States.</p>"
+   },
+   {
+    "id": "represented",
+    "h": "Represented by",
+    "html": "<p>Jordan Avery, Chief Executive Officer.</p>"
+   },
+   {
+    "id": "contact",
+    "h": "Contact",
+    "html": "<p>Email <a href=\"mailto:legal@fizzpop.example\">legal@fizzpop.example</a> or call (510) 555-0142. See all ways to reach us on our <a href=\"policy-contact.html\">contact information</a> page.</p>"
+   },
+   {
+    "id": "content",
+    "h": "Responsibility for content",
+    "html": "<p>We check the content of this site with care, but we cannot guarantee that every detail is complete and current. Nutrition and ingredient details on the can always take priority over the site.</p>"
+   },
+   {
+    "id": "links",
+    "h": "Links to other sites",
+    "html": "<p>We link to retailers and partner sites we trust. We do not control their content and are not responsible for it. If you find a broken or harmful link, please tell us.</p>"
+   },
+   {
+    "id": "ip",
+    "h": "Copyright and trademarks",
+    "html": "<p>The fizzpop name, logo, can designs, photos and copy on this site belong to fizzpop Beverage Co. Please do not reuse them without written permission. Press can find approved assets on our <a href=\"press.html\">Press page</a>.</p>"
+   },
+   {
+    "id": "disputes",
+    "h": "Online dispute resolution",
+    "html": "<p>We are not required and not willing to take part in dispute resolution before a consumer arbitration board. If you have a complaint, contact us first. We solve most problems within two business days.</p>"
+   }
+  ]
+ }
+}

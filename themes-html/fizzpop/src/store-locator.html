@@ -1,0 +1,187 @@
+---
+title: Find a Store | Where to Buy fizzpop Soda
+description: Search by city or zip to find fizzpop prebiotic soda near you, or skip the trip and order online with free shipping on subscriptions and $50+.
+canonical: store-locator.html
+og_image: img/banner-store-locator-d.webp
+og_alt: Bright fizzpop scene with real cans and playful color
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Store locator", "item": "{{base}}/store-locator.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/locator.css">
+<section class="blko-banner" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-store-locator-m.webp}}">
+    <img src="{{asset:img/banner-store-locator-d.webp}}" alt="Bright fizzpop scene with real cans and playful color" width="2880" height="800" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Store locator</li></ol></nav>
+    <h1 id="ph-title">Find fizz near you.</h1>
+    <p class="blko-banner__lead">Search by city or zip. Prefer the couch? We ship to your door.</p>
+  </div>
+</section>
+
+<section class="blko-section blko-locator-full" aria-labelledby="loc-title" data-loc data-loc-map id="app-store-locator" data-blko-app="store-locator">
+  <!-- Blocko block: store-locator, data: /apps/blocko/stores in Liquid -->
+  <div class="blko-container">
+    <h2 id="loc-title" class="blko-sr">Search stores</h2>
+    <div class="blko-locator">
+      <div class="blko-locator__side">
+        <p class="blko-locator__title" aria-hidden="true">Find a store</p>
+        <form class="blko-inline-form" role="search" aria-label="Store search" onsubmit="return false">
+          <label class="blko-sr" for="loc-q">City, store name or zip code</label>
+          <input class="blko-input" id="loc-q" type="search" placeholder="City or zip code" autocomplete="postal-code">
+          <button class="blko-btn" type="submit" data-track="cta-locator-search">Search</button>
+        </form>
+        <div class="blko-locator__bar">
+          <p class="blko-ps-note"><span data-loc-count aria-live="polite">10 stores found</span></p>
+          <button class="blko-locator__geo" type="button" data-loc-geo data-track="cta-locator-geo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.5 2.5 2.5 7.5z"/></svg>Use my location</button>
+        </div>
+        <p class="blko-locator__msg" data-loc-msg role="status" hidden></p>
+        <ul class="blko-locator__list" data-blko-mock data-loc-list></ul>
+        <p class="blko-alert blko-alert--err" data-loc-empty hidden role="alert">No stores match that search. Try another city or zip, or order online below.</p>
+      </div>
+      <div class="blko-locator__map" data-loc-map-el role="region" aria-label="Store map"></div>
+    </div>
+    <script type="application/json" data-loc-data>
+[
+  {
+    "id": "s1",
+    "name": "Corner Market",
+    "type": "Corner store",
+    "street": "412 Pine St",
+    "city": "Seattle",
+    "state": "WA",
+    "zip": "98101",
+    "lat": 47.6062,
+    "lng": -122.3321,
+    "hours": "Open today 7am–10pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s2",
+    "name": "Fresh Grocer",
+    "type": "Grocery",
+    "street": "88 SW Morrison St",
+    "city": "Portland",
+    "state": "OR",
+    "zip": "97204",
+    "lat": 45.5152,
+    "lng": -122.6784,
+    "hours": "Open today 8am–9pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s3",
+    "name": "Natural Foods Co-op",
+    "type": "Natural foods",
+    "street": "1010 Valencia St",
+    "city": "San Francisco",
+    "state": "CA",
+    "zip": "94103",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "hours": "Open today 8am–10pm",
+    "lines": "6g only"
+  },
+  {
+    "id": "s4",
+    "name": "Sunset Grocery",
+    "type": "Grocery",
+    "street": "250 N Broadway",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90012",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "hours": "Open today 7am–11pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s5",
+    "name": "Mile High Natural Market",
+    "type": "Natural foods",
+    "street": "1600 Larimer St",
+    "city": "Denver",
+    "state": "CO",
+    "zip": "80202",
+    "lat": 39.7392,
+    "lng": -104.9903,
+    "hours": "Open today 8am–9pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s6",
+    "name": "Lone Star Grocer",
+    "type": "Grocery",
+    "street": "501 Congress Ave",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "hours": "Open today 7am–10pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s7",
+    "name": "Loop Corner Shop",
+    "type": "Convenience",
+    "street": "120 N State St",
+    "city": "Chicago",
+    "state": "IL",
+    "zip": "60601",
+    "lat": 41.8781,
+    "lng": -87.6298,
+    "hours": "Open today 6am–11pm",
+    "lines": "6g only"
+  },
+  {
+    "id": "s8",
+    "name": "Peachtree Fresh Market",
+    "type": "Grocery",
+    "street": "75 Peachtree St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "lat": 33.749,
+    "lng": -84.388,
+    "hours": "Open today 7am–10pm",
+    "lines": "9g + 6g"
+  },
+  {
+    "id": "s9",
+    "name": "Brownstone Bodega",
+    "type": "Corner store",
+    "street": "38 Court St",
+    "city": "Brooklyn",
+    "state": "NY",
+    "zip": "11201",
+    "lat": 40.6782,
+    "lng": -73.9442,
+    "hours": "Open today 6am–midnight",
+    "lines": "6g only"
+  },
+  {
+    "id": "s10",
+    "name": "Harbor Natural Foods",
+    "type": "Natural foods",
+    "street": "60 School St",
+    "city": "Boston",
+    "state": "MA",
+    "zip": "02108",
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "hours": "Open today 8am–9pm",
+    "lines": "9g + 6g"
+  }
+]
+    </script>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>
+<script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="../assets/locator.js" defer></script>

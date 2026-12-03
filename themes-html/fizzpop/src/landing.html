@@ -1,0 +1,71 @@
+---
+title: Variety Packs | 12 Cans, 4 Flavors | fizzpop
+description: Meet your new favorite with a 12-can variety pack of prebiotic soda: four flavors, three cans each, 5g of sugar or less per can, from $35.99.
+canonical: landing.html
+og_image: img/banner-landing-d.webp
+og_alt: Favorites variety pack on a light blue background
+jsonld:
+  [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I pick the flavors?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each variety pack comes with a set mix, so there is nothing to decide. Want full control? Use the box builder."}}, {"@type": "Question", "name": "How many cans are in a pack?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve cans per variety pack."}}, {"@type": "Question", "name": "Do cans need a fridge?", "acceptedAnswer": {"@type": "Answer", "text": "No. They ship at room temperature. Chill before sipping."}}, {"@type": "Question", "name": "Is shipping free?", "acceptedAnswer": {"@type": "Answer", "text": "On orders of $50 and up, and on every subscription, in the contiguous U.S."}}]},{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Variety packs", "item": "{{base}}/landing.html"}]}]
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-banner" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-landing-m.webp}}">
+    <img src="{{asset:img/banner-landing-d.webp}}" alt="Favorites variety pack on a light blue background" width="1800" height="500" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Variety packs</li></ol></nav>
+    <h1 id="ph-title">Can't pick? Taste the whole lineup.</h1>
+    <p class="blko-banner__lead">Twelve cans, four flavors, three of each. Prebiotic soda with 5g of sugar or less per can and zero decisions.</p>
+    <div class="blko-cta-row"><a class="blko-btn blko-btn--light" href="#packs" data-track="cta-landing-hero">Choose a pack</a><span class="blko-cta-price">{{price:favorites-variety-pack}} <small class="blko-cta-note">12 cans</small></span></div>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="ben-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="ben-title">Why packs win</h2></div>
+    <ul class="blko-stats">
+      <li><svg class="blko-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v2l1 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7l1-2zM7 9h10"/></svg><strong>4</strong><span>flavors per pack, 3 cans each</span></li>
+      <li><svg class="blko-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg><strong>12</strong><span>cans in every pack</span></li>
+      <li><svg class="blko-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6zM12 9v6M9.5 12.5L12 15l2.5-2.5"/></svg><strong>5g</strong><span>of sugar or less per can</span></li>
+      <li><svg class="blko-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><strong>15%</strong><span>off when you subscribe</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" id="packs" aria-labelledby="packs-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="packs-title">Pick a pack</h2><p>Same price, different moods.</p></div>
+    <div class="blko-grid blko-grid--3">
+      {{cards:favorites-variety-pack,fruity-fun-variety-pack,classic-soda-variety-pack}}
+    </div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="bundle-builder.html" data-track="cta-landing-build">Build your own box</a></div>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="faq-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="faq-title">Pack questions</h2></div>
+    <div class="blko-acc">
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="lf-1" id="lf-1-btn">Do I pick the flavors?</button></h3>
+    <div class="blko-acc__panel" id="lf-1" role="region" aria-labelledby="lf-1-btn" hidden><p>No. Each variety pack comes with a set mix, so there is nothing to decide. Want full control? Use the box builder.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="lf-2" id="lf-2-btn">How many cans are in a pack?</button></h3>
+    <div class="blko-acc__panel" id="lf-2" role="region" aria-labelledby="lf-2-btn" hidden><p>Twelve cans per variety pack.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="lf-3" id="lf-3-btn">Do cans need a fridge?</button></h3>
+    <div class="blko-acc__panel" id="lf-3" role="region" aria-labelledby="lf-3-btn" hidden><p>No. They ship at room temperature. Chill before sipping.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="lf-4" id="lf-4-btn">Is shipping free?</button></h3>
+    <div class="blko-acc__panel" id="lf-4" role="region" aria-labelledby="lf-4-btn" hidden><p>On orders of $50 and up, and on every subscription, in the contiguous U.S.</p></div>
+  </div>
+</div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>

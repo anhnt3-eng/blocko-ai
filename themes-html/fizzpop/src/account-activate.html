@@ -1,0 +1,45 @@
+---
+title: Activate your account | fizzpop soda
+description: Choose a password to activate your fizzpop account and unlock faster checkout, order tracking and subscription controls in one place.
+canonical: account-activate.html
+newsletter: false
+---
+<link rel="stylesheet" href="../assets/extra-account.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Activate account</li></ol></nav>
+    <h1 id="ph-title">Activate your account</h1>
+    <p>Pick a password and you are in.</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-auth blko-auth--solo">
+      <div class="blko-card">
+        <h2>Set your password</h2>
+        <div>
+          <form data-blko-form novalidate aria-label="Activate account">
+            <div class="blko-field">
+  <label for="act-password">Password</label>
+  <input class="blko-input" id="act-password" name="act-password" type="password" autocomplete="new-password" required aria-describedby="act-password-hint">
+  <p class="blko-field__hint" id="act-password-hint">Use at least 8 characters.</p><p class="blko-field__err" id="act-password-err" hidden>Choose a password.</p>
+</div>
+
+            <div class="blko-field">
+  <label for="act-confirm">Confirm password</label>
+  <input class="blko-input" id="act-confirm" name="act-confirm" type="password" autocomplete="new-password" required>
+  <p class="blko-field__err" id="act-confirm-err" hidden>Type the same password again.</p>
+</div>
+
+            <button class="blko-btn blko-btn--block" type="submit" data-track="cta-activate-submit">Activate account</button>
+          </form>
+          <p class="blko-alert blko-alert--ok" role="status" data-blko-ok hidden>Account activated. You can log in now.</p>
+<p class="blko-alert blko-alert--err" role="alert" data-blko-err hidden>We could not send that. Check your connection and try again.</p>
+
+        </div>
+        <p class="blko-auth__links"><a class="blko-link" href="account-login.html">Go to log in</a><a class="blko-link" href="contact.html">Need help?</a></p>
+      </div>
+    </div>
+  </div>
+</section>

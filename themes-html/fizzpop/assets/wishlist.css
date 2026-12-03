@@ -1,0 +1,37 @@
+/* Wishlist. Missing color-primary and color-on-primary roles use text and surface. */
+.blko-wishlist-heart{align-items:center;background:var(--color-surface);border:1px solid var(--color-line);color:var(--color-text);display:inline-flex;justify-content:center;min-height:44px;min-width:44px;padding:var(--space-2)}.blko-wishlist-heart svg{fill:none;height:20px;stroke:currentColor;stroke-width:2;width:20px}.blko-wishlist-heart[aria-pressed="true"]{background:var(--color-text);color:var(--color-surface)}.blko-wishlist-heart[aria-pressed="true"] svg{fill:currentColor}.blko-wishlist-heart:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}.blko-wishlist-grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--space-6)}.blko-wishlist-card{border:1px solid var(--color-line);display:flex;flex-direction:column;padding:var(--space-4)}.blko-wishlist-card img{height:200px;object-fit:contain;width:100%}.blko-wishlist-card h2{font-size:1.1rem;margin:var(--space-3) 0 var(--space-1)}.blko-wishlist-card p{color:var(--color-text-soft);margin:0 0 var(--space-3)}.blko-wishlist-card__actions{display:flex;gap:var(--space-2);margin-top:auto}.blko-wishlist-card__actions button{min-height:44px}.blko-wishlist-remove{background:var(--color-surface);border:1px solid var(--color-text);color:var(--color-text);font:inherit;padding:var(--space-2) var(--space-3)}.blko-wishlist-state{border:1px solid var(--color-line);margin-top:var(--space-6);padding:var(--space-6)}.blko-wishlist-state[data-blko-state]{display:none}.blko-wishlist-state.is-active{display:block}.blko-wishlist-share{color:var(--color-text);text-decoration:underline}@media (max-width:800px){.blko-wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:440px){.blko-wishlist-grid{grid-template-columns:1fr}}
+
+/* fix: heart overlays the card image (top-right), not a strip under the card */
+.blko-pcard{position:relative}
+.blko-pcard>.blko-wishlist-heart{position:absolute;top:var(--space-3);right:var(--space-3);z-index:2;width:40px;height:40px;margin:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--color-surface);box-shadow:var(--shadow-1)}
+.blko-pcard>.blko-wishlist-heart svg{width:20px;height:20px}
+/* fix: saved = filled heart in the brand color on the same white circle; state panel uses the card language */
+.blko-wishlist-heart{border-radius:50%;border:0;box-shadow:var(--shadow-1)}
+.blko-wishlist-heart[aria-pressed="true"]{background:var(--color-surface);color:var(--color-primary)}
+.blko-wishlist-state{border:0;border-radius:var(--radius-l);background:var(--color-surface);box-shadow:var(--shadow-1)}
+/* Remove on saved cards + recommendations (user 2026-12-03 "sao không có remove", "có thêm gợi ý") */
+.blko-pcard__remove{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:var(--space-2);padding:4px var(--space-2);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-text-soft);font:700 var(--text-xs) var(--font-body);cursor:pointer}
+.blko-pcard__remove svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.blko-pcard__remove:hover{color:var(--color-sale);background:var(--color-surface-alt)}
+.blko-pcard__remove:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+.blko-wishlist-recs{margin-top:var(--space-7);padding-top:var(--space-6);border-top:1px solid var(--color-line)}
+.blko-wishlist-recs h2{margin:0 0 var(--space-1)}
+.blko-wishlist-recs>p{margin:0 0 var(--space-5);color:var(--color-text-soft)}
+/* no panel background (user 2026-12-03 "không có nền cũng được") + nicer empty header */
+.blko-wishlist-state{background:none;box-shadow:none;border-radius:0;padding:0}
+.blko-wishlist-empty{display:grid;justify-items:center;gap:var(--space-3);max-width:560px;margin:0 auto;text-align:center}
+.blko-wishlist-empty h2{margin:0;font-size:var(--text-2xl)}
+.blko-wishlist-empty p{margin:0;color:var(--color-text-soft)}
+.blko-wishlist-empty .blko-btn{margin-top:var(--space-2)}
+.blko-wishlist-empty__ico{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--color-surface);box-shadow:var(--shadow-1);color:var(--color-primary)}
+.blko-wishlist-empty__ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.blko-wishlist-state .blko-wishlist-recs h2{font-size:var(--text-xl)}
+
+/* member toolbar instead of a second heading (user 2026-12-03 "lặp 2 cái tiêu đề rất khó chịu") */
+.blko-wishlist-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-5)}
+.blko-wishlist-bar p{margin:0;color:var(--color-text-soft);font-weight:700}
+.blko-wishlist-bar strong{color:var(--color-text)}
+.blko-wishlist-bar [data-wishlist-count][hidden]{display:inline}
+.blko-wishlist-share{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--space-4);border:2px solid var(--color-line);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text);font-weight:700;text-decoration:none}
+.blko-wishlist-share:hover{border-color:var(--color-primary)}
+.blko-wishlist-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

@@ -1,0 +1,114 @@
+---
+title: Manage your subscriptions | fizzpop prebiotic soda
+description: Skip, pause, swap flavors, change delivery dates or cancel your fizzpop subscription in a few taps. No fees and no phone calls.
+canonical: account-subscriptions.html
+newsletter: false
+---
+<link rel="stylesheet" href="../assets/extra-account.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<link rel="stylesheet" href="../assets/subs-manage.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="account.html">Account</a></li><li aria-current="page">Subscriptions</li></ol></nav>
+    <h1 id="ph-title">Your subscriptions</h1>
+    <p>Skip, pause, swap or cancel any time. Changes made before the charge date apply to your next box.</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-acct">
+      <nav aria-label="Account">
+        <ul class="blko-acct__nav">
+          <li><a href="account.html">Orders</a></li><li><a href="account-subscriptions.html" aria-current="page">Subscriptions</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="account-addresses.html">Addresses</a></li><li><a href="account-login.html">Log out</a></li>
+        </ul>
+      </nav>
+      <!-- Blocko block: subscribe-manage, data: /apps/blocko/subscriptions in Liquid. Sample data below. -->
+      <div class="blko-acct__main blko-msubs" data-blko-mock>
+        <ul class="blko-msubs__sum">
+          <li><strong>2</strong><span>Active plans</span></li>
+          <li><strong>Dec 18</strong><span>Next box</span></li>
+          <li><strong>$10.80</strong><span>Saved per cycle</span></li>
+        </ul>
+        <article class="blko-msub" data-msub data-every="4" data-next="2026-12-18" aria-labelledby="S-2041-t">
+          <div class="blko-msub__top">
+            <div class="blko-msub__pic" data-flavor="berry"><img src="{{asset:img/can-strawberry-vanilla.webp}}" alt="Strawberry Vanilla can" width="560" height="736" loading="lazy"></div>
+            <div class="blko-msub__info">
+              <p class="blko-msub__status" data-msub-status>Active</p>
+              <h2 id="S-2041-t" data-msub-name>Strawberry Vanilla</h2>
+              <p class="blko-msub__meta"><span data-msub-pack>12-pack, 9g fiber</span> &middot; <span data-msub-every>every 4 weeks</span> &middot; <strong>$30.59</strong> <s>$35.99</s></p>
+              <p class="blko-msub__next" aria-live="polite"><span data-msub-msg>Next box ships</span> <strong data-msub-date>Dec 18, 2026</strong>. Card charged <span data-msub-charge>Dec 15</span>.</p>
+            </div>
+            <div class="blko-msub__quick">
+              <button class="blko-btn blko-btn--sm" type="button" data-msub-skip data-track="cta-msub-skip">Skip next box</button>
+              <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-msub-pause data-track="cta-msub-pause">Pause</button>
+            </div>
+          </div>
+          <details class="blko-msub__edit">
+            <summary>Change flavor, frequency or date</summary>
+            <form class="blko-msub__form" data-msub-form>
+              <div class="blko-field"><label for="S-2041-fl">Flavor</label><select class="blko-select" id="S-2041-fl" data-msub-flavor><option value="pomegranate-sparkle">Pomegranate Sparkle</option><option value="orange-cream">Orange Cream</option><option value="crisp-apple">Crisp Apple</option><option value="classic-grape">Classic Grape</option><option value="strawberry-vanilla" selected>Strawberry Vanilla</option><option value="vintage-cola">Vintage Cola</option><option value="ginger-ale">Ginger Ale</option><option value="cream-soda">Cream Soda</option><option value="classic-root-beer">Classic Root Beer</option><option value="citrus-rush">Citrus Rush</option><option value="lemon-lime">Lemon Lime</option><option value="cherry-cola">Cherry Cola</option><option value="raspberry-sherbet">Raspberry Sherbet</option><option value="blackberry-vanilla">Blackberry Vanilla</option><option value="shirley-temple">Shirley Temple</option><option value="peaches-and-cream">Peaches &amp; Cream</option><option value="watermelon-lime">Watermelon Lime</option><option value="banana-cream">Banana Cream</option><option value="orange-squeeze">Orange Squeeze</option><option value="doctor-goodwin">Doctor Goodwin</option><option value="tropical-punch">Tropical Punch</option><option value="cherry-vanilla">Cherry Vanilla</option><option value="ginger-lemon">Ginger Lemon</option></select></div>
+              <div class="blko-field"><label for="S-2041-fq">Delivery</label><select class="blko-select" id="S-2041-fq" data-msub-freq><option value="2">Every 2 weeks</option><option value="4" selected>Every 4 weeks</option><option value="6">Every 6 weeks</option><option value="8">Every 8 weeks</option></select></div>
+              <div class="blko-field"><label for="S-2041-dt">Next ship date</label><input class="blko-input" id="S-2041-dt" type="date" value="2026-12-18" data-msub-dt></div>
+              <button class="blko-btn" type="submit" data-track="cta-msub-save">Save changes</button>
+            </form>
+          </details>
+          <div class="blko-msub__foot">
+            <button class="blko-msub__cancel" type="button" data-msub-cancel aria-expanded="false" aria-controls="S-2041-cx">Cancel subscription</button>
+          </div>
+          <div class="blko-msub__confirm" id="S-2041-cx" data-msub-confirm hidden>
+            <p><strong>Before you go:</strong> you can skip or pause instead and keep your 15% price.</p>
+            <fieldset class="blko-msub__why"><legend>Why are you cancelling? (optional)</legend>
+              <label><input type="radio" name="S-2041-why"> Too many cans</label>
+              <label><input type="radio" name="S-2041-why"> Too expensive</label>
+              <label><input type="radio" name="S-2041-why"> Did not love the flavor</label>
+              <label><input type="radio" name="S-2041-why"> Something else</label>
+            </fieldset>
+            <div class="blko-cta-row"><button class="blko-btn" type="button" data-msub-keep>Keep my subscription</button><button class="blko-btn blko-btn--ghost" type="button" data-msub-do-cancel>Cancel it</button></div>
+          </div>
+        </article>
+        <article class="blko-msub" data-msub data-every="6" data-next="2027-01-05" aria-labelledby="S-2057-t">
+          <div class="blko-msub__top">
+            <div class="blko-msub__pic" data-flavor="grape"><img src="{{asset:img/can-classic-grape.webp}}" alt="Classic Grape can" width="560" height="736" loading="lazy"></div>
+            <div class="blko-msub__info">
+              <p class="blko-msub__status" data-msub-status>Active</p>
+              <h2 id="S-2057-t" data-msub-name>Classic Grape</h2>
+              <p class="blko-msub__meta"><span data-msub-pack>12-pack, 6g fiber</span> &middot; <span data-msub-every>every 6 weeks</span> &middot; <strong>$30.59</strong> <s>$35.99</s></p>
+              <p class="blko-msub__next" aria-live="polite"><span data-msub-msg>Next box ships</span> <strong data-msub-date>Jan 5, 2027</strong>. Card charged <span data-msub-charge>Jan 2</span>.</p>
+            </div>
+            <div class="blko-msub__quick">
+              <button class="blko-btn blko-btn--sm" type="button" data-msub-skip data-track="cta-msub-skip">Skip next box</button>
+              <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-msub-pause data-track="cta-msub-pause">Pause</button>
+            </div>
+          </div>
+          <details class="blko-msub__edit">
+            <summary>Change flavor, frequency or date</summary>
+            <form class="blko-msub__form" data-msub-form>
+              <div class="blko-field"><label for="S-2057-fl">Flavor</label><select class="blko-select" id="S-2057-fl" data-msub-flavor><option value="pomegranate-sparkle">Pomegranate Sparkle</option><option value="orange-cream">Orange Cream</option><option value="crisp-apple">Crisp Apple</option><option value="classic-grape" selected>Classic Grape</option><option value="strawberry-vanilla">Strawberry Vanilla</option><option value="vintage-cola">Vintage Cola</option><option value="ginger-ale">Ginger Ale</option><option value="cream-soda">Cream Soda</option><option value="classic-root-beer">Classic Root Beer</option><option value="citrus-rush">Citrus Rush</option><option value="lemon-lime">Lemon Lime</option><option value="cherry-cola">Cherry Cola</option><option value="raspberry-sherbet">Raspberry Sherbet</option><option value="blackberry-vanilla">Blackberry Vanilla</option><option value="shirley-temple">Shirley Temple</option><option value="peaches-and-cream">Peaches &amp; Cream</option><option value="watermelon-lime">Watermelon Lime</option><option value="banana-cream">Banana Cream</option><option value="orange-squeeze">Orange Squeeze</option><option value="doctor-goodwin">Doctor Goodwin</option><option value="tropical-punch">Tropical Punch</option><option value="cherry-vanilla">Cherry Vanilla</option><option value="ginger-lemon">Ginger Lemon</option></select></div>
+              <div class="blko-field"><label for="S-2057-fq">Delivery</label><select class="blko-select" id="S-2057-fq" data-msub-freq><option value="2">Every 2 weeks</option><option value="4">Every 4 weeks</option><option value="6" selected>Every 6 weeks</option><option value="8">Every 8 weeks</option></select></div>
+              <div class="blko-field"><label for="S-2057-dt">Next ship date</label><input class="blko-input" id="S-2057-dt" type="date" value="2027-01-05" data-msub-dt></div>
+              <button class="blko-btn" type="submit" data-track="cta-msub-save">Save changes</button>
+            </form>
+          </details>
+          <div class="blko-msub__foot">
+            <button class="blko-msub__cancel" type="button" data-msub-cancel aria-expanded="false" aria-controls="S-2057-cx">Cancel subscription</button>
+          </div>
+          <div class="blko-msub__confirm" id="S-2057-cx" data-msub-confirm hidden>
+            <p><strong>Before you go:</strong> you can skip or pause instead and keep your 15% price.</p>
+            <fieldset class="blko-msub__why"><legend>Why are you cancelling? (optional)</legend>
+              <label><input type="radio" name="S-2057-why"> Too many cans</label>
+              <label><input type="radio" name="S-2057-why"> Too expensive</label>
+              <label><input type="radio" name="S-2057-why"> Did not love the flavor</label>
+              <label><input type="radio" name="S-2057-why"> Something else</label>
+            </fieldset>
+            <div class="blko-cta-row"><button class="blko-btn" type="button" data-msub-keep>Keep my subscription</button><button class="blko-btn blko-btn--ghost" type="button" data-msub-do-cancel>Cancel it</button></div>
+          </div>
+        </article>
+        <aside class="blko-msubs__help">
+          <div><h2>Need a hand?</h2><p>We can change anything for you. Read how billing works in our <a href="policy-subscription.html">subscription policy</a>.</p></div>
+          <a class="blko-btn blko-btn--ghost" href="contact.html" data-track="cta-msub-contact">Contact us</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../assets/subs-manage.js" defer></script>

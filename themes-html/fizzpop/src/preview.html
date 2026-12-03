@@ -1,0 +1,500 @@
+---
+title: fizzpop preview board | All pages
+description: Internal preview board for the fizzpop theme. Live thumbnails of every page, grouped by type, with a desktop and mobile toggle and an open link.
+canonical: preview.html
+newsletter: false
+---
+<style>
+.blko-pv__bar{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin-bottom:var(--space-5)}
+.blko-pv__scroll{position:relative;overflow-x:auto}
+.blko-pv{width:100%;border-collapse:collapse;background:var(--color-surface);border-radius:var(--radius-m)}
+.blko-pv th,.blko-pv td{padding:var(--space-3) var(--space-4);text-align:left;border-bottom:1px solid var(--color-line);vertical-align:middle}
+.blko-pv thead th{background:var(--color-surface-alt);font-family:var(--font-display)}
+.blko-pv__group th{background:var(--flavor-grape);font-family:var(--font-display);font-size:var(--text-l)}
+.blko-pv__thumb{position:relative;width:320px;height:200px;overflow:hidden;background:var(--color-surface-alt);border:2px solid var(--color-line);border-radius:var(--radius-s)}
+.blko-pv__thumb iframe{position:absolute;top:0;left:0;border:0;pointer-events:none;background:var(--color-surface);transform-origin:0 0;width:1440px;height:900px;transform:scale(.2222)}
+[data-view=mobile] .blko-pv__thumb iframe{width:390px;height:844px;transform:scale(.2370);left:114px}
+.blko-pv__toggle{display:inline-flex;border:2px solid var(--color-line);border-radius:var(--radius-pill);overflow:hidden}
+.blko-pv__toggle button{min-height:var(--tap);min-width:var(--tap);padding:0 var(--space-4);border:0;background:var(--color-surface);font:700 var(--text-s) var(--font-body);color:var(--color-text);cursor:pointer}
+.blko-pv__toggle button[aria-pressed=true]{background:var(--color-primary);color:var(--color-on-brand)}
+.blko-pv__toggle button:focus-visible{outline:3px solid var(--color-focus);outline-offset:-3px}
+.blko-pv__chip{display:inline-block;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--color-success-soft);color:var(--color-success);font-weight:700;font-size:var(--text-s)}
+.blko-pv code{font-size:var(--text-s)}
+.blko-pv__type>*+*{margin-top:var(--space-3)}
+.blko-pv__type dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--space-2) var(--space-5);align-items:baseline}
+.blko-pv__type dt{font-size:var(--text-s);color:var(--color-text-soft)}
+.blko-pv__type dd{margin:0}
+.blko-pv__h1{font:700 var(--text-3xl)/var(--leading-tight) var(--font-display)}
+</style>
+<section class="blko-page-head">
+  <div class="blko-container">
+    <p class="blko-eyebrow">Internal</p>
+    <h1>Preview board</h1>
+    <p>49 pages, live. Thumbnails are the real pages, scaled down. See also <a href="pages.html" style="color:var(--color-on-dark);text-decoration:underline">the page list</a>.</p>
+  </div>
+</section>
+<section class="blko-section" aria-labelledby="pv-title">
+  <div class="blko-container">
+    <h2 id="pv-title" class="blko-sr">Pages by group</h2>
+    <div class="blko-pv__bar">
+      <div class="blko-pv__toggle" role="group" aria-label="Viewport for all rows"><button type="button" data-pv-all="desktop" aria-pressed="true">All desktop (1440)</button><button type="button" data-pv-all="mobile" aria-pressed="false">All mobile (390)</button></div>
+    </div>
+    <div class="blko-pv__scroll">
+      <table class="blko-pv">
+        <caption class="blko-sr">Every page of the theme with a live thumbnail</caption>
+        <thead><tr><th scope="col">Thumbnail</th><th scope="col">Page</th><th scope="col">Viewport</th><th scope="col">Open</th><th scope="col">Status</th></tr></thead>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">A. Shopify system</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="index.html" title="Preview of Home" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Home</strong><br><code>index.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Home"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="index.html" target="_blank" rel="noopener" data-track="link-preview-open-index">Open<span class="blko-sr"> Home in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="collection.html" title="Preview of Collection" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Collection</strong><br><code>collection.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Collection"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="collection.html" target="_blank" rel="noopener" data-track="link-preview-open-collection">Open<span class="blko-sr"> Collection in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="list-collections.html" title="Preview of All collections" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>All collections</strong><br><code>list-collections.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for All collections"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="list-collections.html" target="_blank" rel="noopener" data-track="link-preview-open-list-collections">Open<span class="blko-sr"> All collections in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="product.html" title="Preview of Product" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Product</strong><br><code>product.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Product"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="product.html" target="_blank" rel="noopener" data-track="link-preview-open-product">Open<span class="blko-sr"> Product in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="cart.html" title="Preview of Cart" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Cart</strong><br><code>cart.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Cart"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="cart.html" target="_blank" rel="noopener" data-track="link-preview-open-cart">Open<span class="blko-sr"> Cart in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="search.html" title="Preview of Search" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Search</strong><br><code>search.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Search"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="search.html" target="_blank" rel="noopener" data-track="link-preview-open-search">Open<span class="blko-sr"> Search in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="blog.html" title="Preview of Blog" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Blog</strong><br><code>blog.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Blog"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="blog.html" target="_blank" rel="noopener" data-track="link-preview-open-blog">Open<span class="blko-sr"> Blog in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="article.html" title="Preview of Article" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Article</strong><br><code>article.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Article"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="article.html" target="_blank" rel="noopener" data-track="link-preview-open-article">Open<span class="blko-sr"> Article in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="page.html" title="Preview of Generic page" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Generic page</strong><br><code>page.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Generic page"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="page.html" target="_blank" rel="noopener" data-track="link-preview-open-page">Open<span class="blko-sr"> Generic page in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="404.html" title="Preview of Not found (404)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Not found (404)</strong><br><code>404.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Not found (404)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="404.html" target="_blank" rel="noopener" data-track="link-preview-open-404">Open<span class="blko-sr"> Not found (404) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="password.html" title="Preview of Password" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Password</strong><br><code>password.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Password"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="password.html" target="_blank" rel="noopener" data-track="link-preview-open-password">Open<span class="blko-sr"> Password in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="gift-card.html" title="Preview of Gift card" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Gift card</strong><br><code>gift-card.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Gift card"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="gift-card.html" target="_blank" rel="noopener" data-track="link-preview-open-gift-card">Open<span class="blko-sr"> Gift card in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">A2. Account</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-login.html" title="Preview of Login" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Login</strong><br><code>account-login.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Login"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-login.html" target="_blank" rel="noopener" data-track="link-preview-open-account-login">Open<span class="blko-sr"> Login in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-register.html" title="Preview of Register" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Register</strong><br><code>account-register.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Register"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-register.html" target="_blank" rel="noopener" data-track="link-preview-open-account-register">Open<span class="blko-sr"> Register in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account.html" title="Preview of Account (orders)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Account (orders)</strong><br><code>account.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Account (orders)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account.html" target="_blank" rel="noopener" data-track="link-preview-open-account">Open<span class="blko-sr"> Account (orders) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-order.html" title="Preview of Order detail" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Order detail</strong><br><code>account-order.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Order detail"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-order.html" target="_blank" rel="noopener" data-track="link-preview-open-account-order">Open<span class="blko-sr"> Order detail in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-addresses.html" title="Preview of Addresses" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Addresses</strong><br><code>account-addresses.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Addresses"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-addresses.html" target="_blank" rel="noopener" data-track="link-preview-open-account-addresses">Open<span class="blko-sr"> Addresses in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-activate.html" title="Preview of Activate account" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Activate account</strong><br><code>account-activate.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Activate account"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-activate.html" target="_blank" rel="noopener" data-track="link-preview-open-account-activate">Open<span class="blko-sr"> Activate account in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="account-reset-password.html" title="Preview of Reset password" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Reset password</strong><br><code>account-reset-password.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Reset password"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="account-reset-password.html" target="_blank" rel="noopener" data-track="link-preview-open-account-reset-password">Open<span class="blko-sr"> Reset password in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">B. Commerce programs</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="subscription.html" title="Preview of Subscription" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Subscription</strong><br><code>subscription.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Subscription"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="subscription.html" target="_blank" rel="noopener" data-track="link-preview-open-subscription">Open<span class="blko-sr"> Subscription in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="rewards.html" title="Preview of Rewards" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Rewards</strong><br><code>rewards.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Rewards"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="rewards.html" target="_blank" rel="noopener" data-track="link-preview-open-rewards">Open<span class="blko-sr"> Rewards in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="referral.html" title="Preview of Referral" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Referral</strong><br><code>referral.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Referral"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="referral.html" target="_blank" rel="noopener" data-track="link-preview-open-referral">Open<span class="blko-sr"> Referral in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="store-locator.html" title="Preview of Store locator" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Store locator</strong><br><code>store-locator.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Store locator"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="store-locator.html" target="_blank" rel="noopener" data-track="link-preview-open-store-locator">Open<span class="blko-sr"> Store locator in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="wishlist.html" title="Preview of Wishlist" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Wishlist</strong><br><code>wishlist.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Wishlist"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="wishlist.html" target="_blank" rel="noopener" data-track="link-preview-open-store-locator">Open<span class="blko-sr"> Wishlist in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="track-order.html" title="Preview of Track order" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Track order</strong><br><code>track-order.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Track order"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="track-order.html" target="_blank" rel="noopener" data-track="link-preview-open-track-order">Open<span class="blko-sr"> Track order in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="gift-offer.html" title="Preview of Gift offer" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Gift offer</strong><br><code>gift-offer.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Gift offer"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="gift-offer.html" target="_blank" rel="noopener" data-track="link-preview-open-gift-offer">Open<span class="blko-sr"> Gift offer in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="bundle-builder.html" title="Preview of Bundle builder" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Bundle builder</strong><br><code>bundle-builder.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Bundle builder"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="bundle-builder.html" target="_blank" rel="noopener" data-track="link-preview-open-bundle-builder">Open<span class="blko-sr"> Bundle builder in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">C. Brand + content</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="about.html" title="Preview of About" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>About</strong><br><code>about.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for About"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="about.html" target="_blank" rel="noopener" data-track="link-preview-open-about">Open<span class="blko-sr"> About in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="why-us.html" title="Preview of Why us" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Why us</strong><br><code>why-us.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Why us"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="why-us.html" target="_blank" rel="noopener" data-track="link-preview-open-why-us">Open<span class="blko-sr"> Why us in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="ingredients.html" title="Preview of Ingredients" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Ingredients</strong><br><code>ingredients.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Ingredients"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="ingredients.html" target="_blank" rel="noopener" data-track="link-preview-open-ingredients">Open<span class="blko-sr"> Ingredients in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="education.html" title="Preview of Product education" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Product education</strong><br><code>education.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Product education"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="education.html" target="_blank" rel="noopener" data-track="link-preview-open-education">Open<span class="blko-sr"> Product education in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="quality.html" title="Preview of Quality" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Quality</strong><br><code>quality.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Quality"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="quality.html" target="_blank" rel="noopener" data-track="link-preview-open-quality">Open<span class="blko-sr"> Quality in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="sustainability.html" title="Preview of Sustainability" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Sustainability</strong><br><code>sustainability.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Sustainability"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="sustainability.html" target="_blank" rel="noopener" data-track="link-preview-open-sustainability">Open<span class="blko-sr"> Sustainability in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="press.html" title="Preview of Press" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Press</strong><br><code>press.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Press"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="press.html" target="_blank" rel="noopener" data-track="link-preview-open-press">Open<span class="blko-sr"> Press in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="careers.html" title="Preview of Careers" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Careers</strong><br><code>careers.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Careers"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="careers.html" target="_blank" rel="noopener" data-track="link-preview-open-careers">Open<span class="blko-sr"> Careers in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="faq.html" title="Preview of FAQ" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>FAQ</strong><br><code>faq.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for FAQ"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="faq.html" target="_blank" rel="noopener" data-track="link-preview-open-faq">Open<span class="blko-sr"> FAQ in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="contact.html" title="Preview of Contact" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Contact</strong><br><code>contact.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Contact"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="contact.html" target="_blank" rel="noopener" data-track="link-preview-open-contact">Open<span class="blko-sr"> Contact in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="guarantee.html" title="Preview of Guarantee" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Guarantee</strong><br><code>guarantee.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Guarantee"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="guarantee.html" target="_blank" rel="noopener" data-track="link-preview-open-guarantee">Open<span class="blko-sr"> Guarantee in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="accessibility.html" title="Preview of Accessibility" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Accessibility</strong><br><code>accessibility.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Accessibility"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="accessibility.html" target="_blank" rel="noopener" data-track="link-preview-open-accessibility">Open<span class="blko-sr"> Accessibility in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="reviews.html" title="Preview of Reviews" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Reviews</strong><br><code>reviews.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Reviews"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="reviews.html" target="_blank" rel="noopener" data-track="link-preview-open-reviews">Open<span class="blko-sr"> Reviews in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">D. Legal</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="policy.html" title="Preview of Policy" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Policy</strong><br><code>policy.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Policy"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="policy.html" target="_blank" rel="noopener" data-track="link-preview-open-policy">Open<span class="blko-sr"> Policy in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="privacy-request.html" title="Preview of Privacy request (CCPA)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Privacy request (CCPA)</strong><br><code>privacy-request.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Privacy request (CCPA)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="privacy-request.html" target="_blank" rel="noopener" data-track="link-preview-open-privacy-request">Open<span class="blko-sr"> Privacy request (CCPA) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">E. Marketing</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="landing.html" title="Preview of Campaign landing" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Campaign landing</strong><br><code>landing.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Campaign landing"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="landing.html" target="_blank" rel="noopener" data-track="link-preview-open-landing">Open<span class="blko-sr"> Campaign landing in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="giveaway-rules.html" title="Preview of Giveaway rules" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Giveaway rules</strong><br><code>giveaway-rules.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Giveaway rules"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="giveaway-rules.html" target="_blank" rel="noopener" data-track="link-preview-open-giveaway-rules">Open<span class="blko-sr"> Giveaway rules in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="signup.html" title="Preview of Email / SMS signup" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Email / SMS signup</strong><br><code>signup.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Email / SMS signup"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="signup.html" target="_blank" rel="noopener" data-track="link-preview-open-signup">Open<span class="blko-sr"> Email / SMS signup in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="coming-soon.html" title="Preview of Coming soon" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Coming soon</strong><br><code>coming-soon.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Coming soon"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="coming-soon.html" target="_blank" rel="noopener" data-track="link-preview-open-coming-soon">Open<span class="blko-sr"> Coming soon in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">F. States</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="cart-empty.html" title="Preview of Cart (empty)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Cart (empty)</strong><br><code>cart-empty.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Cart (empty)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="cart-empty.html" target="_blank" rel="noopener" data-track="link-preview-open-cart-empty">Open<span class="blko-sr"> Cart (empty) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="search-empty.html" title="Preview of Search (no results)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Search (no results)</strong><br><code>search-empty.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Search (no results)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="search-empty.html" target="_blank" rel="noopener" data-track="link-preview-open-search-empty">Open<span class="blko-sr"> Search (no results) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="product-sold-out.html" title="Preview of Product (sold out)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>Product (sold out)</strong><br><code>product-sold-out.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for Product (sold out)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="product-sold-out.html" target="_blank" rel="noopener" data-track="link-preview-open-product-sold-out">Open<span class="blko-sr"> Product (sold out) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+<tbody data-pv-group>
+<tr class="blko-pv__group"><th colspan="5" scope="colgroup">Hub</th></tr>
+<tr class="blko-pv__row" data-pv-row data-view="desktop">
+<td><div class="blko-pv__thumb"><iframe src="pages.html" title="Preview of All pages (hub)" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></td>
+<td><strong>All pages (hub)</strong><br><code>pages.html</code></td>
+<td><div class="blko-pv__toggle" role="group" aria-label="Viewport for All pages (hub)"><button type="button" data-pv-set="desktop" aria-pressed="true">Desktop</button><button type="button" data-pv-set="mobile" aria-pressed="false">Mobile</button></div></td>
+<td><a class="blko-link" href="pages.html" target="_blank" rel="noopener" data-track="link-preview-open-pages">Open<span class="blko-sr"> All pages (hub) in a new tab</span></a></td>
+<td><span class="blko-pv__chip">built</span></td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="blko-section blko-section--tint" aria-labelledby="pv-apps">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="pv-apps">G. App features (Blocko blocks)</h2><p>Each block is marked <code>data-blko-app</code> on the page where a shopper meets it.</p></div>
+    <div class="blko-pv__scroll">
+      <table class="blko-pv">
+        <caption class="blko-sr">App features and the page each one lives on</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Page</th><th scope="col">Open</th><th scope="col">States</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+<tr><td><code>bundle-qty</code></td><td>Quantity breaks</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-bundle-qty" target="_blank" rel="noopener" data-track="link-preview-app-bundle-qty">Open block<span class="blko-sr"> bundle-qty on product.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>bundle-fbt</code></td><td>Frequently bought together</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-bundle-fbt" target="_blank" rel="noopener" data-track="link-preview-app-bundle-fbt">Open block<span class="blko-sr"> bundle-fbt on product.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>subscribe</code></td><td>Purchase options: one-time vs subscribe</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-subscribe" target="_blank" rel="noopener" data-track="link-preview-app-subscribe">Open block<span class="blko-sr"> subscribe on product.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>loyalty-points</code></td><td>Points earned</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-loyalty-points" target="_blank" rel="noopener" data-track="link-preview-app-loyalty-points">Open block<span class="blko-sr"> loyalty-points on product.html</span></a></td><td><a class="blko-pill blko-pv__st" href="product.html?state=guest#app-loyalty-points" target="pv-frame" data-track="pv-state-loyalty-points-guest">guest</a> <a class="blko-pill blko-pv__st" href="product.html?state=member#app-loyalty-points" target="pv-frame" data-track="pv-state-loyalty-points-member">member</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>reviews</code></td><td>Reviews</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-reviews" target="_blank" rel="noopener" data-track="link-preview-app-reviews">Open block<span class="blko-sr"> reviews on product.html</span></a></td><td><a class="blko-pill blko-pv__st" href="product.html?state=filled#app-reviews" target="pv-frame" data-track="pv-state-reviews-filled">filled</a> <a class="blko-pill blko-pv__st" href="product.html?state=empty#app-reviews" target="pv-frame" data-track="pv-state-reviews-empty">empty</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>faq</code></td><td>Product FAQ</td><td><code>product.html</code></td><td><a class="blko-link" href="product.html#app-faq" target="_blank" rel="noopener" data-track="link-preview-app-faq">Open block<span class="blko-sr"> faq on product.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>free-gift</code></td><td>Free shipping progress (also in cart drawer)</td><td><code>cart.html</code></td><td><a class="blko-link" href="cart.html#app-free-gift" target="_blank" rel="noopener" data-track="link-preview-app-free-gift">Open block<span class="blko-sr"> free-gift on cart.html</span></a></td><td><a class="blko-pill blko-pv__st" href="cart.html?state=below#app-free-gift" target="pv-frame" data-track="pv-state-free-gift-below">below</a> <a class="blko-pill blko-pv__st" href="cart.html?state=reached#app-free-gift" target="pv-frame" data-track="pv-state-free-gift-reached">reached</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>loyalty-redeem</code></td><td>Redeem points (also in cart drawer)</td><td><code>cart.html</code></td><td><a class="blko-link" href="cart.html#app-loyalty-redeem" target="_blank" rel="noopener" data-track="link-preview-app-loyalty-redeem">Open block<span class="blko-sr"> loyalty-redeem on cart.html</span></a></td><td><a class="blko-pill blko-pv__st" href="cart.html?state=guest#app-loyalty-redeem" target="pv-frame" data-track="pv-state-loyalty-redeem-guest">guest</a> <a class="blko-pill blko-pv__st" href="cart.html?state=member#app-loyalty-redeem" target="pv-frame" data-track="pv-state-loyalty-redeem-member">member</a> <a class="blko-pill blko-pv__st" href="cart.html?state=member-low#app-loyalty-redeem" target="pv-frame" data-track="pv-state-loyalty-redeem-member-low">member, too few points</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>loyalty-launcher</code></td><td>Floating rewards button (every page)</td><td><code>index.html</code></td><td><a class="blko-link" href="index.html#app-loyalty-launcher" target="_blank" rel="noopener" data-track="link-preview-app-loyalty-launcher">Open block<span class="blko-sr"> loyalty-launcher on index.html</span></a></td><td><a class="blko-pill blko-pv__st" href="index.html?state=guest#app-loyalty-launcher" target="pv-frame" data-track="pv-state-loyalty-launcher-guest">guest</a> <a class="blko-pill blko-pv__st" href="index.html?state=member#app-loyalty-launcher" target="pv-frame" data-track="pv-state-loyalty-launcher-member">member</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>loyalty-tiers</code></td><td>VIP tiers</td><td><code>rewards.html</code></td><td><a class="blko-link" href="rewards.html#app-loyalty-tiers" target="_blank" rel="noopener" data-track="link-preview-app-loyalty-tiers">Open block<span class="blko-sr"> loyalty-tiers on rewards.html</span></a></td><td><a class="blko-pill blko-pv__st" href="rewards.html?state=guest#app-loyalty-tiers" target="pv-frame" data-track="pv-state-loyalty-tiers-guest">guest</a> <a class="blko-pill blko-pv__st" href="rewards.html?state=member#app-loyalty-tiers" target="pv-frame" data-track="pv-state-loyalty-tiers-member">member</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>referral</code></td><td>Refer a friend</td><td><code>referral.html</code></td><td><a class="blko-link" href="referral.html#app-referral" target="_blank" rel="noopener" data-track="link-preview-app-referral">Open block<span class="blko-sr"> referral on referral.html</span></a></td><td><a class="blko-pill blko-pv__st" href="referral.html?state=guest#app-referral" target="pv-frame" data-track="pv-state-referral-guest">guest</a> <a class="blko-pill blko-pv__st" href="referral.html?state=member#app-referral" target="pv-frame" data-track="pv-state-referral-member">member</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>bundle-builder</code></td><td>Build a box</td><td><code>bundle-builder.html</code></td><td><a class="blko-link" href="bundle-builder.html#app-bundle-builder" target="_blank" rel="noopener" data-track="link-preview-app-bundle-builder">Open block<span class="blko-sr"> bundle-builder on bundle-builder.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>blog</code></td><td>Latest posts</td><td><code>index.html</code></td><td><a class="blko-link" href="index.html#app-blog" target="_blank" rel="noopener" data-track="link-preview-app-blog">Open block<span class="blko-sr"> blog on index.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>cookie</code></td><td>Consent bar (every page)</td><td><code>index.html</code></td><td><a class="blko-link" href="index.html#app-cookie" target="_blank" rel="noopener" data-track="link-preview-app-cookie">Open block<span class="blko-sr"> cookie on index.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>store-locator</code></td><td>Store search</td><td><code>store-locator.html</code></td><td><a class="blko-link" href="store-locator.html#app-store-locator" target="_blank" rel="noopener" data-track="link-preview-app-store-locator">Open block<span class="blko-sr"> store-locator on store-locator.html</span></a></td><td><span class="blko-sr">No states</span></td><td><span class="blko-pv__chip">built</span></td></tr>
+        <tr><td><code>subscribe-manage</code></td><td>Manage subscriptions (account)</td><td><code>account.html</code></td><td><a class="blko-link" href="account.html#acct-sub" target="_blank" rel="noopener" data-track="link-preview-app-subscribe-manage">Open block<span class="blko-sr"> subscribe-manage on account.html</span></a></td><td><a class="blko-pill blko-pv__st" href="account.html?state=subscribed#acct-sub" target="pv-frame" data-track="pv-state-subscribe-manage-subscribed">subscribed</a> <a class="blko-pill blko-pv__st" href="account.html?state=none#acct-sub" target="pv-frame" data-track="pv-state-subscribe-manage-none">not subscribed</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+<tr><td><code>chat</code></td><td>Chatty chat launcher (every page)</td><td><code>index.html</code></td><td><a class="blko-link" href="index.html#app-chat" target="_blank" rel="noopener" data-track="link-preview-app-chat">Open block<span class="blko-sr"> chat on index.html</span></a></td><td><a class="blko-pill blko-pv__st" href="index.html?state=closed#app-chat" target="pv-frame" data-track="pv-state-chat-closed">closed</a> <a class="blko-pill blko-pv__st" href="index.html?state=faq#app-chat" target="pv-frame" data-track="pv-state-chat-faq">open FAQ</a> <a class="blko-pill blko-pv__st" href="index.html?state=conversation#app-chat" target="pv-frame" data-track="pv-state-chat-conversation">conversation</a> </td><td><span class="blko-pv__chip">built</span></td></tr>
+</tbody>
+      </table>
+    </div>
+    <div class="blko-pv__stateview">
+      <h3>State preview</h3>
+      <p class="blko-cta-note">Pick a state in the table. The page loads here with <code>?state=</code> in the URL. Mock data is marked <code>data-blko-mock</code> and shows a "Sample data" note.</p>
+      <iframe name="pv-frame" title="Block state preview" src="about:blank" width="1440" height="820" loading="lazy" style="width:100%;border:2px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface)"></iframe>
+    </div>
+
+  </div>
+</section>
+<section class="blko-section" aria-labelledby="pv-type">
+  <div class="blko-container blko-pv__type">
+    <div class="blko-section__head"><h2 id="pv-type">H. Typography</h2><p>Two fonts: Fredoka for headings, Nunito for body. Body is 17px, paragraphs stop at 65 characters.</p></div>
+    <dl>
+      <dt>h1 / --text-3xl</dt><dd><p class="blko-pv__h1">Soda that loves your gut back</p></dd>
+      <dt>h2 / --text-2xl</dt><dd><h2>Pick your fizz</h2></dd>
+      <dt>h3 / --text-l</dt><dd><h3>The full-fiber lineup</h3></dd>
+      <dt>h4 / --text-m</dt><dd><h4>Nutrition facts</h4></dd>
+      <dt>h5 / --text-s</dt><dd><h5>Small heading</h5></dd>
+      <dt>body 700 / --text-m</dt><dd><p><strong>Bold Nunito for labels and prices.</strong></p></dd>
+      <dt>body 400 / --text-m</dt><dd><p>Big candy-shop flavors, up to 9g of fiber and 5g of sugar or less per can. Fizzy, fruity and weirdly good for you.</p></dd>
+      <dt>small / --text-s</dt><dd><p class="blko-cta-note">Free shipping on subscriptions and orders over $50.</p></dd>
+      <dt>caption / --text-xs</dt><dd><p class="blko-meta">Dec 3, 2026</p></dd>
+    </dl>
+  </div>
+</section>
+<section class="blko-section blko-section--tint" aria-labelledby="pv-checklist">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="pv-checklist">I. App checklist</h2><p>Built from <code>APPS.md</code> at build time.</p></div>
+    <div class="blko-pv__scroll">
+      {{apps_table}}
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('[data-pv-row]'));
+  function setRow(r, v) {
+    r.setAttribute('data-view', v);
+    [].forEach.call(r.querySelectorAll('[data-pv-set]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pv-set') === v ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-pv-set]'), a = e.target.closest('[data-pv-all]');
+    if (s) setRow(s.closest('[data-pv-row]'), s.getAttribute('data-pv-set'));
+    if (a) {
+      rows.forEach(function (r) { setRow(r, a.getAttribute('data-pv-all')); });
+      [].forEach.call(document.querySelectorAll('[data-pv-all]'), function (b) { b.setAttribute('aria-pressed', b === a ? 'true' : 'false'); });
+    }
+  });
+})();
+</script>

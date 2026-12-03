@@ -1,0 +1,72 @@
+---
+title: Referral Program | Share fizzpop, Earn Rewards
+description: Share your personal link with friends. They get a welcome discount on prebiotic soda and you earn a reward after their first order ships.
+canonical: referral.html
+og_image: img/banner-referral-d.webp
+og_alt: Bright fizzpop scene with real cans and playful color
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Referral", "item": "{{base}}/referral.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-banner" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-referral-m.webp}}">
+    <img src="{{asset:img/banner-referral-d.webp}}" alt="Bright fizzpop scene with real cans and playful color" width="2880" height="800" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Referral</li></ol></nav>
+    <h1 id="ph-title">Share the fizz. Both of you win.</h1>
+    <p class="blko-banner__lead">Send a friend your link. When they order, you both get a reward.</p>
+    <div class="blko-cta-row"><a class="blko-btn blko-btn--light" href="#app-referral" data-track="cta-referral-hero">Get my link</a></div>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="ref-steps">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="ref-steps">How it works</h2></div>
+    <div class="blko-grid blko-grid--3 blko-ec-steps3">
+      <div class="blko-card blko-ec-card"><h3>Grab your link</h3><p>Log in to find your personal referral link in your account.</p></div>
+      <div class="blko-card blko-ec-card"><h3>Send it around</h3><p>Group chat, story, bio. Anywhere your friends hang out.</p></div>
+      <div class="blko-card blko-ec-card"><h3>They order, you both get rewarded</h3><p>Your friend gets a welcome discount. You get a reward after their first order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section blko-section--pop" aria-labelledby="share-title" id="app-referral" data-blko-app="referral" data-blko-state-root="loyalty">
+  <!-- Blocko block: referral, data: /apps/blocko/referral in Liquid -->
+  <div class="blko-container blko-ec-narrow blko-center">
+    <h2 id="share-title">Your link, ready to share</h2>
+    <div data-blko-state="guest">
+      <p class="blko-ps-lead">Log in to get your personal link. New here? Join Rewards in a minute.</p>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--light" href="account-login.html" data-track="cta-referral-login">Log in to get my link</a><a class="blko-btn blko-btn--ghost" href="account-register.html" data-track="cta-referral-join">Join Rewards</a></div>
+    </div>
+    <div data-blko-state="member" data-blko-mock hidden>
+      <div class="blko-ec-copy">
+        <label class="blko-sr" for="ref-link">Referral link</label>
+        <input class="blko-input" id="ref-link" type="text" readonly value="https://fizzpop.example/r/sam-r-7k2" data-mock-refcode>
+        <button class="blko-btn blko-btn--light" type="button" data-copy="#ref-link" data-track="cta-referral-copy">Copy link</button>
+      </div>
+      <ul class="blko-refstats" aria-label="Your referral stats">
+        <li><strong data-mock="referral.invited">5</strong><span>friends invited</span></li>
+        <li><strong data-mock="referral.ordered">3</strong><span>friends ordered</span></li>
+        <li><strong data-mock="referral.earned">$15.00</strong><span>rewards earned</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="terms-title">
+  <div class="blko-container blko-ec-narrow blko-prose">
+    <h2 id="terms-title">The fine print</h2>
+    <ul>
+      <li>New customers only. The reward unlocks after the referred order ships.</li>
+      <li>You cannot refer yourself or another account in your household.</li>
+      <li>Rewards and discounts do not stack with every other offer. Checkout shows what applies.</li>
+      <li>We can pause or end the program for misuse.</li>
+    </ul>
+    <div class="blko-cta-row"><a class="blko-btn" href="collection.html" data-track="cta-referral-shop">Shop while you share</a><span class="blko-cta-price">{{price:classic-grape}} <small class="blko-cta-note">12-pack</small></span></div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>

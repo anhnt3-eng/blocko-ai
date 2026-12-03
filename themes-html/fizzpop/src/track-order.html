@@ -1,0 +1,78 @@
+---
+title: Track Your Order | fizzpop Delivery Status
+description: Look up your fizzpop order with your order number and email. See where your prebiotic soda is and what to do if a box runs late.
+canonical: track-order.html
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Track order", "item": "{{base}}/track-order.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Track order</li></ol></nav>
+    <h1 id="ph-title">Where's my fizz?</h1>
+    <p>Enter your order number and email. Orders usually arrive 4 to 7 business days after you are charged.</p>
+  </div>
+</section>
+
+<section class="blko-section blko-to" aria-labelledby="track-title">
+  <div class="blko-container blko-to__grid">
+    <div class="blko-to__card">
+      <div class="blko-to__head"><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><div><h2 id="track-title">Look up an order</h2><p>Your order number is in the confirmation email, like #1042.</p></div></div>
+      <form class="blko-ec-form" data-track-form novalidate>
+        <div class="blko-field"><label for="t-order">Order number</label><input class="blko-input" id="t-order" name="order" inputmode="numeric" placeholder="#1042" required><span class="blko-field__err" hidden>Enter the number from your confirmation email.</span></div>
+        <div class="blko-field"><label for="t-email">Email</label><input class="blko-input" id="t-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="blko-field__err" hidden>Enter a valid email address.</span></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-track-lookup">Track my order</button>
+      </form>
+      <div class="blko-to__result" data-track-result data-blko-mock hidden role="status">
+        <p class="blko-to__status"><strong>Order #1042</strong><span>Packed, ships tomorrow</span></p>
+        <ol class="blko-track" data-track-steps>
+          <li><strong>Placed</strong><span class="blko-ec-note">Dec 1</span></li>
+          <li><strong>Packed</strong><span class="blko-ec-note">Dec 2</span></li>
+          <li><strong>On the way</strong><span class="blko-ec-note">Tracking email</span></li>
+          <li><strong>Delivered</strong><span class="blko-ec-note">Dec 5 to 9</span></li>
+        </ol>
+      </div>
+      <p class="blko-to__alt">Have an account? <a href="account-order.html">See all your orders</a></p>
+    </div>
+    <div class="blko-to__how">
+      <h2>What happens after you order</h2>
+      <ol class="blko-to__steps">
+        <li><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><h3>Order placed</h3><p>You get a confirmation email with your order number right away.</p></div></li>
+        <li><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M4 11h16M9 7V4h6v3"/></svg></span><div><h3>Packed with care</h3><p>We box your cans within 1 to 2 business days.</p></div></li>
+        <li><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3>On the way</h3><p>A tracking link lands in your inbox as soon as the box ships.</p></div></li>
+        <li><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><div><h3>Delivered</h3><p>Most orders arrive 4 to 7 business days after you are charged.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" aria-labelledby="tfaq-title">
+  <div class="blko-container blko-to__faq">
+    <div>
+      <h2 id="tfaq-title">Delivery questions</h2>
+      <p>Box late or missing a case? Most answers are here. Still stuck, we reply within one business day.</p>
+      <div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="contact.html" data-track="cta-track-contact">Contact support</a></div>
+    </div>
+    <div class="blko-acc">
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="tf-1" id="tf-1-btn">Only part of my order showed up?</button></h3>
+    <div class="blko-acc__panel" id="tf-1" role="region" aria-labelledby="tf-1-btn" hidden><p>A box fits two cases, so bigger orders ship in several boxes. The second usually lands within 24 hours of the first.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="tf-2" id="tf-2-btn">Still nothing after a week?</button></h3>
+    <div class="blko-acc__panel" id="tf-2" role="region" aria-labelledby="tf-2-btn" hidden><p>Reach out on the contact page with your order number and we will dig in.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="tf-3" id="tf-3-btn">Can I change my shipping address?</button></h3>
+    <div class="blko-acc__panel" id="tf-3" role="region" aria-labelledby="tf-3-btn" hidden><p>Yes, until the order is packed. Contact us with your order number and the new address.</p></div>
+  </div>
+  <div class="blko-acc__item">
+    <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="tf-4" id="tf-4-btn">Do you ship to Alaska and Hawaii?</button></h3>
+    <div class="blko-acc__panel" id="tf-4" role="region" aria-labelledby="tf-4-btn" hidden><p>Not yet. We ship to the contiguous U.S. only for now.</p></div>
+  </div>
+</div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>

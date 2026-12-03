@@ -1,0 +1,2019 @@
+{
+ "currency": "USD",
+ "note": "Facts from raw/olipop/products.json. Product = flavor; lines[] = fiber line/pack variants (same flavor, different handle). Gift card and Pineapple Paradise (no local photo) excluded. price = 12-pack (variety pack = 12 cans, minis = 6-pack). sugar per can not in catalog data: theme says \"5g or less\". Colors via flavor_token (tokens.css).",
+ "products": [
+  {
+   "title": "Pomegranate Sparkle",
+   "slug": "pomegranate-sparkle",
+   "handle": "pomegranate-sparkle",
+   "type": "flavor",
+   "flavor_token": "--flavor-berry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 6,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-pomegranate-sparkle.webp",
+   "image_size": [
+    560,
+    741
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "pomegranate-sparkle-6g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "6g",
+     "handle": "pomegranate-sparkle",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Pomegranate, quince and passion fruit.",
+   "rating": 4.7,
+   "reviews": 1383
+  },
+  {
+   "title": "Orange Cream",
+   "slug": "orange-cream",
+   "handle": "orange-cream",
+   "type": "flavor",
+   "flavor_token": "--flavor-orange",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-orange-cream.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-orange-cream.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "orange-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "orange-cream",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "orange-cream-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "Ice cream truck, but fizzy.",
+   "rating": 4.6,
+   "reviews": 746
+  },
+  {
+   "title": "Crisp Apple",
+   "slug": "crisp-apple",
+   "handle": "crisp-apple",
+   "type": "flavor",
+   "flavor_token": "--flavor-apple",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-crisp-apple.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-crisp-apple.webp",
+   "image_alt_size": [
+    800,
+    800
+   ],
+   "source_image": "crisp-apple-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "crisp-apple",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "crisp-apple-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "crisp-apple-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "Gummy apple ring energy.",
+   "rating": 4.8,
+   "reviews": 136
+  },
+  {
+   "title": "Classic Grape",
+   "slug": "classic-grape",
+   "handle": "classic-grape",
+   "type": "flavor",
+   "flavor_token": "--flavor-grape",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-classic-grape.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "classic-grape-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "classic-grape",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "classic-grape-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "classic-grape-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "Grape soda, but make it fiber.",
+   "rating": 4.7,
+   "reviews": 273
+  },
+  {
+   "title": "Strawberry Vanilla",
+   "slug": "strawberry-vanilla",
+   "handle": "strawberry-vanilla",
+   "type": "flavor",
+   "flavor_token": "--flavor-berry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-strawberry-vanilla.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-strawberry-vanilla.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "strawberry-vanilla-9g-olipop_gallery-main-image_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "strawberry-vanilla",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "strawberry-vanilla-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "strawberry-vanilla-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "A strawberry sundae in a can.",
+   "rating": 4.7,
+   "reviews": 447
+  },
+  {
+   "title": "Vintage Cola",
+   "slug": "vintage-cola",
+   "handle": "vintage-cola",
+   "type": "flavor",
+   "flavor_token": "--flavor-cola",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-vintage-cola.webp",
+   "image_size": [
+    560,
+    737
+   ],
+   "image_alt_file": "img/alt-vintage-cola.webp",
+   "image_alt_size": [
+    800,
+    800
+   ],
+   "source_image": "Vintage-Cola_cgi-main-image_061625_84ac52fc-9456-436c-9346-2eab840e8220.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "vintage-cola",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "vintage-cola-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "vintage-cola-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "Cola with a citrus plot twist.",
+   "rating": 4.4,
+   "reviews": 1836
+  },
+  {
+   "title": "Ginger Ale",
+   "slug": "ginger-ale",
+   "handle": "ginger-ale",
+   "type": "flavor",
+   "flavor_token": "--flavor-ginger",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-ginger-ale.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "ginger-ale-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "ginger-ale",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "ginger-ale-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "minis",
+     "handle": "ginger-ale-minis",
+     "price": 12.79,
+     "pack": "6 Pack MINIs",
+     "available": true
+    }
+   ],
+   "blurb": "Fancy ginger, quince and apple.",
+   "rating": 4.6,
+   "reviews": 2300
+  },
+  {
+   "title": "Cream Soda",
+   "slug": "cream-soda",
+   "handle": "cream-soda",
+   "type": "flavor",
+   "flavor_token": "--flavor-cream",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-cream-soda.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-cream-soda.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "cream-soda-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "cream-soda",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "cream-soda-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Marshmallow-smooth and a little dramatic.",
+   "rating": 4.6,
+   "reviews": 368
+  },
+  {
+   "title": "Classic Root Beer",
+   "slug": "classic-root-beer",
+   "handle": "classic-root-beer",
+   "type": "flavor",
+   "flavor_token": "--flavor-cola",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-classic-root-beer.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "classic-root-beer-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "classic-root-beer",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "classic-root-beer-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Old-school root beer, new-school fiber.",
+   "rating": 4.9,
+   "reviews": 1595
+  },
+  {
+   "title": "Citrus Rush",
+   "slug": "citrus-rush",
+   "handle": "citrus-rush",
+   "type": "flavor",
+   "flavor_token": "--flavor-citrus",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-citrus-rush.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-citrus-rush.webp",
+   "image_alt_size": [
+    800,
+    800
+   ],
+   "source_image": "citrus-rush-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "citrus-rush",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "citrus-rush-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Four juices and a little green tea buzz.",
+   "rating": 4.9,
+   "reviews": 845
+  },
+  {
+   "title": "Lemon Lime",
+   "slug": "lemon-lime",
+   "handle": "lemon-lime",
+   "type": "flavor",
+   "flavor_token": "--flavor-lime",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-lemon-lime.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "lemon-lime-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "lemon-lime",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "lemon-lime-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Key lime pie vibes, zero crust.",
+   "rating": 4.8,
+   "reviews": 232
+  },
+  {
+   "title": "Cherry Cola",
+   "slug": "cherry-cola",
+   "handle": "cherry-cola",
+   "type": "flavor",
+   "flavor_token": "--flavor-cherry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-cherry-cola.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "cherry-cola-9g-olipop_gallery-main-image_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "cherry-cola",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    },
+    {
+     "line": "6g",
+     "handle": "cherry-cola-6g-fiber",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Dark cherry, big cola energy.",
+   "rating": 4.6,
+   "reviews": 590
+  },
+  {
+   "title": "Raspberry Sherbet",
+   "slug": "raspberry-sherbet",
+   "handle": "raspberry-sherbet",
+   "type": "flavor",
+   "flavor_token": "--flavor-berry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 6,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-raspberry-sherbet.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-raspberry-sherbet.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "raspberry-sherbert_omni-pdp_single.webp",
+   "lines": [
+    {
+     "line": "6g",
+     "handle": "raspberry-sherbet",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Raspberry swirl with creamy vanilla.",
+   "rating": 4.9,
+   "reviews": 2057
+  },
+  {
+   "title": "Blackberry Vanilla",
+   "slug": "blackberry-vanilla",
+   "handle": "blackberry-vanilla",
+   "type": "flavor",
+   "flavor_token": "--flavor-grape",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-blackberry-vanilla.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-blackberry-vanilla.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "blackberry-vanilla-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "blackberry-vanilla",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Blackberry, apple and a vanilla hug.",
+   "rating": 4.6,
+   "reviews": 1460
+  },
+  {
+   "title": "Shirley Temple",
+   "slug": "shirley-temple",
+   "handle": "shirley-temple",
+   "type": "flavor",
+   "flavor_token": "--flavor-cherry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 6,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-shirley-temple.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-shirley-temple.webp",
+   "image_alt_size": [
+    800,
+    800
+   ],
+   "source_image": "shirley-temple-6g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "6g",
+     "handle": "shirley-temple",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Nostalgic lemon-lime with cherry on top.",
+   "rating": 4.5,
+   "reviews": 1873
+  },
+  {
+   "title": "Peaches & Cream",
+   "slug": "peaches-cream",
+   "handle": "peaches-and-cream",
+   "type": "flavor",
+   "flavor_token": "--flavor-peach",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-peaches-cream.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-peaches-cream.webp",
+   "image_alt_size": [
+    800,
+    401
+   ],
+   "source_image": "peaches-and-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "peaches-and-cream",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Peach juice meets vanilla swirl.",
+   "rating": 4.5,
+   "reviews": 2347
+  },
+  {
+   "title": "Watermelon Lime",
+   "slug": "watermelon-lime",
+   "handle": "watermelon-lime",
+   "type": "flavor",
+   "flavor_token": "--flavor-cherry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-watermelon-lime.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "watermelon-lime-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "watermelon-lime",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Watermelon candy, liquid edition.",
+   "rating": 4.5,
+   "reviews": 1393
+  },
+  {
+   "title": "Banana Cream",
+   "slug": "banana-cream",
+   "handle": "banana-cream",
+   "type": "flavor",
+   "flavor_token": "--flavor-banana",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-banana-cream.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-banana-cream.webp",
+   "image_alt_size": [
+    800,
+    571
+   ],
+   "source_image": "banana-cream-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "banana-cream",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Banana cream pie, smuggled into a can.",
+   "rating": 4.4,
+   "reviews": 2478
+  },
+  {
+   "title": "Orange Squeeze",
+   "slug": "orange-squeeze",
+   "handle": "orange-squeeze",
+   "type": "flavor",
+   "flavor_token": "--flavor-orange",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-orange-squeeze.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-orange-squeeze.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "orange-squeeze-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "orange-squeeze",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Sunny citrus with a clementine kick.",
+   "rating": 4.9,
+   "reviews": 2513
+  },
+  {
+   "title": "Doctor Goodwin",
+   "slug": "doctor-goodwin",
+   "handle": "doctor-goodwin",
+   "type": "flavor",
+   "flavor_token": "--flavor-grape",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-doctor-goodwin.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-doctor-goodwin.webp",
+   "image_alt_size": [
+    800,
+    800
+   ],
+   "source_image": "doctor-goodwin-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "doctor-goodwin",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Plum, prune and cherry with a vanilla wink.",
+   "rating": 4.8,
+   "reviews": 484
+  },
+  {
+   "title": "Tropical Punch",
+   "slug": "tropical-punch",
+   "handle": "tropical-punch",
+   "type": "flavor",
+   "flavor_token": "--flavor-tropical",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-tropical-punch.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-tropical-punch.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "tropical-punch-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "tropical-punch",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Mini vacation: pineapple and passion fruit.",
+   "rating": 4.8,
+   "reviews": 2098
+  },
+  {
+   "title": "Cherry Vanilla",
+   "slug": "cherry-vanilla",
+   "handle": "cherry-vanilla",
+   "type": "flavor",
+   "flavor_token": "--flavor-cherry",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-cherry-vanilla.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-cherry-vanilla.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "cherry-vanilla-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "cherry-vanilla",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Tart cherry, smooth vanilla.",
+   "rating": 4.6,
+   "reviews": 182
+  },
+  {
+   "title": "Ginger Lemon",
+   "slug": "ginger-lemon",
+   "handle": "ginger-lemon",
+   "type": "flavor",
+   "flavor_token": "--flavor-ginger",
+   "price": 35.99,
+   "pack": "12 Pack",
+   "available": true,
+   "fiber_g": 9,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/can-ginger-lemon.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": "img/alt-ginger-lemon.webp",
+   "image_alt_size": [
+    800,
+    400
+   ],
+   "source_image": "ginger-lemon-9g-olipop_gallery-image_single-can_new_asset.webp",
+   "lines": [
+    {
+     "line": "9g",
+     "handle": "ginger-lemon",
+     "price": 35.99,
+     "pack": "12 Pack",
+     "available": true
+    }
+   ],
+   "blurb": "Ginger-beer kick with a lemon snap.",
+   "rating": 4.7,
+   "reviews": 243
+  }
+ ],
+ "variety_packs": [
+  {
+   "title": "Fruity Fun Variety Pack",
+   "slug": "fruity-fun-variety-pack",
+   "handle": "fruity-fun-variety-pack",
+   "type": "variety",
+   "flavor_token": null,
+   "price": 35.99,
+   "pack": "12 Cans",
+   "available": true,
+   "fiber_g": null,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/pack-fruity-fun-variety-pack.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "fruity-fun-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "lines": [
+    {
+     "line": "variety",
+     "handle": "fruity-fun-variety-pack",
+     "price": 35.99,
+     "pack": "12 Cans",
+     "available": true
+    }
+   ],
+   "blurb": "Strawberry Vanilla, Classic Grape, Cherry Cola, Lemon Lime. Three of each."
+  },
+  {
+   "title": "Favorites Variety Pack",
+   "slug": "favorites-variety-pack",
+   "handle": "favorites-variety-pack",
+   "type": "variety",
+   "flavor_token": null,
+   "price": 35.99,
+   "pack": "12 Cans",
+   "available": true,
+   "fiber_g": null,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/pack-favorites-variety-pack.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "favorites-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "lines": [
+    {
+     "line": "variety",
+     "handle": "favorites-variety-pack",
+     "price": 35.99,
+     "pack": "12 Cans",
+     "available": true
+    }
+   ],
+   "blurb": "Strawberry Vanilla, Classic Grape, Cream Soda, Classic Root Beer."
+  },
+  {
+   "title": "Classic Soda Variety Pack",
+   "slug": "classic-soda-variety-pack",
+   "handle": "classic-soda-variety-pack",
+   "type": "variety",
+   "flavor_token": null,
+   "price": 35.99,
+   "pack": "12 Cans",
+   "available": true,
+   "fiber_g": null,
+   "sugar_g": null,
+   "sugar_note": "5g or less per can (ingredients page)",
+   "image": "img/pack-classic-soda-variety-pack.webp",
+   "image_size": [
+    560,
+    736
+   ],
+   "image_alt_file": null,
+   "image_alt_size": null,
+   "source_image": "classic-soda-variety-pack-6g-olipop_main-image-v2_new_asset.webp",
+   "lines": [
+    {
+     "line": "variety",
+     "handle": "classic-soda-variety-pack",
+     "price": 35.99,
+     "pack": "12 Cans",
+     "available": true
+    }
+   ],
+   "blurb": "Vintage Cola, Cream Soda, Classic Root Beer, Ginger Ale."
+  }
+ ],
+ "collections": [
+  {
+   "handle": "shop-6g-fiber",
+   "title": "6g Fiber",
+   "products_count_source": 14,
+   "members": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "crisp-apple",
+    "vintage-cola",
+    "ginger-ale",
+    "classic-grape",
+    "classic-root-beer",
+    "cream-soda",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "lemon-lime"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "crisp-apple-6g-fiber",
+    "vintage-cola-6g-fiber",
+    "ginger-ale-6g-fiber",
+    "classic-grape-6g-fiber",
+    "classic-root-beer-6g-fiber",
+    "cream-soda-6g-fiber",
+    "strawberry-vanilla-6g-fiber",
+    "cherry-cola-6g-fiber",
+    "citrus-rush-6g-fiber",
+    "lemon-lime-6g-fiber"
+   ]
+  },
+  {
+   "handle": "shop-9g-fiber",
+   "title": "9g Fiber",
+   "products_count_source": 21,
+   "members": [
+    "crisp-apple",
+    "vintage-cola",
+    "blackberry-vanilla",
+    "classic-grape",
+    "classic-root-beer",
+    "cream-soda",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-cream",
+    "ginger-ale",
+    "peaches-cream",
+    "orange-squeeze",
+    "citrus-rush",
+    "doctor-goodwin",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "tropical-punch",
+    "lemon-lime",
+    "watermelon-lime",
+    "banana-cream"
+   ],
+   "member_handles": [
+    "crisp-apple",
+    "vintage-cola",
+    "blackberry-vanilla",
+    "classic-grape",
+    "classic-root-beer",
+    "cream-soda",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-cream",
+    "ginger-ale",
+    "peaches-and-cream",
+    "orange-squeeze",
+    "citrus-rush",
+    "doctor-goodwin",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "tropical-punch",
+    "lemon-lime",
+    "watermelon-lime",
+    "banana-cream"
+   ]
+  },
+  {
+   "handle": "9g-fiber-copy",
+   "title": "9g Fiber (excluding OOS)",
+   "products_count_source": 20,
+   "members": [
+    "crisp-apple",
+    "vintage-cola",
+    "blackberry-vanilla",
+    "classic-grape",
+    "classic-root-beer",
+    "cream-soda",
+    "ginger-ale",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-cream",
+    "peaches-cream",
+    "orange-squeeze",
+    "citrus-rush",
+    "doctor-goodwin",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "tropical-punch",
+    "lemon-lime",
+    "watermelon-lime",
+    "banana-cream"
+   ],
+   "member_handles": [
+    "crisp-apple",
+    "vintage-cola",
+    "blackberry-vanilla",
+    "classic-grape",
+    "classic-root-beer",
+    "cream-soda",
+    "ginger-ale",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-cream",
+    "peaches-and-cream",
+    "orange-squeeze",
+    "citrus-rush",
+    "doctor-goodwin",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "tropical-punch",
+    "lemon-lime",
+    "watermelon-lime",
+    "banana-cream"
+   ]
+  },
+  {
+   "handle": "dev-plp-single-flavor-variety-packs",
+   "title": "[Dev] PLP - Single Flavors",
+   "products_count_source": 24,
+   "members": [
+    "pomegranate-sparkle",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ]
+  },
+  {
+   "handle": "dev-plp-variety-packs",
+   "title": "[Dev] PLP - Variety Packs",
+   "products_count_source": 3,
+   "members": [
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ]
+  },
+  {
+   "handle": "all",
+   "title": "All",
+   "products_count_source": 125,
+   "members": [
+    "banana-cream",
+    "blackberry-vanilla",
+    "cherry-cola",
+    "cherry-vanilla",
+    "citrus-rush",
+    "classic-grape",
+    "classic-root-beer",
+    "classic-soda-variety-pack",
+    "cream-soda",
+    "crisp-apple",
+    "doctor-goodwin",
+    "favorites-variety-pack",
+    "fruity-fun-variety-pack",
+    "ginger-ale",
+    "ginger-lemon",
+    "lemon-lime",
+    "orange-cream",
+    "orange-squeeze",
+    "peaches-cream",
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "strawberry-vanilla",
+    "tropical-punch",
+    "vintage-cola",
+    "watermelon-lime"
+   ],
+   "member_handles": [
+    "banana-cream",
+    "blackberry-vanilla",
+    "cherry-cola",
+    "cherry-cola-6g-fiber",
+    "cherry-vanilla",
+    "citrus-rush",
+    "citrus-rush-6g-fiber",
+    "classic-grape",
+    "classic-grape-6g-fiber",
+    "classic-grape-minis",
+    "classic-root-beer",
+    "classic-root-beer-6g-fiber",
+    "classic-soda-variety-pack",
+    "cream-soda",
+    "cream-soda-6g-fiber",
+    "crisp-apple",
+    "crisp-apple-6g-fiber",
+    "crisp-apple-minis",
+    "doctor-goodwin",
+    "favorites-variety-pack",
+    "fruity-fun-variety-pack",
+    "gift-card",
+    "ginger-ale",
+    "ginger-ale-6g-fiber",
+    "ginger-ale-minis",
+    "ginger-lemon",
+    "lemon-lime",
+    "lemon-lime-6g-fiber",
+    "orange-cream",
+    "orange-cream-minis",
+    "orange-squeeze",
+    "peaches-and-cream",
+    "spongebob-pineapple-paradise",
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "strawberry-vanilla",
+    "strawberry-vanilla-6g-fiber",
+    "strawberry-vanilla-minis",
+    "tropical-punch",
+    "vintage-cola",
+    "vintage-cola-6g-fiber",
+    "vintage-cola-minis",
+    "watermelon-lime"
+   ]
+  },
+  {
+   "handle": "all-products-excluding-gift-card-and-order-protection",
+   "title": "All products excluding non promo items",
+   "products_count_source": 114,
+   "members": [
+    "vintage-cola",
+    "classic-root-beer",
+    "classic-grape",
+    "crisp-apple",
+    "cream-soda",
+    "orange-squeeze",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "doctor-goodwin",
+    "ginger-lemon",
+    "cherry-vanilla",
+    "tropical-punch",
+    "lemon-lime",
+    "ginger-ale",
+    "orange-cream",
+    "banana-cream",
+    "peaches-cream",
+    "watermelon-lime",
+    "citrus-rush",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "raspberry-sherbet",
+    "classic-soda-variety-pack",
+    "pomegranate-sparkle",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "vintage-cola",
+    "classic-root-beer",
+    "classic-grape",
+    "crisp-apple",
+    "cream-soda",
+    "orange-squeeze",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "doctor-goodwin",
+    "ginger-lemon",
+    "cherry-vanilla",
+    "tropical-punch",
+    "lemon-lime",
+    "ginger-ale",
+    "orange-cream",
+    "banana-cream",
+    "peaches-and-cream",
+    "watermelon-lime",
+    "citrus-rush",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "raspberry-sherbet",
+    "classic-soda-variety-pack",
+    "pomegranate-sparkle",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack",
+    "spongebob-pineapple-paradise",
+    "cherry-cola-6g-fiber",
+    "orange-cream-minis",
+    "vintage-cola-minis",
+    "ginger-ale-minis",
+    "crisp-apple-minis",
+    "classic-grape-minis",
+    "strawberry-vanilla-minis",
+    "vintage-cola-6g-fiber",
+    "ginger-ale-6g-fiber",
+    "crisp-apple-6g-fiber",
+    "cream-soda-6g-fiber",
+    "classic-root-beer-6g-fiber",
+    "classic-grape-6g-fiber",
+    "citrus-rush-6g-fiber",
+    "lemon-lime-6g-fiber",
+    "strawberry-vanilla-6g-fiber"
+   ]
+  },
+  {
+   "handle": "all-products-protectmyorder-excluded",
+   "title": "All Products ProtectMyOrder Excluded",
+   "products_count_source": 168,
+   "members": [
+    "vintage-cola",
+    "classic-root-beer",
+    "classic-grape",
+    "crisp-apple",
+    "cream-soda",
+    "orange-squeeze",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "doctor-goodwin",
+    "ginger-lemon",
+    "cherry-vanilla",
+    "tropical-punch",
+    "lemon-lime",
+    "ginger-ale",
+    "orange-cream",
+    "banana-cream",
+    "peaches-cream",
+    "watermelon-lime",
+    "citrus-rush",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "raspberry-sherbet",
+    "classic-soda-variety-pack",
+    "pomegranate-sparkle",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "vintage-cola",
+    "classic-root-beer",
+    "classic-grape",
+    "crisp-apple",
+    "cream-soda",
+    "orange-squeeze",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "doctor-goodwin",
+    "ginger-lemon",
+    "cherry-vanilla",
+    "tropical-punch",
+    "lemon-lime",
+    "ginger-ale",
+    "orange-cream",
+    "banana-cream",
+    "peaches-and-cream",
+    "watermelon-lime",
+    "citrus-rush",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "raspberry-sherbet",
+    "classic-soda-variety-pack",
+    "pomegranate-sparkle",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack",
+    "spongebob-pineapple-paradise",
+    "gift-card",
+    "cherry-cola-6g-fiber",
+    "orange-cream-minis",
+    "vintage-cola-minis",
+    "ginger-ale-minis",
+    "crisp-apple-minis",
+    "classic-grape-minis",
+    "strawberry-vanilla-minis",
+    "vintage-cola-6g-fiber",
+    "ginger-ale-6g-fiber",
+    "crisp-apple-6g-fiber",
+    "cream-soda-6g-fiber",
+    "classic-root-beer-6g-fiber",
+    "classic-grape-6g-fiber",
+    "citrus-rush-6g-fiber",
+    "lemon-lime-6g-fiber",
+    "strawberry-vanilla-6g-fiber"
+   ]
+  },
+  {
+   "handle": "berry-season",
+   "title": "Berry Season",
+   "products_count_source": 2,
+   "members": [
+    "raspberry-sherbet",
+    "blackberry-vanilla"
+   ],
+   "member_handles": [
+    "raspberry-sherbet",
+    "blackberry-vanilla"
+   ]
+  },
+  {
+   "handle": "bogo-sale",
+   "title": "BOGO Sale",
+   "products_count_source": 27,
+   "members": [
+    "pomegranate-sparkle",
+    "crisp-apple",
+    "vintage-cola",
+    "classic-grape",
+    "classic-root-beer",
+    "classic-soda-variety-pack",
+    "favorites-variety-pack",
+    "fruity-fun-variety-pack",
+    "blackberry-vanilla",
+    "strawberry-vanilla",
+    "orange-cream",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "cream-soda",
+    "ginger-ale",
+    "cherry-cola",
+    "citrus-rush",
+    "peaches-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "crisp-apple",
+    "vintage-cola",
+    "classic-grape",
+    "classic-root-beer",
+    "classic-soda-variety-pack",
+    "favorites-variety-pack",
+    "fruity-fun-variety-pack",
+    "blackberry-vanilla",
+    "strawberry-vanilla",
+    "orange-cream",
+    "raspberry-sherbet",
+    "shirley-temple",
+    "cream-soda",
+    "ginger-ale",
+    "cherry-cola",
+    "citrus-rush",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ]
+  },
+  {
+   "handle": "dev-collection",
+   "title": "dev collection",
+   "products_count_source": 6,
+   "members": [
+    "strawberry-vanilla",
+    "orange-cream",
+    "cherry-cola",
+    "cream-soda"
+   ],
+   "member_handles": [
+    "strawberry-vanilla-6g-fiber",
+    "orange-cream",
+    "cherry-cola",
+    "cream-soda"
+   ]
+  },
+  {
+   "handle": "dev-test",
+   "title": "Dev test",
+   "products_count_source": 19,
+   "members": [
+    "vintage-cola",
+    "crisp-apple",
+    "ginger-ale",
+    "classic-grape",
+    "classic-root-beer",
+    "citrus-rush",
+    "orange-squeeze",
+    "lemon-lime",
+    "orange-cream",
+    "peaches-cream",
+    "doctor-goodwin",
+    "cherry-cola",
+    "ginger-lemon",
+    "strawberry-vanilla",
+    "cherry-vanilla",
+    "cream-soda",
+    "tropical-punch",
+    "banana-cream",
+    "watermelon-lime"
+   ],
+   "member_handles": [
+    "vintage-cola",
+    "crisp-apple",
+    "ginger-ale",
+    "classic-grape",
+    "classic-root-beer",
+    "citrus-rush",
+    "orange-squeeze",
+    "lemon-lime",
+    "orange-cream",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "cherry-cola",
+    "ginger-lemon",
+    "strawberry-vanilla",
+    "cherry-vanilla",
+    "cream-soda",
+    "tropical-punch",
+    "banana-cream",
+    "watermelon-lime"
+   ]
+  },
+  {
+   "handle": "drinks",
+   "title": "Drinks",
+   "products_count_source": 36,
+   "members": [
+    "pomegranate-sparkle",
+    "crisp-apple",
+    "vintage-cola",
+    "shirley-temple",
+    "classic-root-beer",
+    "blackberry-vanilla",
+    "classic-grape",
+    "cream-soda",
+    "doctor-goodwin",
+    "raspberry-sherbet",
+    "cherry-cola",
+    "orange-cream",
+    "orange-squeeze",
+    "ginger-ale",
+    "citrus-rush",
+    "tropical-punch",
+    "lemon-lime",
+    "peaches-cream",
+    "classic-soda-variety-pack",
+    "ginger-lemon",
+    "strawberry-vanilla",
+    "banana-cream",
+    "fruity-fun-variety-pack",
+    "watermelon-lime",
+    "cherry-vanilla",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "crisp-apple",
+    "vintage-cola",
+    "shirley-temple",
+    "classic-root-beer",
+    "blackberry-vanilla",
+    "classic-grape",
+    "cream-soda",
+    "doctor-goodwin",
+    "raspberry-sherbet",
+    "cherry-cola",
+    "orange-cream",
+    "orange-squeeze",
+    "ginger-ale",
+    "citrus-rush",
+    "tropical-punch",
+    "lemon-lime",
+    "peaches-and-cream",
+    "classic-soda-variety-pack",
+    "ginger-lemon",
+    "strawberry-vanilla",
+    "banana-cream",
+    "fruity-fun-variety-pack",
+    "watermelon-lime",
+    "cherry-vanilla",
+    "favorites-variety-pack",
+    "gift-card"
+   ]
+  },
+  {
+   "handle": "gift-card",
+   "title": "Gift Card",
+   "products_count_source": 1,
+   "members": [],
+   "member_handles": [
+    "gift-card"
+   ]
+  },
+  {
+   "handle": "olipop-holiday-gifts",
+   "title": "Give the Gift of OLIPOP",
+   "products_count_source": 1,
+   "members": [],
+   "member_handles": [
+    "gift-card"
+   ]
+  },
+  {
+   "handle": "holiday",
+   "title": "Holiday",
+   "products_count_source": 4,
+   "members": [
+    "pomegranate-sparkle",
+    "crisp-apple",
+    "vintage-cola",
+    "ginger-ale"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "crisp-apple-6g-fiber",
+    "vintage-cola-6g-fiber",
+    "ginger-ale-6g-fiber"
+   ]
+  },
+  {
+   "handle": "homepage-product-carousel",
+   "title": "Homepage product carousel",
+   "products_count_source": 23,
+   "members": [
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime",
+    "shirley-temple"
+   ],
+   "member_handles": [
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime",
+    "shirley-temple"
+   ]
+  },
+  {
+   "handle": "shop-limited-edition",
+   "title": "Limited Edition",
+   "products_count_source": 4,
+   "members": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "shirley-temple"
+   ]
+  },
+  {
+   "handle": "olipop-minis",
+   "title": "MINIs",
+   "products_count_source": 6,
+   "members": [
+    "strawberry-vanilla",
+    "classic-grape",
+    "crisp-apple",
+    "ginger-ale",
+    "vintage-cola",
+    "orange-cream"
+   ],
+   "member_handles": [
+    "strawberry-vanilla-minis",
+    "classic-grape-minis",
+    "crisp-apple-minis",
+    "ginger-ale-minis",
+    "vintage-cola-minis",
+    "orange-cream-minis"
+   ]
+  },
+  {
+   "handle": "olipop-product-variants",
+   "title": "OLIPOP product variants",
+   "products_count_source": 19,
+   "members": [
+    "citrus-rush",
+    "classic-root-beer",
+    "cream-soda",
+    "classic-grape",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-squeeze",
+    "lemon-lime",
+    "ginger-lemon",
+    "doctor-goodwin",
+    "watermelon-lime",
+    "banana-cream",
+    "cherry-vanilla",
+    "tropical-punch",
+    "peaches-cream",
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack",
+    "orange-cream"
+   ],
+   "member_handles": [
+    "citrus-rush",
+    "classic-root-beer",
+    "cream-soda",
+    "classic-grape",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "orange-squeeze",
+    "lemon-lime",
+    "ginger-lemon",
+    "doctor-goodwin",
+    "watermelon-lime",
+    "banana-cream",
+    "cherry-vanilla",
+    "tropical-punch",
+    "peaches-and-cream",
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack",
+    "orange-cream"
+   ]
+  },
+  {
+   "handle": "order-tracking-best-sellers",
+   "title": "Order tracking - Best Sellers",
+   "products_count_source": 11,
+   "members": [
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "classic-root-beer",
+    "vintage-cola",
+    "cream-soda",
+    "peaches-cream",
+    "citrus-rush",
+    "ginger-ale",
+    "cherry-cola",
+    "strawberry-vanilla"
+   ],
+   "member_handles": [
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "classic-root-beer",
+    "vintage-cola",
+    "cream-soda",
+    "peaches-and-cream",
+    "citrus-rush",
+    "ginger-ale",
+    "cherry-cola",
+    "strawberry-vanilla"
+   ]
+  },
+  {
+   "handle": "single-flavor-packs",
+   "title": "Our Flavors",
+   "products_count_source": 22,
+   "members": [
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ],
+   "member_handles": [
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "cherry-vanilla",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime"
+   ]
+  },
+  {
+   "handle": "product-promo",
+   "title": "Product Promo",
+   "products_count_source": 0,
+   "members": [],
+   "member_handles": []
+  },
+  {
+   "handle": "rebuy-surplus-offer",
+   "title": "Rebuy Surplus Offer",
+   "products_count_source": 2,
+   "members": [
+    "doctor-goodwin",
+    "lemon-lime"
+   ],
+   "member_handles": [
+    "doctor-goodwin",
+    "lemon-lime"
+   ]
+  },
+  {
+   "handle": "dev-subscription-page-collection",
+   "title": "Subscriptions",
+   "products_count_source": 27,
+   "members": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "cherry-vanilla",
+    "peaches-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime",
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "pomegranate-sparkle",
+    "raspberry-sherbet",
+    "blackberry-vanilla",
+    "shirley-temple",
+    "crisp-apple",
+    "classic-grape",
+    "vintage-cola",
+    "classic-root-beer",
+    "cream-soda",
+    "orange-cream",
+    "strawberry-vanilla",
+    "cherry-cola",
+    "citrus-rush",
+    "ginger-ale",
+    "cherry-vanilla",
+    "peaches-and-cream",
+    "doctor-goodwin",
+    "orange-squeeze",
+    "lemon-lime",
+    "tropical-punch",
+    "ginger-lemon",
+    "banana-cream",
+    "watermelon-lime",
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ]
+  },
+  {
+   "handle": "variety-packs",
+   "title": "Variety Packs",
+   "products_count_source": 4,
+   "members": [
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ],
+   "member_handles": [
+    "classic-soda-variety-pack",
+    "fruity-fun-variety-pack",
+    "favorites-variety-pack"
+   ]
+  },
+  {
+   "handle": "winter-cans",
+   "title": "Winter Cans",
+   "products_count_source": 0,
+   "members": [],
+   "member_handles": []
+  }
+ ]
+}

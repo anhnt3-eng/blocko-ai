@@ -1,0 +1,43 @@
+---
+title: Sign Up for Emails and Texts | fizzpop
+description: Join the fizzpop list by email or SMS for new flavor news, giveaways and reward points. Unsubscribe whenever you like.
+canonical: signup.html
+newsletter: false
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Sign up", "item": "{{base}}/signup.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Sign up</li></ol></nav>
+    <h1 id="ph-title">Get first dibs on the good stuff.</h1>
+    <p>New flavors, giveaways and member-only drops, straight to your inbox or phone.</p>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="form-title">
+  <div class="blko-container blko-ec-narrow" data-signup>
+    <h2 id="form-title" class="blko-sr">Sign up form</h2>
+    <div>
+      <form class="blko-ec-form" data-blko-form novalidate>
+        <fieldset class="blko-ps-picks">
+          <legend class="blko-eyebrow">How should we reach you?</legend>
+          <ul class="blko-ec-chips">
+            <li><label><input type="radio" name="channel" value="email" checked><span>Email</span></label></li>
+            <li><label><input type="radio" name="channel" value="sms"><span>Text (SMS)</span></label></li>
+          </ul>
+        </fieldset>
+        <div class="blko-field" data-email-only><label for="su-email">Email</label><input class="blko-input" id="su-email" name="email" type="email" autocomplete="email" required><span class="blko-field__err" hidden>Enter a valid email address.</span></div>
+        <div class="blko-field" data-sms-only hidden><label for="su-phone">Mobile number</label><input class="blko-input" id="su-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="blko-field__err" hidden>Enter your mobile number.</span></div>
+        <p class="blko-ec-note" data-sms-only hidden>By signing up you agree to get recurring texts. Message and data rates may apply. Reply STOP to cancel.</p>
+        <button class="blko-btn" type="submit" data-track="cta-signup-submit">Sign me up</button>
+        <p class="blko-cta-note">Earn <span data-signup-pts>150 reward points</span> for joining. Unsubscribe any time.</p>
+      </form>
+      <p class="blko-alert blko-alert--ok" data-blko-ok hidden role="status">You are in. Check your inbox or phone for a welcome message.</p>
+      <p class="blko-alert blko-alert--err" data-blko-err hidden role="alert">We could not send that. Check your connection and try again.</p>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>

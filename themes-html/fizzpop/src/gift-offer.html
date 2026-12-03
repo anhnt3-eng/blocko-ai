@@ -1,0 +1,56 @@
+---
+title: Gift Offer | Send fizzpop Soda to a Friend
+description: Gift a 12-can variety pack or a custom box of prebiotic soda. Ships free from $50 in the contiguous U.S. and arrives ready to chill.
+canonical: gift-offer.html
+og_image: img/banner-gift-offer-d.webp
+og_alt: A hand placing a soda can into a shipping box
+jsonld:
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{base}}/index.html"}, {"@type": "ListItem", "position": 2, "name": "Gift offer", "item": "{{base}}/gift-offer.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/pages-shop.css">
+<section class="blko-banner" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{asset:img/banner-gift-offer-m.webp}}">
+    <img src="{{asset:img/banner-gift-offer-d.webp}}" alt="A hand placing a soda can into a shipping box" width="1800" height="500" fetchpriority="high">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    <nav class="blko-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Gift offer</li></ol></nav>
+    <h1 id="ph-title">Gift the fizz. Look like a legend.</h1>
+    <p class="blko-banner__lead">Send a box of prebiotic soda to someone you like. Pick a pack or build a custom box.</p>
+  </div>
+</section>
+
+<section class="blko-section" aria-labelledby="gp-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="gp-title">Pick the pack</h2><p>Three variety packs, four flavors each. Choose one, then send it.</p></div>
+    <fieldset class="blko-ps-picks" data-gift-pick>
+      <legend class="blko-sr">Choose a variety pack</legend>
+      <div class="blko-ps-picks__grid">
+        <label class="blko-ps-pick"><input type="radio" name="pack" value="favorites-variety-pack" data-title="Favorites Variety Pack" checked><span class="blko-ps-pick__media"><img src="{{asset:img/pack-favorites-variety-pack.webp}}" alt="Favorites Variety Pack of soda cans" width="560" height="736" loading="lazy"></span><span class="blko-ps-pick__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Favorites Variety Pack</b><small>12 cans &middot; {{price:favorites-variety-pack}}</small><em>Strawberry Vanilla, Classic Grape, Cream Soda, Classic Root Beer.</em></label>
+        <label class="blko-ps-pick"><input type="radio" name="pack" value="fruity-fun-variety-pack" data-title="Fruity Fun Variety Pack"><span class="blko-ps-pick__media"><img src="{{asset:img/pack-fruity-fun-variety-pack.webp}}" alt="Fruity Fun Variety Pack of soda cans" width="560" height="736" loading="lazy"></span><span class="blko-ps-pick__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Fruity Fun Variety Pack</b><small>12 cans &middot; {{price:fruity-fun-variety-pack}}</small><em>Strawberry Vanilla, Classic Grape, Cherry Cola, Lemon Lime.</em></label>
+        <label class="blko-ps-pick"><input type="radio" name="pack" value="classic-soda-variety-pack" data-title="Classic Soda Variety Pack"><span class="blko-ps-pick__media"><img src="{{asset:img/pack-classic-soda-variety-pack.webp}}" alt="Classic Soda Variety Pack of soda cans" width="560" height="736" loading="lazy"></span><span class="blko-ps-pick__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Classic Soda Variety Pack</b><small>12 cans &middot; {{price:classic-soda-variety-pack}}</small><em>Vintage Cola, Cream Soda, Classic Root Beer, Ginger Ale.</em></label>
+      </div>
+    </fieldset>
+    <div class="blko-ps-center">
+      <a class="blko-btn" href="product.html?h=favorites-variety-pack" data-gift-cta data-track="cta-gift-offer-pack">Gift this pack</a>
+      <span class="blko-cta-price"><span data-gift-name>Favorites Variety Pack</span> <small class="blko-cta-note">12 cans</small></span>
+    </div>
+    <p class="blko-ps-note blko-center">Prefer to let them choose? <a class="blko-link" href="gift-card.html" data-track="link-gift-card">Send a gift card</a>.</p>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" aria-labelledby="gh-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="gh-title">Gifting in three moves</h2></div>
+    <div class="blko-grid blko-grid--3 blko-ec-steps3">
+      <div class="blko-card blko-ec-card"><h3>Pick the box</h3><p>A variety pack, or build a custom 12-can box in the box builder.</p></div>
+      <div class="blko-card blko-ec-card"><h3>Ship it to them</h3><p>Enter their address at checkout. Free shipping from $50 in the contiguous U.S.</p></div>
+      <div class="blko-card blko-ec-card"><h3>Take the credit</h3><p>Cans arrive room temperature. They chill and sip.</p></div>
+    </div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="bundle-builder.html" data-track="cta-gift-offer-build">Build a custom box</a><span class="blko-cta-price">$35.99 <small class="blko-cta-note">12 cans</small></span></div>
+  </div>
+</section>
+
+<script src="../assets/extra-commerce.js" defer></script>
+<script src="../assets/pages-shop.js" defer></script>

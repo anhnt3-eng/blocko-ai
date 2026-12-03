@@ -1,0 +1,112 @@
+---
+title: Shop all flavors | fizzpop prebiotic soda
+description: Browse 23 prebiotic soda flavors by fiber line, flavor family or pack size. 12-packs from $35.99, free shipping on subscriptions and on orders over $50.
+canonical: collection.html
+og_image: img/group-stack.webp
+og_alt: A stack of colorful soda cans
+nav: collection.html
+jsonld:
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{base}}/index.html"},{"@type":"ListItem","position":2,"name":"Shop all flavors","item":"{{base}}/collection.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between the 9g and 6g fiber lines?","acceptedAnswer":{"@type":"Answer","text":"Fiber grams, fiber sources and storage. The 9g line uses chicory root and Jerusalem artichoke inulin plus cassava fiber and ships from our cold-chain partners. The 6g line uses acacia, guar and cassava fiber and keeps on a shelf."}},{"@type":"Question","name":"Do the cans need to be refrigerated?","acceptedAnswer":{"@type":"Answer","text":"Cans ship at room temperature. After they arrive, keep the 9g line cold. The 6g line and MINIs can live in your pantry. Chill any can for 12 to 24 hours before opening for the best taste."}},{"@type":"Question","name":"Which flavors should I try first?","acceptedAnswer":{"@type":"Answer","text":"Start with a variety pack: four flavors in 12 cans, so you can find a favorite before committing to a full box. Bestsellers are Classic Grape, Vintage Cola and Cream Soda."}}]}]
+---
+<link rel="stylesheet" href="../assets/extra-system.css">
+<section class="blko-chead" aria-labelledby="coll-title">
+  <div class="blko-container">
+    <nav aria-label="Breadcrumb"><ol class="blko-breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page" data-coll-crumb>Shop all flavors</li></ol></nav>
+    <div class="blko-chead__row">
+      <div>
+        <h1 id="coll-title" data-coll-title>All flavors</h1>
+        <p data-coll-desc>Twenty-three ways to fizz. Pick a fiber line, a flavor family or a pack size, then toss a 12-pack in the cart.</p>
+      </div>
+      <img class="blko-chead__img" src="{{asset:img/chead-cans.webp}}" alt="Five fizzpop flavors lined up" width="625" height="284" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="blko-section blko-section--collection" data-blko-collection aria-label="Products">
+  <script type="application/json" id="blko-collections">{{collection_json}}</script>
+  <div class="blko-container blko-clayout">
+    <aside class="blko-filters" id="filters" aria-label="Collections and filters">
+      <div class="blko-filters__head">
+        <h2>Filter &amp; sort</h2>
+        <button class="blko-iconbtn" type="button" data-blko-close aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="blko-filters__body">
+        {{collection_nav}}
+        <div class="blko-filters__sort">
+          <label for="sort-m">Sort by</label>
+          <select class="blko-select" id="sort-m" data-blko-sort-m>
+            <option value="featured">Featured</option><option value="az">Name A to Z</option><option value="za">Name Z to A</option><option value="low">Price, low to high</option>
+          </select>
+        </div>
+        <div class="blko-facets">{{collection_filters}}</div>
+      </div>
+      <div class="blko-filters__foot">
+        <button class="blko-btn blko-btn--block" type="button" data-blko-close data-blko-apply>Apply (23)</button>
+        <button class="blko-linkbtn" type="button" data-blko-clear>Clear all</button>
+      </div>
+    </aside>
+
+    <div class="blko-cmain">
+      {{collection_tabs}}
+      <div class="blko-ctool">
+        <p class="blko-ctool__count" aria-live="polite" data-blko-count>23 flavors</p>
+        <button class="blko-btn blko-btn--ghost blko-btn--sm blko-ctool__filter" type="button" data-blko-open="filters" aria-controls="filters" data-track="cta-collection-filters">Filter &amp; sort</button>
+        <div class="blko-ctool__sort">
+          <label for="sort">Sort by</label>
+          <select class="blko-select" id="sort" data-blko-sort>
+            <option value="featured">Featured</option><option value="az">Name A to Z</option><option value="za">Name Z to A</option><option value="low">Price, low to high</option>
+          </select>
+        </div>
+        <div class="blko-ctool__dens" role="group" aria-label="Grid density">
+          <button type="button" data-cols="3" aria-pressed="true" aria-label="3 columns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z"/></svg></button>
+          <button type="button" data-cols="4" aria-pressed="false" aria-label="4 columns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3v14H3zM8 5h3v14H8zM13 5h3v14h-3zM18 5h3v14h-3z"/></svg></button>
+        </div>
+      </div>
+      <div class="blko-fchips" data-blko-chips hidden></div>
+      <h2 class="blko-sr" id="grid-title">Flavors</h2>
+      <div class="blko-cgrid" data-blko-grid data-cols="3" aria-labelledby="grid-title">
+        {{card:classic-grape:eager}}
+        {{card:strawberry-vanilla:eager}}
+        {{card:cherry-cola:eager}}
+        {{cards:vintage-cola,cream-soda}}
+        <article class="blko-pcard blko-promo" data-promo>
+          <p class="blko-eyebrow">Subscribe and save</p>
+          <h3>15% off every box</h3>
+          <p>Free shipping, plus swap, skip or cancel any time.</p>
+          <a class="blko-btn blko-btn--light" href="subscription.html" data-track="cta-collection-promo-subscribe">Start saving</a>
+        </article>
+        {{cards:orange-cream,lemon-lime,peaches-cream,crisp-apple,classic-root-beer,ginger-ale,citrus-rush,blackberry-vanilla,cherry-vanilla,banana-cream,watermelon-lime,tropical-punch,orange-squeeze,ginger-lemon,doctor-goodwin,shirley-temple,raspberry-sherbet,pomegranate-sparkle}}
+        {{cards:favorites-variety-pack,fruity-fun-variety-pack,classic-soda-variety-pack}}
+      </div>
+      <div class="blko-note-box" data-blko-none hidden>
+        <h2>No flavors match that combo</h2>
+        <p>Loosen a filter or clear them all to see every flavor.</p>
+        <p><button class="blko-btn" type="button" data-blko-clear data-track="cta-collection-reset">Clear all filters</button></p>
+      </div>
+      <div class="blko-section__foot blko-cmore" data-blko-more>
+        <p aria-live="polite" data-blko-showing>Showing 12 of 23</p>
+        <button class="blko-btn blko-btn--ghost" type="button" data-blko-loadmore data-track="cta-collection-load-more">Load more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint blko-seo" aria-labelledby="seo-title">
+  <div class="blko-container blko-seo__grid">
+    <div class="blko-seo__txt">
+      <p class="blko-eyebrow">Good to know</p>
+      <h2 id="seo-title">About our prebiotic sodas</h2>
+      <p>fizzpop is prebiotic soda with 6g to 9g of plant fiber, 5g of sugar or less and 50 calories or less in every 12 fl oz can. Choose the 9g fiber line for the full lineup, the 6g line for something lighter that keeps on the shelf, or MINIs when you want a smaller can.</p>
+      <p>Not sure where to start? Variety packs mix four flavors in 12 cans. Subscribe and you save 15% on every box, with free shipping in the contiguous U.S. and the freedom to swap, skip or cancel any time. Orders over $50 ship free too.</p>
+      <ul class="blko-seo__facts"><li><strong>6–9g</strong><span>plant fiber</span></li><li><strong>5g</strong><span>sugar or less</span></li><li><strong>50</strong><span>calories or less</span></li><li><strong>15%</strong><span>off with subscribe</span></li></ul>
+    </div>
+    <div class="blko-seo__faq">
+      <h3>Questions about this collection</h3>
+      <div class="blko-acc blko-acc--start">
+      <div class="blko-acc__item"><h4><button class="blko-acc__btn" type="button" id="cq1" aria-expanded="false" aria-controls="ca1">What is the difference between the 9g and 6g fiber lines?</button></h4><div class="blko-acc__panel" id="ca1" role="region" aria-labelledby="cq1" hidden><p>Fiber grams, fiber sources and storage. The 9g line uses chicory root and Jerusalem artichoke inulin plus cassava fiber. The 6g line uses acacia, guar and cassava fiber and keeps on a shelf.</p></div></div>
+      <div class="blko-acc__item"><h4><button class="blko-acc__btn" type="button" id="cq2" aria-expanded="false" aria-controls="ca2">Do the cans need to be refrigerated?</button></h4><div class="blko-acc__panel" id="ca2" role="region" aria-labelledby="cq2" hidden><p>Cans ship at room temperature. After they arrive, keep the 9g line cold. The 6g line and MINIs can live in your pantry. Chill any can for 12 to 24 hours before opening for the best taste.</p></div></div>
+      <div class="blko-acc__item"><h4><button class="blko-acc__btn" type="button" id="cq3" aria-expanded="false" aria-controls="ca3">Which flavors should I try first?</button></h4><div class="blko-acc__panel" id="ca3" role="region" aria-labelledby="cq3" hidden><p>Start with a variety pack: four flavors in 12 cans, so you can find a favorite before committing to a full box. Bestsellers are Classic Grape, Vintage Cola and Cream Soda.</p></div></div>
+    </div>
+  </div>
+</section>
+<script src="../assets/extra-system.js" defer></script>
