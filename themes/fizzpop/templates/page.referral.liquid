@@ -1,0 +1,21 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css,loyalty.css' %}
+{% assign page_js = 'content-pages.js' %}
+{% capture seo_fallback %}Share your personal link with friends. They get a welcome discount on prebiotic soda and you earn a reward after their first order ships.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Share the fizz. Both of you win.', lead: 'Send a friend your link. When they order, you both get a reward.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-referral', button_label: 'Get my link', button_to: '#app-referral' %}{% endblock %}
+
+{% block 'content-cards', cols: '3', uid: 'ref-steps', heading: 'How it works', grid_class: 'blko-ec-steps3' %}
+  {% block 'content-cards--card', title: 'Grab your link', text: 'Log in to find your personal referral link in your account.', ec: true %}{% endblock %}
+  {% block 'content-cards--card', title: 'Send it around', text: 'Group chat, story, bio. Anywhere your friends hang out.', ec: true %}{% endblock %}
+  {% block 'content-cards--card', title: 'They order, you both get rewarded', text: 'Your friend gets a welcome discount. You get a reward after their first order.', ec: true %}{% endblock %}
+{% endblock %}
+
+{% block 'content-referral', heading: 'Your link, ready to share', guest_text: 'Log in to get your personal link. New here? Join Rewards in a minute.', login_label: 'Log in to get my link', join_label: 'Join Rewards' %}{% endblock %}
+
+{% block 'content-section', uid: 'terms-title' %}
+  {% block 'content-rich', kind: 'prose', narrow: true, html: '<h2>The fine print</h2><ul> <li>New customers only. The reward unlocks after the referred order ships.</li> <li>You cannot refer yourself or another account in your household.</li> <li>Rewards and discounts do not stack with every other offer. Checkout shows what applies.</li> <li>We can pause or end the program for misuse.</li> </ul>', button_label: 'Shop while you share', button_to: 'shop' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

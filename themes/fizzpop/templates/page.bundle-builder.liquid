@@ -1,0 +1,11 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% assign page_js = 'content-bundle.js' %}
+{% capture seo_fallback %}Mix and match 12 cans from 23 prebiotic soda flavors, watch the box fill up and add it to your cart, or save {{ settings.subscription_percent | default: 15 }}% when you subscribe.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Build your own box of 12.', lead: 'Pick any mix of our 23 flavors until the box is full. One price, no pack rules.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-bundle-builder' %}{% endblock %}
+
+{% block 'content-bundle-builder', size: 12, steps: 'Size|One box, 12 cans;Flavors|Mix any of the 23;Review|Check the box, add to cart' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

@@ -1,0 +1,70 @@
+{% doc %}
+  Home "Why us": heading, 4 points (child blocks shop-why--item) and an optional lineup image.
+{% enddoc %}
+{%- liquid
+  assign d_eyebrow = 'blko.shop.why.eyebrow' | t
+  assign d_heading = 'blko.shop.why.heading' | t
+  assign d_text = 'blko.shop.why.text' | t
+  assign d_button = 'blko.shop.why.button' | t
+  assign eyebrow = eyebrow | default: d_eyebrow
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+  assign button_label = button_label | default: d_button
+  assign button_url = button_url | default: routes.all_products_collection_url
+-%}
+<section class="blko-section blko-section--tint blko-why" aria-labelledby="why-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      {%- if eyebrow != blank -%}<p class="blko-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="why-title">{{ heading | escape }}</h2>
+      {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="blko-why__list">{{ content }}</ul>
+    {%- if lineup_image != blank -%}
+      <figure class="blko-why__lineup">{% render 'image', image: lineup_image, alt: lineup_alt, width: 1600, widths: '640, 960, 1280, 1600', sizes: '(min-width: 1200px) 1200px, 100vw' %}</figure>
+    {%- endif -%}
+    <div class="blko-section__foot"><a class="blko-btn" href="{{ button_url }}" data-track="cta-why-find">{{ button_label | escape }}</a></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_why.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.shop.shop_why.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_why.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_why.text.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "lineup_image",
+      "label": "t:blko_schema.shop.shop_why.lineup_image.label"
+    },
+    {
+      "type": "text",
+      "id": "lineup_alt",
+      "label": "t:blko_schema.shop.shop_why.lineup_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.shop.shop_why.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "t:blko_schema.shop.shop_why.button_url.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css,loyalty.css' %}
+{% assign page_js = 'content-pages.js' %}
+{% capture seo_fallback %}Earn 1 point per $1, 2 points a day and bonus points for following or signing up. Turn points into dollars off your next box of prebiotic soda.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Sip more, earn more.', lead: 'Collect points for buying, posting, following and showing up daily. Cash them in for dollars off your next box.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-rewards', button_label: 'Join Rewards', button_to: 'register' %}{% endblock %}
+
+{% block 'content-loyalty', view: 'steps', uid: 'how-title', heading: 'How it works', text: 'Three steps. No punch cards.' %}
+  {% block 'content-loyalty--step', item_index: 1, svg: "<circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 3.6-7 8-7s8 3 8 7'/>", title: 'Join free', text: 'Create an account and start with a welcome bonus.' %}{% endblock %}
+  {% block 'content-loyalty--step', item_index: 2, svg: "<path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/>", title: 'Earn points', text: 'Shop, upload receipts, follow us and do the daily action.' %}{% endblock %}
+  {% block 'content-loyalty--step', item_index: 3, svg: "<rect x='3' y='6' width='18' height='13' rx='2'/><path d='M3 10h18M7 15h4'/>", title: 'Cash in', text: 'Turn points into dollars off your next order at checkout.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-loyalty', view: 'earn', tone: 'tint', uid: 'earn-title', heading: 'Six ways to stack points', text: 'Some you do once, some you do every day.' %}{% endblock %}
+
+{% block 'content-loyalty', view: 'tiers', uid: 'tiers-title', heading: 'Three VIP tiers', text: 'The more you sip, the more each order earns.' %}{% endblock %}
+
+{% block 'content-loyalty', view: 'redeem', tone: 'tint', uid: 'redeem-title', heading: 'What your points get you', text: 'Open your Rewards panel, pick a reward, and the discount lands at checkout.' %}{% endblock %}
+
+{% block 'content-accordion', uid: 'rf', heading: 'Rewards questions', text: 'Everything about points, tiers and cashing in. Still curious? We are a message away.', side: true, button_label: 'Contact us', button_to: 'contact' %}
+  {% block 'content-accordion--item', uid: 'rf', item_index: 1, question: 'How do I earn points?', answer: '<p>Spend online, upload a receipt from a store purchase, do a daily action, follow us on social or sign up for emails and texts.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'rf', item_index: 2, question: 'What do points get me?', answer: '<p>Points turn into dollars off a future order. You pick when to cash in.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'rf', item_index: 3, question: 'Do store purchases count?', answer: '<p>Yes. Upload your receipt and earn 1 point per $1, same as online.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'rf', item_index: 4, question: 'Is there a daily thing?', answer: '<p>Yes. A quick daily action earns 2 points a day. Small, but it stacks.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-loyalty', view: 'me', tone: 'tint', uid: 'mine-title', eyebrow: 'Free to join', heading: 'Start stacking today.', join_text: 'Create an account and your welcome bonus is waiting. Points land on every order from the first one.', join_button: 'Join Rewards', asset: 'home-rewards-gifts', alt: 'Gift-wrapped [shop] four-packs stacked next to a cheerful yeti mascot', w: 900, h: 600 %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

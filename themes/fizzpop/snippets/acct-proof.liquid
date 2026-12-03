@@ -1,0 +1,12 @@
+{%- doc -%}
+  Why-join strip on login/register. Values come from theme settings; each item hides when its setting is empty.
+{%- enddoc -%}
+{%- liquid
+  assign proof_pct = settings.subscription_percent | default: 15
+  assign proof_free = settings.free_shipping_threshold | default: 70 | times: 100 | money_without_trailing_zeros
+-%}
+<ul class="blko-ps-proof" aria-label="{{ 'blko.acct.proof.label' | t }}">
+  <li><strong>{{ 'blko.acct.proof.rewards_title' | t }}</strong><span>{{ 'blko.acct.proof.rewards_text' | t }}</span></li>
+  {%- if proof_pct > 0 -%}<li><strong>{{ 'blko.acct.proof.save_title' | t: percent: proof_pct }}</strong><span>{{ 'blko.acct.proof.save_text' | t }}</span></li>{%- endif -%}
+  {%- if proof_free != blank -%}<li><strong>{{ 'blko.acct.proof.ship_title' | t: amount: proof_free }}</strong><span>{{ 'blko.acct.proof.ship_text' | t }}</span></li>{%- endif -%}
+</ul>

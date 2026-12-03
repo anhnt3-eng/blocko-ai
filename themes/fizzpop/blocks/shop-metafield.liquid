@@ -1,0 +1,123 @@
+{% doc %}
+  Generic metafield block. Pick the object (product, collection, shop, page, article), type namespace.key, add a label. Renders by metafield type, hides when empty. Works with any metafield without code.
+  @param {string} [source] - product | collection | shop | page | article (default product)
+  @param {string} [key] - namespace.key
+  @param {string} [label]
+  @param {string} [json_key] - for json metafields, the key to print
+{% enddoc %}
+{%- liquid
+  assign src = source | default: 'product'
+  assign key_parts = key | split: '.'
+  assign mf_ns = key_parts[0]
+  assign mf_key = key_parts[1]
+  assign mf = blank
+  if mf_ns != blank and mf_key != blank
+    case src
+      when 'collection'
+        assign mf = collection.metafields[mf_ns][mf_key]
+      when 'shop'
+        assign mf = shop.metafields[mf_ns][mf_key]
+      when 'page'
+        assign mf = page.metafields[mf_ns][mf_key]
+      when 'article'
+        assign mf = article.metafields[mf_ns][mf_key]
+      else
+        assign mf = product.metafields[mf_ns][mf_key]
+    endcase
+  endif
+  assign mf_type = mf.type
+  assign mf_val = mf.value
+  assign mf_json = blank
+  if mf_type == 'json' and json_key != blank
+    assign mf_json = mf_val[json_key]
+  endif
+-%}
+{%- if mf != blank and mf_val != blank -%}
+<section class="blko-section blko-metafield" data-metafield="{{ key | escape }}">
+  <div class="blko-container">
+    {%- if label != blank -%}<h2 class="blko-metafield__label">{{ label | escape }}</h2>{%- endif -%}
+    <div class="blko-metafield__value">
+      {%- case mf_type -%}
+        {%- when 'json' -%}
+          {%- if json_key != blank -%}
+            {%- if mf_json != blank -%}<p>{{ mf_json | escape }}</p>{%- endif -%}
+          {%- else -%}
+            <dl class="blko-metafield__list">{%- for pair in mf_val -%}<dt>{{ pair[0] | replace: '_', ' ' | capitalize | escape }}</dt><dd>{{ pair[1] | escape }}</dd>{%- endfor -%}</dl>
+          {%- endif -%}
+        {%- when 'file_reference' -%}
+          {%- if mf_val.width != blank -%}
+            {%- assign mf_alt = mf_val.alt | default: label -%}{% render 'image', image: mf_val, alt: mf_alt, width: 1200, widths: '480, 720, 1200', sizes: '(min-width: 900px) 60vw, 100vw' %}
+          {%- elsif mf_val.url != blank -%}
+            <a class="blko-link" href="{{ mf_val.url }}">{{ label | default: mf_val.url | escape }}</a>
+          {%- endif -%}
+        {%- when 'product_reference' -%}
+          {% render 'product-card', product: mf_val, heading: 'h3' %}
+        {%- when 'list.product_reference' -%}
+          <div class="blko-grid blko-grid--4">{%- for p in mf_val -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}</div>
+        {%- when 'rich_text_field' -%}
+          {{ mf | metafield_tag }}
+        {%- when 'multi_line_text_field' -%}
+          <p>{{ mf_val | escape | newline_to_br }}</p>
+        {%- else -%}
+          {%- if mf_type contains 'list.' -%}
+            <ul>{%- for it in mf_val -%}<li>{{ it | escape }}</li>{%- endfor -%}</ul>
+          {%- else -%}
+            {{ mf | metafield_tag }}
+          {%- endif -%}
+      {%- endcase -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_metafield.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:blko_schema.shop.shop_metafield.source.label",
+      "options": [
+        {
+          "value": "product",
+          "label": "t:blko_schema.shop.shop_metafield.source.option_product"
+        },
+        {
+          "value": "collection",
+          "label": "t:blko_schema.shop.shop_metafield.source.option_collection"
+        },
+        {
+          "value": "shop",
+          "label": "t:blko_schema.shop.shop_metafield.source.option_shop"
+        },
+        {
+          "value": "page",
+          "label": "t:blko_schema.shop.shop_metafield.source.option_page"
+        },
+        {
+          "value": "article",
+          "label": "t:blko_schema.shop.shop_metafield.source.option_article"
+        }
+      ],
+      "default": "product"
+    },
+    {
+      "type": "text",
+      "id": "key",
+      "label": "t:blko_schema.shop.shop_metafield.key.label",
+      "info": "t:blko_schema.shop.shop_metafield.key.info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.shop.shop_metafield.label.label"
+    },
+    {
+      "type": "text",
+      "id": "json_key",
+      "label": "t:blko_schema.shop.shop_metafield.json_key.label",
+      "info": "t:blko_schema.shop.shop_metafield.json_key.info"
+    }
+  ]
+}
+{% endschema %}

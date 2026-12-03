@@ -1,0 +1,56 @@
+/* Subscription page: product + delivery plan picker built from real selling plans.
+   Data: <script type="application/json" data-sub-data> printed by the block (handle, title, image, variant id, price, plans with computed price, in cents).
+   Adds the variant with its selling_plan through BlkoCart. The discount comes from the selling plan, nothing is hardcoded. */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-sub-picker]');
+  if (!root) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var data = [];
+  try { data = JSON.parse($('[data-sub-data]', root).textContent); } catch (e) {}
+  var cfg = {};
+  try { cfg = JSON.parse(document.getElementById('blko-config').textContent); } catch (e) {}
+  var money = function (cents) { try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: cfg.currency || 'USD' }).format(cents / 100); } catch (e) { return String(cents / 100); } };
+  var form = $('[data-subscription-form]', root), plansBox = $('[data-sub-plans]', root), addBtn = $('[data-sub-add]', root);
+  var current = null, planId = null;
+  function setImg(img, p) { if (!img || !p.image || p.image.indexOf('http') !== 0) return; img.src = p.image; img.width = p.w; img.height = p.h; img.alt = p.title; img.hidden = false; }
+  function plansFor(p) {
+    plansBox.textContent = '';
+    p.plans.forEach(function (pl, i) {
+      var label = document.createElement('label'), input = document.createElement('input'), b = document.createElement('b');
+      label.className = 'blko-sub-freqcard';
+      input.type = 'radio'; input.name = 'frequency'; input.value = pl.id; input.checked = i === 0;
+      b.textContent = pl.name;
+      label.appendChild(input); label.appendChild(b); plansBox.appendChild(label);
+    });
+    planId = p.plans.length ? p.plans[0].id : null;
+  }
+  function update() {
+    if (!current) return;
+    var pl = current.plans.filter(function (x) { return String(x.id) === String(planId); })[0] || current.plans[0];
+    setImg($('[data-sub-hero-img]'), current); setImg($('[data-sub-summary-img]', root), current);
+    $('[data-sub-summary-name]', root).textContent = current.title;
+    $('[data-sub-summary-frequency]', root).textContent = pl ? pl.name : '';
+    $('[data-sub-price]', root).textContent = pl ? money(pl.price) : money(current.price);
+    var cmp = $('[data-sub-compare]', root), save = $('[data-sub-save]', root);
+    if (pl && pl.price < current.price) {
+      cmp.textContent = money(current.price); cmp.hidden = false;
+      save.textContent = Math.round((1 - pl.price / current.price) * 100) + '%'; save.hidden = false;
+    } else { cmp.hidden = true; save.hidden = true; }
+    addBtn.disabled = !pl;
+  }
+  function pick(handle) {
+    current = data.filter(function (p) { return p.handle === handle; })[0] || data[0];
+    if (!current) return;
+    plansFor(current); update();
+  }
+  if (form) form.addEventListener('change', function (e) { if (e.target.name === 'flavor') pick(e.target.value); });
+  plansBox.addEventListener('change', function (e) { if (e.target.name === 'frequency') { planId = e.target.value; update(); } });
+  addBtn.addEventListener('click', function () {
+    if (!current || !planId || !window.BlkoCart) return;
+    window.BlkoCart.add([{ id: current.variant, quantity: 1, selling_plan: planId }]);
+  });
+  var first = $('input[name=flavor]:checked', root) || $('input[name=flavor]', root);
+  if (first) { first.checked = true; pick(first.value); }
+})();

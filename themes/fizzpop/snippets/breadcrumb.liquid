@@ -1,0 +1,34 @@
+{%- doc -%}
+  Visible breadcrumb + BreadcrumbList JSON-LD. Home is added automatically.
+  @param {string} [trail_1_title] - first crumb after Home (title)
+  @param {string} [trail_1_url] - its url (empty = current page, no link)
+  @param {string} [trail_2_title] - second crumb
+  @param {string} [trail_2_url]
+  @param {string} current - current page title (last crumb, aria-current)
+{%- enddoc -%}
+<nav class="blko-breadcrumb-wrap" aria-label="{{ 'blko.general.breadcrumb' | t }}">
+  <ol class="blko-breadcrumb">
+    <li><a href="{{ routes.root_url }}">{{ 'blko.general.home' | t }}</a></li>
+    {%- if trail_1_title != blank -%}<li>{% if trail_1_url != blank %}<a href="{{ trail_1_url }}">{{ trail_1_title | escape }}</a>{% else %}{{ trail_1_title | escape }}{% endif %}</li>{%- endif -%}
+    {%- if trail_2_title != blank -%}<li>{% if trail_2_url != blank %}<a href="{{ trail_2_url }}">{{ trail_2_title | escape }}</a>{% else %}{{ trail_2_title | escape }}{% endif %}</li>{%- endif -%}
+    <li aria-current="page">{{ current | escape }}</li>
+  </ol>
+</nav>
+{%- liquid
+  assign bc_home = shop.url | append: routes.root_url
+  assign bc_pos = 2
+-%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ 'blko.general.home' | t | json }},"item":{{ bc_home | json }}}
+{%- if trail_1_title != blank -%}
+,{"@type":"ListItem","position":{{ bc_pos }},"name":{{ trail_1_title | json }}{% if trail_1_url != blank %},"item":{{ trail_1_url | prepend: shop.url | json }}{% endif %}}
+{%- assign bc_pos = bc_pos | plus: 1 -%}
+{%- endif -%}
+{%- if trail_2_title != blank -%}
+,{"@type":"ListItem","position":{{ bc_pos }},"name":{{ trail_2_title | json }}{% if trail_2_url != blank %},"item":{{ trail_2_url | prepend: shop.url | json }}{% endif %}}
+{%- assign bc_pos = bc_pos | plus: 1 -%}
+{%- endif -%}
+,{"@type":"ListItem","position":{{ bc_pos }},"name":{{ current | json }},"item":{{ canonical_url | json }}}
+]}
+</script>

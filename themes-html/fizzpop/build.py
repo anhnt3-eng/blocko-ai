@@ -52,8 +52,8 @@ def card(slug, eager=False):
     p = BY[slug]
     flavor = p["flavor_token"].replace("--flavor-", "") if p["flavor_token"] else "pack"
     w, h = p["image_size"]
-    href = "product.html?h=" + p["handle"]
     is_pack = p["type"] == "variety"
+    href = ("product-bundle.html?h=" if is_pack else "product.html?h=") + p["handle"]
     unit = "12 cans" if is_pack else "12-pack"
     note = "" if p["available"] else '<span class="blko-badge blko-badge--soldout">Sold out</span>'
     if is_pack and p["available"]:

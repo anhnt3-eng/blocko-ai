@@ -1,0 +1,11 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css,locator.css,leaflet.css' %}
+{% assign page_js = 'leaflet.js,content-locator.js' %}
+{% capture seo_fallback %}Search by city or zip to find {{ shop.name }} prebiotic soda near you, or skip the trip and order online with free shipping on subscriptions and {{ settings.free_shipping_threshold | default: 70 | times: 100 | money_without_trailing_zeros }}+.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Find fizz near you.', lead: 'Search by city or zip. Prefer the couch? We ship to your door.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-store-locator' %}{% endblock %}
+
+{% block 'content-locator', heading: 'Search stores' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

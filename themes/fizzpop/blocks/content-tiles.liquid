@@ -1,0 +1,37 @@
+{% doc %}
+  Icon tiles (children content-tiles--tile).
+  @param {string} [uid]
+  @param {string} [tone]
+  @param {string} [section_class]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {boolean} [sr_heading]
+  @param {boolean} [center]
+  @param {number} [cols]
+  @param {string} [head_class]
+{% enddoc %}
+{%- liquid
+  assign uid = uid | default: 'tiles'
+  assign cols = cols | default: 4
+-%}
+{% capture cw_inner %}
+<ul class="blko-tiles blko-tiles--{{ cols }}">{{ content }}</ul>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, sr_heading: sr_heading, section_class: section_class, head_class: head_class, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_tiles.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_tiles.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_tiles.text.label"
+    }
+  ]
+}
+{% endschema %}

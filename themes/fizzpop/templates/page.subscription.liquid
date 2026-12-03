@@ -1,0 +1,37 @@
+{% assign page_css = 'subscription.css,subs-manage.css' %}
+{% assign page_js = 'content-subscription.js' %}
+{% capture seo_fallback %}Build a {{ shop.name }} soda subscription with your favorite 12-pack, save {{ settings.subscription_percent | default: 15 }}%, and swap, skip or cancel whenever you need.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-subscription', view: 'hero', title: 'Soda on tap', lead: 'Your favorite fizz, right when your fridge needs it. Save [percent] on every box.', link_label: 'Already a subscriber? Manage it', attrs: 'High fiber,Less sugar,Non-GMO' %}{% endblock %}
+
+{% block 'content-subscription', view: 'picker', eyebrow: 'Your plan', heading: 'Pick your fridge favorite', text: 'Every box is 12 cans. Switch it up before any delivery.' %}{% endblock %}
+
+{% block 'content-benefits', uid: 'benefits-title', tone: 'tint', eyebrow: 'A better refill', heading: 'The perks that keep things fizzy' %}
+  {% block 'content-benefits--item', asset: 'sub-price', alt: '[shop] multipacks stacked and ready to stock a shelf', w: 800, h: 1000, title: 'Our best price', text: 'Save [percent] on every 12-pack, automatically.' %}{% endblock %}
+  {% block 'content-benefits--item', asset: 'sub-access', alt: 'A [shop] can displayed on a chair', w: 800, h: 1000, title: 'Early flavor access', text: 'Be first in line when new fizz drops.' %}{% endblock %}
+  {% block 'content-benefits--item', asset: 'sub-extras', alt: 'Cherry soda served with a citrus garnish', w: 800, h: 1000, title: 'Surprise extras', text: 'Occasional little delights, from us to you.' %}{% endblock %}
+  {% block 'content-benefits--item', asset: 'sub-flex', alt: 'A bright citrus drink next to a [shop] can', w: 800, h: 1000, title: 'No strings attached', text: 'Swap, skip or cancel whenever your plans change.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cards', cols: '3', uid: 'works-title', eyebrow: 'Easy does it', heading: 'How your refill works' %}
+  {% block 'content-cards--card', title: '1. Pick a flavor', text: 'Choose one favorite or start with a variety pack.' %}{% endblock %}
+  {% block 'content-cards--card', title: '2. Set your pace', text: 'Every 2, 4 or 6 weeks, whatever fits your fridge.' %}{% endblock %}
+  {% block 'content-cards--card', title: '3. Make room', text: 'We send your fizz with [percent] already off.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-subscription', view: 'manage', eyebrow: 'Your subscription', heading: 'Manage your next box', manage_text: 'Sign in to skip, swap or edit your next box.' %}{% endblock %}
+
+{% block 'content-accordion', uid: 'sub-faq', tone: 'tint', heading: 'Subscription questions' %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 1, question: 'When will my first box arrive?', answer: '<p>Orders ship within 2 business days and usually arrive in 3 to 5 business days in the contiguous U.S. The next delivery date is shown before you subscribe.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 2, question: 'What perks do subscribers get?', answer: '<p>[percent] off every 12-pack, free shipping in the contiguous U.S., early access to new flavors and the occasional surprise extra.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 3, question: 'How do I get support?', answer: '<p>Reply to any order email or use the chat and we will help with swaps, dates and billing.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 4, question: 'Is this a good first order if I have never tried [shop]?', answer: '<p>Yes. Pick a variety pack to meet four flavors in one box, then switch to a single favorite before your next delivery.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 5, question: 'How do I pay?', answer: '<p>Your saved payment method is charged when each subscription order is prepared. You can update it from your account.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'sub-faq', item_index: 6, question: 'Can I skip, swap or cancel?', answer: '<p>Yes. Skip a delivery, swap flavors, change the pace or cancel from your account whenever you need. No fees, no calls.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-products', uid: 'favorite-title', tone: 'tint', heading: 'Not sure? Start with a favorite', cols: 4, count: 4 %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

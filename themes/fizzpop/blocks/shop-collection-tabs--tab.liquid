@@ -1,0 +1,58 @@
+{% doc %}
+  One tab of Home collection tabs: a button (moved into the tab bar by the parent) and a product panel from a collection.
+  @param {number} [item_index]
+{% enddoc %}
+{%- liquid
+  assign tab_h = tab_collection.handle | default: tab_collection | default: 'all'
+  assign tab_coll = collections[tab_h]
+  assign tab_label = tab_label | default: tab_coll.title
+  assign tab_limit = limit | default: 4
+  assign d_cta = 'blko.shop.tabs.cta' | t: title: tab_label
+  assign cta_label = cta_label | default: d_cta
+  assign tab_on = false
+  if item_index == 1 or item_index == blank
+    assign tab_on = true
+  endif
+  assign tab_dom = block.id | default: tab_h
+-%}
+<button type="button" role="tab" id="ht-{{ tab_dom }}" aria-controls="hp-{{ tab_dom }}" aria-selected="{{ tab_on }}"{% unless tab_on %} tabindex="-1"{% endunless %} data-home-tab data-shop-tab-btn {{ block.shopify_attributes }}>{{ tab_label | escape }}</button>
+<div class="blko-home-tabs__panel" role="tabpanel" id="hp-{{ tab_dom }}" aria-labelledby="ht-{{ tab_dom }}"{% unless tab_on %} hidden{% endunless %}>
+  {%- if tab_coll.products_count > 0 -%}
+    <div class="blko-grid blko-grid--4">
+      {%- for p in tab_coll.products limit: tab_limit -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}
+    </div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="{{ tab_coll.url }}" data-track="cta-home-tab-{{ tab_h }}">{{ cta_label | escape }}</a></div>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_collection_tabs__tab.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tab_label",
+      "label": "t:blko_schema.shop.shop_collection_tabs__tab.tab_label.label",
+      "info": "t:blko_schema.shop.shop_collection_tabs__tab.tab_label.info"
+    },
+    {
+      "type": "collection",
+      "id": "tab_collection",
+      "label": "t:blko_schema.shop.shop_collection_tabs__tab.tab_collection.label"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:blko_schema.shop.shop_collection_tabs__tab.limit.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:blko_schema.shop.shop_collection_tabs__tab.cta_label.label"
+    }
+  ]
+}
+{% endschema %}

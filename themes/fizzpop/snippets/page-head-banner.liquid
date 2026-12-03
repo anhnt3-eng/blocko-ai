@@ -1,0 +1,22 @@
+{%- doc -%}
+  Page head banner used by content pages: LCP image (eager, fetchpriority high), breadcrumb, the page's single h1 and a lead line. Same markup as the HTML .blko-banner.
+  @param {string} banner - asset slug in assets/img without suffix, e.g. 'banner-about' (uses -d.webp desktop and -m.webp mobile)
+  @param {string} title - the h1 text
+  @param {string} [lead] - lead paragraph
+  @param {string} [alt] - banner alt text (empty = decorative)
+  @param {string} [trail_1_title] - first crumb after Home
+  @param {string} [trail_1_url]
+{%- enddoc -%}
+{%- assign pb_desktop = banner | append: '-d.webp' -%}
+{%- assign pb_mobile = banner | append: '-m.webp' -%}
+<section class="blko-banner" aria-labelledby="ph-title">
+  <picture class="blko-banner__media">
+    <source media="(max-width: 700px)" srcset="{{ pb_mobile | asset_url }}">
+    <img src="{{ pb_desktop | asset_url }}" alt="{{ alt | escape }}" width="2880" height="800" fetchpriority="high" loading="eager">
+  </picture>
+  <div class="blko-container blko-banner__in">
+    {%- render 'breadcrumb', trail_1_title: trail_1_title, trail_1_url: trail_1_url, current: title -%}
+    <h1 id="ph-title">{{ title | escape }}</h1>
+    {%- if lead != blank %}<p class="blko-banner__lead">{{ lead | escape }}</p>{% endif -%}
+  </div>
+</section>

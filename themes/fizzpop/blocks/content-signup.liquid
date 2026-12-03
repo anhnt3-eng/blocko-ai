@@ -1,0 +1,48 @@
+{% doc %}
+  Email and SMS sign up. Email posts the Shopify customer form (tagged newsletter). SMS sign up is not offered (Blocko has no signup route).
+  @param {string} [button_label]
+  @param {string} [note]
+{% enddoc %}
+<section class="blko-section" aria-labelledby="form-title" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-ec-narrow" data-signup>
+    <h2 id="form-title" class="blko-sr">{{ 'blko.content.signup.form' | t }}</h2>
+    <div>
+      {%- form 'customer', class: 'blko-cform blko-ec-form', id: 'blko-signup-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,signup-page">
+        <div class="blko-field" data-email-only><label for="su-email">{{ 'blko.content.form.email' | t }}</label><input class="blko-input" id="su-email" name="contact[email]" type="email" autocomplete="email" required><span class="blko-field__err" hidden>{{ 'blko.content.form.email_err' | t }}</span></div>
+        <button class="blko-btn" type="submit" data-track="cta-signup-submit">{% render 'content-copy', text: button_label, esc: true %}</button>
+        {%- if note != blank %}<p class="blko-cta-note">{% render 'content-copy', text: note, esc: true %}</p>{% endif -%}
+      {%- endform -%}
+      <p class="blko-alert blko-alert--ok" data-blko-ok hidden role="status">{{ 'blko.content.signup.ok' | t }}</p>
+      <p class="blko-alert blko-alert--err" data-blko-err hidden role="alert">{{ 'blko.content.form.failed' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_signup.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "legend",
+      "label": "t:blko_schema.content.content_signup.legend.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_signup.button_label.label"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:blko_schema.content.content_signup.note.label"
+    },
+    {
+      "type": "text",
+      "id": "sms_note",
+      "label": "t:blko_schema.content.content_signup.sms_note.label"
+    }
+  ]
+}
+{% endschema %}

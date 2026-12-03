@@ -1,0 +1,74 @@
+{% doc %}
+  Related products. Source: the collection in settings, else the collection the shopper came from, else the first real collection of the product. Current product is skipped.
+{% enddoc %}
+{%- liquid
+  assign d_heading = 'blko.shop.related.heading' | t
+  assign d_text = 'blko.shop.related.text' | t
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+  assign rel_count = count | default: 4
+  assign rel_handle = related_collection.handle | default: related_collection
+  assign rel_coll = collections[rel_handle]
+  if rel_coll == blank
+    assign rel_coll = collection
+  endif
+  if rel_coll == blank
+    for c in product.collections
+      unless c.handle == 'all' or c.handle == 'frontpage'
+        assign rel_coll = c
+        break
+      endunless
+    endfor
+  endif
+  if rel_coll == blank
+    assign rel_coll = collections['all']
+  endif
+-%}
+{%- if rel_coll.products_count > 1 -%}
+<section class="blko-section blko-section--tint" aria-labelledby="rel-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="rel-title">{{ heading | escape }}</h2>{% if text != blank %}<p>{{ text | escape }}</p>{% endif %}</div>
+    <div class="blko-grid blko-grid--4">
+      {%- assign rel_shown = 0 -%}
+      {%- for p in rel_coll.products -%}
+        {%- if p.id != product.id and rel_shown < rel_count -%}
+          {%- assign rel_shown = rel_shown | plus: 1 -%}
+          {% render 'product-card', product: p, heading: 'h3' %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_product_related.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_product_related.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_product_related.text.label"
+    },
+    {
+      "type": "collection",
+      "id": "related_collection",
+      "label": "t:blko_schema.shop.shop_product_related.related_collection.label",
+      "info": "t:blko_schema.shop.shop_product_related.related_collection.info"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "t:blko_schema.shop.shop_product_related.count.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

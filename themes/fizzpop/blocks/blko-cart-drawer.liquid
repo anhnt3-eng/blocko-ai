@@ -1,0 +1,94 @@
+{% doc %}
+  Cart drawer. Server-rendered from the cart object; theme.js refreshes it by fetching /cart?view=drawer (templates/cart.drawer.liquid renders this same block). Free shipping bar reads settings.free_shipping_threshold. Blocko blocks inside: free-gift (/apps/blocko/offers), cart-upsell (recommendations).
+{% enddoc %}
+{%- liquid
+  assign thr = settings.free_shipping_threshold | default: 70 | times: 100
+  assign remaining = thr | minus: cart.total_price
+  assign remaining_money = remaining | money
+  if thr > 0
+    assign ship_pct = cart.total_price | times: 100 | divided_by: thr
+    if ship_pct > 100
+      assign ship_pct = 100
+    endif
+  endif
+-%}
+<div class="blko-overlay" aria-hidden="true"></div>
+<aside class="blko-drawer blko-cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="{{ 'blko.cart.label' | t }}" data-blko-cart-root>
+  <div class="blko-drawer__head blko-cart-drawer__head">
+    <h2>{{ 'blko.cart.title' | t }} <span data-blko-cart-count aria-label="{{ 'blko.cart.items' | t }}">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></h2>
+    <button class="blko-iconbtn" type="button" data-blko-close aria-label="{{ 'blko.cart.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <i hidden data-blko-block="free-gift"></i>
+  <div class="blko-cart-gift" id="app-free-gift" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
+    {%- if thr > 0 and cart.item_count > 0 -%}
+      <p data-blko-ship-msg aria-live="polite">{% if remaining > 0 %}{{ 'blko.cart.add_more' | t: amount: remaining_money }}{% else %}{{ 'blko.cart.unlocked' | t }}{% endif %}</p>
+      <div class="blko-ship-bar" aria-hidden="true"><span data-blko-ship-bar style="width:{{ ship_pct }}%"></span></div>
+    {%- endif -%}
+  </div>
+  <div class="blko-drawer__body blko-cart-drawer__body">
+    {%- if cart.item_count == 0 -%}
+      <div class="blko-cart-empty" data-blko-cart-empty>
+        <h3>{{ 'blko.cart.empty_title' | t }}</h3>
+        <p>{{ 'blko.cart.empty_text' | t }}</p>
+        {%- assign best = collections['all'].products -%}
+        {%- if best.size > 0 -%}
+          <ul class="blko-bestrow" aria-label="{{ 'blko.cart.bestsellers' | t }}">
+            {%- for p in best limit: 4 -%}
+              <li><a href="{{ p.url }}">{% render 'image', image: p.featured_image, alt: p.title, width: 280, widths: '140, 280', sizes: '96px' %}<span>{{ p.title | escape }}</span></a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <a class="blko-btn" href="{{ routes.all_products_collection_url }}" data-track="cta-cart-empty-shop">{{ 'blko.cart.shop' | t }}</a>
+      </div>
+    {%- else -%}
+      <ul class="blko-cart-lines" data-blko-cart-lines aria-label="{{ 'blko.cart.lines' | t }}">
+        {%- for item in cart.items -%}
+          <li class="blko-line" data-line-key="{{ item.key }}">
+            {%- if item.image != blank -%}{{ item.image | image_url: width: 144 | image_tag: width: 72, height: 90, alt: '', loading: 'lazy' }}{%- else -%}<span></span>{%- endif -%}
+            <div>
+              <h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
+              {%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}
+              {%- for prop in item.properties -%}{%- assign first_char = prop.first | slice: 0 -%}{%- if first_char != '_' and prop.last != blank -%}<p class="blko-line__meta">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}{%- endfor -%}
+              <div class="blko-qty" data-blko-qty>
+                <button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button>
+                <input type="number" min="0" value="{{ item.quantity }}" aria-label="{{ 'blko.cart.quantity' | t }}" data-line-key="{{ item.key }}">
+                <button type="button" data-step="1" aria-label="{{ 'blko.cart.more' | t }}">+</button>
+              </div>
+            </div>
+            <div>
+              <p class="blko-line__price">{% render 'price', price: item.final_line_price, compare_at: item.original_line_price %}</p>
+              <button class="blko-remove" type="button" data-remove="{{ item.key }}">{{ 'blko.cart.remove' | t }}</button>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <i hidden data-blko-block="cart-upsell"></i>
+      <section class="blko-cart-recs" data-blko-app="cart-upsell" data-blko-upsell data-recs-url="{{ routes.root_url }}recommendations/products.json" data-product-id="{{ cart.items.first.product_id }}" data-in-cart="{{ cart.items | map: 'product_id' | join: ',' }}" hidden aria-labelledby="drawer-recs-title">
+        <div class="blko-cart-recs__head"><h3 id="drawer-recs-title">{{ 'blko.cart.recs' | t }}</h3><div class="blko-cart-recs__nav"><button type="button" class="blko-cart-recs__arrow" data-upsell-step="-1" aria-label="{{ 'blko.cart.recs_prev' | t }}" disabled>{% render 'icon', name: 'back' %}</button><button type="button" class="blko-cart-recs__arrow" data-upsell-step="1" aria-label="{{ 'blko.cart.recs_next' | t }}">{% render 'icon', name: 'next' %}</button></div></div>
+        <div class="blko-cart-recs__row" data-blko-upsell-row></div>
+      </section>
+      <div class="blko-cart-accordions" data-blko-cart-foot>
+        <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.note' | t }}</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="drawer-note">{{ 'blko.cart.note_label' | t }}</label><textarea id="drawer-note" name="note" form="blko-cart-form" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.note_placeholder' | t }}">{{ cart.note }}</textarea></div></details>
+        <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.gift' | t }}</span></summary><div class="blko-cart-acc__body"><label for="drawer-gift">{{ 'blko.cart.gift_label' | t }}</label><textarea id="drawer-gift" name="attributes[Gift message]" form="blko-cart-form" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.gift_placeholder' | t }}">{{ cart.attributes['Gift message'] }}</textarea></div></details>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if cart.item_count > 0 -%}
+    <div class="blko-drawer__foot blko-cart-drawer__foot" data-blko-cart-footer>
+      <form id="blko-cart-form" action="{{ routes.cart_url }}" method="post" novalidate></form>
+      <p class="blko-cart-sub"><span>{{ 'blko.cart.subtotal' | t }}</span><strong data-blko-subtotal aria-live="polite">{{ cart.total_price | money }}</strong></p>
+      <button class="blko-btn blko-btn--block blko-cart-checkout" type="submit" name="checkout" form="blko-cart-form" data-track="cta-cart-checkout">{{ 'blko.cart.checkout' | t }}{% render 'icon', name: 'lock' %}</button>
+      <a class="blko-cart-view" href="{{ routes.cart_url }}" data-track="cta-cart-view">{{ 'blko.cart.view' | t }}</a>
+      <ul class="blko-cart-promise">
+        <li>{% render 'icon', name: 'calendar' %}<span>{{ 'blko.cart.promise_skip' | t }}</span></li>
+        <li>{% render 'icon', name: 'shield' %}<span>{{ 'blko.cart.promise_guarantee' | t }}</span></li>
+      </ul>
+    </div>
+  {%- endif -%}
+</aside>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

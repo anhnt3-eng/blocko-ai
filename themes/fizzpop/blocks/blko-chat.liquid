@@ -1,0 +1,62 @@
+{% doc %}
+  Chat launcher. Blocko block "chat": FAQ answers load from /apps/blocko/faq (chat.js in blocko-apps.js); "Talk to our team" posts Shopify's contact form. Hidden by the layout when settings.show_chat is off.
+{% enddoc %}
+<i hidden data-blko-block="chat"></i>
+<div class="blko-chat" id="app-chat" data-blko-app="chat" data-blko-state-root="chat">
+  <section class="blko-chat__panel" id="blko-chat-panel" role="dialog" aria-label="{{ 'blko.chat.shopname_chat' | t: name: shop.name }}" hidden>
+    <header class="blko-chat__head">
+      <h2 class="blko-chat__title">{{ 'blko.chat.how_can_we_help' | t }}</h2>
+      <button class="blko-iconbtn" type="button" data-chat-close aria-label="{{ 'blko.chat.close_chat' | t }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="blko-chat__view" data-chat-view="faq">
+      <div class="blko-chat__choices">
+        <button class="blko-chat__choice" type="button" data-chat-go="agent" data-track="cta-chat-agent"><span class="blko-chat__av blko-chat__av--ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></span><span><strong>{{ 'blko.chat.ask_shopname_ai' | t: name: shop.name }}</strong><small>{{ 'blko.chat.instant_answers_any_time' | t }}</small></span></button>
+        <button class="blko-chat__choice" type="button" data-chat-go="convo" data-track="cta-chat-human"><span class="blko-chat__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>{{ 'blko.chat.talk_to_our_team' | t }}</strong><small>{{ 'blko.chat.replies_by_email' | t }}</small></span></button>
+      </div>
+      <p class="blko-chat__cat blko-chat__cat--lead">{{ 'blko.chat.popular_questions' | t }}</p>
+      <form class="blko-chat__search" role="search" data-chat-search-form>
+        <label class="blko-sr" for="chat-q">{{ 'blko.chat.search_answers' | t }}</label>
+        <input class="blko-input" id="chat-q" type="search" placeholder="{{ 'blko.chat.search_answers_like_shipping' | t }}" autocomplete="off" data-chat-search>
+      </form>
+      <p class="blko-chat__count" aria-live="polite" data-chat-count></p>
+      <div class="blko-chat__list" data-chat-list></div>
+      <p class="blko-chat__none" data-chat-none hidden>{{ 'blko.chat.no_saved_answer_matches_that' | t: name: shop.name }}</p>
+    </div>
+    <div class="blko-chat__view blko-chat__view--agent" data-chat-view="agent" hidden>
+      <div class="blko-chat__bar"><button class="blko-chat__backbtn" type="button" data-chat-go="faq" aria-label="{{ 'blko.chat.back_to_questions' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="blko-chat__av blko-chat__av--ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></span><span><strong>{{ 'blko.chat.shopname_ai' | t: name: shop.name }}</strong><small><i class="blko-chat__dot"></i>{{ 'blko.chat.online_answers_instantly' | t }}</small></span></div>
+      <div class="blko-chat__thread" data-chat-agent-thread aria-live="polite" tabindex="0" aria-label="{{ 'blko.chat.conversation_with_shopname_ai' | t: name: shop.name }}">
+        <div class="blko-msg blko-msg--ai">{{ 'blko.chat.hi_i_am_the_shopname' | t: name: shop.name }}</div>
+      </div>
+      <form class="blko-chat__compose" data-chat-agent-form>
+        <label class="blko-sr" for="chat-ai-q">{{ 'blko.chat.message_shopname_ai' | t: name: shop.name }}</label>
+        <input class="blko-input" id="chat-ai-q" type="text" placeholder="{{ 'blko.chat.type_your_question' | t }}" autocomplete="off" data-chat-agent-q>
+        <button class="blko-chat__send" type="submit" aria-label="{{ 'blko.chat.send' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
+      </form>
+      <p class="blko-chat__handoff">{{ 'blko.chat.need_a_person' | t }} <button class="blko-link blko-linkbtn" type="button" data-chat-go="convo">{{ 'blko.chat.talk_to_our_team' | t }}</button></p>
+    </div>
+    <div class="blko-chat__view" data-chat-view="convo" hidden>
+      <div class="blko-chat__bar"><button class="blko-chat__backbtn" type="button" data-chat-go="faq" aria-label="{{ 'blko.chat.back_to_questions' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="blko-chat__av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>{{ 'blko.chat.shopname_team' | t: name: shop.name }}</strong><small>{{ 'blko.chat.replies_by_email' | t }}</small></span></div>
+            {%- form 'contact', class: 'blko-chat__form', id: 'blko-chat-contact', novalidate: 'novalidate' -%}<input type="hidden" name="contact[tags]" value="chat">
+        <div class="blko-field"><label for="chat-name">{{ 'blko.chat.name' | t }}</label><input class="blko-input" id="chat-name" name="contact[name]" autocomplete="name" required><span class="blko-field__err" hidden>{{ 'blko.chat.add_your_name' | t }}</span></div>
+        <div class="blko-field"><label for="chat-email">{{ 'blko.chat.email' | t }}</label><input class="blko-input" id="chat-email" name="contact[email]" type="email" autocomplete="email" required><span class="blko-field__err" hidden>{{ 'blko.chat.enter_a_valid_email' | t }}</span></div>
+        <div class="blko-field"><label for="chat-msg">{{ 'blko.chat.message' | t }}</label><textarea class="blko-textarea" id="chat-msg" name="contact[body]" rows="3" required style="min-height:88px"></textarea><span class="blko-field__err" hidden>{{ 'blko.chat.write_a_message' | t }}</span></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-chat-send">{{ 'blko.chat.send_message' | t }}</button>
+      {%- endform -%}
+      <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>{{ 'blko.chat.sent_we_will_reply_by' | t }}</p>
+      <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>{{ 'blko.chat.we_could_not_send_that' | t }}</p>
+    </div>
+  </section>
+  <button class="blko-chat__btn" type="button" aria-expanded="false" aria-controls="blko-chat-panel" data-track="open-chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>{{ 'blko.chat.chat' | t }}</span>
+  </button>
+</div>
+
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_chat.name",
+  "settings": []
+}
+{% endschema %}

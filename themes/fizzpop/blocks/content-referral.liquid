@@ -1,0 +1,56 @@
+{% doc %}
+  Referral link block (Blocko block "referral"). Guests get login and join links; signed-in customers get their link from /apps/blocko/referral (content-pages.js).
+  @param {string} [heading]
+  @param {string} [guest_text]
+  @param {string} [login_label]
+  @param {string} [join_label]
+{% enddoc %}
+<section class="blko-section blko-section--pop" aria-labelledby="share-title" id="app-referral" data-blko-app="referral" data-blko-state-root="loyalty" {{ block.shopify_attributes }}>
+  <script type="application/json" data-strings>{"invited":{{ 'blko.content.referral.invited' | t | json }},"ordered":{{ 'blko.content.referral.ordered' | t | json }},"earned":{{ 'blko.content.referral.earned' | t | json }},"copied":{{ 'blko.loyalty.copied' | t | json }}}</script>
+  <div class="blko-container blko-ec-narrow blko-center">
+    <h2 id="share-title">{% render 'content-copy', text: heading, esc: true %}</h2>
+    {%- unless customer -%}
+    <div data-blko-state="guest">
+      <p class="blko-ps-lead">{% render 'content-copy', text: guest_text, esc: true %}</p>
+      <div class="blko-section__foot"><a class="blko-btn blko-btn--light" href="{{ routes.account_login_url }}" data-track="cta-referral-login">{% render 'content-copy', text: login_label, esc: true %}</a><a class="blko-btn blko-btn--ghost" href="{{ routes.account_register_url }}" data-track="cta-referral-join">{% render 'content-copy', text: join_label, esc: true %}</a></div>
+    </div>
+    {%- else -%}
+    <div data-blko-state="member" data-referral-member hidden>
+      <div class="blko-ec-copy">
+        <label class="blko-sr" for="ref-link">{{ 'blko.content.referral.link' | t }}</label>
+        <input class="blko-input" id="ref-link" type="text" readonly value="" data-referral-link>
+        <button class="blko-btn blko-btn--light" type="button" data-copy="#ref-link" data-track="cta-referral-copy">{{ 'blko.loyalty.copy' | t }}</button>
+      </div>
+      <ul class="blko-refstats" aria-label="{{ 'blko.content.referral.stats' | t }}" data-referral-stats hidden></ul>
+    </div>
+    {%- endunless -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_referral.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_referral.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "guest_text",
+      "label": "t:blko_schema.content.content_referral.guest_text.label"
+    },
+    {
+      "type": "text",
+      "id": "login_label",
+      "label": "t:blko_schema.content.content_referral.login_label.label"
+    },
+    {
+      "type": "text",
+      "id": "join_label",
+      "label": "t:blko_schema.content.content_referral.join_label.label"
+    }
+  ]
+}
+{% endschema %}

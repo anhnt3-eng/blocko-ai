@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "../blocks/**/*.liquid";
+@source "../snippets/**/*.liquid";
+@source "../templates/**/*.liquid";
+@source "../layout/**/*.liquid";
+/* fizzpop styles live in assets/tokens.css, assets/theme.css and the per-page css files. Canvas compiles this file into assets/styles.min.css. */

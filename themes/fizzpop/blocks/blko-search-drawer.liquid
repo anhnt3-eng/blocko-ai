@@ -1,0 +1,19 @@
+{% doc %}
+  Search drawer. Predictive search through Shopify /search/suggest.json (search.js). "View all" goes to routes.search_url.
+{% enddoc %}
+<div class="blko-search-overlay" data-search-close aria-hidden="true"></div>
+<aside class="blko-search-drawer" id="search-drawer" role="dialog" aria-modal="true" aria-label="{{ 'blko.search.label' | t: name: shop.name }}" aria-hidden="true" data-suggest-url="{{ routes.predictive_search_url }}" data-search-url="{{ routes.search_url }}" data-currency="{{ cart.currency.iso_code }}">
+  <div class="blko-search-drawer__head">
+    <label class="blko-search-drawer__field" for="blko-search-input">{% render 'icon', name: 'search' %}<span class="blko-sr">{{ 'blko.search.field' | t }}</span><input id="blko-search-input" type="search" autocomplete="off" placeholder="{{ 'blko.search.placeholder' | t }}"></label>
+    <button class="blko-search-drawer__clear" type="button" data-search-clear>{{ 'blko.search.clear' | t }}</button>
+    <button class="blko-search-drawer__close" type="button" data-search-close aria-label="{{ 'blko.search.close' | t }}">&times;</button>
+  </div>
+  <div class="blko-search-drawer__body" data-search-results aria-live="polite"><p class="blko-search-hint">{{ 'blko.search.hint' | t }}</p></div>
+  <div class="blko-search-drawer__foot"><a class="blko-btn blko-btn--block" data-search-all href="{{ routes.search_url }}">{{ 'blko.search.view_all' | t }}</a></div>
+</aside>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_search_drawer.name",
+  "settings": []
+}
+{% endschema %}

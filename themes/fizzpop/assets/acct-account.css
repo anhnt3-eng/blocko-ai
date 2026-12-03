@@ -1,0 +1,14 @@
+/* acct-account.css: small additions for the Liquid account templates (errors, pager, 2-step tracker, loyalty card). Base look lives in extra-account.css / order.css. */
+.blko-acct-errors{margin:0;padding-left:var(--space-4)}
+.blko-acct-pager{display:flex;align-items:center;justify-content:center;gap:var(--space-4);margin-top:var(--space-5);font-size:var(--text-s)}
+.blko-od-track--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blko-od-item__disc{color:var(--color-success)}
+.blko-ad__inline{display:inline}
+.blko-ad__inline button{font:inherit}
+.blko-acct-loyalty__pts{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);margin:0 0 var(--space-3)}
+.blko-acct-loyalty__pts strong{font:800 var(--text-2xl)/1.1 var(--font-display);color:var(--color-primary)}
+.blko-acct-loyalty .blko-lw__bar{display:block;height:8px;border-radius:var(--radius-pill);background:var(--color-surface-alt);overflow:hidden;margin-bottom:var(--space-3)}
+.blko-acct-loyalty .blko-lw__bar[hidden]{display:none}
+.blko-acct-loyalty .blko-lw__bar i{display:block;height:100%;width:0;background:var(--color-primary)}
+.blko-ad-form[hidden],.blko-auth[hidden]{display:none}
+.blko-msub__pic img{display:block;width:100%;height:auto}

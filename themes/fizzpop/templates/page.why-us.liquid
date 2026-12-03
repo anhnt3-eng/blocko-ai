@@ -1,0 +1,26 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}See how {{ shop.name }} stacks up: 2-5g of sugar and 6-9g of fiber per can versus 32-36g of sugar and zero fiber in traditional soda.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Why [shop]? Math, mostly.', lead: 'Same joy of cracking a can. Way less sugar, way more fiber, zero mystery.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-why-us' %}{% endblock %}
+
+{% block 'content-table', uid: 'cmp', heading: 'The side-by-side', text: 'Put the cans next to each other. We will wait.', caption: '[shop] compared with a traditional non-diet soda, per 12 fl oz can', head: 'Per 12 fl oz can|[shop]|Traditional soda', cmp: true, us: true, note: 'Traditional soda figures are for leading non-diet sodas. [shop] figures are for 12 fl oz cans with 6g to 9g of dietary fiber.' %}
+  {% block 'content-table--row', cells: 'Sugar|2g to 5g|32g to 36g', us: true %}{% endblock %}
+  {% block 'content-table--row', cells: 'Fiber|6g to 9g|0g', us: true %}{% endblock %}
+  {% block 'content-table--row', cells: 'Calories|50 or less|140 to 170', us: true %}{% endblock %}
+  {% block 'content-table--row', cells: 'Sweetened with|Fruit juice, cassava root syrup, stevia leaf|Mostly added sugar', us: true %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cards', cols: '4', tone: 'tint', uid: 'ben', heading: 'Four reasons it hits different' %}
+  {% block 'content-cards--card', tone: 'berry', title: 'Less sugar, still sweet', text: 'At least 80% less sugar than the leading non-diet sodas, with the candy-shop flavor intact.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'lime', title: 'An easy fiber win', text: 'Most adults need 21g to 38g of fiber a day and most of us miss it. One can covers about 21% to 32% of that.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'grape', title: 'Plant-powered blend', text: 'Prebiotic fibers and botanicals feed the good bacteria in your gut. Think snack for your microbiome.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: 'Pick your style', text: 'Fridge-cold 9g line, shelf-stable 6g line, or pocket-size MINIs. All fizzy, all fun.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', uid: 'why-fiber', asset: 'alt-vintage-cola', alt: 'Vintage Cola can with a glass of cola on a table', w: 800, h: 800, eyebrow: 'The fiber gap', heading: 'Over 90% of Americans skip the fiber.', button_label: 'See how fiber works', button_to: 'education', text: '<p>Fiber helps digestion, steadies energy and keeps your gut bacteria fed. It is also the nutrient almost everybody forgets. We tucked it into the one habit you already have.</p>' %}{% endblock %}
+
+{% block 'content-cta', uid: 'why-cta', heading: 'Taste the difference.', text: 'Twelve cans, one flavor, no regrets. Subscribe and save [percent] on every order.', button_label: 'Find your flavor', button_to: 'shop' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

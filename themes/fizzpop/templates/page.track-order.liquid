@@ -1,0 +1,23 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% assign page_js = 'content-pages.js' %}
+{% capture seo_fallback %}Look up your {{ shop.name }} order with your order number and email. See where your prebiotic soda is and what to do if a box runs late.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'compact', title: "Where's my fizz?", lead: 'Enter your order number and email. Orders usually arrive 4 to 7 business days after you are charged.' %}{% endblock %}
+
+{% block 'content-track', heading: 'Look up an order', text: 'Your order number is in the confirmation email, like #1042.', steps_heading: 'What happens after you order' %}
+  {% block 'content-track--step', svg: "<path d='M5 12l4 4 10-10'/>", title: 'Order placed', text: 'You get a confirmation email with your order number right away.' %}{% endblock %}
+  {% block 'content-track--step', svg: "<rect x='4' y='7' width='16' height='13' rx='2'/><path d='M4 11h16M9 7V4h6v3'/>", title: 'Packed with care', text: 'We box your cans within 1 to 2 business days.' %}{% endblock %}
+  {% block 'content-track--step', svg: "<path d='M3 7h11v9H3z'/><path d='M14 10h4l3 3v3h-7z'/><circle cx='7' cy='18' r='2'/><circle cx='17' cy='18' r='2'/>", title: 'On the way', text: 'A tracking link lands in your inbox as soon as the box ships.' %}{% endblock %}
+  {% block 'content-track--step', svg: "<path d='M4 11l8-7 8 7v9H4z'/><path d='M10 20v-6h4v6'/>", title: 'Delivered', text: 'Most orders arrive 4 to 7 business days after you are charged.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-accordion', uid: 'tf', tone: 'tint', heading: 'Delivery questions', text: 'Box late or missing a case? Most answers are here. Still stuck, we reply within one business day.', side: true, button_label: 'Contact support', button_to: 'contact' %}
+  {% block 'content-accordion--item', uid: 'tf', item_index: 1, question: 'Only part of my order showed up?', answer: '<p>A box fits two cases, so bigger orders ship in several boxes. The second usually lands within 24 hours of the first.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'tf', item_index: 2, question: 'Still nothing after a week?', answer: '<p>Reach out on the contact page with your order number and we will dig in.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'tf', item_index: 3, question: 'Can I change my shipping address?', answer: '<p>Yes, until the order is packed. Contact us with your order number and the new address.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'tf', item_index: 4, question: 'Do you ship to Alaska and Hawaii?', answer: '<p>Not yet. We ship to the contiguous U.S. only for now.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

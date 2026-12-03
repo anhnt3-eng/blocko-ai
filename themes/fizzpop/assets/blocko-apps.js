@@ -1,0 +1,104 @@
+/* fizzpop blocko-apps.js: Blocko app blocks that live on every page (chat, launcher offsets). Vanilla.
+   Data comes only from the Blocko app proxy (/apps/blocko/*); nothing is mocked. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var cfg = {};
+  try { cfg = JSON.parse(document.getElementById('blko-config').textContent); } catch (x) {}
+  var str = cfg.strings || {};
+
+  /* launchers sit above the cookie bar and any mobile sticky CTA (bundle rail, PDP sticky add to cart) */
+  (function () {
+    var ck = $('.blko-cookie'), docEl = document.documentElement;
+    var place = function () {
+      var h = ck && !ck.hidden ? ck.offsetHeight + 16 : 0, cta = 0;
+      if (window.innerWidth <= 900) $$('.blko-bb__rail,[data-blko-sticky-cta]').forEach(function (x) { if (!x.hidden && x.offsetParent !== null) cta = Math.max(cta, x.offsetHeight); });
+      docEl.style.setProperty('--blko-cookie-h', h + 'px');
+      docEl.style.setProperty('--blko-cta-h', cta ? cta + 'px' : '0px');
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { passive: true });
+    if (ck) {
+      if (window.MutationObserver) new MutationObserver(place).observe(ck, { attributes: true, attributeFilter: ['hidden'] });
+      ck.addEventListener('click', function () { setTimeout(place, 0); });
+    }
+    $$('[data-blko-sticky-cta]').forEach(function (x) { if (window.MutationObserver) new MutationObserver(place).observe(x, { attributes: true, attributeFilter: ['hidden'] }); });
+  })();
+
+  /* chat (Blocko block "chat"): FAQ list from /apps/blocko/faq, matched answers in the agent view, contact form is a Shopify form */
+  var chat = $('[data-blko-app="chat"]');
+  if (chat) {
+    var cbtn = $('.blko-chat__btn', chat), cpanel = $('.blko-chat__panel', chat);
+    var views = { faq: $('[data-chat-view="faq"]', chat), agent: $('[data-chat-view="agent"]', chat), convo: $('[data-chat-view="convo"]', chat) };
+    var show = function (v) { Object.keys(views).forEach(function (k) { views[k].hidden = k !== v; }); var f = $('input', views[v]); if (f && !cpanel.hidden) f.focus(); };
+    var cset = function (open, refocus) {
+      cpanel.hidden = !open; cbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { loadFaq(); var f = $('input', cpanel.querySelector('[data-chat-view]:not([hidden])')); if (f) f.focus(); } else if (refocus) cbtn.focus();
+    };
+    cbtn.addEventListener('click', function () { cset(cpanel.hidden); });
+    $('[data-chat-close]', chat).addEventListener('click', function () { cset(false, true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cpanel.hidden) cset(false, true); });
+    chat.addEventListener('click', function (e) { var g = e.target.closest('[data-chat-go]'); if (g) show(g.getAttribute('data-chat-go')); });
+
+    var list = $('[data-chat-list]', chat), cnt = $('[data-chat-count]', chat), none = $('[data-chat-none]', chat), faqs = [], loaded = false;
+    var norm = function (d) {
+      var rows = Array.isArray(d) ? d : (d && (d.questions || d.faqs || d.items || d.faq)) || [];
+      return rows.map(function (r) { return { q: r.question || r.q || r.title || '', a: r.answer || r.a || r.body || '', cat: r.category || r.cat || '' }; }).filter(function (r) { return r.q && r.a; });
+    };
+    var plural = function (n) { return (n === 1 ? str.chatAnswer : str.chatAnswers || '').replace('%COUNT%', n); };
+    var draw = function () {
+      list.textContent = '';
+      var groups = {};
+      faqs.forEach(function (f) { (groups[f.cat || ''] = groups[f.cat || ''] || []).push(f); });
+      Object.keys(groups).forEach(function (c) {
+        var sec = document.createElement('section'); sec.setAttribute('data-chat-cat', c);
+        if (c) { var h = document.createElement('h3'); h.className = 'blko-chat__cat'; h.textContent = c; sec.appendChild(h); }
+        groups[c].forEach(function (f) {
+          var d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+          s.textContent = f.q; p.textContent = f.a; d.appendChild(s); d.appendChild(p); sec.appendChild(d);
+          s.addEventListener('click', function (e) { e.preventDefault(); show('agent'); ask(f.q); });
+        });
+        list.appendChild(sec);
+      });
+      cnt.textContent = plural(faqs.length); none.hidden = faqs.length > 0; cnt.hidden = !faqs.length;
+    };
+    function loadFaq() {
+      if (loaded) return; loaded = true;
+      if (!chat.getAttribute('data-endpoint')) { faqs = []; draw(); return; }
+      fetch(chat.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('faq'); return r.json(); })
+        .then(function (d) { faqs = norm(d); draw(); })
+        .catch(function () { faqs = []; draw(); });
+    }
+
+    var ath = $('[data-chat-agent-thread]', chat), aq = $('[data-chat-agent-q]', chat);
+    var bubble = function (cls, text) { var b = document.createElement('div'); b.className = 'blko-msg' + cls; b.textContent = text; ath.appendChild(b); ath.scrollTop = ath.scrollHeight; return b; };
+    var answer = function (text) {
+      var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; }), best = null, top = 0;
+      faqs.forEach(function (f) { var hay = (f.q + ' ' + f.a).toLowerCase(), sc = 0; words.forEach(function (w) { if (hay.indexOf(w) > -1) sc += f.q.toLowerCase().indexOf(w) > -1 ? 2 : 1; }); if (sc > top) { top = sc; best = f; } });
+      return best && top >= 2 ? best.a : (str.chatFallback || '');
+    };
+    function ask(text) {
+      if (!text) return;
+      bubble(' blko-msg--you', text);
+      var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(function () { typing.remove(); bubble(' blko-msg--ai', answer(text)); }, 500);
+    }
+    $('[data-chat-agent-form]', chat).addEventListener('submit', function (e) { e.preventDefault(); var v = aq.value.trim(); aq.value = ''; ask(v); });
+
+    var q = $('[data-chat-search]', chat);
+    var filter = function () {
+      var t = q.value.trim().toLowerCase(), n = 0;
+      $$('[data-chat-cat]', chat).forEach(function (c) {
+        var any = 0;
+        $$('details', c).forEach(function (d) { var okk = !t || d.textContent.toLowerCase().indexOf(t) > -1; d.hidden = !okk; if (okk) any++; });
+        c.hidden = !any; n += any;
+      });
+      cnt.textContent = plural(n); none.hidden = n > 0;
+    };
+    q.addEventListener('input', filter);
+    $('[data-chat-search-form]', chat).addEventListener('submit', function (e) { e.preventDefault(); filter(); });
+  }
+})();

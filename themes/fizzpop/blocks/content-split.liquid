@@ -1,0 +1,124 @@
+{% doc %}
+  Image + text split section.
+  @param {string} [tone]
+  @param {string} [uid]
+  @param {string} [eyebrow]
+  @param {string} [heading]
+  @param {string} [text] - html paragraphs
+  @param {string} [chips] - comma separated chips
+  @param {string} [fine] - small print
+  @param {image} [image]
+  @param {string} [asset] - theme asset slug (content-<asset>.webp)
+  @param {string} [alt]
+  @param {number} [w]
+  @param {number} [h]
+  @param {boolean} [wide] - wide picture
+  @param {boolean} [eager]
+  @param {string} [button_label]
+  @param {string} [button_to]
+  @param {string} [button2_label]
+  @param {string} [button2_to]
+{% enddoc %}
+{%- assign uid = uid | default: 'split' -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <div class="blko-split">
+      <div class="blko-split__pic{% if wide %} blko-split__pic--wide{% endif %}">{% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h, eager: eager %}</div>
+      <div class="blko-split__txt">
+        {%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}
+        <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>
+        {% render 'content-copy', text: text %}
+        {%- if chips != blank -%}
+          {%- assign chip_list = chips | split: ',' -%}
+          <ul class="blko-chips blko-chips--start">{%- for chip in chip_list -%}<li>{{ chip | strip | escape }}</li>{%- endfor -%}</ul>
+        {%- endif -%}
+        {%- if fine != blank %}<p class="blko-fine">{% render 'content-copy', text: fine, esc: true %}</p>{% endif -%}
+        {%- if button_label != blank -%}
+          <div class="blko-cta-row">
+            <a class="blko-btn" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a>
+            {%- if button2_label != blank %}<a class="blko-btn blko-btn--ghost" href="{% render 'content-url', to: button2_to %}">{% render 'content-copy', text: button2_label, esc: true %}</a>{% endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_split.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:blko_schema.content.content_split.tone.label",
+      "options": [
+        {
+          "value": "",
+          "label": "t:blko_schema.content.content_split.tone.options."
+        },
+        {
+          "value": "tint",
+          "label": "t:blko_schema.content.content_split.tone.options.tint"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.content.content_split.image.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blko_schema.content.content_split.alt.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_split.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_split.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_split.text.label"
+    },
+    {
+      "type": "text",
+      "id": "chips",
+      "label": "t:blko_schema.content.content_split.chips.label"
+    },
+    {
+      "type": "text",
+      "id": "fine",
+      "label": "t:blko_schema.content.content_split.fine.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_split.button_label.label"
+    },
+    {
+      "type": "text",
+      "id": "button_to",
+      "label": "t:blko_schema.content.content_split.button_to.label"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "t:blko_schema.content.content_split.button2_label.label"
+    },
+    {
+      "type": "text",
+      "id": "button2_to",
+      "label": "t:blko_schema.content.content_split.button2_to.label"
+    }
+  ]
+}
+{% endschema %}

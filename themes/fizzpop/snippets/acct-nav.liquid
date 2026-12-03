@@ -1,0 +1,12 @@
+{%- doc -%}
+  Account side navigation. @param {string} current - orders | subscriptions | rewards | addresses
+{%- enddoc -%}
+<nav aria-label="{{ 'blko.acct.nav.label' | t }}">
+  <ul class="blko-acct__nav">
+    <li><a href="{{ routes.account_url }}"{% if current == 'orders' %} aria-current="page"{% endif %}>{{ 'blko.acct.nav.orders' | t }}</a></li>
+    <li><a href="{% render 'content-url', to: 'subscriptions-manage' %}"{% if current == 'subscriptions' %} aria-current="page"{% endif %}>{{ 'blko.acct.nav.subscriptions' | t }}</a></li>
+    <li><a href="{% render 'content-url', to: 'rewards' %}"{% if current == 'rewards' %} aria-current="page"{% endif %}>{{ 'blko.acct.nav.rewards' | t }}</a></li>
+    <li><a href="{{ routes.account_addresses_url }}"{% if current == 'addresses' %} aria-current="page"{% endif %}>{{ 'blko.acct.nav.addresses' | t }}</a></li>
+    <li><a href="{{ routes.account_logout_url }}">{{ 'blko.acct.nav.logout' | t }}</a></li>
+  </ul>
+</nav>

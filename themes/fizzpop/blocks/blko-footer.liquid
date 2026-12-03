@@ -1,0 +1,73 @@
+{% doc %}
+  Footer: newsletter band, brand blurb + social, up to 4 link-list columns (theme settings), region selector (only with 2+ countries), payment icons, legal links (legal menu or store policies).
+{% enddoc %}
+<footer class="blko-footer">
+  {%- render 'newsletter' -%}
+  <div class="blko-container">
+    <div class="blko-footer__grid">
+      <div class="blko-footer__brand">
+        {%- render 'logo' -%}
+        {%- if settings.footer_about != blank -%}<p>{{ settings.footer_about | escape }}</p>{%- endif -%}
+        <ul class="blko-social" aria-label="{{ 'blko.footer.social' | t }}">
+          {%- assign nets = 'instagram,tiktok,youtube,facebook,pinterest' | split: ',' -%}
+          {%- for net in nets -%}
+            {%- assign net_key = 'social_' | append: net -%}
+            {%- assign net_url = settings[net_key] -%}
+            {%- assign net_name = net | capitalize -%}
+            {%- if net_url != blank -%}
+              <li><a href="{{ net_url }}" aria-label="{{ 'blko.footer.on_network' | t: name: shop.name, network: net_name }}" rel="noopener" target="_blank">{% render 'icon', name: net %}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      {%- for n in (1..4) -%}
+        {%- assign fm_key = 'footer_menu_' | append: n -%}
+        {%- assign fm = settings[fm_key] -%}
+        {%- if fm != blank and fm.links.size > 0 -%}
+          <div class="blko-footer__col">
+            <p class="blko-footer__title">{{ fm.title | escape }}</p>
+            <button type="button" aria-expanded="false" aria-controls="ft-{{ n }}">{{ fm.title | escape }}</button>
+            <ul id="ft-{{ n }}">
+              {%- for link in fm.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="blko-footer__bar">
+      <div class="blko-footer__left">
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+        {%- if localization.available_countries.size > 1 -%}
+          <div class="blko-footer__region">
+            {%- form 'localization', id: 'blko-region' -%}
+              <label class="blko-sr" for="ft-region">{{ 'blko.footer.region' | t }}</label>
+              <select class="blko-select" id="ft-region" name="country_code" data-blko-autosubmit>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+                {%- endfor -%}
+              </select>
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="blko-pay" aria-label="{{ 'blko.footer.payment' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'blko-pay__icon' }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <ul class="blko-footer__legal" aria-label="{{ 'blko.footer.legal' | t }}">
+        {%- if settings.legal_menu != blank and settings.legal_menu.links.size > 0 -%}
+          {%- for link in settings.legal_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_footer.name",
+  "settings": []
+}
+{% endschema %}

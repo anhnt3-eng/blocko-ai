@@ -1,0 +1,535 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "fizzpop",
+    "theme_version": "1.0.0",
+    "theme_author": "Blocko",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (grape)",
+        "default": "#6a4be8"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_deep",
+        "label": "Primary hover",
+        "default": "#4a2fc0"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Bubble",
+        "default": "#f0609f"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_deep",
+        "label": "Accent (links, sale)",
+        "default": "#b8226f"
+      },
+      {
+        "type": "color",
+        "id": "color_highlight",
+        "label": "Highlight (ice)",
+        "default": "#9be7ff"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Page background",
+        "default": "#fff3fb"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#2a1b5c"
+      },
+      {
+        "type": "color",
+        "id": "color_text_soft",
+        "label": "Soft text",
+        "default": "#5b4f86"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Lines",
+        "default": "#eadff8"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success",
+        "default": "#0b6b3a"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error",
+        "default": "#b3261e"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "font_display",
+        "label": "Display font (Google Fonts name)",
+        "default": "Fredoka",
+        "info": "Used for headings and buttons."
+      },
+      {
+        "type": "text",
+        "id": "font_body",
+        "label": "Body font (Google Fonts name)",
+        "default": "Nunito"
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Optional. Without it the shop name is the logo."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 60,
+        "max": 240,
+        "step": 4,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "og_image",
+        "label": "Default social sharing image",
+        "info": "1200 x 630. Used when a page has no image."
+      }
+    ]
+  },
+  {
+    "name": "Announcement bar",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Up to 3 rotating messages. Empty messages are skipped. Links are optional."
+      },
+      {
+        "type": "text",
+        "id": "announce_1_text",
+        "label": "Message 1",
+        "default": "23 flavors, up to 9g of fiber."
+      },
+      {
+        "type": "text",
+        "id": "announce_1_link_label",
+        "label": "Message 1 link label",
+        "default": "Find your flavor"
+      },
+      {
+        "type": "url",
+        "id": "announce_1_link_url",
+        "label": "Message 1 link"
+      },
+      {
+        "type": "text",
+        "id": "announce_2_text",
+        "label": "Message 2",
+        "default": "Free shipping on orders over [threshold].",
+        "info": "Use [threshold] for the free shipping amount and [percent] for the subscription discount."
+      },
+      {
+        "type": "text",
+        "id": "announce_2_link_label",
+        "label": "Message 2 link label",
+        "default": "Shop all flavors"
+      },
+      {
+        "type": "url",
+        "id": "announce_2_link_url",
+        "label": "Message 2 link"
+      },
+      {
+        "type": "text",
+        "id": "announce_3_text",
+        "label": "Message 3",
+        "default": "Earn a point for every $1 you spend."
+      },
+      {
+        "type": "text",
+        "id": "announce_3_link_label",
+        "label": "Message 3 link label",
+        "default": "Join Rewards"
+      },
+      {
+        "type": "url",
+        "id": "announce_3_link_url",
+        "label": "Message 3 link"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In whole currency units, shown with the money format. 0 hides the progress bar and the [threshold] token.",
+        "default": 70
+      },
+      {
+        "type": "number",
+        "id": "subscription_percent",
+        "label": "Subscription discount (%)",
+        "info": "Used for the [percent] token in announcement and promo copy.",
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Mega menu promo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "mega_promo_image",
+        "label": "Promo tile image"
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_title",
+        "label": "Promo tile title",
+        "default": "Build a box"
+      },
+      {
+        "type": "text",
+        "id": "mega_promo_cta",
+        "label": "Promo tile button label",
+        "default": "Pick 12 flavors"
+      },
+      {
+        "type": "url",
+        "id": "mega_promo_url",
+        "label": "Promo tile link"
+      }
+    ]
+  },
+  {
+    "name": "Newsletter",
+    "settings": [
+      {
+        "type": "text",
+        "id": "newsletter_badge",
+        "label": "Badge number",
+        "default": "New"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_badge_sub",
+        "label": "Badge small text",
+        "default": "drops"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_eyebrow",
+        "label": "Eyebrow",
+        "default": "Join the fizz club"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_heading",
+        "label": "Heading",
+        "default": "Hear about new flavors first"
+      },
+      {
+        "type": "textarea",
+        "id": "newsletter_text",
+        "label": "Text",
+        "default": "New flavors, drops and the occasional bad pun, straight to your inbox."
+      },
+      {
+        "type": "text",
+        "id": "newsletter_button",
+        "label": "Button label",
+        "default": "Join the list"
+      },
+      {
+        "type": "textarea",
+        "id": "newsletter_success",
+        "label": "Success message",
+        "default": "You're on the list. Watch your inbox for the next drop."
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "footer_about",
+        "label": "About text",
+        "default": "Prebiotic soda with big flavor and a little less sugar. Made for sipping, scrolling and sharing."
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_1",
+        "label": "Menu 1",
+        "default": "footer"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_2",
+        "label": "Menu 2"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_3",
+        "label": "Menu 3"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_4",
+        "label": "Menu 4"
+      },
+      {
+        "type": "link_list",
+        "id": "legal_menu",
+        "label": "Legal menu",
+        "info": "Optional. Without it the store policies are listed."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "Tiktok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "Youtube"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      }
+    ]
+  },
+  {
+    "name": "Floating tools",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_chat",
+        "label": "Chat launcher (Blocko chat block)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_loyalty",
+        "label": "Rewards launcher (Blocko loyalty block)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_accessibility",
+        "label": "Accessibility panel",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cookie",
+        "label": "Cookie bar (Blocko cookie block)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Page handles",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Handle of the store page each link points to. Leave empty to use the default shown. A page that does not exist links to the home page."
+      },
+      {
+        "type": "text",
+        "id": "page_about",
+        "label": "About page",
+        "info": "Default: our-story"
+      },
+      {
+        "type": "text",
+        "id": "page_education",
+        "label": "Education page",
+        "info": "Default: fiber-education"
+      },
+      {
+        "type": "text",
+        "id": "page_quality",
+        "label": "Quality page",
+        "info": "Default: product-quality-and-safety"
+      },
+      {
+        "type": "text",
+        "id": "page_contact",
+        "label": "Contact page",
+        "info": "Default: contact-us"
+      },
+      {
+        "type": "text",
+        "id": "page_guarantee",
+        "label": "Guarantee page",
+        "info": "Default: satisfactionguarantee"
+      },
+      {
+        "type": "text",
+        "id": "page_referral",
+        "label": "Referral page",
+        "info": "Default: affiliate-program"
+      },
+      {
+        "type": "text",
+        "id": "page_locator",
+        "label": "Locator page",
+        "info": "Default: store-locator"
+      },
+      {
+        "type": "text",
+        "id": "page_track",
+        "label": "Track page",
+        "info": "Default: track-your-order"
+      },
+      {
+        "type": "text",
+        "id": "page_why_us",
+        "label": "Why us page",
+        "info": "Default: why-olipop"
+      },
+      {
+        "type": "text",
+        "id": "page_faq",
+        "label": "Faq page",
+        "info": "Default: faq"
+      },
+      {
+        "type": "text",
+        "id": "page_careers",
+        "label": "Careers page",
+        "info": "Default: careers"
+      },
+      {
+        "type": "text",
+        "id": "page_press",
+        "label": "Press page",
+        "info": "Default: press"
+      },
+      {
+        "type": "text",
+        "id": "page_sustainability",
+        "label": "Sustainability page",
+        "info": "Default: sustainability"
+      },
+      {
+        "type": "text",
+        "id": "page_ingredients",
+        "label": "Ingredients page",
+        "info": "Default: ingredients"
+      },
+      {
+        "type": "text",
+        "id": "page_accessibility",
+        "label": "Accessibility page",
+        "info": "Default: accessibility"
+      },
+      {
+        "type": "text",
+        "id": "page_rewards",
+        "label": "Rewards page",
+        "info": "Default: rewards"
+      },
+      {
+        "type": "text",
+        "id": "page_subscription",
+        "label": "Subscription page",
+        "info": "Default: subscription"
+      },
+      {
+        "type": "text",
+        "id": "page_subscriptions_manage",
+        "label": "Subscriptions manage page",
+        "info": "Default: subscriptions-manage"
+      },
+      {
+        "type": "text",
+        "id": "page_wishlist",
+        "label": "Wishlist page",
+        "info": "Default: wishlist"
+      },
+      {
+        "type": "text",
+        "id": "page_wholesale",
+        "label": "Wholesale page",
+        "info": "Default: wholesale"
+      },
+      {
+        "type": "text",
+        "id": "page_reviews",
+        "label": "Reviews page",
+        "info": "Default: reviews"
+      },
+      {
+        "type": "text",
+        "id": "page_gift_offer",
+        "label": "Gift offer page",
+        "info": "Default: gift-offer"
+      },
+      {
+        "type": "text",
+        "id": "page_bundle_builder",
+        "label": "Bundle builder page",
+        "info": "Default: bundle-builder"
+      }
+    ]
+  }
+]

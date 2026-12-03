@@ -1,0 +1,19 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}How {{ shop.name }} keeps every can safe: approved suppliers, GFSI-certified facilities, FDA GMP standards and third-party lab testing of every batch.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Quality and safety, no shortcuts', lead: 'Soda should be fun to drink and boring to worry about. Here is how we keep it boring.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-quality' %}{% endblock %}
+
+{% block 'content-cards', cols: '2', uid: 'checks', heading: 'Four checks before a can reaches you' %}
+  {% block 'content-cards--card', tone: 'lime', title: '1. Pick ingredients carefully', text: 'Every ingredient is reviewed against strict safety and quality standards before it makes the formula.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: '2. Approved suppliers only', text: 'Suppliers need a food safety plan, preventive controls, traceability, recall readiness and proper storage. We audit past the FDA minimum.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: '3. Certified facilities', text: 'Our plants are GFSI-certified, externally audited and follow FDA Good Manufacturing Practices.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'grape', title: '4. Test, then test again', text: 'Samples are tested before, during and after canning. GCMS analysis, heavy metals screening and a third-party lab check every batch.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'proof', asset: 'group-6', alt: 'A [shop] Classic Soda variety pack box on a blush backdrop', wide: true, w: 1800, h: 1200, eyebrow: 'Behind the curtain', heading: 'Formulas get a second set of eyes.', text: '<p>Every formula and process is reviewed by an FDA-recognized third-party authority. Labels follow regulatory rules so what the can says is what is inside.</p><p>We keep improving, working with industry experts and certification bodies to stay ahead of changing standards.</p>' %}{% endblock %}
+
+{% block 'content-cta', uid: 'q-cta', heading: 'Something off with your order?', text: 'Tell us what happened and include a photo of the can.', button_label: 'Contact us', button_to: 'contact' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

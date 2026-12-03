@@ -1,0 +1,202 @@
+{% doc %}
+  Home "Sip more, pay less": a subscribe card (Blocko block "subscribe", price from the product's selling plan) and a rewards card (Blocko block "loyalty-points", redeem options read from /apps/blocko/loyalty by shop-apps.js, hidden when not connected).
+{% enddoc %}
+{%- capture pg_subscription -%}{% render 'content-url', to: 'subscription' %}{%- endcapture -%}
+{%- capture pg_rewards -%}{% render 'content-url', to: 'rewards' %}{%- endcapture -%}
+{%- liquid
+  assign d_heading = 'blko.shop.save.heading' | t
+  assign d_text = 'blko.shop.save.text' | t
+  assign d_sub_eyebrow = 'blko.shop.save.sub_eyebrow' | t
+  assign d_sub_heading = 'blko.shop.save.sub_heading' | t
+  assign d_sub_text = 'blko.shop.save.sub_text' | t
+  assign d_sub_steps = 'blko.shop.save.sub_steps' | t
+  assign d_sub_button = 'blko.shop.save.sub_button' | t
+  assign d_rw_eyebrow = 'blko.shop.save.rw_eyebrow' | t: name: shop.name
+  assign d_rw_heading = 'blko.shop.save.rw_heading' | t
+  assign d_rw_text = 'blko.shop.save.rw_text' | t
+  assign d_rw_button = 'blko.shop.save.rw_button' | t: name: shop.name
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+  assign sub_eyebrow = sub_eyebrow | default: d_sub_eyebrow
+  assign sub_heading = sub_heading | default: d_sub_heading
+  assign sub_text = sub_text | default: d_sub_text
+  assign sub_steps = sub_steps | default: d_sub_steps
+  assign sub_button = sub_button | default: d_sub_button
+  assign sub_url = sub_url | default: pg_subscription
+  assign rw_eyebrow = rw_eyebrow | default: d_rw_eyebrow
+  assign rw_heading = rw_heading | default: d_rw_heading
+  assign rw_text = rw_text | default: d_rw_text
+  assign rw_button = rw_button | default: d_rw_button
+  assign rw_url = rw_url | default: pg_rewards
+  assign pct = settings.subscription_percent | default: 15
+  assign pct_text = pct | append: '%'
+  assign sub_steps = sub_steps | replace: '[percent]', pct_text
+  assign step_list = sub_steps | newline_to_br | split: '<br />'
+  assign sp_h = sub_product.handle | default: sub_product
+  assign sp = all_products[sp_h]
+  assign sp_from = blank
+  assign sp_from_money = blank
+  if sp != blank
+    assign sp_var = sp.selected_or_first_available_variant
+    assign sp_plan = sp.selling_plan_groups.first.selling_plans.first
+    assign sp_adj = sp_plan.price_adjustments.first
+    if sp_adj.value_type == 'percentage'
+      assign sp_off = sp_var.price | times: sp_adj.value | divided_by: 100.0
+      assign sp_from = sp_var.price | minus: sp_off | round
+    elsif sp_adj.value_type == 'fixed_amount'
+      assign sp_from = sp_var.price | minus: sp_adj.value
+    elsif sp_adj.value_type == 'price'
+      assign sp_from = sp_adj.value
+    endif
+    if sp_from != blank
+      assign sp_from_money = sp_from | money
+    endif
+  endif
+-%}
+<section class="blko-section blko-section--tint" aria-labelledby="save-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="save-title">{{ heading | escape }}</h2>
+      {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="blko-save">
+      <article class="blko-save__card blko-save__card--sub" aria-labelledby="sub-title">
+        <i hidden data-blko-block="subscribe"></i>
+        <div data-blko-app="subscribe" id="app-home-subscribe">
+          {%- if sub_image != blank -%}{% render 'image', image: sub_image, alt: sub_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
+          <p class="blko-eyebrow">{{ sub_eyebrow | escape }}</p>
+          <h3 id="sub-title">{{ sub_heading | escape }}</h3>
+          <p>{{ sub_text | escape }}</p>
+          <ol class="blko-steps">{%- for st in step_list -%}{%- assign st_text = st | strip -%}{%- if st_text != blank -%}<li>{{ st_text | escape }}</li>{%- endif -%}{%- endfor -%}</ol>
+          <div class="blko-cta-row">
+            <a class="blko-btn" href="{{ sub_url }}" data-track="cta-subscribe">{{ sub_button | escape }}</a>
+            {%- if sp_from != blank -%}<span class="blko-cta-price">{{ 'blko.shop.save.from_price' | t: price: sp_from_money }}{% if sub_unit != blank %} <small class="blko-cta-note">{{ sub_unit | escape }}</small>{% endif %}</span>{%- endif -%}
+          </div>
+        </div>
+      </article>
+      <article class="blko-save__card blko-save__card--pts" aria-labelledby="rewards-title">
+        <i hidden data-blko-block="loyalty-points"></i>
+        <div data-blko-app="loyalty-points" id="app-home-rewards" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-pts-label="{{ 'blko.shop.save.pts' | t }}">
+          {%- if rw_image != blank -%}{% render 'image', image: rw_image, alt: rw_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
+          <p class="blko-eyebrow">{{ rw_eyebrow | escape }}</p>
+          <h3 id="rewards-title">{{ rw_heading | escape }}</h3>
+          <p>{{ rw_text | escape }}</p>
+          <ul class="blko-save__pts" data-shop-rewards hidden></ul>
+          <div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="{{ rw_url }}" data-track="cta-rewards">{{ rw_button | escape }}</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_save.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_save.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_save.text.label"
+    },
+    {
+      "type": "header",
+      "content": "t:blko_schema.shop.shop_save.header_1"
+    },
+    {
+      "type": "image_picker",
+      "id": "sub_image",
+      "label": "t:blko_schema.shop.shop_save.sub_image.label"
+    },
+    {
+      "type": "text",
+      "id": "sub_image_alt",
+      "label": "t:blko_schema.shop.shop_save.sub_image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "sub_eyebrow",
+      "label": "t:blko_schema.shop.shop_save.sub_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "t:blko_schema.shop.shop_save.sub_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "sub_text",
+      "label": "t:blko_schema.shop.shop_save.sub_text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "sub_steps",
+      "label": "t:blko_schema.shop.shop_save.sub_steps.label",
+      "info": "t:blko_schema.shop.shop_save.sub_steps.info"
+    },
+    {
+      "type": "text",
+      "id": "sub_button",
+      "label": "t:blko_schema.shop.shop_save.sub_button.label"
+    },
+    {
+      "type": "url",
+      "id": "sub_url",
+      "label": "t:blko_schema.shop.shop_save.sub_url.label"
+    },
+    {
+      "type": "product",
+      "id": "sub_product",
+      "label": "t:blko_schema.shop.shop_save.sub_product.label",
+      "info": "t:blko_schema.shop.shop_save.sub_product.info"
+    },
+    {
+      "type": "text",
+      "id": "sub_unit",
+      "label": "t:blko_schema.shop.shop_save.sub_unit.label"
+    },
+    {
+      "type": "header",
+      "content": "t:blko_schema.shop.shop_save.header_2"
+    },
+    {
+      "type": "image_picker",
+      "id": "rw_image",
+      "label": "t:blko_schema.shop.shop_save.rw_image.label"
+    },
+    {
+      "type": "text",
+      "id": "rw_image_alt",
+      "label": "t:blko_schema.shop.shop_save.rw_image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "rw_eyebrow",
+      "label": "t:blko_schema.shop.shop_save.rw_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "rw_heading",
+      "label": "t:blko_schema.shop.shop_save.rw_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "rw_text",
+      "label": "t:blko_schema.shop.shop_save.rw_text.label"
+    },
+    {
+      "type": "text",
+      "id": "rw_button",
+      "label": "t:blko_schema.shop.shop_save.rw_button.label"
+    },
+    {
+      "type": "url",
+      "id": "rw_url",
+      "label": "t:blko_schema.shop.shop_save.rw_url.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{% doc %}
+  Accordion (children content-accordion--item). side = heading and button on the left, accordion on the right.
+  @param {string} [uid]
+  @param {string} [tone]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {boolean} [side]
+  @param {string} [button_label]
+  @param {string} [button_to]
+{% enddoc %}
+{%- assign uid = uid | default: 'acc' -%}
+{%- if side -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-to__faq">
+    <div>
+      <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>
+      {%- if text != blank %}<p>{% render 'content-copy', text: text, esc: true %}</p>{% endif -%}
+      {%- if button_label != blank %}<div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a></div>{% endif -%}
+    </div>
+    <div class="blko-acc">{{ content }}</div>
+  </div>
+</section>
+{%- else -%}
+{% capture cw_inner %}
+<div class="blko-acc">{{ content }}</div>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_accordion.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_accordion.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_accordion.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "side",
+      "label": "t:blko_schema.content.content_accordion.side.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_accordion.button_label.label"
+    },
+    {
+      "type": "text",
+      "id": "button_to",
+      "label": "t:blko_schema.content.content_accordion.button_to.label"
+    }
+  ]
+}
+{% endschema %}

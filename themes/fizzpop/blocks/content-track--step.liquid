@@ -1,0 +1,30 @@
+{% doc %}
+  Step in the track order "what happens after you order" list.
+  @param {string} [svg] - inner svg markup (24x24)
+  @param {string} [title]
+  @param {string} [text]
+{% enddoc %}
+<li {{ block.shopify_attributes }}><span class="blko-to__ico" aria-hidden="true"><svg viewBox="0 0 24 24">{{ svg }}</svg></span><div><h3>{% render 'content-copy', text: title, esc: true %}</h3><p>{% render 'content-copy', text: text, esc: true %}</p></div></li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_track__step.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_track__step.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_track__step.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "svg",
+      "label": "t:blko_schema.content.content_track__step.svg.label"
+    }
+  ]
+}
+{% endschema %}

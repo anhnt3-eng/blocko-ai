@@ -1,0 +1,1247 @@
+{
+ "pomegranate-sparkle": {
+  "tagline": "Unmistakably celebratory.",
+  "story": "Pomegranate Sparkle is a juicy blend of pomegranate, sweet quince, and tangy passion fruit, with a crisp sparkle. Smooth, sweet-tart, and just fancy enough to light up any holiday table.",
+  "tastes_like": [
+   "Pomegranate",
+   "Quince",
+   "Passion fruit"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 35,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus), Marshmallow Root*, Calendula Flower*, Kudzu Root*, Pomegranate Juice Concentrate, Passion Fruit Juice Concentrate, Lime Juice Concentrate, Quince Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 35,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 12,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 0,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": []
+ },
+ "orange-cream-minis": {
+  "tagline": "Vanilla cream meets bright citrus.",
+  "story": "The summertime treat from your favorite ice cream truck. Orange Cream blends vanilla flavor with bursts of clementine and mandarin for a nostalgic sip of childhood joy.",
+  "tastes_like": [
+   "Vanilla",
+   "Clementine",
+   "Mandarin"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 3,
+  "calories": 25,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Clementine Juice Concentrate, Cassava Root Syrup, Mandarin Juice Concentrate, Apple Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 25,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 8,
+   "fiber_g": 3,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "orange-cream"
+  ]
+ },
+ "crisp-apple-minis": {
+  "tagline": "Like sparkling apple juice dancing with gummy apple rings.",
+  "story": "It’s like sparkling apple juice dancing with gummy apple rings. Crisp Apple’s a sweet, refreshing soda that makes every day feel like a celebration.",
+  "tastes_like": [
+   "Sparkling apple",
+   "Gummy apple rings",
+   "Sweet"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 4,
+  "calories": 25,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Apricot Juice Concentrate, Lemon Juice Concentrate, Malic Acid, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors. *Extract",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 25,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 8,
+   "fiber_g": 3,
+   "total_sugars_g": 4,
+   "added_sugars_g": 0,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "crisp-apple-6g-fiber",
+   "crisp-apple"
+  ]
+ },
+ "classic-grape-minis": {
+  "tagline": "Sweet-tart concord grape juice, kissed with lime.",
+  "story": "We’re giving grape an upgrade. Made from real concord grape juice with a hint of lime to create the perfect blend of sweet and tart, our Classic Grape is the nostalgic flavor you know and love—all grown up.",
+  "tastes_like": [
+   "Concord grape",
+   "Lime",
+   "Sweet-tart"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 3,
+  "calories": 20,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Concord Grape Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Tartaric Acid (From Grapes), Quince Juice Concentrate, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 20,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 7,
+   "fiber_g": 3,
+   "total_sugars_g": 3,
+   "added_sugars_g": 0,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "classic-grape-6g-fiber",
+   "classic-grape"
+  ]
+ },
+ "strawberry-vanilla-minis": {
+  "tagline": "The creamiest, fruitiest strawberry sip.",
+  "story": "It’s like the creamiest, fruitiest strawberry sundae you’ve ever tasted, only in a soda. Strawberry Vanilla blends sweet strawberry juice, rich vanilla, and a dash of tangy lemon for a soda that quenches thirst in the most delightful way.",
+  "tastes_like": [
+   "Strawberry",
+   "Vanilla",
+   "Lemon"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 3,
+  "calories": 25,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Strawberry Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 25,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 8,
+   "fiber_g": 3,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "strawberry-vanilla-6g-fiber",
+   "strawberry-vanilla"
+  ]
+ },
+ "vintage-cola-minis": {
+  "tagline": "A remix on the classic with bright citrus & warm caramel.",
+  "story": "Made for the part of you that loves tradition but craves something new, our Vintage Cola remixes the classic with bright citrus notes, hints of warm caramel, smooth vanilla, cinnamon, and 50mg of green tea caffeine.",
+  "tastes_like": [
+   "Citrus",
+   "Caramel",
+   "Vanilla"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 3,
+  "calories": 25,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Apple Juice Concentrate, Natural Flavors, Lime Juice Concentrate, Stevia Leaf*, Alpinia Galanga Root*, Green Tea Caffeine*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 25,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 8,
+   "fiber_g": 3,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "vintage-cola-6g-fiber",
+   "vintage-cola"
+  ]
+ },
+ "ginger-ale-minis": {
+  "tagline": "A refreshing twist of tangy citrus & mild spice.",
+  "story": "Sweet quince, crisp apple, tangy lime, and mild ginger create an oh-so-sophisticated Ginger Ale that’s bright, balanced, and effortlessly refreshing.",
+  "tastes_like": [
+   "Quince",
+   "Crisp apple",
+   "Mild ginger"
+  ],
+  "fiber_g": 3,
+  "sugar_g": 3,
+  "calories": 25,
+  "can_size": "7.5 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Quince Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Ginger Juice, Lime Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (222 mL)",
+   "calories": 25,
+   "total_fat_g": 0,
+   "sodium_mg": 20,
+   "total_carb_g": 8,
+   "fiber_g": 3,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "ginger-ale-6g-fiber",
+   "ginger-ale"
+  ]
+ },
+ "vintage-cola-6g-fiber": {
+  "tagline": "Your favorite cola, made merry.",
+  "story": "Vintage Cola remixes the classic with bright citrus notes, warm caramel, smooth vanilla, and cinnamon. The same classic flavor, now dressed for the holidays.",
+  "tastes_like": [
+   "Citrus",
+   "Caramel",
+   "Vanilla"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Apple Juice Concentrate, Natural Flavors, Lime Juice Concentrate, Stevia Leaf*, Alpinia Galanga Root*, Green Tea Caffeine*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 14,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "vintage-cola-minis",
+   "vintage-cola"
+  ]
+ },
+ "ginger-ale-6g-fiber": {
+  "tagline": "Classic comfort with holiday sparkle.",
+  "story": "Sweet quince, crisp apple, tangy lime, and mild ginger create an oh-so-sophisticated Ginger Ale that’s bright, balanced, and feels just a pinch more special during the holidays.",
+  "tastes_like": [
+   "Quince",
+   "Crisp apple",
+   "Mild ginger"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 5,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Quince Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Ginger Juice, Lime Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 14,
+   "fiber_g": 6,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "ginger-ale-minis",
+   "ginger-ale"
+  ]
+ },
+ "crisp-apple-6g-fiber": {
+  "tagline": "Like sparkling cider, but Yeti-approved.",
+  "story": "Raise a can to the magic of the season with Crisp Apple. It's like sparkling apple juice dancing with gummy apple rings, making every sip feel like a celebration.",
+  "tastes_like": [
+   "Sparkling apple",
+   "Gummy apple rings",
+   "Sweet"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 5,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Apricot Juice Concentrate, Lemon Juice Concentrate, Malic Acid, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors. *Extract",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 29,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "crisp-apple-minis",
+   "crisp-apple"
+  ]
+ },
+ "cream-soda-6g-fiber": {
+  "tagline": "Better than dessert.",
+  "story": "Better than spooning fluffy marshmallow cream straight from the jar, our Cream Soda blends layered vanilla flavors into one smooth, sumptuous sip.",
+  "tastes_like": [
+   "Vanilla",
+   "Marshmallow cream",
+   "Smooth"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 2,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Allulose Syrup, Natural Flavors, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 15,
+   "fiber_g": 6,
+   "total_sugars_g": 2,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "cream-soda"
+  ]
+ },
+ "classic-root-beer-6g-fiber": {
+  "tagline": "A refreshingly rich trip down memory lane.",
+  "story": "Our Classic Root Beer blends notes of smooth vanilla, sweet birch, and burdock root extract for a refreshingly rich trip down memory lane.",
+  "tastes_like": [
+   "Vanilla",
+   "Sweet birch",
+   "Burdock root"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 3,
+  "calories": 35,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Apple Juice Concentrate, Natural Flavors, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 35,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 12,
+   "fiber_g": 6,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "classic-root-beer"
+  ]
+ },
+ "classic-grape-6g-fiber": {
+  "tagline": "Sweet-tart concord grape juice, kissed with lime.",
+  "story": "We’re giving grape an upgrade. Made from real concord grape juice with a hint of lime to create the perfect blend of sweet and tart, our Classic Grape is the nostalgic flavor you know and love—all grown up.",
+  "tastes_like": [
+   "Concord grape",
+   "Lime",
+   "Sweet-tart"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 5,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Concord Grape Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Tartaric Acid (From Grapes), Quince Juice Concentrate, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "classic-grape-minis",
+   "classic-grape"
+  ]
+ },
+ "citrus-rush-6g-fiber": {
+  "tagline": "A bold, refreshing blast of flavor.",
+  "story": "Thrillseekers, this one’s for you. OLIPOP Citrus Rush packs apple, lemon, lime, and orange juices with 60mg of green tea caffeine for a bold, refreshing blast of flavor ready to fuel your next adventure.",
+  "tastes_like": [
+   "Lemon",
+   "Lime",
+   "Orange"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 60,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Lemon Juice Concentrate, Orange Juice Concentrate, Lime Juice Concentrate, Natural Flavors, Lactic Acid, Stevia Leaf*, Himalayan Pink Salt, Green Tea Caffeine*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 14,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "citrus-rush"
+  ]
+ },
+ "lemon-lime-6g-fiber": {
+  "tagline": "A fresh new twist.",
+  "story": "Like a sweet key lime pie with a fresh squeeze of lemon, this thirst-quenching soda is so refreshing it’ll make you say, \"ahhhhhhhhhh.\"",
+  "tastes_like": [
+   "Key lime pie",
+   "Lemon",
+   "Lime"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 3,
+  "calories": 35,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Natural Flavors, Key Lime Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 35,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 12,
+   "fiber_g": 6,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "lemon-lime"
+  ]
+ },
+ "cherry-cola-6g-fiber": {
+  "tagline": "A refreshing twist of sweet & dark flavors.",
+  "story": "Sweet and dark flavors from tart cherry juice, hints of black cherry, and classic cola, plus 50mg of green tea caffeine, make our Cherry Cola a throwback classic with a refreshing twist.",
+  "tastes_like": [
+   "Tart cherry",
+   "Black cherry",
+   "Cola"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 5,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Tart Cherry Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Natural Flavors, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Green Tea Caffeine*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "cherry-cola"
+  ]
+ },
+ "raspberry-sherbet": {
+  "tagline": "All the flavor of your favorite scoop, no spoon required.",
+  "story": "Bright, tangy raspberry juice swirled with creamy vanilla flavor, Raspberry Sherbet is a sherbet-inspired blast of summer fun with all the bold, playful flavor of your favorite scoop, no spoon required.",
+  "tastes_like": [
+   "Raspberry",
+   "Vanilla",
+   "Sherbet"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 2,
+  "calories": 30,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Red Grape Juice Concentrate, Red Raspberry Juice Concentrate, Natural Flavors, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 30,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 11,
+   "fiber_g": 6,
+   "total_sugars_g": 2,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": []
+ },
+ "blackberry-vanilla": {
+  "tagline": "An unforgettable blackberry & smooth vanilla combination.",
+  "story": "Made with blackberry, crisp apple, and a splash of mandarin and lemon juices, Blackberry Vanilla creates a layered blackberry flavor with smooth vanilla notes for an unforgettable soda that'll satisfy every craving.",
+  "tastes_like": [
+   "Blackberry",
+   "Vanilla",
+   "Crisp apple"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Blackberry Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Mandarin Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 18,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "strawberry-vanilla-6g-fiber": {
+  "tagline": "The creamiest, fruitiest strawberry sip.",
+  "story": "It’s like the creamiest, fruitiest strawberry sundae you’ve ever tasted, only in a soda. Strawberry Vanilla blends sweet strawberry juice, rich vanilla, and a dash of tangy lemon for a soda that quenches thirst in the most delightful way.",
+  "tastes_like": [
+   "Strawberry",
+   "Vanilla",
+   "Lemon"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Strawberry Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 25,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": [
+   "strawberry-vanilla-minis",
+   "strawberry-vanilla"
+  ]
+ },
+ "shirley-temple": {
+  "tagline": "The original mocktail, reimagined.",
+  "story": "A blast from the past, our Shirley Temple combines smooth vanilla flavor with bright lemon and lime, finished with cherry juice for that nostalgic grenadine-like flavor. One sip of this timeless soda proves some flavors never grow old.",
+  "tastes_like": [
+   "Vanilla",
+   "Lemon-lime",
+   "Cherry"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Tart Cherry Juice Concentrate, White Grape Juice Concentrate, Lemon Juice Concentrate, Lime Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": []
+ },
+ "spongebob-pineapple-paradise": {
+  "tagline": "Juicy pineapple with a splash of mandarin.",
+  "story": "With a burst of juicy pineapple’s special sweetness and a splash of mandarin, Pineapple Paradise is pure liquid joy. But it's time at OLIPOP is coming to an end. Grab this tropical treasure before it's gone for good.",
+  "tastes_like": [
+   "Pineapple",
+   "Mandarin",
+   "Tropical"
+  ],
+  "fiber_g": 6,
+  "sugar_g": 4,
+  "calories": 35,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Acacia Fiber, Guar Fiber, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Pineapple Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Lemon Juice Concentrate, Mandarin Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 35,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 13,
+   "fiber_g": 6,
+   "total_sugars_g": 4,
+   "added_sugars_g": 3,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": []
+ },
+ "fruity-fun-variety-pack": {
+  "tagline": "A fizzy fruit-forward fiesta.",
+  "story": "Strawberry Vanilla, Classic Grape, Cherry Cola, and Lemon Lime team up for flavor-packed sipping from start to finish. As part of our 6g Fiber Line, this Variety Pack is shelf-stable and can be stored anywhere cool and dry. Just chill before enjoying!",
+  "tastes_like": null,
+  "fiber_g": null,
+  "sugar_g": null,
+  "calories": null,
+  "can_size": null,
+  "caffeine_mg": null,
+  "ingredients": null,
+  "nutrition": null,
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": null
+ },
+ "favorites-variety-pack": {
+  "tagline": "Your most loved flavors in one pack.",
+  "story": "Strawberry Vanilla, Classic Grape, Cream Soda, and Classic Root Beer come together in a can’t-miss collection of fan-favorites. As part of our 6g Fiber Line, this Variety Pack is shelf-stable and can be stored anywhere cool and dry. Just chill before enjoying!",
+  "tastes_like": null,
+  "fiber_g": null,
+  "sugar_g": null,
+  "calories": null,
+  "can_size": null,
+  "caffeine_mg": null,
+  "ingredients": null,
+  "nutrition": null,
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": null
+ },
+ "classic-soda-variety-pack": {
+  "tagline": "Timeless flavors, reimagined.",
+  "story": "A lineup of true soda staples, Vintage Cola, Cream Soda, Classic Root Beer, and Ginger Ale, because timeless flavors never go out of style. As part of our 6g Fiber Line, this Variety Pack is shelf-stable and can be stored anywhere cool and dry. Just chill before enjoying!",
+  "tastes_like": null,
+  "fiber_g": null,
+  "sugar_g": null,
+  "calories": null,
+  "can_size": null,
+  "caffeine_mg": null,
+  "ingredients": null,
+  "nutrition": null,
+  "how_to_enjoy": "Shelf-stable. Store anywhere cool and dry, then chill before enjoying.",
+  "line_products": null
+ },
+ "orange-cream": {
+  "tagline": "Vanilla cream meets bright citrus.",
+  "story": "The summertime treat from your favorite ice cream truck. Orange Cream blends vanilla flavor with bursts of clementine and mandarin for a nostalgic sip of childhood joy.",
+  "tastes_like": [
+   "Vanilla",
+   "Clementine",
+   "Mandarin"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Clementine Juice Concentrate, Cassava Root Syrup, Mandarin Juice Concentrate, Apple Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "orange-cream-minis"
+  ]
+ },
+ "peaches-and-cream": {
+  "tagline": "Sweet, bubbly, & iconically peachy.",
+  "story": "A swirl of real peach juice and full-bodied vanilla creates Peaches & Cream, a flavor that’s perfectly sweet with the crispness of a summer breeze and the indulgence of a southern dessert.",
+  "tastes_like": [
+   "Peach",
+   "Vanilla",
+   "Southern dessert"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Peach Juice Concentrate, Apricot Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Lemon Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "citrus-rush": {
+  "tagline": "A bold, refreshing blast of flavor.",
+  "story": "Thrillseekers, this one’s for you. OLIPOP Citrus Rush packs apple, lemon, lime, and orange juices with 60mg of green tea caffeine for a bold, refreshing blast of flavor ready to fuel your next adventure.",
+  "tastes_like": [
+   "Lemon",
+   "Lime",
+   "Orange"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 4,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 60,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Lemon Juice Concentrate, Orange Juice Concentrate, Lime Juice Concentrate, Natural Flavors, Stevia Leaf*, Lactic Acid, Himalayan Pink Salt, Green Tea Caffeine*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "citrus-rush-6g-fiber"
+  ]
+ },
+ "crisp-apple": {
+  "tagline": "Like sparkling apple juice dancing with gummy apple rings.",
+  "story": "It’s like sparkling apple juice dancing with gummy apple rings. Crisp Apple’s a sweet, refreshing soda that makes every day feel like a celebration.",
+  "tastes_like": [
+   "Sparkling apple",
+   "Gummy apple rings",
+   "Sweet"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Apricot Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Malic Acid, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "crisp-apple-minis",
+   "crisp-apple-6g-fiber"
+  ]
+ },
+ "ginger-ale": {
+  "tagline": "A refreshing twist of tangy citrus & mild spice.",
+  "story": "Sweet quince, crisp apple, tangy lime, and mild ginger create an oh-so-sophisticated Ginger Ale that’s bright, balanced, and effortlessly refreshing.",
+  "tastes_like": [
+   "Quince",
+   "Crisp apple",
+   "Mild ginger"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Quince Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Ginger Juice, Lime Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 18,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "ginger-ale-minis",
+   "ginger-ale-6g-fiber"
+  ]
+ },
+ "cherry-cola": {
+  "tagline": "A refreshing twist of sweet & dark flavors.",
+  "story": "Sweet and dark flavors from tart cherry juice, hints of black cherry, and classic cola, plus 50mg of green tea caffeine, make our Cherry Cola a throwback classic with a refreshing twist.",
+  "tastes_like": [
+   "Tart cherry",
+   "Black cherry",
+   "Cola"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Tart Cherry Juice Concentrate, Apple Juice Concentrate, Cassava Root Syrup, Natural Flavors, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Green Tea Caffeine*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "cherry-cola-6g-fiber"
+  ]
+ },
+ "watermelon-lime": {
+  "tagline": "A fruit-forward flavor that’s refreshingly juicy.",
+  "story": "That candy-like flavor you’ve always loved, but in liquid form. With a mix of watermelon, tart cherry, and lime juice, this bubbly soda balances brightness with a crave-worthy pop of sweetness.",
+  "tastes_like": [
+   "Watermelon",
+   "Tart cherry",
+   "Lime"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, Watermelon Juice, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Tart Cherry Juice Concentrate, Cassava Root Syrup, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "classic-grape": {
+  "tagline": "Sweet-tart concord grape juice, kissed with lime.",
+  "story": "We’re giving grape an upgrade. Made from real concord grape juice with a hint of lime to create the perfect blend of sweet and tart, our Classic Grape is the nostalgic flavor you know and love—all grown up.",
+  "tastes_like": [
+   "Concord grape",
+   "Lime",
+   "Sweet-tart"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Concord Grape Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Tartaric Acid (From Grapes), Quince Juice Concentrate, Lime Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "classic-grape-minis",
+   "classic-grape-6g-fiber"
+  ]
+ },
+ "banana-cream": {
+  "tagline": "Like banana cream pie in a can.",
+  "story": "Sweet banana and vanilla flavor collide in a soda so surprisingly good, it tastes like someone smuggled a banana cream pie into a can.",
+  "tastes_like": [
+   "Banana",
+   "Vanilla",
+   "Banana cream pie"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 4,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, Banana Puree, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 4,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "lemon-lime": {
+  "tagline": "A key lime pie twist that refreshes with every sip.",
+  "story": "Like a sweet key lime pie with a fresh squeeze of lemon, this thirst-quenching soda is so refreshing it’ll make you say, “ahhhhhhhhhh.”",
+  "tastes_like": [
+   "Key lime pie",
+   "Lemon",
+   "Lime"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 4,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Cassava Root Syrup, Natural Flavors, Key Lime Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 15,
+   "fiber_g": 9,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "lemon-lime-6g-fiber"
+  ]
+ },
+ "orange-squeeze": {
+  "tagline": "A bold, vitamin C–rich burst of citrus.",
+  "story": "Clementine and mandarin juices mingle with a splash of lemon for a bold, vitamin C–rich burst of citrus. Orange Squeeze is the sunny, nostalgic flavor you love, made refreshingly crisp.",
+  "tastes_like": [
+   "Clementine",
+   "Mandarin",
+   "Lemon"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 4,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Apple Juice Concentrate, Mandarin Juice Concentrate, Cassava Root Syrup, Clementine Juice Concentrate, Lemon Juice Concentrate, Rose Hips*, Acerola Cherry*, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "vintage-cola": {
+  "tagline": "A remix on the classic with bright citrus & warm caramel.",
+  "story": "Made for the part of you that loves tradition but craves something new, our Vintage Cola remixes the classic with bright citrus notes, hints of warm caramel, smooth vanilla, cinnamon, and 50mg of green tea caffeine.",
+  "tastes_like": [
+   "Citrus",
+   "Caramel",
+   "Vanilla"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Apple Juice Concentrate, Natural Flavors, Lime Juice Concentrate, Stevia Leaf*, Alpinia Galanga Root*, Green Tea Caffeine*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 17,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "vintage-cola-minis",
+   "vintage-cola-6g-fiber"
+  ]
+ },
+ "cream-soda": {
+  "tagline": "Better than dessert.",
+  "story": "Better than spooning fluffy marshmallow cream straight from the jar, our Cream Soda blends layered vanilla flavors into one smooth, sumptuous sip.",
+  "tastes_like": [
+   "Vanilla",
+   "Marshmallow cream",
+   "Smooth"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 3,
+  "calories": 50,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Allulose Syrup, Natural Flavors, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 50,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 19,
+   "fiber_g": 9,
+   "total_sugars_g": 3,
+   "added_sugars_g": 3,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "cream-soda-6g-fiber"
+  ]
+ },
+ "doctor-goodwin": {
+  "tagline": "A boldly refreshing collision of flavors.",
+  "story": "Crack open a blast of boldly refreshing flavors. Dr Goodwin collides sweet prunes, rich plums, tangy tart cherries, and a whisper of vanilla into a soda that feels like a nostalgic enigma you can’t quite place, but you’ll crave again and again.",
+  "tastes_like": [
+   "Prune",
+   "Plum",
+   "Tart cherry"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 3,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 50,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Allulose Syrup, Cassava Root Syrup, Prune Juice Concentrate, Natural Flavors, Plum Juice Concentrate, Tart Cherry Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Green Tea Caffeine*, Malic Acid",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 19,
+   "fiber_g": 9,
+   "total_sugars_g": 3,
+   "added_sugars_g": 2,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "tropical-punch": {
+  "tagline": "Like a vacation for your taste buds.",
+  "story": "Like a vacation for your taste buds, Tropical Punch perfectly balances pineapple, passion fruit, apple, and mandarin juices for a crisp, colorful, and nostalgic flavor reminiscent of your favorite childhood fruit punch.",
+  "tastes_like": [
+   "Pineapple",
+   "Passion fruit",
+   "Mandarin"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 4,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Pineapple Juice Concentrate, Passion Fruit Juice Concentrate, Apple Juice Concentrate, Lemon Juice Concentrate, Cassava Root Syrup, Mandarin Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 4,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "gift-card": {
+  "tagline": null,
+  "story": null,
+  "tastes_like": null,
+  "fiber_g": null,
+  "sugar_g": null,
+  "calories": null,
+  "can_size": null,
+  "caffeine_mg": null,
+  "ingredients": null,
+  "nutrition": null,
+  "how_to_enjoy": null,
+  "line_products": null
+ },
+ "cherry-vanilla": {
+  "tagline": "Like cherry pie in a can.",
+  "story": "Bright, balanced, and downright irresistible, Cherry Vanilla layers tart cherry juice for zing, a splash of apple juice for crisp sweetness, and smooth vanilla flavor for a rich, creamy taste that’s timelessly satisfying.",
+  "tastes_like": [
+   "Tart cherry",
+   "Apple",
+   "Vanilla"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Tart Cherry Juice Concentrate, Apple Juice Concentrate, Lime Juice Concentrate, Cassava Root Syrup, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 35,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "classic-root-beer": {
+  "tagline": "A refreshingly rich trip down memory lane.",
+  "story": "Our Classic Root Beer blends notes of smooth vanilla, sweet birch, and burdock root extract for a refreshingly rich trip down memory lane.",
+  "tastes_like": [
+   "Vanilla",
+   "Sweet birch",
+   "Burdock root"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 3,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Cassava Root Syrup, Apple Juice Concentrate, Natural Flavors, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Mushroom*",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 15,
+   "fiber_g": 9,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "classic-root-beer-6g-fiber"
+  ]
+ },
+ "ginger-lemon": {
+  "tagline": "A kick of ginger & a tang of lemon juice.",
+  "story": "Inspired by refreshing ginger beer, Ginger Lemon blends lively ginger and tangy lemon juice for the perfect balance of kick and tang.",
+  "tastes_like": [
+   "Ginger",
+   "Lemon",
+   "Ginger beer"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 3,
+  "calories": 40,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Ginger Juice, Apple Juice Concentrate, Cassava Root Syrup, Lemon Juice Concentrate, Natural Flavors, Stevia Leaf*, Himalayan Pink Salt",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 40,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 15,
+   "fiber_g": 9,
+   "total_sugars_g": 3,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": []
+ },
+ "strawberry-vanilla": {
+  "tagline": "The creamiest, fruitiest strawberry sip.",
+  "story": "It’s like the creamiest, fruitiest strawberry sundae you’ve ever tasted, only in a soda. Strawberry Vanilla blends sweet strawberry juice, rich vanilla, and a dash of tangy lemon for a soda that quenches thirst in the most delightful way.",
+  "tastes_like": [
+   "Strawberry",
+   "Vanilla",
+   "Lemon"
+  ],
+  "fiber_g": 9,
+  "sugar_g": 5,
+  "calories": 45,
+  "can_size": "12 fl oz",
+  "caffeine_mg": 0,
+  "ingredients": "Carbonated Water, OLISMART (Cassava Root Fiber, Chicory Root Inulin, Jerusalem Artichoke Inulin, Nopal Cactus*, Marshmallow Root*, Calendula Flower*, Kudzu Root*), Strawberry Juice Concentrate, Cassava Root Syrup, Apple Juice Concentrate, Lemon Juice Concentrate, Stevia Leaf*, Himalayan Pink Salt, Natural Flavors",
+  "nutrition": {
+   "serving": "1 can (355 mL)",
+   "calories": 45,
+   "total_fat_g": 0,
+   "sodium_mg": 30,
+   "total_carb_g": 16,
+   "fiber_g": 9,
+   "total_sugars_g": 5,
+   "added_sugars_g": 1,
+   "protein_g": 0
+  },
+  "how_to_enjoy": "Keep refrigerated so it is ready to chill whenever you are.",
+  "line_products": [
+   "strawberry-vanilla-minis",
+   "strawberry-vanilla-6g-fiber"
+  ]
+ }
+}

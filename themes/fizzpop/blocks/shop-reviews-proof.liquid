@@ -1,0 +1,78 @@
+{% doc %}
+  Home social proof (Blocko block "reviews"): a summary for the chosen product plus the best review cards read from /apps/blocko/reviews by shop-reviews.js. The whole section stays hidden until reviews load.
+{% enddoc %}
+{%- capture pg_reviews -%}{% render 'content-url', to: 'reviews' %}{%- endcapture -%}
+{%- liquid
+  assign d_eyebrow = 'blko.shop.reviews.eyebrow' | t
+  assign d_heading = 'blko.shop.proof.heading' | t
+  assign d_button = 'blko.shop.proof.button' | t
+  assign eyebrow = eyebrow | default: d_eyebrow
+  assign heading = heading | default: d_heading
+  assign button_label = button_label | default: d_button
+  assign button_url = button_url | default: pg_reviews
+  assign pf_h = proof_product.handle | default: proof_product
+  assign pf = all_products[pf_h]
+  if pf == blank
+    assign pf = collections['all'].products.first
+  endif
+  assign pf_raw = pf.metafields.reviews.rating.value
+  assign pf_avg = pf_raw.rating | default: pf_raw
+  assign pf_count = pf.metafields.reviews.rating_count.value | default: pf.metafields.reviews.rating_count | plus: 0
+  assign pf_num = pf_avg | plus: 0
+  assign pf_max = max_cards | default: 3
+-%}
+{%- if pf != blank -%}
+<section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}" hidden>
+  <i hidden data-blko-block="reviews"></i>
+  <div class="blko-container blko-proof__grid">
+    <div class="blko-proof__sum">
+      <p class="blko-eyebrow">{{ eyebrow | escape }}</p>
+      <h2 id="proof-title">{{ heading | escape }}</h2>
+      <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= pf_num -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
+      <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{{ button_label | escape }}</a>
+    </div>
+    <ul class="blko-proof__list" data-rv-list></ul>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_reviews_proof.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.shop.shop_reviews_proof.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_reviews_proof.heading.label"
+    },
+    {
+      "type": "product",
+      "id": "proof_product",
+      "label": "t:blko_schema.shop.shop_reviews_proof.proof_product.label"
+    },
+    {
+      "type": "range",
+      "id": "max_cards",
+      "label": "t:blko_schema.shop.shop_reviews_proof.max_cards.label",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.shop.shop_reviews_proof.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "t:blko_schema.shop.shop_reviews_proof.button_url.label"
+    }
+  ]
+}
+{% endschema %}

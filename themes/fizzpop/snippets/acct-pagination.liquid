@@ -1,0 +1,10 @@
+{%- doc -%}
+  Prev / next pager for account lists. @param {object} paginate - the paginate object
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="blko-acct-pager" aria-label="{{ 'blko.acct.pager.label' | t }}">
+    {%- if paginate.previous -%}<a class="blko-btn blko-btn--ghost blko-btn--sm" href="{{ paginate.previous.url }}" rel="prev">{{ 'blko.acct.pager.prev' | t }}</a>{%- endif -%}
+    <span>{{ 'blko.acct.pager.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="blko-btn blko-btn--ghost blko-btn--sm" href="{{ paginate.next.url }}" rel="next">{{ 'blko.acct.pager.next' | t }}</a>{%- endif -%}
+  </nav>
+{%- endif -%}

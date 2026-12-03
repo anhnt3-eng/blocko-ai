@@ -1,0 +1,18 @@
+{%- doc -%}
+  Address fields inside a {% form 'customer_address' %}. Pass the form object and a unique id suffix.
+  @param {object} form - form object from the customer_address form tag
+  @param {string} uid - unique suffix for field ids (address id or "new")
+{%- enddoc -%}
+<div class="blko-ad-grid">
+  <div class="blko-field"><label for="ad-first-{{ uid }}">{{ 'blko.acct.field.first_name' | t }}</label><input class="blko-input" id="ad-first-{{ uid }}" name="address[first_name]" type="text" autocomplete="given-name" value="{{ form.first_name }}" required></div>
+  <div class="blko-field"><label for="ad-last-{{ uid }}">{{ 'blko.acct.field.last_name' | t }}</label><input class="blko-input" id="ad-last-{{ uid }}" name="address[last_name]" type="text" autocomplete="family-name" value="{{ form.last_name }}" required></div>
+  <div class="blko-field blko-ad-grid__full"><label for="ad-company-{{ uid }}">{{ 'blko.acct.addr.company' | t }}</label><input class="blko-input" id="ad-company-{{ uid }}" name="address[company]" type="text" autocomplete="organization" value="{{ form.company }}"></div>
+  <div class="blko-ad-grid__full"><div class="blko-field"><label for="ad-line1-{{ uid }}">{{ 'blko.acct.addr.line1' | t }}</label><input class="blko-input" id="ad-line1-{{ uid }}" name="address[address1]" type="text" autocomplete="address-line1" value="{{ form.address1 }}" required></div></div>
+  <div class="blko-ad-grid__full"><div class="blko-field"><label for="ad-line2-{{ uid }}">{{ 'blko.acct.addr.line2' | t }}</label><input class="blko-input" id="ad-line2-{{ uid }}" name="address[address2]" type="text" autocomplete="address-line2" value="{{ form.address2 }}"></div></div>
+  <div class="blko-field"><label for="ad-city-{{ uid }}">{{ 'blko.acct.addr.city' | t }}</label><input class="blko-input" id="ad-city-{{ uid }}" name="address[city]" type="text" autocomplete="address-level2" value="{{ form.city }}" required></div>
+  <div class="blko-field"><label for="ad-zip-{{ uid }}">{{ 'blko.acct.addr.zip' | t }}</label><input class="blko-input" id="ad-zip-{{ uid }}" name="address[zip]" type="text" autocomplete="postal-code" value="{{ form.zip }}" required></div>
+  <div class="blko-field"><label for="ad-country-{{ uid }}">{{ 'blko.acct.addr.country' | t }}</label><select class="blko-select" id="ad-country-{{ uid }}" name="address[country]" autocomplete="country" data-acct-country data-default="{{ form.country }}" data-province-id="ad-province-{{ uid }}" data-province-wrap="ad-province-wrap-{{ uid }}">{{ all_country_option_tags }}</select></div>
+  <div class="blko-field" id="ad-province-wrap-{{ uid }}"><label for="ad-province-{{ uid }}">{{ 'blko.acct.addr.province' | t }}</label><select class="blko-select" id="ad-province-{{ uid }}" name="address[province]" autocomplete="address-level1" data-default="{{ form.province }}"></select></div>
+  <div class="blko-field blko-ad-grid__full"><label for="ad-phone-{{ uid }}">{{ 'blko.acct.addr.phone' | t }}</label><input class="blko-input" id="ad-phone-{{ uid }}" name="address[phone]" type="tel" autocomplete="tel" value="{{ form.phone }}"></div>
+  <label class="blko-ad-check"><input type="checkbox" id="ad-default-{{ uid }}" name="address[default]" value="1"{% if form.default %} checked{% endif %}> {{ 'blko.acct.addr.make_default' | t }}</label>
+</div>

@@ -1,0 +1,32 @@
+Set product metafield custom.line_products (list of product references) on these products, matched by handle. Each line: product handle: handles of the products to reference, in order. Change nothing else.
+orange-cream-minis: orange-cream
+crisp-apple-minis: crisp-apple-6g-fiber, crisp-apple
+classic-grape-minis: classic-grape-6g-fiber, classic-grape
+strawberry-vanilla-minis: strawberry-vanilla-6g-fiber, strawberry-vanilla
+vintage-cola-minis: vintage-cola-6g-fiber, vintage-cola
+ginger-ale-minis: ginger-ale-6g-fiber, ginger-ale
+vintage-cola-6g-fiber: vintage-cola-minis, vintage-cola
+ginger-ale-6g-fiber: ginger-ale-minis, ginger-ale
+crisp-apple-6g-fiber: crisp-apple-minis, crisp-apple
+cream-soda-6g-fiber: cream-soda
+classic-root-beer-6g-fiber: classic-root-beer
+classic-grape-6g-fiber: classic-grape-minis, classic-grape
+citrus-rush-6g-fiber: citrus-rush
+lemon-lime-6g-fiber: lemon-lime
+cherry-cola-6g-fiber: cherry-cola
+strawberry-vanilla-6g-fiber: strawberry-vanilla-minis, strawberry-vanilla
+orange-cream: orange-cream-minis
+citrus-rush: citrus-rush-6g-fiber
+crisp-apple: crisp-apple-minis, crisp-apple-6g-fiber
+ginger-ale: ginger-ale-minis, ginger-ale-6g-fiber
+cherry-cola: cherry-cola-6g-fiber
+classic-grape: classic-grape-minis, classic-grape-6g-fiber
+lemon-lime: lemon-lime-6g-fiber
+vintage-cola: vintage-cola-minis, vintage-cola-6g-fiber
+cream-soda: cream-soda-6g-fiber
+classic-root-beer: classic-root-beer-6g-fiber
+strawberry-vanilla: strawberry-vanilla-minis, strawberry-vanilla-6g-fiber
+CHECKLIST (answer with a table: item | PASS/FAIL | evidence; fix every FAIL):
+1. Every listed product references exactly the listed products.
+2. No other field, product or setting changed.
+3. List any handle not found.

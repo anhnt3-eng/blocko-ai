@@ -1,0 +1,220 @@
+{% doc %}
+  Product page top: breadcrumb, gallery (thumb rail), buy box. One h1. Handles every state in one block: sold out (notify me form), single variant, multi option, selling plans, line switcher (custom.line_products), quantity-break offers (Blocko "bundle-qty", /apps/blocko/bundles), points line (Blocko "loyalty-points"), sticky add to cart. shop-pdp.js reads #shop-pdp-data and drives the DOM.
+  @param {string} [mode] - "bundle" for variety packs: shows the compare-at saving line and no flavor switcher
+{% enddoc %}
+{%- liquid
+  assign pd = product
+  assign cur = pd.selected_or_first_available_variant
+  assign mf = pd.metafields.custom
+  assign mode = mode | default: 'product'
+  assign tagline = mf.tagline.value | default: mf.tagline
+  assign flavor = mf.flavor.value | default: mf.flavor | default: 'pack'
+  assign flavor = flavor | handleize
+  assign eyebrow = eyebrow | default: pd.type
+  assign rv_raw = pd.metafields.reviews.rating.value
+  assign rv_avg = rv_raw.rating | default: rv_raw
+  assign rv_count = pd.metafields.reviews.rating_count.value | default: pd.metafields.reviews.rating_count | plus: 0
+  assign rv_num = rv_avg | plus: 0
+  assign thr = settings.free_shipping_threshold | default: 70
+  assign thr_money = thr | times: 100 | money_without_trailing_zeros
+  assign trust_default = 'blko.shop.pdp.trust_lines' | t: threshold: thr_money
+  assign trust_lines = trust_lines | default: trust_default
+  assign trust_list = trust_lines | newline_to_br | split: '<br />'
+  assign line_list = mf.line_products.value
+  assign bc_coll = collection
+  unless bc_coll
+    for c in pd.collections
+      unless c.handle == 'all' or c.handle == 'frontpage'
+        assign bc_coll = c
+        break
+      endunless
+    endfor
+  endunless
+  assign coll_ids = pd.collections | map: 'id' | join: ','
+  assign use_sticky = sticky | default: true, allow_false: true
+  assign has_plans = false
+  if pd.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+-%}
+{%- render 'json-ld-product', product: pd -%}
+<section class="blko-section" aria-labelledby="pdp-title" data-shop-pdp data-mode="{{ mode }}">
+  <div class="blko-container">
+    {%- if bc_coll != blank -%}
+      {%- render 'breadcrumb', trail_1_title: bc_coll.title, trail_1_url: bc_coll.url, current: pd.title -%}
+    {%- else -%}
+      {%- assign bc_all = 'blko.shop.pdp.all_products' | t -%}
+      {%- render 'breadcrumb', trail_1_title: bc_all, trail_1_url: routes.all_products_collection_url, current: pd.title -%}
+    {%- endif -%}
+    <div class="blko-pdp">
+      <div class="blko-gallery{% if pd.images.size > 1 %} blko-gallery--rail{% endif %}">
+        {%- if pd.images.size > 1 -%}
+          <ul class="blko-gallery__thumbs" aria-label="{{ 'blko.shop.pdp.images' | t }}">
+            {%- for img in pd.images -%}
+              <li><button type="button" class="blko-gallery__thumb" data-i="{{ forloop.index0 }}" data-image-id="{{ img.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'blko.shop.pdp.show_image' | t: n: forloop.index, total: pd.images.size }}">{{ img | image_url: width: 160 | image_tag: width: 72, height: 72, alt: '', loading: 'lazy' }}</button></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="blko-gallery__view">
+          {%- for img in pd.images -%}
+            {%- assign img_alt = img.alt | default: pd.title -%}
+            <div class="blko-gallery__main{% unless forloop.first %} blko-gallery__main--cover{% endunless %}" data-flavor="{% if forloop.first %}{{ flavor }}{% endif %}" data-image-id="{{ img.id }}"{% unless forloop.first %} hidden{% endunless %}>
+              {%- if forloop.first -%}
+                {% render 'image', image: img, alt: img_alt, width: 1200, widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 50vw, 100vw', priority: true %}
+              {%- else -%}
+                {% render 'image', image: img, alt: img_alt, width: 1200, widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 50vw, 100vw' %}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+          {%- render 'wishlist-heart', product: pd -%}
+        </div>
+      </div>
+
+      <div class="blko-buy" data-blko-buy>
+        {%- if eyebrow != blank -%}<p class="blko-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+        <h1 id="pdp-title">{{ pd.title | escape }}</h1>
+        {%- if rv_count > 0 and rv_num > 0 -%}
+          <p class="blko-rating-line"><span class="blko-stars" aria-hidden="true">{%- for i in (1..5) -%}{%- if i <= rv_num -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span> <a href="#app-reviews">{{ 'blko.shop.pdp.rating_line' | t: rating: rv_num, count: rv_count }}</a></p>
+        {%- endif -%}
+        {%- if tagline != blank -%}<p>{{ tagline | escape }}</p>{%- endif -%}
+
+        {%- if line_list.size > 0 and mode != 'bundle' -%}
+          <fieldset class="blko-opts" data-shop-lines>
+            <legend>{{ 'blko.shop.pdp.pick_line' | t }}</legend>
+            <label class="blko-opt"><input type="radio" name="line" value="{{ pd.url }}" checked><span>{{ pd.title | escape }}<small>{{ cur.price | money }}</small></span></label>
+            {%- for lp in line_list -%}
+              {%- unless lp.id == pd.id -%}
+                <label class="blko-opt"><input type="radio" name="line" value="{{ lp.url }}"><span>{{ lp.title | escape }}<small>{{ lp.price | money }}</small></span></label>
+              {%- endunless -%}
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+
+        <form action="{{ routes.cart_add_url }}" method="post" id="shop-pdp-form" data-shop-form novalidate>
+          <input type="hidden" name="id" value="{{ cur.id }}" data-shop-variant-id>
+          {%- unless pd.has_only_default_variant -%}
+            {%- for opt in pd.options_with_values -%}
+              {%- assign opt_i = forloop.index0 -%}
+              <fieldset class="blko-opts" data-shop-option="{{ opt_i }}">
+                <legend>{{ opt.name | escape }}: <span data-shop-option-label>{{ opt.selected_value | escape }}</span></legend>
+                {%- for val in opt.values -%}
+                  <label class="blko-opt"><input type="radio" name="option-{{ opt_i }}" value="{{ val | escape }}"{% if val == opt.selected_value %} checked{% endif %}><span>{{ val | escape }}</span></label>
+                {%- endfor -%}
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <p class="blko-buy__price"><span data-blko-price>{{ cur.price | money }}</span> <s data-blko-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s></p>
+          {%- if mode == 'bundle' -%}<p class="blko-bp__save" data-shop-save{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{%- if cur.compare_at_price > cur.price -%}{%- assign save_amt = cur.compare_at_price | minus: cur.price | money -%}{{ 'blko.shop.pdp.you_save' | t: amount: save_amt }}{%- endif -%}</p>{%- endif -%}
+
+          <i hidden data-blko-block="bundle-qty"></i>
+          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" hidden>
+            <legend>{{ 'blko.shop.pdp.buy_more' | t }}</legend>
+          </fieldset>
+
+          {%- if has_plans -%}
+            <i hidden data-blko-block="subscribe"></i>
+            <fieldset class="blko-subbox" id="app-subscribe" data-blko-app="subscribe">
+              <legend>{{ 'blko.shop.pdp.purchase_options' | t }}</legend>
+              <label class="blko-popt"><input type="radio" name="purchase" value="once" checked><span>{{ 'blko.shop.pdp.one_time' | t }}<strong data-opt-price="once">{{ cur.price | money }}</strong></span></label>
+              {%- for g in pd.selling_plan_groups -%}
+                {%- assign g_adj = g.selling_plans.first.price_adjustments.first -%}
+                <label class="blko-popt"><input type="radio" name="purchase" value="g{{ forloop.index0 }}" data-blko-sub><span>{%- if g_adj.value_type == 'percentage' -%}{{ 'blko.shop.pdp.subscribe_save' | t: percent: g_adj.value }}{%- else -%}{{ g.name | escape }}{%- endif -%}<strong data-opt-price="g{{ forloop.index0 }}"></strong></span></label>
+                <div class="blko-popt__freq" data-freq="g{{ forloop.index0 }}" hidden>
+                  <label for="sub-freq-{{ forloop.index0 }}">{{ 'blko.shop.pdp.deliver_every' | t }}</label>
+                  <select class="blko-select" id="sub-freq-{{ forloop.index0 }}" data-plan-select="g{{ forloop.index0 }}">
+                    {%- for plan in g.selling_plans -%}<option value="{{ plan.id }}">{{ plan.name | escape }}</option>{%- endfor -%}
+                  </select>
+                </div>
+              {%- endfor -%}
+              <p class="blko-cta-note">{{ 'blko.shop.pdp.subscribe_note' | t }}</p>
+            </fieldset>
+          {%- endif -%}
+
+          {%- if pd.available -%}
+            <div class="blko-buyrow">
+              <div class="blko-qty" data-blko-qty><button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button><input type="number" min="1" value="1" name="quantity" aria-label="{{ 'blko.cart.quantity' | t }}" data-shop-qty><button type="button" data-step="1" aria-label="{{ 'blko.cart.more' | t }}">+</button></div>
+              <button class="blko-btn" type="submit" data-shop-add data-track="cta-pdp-add"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'blko.shop.pdp.add_to_cart' | t }}{% else %}{{ 'blko.product.sold_out' | t }}{% endif %}</button>
+            </div>
+            <p class="blko-buytotal">{{ 'blko.shop.pdp.total' | t }} <strong data-blko-total>{{ cur.price | money }}</strong> <span class="blko-cta-note" data-blko-saving></span></p>
+          {%- else -%}
+            <div class="blko-soldout__note" data-shop-soldout>
+              <p><strong>{{ 'blko.shop.pdp.soldout_title' | t }}</strong></p>
+              <p class="blko-cta-note">{{ 'blko.shop.pdp.soldout_text' | t }}</p>
+              <i hidden data-blko-block="notify"></i>
+              <form class="blko-inline-form" id="shop-notify" data-blko-app="notify" data-endpoint="{{ routes.root_url }}apps/blocko/notify" data-product-id="{{ pd.id }}" data-variant-id="{{ cur.id }}" novalidate>
+                <label class="blko-sr" for="notify-email">{{ 'blko.shop.pdp.notify_email' | t }}</label>
+                <input class="blko-input" id="notify-email" name="email" type="email" required autocomplete="email" placeholder="{{ 'blko.shop.pdp.notify_email' | t }}">
+                <button class="blko-btn" type="submit" data-track="cta-pdp-notify">{{ 'blko.shop.pdp.notify_button' | t }}</button>
+              </form>
+              <p class="blko-alert blko-alert--ok" data-notify-ok role="status" hidden>{{ 'blko.shop.pdp.notify_ok' | t }}</p>
+              <p class="blko-alert" data-notify-err role="alert" hidden>{{ 'blko.shop.pdp.notify_err' | t }}</p>
+              <button class="blko-btn" type="button" disabled>{{ 'blko.product.sold_out' | t }}</button>
+            </div>
+          {%- endif -%}
+        </form>
+
+        <i hidden data-blko-block="loyalty-points"></i>
+        <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" hidden>
+          <span data-blko-state="guest"{% if customer %} hidden{% endif %}>{{ 'blko.shop.pdp.points_guest_html' | t }} <a class="blko-link" href="{{ routes.account_register_url }}" data-track="link-pdp-join">{{ 'blko.shop.pdp.points_join' | t }}</a></span>
+          <span data-blko-state="member"{% unless customer %} hidden{% endunless %}>{{ 'blko.shop.pdp.points_member_html' | t }}</span>
+        </p>
+
+        {%- if trust_list.size > 0 -%}
+          <ul class="blko-trust">
+            {%- for line in trust_list -%}{%- assign tl = line | strip -%}{%- if tl != blank -%}{%- assign tl_parts = tl | split: '|' -%}<li><strong>{{ tl_parts[0] | strip | escape }}</strong>{{ tl_parts[1] | strip | escape }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if use_sticky and pd.available -%}
+<div class="blko-sticky-atc" data-blko-sticky-cta hidden>
+  <p>{{ pd.title | escape }}<br><span class="blko-cta-note" data-blko-sticky-price>{{ cur.price | money }}</span></p>
+  <button class="blko-btn" type="button" data-blko-sticky-add data-track="cta-pdp-sticky-add">{{ 'blko.shop.pdp.add_to_cart' | t }}</button>
+</div>
+{%- endif -%}
+
+<script type="application/json" id="shop-pdp-data">
+{
+  "id": {{ pd.id }},
+  "handle": {{ pd.handle | json }},
+  "title": {{ pd.title | json }},
+  "moneyFormat": {{ shop.money_format | json }},
+  "hasOnlyDefault": {{ pd.has_only_default_variant }},
+  "mode": {{ mode | json }},
+  "variants": [
+    {%- for v in pd.variants -%}
+    {"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "available": {{ v.available }}, "image": {{ v.featured_image.id | default: 0 }},
+     "plans": [{%- for sa in v.selling_plan_allocations -%}{"id": {{ sa.selling_plan.id }}, "price": {{ sa.price }}, "compare": {{ sa.compare_at_price | default: 0 }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "selected": {{ cur.id }}
+}
+</script>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_product_main.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.shop.shop_product_main.eyebrow.label",
+      "info": "t:blko_schema.shop.shop_product_main.eyebrow.info"
+    },
+    {
+      "type": "textarea",
+      "id": "trust_lines",
+      "label": "t:blko_schema.shop.shop_product_main.trust_lines.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:blko_schema.shop.shop_product_main.sticky.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

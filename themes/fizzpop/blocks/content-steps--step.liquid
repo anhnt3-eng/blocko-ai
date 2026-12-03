@@ -1,0 +1,31 @@
+{% doc %}
+  Step.
+  @param {number} [item_index]
+  @param {string} [svg] - inner svg markup (24x24)
+  @param {string} [title]
+  @param {string} [text]
+{% enddoc %}
+<li {{ block.shopify_attributes }}><span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{{ svg }}</svg></span><span class="blko-steps3__n">{{ item_index }}</span><h3>{% render 'content-copy', text: title, esc: true %}</h3><p>{% render 'content-copy', text: text, esc: true %}</p></li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_steps__step.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_steps__step.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_steps__step.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "svg",
+      "label": "t:blko_schema.content.content_steps__step.svg.label"
+    }
+  ]
+}
+{% endschema %}

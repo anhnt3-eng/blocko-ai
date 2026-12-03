@@ -1,0 +1,191 @@
+{% doc %}
+  Search page: query form, storefront filters (search.filters) and sort, products / articles / pages tabs, paginated results with rel prev/next, empty state with suggestions. noindex is set by the layout. One h1 per state.
+{% enddoc %}
+{%- liquid
+  assign terms = search.terms
+  assign pg_size = page_size | default: 24
+  assign sg_menu = suggest_menu.handle | default: suggest_menu | default: 'main-menu'
+  assign sg_links = linklists[sg_menu].links
+  assign rec_h = recs_collection.handle | default: recs_collection | default: 'all'
+  assign rec_coll = collections[rec_h]
+  assign sort_now = search.sort_by | default: search.default_sort_by
+  assign has_results = false
+  if search.performed and search.results_count > 0
+    assign has_results = true
+  endif
+-%}
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {%- assign search_title = 'blko.shop.search.title' | t -%}
+    {%- if search.performed -%}
+      {%- render 'breadcrumb', trail_1_title: search_title, trail_1_url: routes.search_url, current: terms -%}
+    {%- else -%}
+      {%- render 'breadcrumb', trail_1_title: '', current: search_title -%}
+    {%- endif -%}
+    {%- if search.performed and has_results == false -%}
+      <h1 id="ph-title">{{ 'blko.shop.search.no_results_for' | t: terms: terms }}</h1>
+      <p>{{ 'blko.shop.search.no_results_text' | t }}</p>
+    {%- elsif search.performed -%}
+      <h1 id="ph-title">{{ 'blko.shop.search.results_for' | t: terms: terms }}</h1>
+    {%- else -%}
+      <h1 id="ph-title">{{ 'blko.shop.search.title' | t }}</h1>
+    {%- endif -%}
+    <form class="blko-ps-q" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="blko-sr" for="q">{{ 'blko.shop.search.label' | t }}</label>
+      <input class="blko-input" id="q" name="q" type="search" value="{{ terms | escape }}" placeholder="{{ 'blko.shop.search.placeholder' | t }}" autocomplete="off">
+      <button class="blko-btn" type="submit" data-track="cta-search-go">{{ 'blko.shop.search.go' | t }}</button>
+    </form>
+  </div>
+</section>
+
+{%- if search.performed -%}
+  {%- paginate search.results by pg_size -%}
+  {%- if has_results -%}
+  <section class="blko-section" aria-labelledby="res-title">
+    <div class="blko-container blko-ps-search" data-ps-search>
+      {%- if search.filters.size > 0 -%}
+      <aside class="blko-ps-facets" aria-label="{{ 'blko.shop.collection.filters_label' | t }}">
+        <h2 class="blko-sr">{{ 'blko.shop.collection.filters_label' | t }}</h2>
+        <form id="shop-filter-form" action="{{ routes.search_url }}" method="get" data-shop-filter-form>
+          <input type="hidden" name="q" value="{{ terms | escape }}">
+          <input type="hidden" name="options[prefix]" value="last">
+          {%- for filter in search.filters -%}
+            <details class="blko-fgroup"{% if filter.active_values.size > 0 or forloop.index <= 2 %} open{% endif %}>
+              <summary>{{ filter.label | escape }}</summary>
+              {%- if filter.type == 'price_range' -%}
+                <ul>
+                  <li><label class="blko-fopt"><span>{{ 'blko.shop.collection.price_from' | t }}</span><input class="blko-input" type="number" name="{{ filter.min_value.param_name }}" min="0" step="1" inputmode="numeric" value="{% if filter.min_value.value != blank %}{{ filter.min_value.value | divided_by: 100.0 | round }}{% endif %}"></label></li>
+                  <li><label class="blko-fopt"><span>{{ 'blko.shop.collection.price_to' | t }}</span><input class="blko-input" type="number" name="{{ filter.max_value.param_name }}" min="0" step="1" inputmode="numeric" value="{% if filter.max_value.value != blank %}{{ filter.max_value.value | divided_by: 100.0 | round }}{% endif %}"></label></li>
+                </ul>
+              {%- else -%}
+                <ul>
+                  {%- for value in filter.values -%}
+                    <li><label class="blko-fopt{% if value.count == 0 and value.active == false %} is-empty{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}><span>{{ value.label | escape }}</span><em>{{ value.count }}</em></label></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </details>
+          {%- endfor -%}
+          <noscript><button class="blko-btn blko-btn--sm" type="submit">{{ 'blko.shop.collection.apply_plain' | t }}</button></noscript>
+        </form>
+      </aside>
+      {%- endif -%}
+      <div>
+        <div class="blko-ps-tabs" role="tablist" aria-label="{{ 'blko.shop.search.types' | t }}" data-blko-tabs>
+          {%- assign t_prod = 0 -%}{%- assign t_art = 0 -%}{%- assign t_page = 0 -%}
+          {%- for r in search.results -%}
+            {%- case r.object_type -%}{%- when 'product' -%}{%- assign t_prod = t_prod | plus: 1 -%}{%- when 'article' -%}{%- assign t_art = t_art | plus: 1 -%}{%- else -%}{%- assign t_page = t_page | plus: 1 -%}{%- endcase -%}
+          {%- endfor -%}
+          {%- assign first_t = true -%}
+          {%- if t_prod > 0 -%}<button type="button" role="tab" id="tab-p" aria-selected="{{ first_t }}" aria-controls="panel-p"{% unless first_t %} tabindex="-1"{% endunless %}>{{ 'blko.search.products' | t }} <span>{{ t_prod }}</span></button>{%- assign first_t = false -%}{%- endif -%}
+          {%- if t_art > 0 -%}<button type="button" role="tab" id="tab-a" aria-selected="{{ first_t }}" aria-controls="panel-a"{% unless first_t %} tabindex="-1"{% endunless %}>{{ 'blko.shop.search.articles' | t }} <span>{{ t_art }}</span></button>{%- assign first_t = false -%}{%- endif -%}
+          {%- if t_page > 0 -%}<button type="button" role="tab" id="tab-g" aria-selected="{{ first_t }}" aria-controls="panel-g"{% unless first_t %} tabindex="-1"{% endunless %}>{{ 'blko.search.pages' | t }} <span>{{ t_page }}</span></button>{%- assign first_t = false -%}{%- endif -%}
+        </div>
+        {%- assign first_p = true -%}
+        {%- if t_prod > 0 -%}
+          <div class="blko-ps-panel" id="panel-p" role="tabpanel" aria-labelledby="tab-p">
+            <h2 id="res-title" class="blko-sr">{{ 'blko.shop.search.products_heading' | t }}</h2>
+            <div class="blko-ctool">
+              <p class="blko-ctool__count" aria-live="polite">{{ 'blko.shop.search.count' | t: count: search.results_count }}</p>
+              {%- if search.sort_options.size > 0 -%}
+              <div class="blko-ctool__sort">
+                <label for="ps-sort">{{ 'blko.shop.collection.sort_by' | t }}</label>
+                <select class="blko-select" id="ps-sort" name="sort_by" form="shop-filter-form" data-shop-sort>
+                  {%- for opt in search.sort_options -%}<option value="{{ opt.value }}"{% if opt.value == sort_now %} selected{% endif %}>{{ opt.name | escape }}</option>{%- endfor -%}
+                </select>
+              </div>
+              {%- endif -%}
+            </div>
+            <div class="blko-grid blko-grid--3">
+              {%- for r in search.results -%}{%- if r.object_type == 'product' -%}{% render 'product-card', product: r, heading: 'h3' %}{%- endif -%}{%- endfor -%}
+            </div>
+          </div>
+          {%- assign first_p = false -%}
+        {%- endif -%}
+        {%- if t_art > 0 -%}
+          <div class="blko-ps-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a"{% unless first_p %} hidden{% endunless %}>
+            {%- unless t_prod > 0 -%}<h2 id="res-title" class="blko-sr">{{ 'blko.shop.search.articles' | t }}</h2>{%- endunless -%}
+            <ul class="blko-ps-links">
+              {%- for r in search.results -%}{%- if r.object_type == 'article' -%}<li><a href="{{ r.url }}">{{ r.title | escape }}<span>{{ r.excerpt_or_content | strip_html | truncate: 140 }}</span></a></li>{%- endif -%}{%- endfor -%}
+            </ul>
+          </div>
+          {%- assign first_p = false -%}
+        {%- endif -%}
+        {%- if t_page > 0 -%}
+          <div class="blko-ps-panel" id="panel-g" role="tabpanel" aria-labelledby="tab-g"{% unless first_p %} hidden{% endunless %}>
+            {%- if t_prod == 0 and t_art == 0 -%}<h2 id="res-title" class="blko-sr">{{ 'blko.search.pages' | t }}</h2>{%- endif -%}
+            <ul class="blko-ps-links">
+              {%- for r in search.results -%}{%- unless r.object_type == 'product' or r.object_type == 'article' -%}<li><a href="{{ r.url }}">{{ r.title | escape }}<span>{{ r.content | strip_html | truncate: 140 }}</span></a></li>{%- endunless -%}{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="blko-section__foot" aria-label="{{ 'blko.shop.collection.pagination' | t }}"><p class="blko-cluster">
+            {%- if paginate.previous.is_link -%}<a class="blko-btn blko-btn--ghost" rel="prev" href="{{ paginate.previous.url }}">{{ 'blko.shop.collection.previous' | t }}</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}<a class="blko-btn blko-btn--ghost blko-btn--sm" href="{{ part.url }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}<span class="blko-btn blko-btn--sm" aria-current="page">{{ part.title }}</span>
+              {%- else -%}<span aria-hidden="true">{{ part.title }}</span>{%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next.is_link -%}<a class="blko-btn blko-btn--ghost" rel="next" href="{{ paginate.next.url }}">{{ 'blko.shop.collection.next' | t }}</a>{%- endif -%}
+          </p></nav>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+  {%- endpaginate -%}
+{%- endif -%}
+
+{%- if search.performed and has_results == false -%}
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-empty">
+      <p class="blko-cta-note">{{ 'blko.shop.search.empty_help' | t }}</p>
+      {%- if sg_links.size > 0 -%}
+        <ul class="blko-cluster">
+          {%- for l in sg_links limit: 6 -%}<li><a class="blko-pill" href="{{ l.url }}">{{ l.title | escape }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{%- if has_results == false and rec_coll.products_count > 0 -%}
+<section class="blko-section blko-section--tint" aria-labelledby="try-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="try-title">{{ 'blko.shop.search.try_heading' | t }}</h2><p>{{ 'blko.shop.search.try_text' | t }}</p></div>
+    <div class="blko-grid blko-grid--4">{%- for p in rec_coll.products limit: 4 -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}</div>
+    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="{{ routes.all_products_collection_url }}" data-track="cta-search-empty-all">{{ 'blko.shop.search.browse_all' | t }}</a></div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_search_main.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "t:blko_schema.shop.shop_search_main.page_size.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "link_list",
+      "id": "suggest_menu",
+      "label": "t:blko_schema.shop.shop_search_main.suggest_menu.label",
+      "info": "t:blko_schema.shop.shop_search_main.suggest_menu.info"
+    },
+    {
+      "type": "collection",
+      "id": "recs_collection",
+      "label": "t:blko_schema.shop.shop_search_main.recs_collection.label",
+      "info": "t:blko_schema.shop.shop_search_main.recs_collection.info"
+    }
+  ]
+}
+{% endschema %}

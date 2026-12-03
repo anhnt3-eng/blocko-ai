@@ -1,0 +1,139 @@
+{% doc %}
+  "About this product": story (custom.story), "tastes like" chips (custom.tastes_like), stats row (fiber_g, sugar_g, calories, can_size, caffeine_mg) and tabs (ingredients, nutrition JSON, how to enjoy, shipping). Every part hides when its metafield is empty; the section hides when nothing is left.
+{% enddoc %}
+{%- liquid
+  assign pd = product
+  assign mf = pd.metafields.custom
+  assign story = mf.story.value | default: mf.story
+  assign notes_raw = mf.tastes_like.value | default: mf.tastes_like
+  assign notes = notes_raw | join: '; ' | split: '; '
+  assign fiber = mf.fiber_g.value | default: mf.fiber_g
+  assign sugar = mf.sugar_g.value | default: mf.sugar_g
+  assign cals = mf.calories.value | default: mf.calories
+  assign can_size = mf.can_size.value | default: mf.can_size
+  assign caf = mf.caffeine_mg.value | default: mf.caffeine_mg
+  assign ingredients = mf.ingredients.value | default: mf.ingredients
+  assign nut = mf.nutrition.value
+  assign how = mf.how_to_enjoy.value | default: mf.how_to_enjoy
+  assign flavor = mf.flavor.value | default: mf.flavor | default: 'pack' | handleize
+  assign story_img = pd.images[1] | default: pd.featured_image
+  assign story_alt = story_img.alt | default: pd.title
+  assign thr = settings.free_shipping_threshold | default: 70
+  assign thr_money = thr | times: 100 | money_without_trailing_zeros
+  assign has_ship = show_shipping | default: true, allow_false: true
+  assign d_eyebrow = 'blko.shop.story.eyebrow' | t
+  assign eyebrow = eyebrow | default: d_eyebrow
+  assign has_stats = false
+  if fiber != blank or sugar != blank or cals != blank or can_size != blank or caf != blank
+    assign has_stats = true
+  endif
+  assign has_nut = false
+  if nut.calories != blank or nut.total_carb_g != blank or nut.fiber_g != blank or nut.serving != blank
+    assign has_nut = true
+  endif
+  assign has_tabs = false
+  if ingredients != blank or has_nut or how != blank or has_ship
+    assign has_tabs = true
+  endif
+  assign any = false
+  if story != blank or notes.size > 0 and notes[0] != blank or has_stats or has_tabs
+    assign any = true
+  endif
+-%}
+{%- if any -%}
+<section class="blko-section blko-section--tint" aria-labelledby="pdpi-title" id="about-product">
+  <div class="blko-container">
+    <div class="blko-pdpi" data-flavor="{{ flavor }}">
+      {%- if story_img != blank -%}
+        <figure class="blko-pdpi__pic">{% render 'image', image: story_img, alt: story_alt, width: 960, widths: '480, 720, 960', sizes: '(min-width: 900px) 40vw, 100vw' %}</figure>
+      {%- endif -%}
+      <div class="blko-pdpi__body">
+        <p class="blko-eyebrow">{{ eyebrow | escape }}</p>
+        <h2 id="pdpi-title">{{ pd.title | escape }}</h2>
+        {%- if story != blank -%}<p class="blko-pdpi__story">{{ story | escape | newline_to_br }}</p>{%- endif -%}
+        {%- if notes.size > 0 and notes[0] != blank -%}
+          <h3 class="blko-pdpi__label">{{ 'blko.shop.story.tastes_like' | t }}</h3>
+          <ul class="blko-pdpi__chips">
+            {%- for note in notes -%}{%- assign nt = note | strip -%}{%- if nt != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-3 3-4"/></svg><span>{{ nt | escape }}</span></li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if has_stats -%}
+          <ul class="blko-pdpi__facts" aria-label="{{ 'blko.shop.story.facts' | t }}">
+            {%- if fiber != blank -%}<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4zm0 5c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4z"/></svg><strong>{{ 'blko.shop.story.fiber' | t: n: fiber }}</strong><small>{{ 'blko.shop.story.fiber_sub' | t }}</small></span></li>{%- endif -%}
+            {%- if sugar != blank -%}<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12 4 7.5M12 12v9"/></svg><strong>{{ 'blko.shop.story.sugar' | t: n: sugar }}</strong><small>{{ 'blko.shop.story.sugar_sub' | t }}</small></span></li>{%- endif -%}
+            {%- if cals != blank -%}<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 3 2 0-2-1-4 0-6z"/></svg><strong>{{ cals | escape }}</strong><small>{{ 'blko.shop.story.calories_sub' | t }}</small></span></li>{%- endif -%}
+            {%- if can_size != blank -%}<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M7 7h10M7 17h10"/></svg><strong>{{ can_size | escape }}</strong><small>{{ 'blko.shop.story.size_sub' | t }}</small></span></li>{%- endif -%}
+            {%- if caf != blank -%}<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 9h2a2 2 0 0 1 0 5h-2"/></svg><strong>{% if caf == 0 %}{{ 'blko.shop.story.caffeine_none' | t }}{% else %}{{ 'blko.shop.story.caffeine_mg' | t: n: caf }}{% endif %}</strong><small>{{ 'blko.shop.story.caffeine_sub' | t }}</small></span></li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+        {%- if has_tabs -%}
+          <div class="blko-pdpi__tabs" data-blko-tabs>
+            <div class="blko-tabs__list" role="tablist" aria-label="{{ 'blko.shop.story.tabs_label' | t: title: pd.title }}">
+              {%- assign first_tab = true -%}
+              {%- if ingredients != blank -%}<button class="blko-tabs__btn" role="tab" id="pdpi-tab-ing" aria-controls="pdpi-panel-ing" aria-selected="{{ first_tab }}"{% unless first_tab %} tabindex="-1"{% endunless %} type="button">{{ 'blko.shop.story.tab_ingredients' | t }}</button>{%- assign first_tab = false -%}{%- endif -%}
+              {%- if has_nut -%}<button class="blko-tabs__btn" role="tab" id="pdpi-tab-nut" aria-controls="pdpi-panel-nut" aria-selected="{{ first_tab }}"{% unless first_tab %} tabindex="-1"{% endunless %} type="button">{{ 'blko.shop.story.tab_nutrition' | t }}</button>{%- assign first_tab = false -%}{%- endif -%}
+              {%- if how != blank -%}<button class="blko-tabs__btn" role="tab" id="pdpi-tab-how" aria-controls="pdpi-panel-how" aria-selected="{{ first_tab }}"{% unless first_tab %} tabindex="-1"{% endunless %} type="button">{{ 'blko.shop.story.tab_how' | t }}</button>{%- assign first_tab = false -%}{%- endif -%}
+              {%- if has_ship -%}<button class="blko-tabs__btn" role="tab" id="pdpi-tab-ship" aria-controls="pdpi-panel-ship" aria-selected="{{ first_tab }}"{% unless first_tab %} tabindex="-1"{% endunless %} type="button">{{ 'blko.shop.story.tab_shipping' | t }}</button>{%- assign first_tab = false -%}{%- endif -%}
+            </div>
+            {%- assign first_panel = true -%}
+            {%- if ingredients != blank -%}
+              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-ing" aria-labelledby="pdpi-tab-ing"{% unless first_panel %} hidden{% endunless %}><p>{{ ingredients | escape | newline_to_br }}</p></div>
+              {%- assign first_panel = false -%}
+            {%- endif -%}
+            {%- if has_nut -%}
+              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-nut" aria-labelledby="pdpi-tab-nut"{% unless first_panel %} hidden{% endunless %}>
+                <div class="blko-table-wrap" role="region" aria-label="{{ 'blko.shop.story.tab_nutrition' | t }}" tabindex="0"><table class="blko-table">
+                  {%- if nut.serving != blank -%}<caption>{{ 'blko.shop.story.serving' | t: serving: nut.serving }}</caption>{%- endif -%}
+                  <thead><tr><th scope="col">{{ 'blko.shop.story.nut_col_label' | t }}</th><th scope="col">{{ 'blko.shop.story.nut_col_value' | t }}</th></tr></thead>
+                  <tbody>
+                    {%- if nut.calories != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_calories' | t }}</th><td>{{ nut.calories | escape }}</td></tr>{%- endif -%}
+                    {%- if nut.total_fat_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_fat' | t }}</th><td>{{ nut.total_fat_g | escape }}g</td></tr>{%- endif -%}
+                    {%- if nut.sodium_mg != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_sodium' | t }}</th><td>{{ nut.sodium_mg | escape }}mg</td></tr>{%- endif -%}
+                    {%- if nut.total_carb_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_carb' | t }}</th><td>{{ nut.total_carb_g | escape }}g</td></tr>{%- endif -%}
+                    {%- if nut.fiber_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_fiber' | t }}</th><td>{{ nut.fiber_g | escape }}g</td></tr>{%- endif -%}
+                    {%- if nut.total_sugars_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_sugars' | t }}</th><td>{{ nut.total_sugars_g | escape }}g</td></tr>{%- endif -%}
+                    {%- if nut.added_sugars_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_added' | t }}</th><td>{{ nut.added_sugars_g | escape }}g</td></tr>{%- endif -%}
+                    {%- if nut.protein_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_protein' | t }}</th><td>{{ nut.protein_g | escape }}g</td></tr>{%- endif -%}
+                  </tbody>
+                </table></div>
+              </div>
+              {%- assign first_panel = false -%}
+            {%- endif -%}
+            {%- if how != blank -%}
+              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-how" aria-labelledby="pdpi-tab-how"{% unless first_panel %} hidden{% endunless %}><p>{{ how | escape | newline_to_br }}</p></div>
+              {%- assign first_panel = false -%}
+            {%- endif -%}
+            {%- if has_ship -%}
+              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-ship" aria-labelledby="pdpi-tab-ship"{% unless first_panel %} hidden{% endunless %}>
+                <ul class="blko-pdpi__list">
+                  <li><strong>{{ 'blko.shop.story.ship_free_title' | t }}</strong> {{ 'blko.shop.story.ship_free_text' | t: threshold: thr_money }}</li>
+                  {%- if shop.shipping_policy != blank -%}<li><a class="blko-link" href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>{%- endif -%}
+                  {%- if shop.refund_policy != blank -%}<li><a class="blko-link" href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>{%- endif -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_product_story.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.shop.shop_product_story.eyebrow.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "t:blko_schema.shop.shop_product_story.show_shipping.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

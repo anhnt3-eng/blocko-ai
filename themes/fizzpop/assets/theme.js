@@ -1,0 +1,299 @@
+/* fizzpop theme.js: vanilla, no framework. Cart = Shopify AJAX API; the drawer is server-rendered (/cart?view=drawer). */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var cfg = {};
+  try { cfg = JSON.parse(document.getElementById('blko-config').textContent); } catch (x) {}
+  var str = cfg.strings || {};
+  var money = function (cents) { try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: cfg.currency || 'USD' }).format(cents / 100); } catch (x) { return (cents / 100).toFixed(2); } };
+
+  /* overlay + drawers (cart drawer, mobile menu) */
+  var overlay = $('.blko-overlay'), openEl = null, lastFocus = null;
+  function closeDrawer() {
+    if (!openEl) return;
+    openEl.classList.remove('is-open');
+    if (overlay) overlay.classList.remove('is-open');
+    document.body.classList.remove('blko-no-scroll');
+    openEl = null;
+    if (lastFocus) lastFocus.focus();
+  }
+  function openDrawer(el) {
+    if (!el) return;
+    closeDrawer();
+    lastFocus = document.activeElement; openEl = el;
+    el.classList.add('is-open');
+    if (overlay) overlay.classList.add('is-open');
+    document.body.classList.add('blko-no-scroll');
+    var f = $('button,a,input', el); if (f) f.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-blko-open],[data-blko-close]');
+    if (!t) return;
+    if (t.hasAttribute('data-blko-close')) { closeDrawer(); return; }
+    e.preventDefault();
+    openDrawer(document.getElementById(t.getAttribute('data-blko-open')));
+  });
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+    if (e.key !== 'Tab' || !openEl) return;
+    var f = $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,summary', openEl).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!openEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* cart: Shopify AJAX API + server-rendered drawer */
+  var post = function (url, body) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('cart'); return r.json(); });
+  };
+  function setCount(n) { $$('[data-blko-cart-count]').forEach(function (b) { b.textContent = n || ''; b.hidden = !n; }); }
+  function initUpsell() {
+    var sec = $('[data-blko-upsell]'); if (!sec) return;
+    var row = $('[data-blko-upsell-row]', sec), url = sec.getAttribute('data-recs-url'), pid = sec.getAttribute('data-product-id');
+    var inCart = (sec.getAttribute('data-in-cart') || '').split(',');
+    if (!url || !pid || !row) return;
+    fetch(url + '?product_id=' + encodeURIComponent(pid) + '&limit=6&intent=related', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : { products: [] }; })
+      .then(function (d) {
+        var items = (d.products || []).filter(function (p) { return inCart.indexOf(String(p.id)) < 0 && p.available !== false && p.variants && p.variants.length; });
+        row.textContent = '';
+        items.forEach(function (p) {
+          var v = p.variants.filter(function (x) { return x.available; })[0]; if (!v) return;
+          var card = document.createElement('article'); card.className = 'blko-cart-rec';
+          var img = document.createElement('img'); img.width = 64; img.height = 64; img.alt = ''; img.loading = 'lazy'; img.src = (p.featured_image && p.featured_image.url) || p.featured_image || '';
+          var box = document.createElement('div'), h = document.createElement('h4'), pr = document.createElement('p');
+          h.textContent = p.title; pr.textContent = money(Number(v.price)); box.appendChild(h); box.appendChild(pr);
+          var add = document.createElement('button'); add.type = 'button'; add.className = 'blko-btn blko-btn--ghost'; add.textContent = str.recsAdd || 'Add';
+          add.setAttribute('data-add', ''); add.setAttribute('data-variant-id', v.id); add.setAttribute('data-track', 'cta-cart-upsell-add');
+          card.appendChild(img); card.appendChild(box); card.appendChild(add); row.appendChild(card);
+        });
+        sec.hidden = !row.children.length;
+      }).catch(function () { sec.hidden = true; });
+  }
+  function refreshDrawer() {
+    var cur = document.getElementById('cart-drawer'); if (!cur) return Promise.resolve();
+    return fetch((cfg.cartUrl || '/cart') + '?view=drawer', { headers: { Accept: 'text/html' } }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), next = doc.getElementById('cart-drawer');
+      if (!next) return;
+      cur.innerHTML = next.innerHTML;
+      var c = $('[data-blko-cart-count]', cur); setCount(c ? parseInt(c.textContent, 10) || 0 : 0);
+      initUpsell();
+    });
+  }
+  function addToCart(items) {
+    return post(cfg.cartAddUrl || '/cart/add.js', { items: items }).then(function () { return refreshDrawer(); }).then(function () { openDrawer(document.getElementById('cart-drawer')); });
+  }
+  function changeLine(key, qty) {
+    return post(cfg.cartChangeUrl || '/cart/change.js', { id: key, quantity: qty }).then(function (cart) {
+      if ($('.blko-cart-drawer')) return refreshDrawer();
+      setCount(cart.item_count); location.reload();
+    });
+  }
+  window.BlkoCart = { add: addToCart, refresh: refreshDrawer, open: function () { openDrawer(document.getElementById('cart-drawer')); }, change: changeLine };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-add]');
+    if (a) {
+      if (a.disabled) return;
+      if (a.hasAttribute('data-has-options')) { var card = a.closest('.blko-pcard'), link = card && $('a.blko-pcard__media', card); if (link) { location.href = link.href; return; } }
+      var id = parseInt(a.getAttribute('data-variant-id'), 10); if (!id) return;
+      var q = parseInt(a.getAttribute('data-qty') || '1', 10), label = a.textContent; a.disabled = true;
+      addToCart([{ id: id, quantity: q }]).catch(function () {}).then(function () { a.disabled = false; a.textContent = label; });
+      return;
+    }
+    var r = e.target.closest('[data-remove]');
+    if (r) { changeLine(r.getAttribute('data-remove'), 0).catch(function () {}); return; }
+    var st = e.target.closest('[data-blko-qty] [data-step]');
+    if (st) {
+      var inp = $('input', st.closest('[data-blko-qty]'));
+      inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + parseInt(st.getAttribute('data-step'), 10));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var i = e.target.closest('input[data-line-key]');
+    if (i) { changeLine(i.getAttribute('data-line-key'), Math.max(0, parseInt(i.value, 10) || 0)).catch(function () {}); return; }
+    var n = e.target.closest('#cart-drawer textarea');
+    if (n) {
+      var note = $('#drawer-note'), gift = $('#drawer-gift');
+      post((cfg.root || '/') + 'cart/update.js', { note: note ? note.value : '', attributes: { 'Gift message': gift ? gift.value : '' } }).catch(function () {});
+    }
+    var sel = e.target.closest('select[data-blko-autosubmit]');
+    if (sel && sel.form) sel.form.submit();
+  });
+  initUpsell();
+
+  /* tabs: <div data-blko-tabs> with [role=tab][aria-controls] and [role=tabpanel] */
+  $$('[data-blko-tabs]').forEach(function (root) {
+    var btns = $$('[role=tab]', root), panels = $$('[role=tabpanel]', root);
+    function pick(b) {
+      btns.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); x.tabIndex = x === b ? 0 : -1; });
+      panels.forEach(function (p) { p.hidden = p.id !== b.getAttribute('aria-controls'); });
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+        if (j < 0) return;
+        var nb = btns[(j + btns.length) % btns.length]; nb.focus(); pick(nb);
+      });
+    });
+  });
+
+  /* accordion */
+  $$('.blko-acc__btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+
+  /* generic toggle: <button data-blko-toggle="id"> flips hidden + aria-expanded */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-blko-toggle]');
+    if (!t) return;
+    var el = document.getElementById(t.getAttribute('data-blko-toggle'));
+    if (el) { el.hidden = !el.hidden; t.setAttribute('aria-expanded', el.hidden ? 'false' : 'true'); }
+  });
+
+  /* forms: newsletter + chat contact (Shopify forms). Validates, posts with fetch, shows the sibling [data-blko-ok] / [data-blko-err].
+     Field errors (text under the field) and the form-level alert never show together. */
+  $$('form#blko-newsletter, form#blko-chat-contact, form[data-blko-form]').forEach(function (f) {
+    var scope = f.parentNode, ok = $('[data-blko-ok]', scope), err = $('[data-blko-err]', scope);
+    if (ok) { ok.setAttribute('role', 'status'); ok.setAttribute('aria-live', 'polite'); ok.tabIndex = -1; }
+    if (err) { err.setAttribute('role', 'alert'); err.setAttribute('aria-live', 'assertive'); err.tabIndex = -1; }
+    $$('.blko-field__err', f).forEach(function (m) { m.setAttribute('aria-live', 'polite'); });
+    function msgFor(i) {
+      var wrap = i.closest('.blko-field');
+      if (wrap) return $('.blko-field__err', wrap);
+      var lab = i.closest('label'), n = lab && lab.nextElementSibling;
+      return n && n.classList.contains('blko-field__err') ? n : null;
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.getAttribute('aria-busy') === 'true') return;
+      var bad = 0, firstBad = null;
+      $$('[required]', f).forEach(function (i) {
+        if (i.closest('[hidden]')) return;
+        var wrap = i.closest('.blko-field'), msg = msgFor(i);
+        var v = i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));
+        if (wrap) wrap.classList.toggle('has-error', v);
+        i.setAttribute('aria-invalid', v ? 'true' : 'false');
+        if (msg) {
+          msg.hidden = !v;
+          if (!msg.id) msg.id = 'err-' + (i.id || Math.random().toString(36).slice(2));
+          i.setAttribute('aria-describedby', msg.id);
+        }
+        if (v) { bad++; if (!firstBad) firstBad = i; }
+      });
+      if (ok) ok.hidden = true;
+      if (err) err.hidden = true;
+      if (bad) { firstBad.focus(); return; }
+      var btn = $('[type=submit]', f), label = btn && btn.textContent;
+      f.setAttribute('aria-busy', 'true');
+      if (btn) { btn.disabled = true; btn.textContent = str.sending || '...'; }
+      var done = function () { f.removeAttribute('aria-busy'); if (btn) { btn.disabled = false; btn.textContent = label; } };
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'text/html' } }).then(function (r) {
+        done();
+        if (r.redirected && /\/challenge/.test(r.url)) { HTMLFormElement.prototype.submit.call(f); return; }
+        if (!r.ok) throw new Error('form');
+        f.reset();
+        if (ok) { f.hidden = true; ok.hidden = false; ok.focus(); }
+      }).catch(function () { done(); if (err) { err.hidden = false; err.focus(); } });
+    });
+  });
+
+  /* header: shrink on scroll, shop mega menu toggle */
+  var hdr = $('.blko-header');
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('is-shrunk', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    $$('[data-blko-mega]').forEach(function (m) {
+      var cb = $('.blko-nav__caret', m), timer = null;
+      var set = function (open) { m.classList.toggle('is-open', open); cb.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      var later = function (open) { clearTimeout(timer); timer = setTimeout(function () { set(open); }, 150); };
+      m.addEventListener('mouseenter', function () { later(true); });
+      m.addEventListener('mouseleave', function () { later(false); });
+      cb.addEventListener('click', function () { clearTimeout(timer); set(!m.classList.contains('is-open')); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('is-open')) { clearTimeout(timer); set(false); cb.focus(); } });
+      document.addEventListener('click', function (e) { if (!m.contains(e.target)) set(false); });
+    });
+  }
+
+  /* mobile menu: Shop drills down into a tile panel */
+  $$('[data-mm-drill]').forEach(function (b) {
+    var panel = document.getElementById(b.getAttribute('data-mm-drill')), main = $('[data-mm-main]');
+    b.addEventListener('click', function () { main.hidden = true; panel.hidden = false; b.setAttribute('aria-expanded', 'true'); var f = $('[data-mm-back]', panel); if (f) f.focus(); });
+    $('[data-mm-back]', panel).addEventListener('click', function () { panel.hidden = true; main.hidden = false; b.setAttribute('aria-expanded', 'false'); b.focus(); });
+  });
+
+  /* footer link columns: accordions on mobile (CSS shows the buttons only under 900px) */
+  var mq = window.matchMedia ? window.matchMedia('(max-width:900px)') : null;
+  var cols = $$('.blko-footer__col');
+  function footSync() {
+    cols.forEach(function (c) {
+      var b = $('button', c), u = $('ul', c);
+      u.hidden = mq && mq.matches ? b.getAttribute('aria-expanded') !== 'true' : false;
+    });
+  }
+  cols.forEach(function (c) {
+    $('button', c).addEventListener('click', function () {
+      this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); footSync();
+    });
+  });
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', footSync); else mq.addListener(footSync); }
+  footSync();
+
+  /* cookie bar */
+  var ck = $('.blko-cookie');
+  if (ck) {
+    try { ck.hidden = !!localStorage.getItem('blko-cookie'); } catch (x) { ck.hidden = false; }
+    $$('[data-blko-cookie]', ck).forEach(function (b) {
+      b.addEventListener('click', function () {
+        ck.hidden = true;
+        try { localStorage.setItem('blko-cookie', b.getAttribute('data-blko-cookie')); } catch (x) {}
+      });
+    });
+  }
+
+  /* announcement bar: rotate up to 3 messages, pause on hover/focus, no autoplay with reduced motion */
+  (function () {
+    var bar = $('[data-blko-announce]'); if (!bar) return;
+    var msgs = $$('.blko-announce__msg', bar), i = 0, paused = false, timer = null;
+    if (msgs.length < 2) { $$('.blko-announce__nav', bar).forEach(function (b) { b.hidden = true; }); return; }
+    function show(n) { i = (n + msgs.length) % msgs.length; msgs.forEach(function (m, k) { m.hidden = k !== i; }); }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { if (timer || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { show(i + 1); }, 5000); }
+    $('[data-announce-prev]', bar).addEventListener('click', function () { show(i - 1); });
+    $('[data-announce-next]', bar).addEventListener('click', function () { show(i + 1); });
+    ['mouseenter', 'focusin'].forEach(function (ev) { bar.addEventListener(ev, function () { paused = true; stop(); }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { bar.addEventListener(ev, function () { paused = false; start(); }); });
+    start();
+  })();
+
+  /* cart upsell arrows: one card per step */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-upsell-step]'); if (!b) return;
+    var row = b.closest('.blko-cart-recs').querySelector('[data-blko-upsell-row]');
+    row.scrollBy({ left: row.clientWidth * +b.dataset.upsellStep, behavior: 'smooth' });
+  });
+  document.addEventListener('scroll', function (e) {
+    var row = e.target; if (!row.matches || !row.matches('[data-blko-upsell-row]')) return;
+    var nav = row.closest('.blko-cart-recs').querySelectorAll('[data-upsell-step]');
+    nav[0].disabled = row.scrollLeft < 4; nav[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+  }, true);
+})();
+
+/* home: collection tabs (Shop our collections) */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-home-tab]'));
+  var pick = function (t, focus) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+})();

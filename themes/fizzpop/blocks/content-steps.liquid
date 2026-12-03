@@ -1,0 +1,32 @@
+{% doc %}
+  Numbered steps with icons (children content-steps--step).
+  @param {string} [uid]
+  @param {string} [tone]
+  @param {string} [eyebrow]
+  @param {string} [heading]
+{% enddoc %}
+{%- assign uid = uid | default: 'steps' -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <div class="blko-center">{% if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif %}<h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2></div>
+    <ol class="blko-steps3">{{ content }}</ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_steps.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_steps.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_steps.heading.label"
+    }
+  ]
+}
+{% endschema %}

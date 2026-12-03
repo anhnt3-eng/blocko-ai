@@ -1,0 +1,17 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% assign page_js = 'content-pages.js' %}
+{% capture seo_fallback %}Gift a 12-can variety pack or a custom box of prebiotic soda. Ships free from {{ settings.free_shipping_threshold | default: 70 | times: 100 | money_without_trailing_zeros }} in the contiguous U.S. and arrives ready to chill.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Gift the fizz. Look like a legend.', lead: 'Send a box of prebiotic soda to someone you like. Pick a pack or build a custom box.', alt: 'A hand placing a soda can into a shipping box', banner: 'banner-gift-offer' %}{% endblock %}
+
+{% block 'content-gift-pick', uid: 'gp-title', heading: 'Pick the pack', text: 'Three variety packs, four flavors each. Choose one, then send it.', button_label: 'Gift this pack', note: 'Prefer to let them choose? <a class="blko-link" href="[to:gift-card]">Send a gift card</a>.' %}{% endblock %}
+
+{% block 'content-cards', cols: '3', tone: 'tint', uid: 'gh-title', heading: 'Gifting in three moves', grid_class: 'blko-ec-steps3', foot_label: 'Build a custom box', foot_to: 'bundle-builder', foot_class: 'blko-btn blko-btn--ghost' %}
+  {% block 'content-cards--card', title: 'Pick the box', text: 'A variety pack, or build a custom 12-can box in the box builder.', ec: true %}{% endblock %}
+  {% block 'content-cards--card', title: 'Ship it to them', text: 'Enter their address at checkout. Free shipping from [threshold] in the contiguous U.S.', ec: true %}{% endblock %}
+  {% block 'content-cards--card', title: 'Take the credit', text: 'Cans arrive room temperature. They chill and sip.', ec: true %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

@@ -1,0 +1,32 @@
+{%- comment -%} Manage subscriptions. Page handle: subscriptions-manage. Reads Joy Subscription through Blocko (/apps/blocko/subscriptions). Needs a signed-in customer; noindex (see .port/requests-acct.md). {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,order.css,subs-manage.css,acct-account.css' %}
+{% assign page_js = 'acct-subs-manage.js' %}
+{% assign seo_title = 'blko.acct.manage.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.acct.manage.seo_description' | t: name: shop.name %}
+{% assign bc_current = 'blko.acct.nav.subscriptions' | t %}
+{% assign bc_trail_1_title = 'blko.acct.nav.account' | t %}
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {%- render 'breadcrumb', trail_1_title: bc_trail_1_title, trail_1_url: routes.account_url, trail_2_title: '', trail_2_url: '', current: bc_current -%}
+    <h1 id="ph-title">{{ 'blko.acct.manage.title' | t }}</h1>
+    <p>{{ 'blko.acct.manage.lead' | t }}</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    {%- if customer -%}
+      <div class="blko-acct">
+        {%- render 'acct-nav', current: 'subscriptions' -%}
+        {% block 'acct-subs-manage' %}{% endblock %}
+      </div>
+    {%- else -%}
+      <div class="blko-auth blko-auth--solo">
+        <div class="blko-card">
+          <h2>{{ 'blko.acct.manage.signin_title' | t }}</h2>
+          <p>{{ 'blko.acct.manage.signin_text' | t }}</p>
+          <a class="blko-btn blko-btn--block" href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}" data-track="cta-msub-signin">{{ 'blko.acct.login.submit' | t }}</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

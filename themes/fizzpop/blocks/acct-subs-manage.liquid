@@ -1,0 +1,69 @@
+{% doc %}
+  Manage subscriptions (Blocko block "subscribe-manage"). Plans come from /apps/blocko/subscriptions (Joy Subscription via Blocko); acct-subs-manage.js clones the template below per plan. Customer must be signed in.
+{% enddoc %}
+{%- liquid
+  assign pct = settings.subscription_percent | default: 15
+-%}
+<i hidden data-blko-block="subscribe-manage"></i>
+<div class="blko-acct__main blko-msubs" data-blko-app="subscribe-manage" data-loading="true" data-str-every="{{ 'blko.acct.subs.every' | t: n: '%N%' | escape }}" data-str-active="{{ 'blko.acct.manage.active' | t | escape }}" data-str-paused="{{ 'blko.acct.manage.paused' | t | escape }}" data-str-cancelled="{{ 'blko.acct.manage.cancelled' | t | escape }}" data-str-pause="{{ 'blko.acct.manage.pause' | t | escape }}" data-str-resume="{{ 'blko.acct.manage.resume' | t | escape }}" data-str-ships="{{ 'blko.acct.manage.next_ships' | t | escape }}" data-str-skipped="{{ 'blko.acct.manage.skipped' | t | escape }}" data-str-paused-msg="{{ 'blko.acct.manage.paused_msg' | t | escape }}" data-str-cancelled-msg="{{ 'blko.acct.manage.cancelled_msg' | t | escape }}" data-str-saved="{{ 'blko.acct.manage.saved' | t | escape }}" data-str-flavor="{{ 'blko.acct.manage.flavor' | t | escape }}">
+  <p class="blko-cta-note" data-msubs-loading role="status">{{ 'blko.acct.manage.loading' | t }}</p>
+  <ul class="blko-msubs__sum" data-msubs-sum hidden>
+    <li><strong data-msubs-count>0</strong><span>{{ 'blko.acct.manage.sum_active' | t }}</span></li>
+    <li><strong data-msubs-next>-</strong><span>{{ 'blko.acct.manage.sum_next' | t }}</span></li>
+    <li data-msubs-saved-wrap hidden><strong data-msubs-saved>-</strong><span>{{ 'blko.acct.manage.sum_saved' | t }}</span></li>
+  </ul>
+  <div data-msubs-list></div>
+  <div class="blko-od-card" data-msubs-empty hidden>
+    <h2>{{ 'blko.acct.manage.empty_title' | t }}</h2>
+    <p>{{ 'blko.acct.manage.empty_text' | t: percent: pct }}</p>
+    <a class="blko-btn" href="{% render 'content-url', to: 'subscription' %}" data-track="cta-msub-start">{{ 'blko.acct.subs.cta' | t: percent: pct }}</a>
+  </div>
+  <p class="blko-alert blko-alert--err" role="alert" data-msubs-error hidden>{{ 'blko.acct.manage.error' | t }}</p>
+  <aside class="blko-msubs__help">
+    <div><h2>{{ 'blko.acct.manage.help_title' | t }}</h2><p>{{ 'blko.acct.manage.help_text' | t }}{% if shop.subscription_policy %} <a href="{{ shop.subscription_policy.url }}">{{ 'blko.acct.manage.policy' | t }}</a>{% endif %}</p></div>
+    <a class="blko-btn blko-btn--ghost" href="{% render 'content-url', to: 'contact' %}" data-track="cta-msub-contact">{{ 'blko.acct.manage.contact' | t }}</a>
+  </aside>
+  <template data-msub-tpl>
+    <article class="blko-msub" data-msub>
+      <div class="blko-msub__top">
+        <div class="blko-msub__pic" data-msub-pic></div>
+        <div class="blko-msub__info">
+          <p class="blko-msub__status" data-msub-status></p>
+          <h2 data-msub-name></h2>
+          <p class="blko-msub__meta"><span data-msub-variant></span> <span data-msub-every></span> <strong data-msub-price></strong> <s data-msub-was hidden></s></p>
+          <p class="blko-msub__next" aria-live="polite"><span data-msub-msg>{{ 'blko.acct.manage.next_ships' | t }}</span> <strong data-msub-date></strong></p>
+        </div>
+        <div class="blko-msub__quick">
+          <button class="blko-btn blko-btn--sm" type="button" data-msub-skip data-track="cta-msub-skip">{{ 'blko.acct.manage.skip' | t }}</button>
+          <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-msub-pause data-track="cta-msub-pause">{{ 'blko.acct.manage.pause' | t }}</button>
+        </div>
+      </div>
+      <details class="blko-msub__edit" data-msub-edit>
+        <summary>{{ 'blko.acct.manage.change' | t }}</summary>
+        <form class="blko-msub__form" data-msub-form>
+          <div class="blko-field" data-msub-flavor-wrap hidden><label data-msub-lbl="flavor">{{ 'blko.acct.manage.flavor' | t }}</label><select class="blko-select" data-msub-flavor></select></div>
+          <div class="blko-field" data-msub-freq-wrap hidden><label data-msub-lbl="freq">{{ 'blko.acct.manage.delivery' | t }}</label><select class="blko-select" data-msub-freq></select></div>
+          <div class="blko-field"><label data-msub-lbl="date">{{ 'blko.acct.manage.next_date' | t }}</label><input class="blko-input" type="date" data-msub-dt></div>
+          <button class="blko-btn" type="submit" data-track="cta-msub-save">{{ 'blko.acct.manage.save' | t }}</button>
+        </form>
+      </details>
+      <div class="blko-msub__foot"><button class="blko-msub__cancel" type="button" data-msub-cancel aria-expanded="false">{{ 'blko.acct.manage.cancel' | t }}</button></div>
+      <div class="blko-msub__confirm" data-msub-confirm hidden>
+        <p><strong>{{ 'blko.acct.manage.before_go' | t }}</strong> {{ 'blko.acct.manage.before_go_text' | t }}</p>
+        <fieldset class="blko-msub__why"><legend>{{ 'blko.acct.manage.why' | t }}</legend>
+          <label><input type="radio" data-msub-why value="too_many"> {{ 'blko.acct.manage.why_many' | t }}</label>
+          <label><input type="radio" data-msub-why value="too_expensive"> {{ 'blko.acct.manage.why_price' | t }}</label>
+          <label><input type="radio" data-msub-why value="flavor"> {{ 'blko.acct.manage.why_flavor' | t }}</label>
+          <label><input type="radio" data-msub-why value="other"> {{ 'blko.acct.manage.why_other' | t }}</label>
+        </fieldset>
+        <div class="blko-cta-row"><button class="blko-btn" type="button" data-msub-keep>{{ 'blko.acct.manage.keep' | t }}</button><button class="blko-btn blko-btn--ghost" type="button" data-msub-do-cancel>{{ 'blko.acct.manage.do_cancel' | t }}</button></div>
+      </div>
+    </article>
+  </template>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.acct.acct_subs_manage.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+Set product metafield custom.nutrition (JSON) on these products, matched by product handle. Use the JSON exactly as given. Change nothing else.
+pomegranate-sparkle={"serving":"1 can (355 mL)","calories":35,"total_fat_g":0,"sodium_mg":30,"total_carb_g":12,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":0,"protein_g":0}
+orange-cream-minis={"serving":"1 can (222 mL)","calories":25,"total_fat_g":0,"sodium_mg":20,"total_carb_g":8,"fiber_g":3,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+crisp-apple-minis={"serving":"1 can (222 mL)","calories":25,"total_fat_g":0,"sodium_mg":20,"total_carb_g":8,"fiber_g":3,"total_sugars_g":4,"added_sugars_g":0,"protein_g":0}
+classic-grape-minis={"serving":"1 can (222 mL)","calories":20,"total_fat_g":0,"sodium_mg":20,"total_carb_g":7,"fiber_g":3,"total_sugars_g":3,"added_sugars_g":0,"protein_g":0}
+strawberry-vanilla-minis={"serving":"1 can (222 mL)","calories":25,"total_fat_g":0,"sodium_mg":20,"total_carb_g":8,"fiber_g":3,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+vintage-cola-minis={"serving":"1 can (222 mL)","calories":25,"total_fat_g":0,"sodium_mg":20,"total_carb_g":8,"fiber_g":3,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+ginger-ale-minis={"serving":"1 can (222 mL)","calories":25,"total_fat_g":0,"sodium_mg":20,"total_carb_g":8,"fiber_g":3,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+vintage-cola-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":30,"total_carb_g":14,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":2,"protein_g":0}
+ginger-ale-6g-fiber={"serving":"1 can (355 mL)","calories":45,"total_fat_g":0,"sodium_mg":30,"total_carb_g":14,"fiber_g":6,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+crisp-apple-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":29,"total_carb_g":13,"fiber_g":6,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+cream-soda-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":30,"total_carb_g":15,"fiber_g":6,"total_sugars_g":2,"added_sugars_g":2,"protein_g":0}
+classic-root-beer-6g-fiber={"serving":"1 can (355 mL)","calories":35,"total_fat_g":0,"sodium_mg":35,"total_carb_g":12,"fiber_g":6,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+classic-grape-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":30,"total_carb_g":13,"fiber_g":6,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+citrus-rush-6g-fiber={"serving":"1 can (355 mL)","calories":45,"total_fat_g":0,"sodium_mg":30,"total_carb_g":14,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":1,"protein_g":0}
+lemon-lime-6g-fiber={"serving":"1 can (355 mL)","calories":35,"total_fat_g":0,"sodium_mg":30,"total_carb_g":12,"fiber_g":6,"total_sugars_g":3,"added_sugars_g":1,"protein_g":0}
+cherry-cola-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":35,"total_carb_g":13,"fiber_g":6,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+raspberry-sherbet={"serving":"1 can (355 mL)","calories":30,"total_fat_g":0,"sodium_mg":30,"total_carb_g":11,"fiber_g":6,"total_sugars_g":2,"added_sugars_g":1,"protein_g":0}
+blackberry-vanilla={"serving":"1 can (355 mL)","calories":50,"total_fat_g":0,"sodium_mg":30,"total_carb_g":18,"fiber_g":9,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+strawberry-vanilla-6g-fiber={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":25,"total_carb_g":13,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":1,"protein_g":0}
+shirley-temple={"serving":"1 can (355 mL)","calories":40,"total_fat_g":0,"sodium_mg":30,"total_carb_g":13,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":1,"protein_g":0}
+pineapple-paradise={"serving":"1 can (355 mL)","calories":35,"total_fat_g":0,"sodium_mg":30,"total_carb_g":13,"fiber_g":6,"total_sugars_g":4,"added_sugars_g":3,"protein_g":0}
+orange-cream={"serving":"1 can (355 mL)","calories":50,"total_fat_g":0,"sodium_mg":30,"total_carb_g":17,"fiber_g":9,"total_sugars_g":5,"added_sugars_g":2,"protein_g":0}
+peaches-and-cream={"serving":"1 can (355 mL)","calories":50,"total_fat_g":0,"sodium_mg":35,"total_carb_g":17,"fiber_g":9,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+citrus-rush={"serving":"1 can (355 mL)","calories":50,"total_fat_g":0,"sodium_mg":35,"total_carb_g":17,"fiber_g":9,"total_sugars_g":4,"added_sugars_g":1,"protein_g":0}
+crisp-apple={"serving":"1 can (355 mL)","calories":50,"total_fat_g":0,"sodium_mg":30,"total_carb_g":17,"fiber_g":9,"total_sugars_g":5,"added_sugars_g":1,"protein_g":0}
+CHECKLIST (answer with a table: item | PASS/FAIL | evidence; fix every FAIL):
+1. Every handle listed has custom.nutrition equal to the JSON given.
+2. No other field, product or setting changed.
+3. List any handle not found.

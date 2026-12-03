@@ -1,0 +1,105 @@
+{% doc %}
+  All collections page: banner (page-head-banner owns the h1), optional featured collection, paginated grid of collection cards from the store.
+{% enddoc %}
+{%- liquid
+  assign d_title = 'blko.shop.collections.title' | t
+  assign d_lead = 'blko.shop.collections.lead' | t
+  assign d_head = 'blko.shop.collections.grid_heading' | t
+  assign d_head_text = 'blko.shop.collections.grid_text' | t
+  assign d_feat = 'blko.shop.collections.featured' | t
+  assign title = title | default: d_title
+  assign lead = lead | default: d_lead
+  assign grid_heading = grid_heading | default: d_head
+  assign grid_text = grid_text | default: d_head_text
+  assign ft_h = featured_collection.handle | default: featured_collection
+  assign ft = collections[ft_h]
+  assign pg_size = page_size | default: 24
+  assign ft_img = ft.image | default: ft.products.first.featured_image
+  assign ft_alt = ft.image.alt | default: ft.title
+-%}
+{%- render 'page-head-banner', banner: 'banner-list-collections', title: title, lead: lead, alt: banner_alt -%}
+<section class="blko-section" aria-labelledby="col-title">
+  <div class="blko-container">
+    {%- if ft != blank and ft.products_count > 0 -%}
+      <div class="blko-ps-feature">
+        <div class="blko-ps-feature__pic">{% render 'image', image: ft_img, alt: ft_alt, width: 1800, widths: '600, 900, 1200, 1800', sizes: '(min-width: 900px) 50vw, 100vw' %}</div>
+        <div class="blko-ps-feature__txt">
+          <p class="blko-eyebrow">{{ d_feat | escape }}</p>
+          <h2 id="feat-title">{{ ft.title | escape }}</h2>
+          {%- if ft.description != blank -%}<p>{{ ft.description | strip_html | truncate: 180 }}</p>{%- endif -%}
+          <div class="blko-cta-row"><a class="blko-btn" href="{{ ft.url }}" data-track="cta-collections-featured">{{ 'blko.shop.collections.shop_collection' | t: title: ft.title }}</a>{% if ft.price_min > 0 %}<span class="blko-cta-price">{{ ft.price_min | money }}</span>{% endif %}</div>
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="blko-section__head">
+      <h2 id="col-title">{{ grid_heading | escape }}</h2>
+      {%- if grid_text != blank -%}<p>{{ grid_text | escape }}</p>{%- endif -%}
+    </div>
+    {%- paginate collections by pg_size -%}
+      <div class="blko-ps-cgrid">
+        {%- for c in collections -%}
+          {%- if c.handle != 'all' and c.products_count > 0 -%}
+            {%- assign c_img = c.image | default: c.products.first.featured_image -%}
+            <a class="blko-ps-ccard" href="{{ c.url }}" data-track="tile-col-{{ c.handle }}">
+              <span class="blko-ps-ccard__pic">{% render 'image', image: c_img, alt: '', width: 600, widths: '300, 450, 600', sizes: '(min-width: 900px) 20vw, 50vw' %}</span>
+              <span class="blko-ps-ccard__body"><h3>{{ c.title | escape }}</h3><span class="blko-ps-ccard__count">{{ 'blko.shop.collections.count' | t: count: c.products_count }}</span>{% if c.description != blank %}<p>{{ c.description | strip_html | truncate: 90 }}</p>{% endif %}</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="blko-section__foot" aria-label="{{ 'blko.shop.collection.pagination' | t }}"><p class="blko-cluster">
+          {%- if paginate.previous.is_link -%}<link rel="prev" href="{{ paginate.previous.url }}"><a class="blko-btn blko-btn--ghost" rel="prev" href="{{ paginate.previous.url }}">{{ 'blko.shop.collection.previous' | t }}</a>{%- endif -%}
+          {%- if paginate.next.is_link -%}<link rel="next" href="{{ paginate.next.url }}"><a class="blko-btn blko-btn--ghost" rel="next" href="{{ paginate.next.url }}">{{ 'blko.shop.collection.next' | t }}</a>{%- endif -%}
+        </p></nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+    <div class="blko-section__foot"><a class="blko-btn" href="{{ routes.all_products_collection_url }}" data-track="cta-collections-all">{{ 'blko.shop.collections.shop_all' | t }}</a></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_collections_list.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.shop.shop_collections_list.title.label"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "t:blko_schema.shop.shop_collections_list.lead.label"
+    },
+    {
+      "type": "text",
+      "id": "banner_alt",
+      "label": "t:blko_schema.shop.shop_collections_list.banner_alt.label"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "t:blko_schema.shop.shop_collections_list.featured_collection.label"
+    },
+    {
+      "type": "text",
+      "id": "grid_heading",
+      "label": "t:blko_schema.shop.shop_collections_list.grid_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "grid_text",
+      "label": "t:blko_schema.shop.shop_collections_list.grid_text.label"
+    },
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "t:blko_schema.shop.shop_collections_list.page_size.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

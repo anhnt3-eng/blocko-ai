@@ -1,0 +1,33 @@
+{% assign page_css = 'info.css,extra-brand.css,pages-brand.css' %}
+{% assign page_js = 'content-forms.js' %}
+{% capture seo_fallback %}Sell {{ shop.name }} in your grocery, cafe or gym. Wholesale pricing, a 4-case minimum, shelf-ready displays and free samples for approved shops.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'compact', title: 'Sell [shop] in your shop', lead: 'Groceries, cafes, gyms and offices: bring prebiotic soda to your shelf with simple ordering and real support.' %}{% endblock %}
+
+{% block 'content-split', uid: 'w-why', asset: 'split-inside', alt: 'Three [shop] flavors lined up: Classic Grape, Strawberry Vanilla and Orange Cream', eager: true, w: 1200, h: 1500, eyebrow: 'Why stock [shop]', heading: 'The soda aisle, minus the sugar crash', button_label: 'Apply now', button_to: '#w-apply', button2_label: 'See the flavors', button2_to: 'shop', text: '<p>[shop] has 6g to 9g of plant fiber, 5g of sugar or less and big flavor in every can. It sells to shoppers who already reach for kombucha, sparkling water and better-for-you snacks.</p>' %}{% endblock %}
+
+{% block 'content-tiles', uid: 'w-perks', tone: 'tint', heading: 'What you get', cols: 4 %}
+  {% block 'content-tiles--tile', svg: "<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>", title: 'Healthy margins', text: 'Wholesale pricing built for a good shelf margin, with case and pallet tiers.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/>", title: 'Shoppers ask for it', text: '23 flavors with real fans, and reviews to back them up.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<path d='M3 7h11v9H3z'/><path d='M14 10h4l3 3v3h-7z'/><circle cx='7' cy='18' r='2'/><circle cx='17' cy='18' r='2'/>", title: 'Fast, simple shipping', text: 'Cases ship from our warehouse in 2 to 4 business days.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<path d='M3 7l9-4 9 4-9 4z'/><path d='M3 7v10l9 4 9-4V7M12 11v10'/>", title: 'Shelf-ready support', text: 'Display trays, shelf talkers and sample cans for tastings.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-steps', uid: 'w-how', eyebrow: 'How it works', heading: 'From application to shelf' %}
+  {% block 'content-steps--step', item_index: 1, svg: "<rect x='4' y='3' width='16' height='18' rx='2'/><path d='M8 8h8M8 12h8M8 16h5'/>", title: 'Apply', text: 'Tell us about your shop. It takes two minutes.' %}{% endblock %}
+  {% block 'content-steps--step', item_index: 2, svg: "<path d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/>", title: 'Talk to us', text: 'Our team replies within two business days with pricing and next steps.' %}{% endblock %}
+  {% block 'content-steps--step', item_index: 3, svg: "<path d='M4 9l1-5h14l1 5M4 9h16v11H4zM10 20v-5h4v5'/>", title: 'Stock up', text: 'Place your first order. Minimum is 4 cases, mix and match flavors.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-wholesale', heading: 'Apply for a wholesale account', text: 'Tell us a little about your business. We reply within two business days.', facts: '4 cases|first order minimum;2 to 4 days|to ship;Net 30|terms after 3 orders', note: 'Already a partner? Email <a href="mailto:[email]">[email]</a>.', types: 'Grocery or market,Cafe or restaurant,Gym or studio,Office or workplace,Distributor,Other' %}{% endblock %}
+
+{% block 'content-accordion', uid: 'wq', heading: 'Wholesale questions', text: 'Not finding your answer? Our wholesale team is happy to help.', side: true, button_label: 'Email the team', button_to: 'mailto:[email]' %}
+  {% block 'content-accordion--item', uid: 'wq', item_index: 1, question: 'What is the minimum order?', answer: '<p>Four cases of 12 cans for your first order. Mix any flavors you like.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'wq', item_index: 2, question: 'Do you work with distributors?', answer: '<p>Yes. If you already buy through a distributor, tell us which one and we will check if they carry [shop].</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'wq', item_index: 3, question: 'Which lines can I stock?', answer: '<p>The 6g line and MINIs are shelf-stable. The 9g line needs a cooler once it arrives.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'wq', item_index: 4, question: 'Can I get samples first?', answer: '<p>Yes. Approved shops get a free sample case to taste with their team.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

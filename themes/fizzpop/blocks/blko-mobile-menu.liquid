@@ -1,0 +1,53 @@
+{% doc %}
+  Mobile menu drawer. Items with child links drill into a tile panel. Same link list as the header.
+  @param {string} [menu_handle] - link list handle (default main-menu)
+{% enddoc %}
+{%- assign mm_menu = linklists[menu_handle] | default: linklists['main-menu'] -%}
+<aside class="blko-drawer blko-drawer--left" id="mobile-menu" role="dialog" aria-modal="true" aria-label="{{ 'blko.mobile.menu' | t }}">
+  <div class="blko-drawer__head">
+    {%- render 'logo' -%}
+    <button class="blko-iconbtn" type="button" data-blko-close aria-label="{{ 'blko.mobile.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <nav class="blko-drawer__body" aria-label="{{ 'blko.mobile.nav' | t }}">
+    <div data-mm-main>
+      <ul class="blko-menu-list">
+        {%- for link in mm_menu.links -%}
+          <li>{% if link.links.size > 0 %}<button class="blko-menu-list__drill" type="button" data-mm-drill="mm-{{ forloop.index }}" aria-expanded="false" aria-controls="mm-{{ forloop.index }}">{{ link.title | escape }}</button>{% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}</li>
+        {%- endfor -%}
+        <li><button type="button" class="blko-mm__link" data-open-search aria-controls="search-drawer">{{ 'blko.mobile.search' | t }}</button></li>
+        <li><a href="{% render 'content-url', to: 'wishlist' %}">{{ 'blko.mobile.wishlist' | t }}</a></li>
+        <li>{% if customer %}<a href="{{ routes.account_url }}">{{ 'blko.mobile.account' | t }}</a>{% else %}<a href="{{ routes.account_login_url }}">{{ 'blko.mobile.log_in' | t }}</a>{% endif %}</li>
+      </ul>
+    </div>
+    {%- for link in mm_menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <div id="mm-{{ forloop.index }}" data-mm-panel hidden>
+          <button class="blko-linkbtn" type="button" data-mm-back>&larr; {{ 'blko.mobile.back' | t }}</button>
+          <p class="blko-mega__title">{{ 'blko.header.shop_by_collection' | t }}</p>
+          <ul class="blko-mega__tiles blko-mega__tiles--m">
+            {%- render 'mega-tiles', links: link.links, prefix: 'm-mega' -%}
+          </ul>
+          <ul class="blko-menu-list">
+            <li><a href="{{ link.url }}">{{ 'blko.header.view_all' | t }}</a></li>
+            {%- for child in link.links -%}
+              {%- unless child.type == 'collection_link' -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endunless -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+</aside>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_mobile_menu.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_handle",
+      "label": "t:blko_schema.blko.blko_mobile_menu.menu_handle.label",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

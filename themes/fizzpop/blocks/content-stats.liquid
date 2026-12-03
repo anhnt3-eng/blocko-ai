@@ -1,0 +1,29 @@
+{% doc %}
+  Icon stats row (children content-stats--item).
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [tone]
+{% enddoc %}
+{%- assign uid = uid | default: 'stats' -%}
+{% capture cw_inner %}
+<ul class="blko-stats">{{ content }}</ul>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_stats.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_stats.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_stats.text.label"
+    }
+  ]
+}
+{% endschema %}

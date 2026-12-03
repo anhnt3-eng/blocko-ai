@@ -1,0 +1,132 @@
+{% doc %}
+  FAQ page body. Questions come from the metaobject type (fields: question, answer, category) and are server rendered with FAQPage JSON-LD. When the type has no entries the block asks Blocko (/apps/blocko/faq) and content-faq.js renders the groups. Needs page_js content-faq.js and faq.css.
+  @param {string} [type] - metaobject type handle (default faq_item)
+  @param {string} [help_title]
+  @param {string} [help_text]
+  @param {string} [cta_title]
+  @param {string} [cta_text]
+{% enddoc %}
+{%- liquid
+  assign type = type | default: 'faq_item'
+  assign entries = shop.metaobjects[type].values
+  assign cat_keys = ''
+  for entry in entries
+    assign entry_cat = entry.category.value | default: entry.category | default: 'general'
+    assign cat_keys = cat_keys | append: entry_cat | append: '||'
+  endfor
+  assign cats = cat_keys | split: '||' | uniq
+  assign has_entries = false
+  if entries.size > 0
+    assign has_entries = true
+  endif
+  assign contact_url = ''
+  capture contact_url
+    render 'content-url', to: 'contact'
+  endcapture
+-%}
+{%- capture faq_count_tpl %}{{ 'blko.content.faq.questions_count' | t: n: '%COUNT%' }}{% endcapture -%}
+<section class="blko-section blko-faq" aria-label="{{ 'blko.content.faq.topics' | t }}" data-blko-app="faq" {{ block.shopify_attributes }}>
+  <script type="application/json" data-faq-strings>{"count":{{ faq_count_tpl | json }},"general":{{ 'blko.content.faq.general' | t | json }}}</script>
+  <div class="blko-container blko-faq__grid">
+    <aside class="blko-faq__side">
+      <form class="blko-faq-search" role="search" data-faq-search>
+        <div class="blko-field"><label for="faq-q">{{ 'blko.content.faq.search_label' | t }}</label><input class="blko-input" id="faq-q" type="search" placeholder="{{ 'blko.content.faq.search_placeholder' | t }}" autocomplete="off"></div>
+      </form>
+      <nav class="blko-faq-nav" aria-label="{{ 'blko.content.faq.topics' | t }}" data-faq-nav>
+        {%- for cat in cats -%}
+          {%- assign cat_handle = cat | handleize -%}
+          {%- assign cat_count = 0 -%}
+          {%- for entry in entries -%}
+            {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
+            {%- if entry_cat == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
+          {%- endfor -%}
+          <a class="blko-faq-nav__link" href="#{{ cat_handle }}" data-faq-link="{{ cat_handle }}" data-track="pill-faq-{{ cat_handle }}"><span class="blko-faq-nav__ic">{% render 'icon', name: 'chat' %}</span><span class="blko-faq-nav__name">{{ cat | escape }}</span><span class="blko-faq-nav__count">{{ cat_count }}</span></a>
+        {%- endfor -%}
+      </nav>
+      <div class="blko-faq-help">
+        <p class="blko-faq-help__t">{% render 'content-copy', text: help_title, esc: true %}</p>
+        <p class="blko-faq-help__d">{% render 'content-copy', text: help_text, esc: true %}</p>
+        <p class="blko-faq-help__l"><a class="blko-link" href="{{ contact_url }}" data-faq-chat data-track="link-faq-side-chat">{{ 'blko.content.faq.chat' | t }}</a><a class="blko-link" href="{{ contact_url }}" data-track="link-faq-side-contact">{{ 'blko.content.faq.contact' | t }}</a></p>
+      </div>
+    </aside>
+    <div class="blko-faq__main">
+      <p class="blko-faq-status blko-meta" data-faq-status role="status" aria-live="polite" hidden>{{ 'blko.content.faq.no_match' | t }} <a class="blko-link" href="{{ contact_url }}">{{ 'blko.content.faq.contact' | t }}</a></p>
+      {%- for cat in cats -%}
+        {%- assign cat_handle = cat | handleize -%}
+        {%- assign cat_count = 0 -%}
+        {%- for entry in entries -%}
+          {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
+          {%- if entry_cat == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+        <div class="blko-faq-group" data-faq-group="{{ cat_handle }}">
+          <div class="blko-faq-group__head"><span class="blko-faq-group__chip">{% render 'icon', name: 'chat' %}</span><h2 id="{{ cat_handle }}" class="blko-faq-group__title">{{ cat | escape }}</h2><span class="blko-faq-group__count">{{ 'blko.content.faq.questions_count' | t: n: cat_count }}</span></div>
+          <div class="blko-acc">
+            {%- for entry in entries -%}
+              {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
+              {%- if entry_cat == cat -%}
+                <div class="blko-acc__item">
+                  <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="faq-{{ forloop.index }}" id="faq-{{ forloop.index }}-btn">{{ entry.question.value | escape }}</button></h3>
+                  <div class="blko-acc__panel" id="faq-{{ forloop.index }}" role="region" aria-labelledby="faq-{{ forloop.index }}-btn" hidden>{{ entry.answer | metafield_tag }}</div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if has_entries -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for entry in entries -%}
+{"@type":"Question","name":{{ entry.question.value | json }},"acceptedAnswer":{"@type":"Answer","text":{{ entry.answer | metafield_text | json }}}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}
+</script>
+{%- endif -%}
+<section class="blko-section blko-faq-help-sec" aria-labelledby="faq-cta" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <h2 id="faq-cta" class="blko-center">{% render 'content-copy', text: cta_title, esc: true %}</h2>
+    <p class="blko-lead blko-center">{% render 'content-copy', text: cta_text, esc: true %}</p>
+    <div class="blko-faq-cards">
+      <a class="blko-faq-card" href="{{ contact_url }}" data-faq-chat data-track="cta-faq-chat"><span class="blko-faq-card__ic">{% render 'icon', name: 'chat' %}</span><h3>{{ 'blko.content.faq.card_chat_title' | t }}</h3><p>{{ 'blko.content.faq.card_chat_text' | t }}</p></a>
+      <a class="blko-faq-card" href="{{ contact_url }}" data-track="cta-faq-contact"><span class="blko-faq-card__ic">{% render 'icon', name: 'send' %}</span><h3>{{ 'blko.content.faq.card_email_title' | t }}</h3><p>{{ 'blko.content.faq.card_email_text' | t }}</p></a>
+      <a class="blko-faq-card" href="{% render 'content-url', to: 'track' %}" data-track="cta-faq-track"><span class="blko-faq-card__ic">{% render 'icon', name: 'bag' %}</span><h3>{{ 'blko.content.faq.card_track_title' | t }}</h3><p>{{ 'blko.content.faq.card_track_text' | t }}</p></a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_faq.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "type",
+      "label": "t:blko_schema.content.content_faq.type.label",
+      "default": "faq_item"
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "t:blko_schema.content.content_faq.help_title.label"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "t:blko_schema.content.content_faq.help_text.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "t:blko_schema.content.content_faq.cta_title.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:blko_schema.content.content_faq.cta_text.label"
+    }
+  ]
+}
+{% endschema %}

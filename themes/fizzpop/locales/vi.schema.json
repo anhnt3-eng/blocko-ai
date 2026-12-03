@@ -1,0 +1,1309 @@
+{
+  "blko_schema": {
+    "shop": {
+      "shop_bundle_inside": {
+        "name": "Nội dung gói",
+        "heading": {
+          "label": "Tiêu đề"
+        }
+      },
+      "shop_bundle_nutrition": {
+        "name": "Dinh dưỡng của gói",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "shop_cart_main": {
+        "name": "Trang giỏ hàng",
+        "recs_collection": {
+          "label": "Bộ sưu tập gợi ý",
+          "info": "Mặc định: tất cả sản phẩm."
+        },
+        "recs_heading": {
+          "label": "Tiêu đề gợi ý"
+        },
+        "recs_count": {
+          "label": "Sản phẩm gợi ý"
+        }
+      },
+      "shop_collection_main": {
+        "name": "Trang bộ sưu tập",
+        "page_size": {
+          "label": "Số sản phẩm mỗi trang"
+        },
+        "nav_collections": {
+          "label": "Tab bộ sưu tập (handle, cách nhau bằng dấu phẩy)",
+          "info": "Ví dụ: all, shop-9g-fiber, shop-6g-fiber, olipop-minis, variety-packs."
+        },
+        "show_promo": {
+          "label": "Hiện thẻ khuyến mãi"
+        },
+        "promo_eyebrow": {
+          "label": "Dòng nhỏ khuyến mãi"
+        },
+        "promo_heading": {
+          "label": "Tiêu đề khuyến mãi"
+        },
+        "promo_text": {
+          "label": "Văn bản khuyến mãi"
+        },
+        "promo_button": {
+          "label": "Nhãn nút khuyến mãi"
+        },
+        "promo_url": {
+          "label": "Liên kết nút khuyến mãi"
+        }
+      },
+      "shop_collection_tabs__tab": {
+        "name": "Tab bộ sưu tập",
+        "tab_label": {
+          "label": "Nhãn tab",
+          "info": "Để trống = tiêu đề bộ sưu tập."
+        },
+        "tab_collection": {
+          "label": "Bộ sưu tập"
+        },
+        "limit": {
+          "label": "Sản phẩm"
+        },
+        "cta_label": {
+          "label": "Nhãn nút"
+        }
+      },
+      "shop_collection_tabs": {
+        "name": "Các tab bộ sưu tập",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản giới thiệu"
+        },
+        "label": {
+          "label": "Nhãn hỗ trợ tiếp cận của danh sách tab"
+        }
+      },
+      "shop_collections_list": {
+        "name": "Danh sách bộ sưu tập",
+        "title": {
+          "label": "Tiêu đề trang (h1)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn"
+        },
+        "banner_alt": {
+          "label": "Văn bản thay thế của banner"
+        },
+        "featured_collection": {
+          "label": "Bộ sưu tập nổi bật"
+        },
+        "grid_heading": {
+          "label": "Tiêu đề lưới"
+        },
+        "grid_text": {
+          "label": "Văn bản lưới"
+        },
+        "page_size": {
+          "label": "Số bộ sưu tập mỗi trang"
+        }
+      },
+      "shop_faq": {
+        "name": "Câu hỏi thường gặp",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "metaobject_type": {
+          "label": "Loại metaobject",
+          "info": "Handle loại của các mục FAQ. Mặc định: faq_item với trường question và answer."
+        },
+        "max": {
+          "label": "Số câu hỏi hiển thị"
+        }
+      },
+      "shop_flavor_finder__line": {
+        "name": "Thẻ dòng sản phẩm",
+        "line_collection": {
+          "label": "Bộ sưu tập"
+        },
+        "image": {
+          "label": "Ảnh",
+          "info": "Để trống = ảnh bộ sưu tập."
+        },
+        "image_alt": {
+          "label": "Văn bản thay thế của ảnh"
+        },
+        "tag": {
+          "label": "Huy hiệu (ví dụ 9g)"
+        },
+        "title": {
+          "label": "Tiêu đề",
+          "info": "Để trống = tiêu đề bộ sưu tập."
+        },
+        "text": {
+          "label": "Văn bản",
+          "info": "Để trống = mô tả bộ sưu tập."
+        },
+        "unit": {
+          "label": "Đơn vị cạnh giá"
+        },
+        "cta_label": {
+          "label": "Nhãn nút"
+        }
+      },
+      "shop_flavor_finder": {
+        "name": "Tìm vị phù hợp",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "shop_hero": {
+        "name": "Hero trang chủ",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề (h1 của trang)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_url": {
+          "label": "Liên kết nút"
+        },
+        "price_collection": {
+          "label": "Bộ sưu tập để tính giá từ",
+          "info": "Giá thấp nhất trong bộ sưu tập này hiển thị cạnh nút."
+        },
+        "image": {
+          "label": "Ảnh máy tính"
+        },
+        "image_mobile": {
+          "label": "Ảnh điện thoại"
+        },
+        "image_alt": {
+          "label": "Văn bản thay thế của ảnh"
+        }
+      },
+      "shop_journal": {
+        "name": "Nhật ký",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "journal_blog": {
+          "label": "Blog",
+          "info": "Handle mặc định: news."
+        },
+        "tag": {
+          "label": "Chỉ bài viết có thẻ này"
+        },
+        "count": {
+          "label": "Bài viết"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        }
+      },
+      "shop_marquee": {
+        "name": "Chữ chạy",
+        "items": {
+          "label": "Mục (mỗi dòng một mục)"
+        },
+        "label": {
+          "label": "Nhãn hỗ trợ tiếp cận"
+        }
+      },
+      "shop_metafield": {
+        "name": "Metafield",
+        "source": {
+          "label": "Đọc từ",
+          "option_product": "Sản phẩm",
+          "option_collection": "Bộ sưu tập",
+          "option_shop": "Cửa hàng",
+          "option_page": "Trang",
+          "option_article": "Bài viết"
+        },
+        "key": {
+          "label": "Metafield (namespace.key)",
+          "info": "Ví dụ: custom.story"
+        },
+        "label": {
+          "label": "Nhãn (tiêu đề)"
+        },
+        "json_key": {
+          "label": "Khóa JSON",
+          "info": "Chỉ cho metafield JSON. Để trống = in mọi khóa."
+        }
+      },
+      "shop_mixmatch": {
+        "name": "Mix and match",
+        "title": {
+          "label": "Tiêu đề (h1 của trang)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn"
+        },
+        "flavors_collection": {
+          "label": "Bộ sưu tập hương vị",
+          "info": "Mọi sản phẩm còn hàng ở đây đều có thể chọn. Mặc định: drinks."
+        },
+        "max_flavors": {
+          "label": "Số vị tối đa"
+        }
+      },
+      "shop_product_fbt": {
+        "name": "Thường mua cùng",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "add_label": {
+          "label": "Nhãn nút"
+        }
+      },
+      "shop_product_main": {
+        "name": "Phần chính của sản phẩm",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên",
+          "info": "Để trống = loại sản phẩm."
+        },
+        "trust_lines": {
+          "label": "Dòng tin cậy (Tiêu đề | văn bản, mỗi dòng một mục)"
+        },
+        "sticky": {
+          "label": "Thanh thêm vào giỏ cố định"
+        }
+      },
+      "shop_product_related": {
+        "name": "Sản phẩm liên quan",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "related_collection": {
+          "label": "Bộ sưu tập",
+          "info": "Để trống = bộ sưu tập của sản phẩm này."
+        },
+        "count": {
+          "label": "Sản phẩm"
+        }
+      },
+      "shop_product_story": {
+        "name": "Câu chuyện sản phẩm",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "show_shipping": {
+          "label": "Hiện tab vận chuyển"
+        }
+      },
+      "shop_reviews_proof": {
+        "name": "Bằng chứng đánh giá",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "proof_product": {
+          "label": "Sản phẩm cần hiện đánh giá"
+        },
+        "max_cards": {
+          "label": "Thẻ đánh giá"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_url": {
+          "label": "Liên kết nút"
+        }
+      },
+      "shop_reviews": {
+        "name": "Đánh giá",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "write_label": {
+          "label": "Nhãn viết đánh giá"
+        },
+        "write_url": {
+          "label": "Liên kết viết đánh giá"
+        }
+      },
+      "shop_save": {
+        "name": "Đăng ký và phần thưởng",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "header_1": "Thẻ đăng ký",
+        "sub_image": {
+          "label": "Ảnh"
+        },
+        "sub_image_alt": {
+          "label": "Văn bản thay thế của ảnh"
+        },
+        "sub_eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "sub_heading": {
+          "label": "Tiêu đề"
+        },
+        "sub_text": {
+          "label": "Văn bản"
+        },
+        "sub_steps": {
+          "label": "Các bước (mỗi dòng một bước)",
+          "info": "[percent] được thay bằng phần trăm đăng ký trong cài đặt theme."
+        },
+        "sub_button": {
+          "label": "Nhãn nút"
+        },
+        "sub_url": {
+          "label": "Liên kết nút"
+        },
+        "sub_product": {
+          "label": "Sản phẩm để tính giá từ",
+          "info": "Dùng gói bán đầu tiên của sản phẩm này."
+        },
+        "sub_unit": {
+          "label": "Đơn vị cạnh giá"
+        },
+        "header_2": "Thẻ phần thưởng",
+        "rw_image": {
+          "label": "Ảnh"
+        },
+        "rw_image_alt": {
+          "label": "Văn bản thay thế của ảnh"
+        },
+        "rw_eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "rw_heading": {
+          "label": "Tiêu đề"
+        },
+        "rw_text": {
+          "label": "Văn bản"
+        },
+        "rw_button": {
+          "label": "Nhãn nút"
+        },
+        "rw_url": {
+          "label": "Liên kết nút"
+        }
+      },
+      "shop_search_main": {
+        "name": "Trang tìm kiếm",
+        "page_size": {
+          "label": "Số kết quả mỗi trang"
+        },
+        "suggest_menu": {
+          "label": "Liên kết gợi ý (khi không có kết quả)",
+          "info": "Mặc định: main-menu."
+        },
+        "recs_collection": {
+          "label": "Sản phẩm gợi ý",
+          "info": "Mặc định: tất cả sản phẩm."
+        }
+      },
+      "shop_strings": {
+        "name": "Chuỗi văn bản cửa hàng"
+      },
+      "shop_why__item": {
+        "name": "Lý do",
+        "icon": {
+          "label": "Biểu tượng",
+          "option_leaf": "Lá",
+          "option_sugar": "Vuông",
+          "option_plant": "Cây",
+          "option_flavors": "Hình tròn"
+        },
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "shop_why": {
+        "name": "Vì sao chọn chúng tôi",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "lineup_image": {
+          "label": "Ảnh dòng sản phẩm"
+        },
+        "lineup_alt": {
+          "label": "Văn bản thay thế ảnh dòng sản phẩm"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_url": {
+          "label": "Liên kết nút"
+        }
+      }
+    },
+    "acct": {
+      "acct_loyalty_card": {
+        "name": "Thẻ tích điểm tài khoản"
+      },
+      "acct_subs_manage": {
+        "name": "Quản lý đăng ký"
+      },
+      "acct_subscriptions_card": {
+        "name": "Thẻ đăng ký trong tài khoản"
+      }
+    },
+    "blko": {
+      "blko_accessibility": {
+        "name": "Hỗ trợ tiếp cận"
+      },
+      "blko_announcement": {
+        "name": "Thanh thông báo"
+      },
+      "blko_cart_drawer": {
+        "name": "Ngăn giỏ hàng"
+      },
+      "blko_chat": {
+        "name": "Chat"
+      },
+      "blko_cookie_bar": {
+        "name": "Thanh cookie"
+      },
+      "blko_footer": {
+        "name": "Chân trang"
+      },
+      "blko_header": {
+        "name": "Đầu trang",
+        "menu_handle": {
+          "label": "Handle danh sách liên kết"
+        }
+      },
+      "blko_loyalty_launcher": {
+        "name": "Nút tích điểm"
+      },
+      "blko_mobile_menu": {
+        "name": "Menu điện thoại",
+        "menu_handle": {
+          "label": "Handle danh sách liên kết"
+        }
+      },
+      "blko_search_drawer": {
+        "name": "Ngăn tìm kiếm"
+      }
+    },
+    "content": {
+      "content_accordion__item": {
+        "name": "Câu hỏi",
+        "question": {
+          "label": "Câu hỏi"
+        },
+        "answer": {
+          "label": "Câu trả lời (cho phép HTML)"
+        }
+      },
+      "content_accordion": {
+        "name": "Accordion",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "side": {
+          "label": "Tiêu đề bên trái"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_benefits__item": {
+        "name": "Lợi ích",
+        "image": {
+          "label": "Ảnh"
+        },
+        "alt": {
+          "label": "Văn bản thay thế"
+        },
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "content_benefits": {
+        "name": "Lợi ích",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        }
+      },
+      "content_bignums__item": {
+        "name": "Số",
+        "value": {
+          "label": "Giá trị"
+        },
+        "label": {
+          "label": "Nhãn"
+        }
+      },
+      "content_bignums": {
+        "name": "Số liệu lớn",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "note": {
+          "label": "Chú thích cuối"
+        }
+      },
+      "content_bundle_builder": {
+        "name": "Tự chọn hộp",
+        "collection": {
+          "label": "Sản phẩm để chọn"
+        },
+        "size": {
+          "label": "Số lon mỗi hộp"
+        },
+        "limit": {
+          "label": "Sản phẩm"
+        },
+        "steps": {
+          "label": "Các bước (tiêu đề|văn bản; cách nhau bằng ;)"
+        }
+      },
+      "content_cards__card": {
+        "name": "Thẻ",
+        "tone": {
+          "label": "Tông màu",
+          "options": {
+            "": "Không",
+            "grape": "Nho",
+            "berry": "Berry",
+            "citrus": "Cam chanh",
+            "lime": "Chanh xanh",
+            "orange": "Cam",
+            "apple": "Táo",
+            "peach": "Đào"
+          }
+        },
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "link_label": {
+          "label": "Nhãn liên kết"
+        },
+        "link_to": {
+          "label": "Liên kết (mã trang hoặc URL)"
+        }
+      },
+      "content_cards": {
+        "name": "Lưới thẻ",
+        "cols": {
+          "label": "Số cột",
+          "options": {
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          }
+        },
+        "tone": {
+          "label": "Nền",
+          "options": {
+            "": "Đơn giản",
+            "tint": "Sắc độ",
+            "pop": "Pop"
+          }
+        },
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "foot_label": {
+          "label": "Nhãn nút"
+        },
+        "foot_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_contact": {
+        "name": "Form liên hệ",
+        "heading": {
+          "label": "Tiêu đề form"
+        },
+        "fast_heading": {
+          "label": "Tiêu đề bên cạnh"
+        },
+        "topics": {
+          "label": "Chủ đề (cách nhau bằng dấu phẩy)"
+        }
+      },
+      "content_cta": {
+        "name": "Lời kêu gọi hành động",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_empty": {
+        "name": "Danh sách hoặc trạng thái trống",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "type": {
+          "label": "Loại metaobject"
+        },
+        "empty_title": {
+          "label": "Tiêu đề khi trống"
+        },
+        "empty_text": {
+          "label": "Văn bản khi trống"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_endcard": {
+        "name": "Thẻ kết",
+        "image": {
+          "label": "Ảnh"
+        },
+        "alt": {
+          "label": "Văn bản thay thế của ảnh"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_faq": {
+        "name": "Câu hỏi thường gặp",
+        "type": {
+          "label": "Loại metaobject"
+        },
+        "help_title": {
+          "label": "Tiêu đề trợ giúp bên cạnh"
+        },
+        "help_text": {
+          "label": "Văn bản trợ giúp bên cạnh"
+        },
+        "cta_title": {
+          "label": "Tiêu đề dưới"
+        },
+        "cta_text": {
+          "label": "Văn bản dưới"
+        }
+      },
+      "content_gift_pick": {
+        "name": "Chọn gói quà",
+        "collection": {
+          "label": "Gói"
+        },
+        "count": {
+          "label": "Gói"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "note": {
+          "label": "Ghi chú (cho phép HTML)"
+        }
+      },
+      "content_hero": {
+        "name": "Hero trang",
+        "title": {
+          "label": "Tiêu đề (h1)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn"
+        },
+        "image": {
+          "label": "Ảnh banner (tùy chọn)"
+        },
+        "alt": {
+          "label": "Văn bản thay thế của banner"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút (mã trang hoặc URL)"
+        }
+      },
+      "content_kit__photo": {
+        "name": "Ảnh",
+        "image": {
+          "label": "Ảnh"
+        },
+        "alt": {
+          "label": "Văn bản thay thế"
+        },
+        "label": {
+          "label": "Nhãn"
+        }
+      },
+      "content_kit": {
+        "name": "Bộ ảnh",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        }
+      },
+      "content_locator": {
+        "name": "Tìm cửa hàng",
+        "type": {
+          "label": "Loại metaobject"
+        },
+        "heading": {
+          "label": "Tiêu đề cho trình đọc màn hình"
+        }
+      },
+      "content_loyalty__step": {
+        "name": "Bước phần thưởng",
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        }
+      },
+      "content_loyalty": {
+        "name": "Khối phần thưởng",
+        "view": {
+          "label": "Xem",
+          "options": {
+            "steps": "Cách hoạt động",
+            "earn": "Cách tích điểm",
+            "tiers": "Hạng thành viên",
+            "redeem": "Phần thưởng",
+            "me": "Điểm của tôi"
+          }
+        },
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "join_text": {
+          "label": "Văn bản tham gia"
+        },
+        "join_button": {
+          "label": "Nút tham gia"
+        },
+        "image": {
+          "label": "Ảnh"
+        }
+      },
+      "content_manifesto": {
+        "name": "Tuyên ngôn",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề (cho phép HTML)"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "content_page_body": {
+        "name": "Nội dung trang (từ trang quản trị)",
+        "heading": {
+          "label": "Tiêu đề"
+        }
+      },
+      "content_policy_doc": {
+        "name": "Tài liệu chính sách",
+        "title": {
+          "label": "Tiêu đề (h1)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn"
+        },
+        "html": {
+          "label": "Tài liệu dự phòng (cho phép HTML)"
+        },
+        "a11y_button": {
+          "label": "Hiện nút menu hỗ trợ tiếp cận"
+        }
+      },
+      "content_products": {
+        "name": "Thẻ sản phẩm",
+        "collection": {
+          "label": "Bộ sưu tập"
+        },
+        "count": {
+          "label": "Sản phẩm"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "foot_label": {
+          "label": "Nhãn nút"
+        },
+        "foot_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_referral": {
+        "name": "Liên kết giới thiệu",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "guest_text": {
+          "label": "Văn bản cho khách"
+        },
+        "login_label": {
+          "label": "Nút đăng nhập"
+        },
+        "join_label": {
+          "label": "Nút tham gia"
+        }
+      },
+      "content_reviews": {
+        "name": "Trung tâm đánh giá",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "write_heading": {
+          "label": "Tiêu đề viết đánh giá"
+        },
+        "write_text": {
+          "label": "Giới thiệu viết đánh giá"
+        },
+        "collection": {
+          "label": "Sản phẩm cho form đánh giá"
+        }
+      },
+      "content_rich": {
+        "name": "Nội dung phong phú",
+        "kind": {
+          "label": "Kiểu",
+          "options": {
+            "prose": "Văn xuôi",
+            "card": "Thẻ",
+            "lead": "Đoạn dẫn",
+            "note": "Ghi chú"
+          }
+        },
+        "html": {
+          "label": "Nội dung (cho phép HTML)"
+        },
+        "narrow": {
+          "label": "Hẹp"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        }
+      },
+      "content_section": {
+        "name": "Khối nội dung",
+        "tone": {
+          "label": "Nền",
+          "options": {
+            "": "Đơn giản",
+            "tint": "Sắc độ",
+            "pop": "Pop"
+          }
+        },
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "foot_label": {
+          "label": "Nhãn nút"
+        },
+        "foot_to": {
+          "label": "Liên kết nút (mã trang hoặc URL)"
+        }
+      },
+      "content_signup": {
+        "name": "Đăng ký",
+        "legend": {
+          "label": "Câu hỏi kênh bán"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "note": {
+          "label": "Chữ nhỏ dưới nút"
+        },
+        "sms_note": {
+          "label": "Văn bản đồng ý nhận SMS"
+        }
+      },
+      "content_split": {
+        "name": "Ảnh và văn bản",
+        "tone": {
+          "label": "Nền",
+          "options": {
+            "": "Đơn giản",
+            "tint": "Sắc độ"
+          }
+        },
+        "image": {
+          "label": "Ảnh"
+        },
+        "alt": {
+          "label": "Văn bản thay thế của ảnh"
+        },
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản (cho phép HTML)"
+        },
+        "chips": {
+          "label": "Thẻ nhỏ (cách nhau bằng dấu phẩy)"
+        },
+        "fine": {
+          "label": "Chữ nhỏ"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "button_to": {
+          "label": "Liên kết nút"
+        },
+        "button2_label": {
+          "label": "Nhãn nút thứ hai"
+        },
+        "button2_to": {
+          "label": "Liên kết nút thứ hai"
+        }
+      },
+      "content_stats__item": {
+        "name": "Số liệu",
+        "value": {
+          "label": "Giá trị"
+        },
+        "label": {
+          "label": "Nhãn"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        }
+      },
+      "content_stats": {
+        "name": "Số liệu",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        }
+      },
+      "content_steps__step": {
+        "name": "Bước",
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        }
+      },
+      "content_steps": {
+        "name": "Các bước",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        }
+      },
+      "content_subscription": {
+        "name": "Đăng ký định kỳ",
+        "view": {
+          "label": "Xem",
+          "options": {
+            "hero": "Hero",
+            "picker": "Chọn gói đăng ký",
+            "manage": "Khối quản lý"
+          }
+        },
+        "title": {
+          "label": "Tiêu đề (hero)"
+        },
+        "lead": {
+          "label": "Đoạn dẫn (hero)"
+        },
+        "attrs": {
+          "label": "Điểm nổi bật (cách nhau bằng dấu phẩy)"
+        },
+        "collection": {
+          "label": "Sản phẩm để tặng"
+        },
+        "limit": {
+          "label": "Sản phẩm"
+        },
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "manage_text": {
+          "label": "Văn bản quản lý"
+        }
+      },
+      "content_table__row": {
+        "name": "Hàng",
+        "cells": {
+          "label": "Ô (cách nhau bằng |)"
+        }
+      },
+      "content_table": {
+        "name": "Bảng",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "caption": {
+          "label": "Chú thích (trình đọc màn hình)"
+        },
+        "head": {
+          "label": "Ô tiêu đề (cách nhau bằng |)"
+        },
+        "note": {
+          "label": "Ghi chú"
+        }
+      },
+      "content_tiles__tile": {
+        "name": "Ô",
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        },
+        "link_label": {
+          "label": "Nhãn liên kết"
+        },
+        "link_to": {
+          "label": "Liên kết (URL hoặc mailto)"
+        }
+      },
+      "content_tiles": {
+        "name": "Các ô",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        }
+      },
+      "content_timeline__item": {
+        "name": "Mốc thời gian",
+        "year": {
+          "label": "Năm hoặc nhãn"
+        },
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        }
+      },
+      "content_timeline": {
+        "name": "Dòng thời gian",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        },
+        "narrow": {
+          "label": "Hẹp"
+        }
+      },
+      "content_track__step": {
+        "name": "Bước đơn hàng",
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        }
+      },
+      "content_track": {
+        "name": "Theo dõi đơn hàng",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "steps_heading": {
+          "label": "Tiêu đề các bước"
+        }
+      },
+      "content_vals__item": {
+        "name": "Giá trị",
+        "title": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "svg": {
+          "label": "Biểu tượng (mã SVG bên trong)"
+        }
+      },
+      "content_vals": {
+        "name": "Giá trị",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Giới thiệu"
+        }
+      },
+      "content_wholesale": {
+        "name": "Đăng ký bán sỉ",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text": {
+          "label": "Văn bản"
+        },
+        "facts": {
+          "label": "Thông tin (in đậm|phần còn lại; cách nhau bằng ;)"
+        },
+        "note": {
+          "label": "Chữ nhỏ (cho phép HTML)"
+        },
+        "types": {
+          "label": "Loại hình kinh doanh (cách nhau bằng dấu phẩy)"
+        }
+      },
+      "content_wishlist": {
+        "name": "Yêu thích",
+        "guest_heading": {
+          "label": "Tiêu đề cho khách"
+        },
+        "guest_text": {
+          "label": "Văn bản cho khách"
+        },
+        "empty_heading": {
+          "label": "Tiêu đề khi trống"
+        },
+        "empty_text": {
+          "label": "Văn bản khi trống"
+        },
+        "empty_button": {
+          "label": "Nút khi trống"
+        },
+        "collection": {
+          "label": "Gợi ý"
+        },
+        "recs_heading": {
+          "label": "Tiêu đề gợi ý"
+        },
+        "recs_text": {
+          "label": "Văn bản gợi ý"
+        }
+      }
+    }
+  }
+}

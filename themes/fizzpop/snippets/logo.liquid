@@ -1,0 +1,10 @@
+{%- doc -%}
+  Logo link: settings.logo image if set, else the shop name as text.
+{%- enddoc -%}
+<a class="blko-logo" href="{{ routes.root_url }}" aria-label="{{ 'blko.header.home' | t: name: shop.name }}">
+  {%- if settings.logo != blank -%}
+    {{ settings.logo | image_url: width: 480 | image_tag: width: settings.logo_width, widths: '120, 240, 480', sizes: '240px', alt: shop.name, loading: 'eager' }}
+  {%- else -%}
+    {{ shop.name | escape }}
+  {%- endif -%}
+</a>

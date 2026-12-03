@@ -1,0 +1,58 @@
+{% doc %}
+  Contact form (Shopify contact form) with a "Faster answers" stack. Child blocks (content-cards--card) fill the stack.
+  @param {string} [heading]
+  @param {string} [fast_heading]
+  @param {string} [topics] - topic options separated by commas
+{% enddoc %}
+{%- liquid
+  assign topic_list = topics | default: '' | split: ','
+-%}
+<section class="blko-section" aria-labelledby="c-title" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-contact">
+    <div class="blko-contact__form">
+      <h2 id="c-title">{% render 'content-copy', text: heading, esc: true %}</h2>
+      {%- form 'contact', class: 'blko-cform', id: 'blko-contact-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="contact-page">
+        <div class="blko-field"><label for="c-name">{{ 'blko.content.form.name' | t }}</label><input class="blko-input" id="c-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.name_err' | t }}</span></div>
+        <div class="blko-field"><label for="c-email">{{ 'blko.content.form.email' | t }}</label><input class="blko-input" id="c-email" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.email_err' | t }}</span></div>
+        {%- if topic_list.size > 0 -%}
+        <div class="blko-field"><label for="c-topic">{{ 'blko.content.form.topic' | t }}</label><select class="blko-select" id="c-topic" name="contact[topic]" required><option value="">{{ 'blko.content.form.topic_choose' | t }}</option>{%- for t in topic_list -%}<option>{{ t | strip | escape }}</option>{%- endfor -%}</select><span class="blko-field__err" hidden>{{ 'blko.content.form.topic_err' | t }}</span></div>
+        {%- endif -%}
+        <div class="blko-field"><label for="c-order">{{ 'blko.content.form.order' | t }}</label><input class="blko-input" id="c-order" name="contact[order]" type="text" inputmode="numeric"></div>
+        <div class="blko-field"><label for="c-msg">{{ 'blko.content.form.message' | t }}</label><textarea class="blko-textarea" id="c-msg" name="contact[body]" required>{{ form.body | escape }}</textarea><span class="blko-field__err" hidden>{{ 'blko.content.form.message_err' | t }}</span></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-contact-send">{{ 'blko.content.form.send' | t }}</button>
+        {%- if form.posted_successfully? -%}<p class="blko-alert blko-alert--ok" role="status">{{ 'blko.content.form.sent' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="blko-alert blko-alert--err" role="alert">{{ 'blko.content.form.failed' | t }}</p>{%- endif -%}
+      {%- endform -%}
+      <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>{{ 'blko.content.form.sent' | t }}</p>
+      <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>{{ 'blko.content.form.failed' | t }}</p>
+    </div>
+    <div class="blko-stack" role="group" aria-labelledby="c-fast">
+      <h2 id="c-fast">{% render 'content-copy', text: fast_heading, esc: true %}</h2>
+      {{ content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_contact.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_contact.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "fast_heading",
+      "label": "t:blko_schema.content.content_contact.fast_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "t:blko_schema.content.content_contact.topics.label"
+    }
+  ]
+}
+{% endschema %}

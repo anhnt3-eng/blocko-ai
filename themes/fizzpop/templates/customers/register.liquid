@@ -1,0 +1,48 @@
+{%- comment -%} Create customer account. {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,acct-account.css' %}
+{% assign seo_title = 'blko.acct.register.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.acct.register.seo_description' | t: name: shop.name %}
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {% assign bc_current = 'blko.acct.register.crumb' | t %}
+    {%- render 'breadcrumb', trail_1_title: '', trail_1_url: '', trail_2_title: '', trail_2_url: '', current: bc_current -%}
+    <h1 id="ph-title">{{ 'blko.acct.register.title' | t }}</h1>
+    <p>{{ 'blko.acct.register.lead' | t }}</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-auth blko-auth--solo blko-ps-wide">
+      <div class="blko-card">
+        <h2>{{ 'blko.acct.register.heading' | t }}</h2>
+        {%- form 'create_customer', id: 'acct-register-form', novalidate: 'novalidate' -%}
+          {%- render 'acct-errors', form: form -%}
+          <div class="blko-field">
+            <label for="reg-first">{{ 'blko.acct.field.first_name' | t }}</label>
+            <input class="blko-input" id="reg-first" name="customer[first_name]" type="text" autocomplete="given-name" value="{{ form.first_name }}" required>
+          </div>
+          <div class="blko-field">
+            <label for="reg-last">{{ 'blko.acct.field.last_name' | t }}</label>
+            <input class="blko-input" id="reg-last" name="customer[last_name]" type="text" autocomplete="family-name" value="{{ form.last_name }}" required>
+          </div>
+          <div class="blko-field">
+            <label for="reg-email">{{ 'blko.acct.field.email' | t }}</label>
+            <input class="blko-input" id="reg-email" name="customer[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email }}" required>
+          </div>
+          <div class="blko-field">
+            <label for="reg-password">{{ 'blko.acct.field.password' | t }}</label>
+            <input class="blko-input" id="reg-password" name="customer[password]" type="password" autocomplete="new-password" required aria-describedby="reg-password-hint">
+            <p class="blko-field__hint" id="reg-password-hint">{{ 'blko.acct.field.password_hint' | t }}</p>
+          </div>
+          <div class="blko-field blko-field--check">
+            <input id="reg-news" name="customer[accepts_marketing]" type="checkbox" value="true">
+            <label for="reg-news">{{ 'blko.acct.register.news' | t }}</label>
+          </div>
+          <button class="blko-btn blko-btn--block" type="submit" data-track="cta-register-submit">{{ 'blko.acct.register.submit' | t }}</button>
+        {%- endform -%}
+        <p class="blko-auth__links"><span>{{ 'blko.acct.register.have' | t }}</span><a class="blko-link" href="{{ routes.account_login_url }}">{{ 'blko.acct.register.login' | t }}</a></p>
+      </div>
+    </div>
+    {%- render 'acct-proof' -%}
+  </div>
+</section>

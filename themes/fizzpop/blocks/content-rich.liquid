@@ -1,0 +1,76 @@
+{% doc %}
+  Rich copy inside a content section.
+  @param {string} [html] - copy (html allowed)
+  @param {string} [kind] - prose, card, lead or note
+  @param {boolean} [use_page] - print page.content (admin body) instead of html when it is not empty
+  @param {boolean} [narrow]
+  @param {string} [button_label]
+  @param {string} [button_to]
+{% enddoc %}
+{%- liquid
+  assign kind = kind | default: 'prose'
+-%}
+{%- capture body %}{% if use_page and page.content != blank %}{{ page.content }}{% else %}{% render 'content-copy', text: html %}{% endif %}{% endcapture -%}
+{%- if kind == 'card' -%}
+<div class="blko-narrow blko-card" {{ block.shopify_attributes }}>{{ body }}</div>
+{%- elsif kind == 'lead' -%}
+<div class="blko-narrow" {{ block.shopify_attributes }}><p class="blko-lead">{{ body }}</p></div>
+{%- elsif kind == 'note' -%}
+<p class="blko-fine blko-note" {{ block.shopify_attributes }}>{{ body }}</p>
+{%- else -%}
+<div class="blko-prose{% if narrow %} blko-narrow{% endif %}" {{ block.shopify_attributes }}>{{ body }}</div>
+{%- endif -%}
+{%- if button_label != blank -%}<div class="blko-cta-row"><a class="blko-btn" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a></div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_rich.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "t:blko_schema.content.content_rich.kind.label",
+      "options": [
+        {
+          "value": "prose",
+          "label": "t:blko_schema.content.content_rich.kind.options.prose"
+        },
+        {
+          "value": "card",
+          "label": "t:blko_schema.content.content_rich.kind.options.card"
+        },
+        {
+          "value": "lead",
+          "label": "t:blko_schema.content.content_rich.kind.options.lead"
+        },
+        {
+          "value": "note",
+          "label": "t:blko_schema.content.content_rich.kind.options.note"
+        }
+      ],
+      "default": "prose"
+    },
+    {
+      "type": "textarea",
+      "id": "html",
+      "label": "t:blko_schema.content.content_rich.html.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:blko_schema.content.content_rich.narrow.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_rich.button_label.label"
+    },
+    {
+      "type": "text",
+      "id": "button_to",
+      "label": "t:blko_schema.content.content_rich.button_to.label"
+    }
+  ]
+}
+{% endschema %}

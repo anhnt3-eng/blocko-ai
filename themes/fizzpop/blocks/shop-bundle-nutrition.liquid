@@ -1,0 +1,72 @@
+{% doc %}
+  Nutrition by flavor for a bundle: one tab per product in custom.line_products, table from each product's custom.nutrition JSON. Hidden when no product has nutrition data.
+{% enddoc %}
+{%- liquid
+  assign d_heading = 'blko.shop.bundle.nutrition_heading' | t
+  assign d_text = 'blko.shop.bundle.nutrition_text' | t
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+  assign items = product.metafields.custom.line_products.value
+  assign nut_n = 0
+  for it in items
+    if it.metafields.custom.nutrition.value != blank
+      assign nut_n = nut_n | plus: 1
+    endif
+  endfor
+-%}
+{%- if nut_n > 0 -%}
+<section class="blko-section" aria-labelledby="nut-title" id="nutrition">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="nut-title">{{ heading | escape }}</h2>{% if text != blank %}<p>{{ text | escape }}</p>{% endif %}</div>
+    <div class="blko-bp__nut" data-blko-tabs>
+      <div class="blko-tabs__list" role="tablist" aria-label="{{ heading | escape }}">
+        {%- assign shown = 0 -%}
+        {%- for it in items -%}{%- if it.metafields.custom.nutrition.value != blank -%}
+          <button class="blko-tabs__btn" role="tab" id="bp-tab-{{ forloop.index0 }}" aria-controls="bp-panel-{{ forloop.index0 }}" aria-selected="{% if shown == 0 %}true{% else %}false{% endif %}"{% if shown > 0 %} tabindex="-1"{% endif %} type="button">{{ it.title | escape }}</button>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}{%- endfor -%}
+      </div>
+      {%- assign shown = 0 -%}
+      {%- for it in items -%}
+        {%- assign nut = it.metafields.custom.nutrition.value -%}
+        {%- if nut != blank -%}
+        <div class="blko-tabs__panel" role="tabpanel" id="bp-panel-{{ forloop.index0 }}" aria-labelledby="bp-tab-{{ forloop.index0 }}"{% if shown > 0 %} hidden{% endif %}>
+          <div class="blko-table-wrap" role="region" aria-label="{{ it.title | escape }}" tabindex="0"><table class="blko-table">
+            {%- if nut.serving != blank -%}<caption>{{ 'blko.shop.story.serving' | t: serving: nut.serving }}</caption>{%- endif -%}
+            <thead><tr><th scope="col">{{ 'blko.shop.story.nut_col_label' | t }}</th><th scope="col">{{ 'blko.shop.story.nut_col_value' | t }}</th></tr></thead>
+            <tbody>
+              {%- if nut.calories != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_calories' | t }}</th><td>{{ nut.calories | escape }}</td></tr>{%- endif -%}
+              {%- if nut.total_fat_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_fat' | t }}</th><td>{{ nut.total_fat_g | escape }}g</td></tr>{%- endif -%}
+              {%- if nut.sodium_mg != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_sodium' | t }}</th><td>{{ nut.sodium_mg | escape }}mg</td></tr>{%- endif -%}
+              {%- if nut.total_carb_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_carb' | t }}</th><td>{{ nut.total_carb_g | escape }}g</td></tr>{%- endif -%}
+              {%- if nut.fiber_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_fiber' | t }}</th><td>{{ nut.fiber_g | escape }}g</td></tr>{%- endif -%}
+              {%- if nut.total_sugars_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_sugars' | t }}</th><td>{{ nut.total_sugars_g | escape }}g</td></tr>{%- endif -%}
+              {%- if nut.added_sugars_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_added' | t }}</th><td>{{ nut.added_sugars_g | escape }}g</td></tr>{%- endif -%}
+              {%- if nut.protein_g != blank -%}<tr><th scope="row">{{ 'blko.shop.story.nut_protein' | t }}</th><td>{{ nut.protein_g | escape }}g</td></tr>{%- endif -%}
+            </tbody>
+          </table></div>
+        </div>
+        {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_bundle_nutrition.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_bundle_nutrition.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_bundle_nutrition.text.label"
+    }
+  ]
+}
+{% endschema %}

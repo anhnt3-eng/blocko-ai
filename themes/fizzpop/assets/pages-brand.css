@@ -1,0 +1,28 @@
+/* fizzpop brand/content pages (about, why-us, ingredients, education, quality, sustainability, press, careers, guarantee, accessibility, reviews, blog, article, faq, contact) */
+.blko-banner .blko-breadcrumb ol,.blko-head-compact .blko-breadcrumb ol{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin:0;padding:0}
+.blko-banner .blko-breadcrumb li+li::before,.blko-head-compact .blko-breadcrumb li+li::before{content:"/";margin-right:var(--space-2)}
+.blko-lead--cta{margin-bottom:var(--space-5)}
+.blko-note{margin-top:var(--space-3)}
+.blko-stats-note{margin-top:var(--space-4)}
+.blko-table-wrap{overflow-x:auto}
+.blko-chips--start{justify-content:flex-start}
+.blko-feature__title{font-size:var(--text-2xl)}
+.blko-article__cta{margin-top:var(--space-6)}
+.blko-blog-pager{margin-top:var(--space-6);text-align:center}
+.blko-post .blko-meta span{font-weight:700;color:var(--color-text)}
+.blko-anchor-nav .blko-pill[aria-current="true"]{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+/* faq */
+.blko-faq-group{margin-bottom:var(--space-7)}
+.blko-faq-group__title{margin-bottom:var(--space-4)}
+.blko-faq-search{max-width:640px;margin:0 auto var(--space-5)}
+.blko-faq-search .blko-input{min-height:var(--control-h,52px)}
+.blko-faq-search .blko-meta{margin-top:var(--space-2)}
+/* contact form: 52px controls, errors text-only under the field */
+.blko-contact .blko-input,.blko-contact .blko-select,.blko-contact .blko-btn,
+#r-flavor,#r-rating,#r-title,#r-name,#r-email,#write .blko-btn{min-height:var(--control-h,52px)}
+.blko-contact .blko-field__err,#write .blko-field__err{margin-top:var(--space-1)}
+.blko-contact .blko-textarea{min-height:calc(var(--control-h,52px) * 2.5)}
+.blko-contact .blko-field+.blko-field,#write .blko-field+.blko-field{margin-top:var(--space-4)}
+.blko-contact form .blko-btn{margin-top:var(--space-5)}
+.blko-contact .blko-alert{margin-top:var(--space-3)}
+.blko-contact .blko-stack{display:grid;gap:var(--space-4)}

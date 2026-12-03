@@ -1,0 +1,38 @@
+{% doc %}
+  Big statement section.
+  @param {string} [eyebrow]
+  @param {string} [heading] - html allowed (em)
+  @param {string} [text]
+  @param {string} [uid]
+{% enddoc %}
+{%- assign uid = uid | default: 'manifesto' -%}
+<section class="blko-section blko-manifesto" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    {%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}
+    <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading %}</h2>
+    {%- if text != blank %}<p class="blko-manifesto__sub">{% render 'content-copy', text: text, esc: true %}</p>{% endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_manifesto.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_manifesto.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_manifesto.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_manifesto.text.label"
+    }
+  ]
+}
+{% endschema %}

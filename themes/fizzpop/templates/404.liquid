@@ -1,0 +1,21 @@
+{% assign page_css = 'extra-system.css,pages-shop.css' %}
+{% assign nf_title = 'blko.content.not_found.heading' | t %}
+{% assign seo_title = nf_title %}
+{% assign nf_lead = 'blko.content.not_found.lead' | t %}
+{% block 'content-hero', style: 'compact', title: nf_title, lead: nf_lead, crumb_title: '404' %}{% endblock %}
+
+<section class="blko-section" aria-label="{{ 'blko.content.not_found.find_way' | t }}">
+  <div class="blko-container blko-ps-404">
+    <p class="blko-big404" aria-hidden="true">404</p>
+    <form class="blko-ps-q" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="blko-sr" for="nf-q">{{ 'blko.content.not_found.search_label' | t }}</label>
+      <input class="blko-input" id="nf-q" name="q" type="search" autocomplete="off" placeholder="{{ 'blko.content.not_found.search_label' | t }}">
+      <button class="blko-btn" type="submit" data-track="cta-404-search">{{ 'blko.content.not_found.search' | t }}</button>
+    </form>
+    <a class="blko-btn blko-btn--ghost" href="{{ routes.root_url }}" data-track="cta-404-home">{{ 'blko.content.not_found.home' | t }}</a>
+  </div>
+</section>
+
+{% assign nf_pop = 'blko.content.not_found.popular' | t %}
+{% assign nf_pop_text = 'blko.content.not_found.popular_text' | t %}
+{% block 'content-products', uid: 'pop-title', tone: 'tint', heading: nf_pop, text: nf_pop_text, cols: 4, count: 4 %}{% endblock %}

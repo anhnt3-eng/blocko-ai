@@ -1,0 +1,25 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Meet the plant fibers, botanicals, fruit juice and stevia inside every {{ shop.name }} can: 6-9g of fiber and 2-5g of sugar per 12 fl oz.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: "What's inside your can", lead: 'Short list, plant-based, easy to say out loud. Here is the cast of characters.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-ingredients' %}{% endblock %}
+
+{% block 'content-cards', cols: '3', uid: 'fibers', heading: 'Prebiotic fiber squad', text: 'Plant fibers plus a few botanicals. Each one plays a part.' %}
+  {% block 'content-cards--card', tone: 'lime', title: 'Acacia fiber', text: 'A soluble, easy-to-mix fiber from the dried sap of the acacia tree. Found in our 6g line.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: 'Cassava root fiber', text: 'Resistant dextrins from cassava root. They skip digestion and head to the large intestine, where gut bacteria snack on them.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'peach', title: 'Chicory root inulin', text: 'A soluble fiber found naturally in chicory root, onion and barley. It powers the 9g line.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'orange', title: 'Jerusalem artichoke inulin', text: 'Same inulin family as chicory, from a knobby root veggie. Also in the 9g line.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'apple', title: 'Guar fiber', text: 'A soluble fiber from the guar bean, used in our shelf-stable 6g line.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: 'Botanical blend', text: 'Marshmallow root, calendula flower, kudzu root and nopal cactus extracts, rounding out the blend.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'sugar', asset: 'alt-strawberry-vanilla', alt: 'Strawberry Vanilla can with strawberries and cream', wide: true, w: 800, h: 400, eyebrow: 'Sugar note', heading: 'Sweet without the crash.', chips: 'Vegan,Non-GMO,Gluten free,Low glycemic load*', fine: '*One can of the 6g line has a low glycemic load, measured in healthy people.', text: '<p>Traditional soda packs 40g of sugar or more. We use real fruit juice, cassava root syrup and stevia leaf extract to land at 2g to 5g per 12 fl oz can.</p>' %}{% endblock %}
+
+{% block 'content-section', uid: 'see', heading: 'Read a real label', text: 'Classic Grape, as an example.' %}
+  {% block 'content-rich', kind: 'card', html: '<p><strong>9g line:</strong> carbonated water, prebiotic blend (cassava root fiber, chicory root inulin, Jerusalem artichoke inulin and botanical extracts), Concord grape juice concentrate, cassava root syrup, apple juice concentrate, tartaric acid from grapes, quince and lime juice concentrates, stevia leaf extract, Himalayan pink salt, natural flavors.</p><p><strong>6g line:</strong> the same, with acacia and guar fiber swapped in for the inulins.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cta', uid: 'ing-cta', heading: 'Now the fun part.', text: 'Every flavor page lists its full label and nutrition facts.', button_label: 'Browse flavors', button_to: 'shop' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

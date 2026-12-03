@@ -1,0 +1,107 @@
+{% doc %}
+  Mix and match builder (Blocko block "bundle-mix"). Pack sizes = the variants of the product (a number in the variant title or option, for example 6, 12, 24). Flavors = products of the chosen collection. The pick goes to the cart as ONE line of the size variant, with each flavor count as a line item property. /apps/blocko/bundles (AOV mix and match offer) adds a discount code when one matches this product.
+{% enddoc %}
+{%- liquid
+  assign d_title = 'blko.shop.mix.title' | t
+  assign d_lead = 'blko.shop.mix.lead' | t
+  assign title = title | default: d_title
+  assign lead = lead | default: d_lead
+  assign fl_h = flavors_collection.handle | default: flavors_collection | default: 'drinks'
+  assign fl_coll = collections[fl_h]
+  assign fl_max = max_flavors | default: 48
+  assign coll_ids = product.collections | map: 'id' | join: ','
+  assign thr = settings.free_shipping_threshold | default: 70
+  assign thr_money = thr | times: 100 | money_without_trailing_zeros
+-%}
+{%- render 'json-ld-product', product: product -%}
+<section class="blko-section blko-mm-head" aria-labelledby="mm-title">
+  <div class="blko-container">
+    {%- render 'breadcrumb', trail_1_title: '', current: product.title -%}
+    <h1 id="mm-title">{{ title | escape }}</h1>
+    {%- if lead != blank -%}<p class="blko-banner__lead">{{ lead | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" aria-labelledby="mm-pick-title" id="app-bundle-mix" data-blko-app="bundle-mix" data-shop-mix data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}" data-threshold="{{ thr | times: 100 }}">
+  <i hidden data-blko-block="bundle-mix"></i>
+  <div class="blko-container">
+    <h2 id="mm-pick-title" class="blko-sr">{{ 'blko.shop.mix.choose' | t }}</h2>
+    <fieldset class="blko-mm-sizes" data-mm-sizes>
+      <legend>{{ 'blko.shop.mix.pack_size' | t }}</legend>
+      {%- for v in product.variants -%}
+        <label class="blko-mm-size"><input type="radio" name="mm-size" value="{{ v.id }}" data-title="{{ v.title | escape }}" data-price="{{ v.price }}"{% if v.available == false %} disabled{% endif %}{% if v.id == product.selected_or_first_available_variant.id %} checked{% endif %}><span><strong>{{ v.title | escape }}</strong><small>{{ v.price | money }}</small></span></label>
+      {%- endfor -%}
+    </fieldset>
+    <p class="blko-cta-note blko-mm-tiernote">{{ 'blko.shop.mix.tier_note' | t }}</p>
+    <div class="blko-bb" data-mm>
+      <div>
+        <div class="blko-bb__grid" data-mm-grid>
+          {%- for p in fl_coll.products limit: fl_max -%}
+            {%- if p.available and p.id != product.id -%}
+            {%- assign p_fiber = p.metafields.custom.fiber_g.value | default: p.metafields.custom.fiber_g -%}
+            {%- assign p_sugar = p.metafields.custom.sugar_g.value | default: p.metafields.custom.sugar_g -%}
+            <article class="blko-bb__card" data-mm-card data-qty="0" data-handle="{{ p.handle }}" data-title="{{ p.title | escape }}" data-flavor="{{ p.metafields.custom.flavor.value | default: p.metafields.custom.flavor | handleize }}">
+              <div class="blko-bb__pic">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 18vw, 45vw' %}</div>
+              <div class="blko-bb__body"><h3>{{ p.title | escape }}</h3>
+                {%- if p_fiber != blank or p_sugar != blank -%}<small>{% if p_fiber != blank %}{{ 'blko.product.fiber_g' | t: n: p_fiber }}{% endif %}{% if p_fiber != blank and p_sugar != blank %} &middot; {% endif %}{% if p_sugar != blank %}{{ 'blko.shop.mix.sugar_g' | t: n: p_sugar }}{% endif %}</small>{%- endif -%}
+                <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="{{ 'blko.shop.mix.remove_one' | t: title: p.title }}" disabled>&minus;</button><output aria-live="polite" aria-label="{{ 'blko.shop.mix.cans_of' | t: title: p.title }}">0</output><button type="button" data-step="1" aria-label="{{ 'blko.shop.mix.add_one' | t: title: p.title }}">+</button></div>
+              </div>
+            </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <aside class="blko-bb__rail" aria-label="{{ 'blko.shop.mix.your_pack' | t }}">
+        <p class="blko-eyebrow">{{ 'blko.shop.mix.your_pack' | t }}</p>
+        <p class="blko-bb__count" data-mm-count aria-live="polite"></p>
+        <progress value="0" max="12" aria-label="{{ 'blko.shop.mix.progress' | t }}" data-mm-bar>0</progress>
+        <p class="blko-ec-note" data-mm-msg role="status" aria-live="polite"></p>
+        <ul class="blko-bb__list" data-mm-list aria-label="{{ 'blko.shop.mix.chosen' | t }}"></ul>
+        <div class="blko-mm-sum">
+          <p class="blko-bb__price" data-mm-price></p>
+          <p class="blko-bp__save" data-mm-save hidden></p>
+        </div>
+        <div class="blko-cta-row">
+          <button class="blko-btn" type="button" data-mm-add data-track="cta-mix-add" disabled>{{ 'blko.shop.mix.add_pack' | t }}</button>
+        </div>
+        <div class="blko-bb__tools">
+          <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-mm-surprise data-track="cta-mix-surprise">{{ 'blko.shop.mix.surprise' | t }}</button>
+          <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-mm-clear data-track="cta-mix-clear">{{ 'blko.shop.mix.clear' | t }}</button>
+        </div>
+        <p class="blko-ec-note blko-mm-ship">{{ 'blko.shop.mix.ship_note' | t: threshold: thr_money }}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_mixmatch.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.shop.shop_mixmatch.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "t:blko_schema.shop.shop_mixmatch.lead.label"
+    },
+    {
+      "type": "collection",
+      "id": "flavors_collection",
+      "label": "t:blko_schema.shop.shop_mixmatch.flavors_collection.label",
+      "info": "t:blko_schema.shop.shop_mixmatch.flavors_collection.info"
+    },
+    {
+      "type": "range",
+      "id": "max_flavors",
+      "label": "t:blko_schema.shop.shop_mixmatch.max_flavors.label",
+      "min": 6,
+      "max": 60,
+      "step": 2,
+      "default": 48
+    }
+  ]
+}
+{% endschema %}

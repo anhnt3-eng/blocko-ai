@@ -1,0 +1,26 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Learn how {{ shop.name }} works and hires: remote-first, flexible and mission-driven. No open roles right now, but we always like hearing from great people.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Work with [shop]', lead: 'Small, friendly, remote-first and slightly obsessed with fiber.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-careers' %}{% endblock %}
+
+{% block 'content-cards', cols: '4', uid: 'cult', heading: 'How we work' %}
+  {% block 'content-cards--card', tone: 'grape', title: 'Remote-first', text: 'Work from wherever you do your best thinking. Fewer commutes, fewer emissions.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'lime', title: 'Flexible by default', text: 'Life happens. We plan around it, not the other way around.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: 'Room to grow', text: 'Learn new skills, take on stretch projects and move around the company.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: 'Mission you can taste', text: 'Add fiber, remove sugar, make people smile. Easy to explain at dinner.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'culture', asset: 'careers-team', alt: 'Three smiling teammates in [shop] shirts posing together', wide: true, w: 1800, h: 1200, eyebrow: 'The vibe', heading: 'Team photo energy, minus the stiff poses.', text: '<p>We hire kind people who sweat the details, share credit and still laugh at the can puns. Opinions are welcome. Egos are not.</p>' %}{% endblock %}
+
+{% block 'content-timeline', uid: 'hire', heading: 'How we hire', text: 'Same four steps every time, so nobody guesses.', narrow: true %}
+  {% block 'content-timeline--item', title: 'You say hello', text: 'Send a short note about what you do best and why [shop].' %}{% endblock %}
+  {% block 'content-timeline--item', title: 'We chat', text: 'A relaxed call to see if the fit feels right on both sides.' %}{% endblock %}
+  {% block 'content-timeline--item', title: 'Show your thinking', text: 'A small project close to the real work, so you see what we do.' %}{% endblock %}
+  {% block 'content-timeline--item', title: 'Meet the team', text: 'A couple of conversations with future teammates, then a decision.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-empty', uid: 'roles', tone: 'tint', heading: 'Open roles', empty_title: 'No open roles right now', empty_text: 'We are not hiring at the moment, but we love hearing from great people. Send us a note and we will keep it on file.', button_label: 'Send us a note', button_to: 'contact' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

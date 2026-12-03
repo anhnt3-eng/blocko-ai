@@ -1,0 +1,77 @@
+{% doc %}
+  One point in Home "Why us". Icon is a small built-in set.
+  @param {number} [item_index]
+{% enddoc %}
+{%- liquid
+  assign idx = item_index | default: 1
+  assign icon = icon | default: 'leaf'
+  case idx
+    when 2
+      assign d_title = 'blko.shop.why.item_title_2' | t
+      assign d_text = 'blko.shop.why.item_text_2' | t
+    when 3
+      assign d_title = 'blko.shop.why.item_title_3' | t
+      assign d_text = 'blko.shop.why.item_text_3' | t
+    when 4
+      assign d_title = 'blko.shop.why.item_title_4' | t
+      assign d_text = 'blko.shop.why.item_text_4' | t
+    else
+      assign d_title = 'blko.shop.why.item_title_1' | t
+      assign d_text = 'blko.shop.why.item_text_1' | t
+  endcase
+  assign title = title | default: d_title
+  assign text = text | default: d_text
+-%}
+<li {{ block.shopify_attributes }}>
+  <span class="blko-why__ico" aria-hidden="true">
+    {%- case icon -%}
+      {%- when 'sugar' -%}<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/></svg>
+      {%- when 'plant' -%}<svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/><path d="M12 13v8M9 21h6"/></svg>
+      {%- when 'flavors' -%}<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg>
+      {%- else -%}<svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-6.5-7-10.5A7 7 0 0 1 12 3a7 7 0 0 1 7 7.5c0 4-3 7.5-7 10.5z"/><path d="M12 8v8M9 12h6"/></svg>
+    {%- endcase -%}
+  </span>
+  <h3>{{ title | escape }}</h3>
+  <p>{{ text | escape }}</p>
+</li>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_why__item.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:blko_schema.shop.shop_why__item.icon.label",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "t:blko_schema.shop.shop_why__item.icon.option_leaf"
+        },
+        {
+          "value": "sugar",
+          "label": "t:blko_schema.shop.shop_why__item.icon.option_sugar"
+        },
+        {
+          "value": "plant",
+          "label": "t:blko_schema.shop.shop_why__item.icon.option_plant"
+        },
+        {
+          "value": "flavors",
+          "label": "t:blko_schema.shop.shop_why__item.icon.option_flavors"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.shop.shop_why__item.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_why__item.text.label"
+    }
+  ]
+}
+{% endschema %}

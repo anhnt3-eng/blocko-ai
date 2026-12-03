@@ -1,0 +1,210 @@
+{% doc %}
+  Collection page: heading, collection nav, storefront filters (collection.filters), sort, density, paginated grid with rel prev/next, promo card. Filtering is server side: the form is a plain GET, shop-collection.js only auto-submits it.
+{% enddoc %}
+{%- capture pg_subscription -%}{% render 'content-url', to: 'subscription' %}{%- endcapture -%}
+{%- liquid
+  assign d_nav = 'all,shop-9g-fiber,shop-6g-fiber,olipop-minis,variety-packs,shop-limited-edition'
+  assign nav_handles = nav_collections | default: d_nav
+  assign nav_list = nav_handles | split: ','
+  assign pg_size = page_size | default: 24
+  assign promo_on = show_promo | default: true, allow_false: true
+  assign d_promo_eyebrow = 'blko.shop.collection.promo_eyebrow' | t
+  assign pct = settings.subscription_percent | default: 15
+  assign d_promo_heading = 'blko.shop.collection.promo_heading' | t: percent: pct
+  assign d_promo_text = 'blko.shop.collection.promo_text' | t
+  assign d_promo_button = 'blko.shop.collection.promo_button' | t
+  assign promo_eyebrow = promo_eyebrow | default: d_promo_eyebrow
+  assign promo_heading = promo_heading | default: d_promo_heading
+  assign promo_text = promo_text | default: d_promo_text
+  assign promo_button = promo_button | default: d_promo_button
+  assign promo_url = promo_url | default: pg_subscription
+  assign ch_alt = collection.image.alt | default: collection.title
+  assign sort_now = collection.sort_by | default: collection.default_sort_by
+-%}
+<section class="blko-chead" aria-labelledby="coll-title">
+  <div class="blko-container">
+    {%- render 'breadcrumb', trail_1_title: '', current: collection.title -%}
+    <div class="blko-chead__row">
+      <div>
+        <h1 id="coll-title">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}<div class="blko-chead__desc">{{ collection.description }}</div>{%- endif -%}
+      </div>
+      {%- if collection.image != blank -%}{% render 'image', image: collection.image, alt: ch_alt, class: 'blko-chead__img', width: 625, widths: '320, 625', sizes: '(min-width: 900px) 320px, 40vw', priority: true %}{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- paginate collection.products by pg_size -%}
+<section class="blko-section blko-section--collection" data-blko-collection aria-label="{{ 'blko.shop.collection.products' | t }}">
+  <div class="blko-container blko-clayout">
+    <aside class="blko-filters" id="filters" aria-label="{{ 'blko.shop.collection.filters_label' | t }}">
+      <form id="shop-filter-form" action="{{ collection.url }}" method="get" style="display:contents" data-shop-filter-form>
+        <div class="blko-filters__head">
+          <h2>{{ 'blko.shop.collection.filter_sort' | t }}</h2>
+          <button class="blko-iconbtn" type="button" data-blko-close aria-label="{{ 'blko.shop.collection.close_filters' | t }}">{% render 'icon', name: 'close' %}</button>
+        </div>
+        <div class="blko-filters__body">
+          <nav class="blko-cnav" aria-label="{{ 'blko.shop.collection.collections' | t }}"><ul>
+            {%- for h in nav_list -%}{%- assign h_clean = h | strip -%}{%- assign nc = collections[h_clean] -%}{%- if nc != blank -%}
+              <li><a href="{{ nc.url }}" data-cnav="{{ nc.handle }}"{% if nc.handle == collection.handle %} aria-current="page"{% endif %}>{{ nc.title | escape }}<span class="blko-cnav__n">{{ nc.products_count }}</span></a></li>
+            {%- endif -%}{%- endfor -%}
+          </ul></nav>
+          <div class="blko-filters__sort">
+            <label for="sort-m">{{ 'blko.shop.collection.sort_by' | t }}</label>
+            <select class="blko-select" id="sort-m" data-shop-sort-m>
+              {%- for opt in collection.sort_options -%}<option value="{{ opt.value }}"{% if opt.value == sort_now %} selected{% endif %}>{{ opt.name | escape }}</option>{%- endfor -%}
+            </select>
+          </div>
+          <div class="blko-facets">
+            {%- for filter in collection.filters -%}
+              <details class="blko-fgroup"{% if filter.active_values.size > 0 or forloop.index <= 3 %} open{% endif %}>
+                <summary>{{ filter.label | escape }}</summary>
+                {%- case filter.type -%}
+                  {%- when 'price_range' -%}
+                    <ul>
+                      <li><label class="blko-fopt"><span>{{ 'blko.shop.collection.price_from' | t }}</span><input class="blko-input" type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" step="1" value="{% if filter.min_value.value != blank %}{{ filter.min_value.value | divided_by: 100.0 | round }}{% endif %}" placeholder="0" inputmode="numeric"></label></li>
+                      <li><label class="blko-fopt"><span>{{ 'blko.shop.collection.price_to' | t }}</span><input class="blko-input" type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" step="1" value="{% if filter.max_value.value != blank %}{{ filter.max_value.value | divided_by: 100.0 | round }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100.0 | round }}" inputmode="numeric"></label></li>
+                    </ul>
+                  {%- else -%}
+                    <ul>
+                      {%- for value in filter.values -%}
+                        <li><label class="blko-fopt{% if value.count == 0 and value.active == false %} is-empty{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}><span>{{ value.label | escape }}</span><em>{{ value.count }}</em></label></li>
+                      {%- endfor -%}
+                    </ul>
+                {%- endcase -%}
+              </details>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="blko-filters__foot">
+          <button class="blko-btn blko-btn--block" type="submit" data-blko-close>{{ 'blko.shop.collection.apply' | t: n: collection.products_count }}</button>
+          <a class="blko-linkbtn" href="{{ collection.url }}{% if sort_now != collection.default_sort_by %}?sort_by={{ sort_now }}{% endif %}" data-shop-clear>{{ 'blko.shop.collection.clear_all' | t }}</a>
+        </div>
+      </form>
+    </aside>
+
+    <div class="blko-cmain">
+      <nav class="blko-ctabs" aria-label="{{ 'blko.shop.collection.collections' | t }}"><ul>
+        {%- for h in nav_list -%}{%- assign h_clean = h | strip -%}{%- assign nc = collections[h_clean] -%}{%- if nc != blank -%}
+          <li><a href="{{ nc.url }}" data-cnav="{{ nc.handle }}"{% if nc.handle == collection.handle %} aria-current="page"{% endif %}>{{ nc.title | escape }}<span class="blko-cnav__n">{{ nc.products_count }}</span></a></li>
+        {%- endif -%}{%- endfor -%}
+      </ul></nav>
+      <div class="blko-ctool">
+        <p class="blko-ctool__count" aria-live="polite">{{ 'blko.shop.collection.count' | t: count: paginate.items }}</p>
+        <button class="blko-btn blko-btn--ghost blko-btn--sm blko-ctool__filter" type="button" data-blko-open="filters" aria-controls="filters" data-track="cta-collection-filters">{{ 'blko.shop.collection.filter_sort' | t }}</button>
+        <div class="blko-ctool__sort">
+          <label for="sort">{{ 'blko.shop.collection.sort_by' | t }}</label>
+          <select class="blko-select" id="sort" name="sort_by" form="shop-filter-form" data-shop-sort>
+            {%- for opt in collection.sort_options -%}<option value="{{ opt.value }}"{% if opt.value == sort_now %} selected{% endif %}>{{ opt.name | escape }}</option>{%- endfor -%}
+          </select>
+        </div>
+        <div class="blko-ctool__dens" role="group" aria-label="{{ 'blko.shop.collection.density' | t }}">
+          <button type="button" data-cols="3" aria-pressed="true" aria-label="{{ 'blko.shop.collection.cols_3' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z"/></svg></button>
+          <button type="button" data-cols="4" aria-pressed="false" aria-label="{{ 'blko.shop.collection.cols_4' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3v14H3zM8 5h3v14H8zM13 5h3v14h-3zM18 5h3v14h-3z"/></svg></button>
+        </div>
+      </div>
+      {%- assign active_count = 0 -%}
+      {%- for filter in collection.filters -%}{%- assign active_count = active_count | plus: filter.active_values.size -%}{%- endfor -%}
+      {%- if active_count > 0 -%}
+        <div class="blko-fchips">
+          {%- for filter in collection.filters -%}{%- for av in filter.active_values -%}
+            <a class="blko-fchip" href="{{ av.url_to_remove }}" aria-label="{{ 'blko.shop.collection.remove_filter' | t: label: av.label }}"><span>{{ av.label | escape }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+          {%- endfor -%}{%- endfor -%}
+          <a class="blko-linkbtn" href="{{ collection.url }}">{{ 'blko.shop.collection.clear_all' | t }}</a>
+        </div>
+      {%- endif -%}
+      <h2 class="blko-sr" id="grid-title">{{ 'blko.shop.collection.products' | t }}</h2>
+      {%- if collection.products.size > 0 -%}
+        <div class="blko-cgrid" data-cols="3" data-shop-grid aria-labelledby="grid-title">
+          {%- for p in collection.products -%}
+            {%- if forloop.index == 7 and promo_on and paginate.current_page == 1 -%}
+              <article class="blko-pcard blko-promo">
+                <p class="blko-eyebrow">{{ promo_eyebrow | escape }}</p>
+                <h3>{{ promo_heading | escape }}</h3>
+                <p>{{ promo_text | escape }}</p>
+                <a class="blko-btn blko-btn--light" href="{{ promo_url }}" data-track="cta-collection-promo-subscribe">{{ promo_button | escape }}</a>
+              </article>
+            {%- endif -%}
+            {% render 'product-card', product: p, heading: 'h3', priority: forloop.first %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="blko-note-box">
+          <h2>{{ 'blko.shop.collection.none_title' | t }}</h2>
+          <p>{{ 'blko.shop.collection.none_text' | t }}</p>
+          <p><a class="blko-btn" href="{{ collection.url }}" data-track="cta-collection-reset">{{ 'blko.shop.collection.clear_all' | t }}</a></p>
+        </div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        {%- assign show_from = paginate.current_offset | plus: 1 -%}
+        {%- assign show_to = paginate.current_offset | plus: collection.products.size -%}
+        <nav class="blko-section__foot blko-cmore" aria-label="{{ 'blko.shop.collection.pagination' | t }}">
+          <p aria-live="polite">{{ 'blko.shop.collection.showing' | t: from: show_from, to: show_to, total: paginate.items }}</p>
+          <p class="blko-cluster">
+            {%- if paginate.previous.is_link -%}<a class="blko-btn blko-btn--ghost" rel="prev" href="{{ paginate.previous.url }}">{{ 'blko.shop.collection.previous' | t }}</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}<a class="blko-btn blko-btn--ghost blko-btn--sm" href="{{ part.url }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}<span class="blko-btn blko-btn--sm" aria-current="page">{{ part.title }}</span>
+              {%- else -%}<span aria-hidden="true">{{ part.title }}</span>{%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next.is_link -%}<a class="blko-btn blko-btn--ghost" rel="next" href="{{ paginate.next.url }}">{{ 'blko.shop.collection.next' | t }}</a>{%- endif -%}
+          </p>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_collection_main.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "t:blko_schema.shop.shop_collection_main.page_size.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "nav_collections",
+      "label": "t:blko_schema.shop.shop_collection_main.nav_collections.label",
+      "info": "t:blko_schema.shop.shop_collection_main.nav_collections.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo",
+      "label": "t:blko_schema.shop.shop_collection_main.show_promo.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_eyebrow",
+      "label": "t:blko_schema.shop.shop_collection_main.promo_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "t:blko_schema.shop.shop_collection_main.promo_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "t:blko_schema.shop.shop_collection_main.promo_text.label"
+    },
+    {
+      "type": "text",
+      "id": "promo_button",
+      "label": "t:blko_schema.shop.shop_collection_main.promo_button.label"
+    },
+    {
+      "type": "url",
+      "id": "promo_url",
+      "label": "t:blko_schema.shop.shop_collection_main.promo_url.label"
+    }
+  ]
+}
+{% endschema %}

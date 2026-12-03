@@ -1,0 +1,63 @@
+{% doc %}
+  Site header. Nav from linklists.main-menu; an item with child links becomes a mega menu (child collections = tiles, other children = text list). Cart icon is a link to the cart page that opens the cart drawer.
+  @param {string} [menu_handle] - link list handle (default main-menu)
+{% enddoc %}
+{%- liquid
+  assign hd_menu = linklists[menu_handle] | default: linklists['main-menu']
+-%}
+<header class="blko-header">
+  <div class="blko-container blko-header__in">
+    <button class="blko-iconbtn blko-burger" type="button" data-blko-open="mobile-menu" aria-label="{{ 'blko.header.open_menu' | t }}" aria-controls="mobile-menu">{% render 'icon', name: 'menu' %}</button>
+    {%- render 'logo' -%}
+    <nav class="blko-nav" aria-label="{{ 'blko.header.main' | t }}">
+      {%- for link in hd_menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="blko-nav__item" data-blko-mega>
+            <a href="{{ link.url }}" aria-haspopup="true"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            <button class="blko-nav__caret" type="button" aria-expanded="false" aria-controls="mega-{{ forloop.index }}" aria-label="{{ 'blko.header.show_menu' | t: title: link.title }}">{% render 'icon', name: 'caret' %}</button>
+            <div class="blko-mega" id="mega-{{ forloop.index }}">
+              <div class="blko-container blko-mega__in">
+                <div class="blko-mega__text">
+                  <p class="blko-mega__title">{{ link.title | escape }}</p>
+                  <ul>
+                    <li><a href="{{ link.url }}">{{ 'blko.header.view_all' | t }}</a></li>
+                    {%- for child in link.links -%}
+                      {%- unless child.type == 'collection_link' -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endunless -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+                <div class="blko-mega__main">
+                  <p class="blko-mega__title">{{ 'blko.header.shop_by_collection' | t }}</p>
+                  <ul class="blko-mega__tiles">
+                    {%- render 'mega-tiles', links: link.links, prefix: 'mega' -%}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="blko-header__actions">
+      <button class="blko-iconbtn" type="button" data-open-search aria-label="{{ 'blko.header.open_search' | t }}" aria-controls="search-drawer">{% render 'icon', name: 'search' %}</button>
+      <a class="blko-iconbtn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'blko.header.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      <a class="blko-iconbtn" href="{% render 'content-url', to: 'wishlist' %}" aria-label="{{ 'blko.header.wishlist' | t }}">{% render 'icon', name: 'heart' %}<span class="blko-count" data-wishlist-count aria-hidden="true" hidden>0</span></a>
+      <a class="blko-iconbtn" href="{{ routes.cart_url }}" data-blko-open="cart-drawer" aria-controls="cart-drawer"><span class="blko-sr">{{ 'blko.header.cart_items' | t }}</span>{% render 'icon', name: 'bag' %}<span class="blko-count" data-blko-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_header.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_handle",
+      "label": "t:blko_schema.blko.blko_header.menu_handle.label",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

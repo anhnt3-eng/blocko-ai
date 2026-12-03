@@ -1,0 +1,20 @@
+{% doc %}
+  Table row. First cell is the row header.
+  @param {string} [cells] - cells separated by |
+  @param {boolean} [us] - highlight the second column
+{% enddoc %}
+{%- assign row_cells = cells | split: '|' -%}
+<tr {{ block.shopify_attributes }}>{%- for cell in row_cells -%}{%- if forloop.first -%}<th scope="row">{% render 'content-copy', text: cell, esc: true %}</th>{%- else -%}<td{% if us and forloop.index == 2 %} class="blko-cmp__us"{% endif %}>{% render 'content-copy', text: cell, esc: true %}</td>{%- endif -%}{%- endfor -%}</tr>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_table__row.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cells",
+      "label": "t:blko_schema.content.content_table__row.cells.label"
+    }
+  ]
+}
+{% endschema %}

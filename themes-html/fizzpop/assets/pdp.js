@@ -175,7 +175,7 @@
   /* ---------- cards (same markup as build.py card()) ---------- */
   function ratingHTML(p) { if (!p.rating) return ''; var n = Number(p.reviews).toLocaleString('en-US'); return '<p class="blko-pcard__rating" data-blko-mock><span class="blko-pcard__stars" style="--r:' + p.rating + '" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">' + p.rating + '</strong><span aria-hidden="true">(' + n + ')</span><span class="blko-sr">Rated ' + p.rating + ' out of 5, ' + n + ' reviews</span></p>'; }
   function cardHTML(p) {
-    var fl = flavorOf(p), href = 'product.html?h=' + encodeURIComponent(p.handle), unit = isPack(p) ? '12 cans' : '12-pack';
+    var fl = flavorOf(p), href = (p.type === 'variety' ? 'product-bundle.html?h=' : 'product.html?h=') + encodeURIComponent(p.handle), unit = isPack(p) ? '12 cans' : '12-pack';
     var fiber = p.fiber_g === null ? '' : ' &middot; ' + p.fiber_g + 'g fiber';
     var w = p.image_size[0], h = p.image_size[1];
     return '<article class="blko-pcard" data-flavor="' + fl + '" data-slug="' + p.slug + '">' + (isPack(p) ? '<span class="blko-badge">Variety</span>' : '') +

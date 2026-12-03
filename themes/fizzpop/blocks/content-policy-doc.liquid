@@ -1,0 +1,72 @@
+{% doc %}
+  Legal / statement page in the policy layout (head band, side nav, table of contents, document). The document is page.content from the Shopify admin; the html setting is only the fallback. Needs policy.css and policy.js.
+  @param {string} [title]
+  @param {string} [lead]
+  @param {string} [html] - fallback document when the page body is empty
+  @param {boolean} [a11y_button] - show "open the accessibility menu"
+{% enddoc %}
+{%- liquid
+  assign title = title | default: page.title
+  assign words = page.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | plus: 1
+-%}
+<section class="blko-pol-head" aria-labelledby="ph-title" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <h1 id="ph-title">{% render 'content-copy', text: title, esc: true %}</h1>
+    {%- if lead != blank %}<p>{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
+    <p class="blko-pol-head__meta"><span>{{ 'blko.content.policy.read_time' | t: minutes: minutes }}</span></p>
+  </div>
+</section>
+<section class="blko-section blko-pol">
+  <div class="blko-container blko-pol__grid">
+    <aside class="blko-pol__side">
+      <nav class="blko-pol__nav" aria-label="{{ 'blko.policy.legal_pages' | t }}">
+        <p class="blko-pol__label">{{ 'blko.policy.legal_and_help' | t }}</p>
+        <ul>{%- for p in shop.policies -%}<li><a href="{{ p.url }}"><span>{{ p.title | escape }}</span></a></li>{%- endfor -%}</ul>
+      </nav>
+      <div class="blko-pol__help">
+        <p><strong>{{ 'blko.policy.questions' | t }}</strong></p>
+        <a class="blko-link" href="{% render 'content-url', to: 'contact' %}" data-track="link-policy-contact">{{ 'blko.policy.contact' | t }} <span aria-hidden="true">&rarr;</span></a>
+        {%- if a11y_button -%}<button class="blko-link" type="button" data-open-a11y data-track="cta-accessibility-menu">{{ 'blko.content.policy.open_menu' | t }} <span aria-hidden="true">&rarr;</span></button>{%- endif -%}
+      </div>
+    </aside>
+    <div class="blko-pol__main">
+      <nav class="blko-pol__toc" aria-label="{{ 'blko.policy.on_this_page' | t }}" data-pol-toc hidden>
+        <p class="blko-pol__label">{{ 'blko.policy.on_this_page' | t }}</p>
+        <ol></ol>
+      </nav>
+      <div class="shopify-policy__container blko-pol__doc">
+        <div class="shopify-policy__body"><div class="rte">{% if page.content != blank %}{{ page.content }}{% else %}{% render 'content-copy', text: html %}{% endif %}</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_policy_doc.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_policy_doc.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "t:blko_schema.content.content_policy_doc.lead.label"
+    },
+    {
+      "type": "textarea",
+      "id": "html",
+      "label": "t:blko_schema.content.content_policy_doc.html.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "a11y_button",
+      "label": "t:blko_schema.content.content_policy_doc.a11y_button.label",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

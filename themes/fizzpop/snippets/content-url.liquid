@@ -1,0 +1,70 @@
+{%- doc -%}
+  Resolves a logical page key (or a raw url) to a store url. Keys follow store-data.json page_template_map; the page handle comes from the theme setting page_<key> (default = the store handle). A page that does not exist falls back to the home url, never a 404. Output is the bare url.
+  @param {string} to - key such as 'contact', 'faq', 'shop', or a url that contains / # : (returned as is)
+{%- enddoc -%}
+{%- liquid
+  assign cu_to = to | default: ''
+  if cu_to contains '/' or cu_to contains '#' or cu_to contains ':'
+    echo cu_to
+  else
+    case cu_to
+      when ''
+        echo routes.root_url
+      when 'home'
+        echo routes.root_url
+      when 'shop'
+        echo routes.all_products_collection_url
+      when 'collections'
+        echo routes.collections_url
+      when 'search'
+        echo routes.search_url
+      when 'cart'
+        echo routes.cart_url
+      when 'account'
+        echo routes.account_url
+      when 'login'
+        echo routes.account_login_url
+      when 'register'
+        echo routes.account_register_url
+      when 'blog'
+        assign cu_blog = blogs.news.url | default: blogs.first.url
+        echo cu_blog | default: routes.root_url
+      when 'privacy'
+        echo shop.privacy_policy.url | default: routes.root_url
+      when 'terms'
+        echo shop.terms_of_service.url | default: routes.root_url
+      when 'refund'
+        echo shop.refund_policy.url | default: routes.root_url
+      when 'shipping'
+        echo shop.shipping_policy.url | default: routes.root_url
+      else
+        assign cu_key = cu_to | replace: '-', '_'
+        assign cu_setting = 'page_' | append: cu_key
+        case cu_to
+          when 'about'
+            assign cu_handle = 'our-story'
+          when 'education'
+            assign cu_handle = 'fiber-education'
+          when 'quality'
+            assign cu_handle = 'product-quality-and-safety'
+          when 'contact'
+            assign cu_handle = 'contact-us'
+          when 'guarantee'
+            assign cu_handle = 'satisfactionguarantee'
+          when 'referral'
+            assign cu_handle = 'affiliate-program'
+          when 'locator'
+            assign cu_handle = 'store-locator'
+          when 'track'
+            assign cu_handle = 'track-your-order'
+          when 'why-us'
+            assign cu_handle = 'why-olipop'
+          else
+            assign cu_handle = cu_to
+        endcase
+        assign cu_handle = settings[cu_setting] | default: cu_handle
+        assign cu_page = pages[cu_handle]
+        echo cu_page.url | default: routes.root_url
+    endcase
+  endif
+-%}

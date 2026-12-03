@@ -1,0 +1,81 @@
+{% assign seo_page_size = 9 %}
+{% assign page_css = 'extra-system.css,pages-brand.css' %}
+{% capture seo_fallback %}{{ 'blko.content.blog.seo_description' | t: shop: shop.name }}{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'CollectionPage', description: seo_description %}
+
+{% assign blog_lead = 'blko.content.blog.lead' | t %}
+{% block 'content-hero', title: blog.title, lead: blog_lead, banner: 'banner-blog', alt: '' %}{% endblock %}
+
+{%- paginate blog.articles by 9 -%}
+  {%- assign featured = blank -%}
+  {%- if current_page == 1 and current_tags.size == 0 and blog.articles.size > 3 -%}
+    {%- assign featured = blog.articles.first -%}
+  {%- endif -%}
+  {%- if featured != blank -%}
+  <section class="blko-section" aria-labelledby="feat-title">
+    <div class="blko-container">
+      <h2 class="blko-sr" id="feat-title">{{ 'blko.content.blog.featured' | t }}</h2>
+      <article class="blko-feature">
+        {%- assign feat_alt = featured.image.alt | default: featured.title -%}
+        {%- if featured.image -%}{% render 'image', image: featured.image, alt: feat_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 55vw, 100vw' %}{%- endif -%}
+        <div class="blko-feature__txt">
+          {%- if featured.tags.size > 0 %}<p class="blko-eyebrow">{{ featured.tags.first | escape }}</p>{% endif -%}
+          <h3 class="blko-feature__title"><a href="{{ featured.url }}">{{ featured.title | escape }}</a></h3>
+          <p>{{ featured.excerpt_or_content | strip_html | truncate: 180 }}</p>
+          {%- assign feat_words = featured.content | strip_html | split: ' ' | size -%}
+          {%- assign feat_minutes = feat_words | divided_by: 200 | plus: 1 -%}
+          <div class="blko-cta-row"><a class="blko-btn" href="{{ featured.url }}" data-track="cta-blog-featured-read">{{ 'blko.content.blog.read' | t }}</a><span class="blko-meta">{{ 'blko.content.article.read_time' | t: minutes: feat_minutes }}</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  {%- endif -%}
+  <section class="blko-section blko-section--tint" aria-labelledby="latest-title">
+    <div class="blko-container">
+      <div class="blko-section__head"><h2 id="latest-title">{{ 'blko.content.blog.latest' | t }}</h2></div>
+      {%- if blog.all_tags.size > 0 -%}
+      <nav class="blko-anchor-nav" aria-label="{{ 'blko.content.blog.topics' | t }}">
+        <a class="blko-pill" href="{{ blog.url }}" data-track="pill-blog-all"{% if current_tags.size == 0 %} aria-current="true"{% endif %}>{{ 'blko.content.blog.all' | t }}</a>
+        {%- for tag in blog.all_tags -%}
+          <a class="blko-pill" href="{{ blog.url }}/tagged/{{ tag | handleize }}" data-track="pill-blog-{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag | escape }}</a>
+        {%- endfor -%}
+      </nav>
+      {%- endif -%}
+      {%- if blog.articles.size > 0 -%}
+      <div class="blko-grid blko-grid--3">
+        {%- for article in blog.articles -%}
+          {%- if article.id != featured.id -%}
+          {%- assign post_alt = article.image.alt | default: article.title -%}
+          <article class="blko-post">
+            {%- if article.image -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: article.image, alt: post_alt, width: 800, widths: '320, 560, 800', sizes: '(min-width: 900px) 30vw, 100vw' %}</a>{%- endif -%}
+            <div class="blko-post__body">
+              <p class="blko-meta">{%- if article.tags.size > 0 -%}<span>{{ article.tags.first | escape }}</span> &middot; {% endif -%}{{ article.published_at | time_tag: format: 'date' }}</p>
+              <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+              <a class="blko-link" href="{{ article.url }}" data-track="link-blog-read">{{ 'blko.content.blog.read' | t }}<span class="blko-sr"> {{ article.title | escape }}</span></a>
+            </div>
+          </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- else -%}
+      <div class="blko-empty"><h3>{{ 'blko.content.blog.empty' | t }}</h3></div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+      <nav class="blko-blog-pager" aria-label="{{ 'blko.content.blog.pagination' | t }}">
+        {%- assign shown_to = paginate.current_offset | plus: paginate.page_size -%}
+        {%- if shown_to > paginate.items -%}{%- assign shown_to = paginate.items -%}{%- endif -%}
+        <ul class="blko-pagination">
+          {%- if paginate.previous -%}<li><a href="{{ paginate.previous.url }}" rel="prev" aria-label="{{ 'blko.content.blog.previous' | t }}">&lsaquo;</a></li>{%- endif -%}
+          {%- for part in paginate.parts -%}
+            <li>{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == current_page -%}<a aria-current="page" href="{{ canonical_url }}">{{ part.title }}</a>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}</li>
+          {%- endfor -%}
+          {%- if paginate.next -%}<li><a href="{{ paginate.next.url }}" rel="next" aria-label="{{ 'blko.content.blog.next' | t }}">&rsaquo;</a></li>{%- endif -%}
+        </ul>
+        <p class="blko-meta">{{ 'blko.content.blog.showing' | t: shown: shown_to, total: paginate.items }}</p>
+      </nav>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}

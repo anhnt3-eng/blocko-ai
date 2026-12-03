@@ -10,8 +10,8 @@
     var on = data.indexOf(p.slug) > -1 || saved;
     var t = p.title.replace(/"/g, '&quot;'), fl = (p.flavor_token || '--flavor-pack').replace('--flavor-', '');
     return '<article class="blko-pcard" data-flavor="' + fl + '" data-blko-mock>' +
-      '<a class="blko-pcard__media" href="product.html?h=' + encodeURIComponent(p.handle) + '" tabindex="-1" aria-hidden="true"><img src="../assets/' + p.image + '" alt="" width="560" height="736" loading="lazy"></a>' +
-      '<div class="blko-pcard__body"><h2 class="blko-pcard__title"><a href="product.html?h=' + encodeURIComponent(p.handle) + '">' + p.title + '</a></h2>' + ratingHTML(p) +
+      '<a class="blko-pcard__media" href="' + (p.type === 'variety' ? 'product-bundle.html?h=' : 'product.html?h=') + encodeURIComponent(p.handle) + '" tabindex="-1" aria-hidden="true"><img src="../assets/' + p.image + '" alt="" width="560" height="736" loading="lazy"></a>' +
+      '<div class="blko-pcard__body"><h2 class="blko-pcard__title"><a href="' + (p.type === 'variety' ? 'product-bundle.html?h=' : 'product.html?h=') + encodeURIComponent(p.handle) + '">' + p.title + '</a></h2>' + ratingHTML(p) +
       '<p class="blko-pcard__note">' + (p.blurb || '') + '</p>' +
       '<div class="blko-pcard__row"><p class="blko-pcard__price">$' + Number(p.price).toFixed(2) + '<small>' + (p.pack || '12 pack') + '</small></p>' +
       '<button class="blko-btn blko-btn--sm" type="button" data-add="' + p.handle + '" data-title="' + t + '" data-pack="' + (p.pack || '12 pack') + '" data-price="' + p.price + '" data-img="../assets/' + p.image + '">Add to cart</button></div>' +

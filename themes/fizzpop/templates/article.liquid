@@ -1,0 +1,115 @@
+{% assign page_css = 'extra-system.css,pages-brand.css,article.css' %}
+{% assign page_js = 'article.js' %}
+{% assign seo_image = article.image %}
+{% render 'json-ld-article', article: article %}
+
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | plus: 1
+  assign art_tag = article.tags | first
+  assign head_alt = article.image.alt | default: article.title
+  assign byline = article.author | default: shop.name
+  assign byline_initials = byline | slice: 0, 2 | downcase
+  assign share_url = canonical_url | url_encode
+  assign share_title = article.title | url_encode
+  assign related_count = 0
+-%}
+
+<section class="blko-art-head" aria-labelledby="ph-title">
+  <div class="blko-container blko-art-head__grid">
+    <div class="blko-art-head__text">
+      {%- render 'breadcrumb', trail_1_title: blog.title, trail_1_url: blog.url, current: article.title -%}
+      {%- if art_tag != blank %}<a class="blko-eyebrow" href="{{ blog.url }}/tagged/{{ art_tag | handleize }}">{{ art_tag | escape }}</a>{% endif -%}
+      <h1 id="ph-title">{{ article.title | escape }}</h1>
+      {%- if article.excerpt != blank %}<p class="blko-art-head__dek">{{ article.excerpt | strip_html | truncate: 200 }}</p>{% endif -%}
+      <div class="blko-art-byline"><span class="blko-art-byline__av" aria-hidden="true">{{ byline_initials | escape }}</span><span><strong>{{ byline | escape }}</strong><small>{{ article.published_at | time_tag: format: 'date' }} &middot; {{ 'blko.content.article.read_time' | t: minutes: minutes }}</small></span></div>
+    </div>
+    {%- if article.image -%}
+    <figure class="blko-art-head__pic">{% render 'image', image: article.image, alt: head_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 45vw, 100vw', priority: true %}</figure>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="blko-section blko-art-sec" aria-label="{{ 'blko.content.article.label' | t }}">
+  <div class="blko-container">
+    <div class="blko-art">
+      <nav class="blko-art__toc" aria-labelledby="toc-title" data-art-toc hidden><p id="toc-title">{{ 'blko.policy.on_this_page' | t }}</p><ol></ol></nav>
+      <article class="blko-art__body">
+        <div class="blko-prose blko-art__prose">{{ article.content }}</div>
+        <div class="blko-art__end">
+          <p><strong>{{ 'blko.content.article.cta' | t }}</strong></p>
+          <a class="blko-btn" href="{{ routes.all_products_collection_url }}" data-track="cta-article-shop">{{ 'blko.content.article.cta_button' | t }}</a>
+        </div>
+      </article>
+      <aside class="blko-art__aside" aria-label="{{ 'blko.content.article.share_label' | t }}">
+        <div class="blko-art__share">
+          <p>{{ 'blko.content.article.share' | t }}</p>
+          <ul>
+            <li><button type="button" data-art-copy data-track="share-copy">{% render 'icon', name: 'send' %}<span>{{ 'blko.content.article.copy_link' | t }}</span></button></li>
+            <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" data-track="share-facebook">{% render 'icon', name: 'facebook' %}<span>{{ 'blko.content.article.facebook' | t }}</span></a></li>
+            <li><a href="https://www.pinterest.com/pin/create/button/?url={{ share_url }}" target="_blank" rel="noopener" data-track="share-pinterest">{% render 'icon', name: 'pinterest' %}<span>{{ 'blko.content.article.pinterest' | t }}</span></a></li>
+            <li><a href="mailto:?subject={{ share_title }}&amp;body={{ share_url }}" data-track="share-email">{% render 'icon', name: 'send' %}<span>{{ 'blko.content.article.email' | t }}</span></a></li>
+          </ul>
+          <p class="blko-art__copied" role="status" data-art-copied hidden>{{ 'blko.content.article.copied' | t }}</p>
+        </div>
+        {%- assign feat_product = article.metafields.custom.product.value -%}
+        {%- if feat_product != blank -%}
+        <div class="blko-art__shop"><p>{{ 'blko.content.article.start_here' | t }}</p>{% render 'product-card', product: feat_product, heading: 'h2' %}</div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</section>
+
+{%- for other in blog.articles -%}{%- if other.id != article.id and related_count < 3 -%}{%- assign related_count = related_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if related_count > 0 -%}
+<section class="blko-section blko-section--tint" aria-labelledby="more-title">
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="more-title">{{ 'blko.content.article.keep_reading' | t }}</h2></div>
+    <div class="blko-grid blko-grid--3">
+      {%- assign shown_related = 0 -%}
+      {%- for other in blog.articles -%}
+        {%- if other.id != article.id and shown_related < 3 -%}
+          {%- assign shown_related = shown_related | plus: 1 -%}
+          {%- assign other_alt = other.image.alt | default: other.title -%}
+          <article class="blko-post">
+            {%- if other.image -%}<a href="{{ other.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: other.image, alt: other_alt, width: 800, widths: '320, 560, 800', sizes: '(min-width: 900px) 30vw, 100vw' %}</a>{%- endif -%}
+            <div class="blko-post__body"><p class="blko-meta">{{ other.published_at | time_tag: format: 'date' }}</p><h3><a href="{{ other.url }}">{{ other.title | escape }}</a></h3><p>{{ other.excerpt_or_content | strip_html | truncate: 100 }}</p></div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{%- if blog.comments_enabled? -%}
+<section class="blko-section" aria-labelledby="comments-title">
+  <div class="blko-container blko-narrow">
+    <div class="blko-section__head"><h2 id="comments-title">{{ 'blko.content.article.comments' | t }}</h2></div>
+    {%- paginate article.comments by 5 -%}
+      {%- if article.comments_count > 0 -%}
+        <ul class="blko-stack">
+          {%- for comment in article.comments -%}
+            <li class="blko-card"><p>{{ comment.content }}</p><p class="blko-meta">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p></li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}
+        <nav class="blko-blog-pager" aria-label="{{ 'blko.content.blog.pagination' | t }}"><ul class="blko-pagination">
+          {%- if paginate.previous -%}<li><a href="{{ paginate.previous.url }}#comments-title" rel="prev">&lsaquo;</a></li>{%- endif -%}
+          {%- if paginate.next -%}<li><a href="{{ paginate.next.url }}#comments-title" rel="next">&rsaquo;</a></li>{%- endif -%}
+        </ul></nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+    {%- form 'new_comment', article -%}
+      {%- if form.posted_successfully? -%}<p class="blko-alert blko-alert--ok" role="status">{% if blog.moderated? %}{{ 'blko.content.article.comment_moderated' | t }}{% else %}{{ 'blko.content.article.comment_posted' | t }}{% endif %}</p>{%- endif -%}
+      {%- if form.errors -%}<p class="blko-alert blko-alert--err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="blko-field"><label for="cm-author">{{ 'blko.content.form.name' | t }}</label><input class="blko-input" id="cm-author" name="comment[author]" value="{{ form.author | escape }}" required></div>
+      <div class="blko-field"><label for="cm-email">{{ 'blko.content.form.email' | t }}</label><input class="blko-input" id="cm-email" name="comment[email]" type="email" value="{{ form.email | escape }}" required></div>
+      <div class="blko-field"><label for="cm-body">{{ 'blko.content.article.comment' | t }}</label><textarea class="blko-textarea" id="cm-body" name="comment[body]" required>{{ form.body | escape }}</textarea></div>
+      <button class="blko-btn" type="submit">{{ 'blko.content.article.comment_submit' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+{%- endif -%}

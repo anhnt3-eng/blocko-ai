@@ -1,0 +1,17 @@
+Create these 12 product metafield definitions now. Owner: Product. Namespace: custom. Storefront access ON (Storefront API read) for every one. Do not change any product, theme or other definition.
+1. Tagline | custom.tagline | Single line text | One-line flavor hook under the product title.
+2. Story | custom.story | Multi-line text | Flavor story paragraph.
+3. Tastes like | custom.tastes_like | List of single line text | Three flavor notes shown as chips.
+4. Fiber (g) | custom.fiber_g | Integer | Dietary fiber per can, grams.
+5. Sugar (g) | custom.sugar_g | Integer | Total sugars per can, grams.
+6. Calories | custom.calories | Integer | Calories per can.
+7. Can size | custom.can_size | Single line text | Can size, e.g. 12 fl oz.
+8. Caffeine (mg) | custom.caffeine_mg | Integer | Caffeine per can in mg, 0 if none.
+9. Ingredients | custom.ingredients | Multi-line text | Ingredient list as printed on the label.
+10. Nutrition | custom.nutrition | JSON | Nutrition facts per can.
+11. How to enjoy | custom.how_to_enjoy | Multi-line text | Storage and serving tip.
+12. Line products | custom.line_products | List of product references | Same flavor in the other lines (9g, 6g fiber, MINIs).
+CHECKLIST (answer with a table: item | PASS/FAIL | evidence; fix every FAIL):
+1. All 12 exist with the exact namespace.key and type above.
+2. Storefront access is on for all 12.
+3. Nothing else in the store changed.

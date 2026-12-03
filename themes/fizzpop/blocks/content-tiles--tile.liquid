@@ -1,0 +1,54 @@
+{% doc %}
+  Tile. chat = a button that opens the chat launcher.
+  @param {string} [svg] - inner svg markup (24x24)
+  @param {string} [title]
+  @param {string} [text]
+  @param {string} [link_label]
+  @param {string} [link_to] - page key, url or mailto
+  @param {boolean} [chat]
+{% enddoc %}
+<li {{ block.shopify_attributes }}>
+  <span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{{ svg }}</svg></span>
+  <h3>{% render 'content-copy', text: title, esc: true %}</h3>
+  <p>{% render 'content-copy', text: text, esc: true %}</p>
+  {%- if link_label != blank -%}
+    {%- if chat -%}
+      <button class="blko-link" type="button" data-open-chat data-track="link-tile-chat">{% render 'content-copy', text: link_label, esc: true %}</button>
+    {%- else -%}
+      <a class="blko-link" href="{% render 'content-copy', text: link_to %}">{% render 'content-copy', text: link_label, esc: true %}</a>
+    {%- endif -%}
+  {%- endif -%}
+</li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_tiles__tile.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_tiles__tile.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_tiles__tile.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "svg",
+      "label": "t:blko_schema.content.content_tiles__tile.svg.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:blko_schema.content.content_tiles__tile.link_label.label"
+    },
+    {
+      "type": "text",
+      "id": "link_to",
+      "label": "t:blko_schema.content.content_tiles__tile.link_to.label"
+    }
+  ]
+}
+{% endschema %}

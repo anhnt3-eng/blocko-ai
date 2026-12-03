@@ -1,0 +1,29 @@
+{% doc %}
+  Downloadable photo kit (children content-kit--photo).
+  @param {string} [uid]
+  @param {string} [tone]
+  @param {string} [heading]
+  @param {string} [text]
+{% enddoc %}
+{%- assign uid = uid | default: 'kit' -%}
+{% capture cw_inner %}
+<div class="blko-kit">{{ content }}</div>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_kit.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_kit.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_kit.text.label"
+    }
+  ]
+}
+{% endschema %}

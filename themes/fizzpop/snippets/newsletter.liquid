@@ -1,0 +1,33 @@
+{%- doc -%}
+  Newsletter band (footer top). Shopify customer form, tags the contact "newsletter". Copy from theme settings (Newsletter).
+{%- enddoc -%}
+<section class="blko-footer__nl" aria-labelledby="nl-title">
+  <div class="blko-container">
+    <div class="blko-nl">
+      <p class="blko-nl__badge" aria-hidden="true"><strong>{{ settings.newsletter_badge | default: 'New' | escape }}</strong><span>{{ settings.newsletter_badge_sub | default: 'drops' | escape }}</span></p>
+      <div class="blko-nl__copy">
+        <p class="blko-nl__eyebrow">{{ settings.newsletter_eyebrow | default: 'Join the fizz club' | escape }}</p>
+        <h2 id="nl-title">{{ settings.newsletter_heading | default: 'Hear about new flavors first' | escape }}</h2>
+        <p>{{ settings.newsletter_text | default: 'New flavors, drops and the occasional bad pun, straight to your inbox.' | escape }}</p>
+      </div>
+      <div class="blko-nl__form">
+        {%- form 'customer', id: 'blko-newsletter', novalidate: 'novalidate' -%}
+          {%- if form.posted_successfully? -%}{%- assign nl_ok = true -%}{%- endif -%}
+          {%- if form.errors -%}{%- assign nl_err = true -%}{%- endif -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="blko-field">
+            <label class="blko-sr" for="nl-email">{{ 'blko.newsletter.email' | t }}</label>
+            <div class="blko-nl__pill">
+              <input class="blko-input" id="nl-email" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'blko.newsletter.placeholder' | t }}" required >
+              <button class="blko-btn" type="submit" data-track="cta-newsletter-join">{{ settings.newsletter_button | default: 'Join the list' | escape }}</button>
+            </div>
+            <span class="blko-field__err" hidden>{{ 'blko.newsletter.invalid' | t }}</span>
+          </div>
+        {%- endform -%}
+        <p class="blko-alert blko-alert--ok" data-blko-ok role="status"{% unless nl_ok %} hidden{% endunless %}>{{ settings.newsletter_success | default: "You're on the list. Watch your inbox for the next drop." | escape }}</p>
+        <p class="blko-alert blko-alert--err" data-blko-err role="alert"{% unless nl_err %} hidden{% endunless %}>{{ 'blko.newsletter.error' | t }}</p>
+        <p class="blko-nl__consent">{{ 'blko.newsletter.consent_before' | t: name: shop.name }} {% if shop.privacy_policy %}<a href="{{ shop.privacy_policy.url }}">{{ 'blko.newsletter.privacy' | t }}</a>{% else %}{{ 'blko.newsletter.privacy' | t }}{% endif %}. {{ 'blko.newsletter.unsub' | t }}</p>
+      </div>
+    </div>
+  </div>
+</section>

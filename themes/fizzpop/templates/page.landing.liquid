@@ -1,0 +1,24 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% capture seo_fallback %}Meet your new favorite with a 12-can variety pack of prebiotic soda: four flavors, three cans each, 5g of sugar or less per can.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: "Can't pick? Taste the whole lineup.", lead: 'Twelve cans, four flavors, three of each. Prebiotic soda with 5g of sugar or less per can and zero decisions.', alt: 'Favorites variety pack on a light blue background', banner: 'banner-landing', button_label: 'Choose a pack', button_to: '#packs' %}{% endblock %}
+
+{% block 'content-stats', uid: 'ben-title', heading: 'Why packs win' %}
+  {% block 'content-stats--item', svg: "<path d='M8 3h8v2l1 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7l1-2zM7 9h10'/>", value: '4', label: 'flavors per pack, 3 cans each' %}{% endblock %}
+  {% block 'content-stats--item', svg: "<path d='M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9'/>", value: '12', label: 'cans in every pack' %}{% endblock %}
+  {% block 'content-stats--item', svg: "<path d='M6 5h12v14H6zM12 9v6M9.5 12.5L12 15l2.5-2.5'/>", value: '5g', label: 'of sugar or less per can' %}{% endblock %}
+  {% block 'content-stats--item', svg: "<path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/>", value: '[percent]', label: 'off when you subscribe' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-products', uid: 'packs-title', tone: 'tint', heading: 'Pick a pack', text: 'Same price, different moods.', cols: 3, count: 3, foot_label: 'Build your own box', foot_to: 'bundle-builder', foot_class: 'blko-btn blko-btn--ghost' %}{% endblock %}
+
+{% block 'content-accordion', uid: 'lf', heading: 'Pack questions' %}
+  {% block 'content-accordion--item', uid: 'lf', item_index: 1, question: 'Do I pick the flavors?', answer: '<p>No. Each variety pack comes with a set mix, so there is nothing to decide. Want full control? Use the box builder.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'lf', item_index: 2, question: 'How many cans are in a pack?', answer: '<p>Twelve cans per variety pack.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'lf', item_index: 3, question: 'Do cans need a fridge?', answer: '<p>No. They ship at room temperature. Chill before sipping.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'lf', item_index: 4, question: 'Is shipping free?', answer: '<p>On orders of [threshold] and up, and on every subscription, in the contiguous U.S.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

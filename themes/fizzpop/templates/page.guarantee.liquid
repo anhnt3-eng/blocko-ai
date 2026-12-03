@@ -1,0 +1,20 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Not loving your first {{ shop.name }} flavor? Ask within 45 days of your online order for a refund. Read the three promises and the fine print here.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'light', title: 'The 45-day taste guarantee', lead: 'Try it. If it is not for you, we make it right.', alt: 'An orange and cherry spritz with blood orange halves and a glass juicer on a peach table', banner: 'banner-guarantee' %}{% endblock %}
+
+{% block 'content-cards', cols: '3', uid: 'prom', heading: 'Three promises' %}
+  {% block 'content-cards--card', tone: 'citrus', title: '45 days', text: 'Ask within 45 days of buying online and we will refund your first try of a new flavor, shipping included.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'lime', title: 'Chill first', text: 'Give cans at least 12 hours in the fridge before judging. It really does improve the flavor.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: 'Variety pack = safe bet', text: 'Not sure what you like? Start with a variety pack and find your favorite first.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-section', tone: 'tint', uid: 'fine', heading: 'The fine print', text: 'Short and honest.' %}
+  {% block 'content-rich', kind: 'prose', narrow: true, html: '<ul> <li>Covers your first try of a new flavor, one order per person, online orders only.</li> <li>Limited and exclusive flavors are not covered.</li> <li>You will need your order number and a reason. We may ask for photos of the can or box.</li> <li>Open to original purchasers in the U.S. Wholesale orders and unauthorized resellers are not included.</li> <li>We can pause fraud and repeat abuse. Everyone else gets a fair shake.</li> </ul>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cta', uid: 'g-cta', heading: 'Ready to make a claim?', text: 'Send your order number through the contact form.', button_label: 'Contact us', button_to: 'contact' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

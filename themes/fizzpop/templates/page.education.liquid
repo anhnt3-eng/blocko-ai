@@ -1,0 +1,31 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Learn what fiber and prebiotics do, and how the 9g, 6g and MINIs lines of {{ shop.name }} soda differ in storage, fiber sources and formats.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Fiber 101: class is now in session', lead: 'Two fiber lines, one big question: which one fits your day? Quick guide below.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-education' %}{% endblock %}
+
+{% block 'content-table', uid: 'vs', heading: '9g vs 6g, side by side', text: 'Same taste. The difference is fiber type, grams and where it lives.', caption: '9g fiber line compared with 6g fiber line and MINIs', head: '|9g fiber line|6g fiber line|MINIs', cmp: true %}
+  {% block 'content-table--row', cells: 'Fiber per can|9g|6g|3g' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Storage|Keep in the fridge|Anywhere, chill to enjoy|Anywhere, chill to enjoy' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Fiber sources|Cassava root, chicory root inulin, Jerusalem artichoke inulin|Cassava root, acacia, guar|Cassava root, acacia, guar' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Formats|Single cans, 12-pack|Single cans, 4-pack, 12-pack|7.5 oz cans, 6-pack' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Flavors|20|13|6' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cards', cols: '3', tone: 'tint', uid: 'learn', heading: 'Three things worth knowing' %}
+  {% block 'content-cards--card', tone: 'lime', title: 'What is fiber?', text: 'The part of plants you do not digest. Your gut bacteria turn it into energy and helpful compounds, so it keeps things moving.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: 'What are prebiotics?', text: 'Specific fibers that feed your friendly gut bacteria. Prebiotics are the snacks, probiotics are the guests.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: 'How much do I need?', text: 'Adults need roughly 21g to 38g a day. One [shop] can covers about 21% to 32% of it.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-accordion', uid: 'edu', heading: 'Quick questions' %}
+  {% block 'content-accordion--item', uid: 'edu', item_index: 1, question: 'Can I drink more than one a day?', answer: '<p>Plenty of people do. Start with one and add another when your gut says go. Want less fiber? The 6g line and MINIs are lighter.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'edu', item_index: 2, question: 'Why is one line refrigerated?', answer: '<p>The fiber type in the 9g line needs cold storage. We tweaked the 6g formula so it can live on a shelf. Both taste great.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'edu', item_index: 3, question: 'Is it okay to see specks or pulp?', answer: '<p>Yes. Vanilla beans leave dark specks and real fruit juice can leave pulp. It is normal.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'edu', item_index: 4, question: 'When should I drink it?', answer: '<p>Whenever. After a workout, with lunch or as a cold dessert. One can is one serving.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-cta', uid: 'edu-cta', heading: 'Pick your line', text: 'Fridge-cold 9g or shelf-friendly 6g. Your call.', button_label: 'Shop 9g fiber', button_to: 'shop' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

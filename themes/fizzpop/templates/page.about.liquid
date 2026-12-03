@@ -1,0 +1,37 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Why {{ shop.name }} exists: classic soda flavors rebuilt with plant fiber, real fruit juice and 5g of sugar or less per can. Meet the idea behind the cans.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'AboutPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Our story: soda, but make it gut-friendly', lead: '[shop] began with one stubborn idea: the drink you already love should do something nice for you back.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-about' %}{% endblock %}
+
+{% block 'content-manifesto', uid: 'why-exist', eyebrow: 'Why we exist', heading: 'We love soda. We just wanted it to <em>love us back</em>.', text: 'So we spent two years in a kitchen turning the flavors we grew up on into something your gut can get behind.' %}{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'st1', asset: 'group-1', alt: 'Stack of [shop] cans in grape, root beer, strawberry vanilla and cherry cola against a blue sky', wide: true, w: 1800, h: 1200, eyebrow: 'Chapter one', heading: 'Soda was never the problem. The sugar was.', text: '<p>We love the fizz, the flavors and the snap of a cold can. What we did not love was 40 grams of sugar riding along. So we kept the nostalgia and rebuilt the inside.</p><p>The result is a soda with plant fiber, botanicals and real fruit juice, at 5g of sugar or less per can.</p>' %}{% endblock %}
+
+{% block 'content-timeline', uid: 'timeline-title', heading: 'How we got here', text: 'From a home kitchen to 23 flavors on the shelf.' %}
+  {% block 'content-timeline--item', year: '2018', title: 'The kitchen batch', text: 'Two friends, one blender and a lot of flat tests. Batch 47 finally tasted like soda.' %}{% endblock %}
+  {% block 'content-timeline--item', year: '2019', title: 'The first can', text: 'Vintage Cola ships to 30 local shops. It sells out in a week.' %}{% endblock %}
+  {% block 'content-timeline--item', year: '2022', title: 'Two fiber lines', text: 'The 9g line for fiber fans and the lighter 6g line for everyday sipping.' %}{% endblock %}
+  {% block 'content-timeline--item', year: '2026', title: '23 flavors', text: 'From Cream Soda to Watermelon Lime, plus MINIs and variety packs.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'st2', asset: 'group-3', alt: 'Close-up of [shop] cans in Vintage Cola, Ginger Lemon and other flavors', wide: true, w: 1800, h: 1200, eyebrow: 'Chapter two', heading: 'Feel good should fit real life.', text: '<p>No cleanse, no powders, no 6 a.m. routine. Just a can you can grab at lunch, after the gym or at movie night, with 6g to 9g of prebiotic fiber doing quiet work in the background.</p><p>Every flavor is a childhood favorite grown up: Cream Soda, Root Beer, Cherry Cola, Orange Cream and 19 more.</p>' %}{% endblock %}
+
+{% block 'content-vals', uid: 'vals', heading: 'What we stand for', text: 'Four rules we actually use when we make decisions.' %}
+  {% block 'content-vals--item', tone: 'grape', svg: "<path d='M12 21c-4-3-7-6.5-7-10.5A7 7 0 0 1 12 3a7 7 0 0 1 7 7.5c0 4-3 7.5-7 10.5z'/><path d='M9 11h.01M15 11h.01M9 15c1.5 1.3 4.5 1.3 6 0'/>", title: 'Taste first', text: 'If it is not delicious, nobody finishes the box. Flavor leads, benefits follow.' %}{% endblock %}
+  {% block 'content-vals--item', tone: 'berry', svg: "<path d='M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z'/><path d='M12 13v8'/>", title: 'Real stuff', text: 'Fruit juice, cassava root syrup, stevia leaf and plant fibers. Vegan, non-GMO and gluten free.' %}{% endblock %}
+  {% block 'content-vals--item', tone: 'citrus', svg: "<path d='M4 5h16v11H8l-4 4z'/><path d='M8 10h8'/>", title: 'Plain talk', text: 'Numbers on the can, no mystery claims. If we say 9g, it is 9g.' %}{% endblock %}
+  {% block 'content-vals--item', tone: 'lime', svg: "<circle cx='9' cy='8' r='3'/><circle cx='17' cy='9' r='2.5'/><path d='M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.5 1.3-4.5 3-4.5s4 2 4 4.5'/>", title: 'Good for people', text: 'We care how things are made, who makes them and where the leftovers go.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-bignums', uid: 'impact', heading: 'The numbers so far', text: 'Our estimate for 2018 to 2026.', note: 'Sugar estimate assumes a 39g-sugar soda swap and about 3g of sugar per can.' %}
+  {% block 'content-bignums--item', value: '1M lbs', label: 'of fiber added to American diets' %}{% endblock %}
+  {% block 'content-bignums--item', value: '1M lbs', label: 'of sugar swapped out' %}{% endblock %}
+  {% block 'content-bignums--item', value: '23', label: 'flavors on the shelf' %}{% endblock %}
+  {% block 'content-bignums--item', value: '5g', label: 'of sugar or less per can' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-endcard', uid: 'about-cta', asset: 'home-why-lineup', alt: 'Seven [shop] cans in a row: Lemon Lime, Classic Grape, Classic Root Beer, Strawberry Vanilla, Vintage Cola, Cherry Vanilla and Orange Squeeze', w: 1600, h: 420, heading: 'Ready to meet the cans?', text: 'Start with a variety pack and find your forever flavor.', button_label: 'Shop variety packs', button_to: 'shop' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

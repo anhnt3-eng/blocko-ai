@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- render 'seo-meta' -%}
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">
+  {%- endif -%}
+  {%- render 'theme-styles' -%}
+  {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'blocko-apps.css' | asset_url | stylesheet_tag }}
+  {{ 'loyalty.css' | asset_url | stylesheet_tag }}
+  {{ 'cart.css' | asset_url | stylesheet_tag }}
+  {{ 'search.css' | asset_url | stylesheet_tag }}
+  {{ 'a11y.css' | asset_url | stylesheet_tag }}
+  {{ 'wishlist.css' | asset_url | stylesheet_tag }}
+  {%- if request.page_type == 'policy' -%}{{ 'policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  {%- comment -%} Templates list their page css with: {% assign page_css = 'pdp.css,extra-brand.css' %} at the top level. {%- endcomment -%}
+  {%- if page_css != blank -%}
+    {%- assign page_css_list = page_css | split: ',' -%}
+    {%- for css in page_css_list -%}{{ css | strip | asset_url | stylesheet_tag }}{%- endfor -%}
+  {%- endif -%}
+  {{ content_for_header }}
+  {%- if template.name == 'index' -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": {{ shop.name | json }},
+          "url": {{ shop.url | json }},
+          {%- if settings.logo != blank %}
+          "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+          {%- endif %}
+          "description": {{ shop.description | default: page_description | json }},
+          "sameAs": [
+            {%- assign same_as_str = '' -%}
+            {%- assign nets = 'instagram,tiktok,youtube,facebook,pinterest' | split: ',' -%}
+            {%- for net in nets -%}
+              {%- assign net_key = 'social_' | append: net -%}
+              {%- if settings[net_key] != blank -%}{%- assign same_as_str = same_as_str | append: settings[net_key] | append: '|' -%}{%- endif -%}
+            {%- endfor -%}
+            {%- assign same_as = same_as_str | split: '|' -%}
+            {%- for u in same_as -%}{{ u | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "url": {{ shop.url | json }},
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+    </script>
+  {%- endif -%}
+</head>
+<body class="blko-theme template-{{ template.name | handleize }}" data-blko-signed-in="{% if customer %}true{% else %}false{% endif %}">
+  <a class="blko-skip" href="#main">{{ 'blko.general.skip_to_content' | t }}</a>
+  {%- block 'blko-announcement' -%}{%- endblock -%}
+  {%- block 'blko-header' -%}{%- endblock -%}
+  {%- block 'blko-mobile-menu' -%}{%- endblock -%}
+  {%- block 'blko-cart-drawer' -%}{%- endblock -%}
+  {%- block 'blko-search-drawer' -%}{%- endblock -%}
+  {%- if settings.show_accessibility != false -%}{%- block 'blko-accessibility' -%}{%- endblock -%}{%- endif -%}
+  <main id="main">
+    {%- if request.page_type == 'policy' -%}
+      <section class="blko-section blko-pol">
+        <div class="blko-container">
+          {%- assign policies_label = 'blko.policy.policies' | t -%}
+          {%- render 'breadcrumb', trail_1_title: policies_label, current: policy.title -%}
+          <div class="blko-pol__grid">
+            <aside class="blko-pol__side">
+              <nav class="blko-pol__nav" aria-label="{{ 'blko.policy.legal_pages' | t }}">
+                <p class="blko-pol__label">{{ 'blko.policy.legal_and_help' | t }}</p>
+                <ul>
+                  {%- for p in shop.policies -%}
+                    <li><a href="{{ p.url }}"{% if p.url == policy.url %} aria-current="page"{% endif %}><span>{{ p.title | escape }}</span></a></li>
+                  {%- endfor -%}
+                </ul>
+              </nav>
+              <div class="blko-pol__help">
+                <p><strong>{{ 'blko.policy.questions' | t }}</strong></p>
+                <a class="blko-link" href="{% render 'content-url', to: 'contact' %}" data-track="link-policy-contact">{{ 'blko.policy.contact' | t }} <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </aside>
+            <div class="blko-pol__main">
+              <nav class="blko-pol__toc" aria-label="{{ 'blko.policy.on_this_page' | t }}" data-pol-toc hidden>
+                <p class="blko-pol__label">{{ 'blko.policy.on_this_page' | t }}</p>
+                <ol></ol>
+              </nav>
+              {{ content_for_layout }}
+            </div>
+          </div>
+        </div>
+      </section>
+    {%- else -%}
+      {{ content_for_layout }}
+    {%- endif -%}
+  </main>
+  {%- block 'blko-footer' -%}{%- endblock -%}
+  {%- if settings.show_loyalty != false -%}{%- block 'blko-loyalty-launcher' -%}{%- endblock -%}{%- endif -%}
+  {%- if settings.show_chat != false -%}{%- block 'blko-chat' -%}{%- endblock -%}{%- endif -%}
+  {%- if settings.show_cookie != false -%}{%- block 'blko-cookie-bar' -%}{%- endblock -%}{%- endif -%}
+  <script type="application/json" id="blko-config">{
+    "root": {{ routes.root_url | json }},
+    "cartUrl": {{ routes.cart_url | json }},
+    "cartAddUrl": {{ routes.cart_add_url | json }},
+    "cartChangeUrl": {{ routes.cart_change_url | json }},
+    "searchUrl": {{ routes.search_url | json }},
+    "currency": {{ cart.currency.iso_code | json }},
+    "loggedIn": {% if customer %}true{% else %}false{% endif %},
+    "strings": {
+      "sending": {{ 'blko.general.sending' | t | json }},
+      "added": {{ 'blko.product.added' | t | json }},
+      "add": {{ 'blko.product.add' | t | json }},
+      "soldOut": {{ 'blko.product.sold_out' | t | json }},
+      "chooseOptions": {{ 'blko.product.choose_options' | t | json }},
+      "searchProducts": {{ 'blko.search.products' | t | json }},
+      "searchCollections": {{ 'blko.search.collections' | t | json }},
+      "searchPages": {{ 'blko.search.pages' | t | json }},
+      "searchSuggestions": {{ 'blko.search.suggestions' | t | json }},
+      "searchNoResults": {{ 'blko.search.no_results' | t | json }},
+      "searchNoResultsHelp": {{ 'blko.search.no_results_help' | t | json }},
+      "searchHint": {{ 'blko.search.hint' | t | json }},
+      "recsAdd": {{ 'blko.cart.recs_add' | t | json }},
+      "chatAnswers": {{ 'blko.chat.answers_count' | t | json }},
+      "chatAnswer": {{ 'blko.chat.answer_count' | t | json }},
+      "chatFallback": {{ 'blko.chat.fallback' | t | json }},
+      "chatTyping": {{ 'blko.chat.typing' | t | json }},
+      "loyaltyPoints": {{ 'blko.loyalty.points_label' | t | json }},
+      "loyaltyRedeem": {{ 'blko.loyalty.cost_points' | t | json }},
+      "loyaltyNext": {{ 'blko.loyalty.next_tier' | t | json }},
+      "copy": {{ 'blko.loyalty.copy' | t | json }},
+      "copied": {{ 'blko.loyalty.copied' | t | json }},
+      "wishlistSave": {{ 'blko.wishlist.save_js' | t | json }},
+      "wishlistRemove": {{ 'blko.wishlist.remove_js' | t | json }},
+      "wishlistEmpty": {{ 'blko.wishlist.empty' | t | json }}
+    }
+  }</script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  <script src="{{ 'blocko-apps.js' | asset_url }}" defer></script>
+  <script src="{{ 'loyalty.js' | asset_url }}" defer></script>
+  <script src="{{ 'search.js' | asset_url }}" defer></script>
+  <script src="{{ 'a11y.js' | asset_url }}" defer></script>
+  <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
+  {%- if request.page_type == 'policy' -%}<script src="{{ 'policy.js' | asset_url }}" defer></script>{%- endif -%}
+  {%- comment -%} Templates list their page js with: {% assign page_js = 'faq.js' %} {%- endcomment -%}
+  {%- if page_js != blank -%}
+    {%- assign page_js_list = page_js | split: ',' -%}
+    {%- for js in page_js_list -%}<script src="{{ js | strip | asset_url }}" defer></script>{%- endfor -%}
+  {%- endif -%}
+  <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+</body>
+</html>

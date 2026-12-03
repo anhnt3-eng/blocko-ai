@@ -1,0 +1,22 @@
+{%- comment -%} Fixed bundle / variety pack. Contents: AOV fixed bundle offer via /apps/blocko/bundles, fallback custom.line_products. {%- endcomment -%}
+{% assign page_css = 'extra-system.css,pdp.css,extra-commerce.css,shop-bundle.css' %}
+{% assign page_js = 'shop-pdp.js,shop-bundle.js,shop-reviews.js,shop-apps.js' %}
+{% block 'shop-strings' %}
+{% endblock %}
+{% block 'shop-product-main', mode: 'bundle' %}
+{% endblock %}
+
+{% block 'shop-bundle-inside' %}
+{% endblock %}
+
+{% block 'shop-bundle-nutrition' %}
+{% endblock %}
+
+{% block 'shop-reviews' %}
+{% endblock %}
+
+{% block 'shop-faq', metaobject_type: 'faq_item', max: 6 %}
+{% endblock %}
+
+{% block 'shop-product-related', related_collection: collections['variety-packs'], count: 4 %}
+{% endblock %}

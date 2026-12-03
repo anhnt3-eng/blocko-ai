@@ -1,0 +1,15 @@
+{%- doc -%}
+  Collection tiles for the mega menu and the mobile menu panel, plus the promo tile from theme settings.
+  @param {object} links - child links of a menu item
+  @param {string} prefix - data-track prefix
+{%- enddoc -%}
+{%- for child in links -%}
+  {%- if child.type == 'collection_link' -%}
+    {%- assign mt_col = child.object -%}
+    {%- assign mt_img = mt_col.image | default: mt_col.featured_image | default: mt_col.products.first.featured_image -%}
+    <li><a class="blko-mtile" href="{{ child.url }}" data-track="{{ prefix }}-{{ mt_col.handle }}"><span class="blko-mtile__img">{% if mt_img != blank %}{% render 'image', image: mt_img, alt: '', width: 560, widths: '280, 560', sizes: '160px' %}{% endif %}</span><span class="blko-mtile__name">{{ child.title | escape }}</span><span class="blko-mtile__n">{{ 'blko.header.products_count' | t: count: mt_col.products_count }}</span></a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- if settings.mega_promo_title != blank and settings.mega_promo_url != blank -%}
+  <li><a class="blko-mtile blko-mtile--promo" href="{{ settings.mega_promo_url }}" data-track="mega-promo-build"><span class="blko-mtile__img">{% if settings.mega_promo_image != blank %}{% render 'image', image: settings.mega_promo_image, alt: '', width: 1000, widths: '400, 800', sizes: '240px' %}{% endif %}</span><span class="blko-mtile__name">{{ settings.mega_promo_title | escape }}</span>{% if settings.mega_promo_cta != blank %}<span class="blko-mtile__cta">{{ settings.mega_promo_cta | escape }}</span>{% endif %}</a></li>
+{%- endif -%}

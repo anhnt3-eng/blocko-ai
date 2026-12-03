@@ -1,0 +1,51 @@
+{% doc %}
+  Home "Shop our collections": tabs, one panel per child block (shop-collection-tabs--tab). Tabs are wired by theme.js ([data-home-tab]). Each child prints its own button and panel.
+{% enddoc %}
+{%- liquid
+  assign d_heading = 'blko.shop.tabs.heading' | t
+  assign d_text = 'blko.shop.tabs.text' | t
+  assign d_label = 'blko.shop.tabs.label' | t
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+  assign label = label | default: d_label
+-%}
+<section class="blko-section" aria-labelledby="flavors-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="flavors-title">{{ heading | escape }}</h2>
+      {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="blko-home-tabs" role="tablist" aria-label="{{ label | escape }}" id="shop-tabs-{{ block.id }}"></div>
+    {{ content }}
+  </div>
+</section>
+<script>
+  (function () {
+    var bar = document.getElementById('shop-tabs-{{ block.id }}');
+    if (!bar) return;
+    var sec = bar.closest('section') || document;
+    sec.querySelectorAll('[data-shop-tab-btn]').forEach(function (b) { bar.appendChild(b); });
+  })();
+</script>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_collection_tabs.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_collection_tabs.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_collection_tabs.text.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.shop.shop_collection_tabs.label.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- comment -%} Address book: customer.addresses, customer_address forms (new / edit), delete via Shopify.postLink, set default. {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,order.css,acct-account.css' %}
+{% assign page_js = 'acct-addresses.js' %}
+{% assign seo_title = 'blko.acct.addr.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.acct.addr.seo_description' | t: name: shop.name %}
+{% assign bc_current = 'blko.acct.nav.addresses' | t %}
+{% assign bc_trail_1_title = 'blko.acct.nav.account' | t %}
+<section class="blko-od-head" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {%- render 'breadcrumb', trail_1_title: bc_trail_1_title, trail_1_url: routes.account_url, trail_2_title: '', trail_2_url: '', current: bc_current -%}
+    <div class="blko-od-head__row">
+      <div><h1 id="ph-title">{{ 'blko.acct.addr.title' | t }}</h1><p>{{ 'blko.acct.addr.lead' | t }}</p></div>
+      <div class="blko-od-head__acts"><button class="blko-btn" type="button" data-ad-new data-track="cta-address-new">{{ 'blko.acct.addr.add' | t }}</button></div>
+    </div>
+  </div>
+</section>
+<section class="blko-section blko-od-sec">
+  <div class="blko-container">
+    <div class="blko-acct">
+      {%- render 'acct-nav', current: 'addresses' -%}
+      <div class="blko-acct__main blko-ads-wrap" data-delete-confirm="{{ 'blko.acct.addr.delete_confirm' | t }}">
+        {% paginate customer.addresses by 20 %}
+          <div class="blko-ads">
+            {%- for address in customer.addresses -%}
+              {%- assign is_default = false -%}
+              {%- if address == customer.default_address -%}{%- assign is_default = true -%}{%- endif -%}
+              <article class="blko-ad{% if is_default %} is-default{% endif %}" aria-labelledby="a-{{ address.id }}" data-ad>
+                <div class="blko-ad__top"><span class="blko-od-ico">{% render 'acct-ico', name: 'home' %}</span><h2 id="a-{{ address.id }}">{% if address.company != blank %}{{ address.company | escape }}{% else %}{{ 'blko.acct.addr.address_n' | t: n: forloop.index }}{% endif %}</h2>{% if is_default %}<span class="blko-od-status">{{ 'blko.acct.addr.default' | t }}</span>{% endif %}</div>
+                <address>{{ address | format_address }}</address>
+                <div class="blko-ad__acts">
+                  <button type="button" data-ad-edit="{{ address.id }}">{{ 'blko.acct.addr.edit' | t }}</button>
+                  {%- unless is_default -%}
+                    {%- form 'customer_address', address, class: 'blko-ad__inline' -%}
+                      <input type="hidden" name="address[first_name]" value="{{ address.first_name }}">
+                      <input type="hidden" name="address[last_name]" value="{{ address.last_name }}">
+                      <input type="hidden" name="address[company]" value="{{ address.company }}">
+                      <input type="hidden" name="address[address1]" value="{{ address.address1 }}">
+                      <input type="hidden" name="address[address2]" value="{{ address.address2 }}">
+                      <input type="hidden" name="address[city]" value="{{ address.city }}">
+                      <input type="hidden" name="address[country]" value="{{ address.country }}">
+                      <input type="hidden" name="address[province]" value="{{ address.province }}">
+                      <input type="hidden" name="address[zip]" value="{{ address.zip }}">
+                      <input type="hidden" name="address[phone]" value="{{ address.phone }}">
+                      <input type="hidden" name="address[default]" value="1">
+                      <button type="submit" data-track="cta-address-default">{{ 'blko.acct.addr.set_default' | t }}</button>
+                    {%- endform -%}
+                    <button type="button" class="is-danger" data-ad-del>{{ 'blko.acct.addr.delete' | t }}</button>
+                  {%- endunless -%}
+                </div>
+                <p class="blko-ad__confirm" data-ad-confirm hidden>{{ 'blko.acct.addr.delete_q' | t }} <button type="button" data-ad-del-yes data-url="{{ routes.account_addresses_url }}/{{ address.id }}">{{ 'blko.acct.addr.delete' | t }}</button> <button type="button" data-ad-del-no>{{ 'blko.acct.addr.keep' | t }}</button></p>
+              </article>
+            {%- endfor -%}
+            <button class="blko-ad blko-ad--new" type="button" data-ad-new><span class="blko-od-ico">{% render 'acct-ico', name: 'plus' %}</span><strong>{{ 'blko.acct.addr.new_card' | t }}</strong><small>{{ 'blko.acct.addr.new_card_sub' | t }}</small></button>
+          </div>
+          {%- render 'acct-pagination', paginate: paginate -%}
+        {% endpaginate %}
+
+        <section class="blko-od-card blko-ad-form" id="new-address" aria-labelledby="na-title" data-ad-form="new" hidden>
+          <div class="blko-od-card__head"><h2 id="na-title">{{ 'blko.acct.addr.form_new' | t }}</h2><button class="blko-link" type="button" data-ad-cancel>{{ 'blko.acct.addr.cancel' | t }}</button></div>
+          {%- form 'customer_address', customer.new_address, id: 'acct-address-new', novalidate: 'novalidate' -%}
+            {%- render 'acct-errors', form: form -%}
+            {%- render 'acct-address-form', form: form, uid: 'new' -%}
+            <div class="blko-cta-row"><button class="blko-btn" type="submit" data-track="cta-address-save">{{ 'blko.acct.addr.save' | t }}</button><button class="blko-btn blko-btn--ghost" type="button" data-ad-cancel>{{ 'blko.acct.addr.cancel' | t }}</button></div>
+          {%- endform -%}
+        </section>
+
+        {%- for address in customer.addresses -%}
+          <section class="blko-od-card blko-ad-form" id="edit-address-{{ address.id }}" aria-labelledby="ea-{{ address.id }}" data-ad-form="{{ address.id }}" hidden>
+            <div class="blko-od-card__head"><h2 id="ea-{{ address.id }}">{{ 'blko.acct.addr.form_edit' | t }}</h2><button class="blko-link" type="button" data-ad-cancel>{{ 'blko.acct.addr.cancel' | t }}</button></div>
+            {%- form 'customer_address', address, novalidate: 'novalidate' -%}
+              {%- render 'acct-errors', form: form -%}
+              {%- render 'acct-address-form', form: form, uid: address.id -%}
+              <div class="blko-cta-row"><button class="blko-btn" type="submit" data-track="cta-address-save">{{ 'blko.acct.addr.save' | t }}</button><button class="blko-btn blko-btn--ghost" type="button" data-ad-cancel>{{ 'blko.acct.addr.cancel' | t }}</button></div>
+            {%- endform -%}
+          </section>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>

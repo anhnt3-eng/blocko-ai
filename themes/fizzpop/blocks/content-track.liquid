@@ -1,0 +1,49 @@
+{% doc %}
+  Order lookup. Signed-in customers see their orders from Liquid. Guest lookup is not available (Blocko has no track route): guests are sent to the account page.
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [steps_heading]
+{% enddoc %}
+<section class="blko-section blko-to" aria-labelledby="track-title" data-blko-app="track-order" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-to__grid">
+    <div class="blko-to__card">
+      <div class="blko-to__head"><span class="blko-to__ico" aria-hidden="true">{% render 'icon', name: 'bag' %}</span><div><h2 id="track-title">{% render 'content-copy', text: heading, esc: true %}</h2><p>{% render 'content-copy', text: text, esc: true %}</p></div></div>
+      {%- if customer and customer.orders.size > 0 -%}
+        <ul class="blko-track-orders">
+          {%- for order in customer.orders limit: 5 -%}
+            <li><a href="{{ order.customer_url }}"><strong>{{ order.name }}</strong></a> <span class="blko-ec-note">{{ order.created_at | time_tag: format: 'date' }} &middot; {{ order.fulfillment_status_label }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="blko-to__alt">{{ 'blko.content.track.have_account' | t }} <a href="{{ routes.account_url }}">{{ 'blko.content.track.see_orders' | t }}</a></p>
+    </div>
+    <div class="blko-to__how">
+      <h2>{% render 'content-copy', text: steps_heading, esc: true %}</h2>
+      <ol class="blko-to__steps">{{ content }}</ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_track.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_track.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_track.text.label"
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "t:blko_schema.content.content_track.steps_heading.label"
+    }
+  ]
+}
+{% endschema %}

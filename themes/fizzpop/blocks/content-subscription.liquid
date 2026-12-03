@@ -1,0 +1,184 @@
+{% doc %}
+  Subscription page. view hero = intro with product image, picker = plan builder from products that have selling plans, manage = member box (links to the customer account). Needs subscription.css and content-subscription.js. The discount is read from the selling plan, nothing is hardcoded.
+  @param {string} [view] - hero, picker or manage
+  @param {string} [title]
+  @param {string} [lead]
+  @param {string} [attrs] - hero highlights separated by commas
+  @param {string} [link_label] - hero link to the manage section
+  @param {collection} [collection] - products to offer
+  @param {number} [limit]
+  @param {string} [eyebrow]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [manage_text]
+{% enddoc %}
+{%- liquid
+  assign view = view | default: 'hero'
+  assign coll = collection
+  if coll == blank
+    assign coll = collections['all']
+  endif
+  assign limit = limit | default: 24
+  assign attr_list = attrs | default: '' | split: ','
+  assign sub_title = title | default: page.title
+-%}
+{%- if view == 'hero' -%}
+<section class="blko-sub-hero" aria-labelledby="sub-title" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-sub-hero__in">
+    <div class="blko-sub-hero__copy">
+      <h1 id="sub-title">{% render 'content-copy', text: sub_title, esc: true %}</h1>
+      {%- if lead != blank %}<p class="blko-sub-hero__lead">{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
+      {%- if link_label != blank %}<p><a class="blko-link" href="#member-box" data-track="cta-subscription-manage">{% render 'content-copy', text: link_label, esc: true %}</a></p>{% endif -%}
+      {%- if attr_list.size > 0 -%}<ul class="blko-sub-attrs">{%- for a in attr_list -%}{%- assign a_label = a | strip -%}<li>{% render 'icon', name: 'shield', class: 'blko-sub-ico' %}<span>{% render 'content-copy', text: a_label, esc: true %}</span></li>{%- endfor -%}</ul>{%- endif -%}
+    </div>
+    <div class="blko-sub-hero__product"><img data-sub-hero-img src="" alt="" width="560" height="736" hidden></div>
+  </div>
+</section>
+{%- elsif view == 'picker' -%}
+<section class="blko-section blko-sub-picker" id="subscribe" data-blko-app="subscribe" aria-labelledby="picker-title" data-sub-picker {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <div class="blko-section__head">{%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}<h2 id="picker-title">{% render 'content-copy', text: heading, esc: true %}</h2>{%- if text != blank %}<p>{% render 'content-copy', text: text, esc: true %}</p>{% endif -%}</div>
+    <div class="blko-sub-plan">
+      <form class="blko-sub-form" data-subscription-form>
+        <fieldset class="blko-sub-flavors"><legend>{{ 'blko.content.subscription.choose' | t }}</legend>
+          <div class="blko-sub-flavor-grid">
+            {%- assign sub_count = 0 -%}
+            {%- for p in coll.products limit: limit -%}
+              {%- if p.selling_plan_groups.size > 0 and p.available -%}
+                {%- assign sub_count = sub_count | plus: 1 -%}
+                <label class="blko-sub-flavor"><input type="radio" name="flavor" value="{{ p.handle }}"{% if sub_count == 1 %} checked{% endif %}><span class="blko-sub-flavor__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 15vw, 40vw' %}</span><span class="blko-sub-flavor__check">{% render 'icon', name: 'star' %}</span><b>{{ p.title | escape }}</b></label>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if sub_count == 0 -%}<p class="blko-alert blko-alert--err">{{ 'blko.content.subscription.none' | t }}</p>{%- endif -%}
+        </fieldset>
+      </form>
+      <aside class="blko-sub-summary" aria-live="polite">
+        <p class="blko-eyebrow">{{ 'blko.content.subscription.yours' | t }}</p>
+        <div class="blko-sub-summary__top"><img data-sub-summary-img src="" alt="" width="560" height="736" hidden><div><h3 data-sub-summary-name></h3><p data-sub-summary-frequency></p></div></div>
+        <fieldset class="blko-sub-freq blko-sub-freq--side"><legend>{{ 'blko.content.subscription.deliver_every' | t }}</legend><div class="blko-sub-freq__grid" data-sub-plans></div></fieldset>
+        <p class="blko-sub-price"><strong data-sub-price></strong><s data-sub-compare></s><span data-sub-save></span></p>
+        <button class="blko-btn blko-btn--block" type="button" data-sub-add data-track="cta-subscription-add" disabled>{{ 'blko.content.subscription.subscribe' | t }}</button>
+        <p class="blko-cta-note">{{ 'blko.content.subscription.note' | t }}</p>
+      </aside>
+    </div>
+  </div>
+  <script type="application/json" data-sub-data>
+[
+{%- assign first_item = true -%}
+{%- for p in coll.products limit: limit -%}
+  {%- if p.selling_plan_groups.size > 0 and p.available -%}
+    {%- assign v = p.selected_or_first_available_variant -%}
+    {%- unless first_item %},{% endunless -%}{%- assign first_item = false -%}
+    {"handle":{{ p.handle | json }},"title":{{ p.title | json }},"image":{{ p.featured_image | image_url: width: 560 | prepend: 'https:' | json }},"w":560,"h":{% if p.featured_image %}{{ 560 | divided_by: p.featured_image.aspect_ratio | round }}{% else %}560{% endif %},"variant":{{ v.id }},"price":{{ v.price }},"plans":[
+    {%- for plan in p.selling_plan_groups.first.selling_plans -%}
+      {%- assign adj = plan.price_adjustments.first -%}
+      {%- assign plan_price = v.price -%}
+      {%- if adj.value_type == 'percentage' -%}
+        {%- assign remain = 100 | minus: adj.value -%}
+        {%- assign plan_price = v.price | times: remain | divided_by: 100 -%}
+      {%- elsif adj.value_type == 'fixed_amount' -%}
+        {%- assign plan_price = v.price | minus: adj.value -%}
+      {%- elsif adj.value_type == 'price' -%}
+        {%- assign plan_price = adj.value -%}
+      {%- endif -%}
+      {"id":{{ plan.id }},"name":{{ plan.name | json }},"price":{{ plan_price }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]}
+  {%- endif -%}
+{%- endfor -%}
+]
+  </script>
+</section>
+{%- else -%}
+<section class="blko-section blko-section--tint" id="member-box" aria-labelledby="manage-title" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <div class="blko-section__head">{%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}<h2 id="manage-title">{% render 'content-copy', text: heading, esc: true %}</h2></div>
+    <div class="blko-sub-guest">
+      <p>{% render 'content-copy', text: manage_text, esc: true %}</p>
+      {%- if customer -%}
+        <a class="blko-btn" href="{{ routes.account_url }}" data-track="cta-subscription-account">{{ 'blko.content.subscription.manage' | t }}</a>
+      {%- else -%}
+        <a class="blko-btn" href="{{ routes.account_login_url }}" data-track="cta-subscription-signin">{{ 'blko.content.subscription.sign_in' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_subscription.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "view",
+      "label": "t:blko_schema.content.content_subscription.view.label",
+      "options": [
+        {
+          "value": "hero",
+          "label": "t:blko_schema.content.content_subscription.view.options.hero"
+        },
+        {
+          "value": "picker",
+          "label": "t:blko_schema.content.content_subscription.view.options.picker"
+        },
+        {
+          "value": "manage",
+          "label": "t:blko_schema.content.content_subscription.view.options.manage"
+        }
+      ],
+      "default": "hero"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_subscription.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "t:blko_schema.content.content_subscription.lead.label"
+    },
+    {
+      "type": "text",
+      "id": "attrs",
+      "label": "t:blko_schema.content.content_subscription.attrs.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:blko_schema.content.content_subscription.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:blko_schema.content.content_subscription.limit.label",
+      "min": 4,
+      "max": 50,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_subscription.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_subscription.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_subscription.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "manage_text",
+      "label": "t:blko_schema.content.content_subscription.manage_text.label"
+    }
+  ]
+}
+{% endschema %}

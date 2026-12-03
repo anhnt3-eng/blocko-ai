@@ -1,0 +1,15 @@
+{%- doc -%}
+  WebPage JSON-LD for a page template (BreadcrumbList is printed by the breadcrumb snippet inside the hero block).
+  @param {string} [type] - schema.org type: WebPage (default), AboutPage, ContactPage, CollectionPage, FAQPage
+  @param {string} [description] - page description
+{%- enddoc -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ type | default: 'WebPage' | json }},
+  "name": {{ page.title | default: page_title | json }},
+  "url": {{ canonical_url | json }},
+  "description": {{ description | default: page_description | strip_html | strip_newlines | truncate: 200 | json }},
+  "isPartOf": { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | json }} }
+}
+</script>

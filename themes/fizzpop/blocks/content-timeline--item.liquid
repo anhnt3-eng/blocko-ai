@@ -1,0 +1,34 @@
+{% doc %}
+  Timeline item. With a year it renders a dated entry, without one a numbered step.
+  @param {string} [year]
+  @param {string} [title]
+  @param {string} [text]
+{% enddoc %}
+{%- if year != blank -%}
+<li {{ block.shopify_attributes }}><span class="blko-timeline__year">{{ year | escape }}</span><h3>{% render 'content-copy', text: title, esc: true %}</h3><p>{% render 'content-copy', text: text, esc: true %}</p></li>
+{%- else -%}
+<li {{ block.shopify_attributes }}><strong>{% render 'content-copy', text: title, esc: true %}</strong>{% render 'content-copy', text: text, esc: true %}</li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_timeline__item.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "year",
+      "label": "t:blko_schema.content.content_timeline__item.year.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_timeline__item.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_timeline__item.text.label"
+    }
+  ]
+}
+{% endschema %}

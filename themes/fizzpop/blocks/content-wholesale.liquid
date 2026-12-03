@@ -1,0 +1,79 @@
+{% doc %}
+  Wholesale application (Shopify contact form, tagged wholesale).
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [facts] - facts as "bold|rest" separated by ;
+  @param {string} [note] - small print, html allowed
+  @param {string} [types] - business types separated by commas
+{% enddoc %}
+{%- liquid
+  assign fact_list = facts | default: '' | split: ';'
+  assign type_list = types | default: '' | split: ','
+-%}
+<section class="blko-section blko-section--tint" aria-labelledby="w-apply-t" id="w-apply" {{ block.shopify_attributes }}>
+  <div class="blko-container blko-ws">
+    <div class="blko-ws__intro">
+      <h2 id="w-apply-t">{% render 'content-copy', text: heading, esc: true %}</h2>
+      <p>{% render 'content-copy', text: text, esc: true %}</p>
+      {%- if fact_list.size > 0 -%}
+        <ul class="blko-ws__facts">{%- for fact in fact_list -%}{%- assign parts = fact | split: '|' -%}<li><strong>{% render 'content-copy', text: parts[0], esc: true %}</strong> {% render 'content-copy', text: parts[1], esc: true %}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+      {%- if note != blank %}<p class="blko-cta-note">{% render 'content-copy', text: note %}</p>{% endif -%}
+    </div>
+    <div class="blko-card blko-ws__form">
+      {%- form 'contact', class: 'blko-cform', id: 'blko-wholesale-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="wholesale">
+        <div class="blko-ws__grid">
+          <div class="blko-field"><label for="w-business">{{ 'blko.content.form.business' | t }}</label><input class="blko-input" id="w-business" name="contact[business]" type="text" autocomplete="organization" required><span class="blko-field__err" hidden>{{ 'blko.content.form.required' | t }}</span></div>
+          <div class="blko-field"><label for="w-name">{{ 'blko.content.form.your_name' | t }}</label><input class="blko-input" id="w-name" name="contact[name]" type="text" autocomplete="name" value="{{ customer.name | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.required' | t }}</span></div>
+          <div class="blko-field"><label for="w-email">{{ 'blko.content.form.work_email' | t }}</label><input class="blko-input" id="w-email" name="contact[email]" type="email" autocomplete="email" value="{{ customer.email | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.required' | t }}</span></div>
+          <div class="blko-field"><label for="w-phone">{{ 'blko.content.form.phone' | t }}</label><input class="blko-input" id="w-phone" name="contact[phone]" type="tel" autocomplete="tel"></div>
+          {%- if type_list.size > 0 -%}
+          <div class="blko-field"><label for="w-type">{{ 'blko.content.form.business_type' | t }}</label><select class="blko-select" id="w-type" name="contact[business_type]" required><option value="">{{ 'blko.content.form.choose_one' | t }}</option>{%- for t in type_list -%}<option>{{ t | strip | escape }}</option>{%- endfor -%}</select><span class="blko-field__err" hidden>{{ 'blko.content.form.required' | t }}</span></div>
+          {%- endif -%}
+          <div class="blko-field"><label for="w-locations">{{ 'blko.content.form.locations' | t }}</label><input class="blko-input" id="w-locations" name="contact[locations]" type="number" autocomplete="off" min="1" inputmode="numeric"></div>
+        </div>
+        <div class="blko-field"><label for="w-site">{{ 'blko.content.form.website' | t }}</label><input class="blko-input" id="w-site" name="contact[website]" type="url" autocomplete="url"></div>
+        <div class="blko-field"><label for="w-msg">{{ 'blko.content.form.anything_else' | t }}</label><textarea class="blko-textarea" id="w-msg" name="contact[body]" rows="3"></textarea></div>
+        <button class="blko-btn blko-btn--block" type="submit" data-track="cta-wholesale-submit">{{ 'blko.content.form.send_application' | t }}</button>
+        {%- if form.posted_successfully? -%}<p class="blko-alert blko-alert--ok" role="status">{{ 'blko.content.form.application_sent' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="blko-alert blko-alert--err" role="alert">{{ 'blko.content.form.failed' | t }}</p>{%- endif -%}
+      {%- endform -%}
+      <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>{{ 'blko.content.form.application_sent' | t }}</p>
+      <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>{{ 'blko.content.form.failed' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_wholesale.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_wholesale.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_wholesale.text.label"
+    },
+    {
+      "type": "text",
+      "id": "facts",
+      "label": "t:blko_schema.content.content_wholesale.facts.label"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "t:blko_schema.content.content_wholesale.note.label"
+    },
+    {
+      "type": "text",
+      "id": "types",
+      "label": "t:blko_schema.content.content_wholesale.types.label"
+    }
+  ]
+}
+{% endschema %}

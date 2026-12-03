@@ -1,0 +1,40 @@
+{%- comment -%} Home. Every block reads its content from block settings, collections, products, the blog and Blocko endpoints. Order of blocks = order of sections on the page. {%- endcomment -%}
+{% assign page_css = 'pages-shop.css,extra-commerce.css' %}
+{% assign page_js = 'shop-apps.js,shop-reviews.js' %}
+{% block 'shop-strings' %}
+{% endblock %}
+{% block 'shop-hero', price_collection: collections['all'] %}
+{% endblock %}
+
+{% block 'shop-marquee' %}
+{% endblock %}
+
+{% block 'shop-collection-tabs' %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['frontpage'], limit: 4, item_index: 1 %}{% endblock %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-9g-fiber'], limit: 4, item_index: 2 %}{% endblock %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-6g-fiber'], limit: 4, item_index: 3 %}{% endblock %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-limited-edition'], limit: 4, item_index: 4 %}{% endblock %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['variety-packs'], limit: 4, item_index: 5 %}{% endblock %}
+{% endblock %}
+
+{% block 'shop-why' %}
+  {% block 'shop-why--item', icon: 'leaf', item_index: 1 %}{% endblock %}
+  {% block 'shop-why--item', icon: 'sugar', item_index: 2 %}{% endblock %}
+  {% block 'shop-why--item', icon: 'plant', item_index: 3 %}{% endblock %}
+  {% block 'shop-why--item', icon: 'flavors', item_index: 4 %}{% endblock %}
+{% endblock %}
+
+{% block 'shop-reviews-proof' %}
+{% endblock %}
+
+{% block 'shop-flavor-finder' %}
+  {% block 'shop-flavor-finder--line', line_collection: collections['shop-9g-fiber'] %}{% endblock %}
+  {% block 'shop-flavor-finder--line', line_collection: collections['shop-6g-fiber'] %}{% endblock %}
+  {% block 'shop-flavor-finder--line', line_collection: collections['olipop-minis'] %}{% endblock %}
+{% endblock %}
+
+{% block 'shop-save' %}
+{% endblock %}
+
+{% block 'shop-journal', journal_blog: blogs['news'], count: 3 %}
+{% endblock %}

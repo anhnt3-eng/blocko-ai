@@ -1,0 +1,71 @@
+{% doc %}
+  Product cards from a collection. Renders nothing when the collection is empty.
+  @param {collection} [collection] - collection picker
+  @param {number} [count]
+  @param {number} [cols]
+  @param {string} [tone]
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [foot_label]
+  @param {string} [foot_to]
+  @param {string} [foot_class]
+{% enddoc %}
+{%- liquid
+  assign count = count | default: 4
+  assign cols = cols | default: 4
+  assign uid = uid | default: 'products'
+  assign coll = collection
+  if coll == blank
+    assign coll = collections['all']
+  endif
+-%}
+{%- if coll.products_count > 0 -%}
+{% capture cw_inner %}
+<div class="blko-grid blko-grid--{{ cols }}">
+  {%- for p in coll.products limit: count -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}
+</div>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, foot_label: foot_label, foot_to: foot_to, foot_class: foot_class, inner: cw_inner %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_products.name",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:blko_schema.content.content_products.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "t:blko_schema.content.content_products.count.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_products.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_products.text.label"
+    },
+    {
+      "type": "text",
+      "id": "foot_label",
+      "label": "t:blko_schema.content.content_products.foot_label.label"
+    },
+    {
+      "type": "text",
+      "id": "foot_to",
+      "label": "t:blko_schema.content.content_products.foot_to.label"
+    }
+  ]
+}
+{% endschema %}

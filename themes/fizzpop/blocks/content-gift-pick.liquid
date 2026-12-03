@@ -1,0 +1,77 @@
+{% doc %}
+  Gift pack picker: radio cards from a collection, the button links to the chosen product.
+  @param {collection} [collection]
+  @param {number} [count]
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [button_label]
+  @param {string} [note] - html allowed
+{% enddoc %}
+{%- liquid
+  assign coll = collection
+  if coll == blank
+    assign coll = collections['all']
+  endif
+  assign count = count | default: 3
+  assign uid = uid | default: 'gp'
+-%}
+{%- if coll.products_count > 0 -%}
+{% capture cw_inner %}
+<fieldset class="blko-ps-picks" data-gift-pick>
+  <legend class="blko-sr">{{ 'blko.content.gift.choose' | t }}</legend>
+  <div class="blko-ps-picks__grid">
+    {%- for p in coll.products limit: count -%}
+      <label class="blko-ps-pick"><input type="radio" name="pack" value="{{ p.handle }}" data-url="{{ p.url }}" data-title="{{ p.title | escape }}"{% if forloop.first %} checked{% endif %}><span class="blko-ps-pick__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 20vw, 40vw' %}</span><span class="blko-ps-pick__body"><strong>{{ p.title | escape }}</strong>{% render 'price', price: p.price, compare_at: p.compare_at_price %}</span></label>
+    {%- endfor -%}
+  </div>
+</fieldset>
+<div class="blko-ps-center">
+  <a class="blko-btn" href="{{ coll.products.first.url }}" data-gift-cta data-track="cta-gift-offer-pack">{% render 'content-copy', text: button_label, esc: true %}</a>
+  <span class="blko-cta-price" data-gift-name>{{ coll.products.first.title | escape }}</span>
+</div>
+{%- if note != blank %}<p class="blko-ps-note blko-center">{% render 'content-copy', text: note %}</p>{% endif -%}
+{% endcapture %}{% render 'content-wrap', uid: uid, heading: heading, text: text, inner: cw_inner %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_gift_pick.name",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:blko_schema.content.content_gift_pick.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "t:blko_schema.content.content_gift_pick.count.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_gift_pick.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_gift_pick.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_gift_pick.button_label.label"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "t:blko_schema.content.content_gift_pick.note.label"
+    }
+  ]
+}
+{% endschema %}

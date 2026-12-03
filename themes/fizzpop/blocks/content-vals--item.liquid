@@ -1,0 +1,31 @@
+{% doc %}
+  Value item.
+  @param {string} [tone]
+  @param {string} [svg] - inner svg markup (24x24)
+  @param {string} [title]
+  @param {string} [text]
+{% enddoc %}
+<li {{ block.shopify_attributes }}><span class="blko-vals__ico"{% if tone != blank %} data-tone="{{ tone }}"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true">{{ svg }}</svg></span><h3>{% render 'content-copy', text: title, esc: true %}</h3><p>{% render 'content-copy', text: text, esc: true %}</p></li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_vals__item.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_vals__item.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_vals__item.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "svg",
+      "label": "t:blko_schema.content.content_vals__item.svg.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{% doc %}
+  Home flavor finder ("Pick your fiber line"): heading plus line cards (child blocks shop-flavor-finder--line), each tied to a collection.
+{% enddoc %}
+{%- liquid
+  assign d_heading = 'blko.shop.finder.heading' | t
+  assign d_text = 'blko.shop.finder.text' | t
+  assign heading = heading | default: d_heading
+  assign text = text | default: d_text
+-%}
+<section class="blko-section" aria-labelledby="fiber-title">
+  <div class="blko-container">
+    <div class="blko-section__head">
+      <h2 id="fiber-title">{{ heading | escape }}</h2>
+      {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="blko-flines">{{ content }}</ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_flavor_finder.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.shop.shop_flavor_finder.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_flavor_finder.text.label"
+    }
+  ]
+}
+{% endschema %}

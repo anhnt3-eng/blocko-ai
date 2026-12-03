@@ -1,0 +1,38 @@
+{% doc %}
+  Stats marquee. One item per line in the Items setting. Second row is an aria-hidden duplicate for the loop animation.
+{% enddoc %}
+{%- liquid
+  assign d_items = 'blko.shop.marquee.items' | t
+  assign d_label = 'blko.shop.marquee.label' | t
+  assign items = items | default: d_items
+  assign label = label | default: d_label
+  assign mq_list = items | newline_to_br | split: '<br />'
+-%}
+{%- if mq_list.size > 0 -%}
+<section class="blko-marquee" aria-label="{{ label | escape }}">
+  <div class="blko-marquee__track">
+    {%- for row in (1..2) -%}
+      <ul class="blko-marquee__row"{% if row == 2 %} aria-hidden="true"{% endif %}>
+        {%- for it in mq_list -%}{%- assign it_text = it | strip -%}{%- if it_text != blank -%}<li>{{ it_text | escape }}</li><li aria-hidden="true"><span class="blko-marquee__dot" aria-hidden="true">&#10022;</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_marquee.name",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "t:blko_schema.shop.shop_marquee.items.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.shop.shop_marquee.label.label"
+    }
+  ]
+}
+{% endschema %}

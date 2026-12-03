@@ -1,0 +1,9 @@
+{% capture seo_fallback %}Keep your favorite {{ shop.name }} flavors here, then move them to your cart whenever you are ready.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'compact', title: 'Your wishlist', lead: 'Flavors you saved for later, all in one place.' %}{% endblock %}
+
+{% block 'content-wishlist', guest_heading: 'Saved on this device', guest_text: 'Sign in to keep it across your devices.', empty_heading: 'Your wishlist is ready for a favorite', empty_text: 'Tap the heart on any flavor to save it here for later.', empty_button: 'Shop all flavors', recs_heading: 'Start with these best sellers', recs_text: 'Fan favorites, picked by thousands of sippers.' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

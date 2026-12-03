@@ -1,0 +1,27 @@
+{%- doc -%}
+  Copy helper for content blocks. Replaces tokens in merchant copy: [shop] shop name, [threshold] free shipping amount, [percent] subscription percent, [email] shop email, [to:key] page url (see content-url).
+  @param {string} text - copy (plain text or html)
+  @param {boolean} [esc] - true = html-escape the result (use for plain text in headings, alt, attributes)
+{%- enddoc -%}
+{%- liquid
+  assign cc_thr = settings.free_shipping_threshold | default: 70 | times: 100 | money_without_trailing_zeros
+  assign cc_pct = settings.subscription_percent | default: 15 | append: '%'
+  assign cc_out = text | default: '' | replace: '[shop]', shop.name | replace: '[threshold]', cc_thr | replace: '[percent]', cc_pct | replace: '[email]', shop.email
+  if cc_out contains '[to:'
+    assign cc_keys = 'home,about,ingredients,education,quality,sustainability,careers,press,faq,contact,guarantee,accessibility,rewards,subscription,referral,locator,track,wholesale,bundle-builder,gift-offer,reviews,why-us,landing,signup,giveaway-rules,wishlist,gift-card,shop,collections,search,cart,account,login,register,blog,privacy,terms,refund,shipping' | split: ','
+    for cc_key in cc_keys
+      assign cc_tok = '[to:' | append: cc_key | append: ']'
+      if cc_out contains cc_tok
+        capture cc_u
+          render 'content-url', to: cc_key
+        endcapture
+        assign cc_out = cc_out | replace: cc_tok, cc_u
+      endif
+    endfor
+  endif
+  if esc
+    echo cc_out | escape
+  else
+    echo cc_out
+  endif
+-%}

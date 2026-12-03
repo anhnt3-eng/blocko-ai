@@ -1,0 +1,198 @@
+---
+title: Build your own 12-pack | fizzpop
+description: Pick 6, 12 or 24 cans from 23 prebiotic soda flavors. Watch the pack fill, then add it to your cart.
+canonical: product-mix-match.html
+og_image: img/banner-bundle-builder-d.webp
+og_alt: Bright fizzpop scene with real cans and playful color
+og_type: product
+jsonld:
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{base}}/index.html"},{"@type":"ListItem","position":2,"name":"Variety packs","item":"{{base}}/collection.html?c=variety-packs"},{"@type":"ListItem","position":3,"name":"Build your own pack","item":"{{base}}/product-mix-match.html"}]}
+---
+<link rel="stylesheet" href="../assets/extra-commerce.css">
+<link rel="stylesheet" href="../assets/bundle-pdp.css">
+<section class="blko-section blko-mm-head" aria-labelledby="mm-title">
+  <div class="blko-container">
+    <nav aria-label="Breadcrumb"><ol class="blko-breadcrumb"><li><a href="index.html">Home</a></li><li><a href="collection.html?c=variety-packs">Variety packs</a></li><li aria-current="page">Build your own pack</li></ol></nav>
+    <h1 id="mm-title">Build your own 12-pack.</h1>
+    <p class="blko-banner__lead">Pick a size, then fill it with any of our 23 flavors.</p>
+  </div>
+</section>
+
+<section class="blko-section blko-section--tint" aria-labelledby="mm-pick-title" id="app-bundle-mix" data-blko-app="bundle-mix">
+  <!-- Blocko block: bundle-mix. Liquid: pack sizes, tier prices and the flavor list come from Blocko
+       GET /apps/blocko/bundles?type=mix ; the chosen flavors go into the cart as line item properties (_bundleId, _bundleSize). -->
+  <div class="blko-container">
+    <h2 id="mm-pick-title" class="blko-sr">Choose your cans</h2>
+    <fieldset class="blko-mm-sizes" data-mm-sizes data-blko-mock>
+      <legend>Pack size</legend>
+      <label class="blko-mm-size"><input type="radio" name="mm-size" value="6" data-price="19.99"><span><strong>6 cans</strong><small>$19.99 &middot; $3.33 a can</small></span></label>
+      <label class="blko-mm-size"><input type="radio" name="mm-size" value="12" data-price="35.99" checked><span><strong>12 cans</strong><small>$35.99 &middot; $3.00 a can</small></span></label>
+      <label class="blko-mm-size"><input type="radio" name="mm-size" value="24" data-price="67.99"><span><strong>24 cans</strong><small>$67.99 &middot; $2.83 a can</small></span></label>
+    </fieldset>
+    <p class="blko-cta-note blko-mm-tiernote">Bigger packs lower the price per can.</p>
+    <div class="blko-bb" data-mm>
+      <div>
+        <div class="blko-bb__grid" data-mm-grid>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="pomegranate-sparkle" data-title="Pomegranate Sparkle" data-flavor="berry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-pomegranate-sparkle.webp}}" alt="Pomegranate Sparkle can" width="560" height="741" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Pomegranate Sparkle</h3><small>6g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Pomegranate Sparkle" disabled>&minus;</button><output aria-live="polite" aria-label="Pomegranate Sparkle cans">0</output><button type="button" data-step="1" aria-label="Add one Pomegranate Sparkle">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="orange-cream" data-title="Orange Cream" data-flavor="orange">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-orange-cream.webp}}" alt="Orange Cream can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Orange Cream</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Orange Cream" disabled>&minus;</button><output aria-live="polite" aria-label="Orange Cream cans">0</output><button type="button" data-step="1" aria-label="Add one Orange Cream">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="crisp-apple" data-title="Crisp Apple" data-flavor="apple">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-crisp-apple.webp}}" alt="Crisp Apple can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Crisp Apple</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Crisp Apple" disabled>&minus;</button><output aria-live="polite" aria-label="Crisp Apple cans">0</output><button type="button" data-step="1" aria-label="Add one Crisp Apple">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="classic-grape" data-title="Classic Grape" data-flavor="grape">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-classic-grape.webp}}" alt="Classic Grape can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Classic Grape</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Classic Grape" disabled>&minus;</button><output aria-live="polite" aria-label="Classic Grape cans">0</output><button type="button" data-step="1" aria-label="Add one Classic Grape">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="strawberry-vanilla" data-title="Strawberry Vanilla" data-flavor="berry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-strawberry-vanilla.webp}}" alt="Strawberry Vanilla can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Strawberry Vanilla</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Strawberry Vanilla" disabled>&minus;</button><output aria-live="polite" aria-label="Strawberry Vanilla cans">0</output><button type="button" data-step="1" aria-label="Add one Strawberry Vanilla">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="vintage-cola" data-title="Vintage Cola" data-flavor="cola">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-vintage-cola.webp}}" alt="Vintage Cola can" width="560" height="737" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Vintage Cola</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Vintage Cola" disabled>&minus;</button><output aria-live="polite" aria-label="Vintage Cola cans">0</output><button type="button" data-step="1" aria-label="Add one Vintage Cola">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="ginger-ale" data-title="Ginger Ale" data-flavor="ginger">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-ginger-ale.webp}}" alt="Ginger Ale can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Ginger Ale</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Ginger Ale" disabled>&minus;</button><output aria-live="polite" aria-label="Ginger Ale cans">0</output><button type="button" data-step="1" aria-label="Add one Ginger Ale">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="cream-soda" data-title="Cream Soda" data-flavor="cream">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-cream-soda.webp}}" alt="Cream Soda can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Cream Soda</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Cream Soda" disabled>&minus;</button><output aria-live="polite" aria-label="Cream Soda cans">0</output><button type="button" data-step="1" aria-label="Add one Cream Soda">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="classic-root-beer" data-title="Classic Root Beer" data-flavor="cola">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-classic-root-beer.webp}}" alt="Classic Root Beer can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Classic Root Beer</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Classic Root Beer" disabled>&minus;</button><output aria-live="polite" aria-label="Classic Root Beer cans">0</output><button type="button" data-step="1" aria-label="Add one Classic Root Beer">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="citrus-rush" data-title="Citrus Rush" data-flavor="citrus">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-citrus-rush.webp}}" alt="Citrus Rush can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Citrus Rush</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Citrus Rush" disabled>&minus;</button><output aria-live="polite" aria-label="Citrus Rush cans">0</output><button type="button" data-step="1" aria-label="Add one Citrus Rush">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="lemon-lime" data-title="Lemon Lime" data-flavor="lime">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-lemon-lime.webp}}" alt="Lemon Lime can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Lemon Lime</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Lemon Lime" disabled>&minus;</button><output aria-live="polite" aria-label="Lemon Lime cans">0</output><button type="button" data-step="1" aria-label="Add one Lemon Lime">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="cherry-cola" data-title="Cherry Cola" data-flavor="cherry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-cherry-cola.webp}}" alt="Cherry Cola can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Cherry Cola</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Cherry Cola" disabled>&minus;</button><output aria-live="polite" aria-label="Cherry Cola cans">0</output><button type="button" data-step="1" aria-label="Add one Cherry Cola">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="raspberry-sherbet" data-title="Raspberry Sherbet" data-flavor="berry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-raspberry-sherbet.webp}}" alt="Raspberry Sherbet can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Raspberry Sherbet</h3><small>6g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Raspberry Sherbet" disabled>&minus;</button><output aria-live="polite" aria-label="Raspberry Sherbet cans">0</output><button type="button" data-step="1" aria-label="Add one Raspberry Sherbet">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="blackberry-vanilla" data-title="Blackberry Vanilla" data-flavor="grape">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-blackberry-vanilla.webp}}" alt="Blackberry Vanilla can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Blackberry Vanilla</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Blackberry Vanilla" disabled>&minus;</button><output aria-live="polite" aria-label="Blackberry Vanilla cans">0</output><button type="button" data-step="1" aria-label="Add one Blackberry Vanilla">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="shirley-temple" data-title="Shirley Temple" data-flavor="cherry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-shirley-temple.webp}}" alt="Shirley Temple can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Shirley Temple</h3><small>6g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Shirley Temple" disabled>&minus;</button><output aria-live="polite" aria-label="Shirley Temple cans">0</output><button type="button" data-step="1" aria-label="Add one Shirley Temple">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="peaches-cream" data-title="Peaches &amp; Cream" data-flavor="peach">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-peaches-cream.webp}}" alt="Peaches &amp; Cream can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Peaches &amp; Cream</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Peaches &amp; Cream" disabled>&minus;</button><output aria-live="polite" aria-label="Peaches &amp; Cream cans">0</output><button type="button" data-step="1" aria-label="Add one Peaches &amp; Cream">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="watermelon-lime" data-title="Watermelon Lime" data-flavor="cherry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-watermelon-lime.webp}}" alt="Watermelon Lime can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Watermelon Lime</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Watermelon Lime" disabled>&minus;</button><output aria-live="polite" aria-label="Watermelon Lime cans">0</output><button type="button" data-step="1" aria-label="Add one Watermelon Lime">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="banana-cream" data-title="Banana Cream" data-flavor="banana">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-banana-cream.webp}}" alt="Banana Cream can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Banana Cream</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Banana Cream" disabled>&minus;</button><output aria-live="polite" aria-label="Banana Cream cans">0</output><button type="button" data-step="1" aria-label="Add one Banana Cream">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="orange-squeeze" data-title="Orange Squeeze" data-flavor="orange">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-orange-squeeze.webp}}" alt="Orange Squeeze can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Orange Squeeze</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Orange Squeeze" disabled>&minus;</button><output aria-live="polite" aria-label="Orange Squeeze cans">0</output><button type="button" data-step="1" aria-label="Add one Orange Squeeze">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="doctor-goodwin" data-title="Doctor Goodwin" data-flavor="grape">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-doctor-goodwin.webp}}" alt="Doctor Goodwin can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Doctor Goodwin</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Doctor Goodwin" disabled>&minus;</button><output aria-live="polite" aria-label="Doctor Goodwin cans">0</output><button type="button" data-step="1" aria-label="Add one Doctor Goodwin">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="tropical-punch" data-title="Tropical Punch" data-flavor="tropical">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-tropical-punch.webp}}" alt="Tropical Punch can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Tropical Punch</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Tropical Punch" disabled>&minus;</button><output aria-live="polite" aria-label="Tropical Punch cans">0</output><button type="button" data-step="1" aria-label="Add one Tropical Punch">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="cherry-vanilla" data-title="Cherry Vanilla" data-flavor="cherry">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-cherry-vanilla.webp}}" alt="Cherry Vanilla can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Cherry Vanilla</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Cherry Vanilla" disabled>&minus;</button><output aria-live="polite" aria-label="Cherry Vanilla cans">0</output><button type="button" data-step="1" aria-label="Add one Cherry Vanilla">+</button></div>
+          </div>
+        </article>
+        <article class="blko-bb__card" data-mm-card data-qty="0" data-slug="ginger-lemon" data-title="Ginger Lemon" data-flavor="ginger">
+          <div class="blko-bb__pic"><img src="{{asset:img/can-ginger-lemon.webp}}" alt="Ginger Lemon can" width="560" height="736" loading="lazy"></div>
+          <div class="blko-bb__body"><h3>Ginger Lemon</h3><small>9g fiber &middot; 5g sugar or less</small>
+            <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="Remove one Ginger Lemon" disabled>&minus;</button><output aria-live="polite" aria-label="Ginger Lemon cans">0</output><button type="button" data-step="1" aria-label="Add one Ginger Lemon">+</button></div>
+          </div>
+        </article>
+        </div>
+      </div>
+      <aside class="blko-bb__rail" aria-label="Your pack">
+        <p class="blko-eyebrow">Your pack</p>
+        <p class="blko-bb__count" data-mm-count aria-live="polite">0 of 12 picked</p>
+        <progress value="0" max="12" aria-label="Cans picked" data-mm-bar>0</progress>
+        <p class="blko-ec-note" data-mm-msg role="status" aria-live="polite">Pick 12 more cans to fill your pack.</p>
+        <ul class="blko-bb__list" data-mm-list aria-label="Chosen flavors"></ul>
+        <div class="blko-mm-sum">
+          <p class="blko-bb__price" data-mm-price>$35.99 <small>for 12 cans</small></p>
+          <p class="blko-bp__save" data-mm-save data-blko-mock>You save $3.99 vs two 6-packs</p>
+        </div>
+        <div class="blko-cta-row">
+          <button class="blko-btn" type="button" data-mm-add data-add="mix" data-title="Build your own pack" data-pack="12 cans" data-price="35.99" data-img="../assets/img/pack-favorites-variety-pack.webp" data-track="cta-mix-add" disabled>Add pack to cart</button>
+        </div>
+        <div class="blko-bb__tools">
+          <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-mm-surprise data-track="cta-mix-surprise">Surprise me</button>
+          <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-mm-clear data-track="cta-mix-clear">Clear</button>
+        </div>
+        <p class="blko-ec-note blko-mm-ship">Free shipping from $50 in the contiguous US.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<script src="../assets/bundle-pdp.js" defer></script>

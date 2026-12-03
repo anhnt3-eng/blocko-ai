@@ -1,0 +1,9 @@
+{% assign page_css = 'extra-system.css,pages-shop.css' %}
+{% render 'content-json-ld', type: 'WebPage', description: page_description %}
+
+{% block 'content-hero', style: 'compact' %}{% endblock %}
+
+{% assign page_shop_label = 'blko.content.page.shop' | t %}
+{% block 'content-section', uid: 'page-body' %}
+  {% block 'content-rich', kind: 'prose', narrow: true, use_page: true, button_label: page_shop_label, button_to: 'shop' %}{% endblock %}
+{% endblock %}

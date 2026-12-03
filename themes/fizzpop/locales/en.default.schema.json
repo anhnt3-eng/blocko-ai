@@ -1,0 +1,1309 @@
+{
+  "blko_schema": {
+    "shop": {
+      "shop_bundle_inside": {
+        "name": "Bundle contents",
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "shop_bundle_nutrition": {
+        "name": "Bundle nutrition",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "shop_cart_main": {
+        "name": "Cart page",
+        "recs_collection": {
+          "label": "Recommendations collection",
+          "info": "Default: all products."
+        },
+        "recs_heading": {
+          "label": "Recommendations heading"
+        },
+        "recs_count": {
+          "label": "Recommended products"
+        }
+      },
+      "shop_collection_main": {
+        "name": "Collection page",
+        "page_size": {
+          "label": "Products per page"
+        },
+        "nav_collections": {
+          "label": "Collection tabs (handles, comma separated)",
+          "info": "Example: all, shop-9g-fiber, shop-6g-fiber, olipop-minis, variety-packs."
+        },
+        "show_promo": {
+          "label": "Show promo card"
+        },
+        "promo_eyebrow": {
+          "label": "Promo eyebrow"
+        },
+        "promo_heading": {
+          "label": "Promo heading"
+        },
+        "promo_text": {
+          "label": "Promo text"
+        },
+        "promo_button": {
+          "label": "Promo button label"
+        },
+        "promo_url": {
+          "label": "Promo button link"
+        }
+      },
+      "shop_collection_tabs__tab": {
+        "name": "Collection tab",
+        "tab_label": {
+          "label": "Tab label",
+          "info": "Empty = collection title."
+        },
+        "tab_collection": {
+          "label": "Collection"
+        },
+        "limit": {
+          "label": "Products"
+        },
+        "cta_label": {
+          "label": "Button label"
+        }
+      },
+      "shop_collection_tabs": {
+        "name": "Collection tabs",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro text"
+        },
+        "label": {
+          "label": "Tab list accessible label"
+        }
+      },
+      "shop_collections_list": {
+        "name": "Collections list",
+        "title": {
+          "label": "Page title (h1)"
+        },
+        "lead": {
+          "label": "Lead text"
+        },
+        "banner_alt": {
+          "label": "Banner alt text"
+        },
+        "featured_collection": {
+          "label": "Featured collection"
+        },
+        "grid_heading": {
+          "label": "Grid heading"
+        },
+        "grid_text": {
+          "label": "Grid text"
+        },
+        "page_size": {
+          "label": "Collections per page"
+        }
+      },
+      "shop_faq": {
+        "name": "FAQ",
+        "heading": {
+          "label": "Heading"
+        },
+        "metaobject_type": {
+          "label": "Metaobject type",
+          "info": "Type handle of the FAQ entries. Default: faq_item with fields question and answer."
+        },
+        "max": {
+          "label": "Questions shown"
+        }
+      },
+      "shop_flavor_finder__line": {
+        "name": "Line card",
+        "line_collection": {
+          "label": "Collection"
+        },
+        "image": {
+          "label": "Image",
+          "info": "Empty = collection image."
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "tag": {
+          "label": "Badge (for example 9g)"
+        },
+        "title": {
+          "label": "Title",
+          "info": "Empty = collection title."
+        },
+        "text": {
+          "label": "Text",
+          "info": "Empty = collection description."
+        },
+        "unit": {
+          "label": "Unit next to price"
+        },
+        "cta_label": {
+          "label": "Button label"
+        }
+      },
+      "shop_flavor_finder": {
+        "name": "Flavor finder",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "shop_hero": {
+        "name": "Home hero",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading (page h1)"
+        },
+        "lead": {
+          "label": "Lead text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_url": {
+          "label": "Button link"
+        },
+        "price_collection": {
+          "label": "Collection for the from price",
+          "info": "Lowest price in this collection is shown next to the button."
+        },
+        "image": {
+          "label": "Desktop image"
+        },
+        "image_mobile": {
+          "label": "Mobile image"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        }
+      },
+      "shop_journal": {
+        "name": "Journal",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "journal_blog": {
+          "label": "Blog",
+          "info": "Default handle: news."
+        },
+        "tag": {
+          "label": "Only articles with this tag"
+        },
+        "count": {
+          "label": "Articles"
+        },
+        "button_label": {
+          "label": "Button label"
+        }
+      },
+      "shop_marquee": {
+        "name": "Marquee",
+        "items": {
+          "label": "Items (one per line)"
+        },
+        "label": {
+          "label": "Accessible label"
+        }
+      },
+      "shop_metafield": {
+        "name": "Metafield",
+        "source": {
+          "label": "Read from",
+          "option_product": "Product",
+          "option_collection": "Collection",
+          "option_shop": "Shop",
+          "option_page": "Page",
+          "option_article": "Article"
+        },
+        "key": {
+          "label": "Metafield (namespace.key)",
+          "info": "Example: custom.story"
+        },
+        "label": {
+          "label": "Label (heading)"
+        },
+        "json_key": {
+          "label": "JSON key",
+          "info": "Only for JSON metafields. Empty = print every key."
+        }
+      },
+      "shop_mixmatch": {
+        "name": "Mix and match",
+        "title": {
+          "label": "Title (page h1)"
+        },
+        "lead": {
+          "label": "Lead"
+        },
+        "flavors_collection": {
+          "label": "Flavors collection",
+          "info": "Every available product here can be picked. Default: drinks."
+        },
+        "max_flavors": {
+          "label": "Max flavors"
+        }
+      },
+      "shop_product_fbt": {
+        "name": "Bought together",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "add_label": {
+          "label": "Button label"
+        }
+      },
+      "shop_product_main": {
+        "name": "Product main",
+        "eyebrow": {
+          "label": "Eyebrow",
+          "info": "Empty = product type."
+        },
+        "trust_lines": {
+          "label": "Trust lines (Title | text, one per line)"
+        },
+        "sticky": {
+          "label": "Sticky add to cart bar"
+        }
+      },
+      "shop_product_related": {
+        "name": "Related products",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "related_collection": {
+          "label": "Collection",
+          "info": "Empty = collection of this product."
+        },
+        "count": {
+          "label": "Products"
+        }
+      },
+      "shop_product_story": {
+        "name": "Product story",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "show_shipping": {
+          "label": "Show shipping tab"
+        }
+      },
+      "shop_reviews_proof": {
+        "name": "Reviews proof",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "proof_product": {
+          "label": "Product whose reviews to show"
+        },
+        "max_cards": {
+          "label": "Review cards"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_url": {
+          "label": "Button link"
+        }
+      },
+      "shop_reviews": {
+        "name": "Reviews",
+        "heading": {
+          "label": "Heading"
+        },
+        "write_label": {
+          "label": "Write a review label"
+        },
+        "write_url": {
+          "label": "Write a review link"
+        }
+      },
+      "shop_save": {
+        "name": "Subscribe and rewards",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "header_1": "Subscribe card",
+        "sub_image": {
+          "label": "Image"
+        },
+        "sub_image_alt": {
+          "label": "Image alt text"
+        },
+        "sub_eyebrow": {
+          "label": "Eyebrow"
+        },
+        "sub_heading": {
+          "label": "Heading"
+        },
+        "sub_text": {
+          "label": "Text"
+        },
+        "sub_steps": {
+          "label": "Steps (one per line)",
+          "info": "[percent] becomes the subscription percent from theme settings."
+        },
+        "sub_button": {
+          "label": "Button label"
+        },
+        "sub_url": {
+          "label": "Button link"
+        },
+        "sub_product": {
+          "label": "Product for the from price",
+          "info": "Uses the first selling plan of this product."
+        },
+        "sub_unit": {
+          "label": "Unit next to price"
+        },
+        "header_2": "Rewards card",
+        "rw_image": {
+          "label": "Image"
+        },
+        "rw_image_alt": {
+          "label": "Image alt text"
+        },
+        "rw_eyebrow": {
+          "label": "Eyebrow"
+        },
+        "rw_heading": {
+          "label": "Heading"
+        },
+        "rw_text": {
+          "label": "Text"
+        },
+        "rw_button": {
+          "label": "Button label"
+        },
+        "rw_url": {
+          "label": "Button link"
+        }
+      },
+      "shop_search_main": {
+        "name": "Search page",
+        "page_size": {
+          "label": "Results per page"
+        },
+        "suggest_menu": {
+          "label": "Suggestion links (empty results)",
+          "info": "Default: main-menu."
+        },
+        "recs_collection": {
+          "label": "Products to suggest",
+          "info": "Default: all products."
+        }
+      },
+      "shop_strings": {
+        "name": "Shop strings"
+      },
+      "shop_why__item": {
+        "name": "Why point",
+        "icon": {
+          "label": "Icon",
+          "option_leaf": "Leaf",
+          "option_sugar": "Square",
+          "option_plant": "Plant",
+          "option_flavors": "Circles"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "shop_why": {
+        "name": "Why us",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "lineup_image": {
+          "label": "Lineup image"
+        },
+        "lineup_alt": {
+          "label": "Lineup image alt text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_url": {
+          "label": "Button link"
+        }
+      }
+    },
+    "acct": {
+      "acct_loyalty_card": {
+        "name": "account loyalty card"
+      },
+      "acct_subs_manage": {
+        "name": "manage subscriptions"
+      },
+      "acct_subscriptions_card": {
+        "name": "acct subscriptions card"
+      }
+    },
+    "blko": {
+      "blko_accessibility": {
+        "name": "accessibility"
+      },
+      "blko_announcement": {
+        "name": "announcement"
+      },
+      "blko_cart_drawer": {
+        "name": "cart drawer"
+      },
+      "blko_chat": {
+        "name": "chat"
+      },
+      "blko_cookie_bar": {
+        "name": "cookie bar"
+      },
+      "blko_footer": {
+        "name": "footer"
+      },
+      "blko_header": {
+        "name": "header",
+        "menu_handle": {
+          "label": "Link list handle"
+        }
+      },
+      "blko_loyalty_launcher": {
+        "name": "loyalty launcher"
+      },
+      "blko_mobile_menu": {
+        "name": "mobile menu",
+        "menu_handle": {
+          "label": "Link list handle"
+        }
+      },
+      "blko_search_drawer": {
+        "name": "search drawer"
+      }
+    },
+    "content": {
+      "content_accordion__item": {
+        "name": "Question",
+        "question": {
+          "label": "Question"
+        },
+        "answer": {
+          "label": "Answer (HTML allowed)"
+        }
+      },
+      "content_accordion": {
+        "name": "Accordion",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "side": {
+          "label": "Heading on the left"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        }
+      },
+      "content_benefits__item": {
+        "name": "Benefit",
+        "image": {
+          "label": "Image"
+        },
+        "alt": {
+          "label": "Alt text"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "content_benefits": {
+        "name": "Benefits",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "content_bignums__item": {
+        "name": "Number",
+        "value": {
+          "label": "Value"
+        },
+        "label": {
+          "label": "Label"
+        }
+      },
+      "content_bignums": {
+        "name": "Big numbers",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "note": {
+          "label": "Footnote"
+        }
+      },
+      "content_bundle_builder": {
+        "name": "Box builder",
+        "collection": {
+          "label": "Products to pick from"
+        },
+        "size": {
+          "label": "Cans per box"
+        },
+        "limit": {
+          "label": "Products"
+        },
+        "steps": {
+          "label": "Steps (title|text; separated by ;)"
+        }
+      },
+      "content_cards__card": {
+        "name": "Card",
+        "tone": {
+          "label": "Tone",
+          "options": {
+            "": "None",
+            "grape": "Grape",
+            "berry": "Berry",
+            "citrus": "Citrus",
+            "lime": "Lime",
+            "orange": "Orange",
+            "apple": "Apple",
+            "peach": "Peach"
+          }
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link_to": {
+          "label": "Link (page key or url)"
+        }
+      },
+      "content_cards": {
+        "name": "Card grid",
+        "cols": {
+          "label": "Columns",
+          "options": {
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options": {
+            "": "Plain",
+            "tint": "Tint",
+            "pop": "Pop"
+          }
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "foot_label": {
+          "label": "Button label"
+        },
+        "foot_to": {
+          "label": "Button link"
+        }
+      },
+      "content_contact": {
+        "name": "Contact form",
+        "heading": {
+          "label": "Form heading"
+        },
+        "fast_heading": {
+          "label": "Side heading"
+        },
+        "topics": {
+          "label": "Topics (comma separated)"
+        }
+      },
+      "content_cta": {
+        "name": "Call to action",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        }
+      },
+      "content_empty": {
+        "name": "List or empty state",
+        "heading": {
+          "label": "Heading"
+        },
+        "type": {
+          "label": "Metaobject type"
+        },
+        "empty_title": {
+          "label": "Empty title"
+        },
+        "empty_text": {
+          "label": "Empty text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        }
+      },
+      "content_endcard": {
+        "name": "End card",
+        "image": {
+          "label": "Image"
+        },
+        "alt": {
+          "label": "Image alt text"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        }
+      },
+      "content_faq": {
+        "name": "FAQ",
+        "type": {
+          "label": "Metaobject type"
+        },
+        "help_title": {
+          "label": "Side help title"
+        },
+        "help_text": {
+          "label": "Side help text"
+        },
+        "cta_title": {
+          "label": "Bottom title"
+        },
+        "cta_text": {
+          "label": "Bottom text"
+        }
+      },
+      "content_gift_pick": {
+        "name": "Gift pack picker",
+        "collection": {
+          "label": "Packs"
+        },
+        "count": {
+          "label": "Packs"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "note": {
+          "label": "Note (HTML allowed)"
+        }
+      },
+      "content_hero": {
+        "name": "Page hero",
+        "title": {
+          "label": "Heading (h1)"
+        },
+        "lead": {
+          "label": "Lead"
+        },
+        "image": {
+          "label": "Banner image (optional)"
+        },
+        "alt": {
+          "label": "Banner alt text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link (page key or url)"
+        }
+      },
+      "content_kit__photo": {
+        "name": "Photo",
+        "image": {
+          "label": "Image"
+        },
+        "alt": {
+          "label": "Alt text"
+        },
+        "label": {
+          "label": "Label"
+        }
+      },
+      "content_kit": {
+        "name": "Photo kit",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        }
+      },
+      "content_locator": {
+        "name": "Store locator",
+        "type": {
+          "label": "Metaobject type"
+        },
+        "heading": {
+          "label": "Screen reader heading"
+        }
+      },
+      "content_loyalty__step": {
+        "name": "Rewards step",
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        }
+      },
+      "content_loyalty": {
+        "name": "Rewards section",
+        "view": {
+          "label": "View",
+          "options": {
+            "steps": "How it works",
+            "earn": "Ways to earn",
+            "tiers": "Tiers",
+            "redeem": "Rewards",
+            "me": "My points"
+          }
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "join_text": {
+          "label": "Join text"
+        },
+        "join_button": {
+          "label": "Join button"
+        },
+        "image": {
+          "label": "Image"
+        }
+      },
+      "content_manifesto": {
+        "name": "Manifesto",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading (HTML allowed)"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "content_page_body": {
+        "name": "Page body (admin content)",
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "content_policy_doc": {
+        "name": "Policy document",
+        "title": {
+          "label": "Heading (h1)"
+        },
+        "lead": {
+          "label": "Lead"
+        },
+        "html": {
+          "label": "Fallback document (HTML allowed)"
+        },
+        "a11y_button": {
+          "label": "Show accessibility menu button"
+        }
+      },
+      "content_products": {
+        "name": "Product cards",
+        "collection": {
+          "label": "Collection"
+        },
+        "count": {
+          "label": "Products"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "foot_label": {
+          "label": "Button label"
+        },
+        "foot_to": {
+          "label": "Button link"
+        }
+      },
+      "content_referral": {
+        "name": "Referral link",
+        "heading": {
+          "label": "Heading"
+        },
+        "guest_text": {
+          "label": "Guest text"
+        },
+        "login_label": {
+          "label": "Log in button"
+        },
+        "join_label": {
+          "label": "Join button"
+        }
+      },
+      "content_reviews": {
+        "name": "Reviews hub",
+        "heading": {
+          "label": "Heading"
+        },
+        "write_heading": {
+          "label": "Write heading"
+        },
+        "write_text": {
+          "label": "Write intro"
+        },
+        "collection": {
+          "label": "Products for the review form"
+        }
+      },
+      "content_rich": {
+        "name": "Rich copy",
+        "kind": {
+          "label": "Style",
+          "options": {
+            "prose": "Prose",
+            "card": "Card",
+            "lead": "Lead",
+            "note": "Note"
+          }
+        },
+        "html": {
+          "label": "Copy (HTML allowed)"
+        },
+        "narrow": {
+          "label": "Narrow"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        }
+      },
+      "content_section": {
+        "name": "Content section",
+        "tone": {
+          "label": "Background",
+          "options": {
+            "": "Plain",
+            "tint": "Tint",
+            "pop": "Pop"
+          }
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "foot_label": {
+          "label": "Button label"
+        },
+        "foot_to": {
+          "label": "Button link (page key or url)"
+        }
+      },
+      "content_signup": {
+        "name": "Sign up",
+        "legend": {
+          "label": "Channel question"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "note": {
+          "label": "Small print under the button"
+        },
+        "sms_note": {
+          "label": "SMS consent text"
+        }
+      },
+      "content_split": {
+        "name": "Image and text",
+        "tone": {
+          "label": "Background",
+          "options": {
+            "": "Plain",
+            "tint": "Tint"
+          }
+        },
+        "image": {
+          "label": "Image"
+        },
+        "alt": {
+          "label": "Image alt text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text (HTML allowed)"
+        },
+        "chips": {
+          "label": "Chips (comma separated)"
+        },
+        "fine": {
+          "label": "Small print"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_to": {
+          "label": "Button link"
+        },
+        "button2_label": {
+          "label": "Second button label"
+        },
+        "button2_to": {
+          "label": "Second button link"
+        }
+      },
+      "content_stats__item": {
+        "name": "Stat",
+        "value": {
+          "label": "Value"
+        },
+        "label": {
+          "label": "Label"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        }
+      },
+      "content_stats": {
+        "name": "Stats",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        }
+      },
+      "content_steps__step": {
+        "name": "Step",
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        }
+      },
+      "content_steps": {
+        "name": "Steps",
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "content_subscription": {
+        "name": "Subscription",
+        "view": {
+          "label": "View",
+          "options": {
+            "hero": "Hero",
+            "picker": "Plan picker",
+            "manage": "Manage box"
+          }
+        },
+        "title": {
+          "label": "Heading (hero)"
+        },
+        "lead": {
+          "label": "Lead (hero)"
+        },
+        "attrs": {
+          "label": "Highlights (comma separated)"
+        },
+        "collection": {
+          "label": "Products to offer"
+        },
+        "limit": {
+          "label": "Products"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "manage_text": {
+          "label": "Manage text"
+        }
+      },
+      "content_table__row": {
+        "name": "Row",
+        "cells": {
+          "label": "Cells (separated by |)"
+        }
+      },
+      "content_table": {
+        "name": "Table",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "caption": {
+          "label": "Caption (screen readers)"
+        },
+        "head": {
+          "label": "Header cells (separated by |)"
+        },
+        "note": {
+          "label": "Note"
+        }
+      },
+      "content_tiles__tile": {
+        "name": "Tile",
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link_to": {
+          "label": "Link (url or mailto)"
+        }
+      },
+      "content_tiles": {
+        "name": "Tiles",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        }
+      },
+      "content_timeline__item": {
+        "name": "Timeline item",
+        "year": {
+          "label": "Year or label"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "content_timeline": {
+        "name": "Timeline",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "narrow": {
+          "label": "Narrow"
+        }
+      },
+      "content_track__step": {
+        "name": "Order step",
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        }
+      },
+      "content_track": {
+        "name": "Track order",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "steps_heading": {
+          "label": "Steps heading"
+        }
+      },
+      "content_vals__item": {
+        "name": "Value",
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "svg": {
+          "label": "Icon (inner SVG markup)"
+        }
+      },
+      "content_vals": {
+        "name": "Values",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        }
+      },
+      "content_wholesale": {
+        "name": "Wholesale application",
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "facts": {
+          "label": "Facts (bold|rest; separated by ;)"
+        },
+        "note": {
+          "label": "Small print (HTML allowed)"
+        },
+        "types": {
+          "label": "Business types (comma separated)"
+        }
+      },
+      "content_wishlist": {
+        "name": "Wishlist",
+        "guest_heading": {
+          "label": "Guest heading"
+        },
+        "guest_text": {
+          "label": "Guest text"
+        },
+        "empty_heading": {
+          "label": "Empty heading"
+        },
+        "empty_text": {
+          "label": "Empty text"
+        },
+        "empty_button": {
+          "label": "Empty button"
+        },
+        "collection": {
+          "label": "Recommendations"
+        },
+        "recs_heading": {
+          "label": "Recommendations heading"
+        },
+        "recs_text": {
+          "label": "Recommendations text"
+        }
+      }
+    }
+  }
+}

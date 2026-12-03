@@ -1,0 +1,132 @@
+{
+ "store": "olipop-dxttev2o",
+ "brand": "OLIPOP (shop.name)",
+ "checked": "2026-12-03",
+ "languages": {
+  "default": "en",
+  "added_unpublished": [
+   "vi"
+  ],
+  "app": "Shopify Translate & Adapt"
+ },
+ "free_shipping_threshold": 70,
+ "collections": [
+  "all",
+  "shop-9g-fiber",
+  "shop-6g-fiber",
+  "olipop-minis",
+  "variety-packs",
+  "single-flavor-packs",
+  "shop-limited-edition",
+  "drinks",
+  "berry-season",
+  "olipop-holiday-gifts",
+  "black-friday-sale",
+  "frontpage"
+ ],
+ "collections_missing_for_theme": [
+  "bestsellers"
+ ],
+ "menus": {
+  "main-menu": "Shop, Learn, Subscribe, Find a store",
+  "footer": "FAQ ... CA Transparency (17 links)",
+  "customer-account-main-menu": "Orders, Profile"
+ },
+ "blog": {
+  "handle": "news",
+  "title": "News",
+  "articles": 6
+ },
+ "page_template_map": {
+  "page.about": "our-story",
+  "page.ingredients": "ingredients",
+  "page.education": "fiber-education",
+  "page.quality": "product-quality-and-safety",
+  "page.sustainability": "sustainability",
+  "page.careers": "careers",
+  "page.press": "press",
+  "page.faq": "faq",
+  "page.contact": "contact-us",
+  "page.guarantee": "satisfactionguarantee",
+  "page.accessibility": "accessibility",
+  "page.rewards": "rewards",
+  "page.subscription": "subscription",
+  "page.referral": "affiliate-program",
+  "page.store-locator": "store-locator",
+  "page.track-order": "track-your-order",
+  "page.bundle-builder": "bundle-builder",
+  "page.why-us": "why-olipop",
+  "page.wishlist": "wishlist"
+ },
+ "pages_missing_for_theme": [
+  "wholesale",
+  "reviews",
+  "gift-offer"
+ ],
+ "product_metafields": {
+  "custom.tagline": "single_line_text_field",
+  "custom.story": "multi_line_text_field",
+  "custom.tastes_like": "list.single_line_text_field (CSV stored as one 'A; B; C' string: split on '; ')",
+  "custom.fiber_g": "number_integer",
+  "custom.sugar_g": "number_integer",
+  "custom.calories": "number_integer",
+  "custom.can_size": "single_line_text_field",
+  "custom.caffeine_mg": "number_integer",
+  "custom.ingredients": "multi_line_text_field",
+  "custom.nutrition": "json {serving,calories,total_fat_g,sodium_mg,total_carb_g,fiber_g,total_sugars_g,added_sugars_g,protein_g}",
+  "custom.how_to_enjoy": "multi_line_text_field",
+  "custom.line_products": "list.product_reference",
+  "reviews.rating": "rating (21 products)",
+  "reviews.rating_count": "number_integer"
+ },
+ "app_metafields_on_products": [
+  "Fixed Bundle (Product) JSON (AOV)",
+  "Subscription Plan V1/V2 JSON",
+  "One-time Add-on JSON",
+  "Installment Discount JSON"
+ ],
+ "metaobject_types": {
+  "avada_bundle_mix_match_offer": "AOV.ai Bundle (1 entry)",
+  "pre_order_campaign": "AOV.ai Pre-Order (1)",
+  "pre_order_product": "AOV.ai Pre-Order (0)",
+  "pre_order_settings": "AOV.ai Pre-Order (0)",
+  "note": "custom types (flavor, knowledge base facts, shipping policy) exist: 10 active entries; theme FAQ/locations metaobjects not created yet"
+ },
+ "locations": [
+  "Shop location (United States, POS)"
+ ],
+ "discounts": [
+  "AOV Bundle discounts (automatic)",
+  "Avada Give $5, get $5 (affiliate)",
+  "6 x AOVAI_* codes (bundle, fbt, volume, rs)"
+ ],
+ "bundle_products": [
+  "fan-favorites-variety-pack",
+  "classic-soda-variety-pack",
+  "favorites-variety-pack",
+  "fruity-fun-variety-pack",
+  "classics-trio",
+  "fruity-four",
+  "mini-sampler",
+  "build-your-own-variety-pack",
+  "build-your-own-12-pack",
+  "classic-trio-bundle"
+ ],
+ "apps": [
+  "AOV.ai Bundle/Free Gift/Product Options/Pre-Order",
+  "Joy Loyalty",
+  "Joy Subscription",
+  "Chatty",
+  "AG Product Reviews",
+  "Judge.me",
+  "Avada SEO Suite + SEO AI Blog",
+  "Avada Accessibility",
+  "Avada Cookie Consent",
+  "Avada Affiliate",
+  "Avada Order Limits",
+  "MapMigo",
+  "Translate & Adapt",
+  "Messaging",
+  "anhnt-blocko (proxy /apps/blocko)"
+ ]
+}

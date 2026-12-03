@@ -1,0 +1,93 @@
+{% doc %}
+  Page hero. banner = image banner (LCP, eager), light = banner with light text treatment, compact = text only head. Owns the page h1 (#ph-title).
+  @param {string} [style] - banner, light, compact or page
+  @param {string} [banner] - asset slug in assets/img (banner-about uses banner-about-d.webp and -m.webp)
+  @param {image} [image] - banner image override (image_picker)
+  @param {string} [title] - h1 (default: page title)
+  @param {string} [lead]
+  @param {string} [alt]
+  @param {string} [crumb_title] - last breadcrumb (default: page title)
+  @param {string} [button_label]
+  @param {string} [button_to] - page key or url
+{% enddoc %}
+{%- liquid
+  assign style = style | default: 'banner'
+  assign title = title | default: page.title
+  assign crumb_title = crumb_title | default: page.title | default: title
+  assign button_to = button_to | default: 'contact'
+-%}
+{%- capture crumb_raw %}{% render 'content-copy', text: crumb_title %}{% endcapture -%}
+{%- if style == 'page' -%}
+<section class="blko-page-head" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <h1>{% render 'content-copy', text: title, esc: true %}</h1>
+    {%- if lead != blank %}<p>{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
+  </div>
+</section>
+{%- elsif style == 'compact' -%}
+<section class="blko-head-compact" aria-labelledby="ph-title" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    {%- render 'breadcrumb', current: crumb_raw -%}
+    <h1 id="ph-title">{% render 'content-copy', text: title, esc: true %}</h1>
+    {%- if lead != blank %}<p>{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
+  </div>
+</section>
+{%- else -%}
+<section class="blko-banner{% if style == 'light' %} blko-banner--light{% endif %}" aria-labelledby="ph-title" {{ block.shopify_attributes }}>
+  <picture class="blko-banner__media">
+    {%- if image != blank -%}
+      {%- assign hero_alt = alt | default: image.alt -%}
+      <img src="{{ image | image_url: width: 2400 }}" srcset="{{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w, {{ image | image_url: width: 2400 }} 2400w" sizes="100vw" alt="{% render 'content-copy', text: hero_alt, esc: true %}" width="2880" height="800" fetchpriority="high" loading="eager">
+    {%- else -%}
+      {%- assign hero_d = banner | default: 'banner-landing' | append: '-d.webp' -%}
+      {%- assign hero_m = banner | default: 'banner-landing' | append: '-m.webp' -%}
+      <source media="(max-width: 700px)" srcset="{{ hero_m | asset_url }}">
+      <img src="{{ hero_d | asset_url }}" alt="{% render 'content-copy', text: alt, esc: true %}" width="2880" height="800" fetchpriority="high" loading="eager">
+    {%- endif -%}
+  </picture>
+  <div class="blko-container blko-banner__in">
+    {%- render 'breadcrumb', current: crumb_raw -%}
+    <h1 id="ph-title">{% render 'content-copy', text: title, esc: true %}</h1>
+    {%- if lead != blank %}<p class="blko-banner__lead">{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
+    {%- if button_label != blank %}<div class="blko-cta-row"><a class="blko-btn blko-btn--light" href="{% render 'content-url', to: button_to %}" data-track="cta-hero">{% render 'content-copy', text: button_label, esc: true %}</a></div>{% endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_hero.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_hero.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "t:blko_schema.content.content_hero.lead.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.content.content_hero.image.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blko_schema.content.content_hero.alt.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:blko_schema.content.content_hero.button_label.label"
+    },
+    {
+      "type": "text",
+      "id": "button_to",
+      "label": "t:blko_schema.content.content_hero.button_to.label"
+    }
+  ]
+}
+{% endschema %}

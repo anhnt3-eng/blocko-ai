@@ -1,0 +1,55 @@
+{%- comment -%} Customer login + password recovery (classic customer accounts). {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,acct-account.css' %}
+{% assign page_js = 'acct-account.js' %}
+{% assign seo_title = 'blko.acct.login.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.acct.login.seo_description' | t: name: shop.name %}
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <h1 id="ph-title">{{ 'blko.acct.login.title' | t }}</h1>
+    <p>{{ 'blko.acct.login.lead' | t }}</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-auth blko-auth--solo blko-ps-wide" id="login" data-acct-login>
+      <div class="blko-card">
+        <h2>{{ 'blko.acct.login.heading' | t }}</h2>
+        {%- form 'customer_login', id: 'acct-login-form', novalidate: 'novalidate' -%}
+          {%- render 'acct-errors', form: form -%}
+          <div class="blko-field">
+            <label for="login-email">{{ 'blko.acct.field.email' | t }}</label>
+            <input class="blko-input" id="login-email" name="customer[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email }}" required>
+          </div>
+          {%- if form.password_needed -%}
+            <div class="blko-field">
+              <label for="login-password">{{ 'blko.acct.field.password' | t }}</label>
+              <input class="blko-input" id="login-password" name="customer[password]" type="password" autocomplete="current-password" required>
+            </div>
+          {%- endif -%}
+          <button class="blko-btn blko-btn--block" type="submit" data-track="cta-login-submit">{{ 'blko.acct.login.submit' | t }}</button>
+        {%- endform -%}
+        <p class="blko-auth__links"><a class="blko-link" href="#recover" data-acct-show="recover">{{ 'blko.acct.login.forgot' | t }}</a><a class="blko-link" href="{{ routes.account_register_url }}">{{ 'blko.acct.login.create' | t }}</a></p>
+      </div>
+    </div>
+    <div class="blko-auth blko-auth--solo" id="recover" data-acct-recover hidden>
+      <div class="blko-card">
+        <h2>{{ 'blko.acct.recover.heading' | t }}</h2>
+        <p>{{ 'blko.acct.recover.lead' | t }}</p>
+        {%- form 'recover_customer_password', id: 'acct-recover-form', novalidate: 'novalidate' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="blko-alert blko-alert--ok" role="status">{{ 'blko.acct.recover.sent' | t }}</p>
+          {%- endif -%}
+          {%- render 'acct-errors', form: form -%}
+          <div class="blko-field">
+            <label for="recover-email">{{ 'blko.acct.field.email' | t }}</label>
+            <input class="blko-input" id="recover-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email }}" required>
+          </div>
+          <button class="blko-btn blko-btn--block" type="submit" data-track="cta-reset-submit">{{ 'blko.acct.recover.submit' | t }}</button>
+        {%- endform -%}
+        <p class="blko-auth__links"><a class="blko-link" href="#login" data-acct-show="login">{{ 'blko.acct.recover.back' | t }}</a><a class="blko-link" href="{{ routes.account_register_url }}">{{ 'blko.acct.login.create' | t }}</a></p>
+      </div>
+    </div>
+    <noscript><style>[data-acct-recover]{display:grid}</style></noscript>
+    {%- render 'acct-proof' -%}
+  </div>
+</section>

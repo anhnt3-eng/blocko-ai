@@ -1,0 +1,23 @@
+{%- doc -%}
+  Responsive image: image_url + image_tag with widths/sizes. Lazy by default; pass priority for the LCP image.
+  @param {image} image - Shopify image object
+  @param {string} [alt] - Alt text (falls back to image.alt, then empty = decorative)
+  @param {string} [class] - class on the img
+  @param {string} [sizes] - sizes attribute (default 100vw)
+  @param {string} [widths] - comma list (default 320, 640, 960, 1280, 1600)
+  @param {number} [width] - largest requested width (default 1600)
+  @param {boolean} [priority] - true = loading eager + fetchpriority high
+{%- enddoc -%}
+{%- liquid
+  assign img_widths = widths | default: '320, 640, 960, 1280, 1600'
+  assign img_sizes = sizes | default: '100vw'
+  assign img_max = width | default: 1600
+  assign img_alt = alt | default: image.alt | default: ''
+-%}
+{%- if image != blank -%}
+  {%- if priority -%}
+    {{ image | image_url: width: img_max | image_tag: widths: img_widths, sizes: img_sizes, class: class, alt: img_alt, loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    {{ image | image_url: width: img_max | image_tag: widths: img_widths, sizes: img_sizes, class: class, alt: img_alt, loading: 'lazy' }}
+  {%- endif -%}
+{%- endif -%}

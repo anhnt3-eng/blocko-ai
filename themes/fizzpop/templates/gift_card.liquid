@@ -1,0 +1,58 @@
+{% assign page_css = 'info.css,pages-shop.css' %}
+{% assign page_js = 'content-qr.js,content-giftcard.js' %}
+{% assign gc_title = 'blko.content.gift_card.title' | t %}
+{% assign gc_lead = 'blko.content.gift_card.lead' | t %}
+{% assign seo_title = gc_title %}
+{% block 'content-hero', style: 'compact', title: gc_title, lead: gc_lead, crumb_title: gc_title %}{% endblock %}
+
+{%- liquid
+  assign gc_code = gift_card.code | format_code
+  assign gc_alt = gift_card.product.featured_image.alt | default: gc_title
+-%}
+<section class="blko-section" aria-labelledby="gc-title">
+  <div class="blko-container">
+    <div class="blko-split">
+      <div class="blko-split__pic blko-gc-visual">
+        {%- if gift_card.product.featured_image -%}{% render 'image', image: gift_card.product.featured_image, alt: gc_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 45vw, 100vw', priority: true %}{%- endif -%}
+        <div class="blko-gc-card" aria-hidden="true">
+          <span class="blko-gc-card__brand">{{ shop.name | escape }}</span>
+          <span class="blko-gc-card__amt">{{ gift_card.balance | money }}</span>
+          {%- if gift_card.expires_on %}<span class="blko-gc-card__to">{{ 'blko.content.gift_card.expires' | t }} <b>{{ gift_card.expires_on | date: '%b %-d, %Y' }}</b></span>{% endif -%}
+          <span class="blko-gc-card__note">{{ gc_code }}</span>
+        </div>
+      </div>
+      <div class="blko-split__txt">
+        <h2 id="gc-title">{{ 'blko.content.gift_card.balance' | t }}: {{ gift_card.balance | money }}</h2>
+        {%- if gift_card.enabled == false -%}
+          <p class="blko-alert blko-alert--err" role="alert">{{ 'blko.content.gift_card.disabled' | t }}</p>
+        {%- elsif gift_card.expired -%}
+          <p class="blko-alert blko-alert--err" role="alert">{{ 'blko.content.gift_card.expired' | t }}</p>
+        {%- endif -%}
+        {%- if gift_card.balance != gift_card.initial_value -%}<p class="blko-gc-lead">{{ 'blko.content.gift_card.initial' | t }}: {{ gift_card.initial_value | money }}</p>{%- endif -%}
+        <p class="blko-gc-lead">{{ 'blko.content.gift_card.how' | t }}</p>
+        <div class="blko-field"><label for="gc-code">{{ 'blko.content.gift_card.code' | t }}</label><input class="blko-input" id="gc-code" type="text" readonly value="{{ gc_code }}" data-gc-code></div>
+        <div class="blko-cta-row">
+          <button class="blko-btn" type="button" data-copy="#gc-code" data-gc-copy data-copied="{{ 'blko.content.gift_card.copied' | t }}" data-track="cta-gift-copy">{{ 'blko.content.gift_card.copy' | t }}</button>
+          <a class="blko-btn blko-btn--ghost" href="{{ routes.all_products_collection_url }}" data-track="cta-gift-shop">{{ 'blko.content.gift_card.shop' | t }}</a>
+          <button class="blko-btn blko-btn--ghost" type="button" data-gc-print>{{ 'blko.content.gift_card.print' | t }}</button>
+          {%- if gift_card.pass_url -%}<a class="blko-btn blko-btn--ghost" href="{{ gift_card.pass_url }}" data-track="cta-gift-wallet">{{ 'blko.content.gift_card.wallet' | t }}</a>{%- endif -%}
+        </div>
+        <canvas class="blko-gc-qr" width="180" height="180" data-gc-qr data-value="{{ gift_card.qr_identifier }}" role="img" aria-label="{{ 'blko.content.gift_card.qr' | t }}"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% block 'content-tiles', uid: 'gc-know', heading: 'Good to know', cols: 4 %}
+  {% block 'content-tiles--tile', svg: "<path d='M6 9a3 3 0 1 0 0 6c3 0 9-6 12-6a3 3 0 1 1 0 6c-3 0-9-6-12-6z'/>", title: 'Never expires', text: 'Use it next week or next year. The balance stays put.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<path d='M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1'/><path d='M18 3v4h-4M6 21v-4h4'/>", title: 'Works on subscriptions', text: 'Spend it on a box every month until it runs out.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/>", title: 'Send it later', text: 'Pick a delivery date at checkout for birthdays and holidays.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 7l9 6 9-6'/>", title: 'Digital only', text: 'No plastic, no shipping wait. Just an email with a code.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-accordion', uid: 'gq', tone: 'tint', heading: 'Gift card questions', text: 'Still not sure? Our team replies within one business day.', side: true, button_label: 'Contact us', button_to: 'contact' %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 1, question: 'How do they use the gift card?', answer: '<p>They enter the code at checkout. If the order costs more than the card, they pay the rest with any card.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 2, question: 'Can I check the balance?', answer: '<p>Yes. Enter the code at checkout and the remaining balance shows before you pay.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 3, question: 'What if they did not get the email?', answer: '<p>Ask them to check spam first. Still missing? Send us the order number and we will resend it.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 4, question: 'Can I get a refund on a gift card?', answer: '<p>Gift cards cannot be refunded or swapped for cash, but they never expire.</p>' %}{% endblock %}
+{% endblock %}

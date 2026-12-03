@@ -1,0 +1,21 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}How {{ shop.name }} keeps soda lighter on the planet: recyclable aluminum cans, room-temperature shipping and simple ways to recycle every can.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Fizz with a footprint plan', lead: 'Better soda should not cost the planet. Here is what we are doing about it.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-sustainability' %}{% endblock %}
+
+{% block 'content-cards', cols: '4', uid: 'com', heading: 'Four commitments' %}
+  {% block 'content-cards--card', tone: 'lime', title: 'Cans, not plastic', text: 'Aluminum cans can be recycled again and again. Rinse it, keep it uncrushed, toss it in the blue bin.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'apple', title: 'Measure the footprint', text: 'Life cycle assessments, energy tracking and greenhouse gas management guide what we change.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'citrus', title: 'Local-first sourcing', text: 'Most inputs come from within the U.S., which supports local economies.' %}{% endblock %}
+  {% block 'content-cards--card', tone: 'berry', title: 'Remote-first team', text: 'No daily commute, fewer emissions, more flexibility, and a team that is happy to stay.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-split', tone: 'tint', uid: 'give', asset: 'sustain-recycle', alt: 'A Strawberry Vanilla can and an Orange Cream can tucked into a school desk', wide: true, w: 1800, h: 1200, eyebrow: 'Your part', heading: 'Finish the can, close the loop.', button_label: 'Shop the flavors', button_to: 'shop', text: '<p>A subscription means fewer, fuller boxes instead of lots of small orders. Pick your flavors, choose how often, and recycle every can when you are done.</p>' %}{% endblock %}
+
+{% block 'content-section', uid: 'eth', heading: 'Ethical supply chain' %}
+  {% block 'content-rich', kind: 'lead', html: 'We check suppliers for social and environmental standards, not just price. Treat people well, treat the planet well, then ship the soda.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

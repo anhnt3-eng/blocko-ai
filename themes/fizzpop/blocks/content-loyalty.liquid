@@ -1,0 +1,139 @@
+{% doc %}
+  Rewards program section (Joy via Blocko). view picks what it shows. steps/earn/tiers/redeem are filled from /apps/blocko/loyalty by content-pages.js; me shows guest or member state (member points from the same endpoint).
+  @param {string} [view] - steps, earn, tiers, redeem, me
+  @param {string} [tone]
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [eyebrow]
+  @param {string} [join_text]
+  @param {string} [join_button]
+  @param {string} [signin_button]
+  @param {image} [image]
+  @param {string} [asset]
+  @param {string} [alt]
+  @param {number} [w]
+  @param {number} [h]
+{% enddoc %}
+{%- liquid
+  assign view = view | default: 'steps'
+  assign uid = uid | default: 'loyalty'
+-%}
+{%- if view == 'steps' -%}
+{% capture cw_inner %}
+<ol class="blko-rw-steps">{{ content }}</ol>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+{%- elsif view == 'me' -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" data-blko-app="loyalty-me" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" {{ block.shopify_attributes }}>
+  <script type="application/json" data-strings>{"pts":{{ 'blko.content.loyalty.pts' | t | json }},"join":{{ 'blko.content.loyalty.join' | t | json }},"next":{{ 'blko.content.loyalty.next' | t: n: '%N%', tier: '%TIER%' | json }},"cost":{{ 'blko.content.loyalty.cost' | t: cost: '%COST%' | json }}}</script>
+  <div class="blko-container">
+    {%- unless customer -%}
+    <div data-blko-state="guest">
+      <div class="blko-rw-join">
+        {% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h %}
+        <div class="blko-rw-join__txt">
+          {%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}
+          <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>
+          <p>{% render 'content-copy', text: join_text, esc: true %}</p>
+          <div class="blko-cta-row"><a class="blko-btn" href="{{ routes.account_register_url }}" data-track="cta-rewards-join-top">{% render 'content-copy', text: join_button, esc: true %}</a><a class="blko-btn blko-btn--ghost" href="{{ routes.account_login_url }}" data-track="cta-rewards-signin">{{ 'blko.content.loyalty.sign_in' | t }}</a></div>
+        </div>
+      </div>
+    </div>
+    {%- else -%}
+    <div data-blko-state="member" data-loyalty-me hidden>
+      <div class="blko-card blko-me">
+        <div>
+          <p class="blko-eyebrow"><span data-loyalty-me-tier></span> {{ 'blko.content.loyalty.tier' | t }}</p>
+          <h2 id="{{ uid }}-h">{{ 'blko.content.loyalty.hi' | t: name: customer.first_name }} <span data-loyalty-me-points></span> {{ 'blko.content.loyalty.points' | t }}</h2>
+          <p data-loyalty-me-next></p>
+          <div class="blko-progress" role="progressbar" aria-label="{{ 'blko.content.loyalty.progress' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+        <div>
+          <h3>{{ 'blko.content.loyalty.redeem_now' | t }}</h3>
+          <div class="blko-redeem__opts" data-loyalty-me-rewards></div>
+          <a class="blko-btn" href="{{ routes.cart_url }}" data-track="cta-rewards-redeem">{{ 'blko.content.loyalty.use_in_cart' | t }}</a>
+        </div>
+      </div>
+    </div>
+    {%- endunless -%}
+  </div>
+</section>
+{%- else -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" id="app-loyalty-{{ view }}" data-blko-app="loyalty-{{ view }}" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" {{ block.shopify_attributes }}>
+  <script type="application/json" data-strings>{"pts":{{ 'blko.content.loyalty.pts' | t | json }},"join":{{ 'blko.content.loyalty.join' | t | json }},"next":{{ 'blko.content.loyalty.next' | t: n: '%N%', tier: '%TIER%' | json }},"cost":{{ 'blko.content.loyalty.cost' | t: cost: '%COST%' | json }}}</script>
+  <div class="blko-container">
+    <div class="blko-section__head"><h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>{%- if text != blank %}<p>{% render 'content-copy', text: text, esc: true %}</p>{% endif -%}</div>
+    {%- case view -%}
+      {%- when 'earn' -%}<ul class="blko-rw-earn" data-loyalty-earn-list></ul>
+      {%- when 'tiers' -%}<ul class="blko-rw-tiers" data-loyalty-tiers-list></ul>
+      {%- when 'redeem' -%}<ul class="blko-rw-coupons" data-loyalty-redeem-list></ul>
+    {%- endcase -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_loyalty.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "view",
+      "label": "t:blko_schema.content.content_loyalty.view.label",
+      "options": [
+        {
+          "value": "steps",
+          "label": "t:blko_schema.content.content_loyalty.view.options.steps"
+        },
+        {
+          "value": "earn",
+          "label": "t:blko_schema.content.content_loyalty.view.options.earn"
+        },
+        {
+          "value": "tiers",
+          "label": "t:blko_schema.content.content_loyalty.view.options.tiers"
+        },
+        {
+          "value": "redeem",
+          "label": "t:blko_schema.content.content_loyalty.view.options.redeem"
+        },
+        {
+          "value": "me",
+          "label": "t:blko_schema.content.content_loyalty.view.options.me"
+        }
+      ],
+      "default": "steps"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_loyalty.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_loyalty.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_loyalty.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "join_text",
+      "label": "t:blko_schema.content.content_loyalty.join_text.label"
+    },
+    {
+      "type": "text",
+      "id": "join_button",
+      "label": "t:blko_schema.content.content_loyalty.join_button.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.content.content_loyalty.image.label"
+    }
+  ]
+}
+{% endschema %}

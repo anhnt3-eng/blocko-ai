@@ -1,0 +1,16 @@
+{% doc %}
+  Cookie bar. Blocko block "cookie": consent copy and state through /apps/blocko/consent. Choice is remembered in localStorage by theme.js.
+{% enddoc %}
+<i hidden data-blko-block="cookie"></i>
+<div class="blko-cookie" id="app-cookie" data-blko-app="cookie" role="region" aria-label="{{ 'blko.cookie.label' | t }}" hidden>
+  <p>{{ 'blko.cookie.text' | t }}{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">{{ 'blko.cookie.read' | t }}</a>{% endif %}</p>
+  <button class="blko-btn blko-btn--light blko-btn--sm" type="button" data-blko-cookie="accept">{{ 'blko.cookie.accept' | t }}</button>
+  <button class="blko-btn blko-btn--ghost blko-btn--sm blko-cookie__btn" type="button" data-blko-cookie="decline">{{ 'blko.cookie.reject' | t }}</button>
+  {%- if shop.privacy_policy -%}<a class="blko-btn blko-btn--ghost blko-btn--sm blko-cookie__btn" href="{{ shop.privacy_policy.url }}">{{ 'blko.cookie.settings' | t }}</a>{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_cookie_bar.name",
+  "settings": []
+}
+{% endschema %}

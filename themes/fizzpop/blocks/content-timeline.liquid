@@ -1,0 +1,36 @@
+{% doc %}
+  Timeline or numbered steps (children content-timeline--item).
+  @param {string} [uid]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [tone]
+  @param {boolean} [narrow]
+{% enddoc %}
+{%- assign uid = uid | default: 'timeline' -%}
+{% capture cw_inner %}
+<ol class="blko-timeline{% if narrow %} blko-narrow{% endif %}">{{ content }}</ol>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_timeline.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_timeline.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_timeline.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "t:blko_schema.content.content_timeline.narrow.label",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

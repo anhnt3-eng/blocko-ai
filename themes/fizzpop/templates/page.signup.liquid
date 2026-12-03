@@ -1,0 +1,11 @@
+{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% assign page_js = 'content-forms.js' %}
+{% capture seo_fallback %}Join the {{ shop.name }} list by email or SMS for new flavor news, giveaways and reward points. Unsubscribe whenever you like.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'compact', title: 'Get first dibs on the good stuff.', lead: 'New flavors, giveaways and member-only drops, straight to your inbox or phone.' %}{% endblock %}
+
+{% block 'content-signup', legend: 'How should we reach you?', button_label: 'Sign me up', note: 'Unsubscribe any time.', sms_note: 'By signing up you agree to get recurring texts. Message and data rates may apply. Reply STOP to cancel.' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

@@ -1,0 +1,14 @@
+{%- comment -%} Prints theme settings as the base brand tokens from assets/tokens.css. Role tokens in tokens.css (--color-primary, --color-text...) reference these, so every component follows. {%- endcomment -%}
+{%- liquid
+  assign f_display = settings.font_display | default: 'Fredoka'
+  assign f_body = settings.font_body | default: 'Nunito'
+  assign enc_display = f_display | url_encode
+  assign enc_body = f_body | url_encode
+  assign fonts_q = 'family=' | append: enc_display | append: ':wght@500;700&family=' | append: enc_body | append: ':wght@400;700&display=swap'
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ fonts_q }}">
+<style>
+:root{--color-grape:{{ settings.color_primary | default: '#6a4be8' }};--color-grape-deep:{{ settings.color_primary_deep | default: '#4a2fc0' }};--color-bubble:{{ settings.color_accent | default: '#f0609f' }};--color-bubble-deep:{{ settings.color_accent_deep | default: '#b8226f' }};--color-ice:{{ settings.color_highlight | default: '#9be7ff' }};--color-cream:{{ settings.color_bg | default: '#fff3fb' }};--color-ink:{{ settings.color_text | default: '#2a1b5c' }};--color-muted:{{ settings.color_text_soft | default: '#5b4f86' }};--color-line:{{ settings.color_line | default: '#eadff8' }};--color-white:{{ settings.color_surface | default: '#ffffff' }};--color-success:{{ settings.color_success | default: '#0b6b3a' }};--color-error:{{ settings.color_error | default: '#b3261e' }};--font-display:"{{ f_display }}","Trebuchet MS",system-ui,sans-serif;--font-body:"{{ f_body }}",system-ui,-apple-system,"Segoe UI",sans-serif;--logo-w:{{ settings.logo_width | default: 120 }}px}
+</style>

@@ -1,0 +1,16 @@
+{%- doc -%}
+  Shopify form errors as one alert. @param {object} form - the {% form %} object
+{%- enddoc -%}
+{%- if form.errors -%}
+  <div class="blko-alert blko-alert--err" role="alert">
+    <ul class="blko-acct-errors">
+      {%- for field in form.errors -%}
+        {%- if field == 'form' -%}
+          <li>{{ form.errors.messages[field] }}</li>
+        {%- else -%}
+          <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

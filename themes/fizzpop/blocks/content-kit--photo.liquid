@@ -1,0 +1,39 @@
+{% doc %}
+  Downloadable photo.
+  @param {image} [image]
+  @param {string} [asset]
+  @param {string} [alt]
+  @param {number} [w]
+  @param {number} [h]
+  @param {string} [label]
+{% enddoc %}
+{%- if image != blank -%}
+  {%- assign dl_url = image | image_url: width: 3000 -%}
+{%- elsif asset != blank -%}
+  {%- assign dl_file = 'content-' | append: asset | append: '.webp' -%}
+  {%- assign dl_url = dl_file | asset_url -%}
+{%- endif -%}
+<figure {{ block.shopify_attributes }}>{% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h, sizes: '(min-width: 900px) 33vw, 100vw' %}<figcaption><strong>{% render 'content-copy', text: label, esc: true %}</strong>{%- if dl_url != blank %}<a class="blko-link" href="{{ dl_url }}" download data-track="link-press-download">{{ 'blko.content.download' | t }}</a>{% endif -%}</figcaption></figure>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_kit__photo.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.content.content_kit__photo.image.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blko_schema.content.content_kit__photo.alt.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.content.content_kit__photo.label.label"
+    }
+  ]
+}
+{% endschema %}

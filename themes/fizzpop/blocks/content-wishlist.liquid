@@ -1,0 +1,93 @@
+{% doc %}
+  Wishlist page body (Blocko block "wishlist"). wishlist.js (base theme) fills [data-wishlist-grid] from /products/<handle>.js. Recommendations are server rendered from a collection.
+  @param {string} [guest_heading]
+  @param {string} [guest_text]
+  @param {string} [empty_heading]
+  @param {string} [empty_text]
+  @param {string} [empty_button]
+  @param {collection} [collection] - recommendations
+  @param {string} [recs_heading]
+  @param {string} [recs_text]
+{% enddoc %}
+{%- liquid
+  assign coll = collection
+  if coll == blank
+    assign coll = collections['all']
+  endif
+-%}
+<section class="blko-section" data-blko-app="wishlist" data-blko-wishlist-page data-endpoint="{{ routes.root_url }}apps/blocko/wishlist" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    {%- unless customer -%}
+    <div class="blko-wishlist-state" data-blko-state="guest">
+      <h2>{% render 'content-copy', text: guest_heading, esc: true %}</h2>
+      <p>{% render 'content-copy', text: guest_text, esc: true %}</p>
+      <p><a class="blko-btn" href="{{ routes.account_login_url }}">{{ 'blko.loyalty.sign_in' | t }}</a></p>
+    </div>
+    {%- endunless -%}
+    <div class="blko-wishlist-bar"><p><strong data-wishlist-count>0</strong> {{ 'blko.content.wishlist.saved' | t }}</p></div>
+    <div class="blko-wishlist-grid" data-wishlist-grid hidden></div>
+    <div class="blko-wishlist-state" data-wishlist-empty>
+      <div class="blko-wishlist-empty">
+        <span class="blko-wishlist-empty__ico" aria-hidden="true">{% render 'icon', name: 'heart' %}</span>
+        <h2>{% render 'content-copy', text: empty_heading, esc: true %}</h2>
+        <p>{% render 'content-copy', text: empty_text, esc: true %}</p>
+        <a class="blko-btn" href="{% render 'content-url', to: 'shop' %}" data-track="cta-wishlist-empty-shop">{% render 'content-copy', text: empty_button, esc: true %}</a>
+      </div>
+    </div>
+    {%- if coll.products_count > 0 -%}
+    <div class="blko-wishlist-recs">
+      <h2>{% render 'content-copy', text: recs_heading, esc: true %}</h2>
+      <p>{% render 'content-copy', text: recs_text, esc: true %}</p>
+      <div class="blko-wishlist-grid">{%- for p in coll.products limit: 4 -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}</div>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_wishlist.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "guest_heading",
+      "label": "t:blko_schema.content.content_wishlist.guest_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "guest_text",
+      "label": "t:blko_schema.content.content_wishlist.guest_text.label"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "t:blko_schema.content.content_wishlist.empty_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "t:blko_schema.content.content_wishlist.empty_text.label"
+    },
+    {
+      "type": "text",
+      "id": "empty_button",
+      "label": "t:blko_schema.content.content_wishlist.empty_button.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:blko_schema.content.content_wishlist.collection.label"
+    },
+    {
+      "type": "text",
+      "id": "recs_heading",
+      "label": "t:blko_schema.content.content_wishlist.recs_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "recs_text",
+      "label": "t:blko_schema.content.content_wishlist.recs_text.label"
+    }
+  ]
+}
+{% endschema %}

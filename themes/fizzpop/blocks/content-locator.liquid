@@ -1,0 +1,59 @@
+{% doc %}
+  Store locator. Locations come from the metaobject type (fields: name, address, city, lat, lng, hours, phone, type, carries) or, when none exist, from Blocko (/apps/blocko/locator). No addresses are stored in the theme. Needs leaflet.css, leaflet.js, locator.css and content-locator.js.
+  @param {string} [type] - metaobject type handle (default store_location)
+  @param {string} [heading]
+{% enddoc %}
+{%- liquid
+  assign type = type | default: 'store_location'
+  assign locs = shop.metaobjects[type].values
+-%}
+<section class="blko-section blko-locator-full" aria-labelledby="loc-title" data-loc data-loc-map id="app-store-locator" data-blko-app="store-locator" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <h2 id="loc-title" class="blko-sr">{% render 'content-copy', text: heading, esc: true %}</h2>
+    <div class="blko-locator">
+      <div class="blko-locator__side">
+        <p class="blko-locator__title" aria-hidden="true">{{ 'blko.content.locator.find' | t }}</p>
+        <form class="blko-inline-form" role="search" aria-label="{{ 'blko.content.locator.search_label' | t }}">
+          <label class="blko-sr" for="loc-q">{{ 'blko.content.locator.search_hint' | t }}</label>
+          <input class="blko-input" id="loc-q" type="search" placeholder="{{ 'blko.content.locator.search_placeholder' | t }}" autocomplete="postal-code">
+          <button class="blko-btn" type="submit" data-track="cta-locator-search">{{ 'blko.content.locator.search' | t }}</button>
+        </form>
+        <div class="blko-locator__bar">
+          <p class="blko-ps-note"><span data-loc-count aria-live="polite"></span></p>
+          <button class="blko-locator__geo" type="button" data-loc-geo data-track="cta-locator-geo">{% render 'icon', name: 'send' %}{{ 'blko.content.locator.use_location' | t }}</button>
+        </div>
+        <p class="blko-locator__msg" data-loc-msg role="status" hidden></p>
+        <ul class="blko-locator__list" data-loc-list></ul>
+        <p class="blko-alert blko-alert--err" data-loc-empty hidden role="alert">{{ 'blko.content.locator.empty' | t }} <a class="blko-link" href="{% render 'content-url', to: 'shop' %}">{{ 'blko.content.locator.order_online' | t }}</a></p>
+      </div>
+      <div class="blko-locator__map" data-loc-map-el role="region" aria-label="{{ 'blko.content.locator.map' | t }}"></div>
+    </div>
+    <script type="application/json" data-loc-strings>{"found":{{ 'blko.content.locator.found' | t | json }},"found_one":{{ 'blko.content.locator.found_one' | t | json }},"directions":{{ 'blko.content.locator.directions' | t | json }},"show":{{ 'blko.content.locator.show' | t | json }},"carries":{{ 'blko.content.locator.carries' | t | json }},"miles":{{ 'blko.content.locator.miles' | t | json }},"geo_unavailable":{{ 'blko.content.locator.geo_unavailable' | t | json }},"geo_finding":{{ 'blko.content.locator.geo_finding' | t | json }},"geo_sorted":{{ 'blko.content.locator.geo_sorted' | t | json }},"geo_denied":{{ 'blko.content.locator.geo_denied' | t | json }}}</script>
+    <script type="application/json" data-loc-data>
+[
+{%- for loc in locs -%}
+  {"id":{{ loc.system.id | default: forloop.index | json }},"name":{{ loc.name.value | json }},"type":{{ loc.type.value | json }},"address":{{ loc.address.value | json }},"city":{{ loc.city.value | json }},"lat":{{ loc.lat.value | default: 0 | json }},"lng":{{ loc.lng.value | default: 0 | json }},"hours":{{ loc.hours.value | json }},"phone":{{ loc.phone.value | json }},"carries":{{ loc.carries.value | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]
+    </script>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_locator.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "type",
+      "label": "t:blko_schema.content.content_locator.type.label",
+      "default": "store_location"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_locator.heading.label"
+    }
+  ]
+}
+{% endschema %}

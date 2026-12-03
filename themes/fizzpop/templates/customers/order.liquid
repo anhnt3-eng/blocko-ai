@@ -1,0 +1,137 @@
+{%- comment -%} Single order: line items with discounts, fulfillment + tracking, addresses, totals. {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,order.css,acct-account.css' %}
+{% assign page_js = 'acct-account.js' %}
+{% assign seo_title = 'blko.acct.order.seo_title' | t: order: order.name, name: shop.name %}
+{% assign seo_description = 'blko.acct.order.seo_description' | t: name: shop.name %}
+{%- liquid
+  assign order_qty = 0
+  assign reorder_first = true
+  assign disc_titles = ''
+  for item in order.line_items
+    assign order_qty = order_qty | plus: item.quantity
+    for alloc in item.line_level_discount_allocations
+      assign t_key = '|' | append: alloc.discount_application.title | append: '|'
+      unless disc_titles contains t_key
+        assign disc_titles = disc_titles | append: t_key
+      endunless
+    endfor
+  endfor
+  assign placed_date = order.created_at | time_tag: format: 'date'
+  assign cancelled_date = order.cancelled_at | time_tag: format: 'date'
+  assign refunded_money = order.total_refunded_amount | money
+  assign shipped = false
+  if order.fulfillments.size > 0
+    assign shipped = true
+  endif
+-%}
+<section class="blko-od-head" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {% assign bc_trail_1_title = 'blko.acct.nav.account' | t %}{% assign bc_current = 'blko.acct.order.number' | t: name: order.name %}
+    {%- render 'breadcrumb', trail_1_title: bc_trail_1_title, trail_1_url: routes.account_url, trail_2_title: '', trail_2_url: '', current: bc_current -%}
+    <div class="blko-od-head__row">
+      <div>
+        <a class="blko-od-back" href="{{ routes.account_url }}" data-track="cta-order-back">{% render 'acct-ico', name: 'back' %}{{ 'blko.acct.order.all_orders' | t }}</a>
+        <h1 id="ph-title">{{ 'blko.acct.order.number' | t: name: order.name }} <span class="blko-od-status{% unless order.fulfillment_status == 'fulfilled' %} blko-od-status--wait{% endunless %}">{% if order.cancelled %}{{ 'blko.acct.order.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %}</span></h1>
+        <p>{{ 'blko.acct.order.placed' | t: date: placed_date }} &middot; {{ 'blko.acct.order.items' | t: count: order_qty }} &middot; {{ order.total_price | money }}</p>
+      </div>
+      <div class="blko-od-head__acts">
+        {%- capture reorder_json -%}[{%- for item in order.line_items -%}{%- if item.variant_id -%}{%- unless reorder_first -%},{%- endunless -%}{"id":{{ item.variant_id }},"quantity":{{ item.quantity }}}{%- assign reorder_first = false -%}{%- endif -%}{%- endfor -%}]{%- endcapture -%}
+        <a class="blko-btn" href="{{ routes.cart_url }}" data-acct-reorder="{{ reorder_json | escape }}" data-track="cta-order-reorder">{{ 'blko.acct.order.reorder' | t }}</a>
+        <a class="blko-btn blko-btn--ghost" href="{% render 'content-url', to: 'contact' %}" data-track="cta-order-help">{{ 'blko.acct.order.help' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="blko-section blko-od-sec">
+  <div class="blko-container">
+    <div class="blko-acct">
+      {%- render 'acct-nav', current: 'orders' -%}
+      <div class="blko-acct__main blko-od">
+        <div class="blko-od__main">
+          <section class="blko-od-card" aria-labelledby="od-track-t">
+            <div class="blko-od-card__head"><h2 id="od-track-t">{{ 'blko.acct.order.delivery' | t }}</h2>{% if order.shipping_methods.first %}<p>{{ order.shipping_methods.first.title | escape }}</p>{% endif %}</div>
+            <ol class="blko-od-track blko-od-track--2" aria-label="{{ 'blko.acct.order.progress' | t }}">
+              <li class="is-done"><span class="blko-od-track__dot">{% render 'acct-ico', name: 'bag' %}</span><strong>{{ 'blko.acct.order.step_ordered' | t }}</strong><small>{{ order.created_at | time_tag: format: 'date' }}</small></li>
+              <li{% if shipped %} class="is-done"{% endif %}><span class="blko-od-track__dot">{% render 'acct-ico', name: 'truck' %}</span><strong>{{ 'blko.acct.order.step_shipped' | t }}</strong>{% if shipped %}<small>{{ order.fulfillments.first.created_at | time_tag: format: 'date' }}</small>{% endif %}</li>
+            </ol>
+            {%- for fulfillment in order.fulfillments -%}
+              <p class="blko-od-note">
+                {%- if fulfillment.tracking_company != blank -%}{{ fulfillment.tracking_company | escape }} &middot; {% endif -%}
+                {%- if fulfillment.tracking_number != blank -%}
+                  {%- if fulfillment.tracking_url != blank -%}<a href="{{ fulfillment.tracking_url }}" rel="noopener" target="_blank" data-track="cta-order-track">{{ fulfillment.tracking_number | escape }}</a>{%- else -%}{{ fulfillment.tracking_number | escape }}{%- endif -%}
+                {%- else -%}{{ 'blko.acct.order.no_tracking' | t }}{%- endif -%}
+              </p>
+            {%- else -%}
+              {%- unless order.cancelled -%}<p class="blko-od-note">{{ 'blko.acct.order.not_shipped' | t }}</p>{%- endunless -%}
+            {%- endfor -%}
+            {%- if order.cancelled -%}<p class="blko-od-note">{{ 'blko.acct.order.cancelled_on' | t: date: cancelled_date }}</p>{%- endif -%}
+          </section>
+          <section class="blko-od-card" aria-labelledby="od-items-t">
+            <div class="blko-od-card__head"><h2 id="od-items-t">{{ 'blko.acct.order.items_title' | t }}</h2><p>{{ 'blko.acct.order.items' | t: count: order_qty }}</p></div>
+            <ul class="blko-od-items">
+              {%- for item in order.line_items -%}
+                <li class="blko-od-item">
+                  <a class="blko-od-item__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image -%}{% render 'image', image: item.image, alt: '', width: 240, widths: '120, 240', sizes: '80px' %}{%- endif -%}</a>
+                  <div class="blko-od-item__info">
+                    <h3>{%- if item.url != blank -%}<a href="{{ item.url }}">{{ item.title | escape }}</a>{%- else -%}{{ item.title | escape }}{%- endif -%}</h3>
+                    <p>{%- unless item.variant.title == 'Default Title' or item.variant == blank -%}{{ item.variant.title | escape }} &middot; {% endunless -%}{{ 'blko.acct.order.qty' | t: count: item.quantity }}{%- if item.selling_plan_allocation -%} &middot; {{ item.selling_plan_allocation.selling_plan.name | escape }}{%- endif -%}</p>
+                    {%- for property in item.properties -%}{%- assign first_char = property.first | slice: 0 -%}{%- if first_char != '_' and property.last != blank -%}<p>{{ property.first | escape }}: {{ property.last | escape }}</p>{%- endif -%}{%- endfor -%}
+                    {%- for alloc in item.line_level_discount_allocations -%}<p class="blko-od-item__disc">{{ alloc.discount_application.title | escape }} (-{{ alloc.amount | money }})</p>{%- endfor -%}
+                    {%- if item.url != blank -%}<p class="blko-od-item__acts"><a href="{{ item.url }}" data-track="cta-order-buy-again">{{ 'blko.acct.order.buy_again' | t }}</a><a href="{{ item.url }}#reviews" data-track="cta-order-review">{{ 'blko.acct.order.review' | t }}</a></p>{%- endif -%}
+                  </div>
+                  <strong class="blko-od-item__price">{%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s> {% endif -%}{{ item.final_line_price | money }}</strong>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </section>
+        </div>
+        <aside class="blko-od__side" aria-label="{{ 'blko.acct.order.summary' | t }}">
+          <section class="blko-od-card">
+            <h2>{{ 'blko.acct.order.summary' | t }}</h2>
+            <dl class="blko-od-sum">
+              <div><dt>{{ 'blko.acct.order.subtotal' | t }}</dt><dd>{{ order.line_items_subtotal_price | money }}</dd></div>
+              {%- for application in order.cart_level_discount_applications -%}
+                <div><dt>{{ application.title | escape }}</dt><dd>-{{ application.total_allocated_amount | money }}</dd></div>
+              {%- endfor -%}
+              {%- for shipping_method in order.shipping_methods -%}
+                <div><dt>{{ 'blko.acct.order.shipping' | t }}</dt><dd>{% if shipping_method.price > 0 %}{{ shipping_method.price | money }}{% else %}{{ 'blko.acct.order.free' | t }}{% endif %}</dd></div>
+              {%- else -%}
+                <div><dt>{{ 'blko.acct.order.shipping' | t }}</dt><dd>{{ order.shipping_price | money }}</dd></div>
+              {%- endfor -%}
+              {%- for tax_line in order.tax_lines -%}
+                <div><dt>{{ tax_line.title | escape }}</dt><dd>{{ tax_line.price | money }}</dd></div>
+              {%- else -%}
+                <div><dt>{{ 'blko.acct.order.tax' | t }}</dt><dd>{{ order.tax_price | money }}</dd></div>
+              {%- endfor -%}
+              <div class="is-total"><dt>{{ 'blko.acct.order.total' | t }}</dt><dd>{{ order.total_price | money_with_currency }}</dd></div>
+            </dl>
+            {%- if order.total_refunded_amount > 0 -%}<p class="blko-od-note">{{ 'blko.acct.order.refunded' | t: amount: refunded_money }}</p>{%- endif -%}
+          </section>
+          <section class="blko-od-card blko-od-meta">
+            {%- if order.shipping_address -%}
+              <div><h3><span class="blko-od-ico">{% render 'acct-ico', name: 'pin' %}</span>{{ 'blko.acct.order.ship_to' | t }}</h3><address>{{ order.shipping_address | format_address }}</address></div>
+            {%- endif -%}
+            {%- if order.billing_address -%}
+              <div><h3><span class="blko-od-ico">{% render 'acct-ico', name: 'card' %}</span>{{ 'blko.acct.order.bill_to' | t }}</h3><address>{{ order.billing_address | format_address }}</address></div>
+            {%- endif -%}
+            <div><h3><span class="blko-od-ico">{% render 'acct-ico', name: 'card' %}</span>{{ 'blko.acct.order.payment' | t }}</h3><p>{{ order.financial_status_label }}</p>
+              {%- for transaction in order.transactions -%}
+                {%- if transaction.status == 'success' and transaction.kind == 'sale' or transaction.status == 'success' and transaction.kind == 'capture' -%}
+                  <p>{%- if transaction.payment_details.credit_card_company != blank -%}{{ 'blko.acct.order.card_ending' | t: company: transaction.payment_details.credit_card_company, last4: transaction.payment_details.credit_card_last_four_digits }}{%- else -%}{{ transaction.gateway | escape }}{%- endif -%}</p>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </section>
+          <section class="blko-od-card blko-od-help">
+            <h3><span class="blko-od-ico">{% render 'acct-ico', name: 'help' %}</span>{{ 'blko.acct.order.wrong' | t }}</h3>
+            <ul>
+              {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{% render 'acct-ico', name: 'refund' %}{{ 'blko.acct.order.refund' | t }}</a></li>{%- endif -%}
+              <li><a href="{% render 'content-url', to: 'guarantee' %}">{% render 'acct-ico', name: 'star' %}{{ 'blko.acct.order.guarantee' | t }}</a></li>
+              <li><a href="{% render 'content-url', to: 'contact' %}">{% render 'acct-ico', name: 'help' %}{{ 'blko.acct.order.contact' | t }}</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

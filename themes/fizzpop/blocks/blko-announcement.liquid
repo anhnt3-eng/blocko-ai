@@ -1,0 +1,55 @@
+{% doc %}
+  Announcement bar. Up to 3 rotating messages from theme settings (Announcement bar). Renders nothing when all are empty.
+{% enddoc %}
+{%- liquid
+  assign an_msgs = 0
+  if settings.announce_1_text != blank
+    assign an_msgs = an_msgs | plus: 1
+  endif
+  if settings.announce_2_text != blank
+    assign an_msgs = an_msgs | plus: 1
+  endif
+  if settings.announce_3_text != blank
+    assign an_msgs = an_msgs | plus: 1
+  endif
+  assign an_first = true
+  assign thr_cents = settings.free_shipping_threshold | default: 70 | times: 100
+  assign thr_money = thr_cents | money_without_trailing_zeros
+  assign pct_text = settings.subscription_percent | default: 15 | append: '%'
+-%}
+{%- if an_msgs > 0 -%}
+<div class="blko-announce" role="region" aria-label="{{ 'blko.announcement.label' | t }}" data-blko-announce>
+  <button class="blko-announce__nav" type="button" data-announce-prev aria-label="{{ 'blko.announcement.prev' | t }}">{% render 'icon', name: 'back' %}</button>
+  <div class="blko-announce__track">
+    {%- for n in (1..3) -%}
+      {%- liquid
+        case n
+          when 1
+            assign a_text = settings.announce_1_text
+            assign a_label = settings.announce_1_link_label
+            assign a_url = settings.announce_1_link_url
+          when 2
+            assign a_text = settings.announce_2_text
+            assign a_label = settings.announce_2_link_label
+            assign a_url = settings.announce_2_link_url
+          else
+            assign a_text = settings.announce_3_text
+            assign a_label = settings.announce_3_link_label
+            assign a_url = settings.announce_3_link_url
+        endcase
+      -%}
+      {%- if a_text != blank -%}
+        <p class="blko-announce__msg"{% unless an_first %} hidden{% endunless %}>{{ a_text | replace: '[threshold]', thr_money | replace: '[percent]', pct_text | escape }}{% if a_label != blank and a_url != blank %} <a href="{{ a_url }}" data-track="cta-announce-{{ n }}">{{ a_label | escape }}</a>{% endif %}</p>
+        {%- assign an_first = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <button class="blko-announce__nav" type="button" data-announce-next aria-label="{{ 'blko.announcement.next' | t }}">{% render 'icon', name: 'next' %}</button>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_announcement.name",
+  "settings": []
+}
+{% endschema %}

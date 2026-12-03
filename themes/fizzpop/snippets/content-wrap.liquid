@@ -1,0 +1,35 @@
+{%- doc -%}
+  Wraps content in a content section: <section> + container + optional head (eyebrow, h2, intro) + optional foot button. Pass the inner markup with capture as inner.
+  @param {string} [tone] - '', 'tint' or 'pop'
+  @param {string} [uid] - id prefix for the heading (aria-labelledby)
+  @param {string} [eyebrow]
+  @param {string} [heading]
+  @param {string} [text] - intro (plain)
+  @param {string} [section_class] - extra class on the section
+  @param {string} [container_class] - extra class on the container
+  @param {string} [head_class] - extra class on the head
+  @param {boolean} [sr_heading] - heading visible to screen readers only
+  @param {string} [foot_label]
+  @param {string} [foot_to] - page key or url
+  @param {string} [foot_class] - button class (default 'blko-btn')
+  @param {string} inner - markup printed inside the container
+{%- enddoc -%}
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}{% if section_class != blank %} {{ section_class }}{% endif %}"{% if heading != blank and uid != blank %} aria-labelledby="{{ uid }}-h"{% endif %}>
+  <div class="blko-container{% if container_class != blank %} {{ container_class }}{% endif %}">
+  {%- if heading != blank -%}
+    {%- if sr_heading -%}
+    <h2 id="{{ uid }}-h" class="blko-sr">{% render 'content-copy', text: heading, esc: true %}</h2>
+    {%- else -%}
+    <div class="blko-section__head{% if head_class != blank %} {{ head_class }}{% endif %}">
+      {%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}
+      <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>
+      {%- if text != blank %}<p>{% render 'content-copy', text: text, esc: true %}</p>{% endif -%}
+    </div>
+    {%- endif -%}
+  {%- endif -%}
+  {{ inner }}
+  {%- if foot_label != blank -%}
+    <div class="blko-section__foot"><a class="{{ foot_class | default: 'blko-btn' }}" href="{% render 'content-url', to: foot_to %}">{% render 'content-copy', text: foot_label, esc: true %}</a></div>
+  {%- endif -%}
+  </div>
+</section>

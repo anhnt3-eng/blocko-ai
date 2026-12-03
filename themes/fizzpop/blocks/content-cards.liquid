@@ -1,0 +1,95 @@
+{% doc %}
+  Section with a grid of cards (children content-cards--card).
+  @param {string} [cols] - 2, 3 or 4
+  @param {string} [tone]
+  @param {string} [uid]
+  @param {string} [eyebrow]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [grid_class]
+  @param {string} [foot_label]
+  @param {string} [foot_to]
+  @param {string} [foot_class]
+{% enddoc %}
+{%- liquid
+  assign cols = cols | default: 3
+  assign uid = uid | default: 'cards'
+-%}
+{% capture cw_inner %}
+<div class="blko-grid blko-grid--{{ cols }}{% if grid_class != blank %} {{ grid_class }}{% endif %}">
+  {{ content }}
+</div>
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, eyebrow: eyebrow, heading: heading, text: text, foot_label: foot_label, foot_to: foot_to, foot_class: foot_class, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_cards.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "cols",
+      "label": "t:blko_schema.content.content_cards.cols.label",
+      "options": [
+        {
+          "value": "2",
+          "label": "t:blko_schema.content.content_cards.cols.options.2"
+        },
+        {
+          "value": "3",
+          "label": "t:blko_schema.content.content_cards.cols.options.3"
+        },
+        {
+          "value": "4",
+          "label": "t:blko_schema.content.content_cards.cols.options.4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:blko_schema.content.content_cards.tone.label",
+      "options": [
+        {
+          "value": "",
+          "label": "t:blko_schema.content.content_cards.tone.options."
+        },
+        {
+          "value": "tint",
+          "label": "t:blko_schema.content.content_cards.tone.options.tint"
+        },
+        {
+          "value": "pop",
+          "label": "t:blko_schema.content.content_cards.tone.options.pop"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blko_schema.content.content_cards.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_cards.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_cards.text.label"
+    },
+    {
+      "type": "text",
+      "id": "foot_label",
+      "label": "t:blko_schema.content.content_cards.foot_label.label"
+    },
+    {
+      "type": "text",
+      "id": "foot_to",
+      "label": "t:blko_schema.content.content_cards.foot_to.label"
+    }
+  ]
+}
+{% endschema %}

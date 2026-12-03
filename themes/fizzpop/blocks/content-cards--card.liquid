@@ -1,0 +1,82 @@
+{% doc %}
+  Card inside content-cards.
+  @param {string} [tone] - data-tone: grape, berry, citrus, lime, orange, apple, peach
+  @param {string} [title]
+  @param {string} [text]
+  @param {boolean} [ec] - extra-commerce card style
+  @param {string} [link_label]
+  @param {string} [link_to]
+{% enddoc %}
+<div class="blko-card{% if ec %} blko-ec-card{% endif %}"{% if tone != blank %} data-tone="{{ tone }}"{% endif %} {{ block.shopify_attributes }}>
+  {%- if title != blank %}<h3>{% render 'content-copy', text: title, esc: true %}</h3>{% endif -%}
+  {%- if text != blank %}<p>{% render 'content-copy', text: text %}</p>{% endif -%}
+  {%- if link_label != blank %}<a class="blko-link" href="{% render 'content-url', to: link_to %}">{% render 'content-copy', text: link_label, esc: true %}</a>{% endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_cards__card.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:blko_schema.content.content_cards__card.tone.label",
+      "options": [
+        {
+          "value": "",
+          "label": "t:blko_schema.content.content_cards__card.tone.options."
+        },
+        {
+          "value": "grape",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.grape"
+        },
+        {
+          "value": "berry",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.berry"
+        },
+        {
+          "value": "citrus",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.citrus"
+        },
+        {
+          "value": "lime",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.lime"
+        },
+        {
+          "value": "orange",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.orange"
+        },
+        {
+          "value": "apple",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.apple"
+        },
+        {
+          "value": "peach",
+          "label": "t:blko_schema.content.content_cards__card.tone.options.peach"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_cards__card.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_cards__card.text.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:blko_schema.content.content_cards__card.link_label.label"
+    },
+    {
+      "type": "text",
+      "id": "link_to",
+      "label": "t:blko_schema.content.content_cards__card.link_to.label"
+    }
+  ]
+}
+{% endschema %}

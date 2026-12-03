@@ -1,0 +1,24 @@
+{% doc %}
+  Big number.
+  @param {string} [value]
+  @param {string} [label]
+{% enddoc %}
+<li {{ block.shopify_attributes }}><strong>{{ value | escape }}</strong><span>{% render 'content-copy', text: label, esc: true %}</span></li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_bignums__item.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:blko_schema.content.content_bignums__item.value.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.content.content_bignums__item.label.label"
+    }
+  ]
+}
+{% endschema %}

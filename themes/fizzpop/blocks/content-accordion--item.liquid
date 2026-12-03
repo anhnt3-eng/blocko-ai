@@ -1,0 +1,30 @@
+{% doc %}
+  Accordion item. theme.js opens and closes it.
+  @param {string} [uid] - unique prefix per accordion
+  @param {number} [item_index]
+  @param {string} [question]
+  @param {string} [answer] - html allowed
+{% enddoc %}
+{%- assign acc_id = uid | default: 'acc' | append: '-' | append: item_index -%}
+<div class="blko-acc__item" {{ block.shopify_attributes }}>
+  <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="{{ acc_id }}" id="{{ acc_id }}-btn">{% render 'content-copy', text: question, esc: true %}</button></h3>
+  <div class="blko-acc__panel" id="{{ acc_id }}" role="region" aria-labelledby="{{ acc_id }}-btn" hidden>{% render 'content-copy', text: answer %}</div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_accordion__item.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "question",
+      "label": "t:blko_schema.content.content_accordion__item.question.label"
+    },
+    {
+      "type": "textarea",
+      "id": "answer",
+      "label": "t:blko_schema.content.content_accordion__item.answer.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{% doc %}
+  One line card of the flavor finder. Image, tag, text and the collection it links to. Price is the lowest in that collection.
+{% enddoc %}
+{%- liquid
+  assign ln_h = line_collection.handle | default: line_collection | default: 'all'
+  assign ln_coll = collections[ln_h]
+  assign title = title | default: ln_coll.title
+  assign text = text | default: ln_coll.description | strip_html | truncate: 140
+  assign d_cta = 'blko.shop.finder.cta' | t: title: ln_coll.title
+  assign cta_label = cta_label | default: d_cta
+  assign ln_img = image | default: ln_coll.image | default: ln_coll.products.first.featured_image
+-%}
+<li class="blko-fline" {{ block.shopify_attributes }}>
+  <figure class="blko-fline__media">
+    {%- if ln_img != blank -%}{% render 'image', image: ln_img, alt: image_alt, width: 800, widths: '400, 600, 800', sizes: '(min-width: 900px) 33vw, 100vw' %}{%- endif -%}
+    {%- if tag != blank -%}<span class="blko-fline__tag" aria-hidden="true">{{ tag | escape }}</span>{%- endif -%}
+  </figure>
+  <div class="blko-fline__body">
+    <h3>{{ title | escape }}</h3>
+    {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+    {%- if ln_coll.price_min > 0 -%}
+      <p class="blko-fline__price">{{ ln_coll.price_min | money }}{% if unit != blank %} <span class="blko-cta-note">{{ unit | escape }}</span>{% endif %}</p>
+    {%- endif -%}
+    <a class="blko-btn" href="{{ ln_coll.url }}" data-track="cta-fiber-{{ ln_h }}">{{ cta_label | escape }}</a>
+  </div>
+</li>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_flavor_finder__line.name",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "line_collection",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.line_collection.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.image.label",
+      "info": "t:blko_schema.shop.shop_flavor_finder__line.image.info"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.tag.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.title.label",
+      "info": "t:blko_schema.shop.shop_flavor_finder__line.title.info"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.text.label",
+      "info": "t:blko_schema.shop.shop_flavor_finder__line.text.info"
+    },
+    {
+      "type": "text",
+      "id": "unit",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.unit.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:blko_schema.shop.shop_flavor_finder__line.cta_label.label"
+    }
+  ]
+}
+{% endschema %}

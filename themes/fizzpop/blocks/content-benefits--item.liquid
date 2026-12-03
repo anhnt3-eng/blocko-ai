@@ -1,0 +1,39 @@
+{% doc %}
+  Benefit card.
+  @param {image} [image]
+  @param {string} [asset]
+  @param {string} [alt]
+  @param {number} [w]
+  @param {number} [h]
+  @param {string} [title]
+  @param {string} [text]
+{% enddoc %}
+<article {{ block.shopify_attributes }}>{% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h, sizes: '(min-width: 900px) 25vw, 50vw' %}<h3>{% render 'content-copy', text: title, esc: true %}</h3><p>{% render 'content-copy', text: text, esc: true %}</p></article>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_benefits__item.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blko_schema.content.content_benefits__item.image.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blko_schema.content.content_benefits__item.alt.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blko_schema.content.content_benefits__item.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_benefits__item.text.label"
+    }
+  ]
+}
+{% endschema %}

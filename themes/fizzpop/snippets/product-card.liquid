@@ -1,0 +1,52 @@
+{%- doc -%}
+  Product card. Same markup and classes as the HTML .blko-pcard. Rating comes from reviews.rating / rating_count metafields and is hidden when empty.
+  @param {product} product
+  @param {boolean} [priority] - true for the LCP card (eager image)
+  @param {string} [heading] - heading tag, default h3
+  @param {string} [unit] - unit label under the price (default: first option value of the variant or empty)
+  @param {boolean} [show_blurb] - show custom.tagline (default true)
+{%- enddoc -%}
+{%- liquid
+  assign pc_heading = heading | default: 'h3'
+  assign pc_variant = product.selected_or_first_available_variant
+  assign pc_flavor = product.metafields.custom.flavor.value | default: 'pack'
+  assign pc_tagline = product.metafields.custom.tagline.value | default: product.metafields.custom.tagline
+  assign pc_fiber = product.metafields.custom.fiber_g.value | default: product.metafields.custom.fiber_g
+  assign pc_rating_raw = product.metafields.reviews.rating.value
+  assign pc_rating = pc_rating_raw.rating | default: pc_rating_raw
+  assign pc_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
+  assign pc_count_num = pc_count | plus: 0
+  assign pc_unit = unit
+  if pc_unit == blank and product.has_only_default_variant == false
+    assign pc_unit = pc_variant.title
+  endif
+  assign pc_show_blurb = show_blurb | default: true, allow_false: true
+-%}
+<article class="blko-pcard" data-flavor="{{ pc_flavor | handleize }}" data-handle="{{ product.handle }}">
+  {%- if product.available == false -%}
+    <span class="blko-badge blko-badge--soldout">{{ 'blko.product.sold_out' | t }}</span>
+  {%- elsif pc_variant.compare_at_price > pc_variant.price -%}
+    <span class="blko-badge">{{ 'blko.product.sale' | t }}</span>
+  {%- endif -%}
+  <a class="blko-pcard__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image != blank -%}
+      {%- render 'image', image: product.featured_image, alt: product.title, width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 25vw, 50vw', priority: priority -%}
+    {%- endif -%}
+  </a>
+  <div class="blko-pcard__body">
+    <{{ pc_heading }} class="blko-pcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ pc_heading }}>
+    {%- if pc_rating != blank and pc_count_num > 0 -%}
+      <p class="blko-pcard__rating"><span class="blko-pcard__stars" style="--r:{{ pc_rating }}" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">{{ pc_rating }}</strong><span aria-hidden="true">({{ pc_count_num }})</span><span class="blko-sr">{{ 'blko.product.rated' | t: rating: pc_rating, count: pc_count_num }}</span></p>
+    {%- endif -%}
+    {%- if pc_show_blurb and pc_tagline != blank -%}<p class="blko-pcard__blurb">{{ pc_tagline | escape }}</p>{%- endif -%}
+    <div class="blko-pcard__row">
+      <p class="blko-pcard__price">{% render 'price', price: pc_variant.price, compare_at: pc_variant.compare_at_price %}{% if pc_unit != blank or pc_fiber != blank %}<small>{{ pc_unit | escape }}{% if pc_fiber != blank %}{% if pc_unit != blank %} &middot; {% endif %}{{ 'blko.product.fiber_g' | t: n: pc_fiber }}{% endif %}</small>{% endif %}</p>
+      {%- if product.available -%}
+        <button class="blko-btn blko-btn--sm" type="button" data-add data-variant-id="{{ pc_variant.id }}" data-title="{{ product.title | escape }}" data-track="atc-{{ product.handle }}"{% if product.variants.size > 1 and product.has_only_default_variant == false %} data-has-options="true"{% endif %}>{{ 'blko.product.add' | t }}</button>
+      {%- else -%}
+        <button class="blko-btn blko-btn--sm" type="button" disabled>{{ 'blko.product.sold_out' | t }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- render 'wishlist-heart', product: product -%}
+</article>

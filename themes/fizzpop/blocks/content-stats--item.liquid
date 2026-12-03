@@ -1,0 +1,30 @@
+{% doc %}
+  Stat.
+  @param {string} [svg] - inner svg markup (24x24)
+  @param {string} [value]
+  @param {string} [label]
+{% enddoc %}
+<li {{ block.shopify_attributes }}>{%- if svg != blank %}<svg class="blko-icon" viewBox="0 0 24 24" aria-hidden="true">{{ svg }}</svg>{% endif -%}<strong>{% render 'content-copy', text: value, esc: true %}</strong><span>{% render 'content-copy', text: label, esc: true %}</span></li>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_stats__item.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:blko_schema.content.content_stats__item.value.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blko_schema.content.content_stats__item.label.label"
+    },
+    {
+      "type": "textarea",
+      "id": "svg",
+      "label": "t:blko_schema.content.content_stats__item.svg.label"
+    }
+  ]
+}
+{% endschema %}

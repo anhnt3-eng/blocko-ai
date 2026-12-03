@@ -1,0 +1,58 @@
+{% doc %}
+  Table (children content-table--row). Columns in head separated by |, first may be empty.
+  @param {string} [uid]
+  @param {string} [tone]
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [caption] - screen reader caption
+  @param {string} [head] - header cells separated by |
+  @param {boolean} [cmp] - comparison table (wide, scroll wrapper)
+  @param {boolean} [narrow]
+  @param {boolean} [us] - highlight the second column
+  @param {string} [note]
+{% enddoc %}
+{%- assign uid = uid | default: 'table' -%}
+{% capture cw_inner %}
+<div class="{% if cmp %}blko-table-wrap{% elsif narrow %}blko-narrow{% endif %}"><table class="blko-table{% if cmp %} blko-cmp{% endif %}">
+  {%- if caption != blank %}<caption class="blko-sr">{% render 'content-copy', text: caption, esc: true %}</caption>{% endif -%}
+  {%- if head != blank -%}
+    {%- assign head_cells = head | split: '|' -%}
+    <thead><tr>{%- for cell in head_cells -%}<th scope="col"{% if us and forloop.index == 2 %} class="blko-cmp__us"{% endif %}>{% render 'content-copy', text: cell, esc: true %}</th>{%- endfor -%}</tr></thead>
+  {%- endif -%}
+  <tbody>{{ content }}</tbody>
+</table></div>
+{%- if note != blank %}<p class="blko-fine blko-note">{% render 'content-copy', text: note, esc: true %}</p>{% endif %}
+{% endcapture %}{% render 'content-wrap', tone: tone, uid: uid, heading: heading, text: text, inner: cw_inner %}
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_table.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:blko_schema.content.content_table.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:blko_schema.content.content_table.text.label"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:blko_schema.content.content_table.caption.label"
+    },
+    {
+      "type": "text",
+      "id": "head",
+      "label": "t:blko_schema.content.content_table.head.label"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:blko_schema.content.content_table.note.label"
+    }
+  ]
+}
+{% endschema %}

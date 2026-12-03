@@ -1,0 +1,11 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% assign page_js = 'content-pages.js' %}
+{% capture seo_fallback %}Read what fans say about every {{ shop.name }} flavor, from Classic Grape to Vintage Cola, and share your own review of your favorite prebiotic soda.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'light', title: 'Reviews', lead: 'Honest sips only. Tell us what you think and help the next person pick.', alt: 'Classic Grape, Strawberry Vanilla and Vintage Cola cans standing in a row on a mint backdrop', banner: 'banner-reviews' %}{% endblock %}
+
+{% block 'content-reviews', heading: 'What people say', write_heading: 'Write a review', write_text: 'Takes about a minute. Your email stays private.' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

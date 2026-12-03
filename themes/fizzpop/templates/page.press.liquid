@@ -1,0 +1,31 @@
+{% assign page_css = 'extra-brand.css,pages-brand.css' %}
+{% capture seo_fallback %}Download {{ shop.name }} brand photos, read the one-page fact sheet and copy our boilerplate. Reach the media team through the contact form for samples and interviews.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', title: 'Press kit', lead: 'Writing about [shop]? Grab the photos and facts below, then say hi.', alt: 'Bright [shop] scene with real cans and playful color', banner: 'banner-press' %}{% endblock %}
+
+{% block 'content-kit', uid: 'photos', heading: 'Photos you can use', text: 'Brand photos for editorial use. Please credit [shop].' %}
+  {% block 'content-kit--photo', asset: 'armful-1', alt: 'Hands holding an armful of colorful soda cans in different flavors', w: 1800, h: 1200, label: 'Armful of cans' %}{% endblock %}
+  {% block 'content-kit--photo', asset: 'group-5', alt: 'A [shop] Favorites variety pack box on a light blue backdrop', w: 1800, h: 1200, label: 'Favorites box' %}{% endblock %}
+  {% block 'content-kit--photo', asset: 'group-6', alt: 'A [shop] Classic Soda variety pack box on a blush backdrop', w: 1800, h: 1200, label: 'Classic Soda box' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-table', uid: 'facts', tone: 'tint', heading: 'Fact sheet', text: 'The quick version.', caption: '[shop] fact sheet', narrow: true %}
+  {% block 'content-table--row', cells: 'What it is|Prebiotic soda' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Flavors|23' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Fiber per 12 fl oz can|6g to 9g' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Sugar per can|5g or less' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Lines|9g fiber (refrigerated), 6g fiber (shelf-stable), MINIs' %}{% endblock %}
+  {% block 'content-table--row', cells: 'Ships to|Contiguous U.S.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-section', uid: 'boiler', heading: 'About [shop], in one paragraph', text: 'Copy and paste freely.' %}
+  {% block 'content-rich', kind: 'card', html: '<p>[shop] is a prebiotic soda brand that rebuilds classic flavors with plant fiber, botanicals and real fruit juice. Each 12 fl oz can has 6g to 9g of fiber and 5g of sugar or less, across 23 flavors from Classic Grape to Strawberry Vanilla.</p>' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-empty', uid: 'cov', tone: 'tint', heading: 'In the news', empty_title: 'No coverage listed yet', empty_text: 'When [shop] shows up somewhere cool, it will land here.' %}{% endblock %}
+
+{% block 'content-cta', uid: 'press-cta', heading: 'Need a quote, sample or interview?', text: 'Send a note through the contact form and pick the Press topic.', button_label: 'Contact the media team', button_to: 'contact' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}
