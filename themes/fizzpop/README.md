@@ -235,3 +235,9 @@ SAFETY 7. Nothing changed, nothing published.
 9. Vietnamese (`vi`) is added but unpublished in the store.
 10. Page handles above are from store `olipop-dxttev2o`; another store needs its own map (prompt 2).
 11. The store's real brand catalog is internal only: no public screenshots, no Capture upload, no demo video.
+
+## Footer
+
+- Columns: settings footer_menu_1 to footer_menu_4. When blank, the footer uses menus with handles footer-shop, footer-learn, footer-help, footer-programs. If none of those exist, the `footer` menu is split into columns of 6 links.
+- Social icons: fill Theme settings > Social media (social_instagram, social_tiktok, social_youtube, social_facebook, social_pinterest) with the brand's real profile URLs. Blank settings show no icon; the whole row is hidden when all are blank.
+- About text: setting footer_about; blank falls back to the locale text blko.footer.about.

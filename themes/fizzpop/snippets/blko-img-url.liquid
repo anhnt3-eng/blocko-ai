@@ -1,0 +1,10 @@
+{%- doc -%}
+  Theme image URL served from Shopify Files (Content > Files), not theme assets.
+  Canvas drafts resolve asset_url against the stored theme, so images shipped as assets stay blank until publish.
+
+  @param {string} name - exact filename in Files, e.g. 'banner-about-d.webp'
+  @param {number} [width] - optional CDN width
+{%- enddoc -%}
+{%- assign biu = name | file_url -%}
+{%- if width != blank -%}{%- assign biu = biu | append: '?width=' | append: width -%}{%- endif -%}
+{{- biu -}}

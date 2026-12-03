@@ -11,7 +11,7 @@
   {%- assign dl_url = image | image_url: width: 3000 -%}
 {%- elsif asset != blank -%}
   {%- assign dl_file = 'content-' | append: asset | append: '.webp' -%}
-  {%- assign dl_url = dl_file | asset_url -%}
+  {%- capture dl_url %}{% render 'blko-img-url', name: dl_file %}{% endcapture -%}
 {%- endif -%}
 <figure {{ block.shopify_attributes }}>{% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h, sizes: '(min-width: 900px) 33vw, 100vw' %}<figcaption><strong>{% render 'content-copy', text: label, esc: true %}</strong>{%- if dl_url != blank %}<a class="blko-link" href="{{ dl_url }}" download data-track="link-press-download">{{ 'blko.content.download' | t }}</a>{% endif -%}</figcaption></figure>
 

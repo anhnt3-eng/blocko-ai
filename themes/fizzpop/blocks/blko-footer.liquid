@@ -1,5 +1,5 @@
 {% doc %}
-  Footer: newsletter band, brand blurb + social, up to 4 link-list columns (theme settings), region selector (only with 2+ countries), payment icons, legal links (legal menu or store policies).
+  Footer: newsletter band, brand blurb + social, up to 4 link-list columns (settings, else menus footer-shop/learn/help/programs, else the footer menu split by 6), region selector (only with 2+ countries), payment icons, legal links (legal menu or store policies).
 {% enddoc %}
 <footer class="blko-footer">
   {%- render 'newsletter' -%}
@@ -7,9 +7,9 @@
     <div class="blko-footer__grid">
       <div class="blko-footer__brand">
         {%- render 'logo' -%}
-        {%- if settings.footer_about != blank -%}<p>{{ settings.footer_about | escape }}</p>{%- endif -%}
-        <ul class="blko-social" aria-label="{{ 'blko.footer.social' | t }}">
-          {%- assign nets = 'instagram,tiktok,youtube,facebook,pinterest' | split: ',' -%}
+        {%- if settings.footer_about != blank -%}<p>{{ settings.footer_about | escape }}</p>{%- else -%}<p>{{ 'blko.footer.about' | t }}</p>{%- endif -%}
+        {%- assign nets = 'instagram,tiktok,youtube,facebook,pinterest' | split: ',' -%}
+        {%- capture social_items -%}
           {%- for net in nets -%}
             {%- assign net_key = 'social_' | append: net -%}
             {%- assign net_url = settings[net_key] -%}
@@ -18,21 +18,39 @@
               <li><a href="{{ net_url }}" aria-label="{{ 'blko.footer.on_network' | t: name: shop.name, network: net_name }}" rel="noopener" target="_blank">{% render 'icon', name: net %}</a></li>
             {%- endif -%}
           {%- endfor -%}
-        </ul>
+        {%- endcapture -%}
+        {%- if social_items != blank -%}<ul class="blko-social" aria-label="{{ 'blko.footer.social' | t }}">{{ social_items }}</ul>{%- endif -%}
       </div>
+      {%- comment -%} Columns: footer_menu_1..4 settings; blank slots fall back to menus footer-shop/learn/help/programs; if none exist, the "footer" menu is split into columns of 6. {%- endcomment -%}
+      {%- assign fb_handles = 'footer-shop,footer-learn,footer-help,footer-programs' | split: ',' -%}
+      {%- assign fb_ids = 'shop,about,help,programs' | split: ',' -%}
+      {%- assign shown = 0 -%}
+      {%- assign any_named = false -%}
+      {%- for h in fb_handles -%}{%- if linklists[h].links.size > 0 -%}{%- assign any_named = true -%}{%- endif -%}{%- endfor -%}
       {%- for n in (1..4) -%}
+        {%- assign i = n | minus: 1 -%}
         {%- assign fm_key = 'footer_menu_' | append: n -%}
         {%- assign fm = settings[fm_key] -%}
+        {%- if fm == blank or fm.links.size == 0 -%}
+          {%- assign fh = fb_handles[i] -%}
+          {%- assign fm = linklists[fh] -%}
+        {%- endif -%}
         {%- if fm != blank and fm.links.size > 0 -%}
-          <div class="blko-footer__col">
-            <p class="blko-footer__title">{{ fm.title | escape }}</p>
-            <button type="button" aria-expanded="false" aria-controls="ft-{{ n }}">{{ fm.title | escape }}</button>
-            <ul id="ft-{{ n }}">
-              {%- for link in fm.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
-            </ul>
-          </div>
+          {%- assign shown = shown | plus: 1 -%}
+          {%- render 'footer-col', title: fm.title, uid: fb_ids[i], links: fm.links, limit: 99 -%}
         {%- endif -%}
       {%- endfor -%}
+      {%- if shown == 0 and any_named == false -%}
+        {%- assign flat = linklists.footer -%}
+        {%- if flat.links.size > 0 -%}
+          {%- assign parts = flat.links.size | divided_by: 6.0 | ceil -%}
+          {%- assign parts = parts | at_most: 4 -%}
+          {%- for n in (1..parts) -%}
+            {%- assign off = n | minus: 1 | times: 6 -%}
+            {%- render 'footer-col', title: flat.title, uid: n, links: flat.links, offset: off, limit: 6 -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
     </div>
     <div class="blko-footer__bar">
       <div class="blko-footer__left">

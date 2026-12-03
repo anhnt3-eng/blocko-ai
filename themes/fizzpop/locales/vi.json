@@ -46,6 +46,7 @@
       "settings": "Cài đặt"
     },
     "footer": {
+      "about": "Prebiotic soda with big flavor and a little less sugar. Made for sipping, scrolling and sharing.",
       "social": "Mạng xã hội",
       "on_network": "{{ name }} trên {{ network }}",
       "region": "Quốc gia và tiền tệ",

@@ -393,8 +393,7 @@
       {
         "type": "link_list",
         "id": "footer_menu_1",
-        "label": "Menu 1",
-        "default": "footer"
+        "label": "Menu 1"
       },
       {
         "type": "link_list",

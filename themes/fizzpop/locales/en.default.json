@@ -46,6 +46,7 @@
       "settings": "Settings"
     },
     "footer": {
+      "about": "Prebiotic soda with big flavor and a little less sugar. Made for sipping, scrolling and sharing.",
       "social": "Social media",
       "on_network": "{{ name }} on {{ network }}",
       "region": "Country and currency",

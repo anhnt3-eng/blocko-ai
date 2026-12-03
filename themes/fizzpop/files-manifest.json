@@ -1,0 +1,268 @@
+{
+ "files": [
+  {
+   "name": "banner-about-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-about-d.webp"
+  },
+  {
+   "name": "banner-about-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-about-m.webp"
+  },
+  {
+   "name": "banner-accessibility-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-accessibility-d.webp"
+  },
+  {
+   "name": "banner-accessibility-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-accessibility-m.webp"
+  },
+  {
+   "name": "banner-blog-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-blog-d.webp"
+  },
+  {
+   "name": "banner-blog-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-blog-m.webp"
+  },
+  {
+   "name": "banner-bundle-builder-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-bundle-builder-d.webp"
+  },
+  {
+   "name": "banner-bundle-builder-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-bundle-builder-m.webp"
+  },
+  {
+   "name": "banner-careers-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-careers-d.webp"
+  },
+  {
+   "name": "banner-careers-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-careers-m.webp"
+  },
+  {
+   "name": "banner-contact-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-contact-d.webp"
+  },
+  {
+   "name": "banner-contact-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-contact-m.webp"
+  },
+  {
+   "name": "banner-education-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-education-d.webp"
+  },
+  {
+   "name": "banner-education-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-education-m.webp"
+  },
+  {
+   "name": "banner-faq-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-faq-d.webp"
+  },
+  {
+   "name": "banner-faq-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-faq-m.webp"
+  },
+  {
+   "name": "banner-gift-offer-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-gift-offer-d.webp"
+  },
+  {
+   "name": "banner-gift-offer-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-gift-offer-m.webp"
+  },
+  {
+   "name": "banner-guarantee-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-guarantee-d.webp"
+  },
+  {
+   "name": "banner-guarantee-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-guarantee-m.webp"
+  },
+  {
+   "name": "banner-ingredients-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-ingredients-d.webp"
+  },
+  {
+   "name": "banner-ingredients-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-ingredients-m.webp"
+  },
+  {
+   "name": "banner-landing-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-landing-d.webp"
+  },
+  {
+   "name": "banner-landing-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-landing-m.webp"
+  },
+  {
+   "name": "banner-list-collections-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-list-collections-d.webp"
+  },
+  {
+   "name": "banner-list-collections-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-list-collections-m.webp"
+  },
+  {
+   "name": "banner-press-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-press-d.webp"
+  },
+  {
+   "name": "banner-press-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-press-m.webp"
+  },
+  {
+   "name": "banner-quality-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-quality-d.webp"
+  },
+  {
+   "name": "banner-quality-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-quality-m.webp"
+  },
+  {
+   "name": "banner-referral-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-referral-d.webp"
+  },
+  {
+   "name": "banner-referral-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-referral-m.webp"
+  },
+  {
+   "name": "banner-reviews-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-reviews-d.webp"
+  },
+  {
+   "name": "banner-reviews-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-reviews-m.webp"
+  },
+  {
+   "name": "banner-rewards-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-rewards-d.webp"
+  },
+  {
+   "name": "banner-rewards-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-rewards-m.webp"
+  },
+  {
+   "name": "banner-store-locator-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-store-locator-d.webp"
+  },
+  {
+   "name": "banner-store-locator-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-store-locator-m.webp"
+  },
+  {
+   "name": "banner-subscription-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-subscription-d.webp"
+  },
+  {
+   "name": "banner-subscription-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-subscription-m.webp"
+  },
+  {
+   "name": "banner-sustainability-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-sustainability-d.webp"
+  },
+  {
+   "name": "banner-sustainability-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-sustainability-m.webp"
+  },
+  {
+   "name": "banner-why-us-d.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-why-us-d.webp"
+  },
+  {
+   "name": "banner-why-us-m.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/banner-why-us-m.webp"
+  },
+  {
+   "name": "content-alt-strawberry-vanilla.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-alt-strawberry-vanilla.webp"
+  },
+  {
+   "name": "content-alt-vintage-cola.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-alt-vintage-cola.webp"
+  },
+  {
+   "name": "content-armful-1.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-armful-1.webp"
+  },
+  {
+   "name": "content-armful-4.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-armful-4.webp"
+  },
+  {
+   "name": "content-careers-team.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-careers-team.webp"
+  },
+  {
+   "name": "content-chead-cans.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-chead-cans.webp"
+  },
+  {
+   "name": "content-group-1.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-group-1.webp"
+  },
+  {
+   "name": "content-group-3.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-group-3.webp"
+  },
+  {
+   "name": "content-group-5.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-group-5.webp"
+  },
+  {
+   "name": "content-group-6.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-group-6.webp"
+  },
+  {
+   "name": "content-home-rewards-gifts.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-home-rewards-gifts.webp"
+  },
+  {
+   "name": "content-home-sub-refill.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-home-sub-refill.webp"
+  },
+  {
+   "name": "content-home-why-lineup.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-home-why-lineup.webp"
+  },
+  {
+   "name": "content-panel-6g.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-panel-6g.webp"
+  },
+  {
+   "name": "content-panel-9g.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-panel-9g.webp"
+  },
+  {
+   "name": "content-panel-minis.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-panel-minis.webp"
+  },
+  {
+   "name": "content-split-inside.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-split-inside.webp"
+  },
+  {
+   "name": "content-sub-access.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-sub-access.webp"
+  },
+  {
+   "name": "content-sub-extras.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-sub-extras.webp"
+  },
+  {
+   "name": "content-sub-flex.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-sub-flex.webp"
+  },
+  {
+   "name": "content-sub-price.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-sub-price.webp"
+  },
+  {
+   "name": "content-sustain-recycle.webp",
+   "url": "https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/main/themes/fizzpop/assets/content-sustain-recycle.webp"
+  }
+ ]
+}

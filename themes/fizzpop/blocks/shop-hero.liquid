@@ -22,8 +22,8 @@
       <source media="(max-width: 700px)" srcset="{{ image_mobile | default: image | image_url: width: 900 }}">
       {{ image | image_url: width: 2880 | image_tag: widths: '900, 1440, 2200, 2880', sizes: '100vw', alt: image_alt, loading: 'eager', fetchpriority: 'high' }}
     {%- else -%}
-      <source media="(max-width: 700px)" srcset="{{ 'banner-list-collections-m.webp' | asset_url }}">
-      <img src="{{ 'banner-list-collections-d.webp' | asset_url }}" alt="{{ image_alt | escape }}" width="2880" height="800" fetchpriority="high" loading="eager">
+      <source media="(max-width: 700px)" srcset="{% render 'blko-img-url', name: 'banner-list-collections-m.webp' %}">
+      <img src="{% render 'blko-img-url', name: 'banner-list-collections-d.webp' %}" alt="{{ image_alt | escape }}" width="2880" height="800" fetchpriority="high" loading="eager">
     {%- endif -%}
   </picture>
   <div class="blko-container blko-banner__in">

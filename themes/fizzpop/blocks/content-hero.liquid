@@ -1,7 +1,7 @@
 {% doc %}
   Page hero. banner = image banner (LCP, eager), light = banner with light text treatment, compact = text only head. Owns the page h1 (#ph-title).
   @param {string} [style] - banner, light, compact or page
-  @param {string} [banner] - asset slug in assets/img (banner-about uses banner-about-d.webp and -m.webp)
+  @param {string} [banner] - asset slug in Files (banner-about uses banner-about-d.webp and -m.webp)
   @param {image} [image] - banner image override (image_picker)
   @param {string} [title] - h1 (default: page title)
   @param {string} [lead]
@@ -41,8 +41,8 @@
     {%- else -%}
       {%- assign hero_d = banner | default: 'banner-landing' | append: '-d.webp' -%}
       {%- assign hero_m = banner | default: 'banner-landing' | append: '-m.webp' -%}
-      <source media="(max-width: 700px)" srcset="{{ hero_m | asset_url }}">
-      <img src="{{ hero_d | asset_url }}" alt="{% render 'content-copy', text: alt, esc: true %}" width="2880" height="800" fetchpriority="high" loading="eager">
+      <source media="(max-width: 700px)" srcset="{% render 'blko-img-url', name: hero_m %}">
+      <img src="{% render 'blko-img-url', name: hero_d %}" alt="{% render 'content-copy', text: alt, esc: true %}" width="2880" height="800" fetchpriority="high" loading="eager">
     {%- endif -%}
   </picture>
   <div class="blko-container blko-banner__in">

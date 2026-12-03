@@ -81,7 +81,9 @@
 {%- elsif settings.og_image != blank %}
 <meta property="og:image" content="https:{{ settings.og_image | image_url: width: 1200 }}">
 {%- else %}
-<meta property="og:image" content="{{ 'banner-landing-d.webp' | asset_url | prepend: 'https:' }}">
+{%- capture og_fallback %}{% render 'blko-img-url', name: 'banner-landing-d.webp' %}{% endcapture -%}
+{%- unless og_fallback contains '://' %}{% assign og_fallback = og_fallback | prepend: 'https:' %}{% endunless -%}
+<meta property="og:image" content="{{ og_fallback }}">
 {%- endif %}
 {%- if og_kind == 'product' %}
 <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}">

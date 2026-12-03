@@ -1,5 +1,5 @@
 {%- doc -%}
-  Content image: the merchant image when set, otherwise a theme asset (assets/content-<asset>.webp).
+  Content image: the merchant image when set, otherwise a Shopify Files image (content-<asset>.webp).
   @param {image} [image] - Shopify image object (image_picker)
   @param {string} [asset] - asset slug without prefix and extension
   @param {string} [alt]
@@ -15,5 +15,5 @@
   <img src="{{ image | image_url: width: 1200 }}" srcset="{{ image | image_url: width: 480 }} 480w, {{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1200 }} 1200w" sizes="{{ sizes | default: '(min-width: 900px) 50vw, 100vw' }}" alt="{{ ci_alt | default: image.alt | escape }}" width="1200" height="{{ ci_h }}"{% if class != blank %} class="{{ class }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
 {%- elsif asset != blank -%}
   {%- assign ci_file = 'content-' | append: asset | append: '.webp' -%}
-  <img src="{{ ci_file | asset_url }}" alt="{{ ci_alt }}" width="{{ w | default: 1200 }}" height="{{ h | default: 800 }}"{% if class != blank %} class="{{ class }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  <img src="{% render 'blko-img-url', name: ci_file %}" alt="{{ ci_alt }}" width="{{ w | default: 1200 }}" height="{{ h | default: 800 }}"{% if class != blank %} class="{{ class }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
 {%- endif -%}
