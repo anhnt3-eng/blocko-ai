@@ -15,7 +15,9 @@
   assign ingredients = mf.ingredients.value | default: mf.ingredients
   assign nut = mf.nutrition.value
   assign how = mf.how_to_enjoy.value | default: mf.how_to_enjoy
-  assign flavor = mf.flavor.value | default: mf.flavor | default: 'pack' | handleize
+  capture flavor
+    render 'flavor-token', product: product
+  endcapture
   assign story_img = pd.images[1] | default: pd.featured_image
   assign story_alt = story_img.alt | default: pd.title
   assign thr = settings.free_shipping_threshold | default: 70
@@ -43,7 +45,8 @@
 {%- if any -%}
 <section class="blko-section blko-section--tint" aria-labelledby="pdpi-title" id="about-product">
   <div class="blko-container">
-    <div class="blko-pdpi" data-flavor="{{ flavor }}">
+    {%- capture story_bg %}{% render 'product-bg', product: product %}{% endcapture -%}
+    <div class="blko-pdpi" data-flavor="{{ flavor }}"{% if story_bg != blank %} style="{{ story_bg }}"{% endif %}>
       {%- if story_img != blank -%}
         <figure class="blko-pdpi__pic">{% render 'image', image: story_img, alt: story_alt, width: 960, widths: '480, 720, 960', sizes: '(min-width: 900px) 40vw, 100vw' %}</figure>
       {%- endif -%}

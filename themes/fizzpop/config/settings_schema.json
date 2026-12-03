@@ -85,6 +85,99 @@
     ]
   },
   {
+    "name": "t:blko_schema.settings.flavor_colors.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:blko_schema.settings.flavor_colors.info"
+      },
+      {
+        "type": "color",
+        "id": "flavor_grape",
+        "label": "t:blko_schema.settings.flavor_colors.grape",
+        "default": "#e6dcff"
+      },
+      {
+        "type": "color",
+        "id": "flavor_berry",
+        "label": "t:blko_schema.settings.flavor_colors.berry",
+        "default": "#ffd3e4"
+      },
+      {
+        "type": "color",
+        "id": "flavor_cherry",
+        "label": "t:blko_schema.settings.flavor_colors.cherry",
+        "default": "#ffc9cf"
+      },
+      {
+        "type": "color",
+        "id": "flavor_citrus",
+        "label": "t:blko_schema.settings.flavor_colors.citrus",
+        "default": "#fff0a8"
+      },
+      {
+        "type": "color",
+        "id": "flavor_orange",
+        "label": "t:blko_schema.settings.flavor_colors.orange",
+        "default": "#ffd9b0"
+      },
+      {
+        "type": "color",
+        "id": "flavor_lime",
+        "label": "t:blko_schema.settings.flavor_colors.lime",
+        "default": "#d4f5b8"
+      },
+      {
+        "type": "color",
+        "id": "flavor_cola",
+        "label": "t:blko_schema.settings.flavor_colors.cola",
+        "default": "#e9cfb8"
+      },
+      {
+        "type": "color",
+        "id": "flavor_cream",
+        "label": "t:blko_schema.settings.flavor_colors.cream",
+        "default": "#fff0d0"
+      },
+      {
+        "type": "color",
+        "id": "flavor_peach",
+        "label": "t:blko_schema.settings.flavor_colors.peach",
+        "default": "#ffd6c2"
+      },
+      {
+        "type": "color",
+        "id": "flavor_apple",
+        "label": "t:blko_schema.settings.flavor_colors.apple",
+        "default": "#e0f2a8"
+      },
+      {
+        "type": "color",
+        "id": "flavor_banana",
+        "label": "t:blko_schema.settings.flavor_colors.banana",
+        "default": "#fff3b0"
+      },
+      {
+        "type": "color",
+        "id": "flavor_tropical",
+        "label": "t:blko_schema.settings.flavor_colors.tropical",
+        "default": "#ffd0a6"
+      },
+      {
+        "type": "color",
+        "id": "flavor_ginger",
+        "label": "t:blko_schema.settings.flavor_colors.ginger",
+        "default": "#f6e3a8"
+      },
+      {
+        "type": "color",
+        "id": "flavor_pack",
+        "label": "t:blko_schema.settings.flavor_colors.pack",
+        "default": "#fff3fb"
+      }
+    ]
+  },
+  {
     "name": "Typography",
     "settings": [
       {

@@ -73,7 +73,7 @@ Product metafields (Settings > Custom data > Products, storefront access ON):
 | `reviews.rating` | rating |
 | `reviews.rating_count` | integer |
 
-Also read by templates but NOT in the 12 definitions: `custom.flavor` (single line text token such as berry, citrus, cola; styles product cards, falls back to `pack`) and article metafield `custom.product` (product reference, featured product on an article). Blocks hide themselves when a value is empty.
+Also read by templates but NOT in the 12 definitions: `custom.flavor` (single line text token such as berry, citrus, cola; styles product cards, falls back to a guess from the product handle, then `pack`), `custom.bg_color` (optional, type color: the background behind this product's images; overrides the flavor colour; flavor colours themselves are theme settings under Flavor colors) and article metafield `custom.product` (product reference, featured product on an article). Blocks hide themselves when a value is empty.
 
 Other data:
 

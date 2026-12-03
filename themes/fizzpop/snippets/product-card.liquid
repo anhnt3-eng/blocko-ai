@@ -9,7 +9,9 @@
 {%- liquid
   assign pc_heading = heading | default: 'h3'
   assign pc_variant = product.selected_or_first_available_variant
-  assign pc_flavor = product.metafields.custom.flavor.value | default: 'pack'
+  capture pc_flavor
+    render 'flavor-token', product: product
+  endcapture
   assign pc_tagline = product.metafields.custom.tagline.value | default: product.metafields.custom.tagline
   assign pc_fiber = product.metafields.custom.fiber_g.value | default: product.metafields.custom.fiber_g
   assign pc_rating_raw = product.metafields.reviews.rating.value
@@ -22,7 +24,8 @@
   endif
   assign pc_show_blurb = show_blurb | default: true, allow_false: true
 -%}
-<article class="blko-pcard" data-flavor="{{ pc_flavor | handleize }}" data-handle="{{ product.handle }}">
+{%- capture pc_bg %}{% render 'product-bg', product: product %}{% endcapture -%}
+<article class="blko-pcard" data-flavor="{{ pc_flavor | handleize }}" data-handle="{{ product.handle }}"{% if pc_bg != blank %} style="{{ pc_bg }}"{% endif %}>
   {%- if product.available == false -%}
     <span class="blko-badge blko-badge--soldout">{{ 'blko.product.sold_out' | t }}</span>
   {%- elsif pc_variant.compare_at_price > pc_variant.price -%}

@@ -8,18 +8,39 @@
   assign text = text | default: ln_coll.description | strip_html | truncate: 140
   assign d_cta = 'blko.shop.finder.cta' | t: title: ln_coll.title
   assign cta_label = cta_label | default: d_cta
-  assign ln_img = image | default: ln_coll.image | default: ln_coll.products.first.featured_image
+  assign ln_img = image
+  assign ln_asset = blank
+  if ln_img == blank
+    if ln_h contains '9g'
+      assign ln_asset = 'panel-9g'
+      assign ln_def_tag = '9g'
+      assign ln_asset_alt = 'blko.shop.img.panel_9g' | t
+    elsif ln_h contains '6g'
+      assign ln_asset = 'panel-6g'
+      assign ln_def_tag = '6g'
+      assign ln_asset_alt = 'blko.shop.img.panel_6g' | t
+    elsif ln_h contains 'mini'
+      assign ln_asset = 'panel-minis'
+      assign ln_def_tag = 'MINI'
+      assign ln_asset_alt = 'blko.shop.img.panel_minis' | t
+    else
+      assign ln_img = ln_coll.image | default: ln_coll.products.first.featured_image
+    endif
+  endif
+  assign tag = tag | default: ln_def_tag
+  assign ln_alt = image_alt | default: ln_asset_alt
 -%}
 <li class="blko-fline" {{ block.shopify_attributes }}>
   <figure class="blko-fline__media">
-    {%- if ln_img != blank -%}{% render 'image', image: ln_img, alt: image_alt, width: 800, widths: '400, 600, 800', sizes: '(min-width: 900px) 33vw, 100vw' %}{%- endif -%}
+    {%- if ln_img != blank -%}{% render 'image', image: ln_img, alt: image_alt, width: 800, widths: '400, 600, 800', sizes: '(min-width: 900px) 33vw, 100vw' %}{%- elsif ln_asset != blank -%}{% render 'content-img', asset: ln_asset, alt: ln_alt, w: 800, h: 600, sizes: '(min-width: 900px) 33vw, 100vw' %}{%- endif -%}
     {%- if tag != blank -%}<span class="blko-fline__tag" aria-hidden="true">{{ tag | escape }}</span>{%- endif -%}
   </figure>
   <div class="blko-fline__body">
     <h3>{{ title | escape }}</h3>
     {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
-    {%- if ln_coll.price_min > 0 -%}
-      <p class="blko-fline__price">{{ ln_coll.price_min | money }}{% if unit != blank %} <span class="blko-cta-note">{{ unit | escape }}</span>{% endif %}</p>
+    {%- capture ln_min %}{% render 'collection-min-price', collection: ln_coll %}{% endcapture -%}
+    {%- if ln_min != blank -%}
+      <p class="blko-fline__price">{{ ln_min | plus: 0 | money }}{% if unit != blank %} <span class="blko-cta-note">{{ unit | escape }}</span>{% endif %}</p>
     {%- endif -%}
     <a class="blko-btn" href="{{ ln_coll.url }}" data-track="cta-fiber-{{ ln_h }}">{{ cta_label | escape }}</a>
   </div>

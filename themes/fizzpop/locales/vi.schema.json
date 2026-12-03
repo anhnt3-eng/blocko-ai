@@ -1304,6 +1304,26 @@
           "label": "Văn bản gợi ý"
         }
       }
+    },
+    "settings": {
+      "flavor_colors": {
+        "name": "Màu hương vị",
+        "info": "Màu nền sau ảnh sản phẩm. Từng sản phẩm có thể ghi đè bằng metafield custom.bg_color (màu).",
+        "grape": "Nho",
+        "berry": "Dâu",
+        "cherry": "Anh đào",
+        "citrus": "Cam chanh",
+        "orange": "Cam",
+        "lime": "Chanh xanh",
+        "cola": "Cola",
+        "cream": "Kem",
+        "peach": "Đào",
+        "apple": "Táo",
+        "banana": "Chuối",
+        "tropical": "Nhiệt đới",
+        "ginger": "Gừng",
+        "pack": "Combo và gói"
+      }
     }
   }
 }

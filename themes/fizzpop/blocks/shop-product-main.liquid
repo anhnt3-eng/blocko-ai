@@ -8,8 +8,12 @@
   assign mf = pd.metafields.custom
   assign mode = mode | default: 'product'
   assign tagline = mf.tagline.value | default: mf.tagline
-  assign flavor = mf.flavor.value | default: mf.flavor | default: 'pack'
-  assign flavor = flavor | handleize
+  capture flavor
+    render 'flavor-token', product: product
+  endcapture
+  capture main_bg
+    render 'product-bg', product: product
+  endcapture
   assign eyebrow = eyebrow | default: pd.type
   assign rv_raw = pd.metafields.reviews.rating.value
   assign rv_avg = rv_raw.rating | default: rv_raw
@@ -58,7 +62,7 @@
         <div class="blko-gallery__view">
           {%- for img in pd.images -%}
             {%- assign img_alt = img.alt | default: pd.title -%}
-            <div class="blko-gallery__main{% unless forloop.first %} blko-gallery__main--cover{% endunless %}" data-flavor="{% if forloop.first %}{{ flavor }}{% endif %}" data-image-id="{{ img.id }}"{% unless forloop.first %} hidden{% endunless %}>
+            <div class="blko-gallery__main{% unless forloop.first %} blko-gallery__main--cover{% endunless %}" data-flavor="{% if forloop.first %}{{ flavor }}{% endif %}"{% if forloop.first and main_bg != blank %} style="{{ main_bg }}"{% endif %} data-image-id="{{ img.id }}"{% unless forloop.first %} hidden{% endunless %}>
               {%- if forloop.first -%}
                 {% render 'image', image: img, alt: img_alt, width: 1200, widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 50vw, 100vw', priority: true %}
               {%- else -%}

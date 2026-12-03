@@ -1304,6 +1304,26 @@
           "label": "Recommendations text"
         }
       }
+    },
+    "settings": {
+      "flavor_colors": {
+        "name": "Flavor colors",
+        "info": "Background behind each product image. A product can override it with the custom.bg_color metafield (color).",
+        "grape": "Grape",
+        "berry": "Berry",
+        "cherry": "Cherry",
+        "citrus": "Citrus",
+        "orange": "Orange",
+        "lime": "Lime",
+        "cola": "Cola",
+        "cream": "Cream",
+        "peach": "Peach",
+        "apple": "Apple",
+        "banana": "Banana",
+        "tropical": "Tropical",
+        "ginger": "Ginger",
+        "pack": "Packs and bundles"
+      }
     }
   }
 }

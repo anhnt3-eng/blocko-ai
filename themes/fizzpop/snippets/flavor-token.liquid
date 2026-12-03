@@ -1,0 +1,43 @@
+{%- doc -%}
+  Prints the flavor token (grape, berry, cola ...) that drives the card and gallery background colour. Uses the custom.flavor metafield when set, otherwise guesses from the product handle, then 'pack'.
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign ft_mf = product.metafields.custom.flavor.value | default: product.metafields.custom.flavor
+  if ft_mf != blank
+    echo ft_mf | handleize
+  else
+    assign ft_h = product.handle | default: product
+    assign ft_token = 'pack'
+    if ft_h contains 'pack' or ft_h contains 'bundle' or ft_h contains 'sampler' or ft_h contains 'trio' or ft_h contains 'four' or ft_h contains 'minis'
+      assign ft_token = 'pack'
+    elsif ft_h contains 'cherry' or ft_h contains 'shirley' or ft_h contains 'watermelon'
+      assign ft_token = 'cherry'
+    elsif ft_h contains 'banana'
+      assign ft_token = 'banana'
+    elsif ft_h contains 'peach'
+      assign ft_token = 'peach'
+    elsif ft_h contains 'orange' or ft_h contains 'tangerine'
+      assign ft_token = 'orange'
+    elsif ft_h contains 'apple'
+      assign ft_token = 'apple'
+    elsif ft_h contains 'grape' or ft_h contains 'blackberry' or ft_h contains 'goodwin'
+      assign ft_token = 'grape'
+    elsif ft_h contains 'berry' or ft_h contains 'pomegranate' or ft_h contains 'sherbet'
+      assign ft_token = 'berry'
+    elsif ft_h contains 'ginger'
+      assign ft_token = 'ginger'
+    elsif ft_h contains 'cola' or ft_h contains 'root-beer'
+      assign ft_token = 'cola'
+    elsif ft_h contains 'cream'
+      assign ft_token = 'cream'
+    elsif ft_h contains 'lime' or ft_h contains 'lemon'
+      assign ft_token = 'lime'
+    elsif ft_h contains 'citrus'
+      assign ft_token = 'citrus'
+    elsif ft_h contains 'tropical'
+      assign ft_token = 'tropical'
+    endif
+    echo ft_token
+  endif
+-%}

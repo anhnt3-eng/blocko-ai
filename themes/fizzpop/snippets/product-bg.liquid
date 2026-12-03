@@ -1,0 +1,11 @@
+{%- doc -%}
+  Prints the inline custom property for a product's own background colour (metafield custom.bg_color, type color), e.g. --blko-pbg:#ffd3e4. Prints nothing when the metafield is empty, so the flavor colour (data-flavor) applies. Use inside a style attribute.
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign pb_mf = product.metafields.custom.bg_color.value
+  if pb_mf != blank
+    assign pb_hex = pb_mf | color_to_hex
+    echo '--blko-pbg:' | append: pb_hex | append: ';'
+  endif
+-%}

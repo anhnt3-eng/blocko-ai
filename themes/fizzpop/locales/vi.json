@@ -230,8 +230,6 @@
       "close_rewards": "Đóng Ưu đãi",
       "progress_to_next_tier": "Tiến độ lên hạng tiếp theo",
       "rewards_sections": "Các mục ưu đãi",
-      "back_2": "@@back@@",
-      "close": "@@close@@",
       "good_things_come_with_perks": "Điều tốt đẹp đến cùng đặc quyền.",
       "join_and_earn": "Tham gia và tích điểm",
       "get_points_for_the_things": "Nhận điểm cho những thứ bạn vốn đã yêu thích.",
@@ -243,7 +241,6 @@
       "earn": "Tích điểm",
       "vip": "VIP",
       "profile": "Hồ sơ",
-      "gift": "@@gift@@",
       "refer_a_friend": "Giới thiệu bạn bè",
       "share_your_link_and_earn": "Chia sẻ liên kết và nhận thưởng",
       "order_history": "Lịch sử đơn hàng",
@@ -253,7 +250,6 @@
       "share_your_link_you_earn": "Chia sẻ liên kết của bạn. Bạn nhận thưởng khi bạn bè đặt đơn đầu tiên.",
       "copy": "Sao chép",
       "referral_link_copied": "Đã sao chép liên kết giới thiệu.",
-      "giftlg": "@@giftlg@@",
       "rewards": "Ưu đãi",
       "points_label": "điểm",
       "cost_points": "%COST% điểm",
@@ -754,7 +750,8 @@
         "heading": "Mua theo bộ sưu tập",
         "text": "Bắt đầu với món được yêu thích, hoặc vào thẳng dòng bạn chọn.",
         "label": "Bộ sưu tập",
-        "cta": "Xem tất cả {{ title }}"
+        "cta": "Xem tất cả {{ title }}",
+        "bestsellers": "Bán chạy"
       },
       "why": {
         "eyebrow": "Vì sao chọn chúng tôi?",
@@ -1025,6 +1022,15 @@
       },
       "faq": {
         "heading": "Câu trả lời nhanh"
+      },
+      "img": {
+        "why_lineup": "Bảy lon soda xếp thành hàng",
+        "sub_refill": "Các lon soda xếp hai hàng, sẵn sàng cho vào tủ lạnh",
+        "rw_gifts": "Các gói quà bốn lon xếp cạnh linh vật vui nhộn",
+        "panel_9g": "Một lon soda cạnh quả chuối và ly kem mềm trên phông vàng",
+        "panel_6g": "Một lon soda cạnh ly đá cao có quả anh đào trên phông hồng",
+        "panel_minis": "Một lon MINI đặt trên hộp sáu lon",
+        "chead": "Các lon soda xếp thành hàng"
       }
     }
   }

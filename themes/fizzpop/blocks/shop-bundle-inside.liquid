@@ -13,10 +13,11 @@
     <div class="blko-section__head"><h2 id="inside-title">{{ heading | escape }}</h2><p data-bp-lede>{{ 'blko.shop.bundle.inside_text' | t: count: items.size }}</p></div>
     <ul class="blko-bp__flavors" data-bp-flavors>
       {%- for it in items -%}
-        {%- assign it_flavor = it.metafields.custom.flavor.value | default: it.metafields.custom.flavor | default: 'pack' | handleize -%}
+        {%- capture it_flavor %}{% render 'flavor-token', product: it %}{% endcapture -%}
         {%- assign it_fiber = it.metafields.custom.fiber_g.value | default: it.metafields.custom.fiber_g -%}
         {%- assign it_tag = it.metafields.custom.tagline.value | default: it.metafields.custom.tagline -%}
-        <li class="blko-bp__flavor" data-flavor="{{ it_flavor }}" data-handle="{{ it.handle }}">
+        {%- capture it_bg %}{% render 'product-bg', product: it %}{% endcapture -%}
+        <li class="blko-bp__flavor" data-flavor="{{ it_flavor }}" data-handle="{{ it.handle }}"{% if it_bg != blank %} style="{{ it_bg }}"{% endif %}>
           <a class="blko-bp__pic" href="{{ it.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: it.featured_image, alt: '', width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 20vw, 50vw' %}<span class="blko-bp__x3" data-bp-qty hidden></span></a>
           <div class="blko-bp__fbody">
             <h3><a href="{{ it.url }}">{{ it.title | escape }}</a></h3>

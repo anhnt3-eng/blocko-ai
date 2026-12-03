@@ -15,18 +15,11 @@
       <h2 id="flavors-title">{{ heading | escape }}</h2>
       {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
     </div>
-    <div class="blko-home-tabs" role="tablist" aria-label="{{ label | escape }}" id="shop-tabs-{{ block.id }}"></div>
-    {{ content }}
+    <div class="blko-home-tabs-wrap" role="tablist" aria-label="{{ label | escape }}">
+      {{ content }}
+    </div>
   </div>
 </section>
-<script>
-  (function () {
-    var bar = document.getElementById('shop-tabs-{{ block.id }}');
-    if (!bar) return;
-    var sec = bar.closest('section') || document;
-    sec.querySelectorAll('[data-shop-tab-btn]').forEach(function (b) { bar.appendChild(b); });
-  })();
-</script>
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_collection_tabs.name",

@@ -230,8 +230,6 @@
       "close_rewards": "Close Rewards",
       "progress_to_next_tier": "Progress to next tier",
       "rewards_sections": "Rewards sections",
-      "back_2": "@@back@@",
-      "close": "@@close@@",
       "good_things_come_with_perks": "Good things come with perks.",
       "join_and_earn": "Join and earn",
       "get_points_for_the_things": "Get points for the things you already love.",
@@ -243,7 +241,6 @@
       "earn": "Earn",
       "vip": "VIP",
       "profile": "Profile",
-      "gift": "@@gift@@",
       "refer_a_friend": "Refer a friend",
       "share_your_link_and_earn": "Share your link and earn",
       "order_history": "Order history",
@@ -253,7 +250,6 @@
       "share_your_link_you_earn": "Share your link. You earn a reward when a friend makes their first order.",
       "copy": "Copy",
       "referral_link_copied": "Referral link copied.",
-      "giftlg": "@@giftlg@@",
       "rewards": "Rewards",
       "points_label": "points",
       "cost_points": "%COST% points",
@@ -754,6 +750,7 @@
         "heading": "Shop our collections",
         "text": "Start with the fan favorites, or go straight to your line.",
         "label": "Collections",
+        "bestsellers": "Bestsellers",
         "cta": "Shop all {{ title }}"
       },
       "why": {
@@ -1025,6 +1022,15 @@
       },
       "faq": {
         "heading": "Quick answers"
+      },
+      "img": {
+        "why_lineup": "Seven soda cans in a row",
+        "sub_refill": "Soda cans lined up in two rows, ready for the fridge",
+        "rw_gifts": "Gift-wrapped four-packs stacked next to a cheerful mascot",
+        "panel_9g": "A can next to a banana and a glass of soft serve on a yellow set",
+        "panel_6g": "A can beside a tall iced glass with a cherry on a pink set",
+        "panel_minis": "A MINI can on top of its six-pack box",
+        "chead": "Soda cans lined up"
       }
     }
   }

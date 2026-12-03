@@ -7,7 +7,7 @@ Dialect rules: no `sections/`, no JSON templates, no `{% stylesheet %}`/`{% java
 - Blocks and snippets: `blko-<name>` for blocks, bare name for snippets. Child blocks `parent--child`.
 - CSS classes unchanged (`blko-*`). Locale keys `blko.<area>.<key>`, used with the `t` filter. Add new keys to `locales/en.default.json` (phase 2 owns its areas).
 - Brand name is always `shop.name`. Free shipping amount = `settings.free_shipping_threshold` (whole units, default 70). Subscription percent = `settings.subscription_percent`. Never hardcode either in copy.
-- Product metafields read: `custom.flavor` (token such as berry, citrus, cola, pack: sets `data-flavor` on cards), `custom.tagline`, `custom.fiber_g`, `reviews.rating`, `reviews.rating_count`.
+- Product metafields read: `custom.flavor` (token such as berry, citrus, cola, pack: sets `data-flavor` on cards; when empty `snippets/flavor-token` guesses from the handle), `custom.bg_color` (optional color metafield: `snippets/product-bg` prints `--blko-pbg`, CSS uses `var(--blko-pbg, var(--flavor-<token>))`; the 14 `--flavor-*` colors are theme settings `flavor_*`, printed by `theme-styles`), `custom.tagline`, `custom.fiber_g`, `reviews.rating`, `reviews.rating_count`.
 
 ## Layout (`layout/theme.liquid`)
 Renders in this order: `seo-meta`, favicon, `theme-styles`, base CSS, `content_for_header`, Organization + WebSite(SearchAction) JSON-LD on `index`; body: skip link, announcement, header, mobile menu, cart drawer, search drawer, accessibility, `<main id="main">`, footer, loyalty launcher, chat, cookie bar, `#blko-config` JSON, base JS, beacon (`{{ shop.secure_url }}/apps/blocko/beacon.js`).

@@ -29,7 +29,7 @@
         <h1 id="coll-title">{{ collection.title | escape }}</h1>
         {%- if collection.description != blank -%}<div class="blko-chead__desc">{{ collection.description }}</div>{%- endif -%}
       </div>
-      {%- if collection.image != blank -%}{% render 'image', image: collection.image, alt: ch_alt, class: 'blko-chead__img', width: 625, widths: '320, 625', sizes: '(min-width: 900px) 320px, 40vw', priority: true %}{%- endif -%}
+      {%- if collection.image != blank -%}{% render 'image', image: collection.image, alt: ch_alt, class: 'blko-chead__img', width: 625, widths: '320, 625', sizes: '(min-width: 900px) 320px, 40vw', priority: true %}{%- else -%}{% assign ch_def_alt = 'blko.shop.img.chead' | t %}{% render 'content-img', asset: 'chead-cans', alt: ch_def_alt, w: 625, h: 284, class: 'blko-chead__img', eager: true, sizes: '(min-width: 900px) 320px, 40vw' %}{%- endif -%}
     </div>
   </div>
 </section>

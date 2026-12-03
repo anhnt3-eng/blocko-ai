@@ -5,6 +5,8 @@
 {%- capture pg_rewards -%}{% render 'content-url', to: 'rewards' %}{%- endcapture -%}
 {%- liquid
   assign d_heading = 'blko.shop.save.heading' | t
+  assign d_sub_img_alt = sub_image_alt | default: 'blko.shop.img.sub_refill' | t
+  assign d_rw_img_alt = rw_image_alt | default: 'blko.shop.img.rw_gifts' | t
   assign d_text = 'blko.shop.save.text' | t
   assign d_sub_eyebrow = 'blko.shop.save.sub_eyebrow' | t
   assign d_sub_heading = 'blko.shop.save.sub_heading' | t
@@ -63,7 +65,7 @@
       <article class="blko-save__card blko-save__card--sub" aria-labelledby="sub-title">
         <i hidden data-blko-block="subscribe"></i>
         <div data-blko-app="subscribe" id="app-home-subscribe">
-          {%- if sub_image != blank -%}{% render 'image', image: sub_image, alt: sub_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
+          {%- if sub_image != blank -%}{% render 'image', image: sub_image, alt: sub_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- else -%}{% render 'content-img', asset: 'home-sub-refill', alt: d_sub_img_alt, w: 900, h: 600, class: 'blko-save__img', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
           <p class="blko-eyebrow">{{ sub_eyebrow | escape }}</p>
           <h3 id="sub-title">{{ sub_heading | escape }}</h3>
           <p>{{ sub_text | escape }}</p>
@@ -77,7 +79,7 @@
       <article class="blko-save__card blko-save__card--pts" aria-labelledby="rewards-title">
         <i hidden data-blko-block="loyalty-points"></i>
         <div data-blko-app="loyalty-points" id="app-home-rewards" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-pts-label="{{ 'blko.shop.save.pts' | t }}">
-          {%- if rw_image != blank -%}{% render 'image', image: rw_image, alt: rw_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
+          {%- if rw_image != blank -%}{% render 'image', image: rw_image, alt: rw_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- else -%}{% render 'content-img', asset: 'home-rewards-gifts', alt: d_rw_img_alt, w: 900, h: 600, class: 'blko-save__img', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
           <p class="blko-eyebrow">{{ rw_eyebrow | escape }}</p>
           <h3 id="rewards-title">{{ rw_heading | escape }}</h3>
           <p>{{ rw_text | escape }}</p>

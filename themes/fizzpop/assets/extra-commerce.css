@@ -43,19 +43,19 @@
 .blko-bb__card.has-qty{border-color:var(--color-primary)}
 .blko-bb__pic{display:grid;place-items:center;padding:var(--space-3);background:var(--color-surface-alt)}
 .blko-bb__pic img{height:150px;width:auto;object-fit:contain}
-.blko-bb__card[data-flavor=grape] .blko-bb__pic{background:var(--flavor-grape)}
-.blko-bb__card[data-flavor=berry] .blko-bb__pic{background:var(--flavor-berry)}
-.blko-bb__card[data-flavor=cherry] .blko-bb__pic{background:var(--flavor-cherry)}
-.blko-bb__card[data-flavor=citrus] .blko-bb__pic{background:var(--flavor-citrus)}
-.blko-bb__card[data-flavor=orange] .blko-bb__pic{background:var(--flavor-orange)}
-.blko-bb__card[data-flavor=lime] .blko-bb__pic{background:var(--flavor-lime)}
-.blko-bb__card[data-flavor=cola] .blko-bb__pic{background:var(--flavor-cola)}
-.blko-bb__card[data-flavor=cream] .blko-bb__pic{background:var(--flavor-cream)}
-.blko-bb__card[data-flavor=peach] .blko-bb__pic{background:var(--flavor-peach)}
-.blko-bb__card[data-flavor=apple] .blko-bb__pic{background:var(--flavor-apple)}
-.blko-bb__card[data-flavor=banana] .blko-bb__pic{background:var(--flavor-banana)}
-.blko-bb__card[data-flavor=tropical] .blko-bb__pic{background:var(--flavor-tropical)}
-.blko-bb__card[data-flavor=ginger] .blko-bb__pic{background:var(--flavor-ginger)}
+.blko-bb__card[data-flavor=grape] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-grape))}
+.blko-bb__card[data-flavor=berry] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-berry))}
+.blko-bb__card[data-flavor=cherry] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-cherry))}
+.blko-bb__card[data-flavor=citrus] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-citrus))}
+.blko-bb__card[data-flavor=orange] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-orange))}
+.blko-bb__card[data-flavor=lime] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-lime))}
+.blko-bb__card[data-flavor=cola] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-cola))}
+.blko-bb__card[data-flavor=cream] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-cream))}
+.blko-bb__card[data-flavor=peach] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-peach))}
+.blko-bb__card[data-flavor=apple] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-apple))}
+.blko-bb__card[data-flavor=banana] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-banana))}
+.blko-bb__card[data-flavor=tropical] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-tropical))}
+.blko-bb__card[data-flavor=ginger] .blko-bb__pic{background:var(--blko-pbg,var(--flavor-ginger))}
 .blko-bb__body{padding:var(--space-3) var(--space-4) var(--space-4);display:grid;gap:var(--space-2);align-content:start}
 .blko-bb__body h3{font-size:var(--text-m)}
 .blko-bb__body small{color:var(--color-text-soft)}
