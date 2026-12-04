@@ -236,7 +236,10 @@
       "answers_count": "%COUNT% answers",
       "answer_count": "%COUNT% answer",
       "fallback": "I am not sure about that one. Tap “Talk to our team” below and a person will pick it up.",
-      "typing": "Assistant is typing"
+      "typing": "Assistant is typing",
+      "greet": "Hi there! I am the {{ name }} assistant. Pick a question below or type your own.",
+      "thanks": "Happy to help. Anything else?",
+      "suggest": "I could not find an exact answer. Maybe one of these helps, or tap “Talk to our team” below."
     },
     "loyalty": {
       "shopname_rewards": "{{ name }} Rewards",

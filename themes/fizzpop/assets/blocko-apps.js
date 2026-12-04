@@ -75,16 +75,38 @@
 
     var ath = $('[data-chat-agent-thread]', chat), aq = $('[data-chat-agent-q]', chat);
     var bubble = function (cls, text) { var b = document.createElement('div'); b.className = 'blko-msg' + cls; b.textContent = text; ath.appendChild(b); ath.scrollTop = ath.scrollHeight; return b; };
-    var answer = function (text) {
-      var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; }), best = null, top = 0;
-      faqs.forEach(function (f) { var hay = (f.q + ' ' + f.a).toLowerCase(), sc = 0; words.forEach(function (w) { if (hay.indexOf(w) > -1) sc += f.q.toLowerCase().indexOf(w) > -1 ? 2 : 1; }); if (sc > top) { top = sc; best = f; } });
-      return best && top >= 2 ? best.a : (str.chatFallback || '');
+    /* reply: greeting / thanks / best FAQ match (typo tolerant); no match = 3 suggested questions instead of a dead end */
+    var norm = function (t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd'); };
+    var GREET = /^(hi+|hey+|hello+|helo+|hallo|yo|hiya|good (morning|afternoon|evening)|xin chao|chao|alo|el+o?)\b[\s!.?]*$/;
+    var THANKS = /^(thanks?|thank you|thx|ty|cam on|cảm ơn)\b/;
+    var score = function (text) {
+      var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (norm(text).match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; });
+      return faqs.map(function (f) {
+        var q = norm(f.q), hay = q + ' ' + norm(f.a), sc = 0;
+        words.forEach(function (w) { var hit = hay.indexOf(w) > -1 ? w : (w.length >= 5 && hay.indexOf(w.slice(0, 4)) > -1 ? w.slice(0, 4) : ''); if (hit) sc += q.indexOf(hit) > -1 ? 2 : 1; });
+        return { f: f, sc: sc };
+      }).sort(function (x, y) { return y.sc - x.sc; });
+    };
+    var chips = function (list) {
+      if (!list.length) return;
+      var box = document.createElement('div'); box.className = 'blko-chat__chips';
+      list.slice(0, 3).forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.className = 'blko-chat__chip'; b.textContent = f.q; b.addEventListener('click', function () { box.remove(); ask(f.q); }); box.appendChild(b); });
+      ath.appendChild(box); ath.scrollTop = ath.scrollHeight;
+    };
+    var reply = function (text) {
+      var t = norm(text).trim();
+      if (GREET.test(t)) { bubble(' blko-msg--ai', str.chatGreet || ''); chips(faqs); return; }
+      if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); return; }
+      var ranked = score(text);
+      if (ranked.length && ranked[0].sc >= 2) { bubble(' blko-msg--ai', ranked[0].f.a); return; }
+      bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
+      chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
     };
     function ask(text) {
       if (!text) return;
       bubble(' blko-msg--you', text);
       var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
-      setTimeout(function () { typing.remove(); bubble(' blko-msg--ai', answer(text)); }, 500);
+      setTimeout(function () { typing.remove(); reply(text); }, 500);
     }
     $('[data-chat-agent-form]', chat).addEventListener('submit', function (e) { e.preventDefault(); var v = aq.value.trim(); aq.value = ''; ask(v); });
 
