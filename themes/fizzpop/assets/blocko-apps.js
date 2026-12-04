@@ -105,12 +105,19 @@
       };
       askLlm(text, fallback);
     };
-    /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error or 12 s timeout = the FAQ fallback */
+    /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error or 35 s timeout = the FAQ fallback */
     var convKey = 'blko:chat:conv';
+    /* Chatty answers use markdown links [text](url) and **bold**: same-store links become <a>, everything else stays text (never innerHTML) */
     var linkify = function (el, txt) {
-      txt.split(/(\/products\/[a-z0-9][a-z0-9-]*)/i).forEach(function (part, i) {
-        if (i % 2) { var a = document.createElement('a'); a.href = part; a.textContent = part; el.appendChild(a); } else if (part) el.appendChild(document.createTextNode(part));
-      });
+      var re = /\[([^\]]+)\]\(([^)\s]+)\)|(\/products\/[a-z0-9][a-z0-9-]*)/gi, last = 0, m;
+      var text = function (t) { if (t) el.appendChild(document.createTextNode(t.replace(/\*\*|__/g, ''))); };
+      while ((m = re.exec(txt))) {
+        text(txt.slice(last, m.index)); last = re.lastIndex;
+        var href = m[2] || m[3], label = m[1] || m[3], path = null;
+        try { var u = new URL(href, location.origin); if (u.origin === location.origin || /\.myshopify\.com$/.test(u.hostname)) path = u.pathname + u.search; } catch (e) {}
+        if (path && path.charAt(0) === '/') { var a = document.createElement('a'); a.href = path; a.textContent = label.replace(/\*\*|__/g, ''); el.appendChild(a); } else text(label);
+      }
+      text(txt.slice(last));
     };
     var askLlm = function (text, fallback, retried) {
       var ep = (chat.getAttribute('data-endpoint') || '').replace(/\/faq(?=($|[?#]))/, '/ask');
@@ -119,7 +126,7 @@
       var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
       var ctl = window.AbortController ? new AbortController() : null, done = false;
       var finish = function (fn) { if (done) return; done = true; clearTimeout(tm); typing.remove(); fn(); };
-      var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(fallback); }, 12000);
+      var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(fallback); }, 35000);
       var body = { question: text.slice(0, 500) }; if (conv) body.conversationId = conv;
       fetch(ep, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { st: r.status, d: d }; }); })
