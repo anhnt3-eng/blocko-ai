@@ -16,7 +16,7 @@
         {%- endfor -%}
         <li><button type="button" class="blko-mm__link" data-open-search aria-controls="search-drawer">{{ 'blko.mobile.search' | t }}</button></li>
         <li><a href="{% render 'content-url', to: 'wishlist' %}">{{ 'blko.mobile.wishlist' | t }}</a></li>
-        <li>{% if customer %}<a href="{{ routes.account_url }}">{{ 'blko.mobile.account' | t }}</a>{% else %}<a href="{{ routes.account_login_url }}">{{ 'blko.mobile.log_in' | t }}</a>{% endif %}</li>
+        <li>{% if customer %}<a href="{{ routes.root_url | append: '/pages/account' | replace: '//', '/' }}">{{ 'blko.mobile.account' | t }}</a>{% else %}<a href="{{ routes.account_login_url }}">{{ 'blko.mobile.log_in' | t }}</a>{% endif %}</li>
       </ul>
     </div>
     {%- for link in mm_menu.links -%}

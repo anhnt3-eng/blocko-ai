@@ -273,6 +273,18 @@
       "next_tier": "%LEFT% points to %TIER%",
       "copied": "Copied"
     },
+    "account": {
+      "seo_title": "My account | {{ name }}",
+      "seo_description": "Your {{ name }} orders, rewards and subscriptions in one place.",
+      "profile": "Profile",
+      "profile_sub": "Name, email and password",
+      "addresses_sub": "Where we ship your boxes",
+      "manage_note": "Profile and addresses are managed on your secure account page.",
+      "sign_in_title": "Sign in to see your account",
+      "sign_in_text": "Log in to see your orders, rewards and subscriptions.",
+      "sign_in_button": "Log in",
+      "order_status_paid": "Paid"
+    },
     "acct": {
       "nav": {
         "label": "Account",

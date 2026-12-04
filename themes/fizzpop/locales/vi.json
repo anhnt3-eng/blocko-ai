@@ -273,6 +273,18 @@
       "next_tier": "Còn %LEFT% điểm để lên %TIER%",
       "copied": "Đã sao chép"
     },
+    "account": {
+      "seo_title": "Tài khoản của tôi | {{ name }}",
+      "seo_description": "Đơn hàng, điểm thưởng và gói đăng ký của bạn tại {{ name }}.",
+      "profile": "Hồ sơ",
+      "profile_sub": "Tên, email và mật khẩu",
+      "addresses_sub": "Nơi chúng tôi giao hàng",
+      "manage_note": "Hồ sơ và địa chỉ được quản lý ở trang tài khoản bảo mật.",
+      "sign_in_title": "Đăng nhập để xem tài khoản",
+      "sign_in_text": "Đăng nhập để xem đơn hàng, điểm thưởng và gói đăng ký.",
+      "sign_in_button": "Đăng nhập",
+      "order_status_paid": "Đã thanh toán"
+    },
     "acct": {
       "nav": {
         "label": "Tài khoản",

@@ -1,0 +1,96 @@
+{%- comment -%} Theme-side account page (page handle: account) for NEW customer accounts: orders, Blocko loyalty + subscriptions cards, links. Profile/addresses live on shopify.com. {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,order.css,acct-account.css' %}
+{% assign page_js = 'acct-account.js' %}
+{% assign seo_title = 'blko.account.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.account.seo_description' | t: name: shop.name %}
+{%- liquid
+  assign who = customer.first_name | default: customer.email
+  assign who_initial = who | slice: 0 | upcase
+  assign ship_money = settings.free_shipping_threshold | default: 70 | times: 100 | money_without_trailing_zeros
+-%}
+{%- if customer -%}
+<section class="blko-od-head" aria-labelledby="ph-title">
+  <div class="blko-container">
+    {% assign bc_current = 'blko.acct.nav.account' | t %}
+    {%- render 'breadcrumb', trail_1_title: '', trail_1_url: '', trail_2_title: '', trail_2_url: '', current: bc_current -%}
+    <div class="blko-od-head__row">
+      <div class="blko-dash-me">
+        <span class="blko-dash-me__avatar" aria-hidden="true">{{ who_initial | escape }}</span>
+        <div><h1 id="ph-title">{{ 'blko.acct.account.hey' | t: name: who }}</h1><p>{{ customer.email | escape }}</p></div>
+      </div>
+      <div class="blko-od-head__acts"><a class="blko-btn" href="{{ routes.all_products_collection_url }}" data-track="cta-account-shop">{{ 'blko.acct.account.shop' | t }}</a></div>
+    </div>
+  </div>
+</section>
+<section class="blko-section blko-od-sec">
+  <div class="blko-container">
+    <div class="blko-acct">
+      <nav aria-label="{{ 'blko.acct.nav.label' | t }}">
+        <ul class="blko-acct__nav">
+          <li><a href="{{ routes.root_url | append: '/pages/account' | replace: '//', '/' }}" aria-current="page">{{ 'blko.acct.nav.orders' | t }}</a></li>
+          <li><a href="{% render 'content-url', to: 'subscriptions-manage' %}">{{ 'blko.acct.nav.subscriptions' | t }}</a></li>
+          <li><a href="{% render 'content-url', to: 'rewards' %}">{{ 'blko.acct.nav.rewards' | t }}</a></li>
+          <li><a href="{{ routes.account_url }}">{{ 'blko.account.profile' | t }}</a></li>
+          <li><a href="{{ routes.account_url }}">{{ 'blko.acct.nav.addresses' | t }}</a></li>
+          <li><a href="{{ routes.account_logout_url }}">{{ 'blko.acct.nav.logout' | t }}</a></li>
+        </ul>
+      </nav>
+      <div class="blko-acct__main blko-dash">
+        <ul class="blko-dash-stats">
+          <li data-acct-stat="points" hidden><a href="{% render 'content-url', to: 'rewards' %}"><span class="blko-od-ico">{% render 'acct-ico', name: 'star' %}</span><span><strong data-acct-points>0</strong><small>{{ 'blko.acct.account.stat_points' | t }}</small></span></a></li>
+          <li data-acct-stat="next" hidden><a href="{% render 'content-url', to: 'subscriptions-manage' %}"><span class="blko-od-ico">{% render 'acct-ico', name: 'box' %}</span><span><strong data-acct-next-box></strong><small>{{ 'blko.acct.account.stat_next' | t }}</small></span></a></li>
+          <li><a href="#orders-title"><span class="blko-od-ico">{% render 'acct-ico', name: 'bag' %}</span><span><strong>{{ customer.orders_count }}</strong><small>{{ 'blko.acct.account.stat_orders' | t }}</small></span></a></li>
+        </ul>
+                  <section class="blko-od-card" aria-labelledby="orders-title">
+            <div class="blko-od-card__head"><h2 id="orders-title">{{ 'blko.acct.account.orders' | t }}</h2><p>{{ 'blko.acct.account.free_ship' | t: amount: ship_money }}</p></div>
+            {%- if customer.orders.size > 0 -%}
+              <ul class="blko-dash-orders">
+                {%- for order in customer.orders limit: 10 -%}
+                  {%- liquid
+                    assign order_qty = 0
+                    for item in order.line_items
+                      assign order_qty = order_qty | plus: item.quantity
+                    endfor
+                    assign wait = true
+                    if order.fulfillment_status == 'fulfilled'
+                      assign wait = false
+                    endif
+                  -%}
+                  <li class="blko-dash-order">
+                    <ul class="blko-dash-order__pics" aria-hidden="true">
+                      {%- for item in order.line_items limit: 3 -%}{%- if item.image -%}<li>{% render 'image', image: item.image, alt: '', width: 120, widths: '60, 120', sizes: '56px' %}</li>{%- endif -%}{%- endfor -%}
+                    </ul>
+                    <div class="blko-dash-order__info"><h3><a href="{{ order.customer_url }}" data-track="cta-orders-view">{{ 'blko.acct.order.number' | t: name: order.name }}</a></h3><p>{{ order.created_at | time_tag: format: 'date' }} &middot; {{ 'blko.acct.order.items' | t: count: order_qty }} &middot; {{ order.total_price | money }}</p></div>
+                    <span class="blko-od-status{% if wait %} blko-od-status--wait{% endif %}">{% if order.cancelled %}{{ 'blko.acct.order.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %}</span>
+                    <span class="blko-dash-order__go" aria-hidden="true">&rsaquo;</span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <p>{{ 'blko.acct.account.no_orders' | t }}</p>
+              <a class="blko-btn" href="{{ routes.all_products_collection_url }}">{{ 'blko.acct.account.shop' | t }}</a>
+            {%- endif -%}
+          </section>
+        {% block 'acct-loyalty-card' %}{% endblock %}
+        {% block 'acct-subscriptions-card' %}{% endblock %}
+        <ul class="blko-dash-links">
+          <li><a href="{{ routes.account_url }}"><span class="blko-od-ico">{% render 'acct-ico', name: 'card' %}</span><span><strong>{{ 'blko.account.profile' | t }}</strong><small>{{ 'blko.account.profile_sub' | t }}</small></span></a></li>
+          <li><a href="{{ routes.account_url }}"><span class="blko-od-ico">{% render 'acct-ico', name: 'pin' %}</span><span><strong>{{ 'blko.acct.nav.addresses' | t }}</strong><small>{{ 'blko.account.addresses_sub' | t }}</small></span></a></li>
+          <li><a href="{% render 'content-url', to: 'wishlist' %}"><span class="blko-od-ico">{% render 'acct-ico', name: 'heart' %}</span><span><strong>{{ 'blko.acct.account.link_wishlist' | t }}</strong><small>{{ 'blko.acct.account.link_wishlist_sub' | t }}</small></span></a></li>
+          <li><a href="{% render 'content-url', to: 'referral' %}"><span class="blko-od-ico">{% render 'acct-ico', name: 'gift' %}</span><span><strong>{{ 'blko.acct.account.link_refer' | t }}</strong><small>{{ 'blko.acct.account.link_refer_sub' | t }}</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{%- else -%}
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-od-card">
+      <div class="blko-od-card__head"><h1>{{ 'blko.account.sign_in_title' | t }}</h1></div>
+      <p>{{ 'blko.account.sign_in_text' | t }}</p>
+      <a class="blko-btn" href="{{ routes.account_login_url }}?return_url={{ routes.root_url | append: '/pages/account' | replace: '//', '/' }}" data-track="cta-account-signin">{{ 'blko.account.sign_in_button' | t }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}

@@ -99,8 +99,33 @@
       if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); return; }
       var ranked = score(text);
       if (ranked.length && ranked[0].sc >= 2) { bubble(' blko-msg--ai', ranked[0].f.a); return; }
-      bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
-      chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
+      var fallback = function () {
+        bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
+        chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
+      };
+      askLlm(text, fallback);
+    };
+    /* LLM answer for free-form questions: same-origin /ask beside the /faq endpoint; any error or 8 s timeout = the old fallback */
+    var chatTurns = [];
+    var linkify = function (el, txt) {
+      txt.split(/(\/products\/[a-z0-9][a-z0-9-]*)/i).forEach(function (part, i) {
+        if (i % 2) { var a = document.createElement('a'); a.href = part; a.textContent = part; el.appendChild(a); } else if (part) el.appendChild(document.createTextNode(part));
+      });
+    };
+    var askLlm = function (text, fallback) {
+      var ep = (chat.getAttribute('data-endpoint') || '').replace(/\/faq(?=($|[?#]))/, '/ask');
+      if (!ep || ep.indexOf('/ask') < 0 || !window.fetch) { fallback(); return; }
+      var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
+      var ctl = window.AbortController ? new AbortController() : null, done = false;
+      var finish = function (fn) { if (done) return; done = true; clearTimeout(tm); typing.remove(); fn(); };
+      var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(fallback); }, 8000);
+      fetch(ep, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ question: text.slice(0, 500), history: chatTurns.slice(-6) }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error('ask'); return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok || !d.answer) throw new Error('ask');
+          finish(function () { var b = bubble(' blko-msg--ai', ''); linkify(b, String(d.answer)); chatTurns.push({ role: 'user', text: text }, { role: 'assistant', text: String(d.answer) }); ath.scrollTop = ath.scrollHeight; });
+        })
+        .catch(function () { finish(fallback); });
     };
     function ask(text) {
       if (!text) return;
