@@ -2,9 +2,10 @@
   Inline SVG icon (24x24, stroke styled by theme.css). Decorative: aria-hidden.
   @param {string} name - menu, search, user, heart, bag, close, caret, back, next, lock, star, calendar, shield, send, bot, person, chat, gift, instagram, tiktok, youtube, facebook, pinterest
   @param {string} [class] - extra class on the svg
+  @param {number} [size] - width/height attribute (default 20, like the HTML); CSS may override
 {%- enddoc -%}
 {%- assign cls = class | default: '' -%}
-<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"{% if cls != blank %} class="{{ cls }}"{% endif %}>
+<svg viewBox="0 0 24 24" width="{{ size | default: 20 }}" height="{{ size | default: 20 }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"{% if cls != blank %} class="{{ cls }}"{% endif %}>
 {%- case name -%}
   {%- when 'menu' -%}<path d="M4 7h16M4 12h16M4 17h16"/>
   {%- when 'search' -%}<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
