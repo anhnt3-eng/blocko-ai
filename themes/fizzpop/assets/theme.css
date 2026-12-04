@@ -890,3 +890,7 @@ button:not(:disabled),[role="button"],summary,select,label[for],input[type="chec
 .blko-home-tabs-wrap>button[data-home-tab]:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
 .blko-home-tabs-wrap>.blko-home-tabs__panel{order:2;flex:0 0 100%;margin-top:var(--space-4)}
 .blko-home-tabs-wrap>.blko-home-tabs__panel[hidden]{display:none}
+/* scrollbars: one thin brand style for the page and every scroll area */
+html{scrollbar-color:color-mix(in srgb,var(--color-primary) 45%,transparent) var(--color-bg)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--color-primary) 40%,transparent) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--color-primary) 40%,transparent) padding-box}*::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--color-primary) 65%,transparent)}
