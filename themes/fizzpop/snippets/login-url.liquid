@@ -1,0 +1,21 @@
+{%- doc -%}
+  Url of the theme's own sign-in or sign-up page (email first, then Shopify's code screen). Falls back to Shopify's account route when the page does not exist.
+  @param {string} [mode] - 'login' (default) or 'register'
+  @param {string} [return_to] - store path to land on after sign-in
+{%- enddoc -%}
+{%- liquid
+  assign lu_mode = mode | default: 'login'
+  assign lu_page = pages[lu_mode]
+  if lu_page.id != blank
+    assign lu_url = lu_page.url
+    if return_to != blank
+      assign lu_ret = return_to | url_encode
+      assign lu_url = lu_url | append: '?return_to=' | append: lu_ret
+    endif
+  elsif lu_mode == 'register'
+    assign lu_url = routes.account_register_url
+  else
+    assign lu_url = routes.account_login_url
+  endif
+  echo lu_url
+-%}

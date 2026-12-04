@@ -35,7 +35,7 @@
           {%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}
           <h2 id="{{ uid }}-h">{% render 'content-copy', text: heading, esc: true %}</h2>
           <p>{% render 'content-copy', text: join_text, esc: true %}</p>
-          <div class="blko-cta-row"><a class="blko-btn" href="{{ routes.account_register_url }}" data-track="cta-rewards-join-top">{% render 'content-copy', text: join_button, esc: true %}</a><a class="blko-btn blko-btn--ghost" href="{{ routes.account_login_url }}" data-track="cta-rewards-signin">{{ 'blko.content.loyalty.sign_in' | t }}</a></div>
+          <div class="blko-cta-row"><a class="blko-btn" href="{% render 'login-url', mode: 'register' %}" data-track="cta-rewards-join-top">{% render 'content-copy', text: join_button, esc: true %}</a><a class="blko-btn blko-btn--ghost" href="{% render 'login-url' %}" data-track="cta-rewards-signin">{{ 'blko.content.loyalty.sign_in' | t }}</a></div>
         </div>
       </div>
     </div>

@@ -529,6 +529,13 @@
         "why_other": "Lý do khác",
         "keep": "Giữ gói đăng ký",
         "do_cancel": "Hủy gói"
+      },
+      "code": {
+        "continue": "Tiếp tục",
+        "note": "Chúng tôi gửi mã 6 số qua email. Không cần mật khẩu.",
+        "new_here": "Lần đầu ghé?",
+        "signed_in": "Chào {{ name }}, bạn đã đăng nhập",
+        "to_account": "Vào tài khoản"
       }
     },
     "content": {

@@ -73,3 +73,10 @@
     if (soonest) { var s = $('[data-acct-next-box]'); if (s) { s.textContent = fmtDate(soonest); $('[data-acct-stat="next"]').hidden = false; } }
   }).catch(function () {});
 })();
+/* theme sign-in page: keep ?return_to (store path only), show a field error instead of an empty submit */
+(function () {
+  var f = document.querySelector('[data-acct-email]'); if (!f) return;
+  var r = new URLSearchParams(location.search).get('return_to');
+  if (r && r.charAt(0) === '/' && r.charAt(1) !== '/') f.querySelector('[data-acct-return]').value = r;
+  f.addEventListener('submit', function (e) { var i = f.querySelector('input[type=email]'); if (!i.checkValidity()) { e.preventDefault(); i.setAttribute('aria-invalid', 'true'); i.reportValidity(); } });
+})();

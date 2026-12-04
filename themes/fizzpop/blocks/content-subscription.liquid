@@ -162,7 +162,7 @@
       {%- if customer -%}
         <a class="blko-btn" href="{{ routes.account_url }}" data-track="cta-subscription-account">{{ 'blko.content.subscription.manage' | t }}</a>
       {%- else -%}
-        <a class="blko-btn" href="{{ routes.account_login_url }}" data-track="cta-subscription-signin">{{ 'blko.content.subscription.sign_in' | t }}</a>
+        <a class="blko-btn" href="{% render 'login-url' %}" data-track="cta-subscription-signin">{{ 'blko.content.subscription.sign_in' | t }}</a>
       {%- endif -%}
     </div>
   </div>

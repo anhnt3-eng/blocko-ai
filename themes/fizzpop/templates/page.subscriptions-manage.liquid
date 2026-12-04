@@ -24,7 +24,7 @@
         <div class="blko-card">
           <h2>{{ 'blko.acct.manage.signin_title' | t }}</h2>
           <p>{{ 'blko.acct.manage.signin_text' | t }}</p>
-          <a class="blko-btn blko-btn--block" href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}" data-track="cta-msub-signin">{{ 'blko.acct.login.submit' | t }}</a>
+          <a class="blko-btn blko-btn--block" href="{% render 'login-url', return_to: request.path %}" data-track="cta-msub-signin">{{ 'blko.acct.login.submit' | t }}</a>
         </div>
       </div>
     {%- endif -%}

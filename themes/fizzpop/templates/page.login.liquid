@@ -1,0 +1,6 @@
+{%- comment -%} Theme login page (page handle "login"): email first, Shopify code screen after. {%- endcomment -%}
+{% assign page_css = 'extra-account.css,pages-shop.css,acct-account.css' %}
+{% assign page_js = 'acct-account.js' %}
+{% assign seo_title = 'blko.acct.login.seo_title' | t: name: shop.name %}
+{% assign seo_description = 'blko.acct.login.seo_description' | t: name: shop.name %}
+{%- render 'acct-email-form', mode: 'login' -%}

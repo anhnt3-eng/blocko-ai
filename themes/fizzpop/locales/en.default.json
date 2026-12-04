@@ -529,6 +529,13 @@
         "why_other": "Something else",
         "keep": "Keep my subscription",
         "do_cancel": "Cancel it"
+      },
+      "code": {
+        "continue": "Continue",
+        "note": "We email you a 6-digit code. No password needed.",
+        "new_here": "New here?",
+        "signed_in": "Hi {{ name }}, you are signed in",
+        "to_account": "Go to my account"
       }
     },
     "content": {

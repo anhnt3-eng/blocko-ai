@@ -1,0 +1,56 @@
+{%- doc -%}
+  Theme sign-in / sign-up page for new customer accounts: the shopper types the email here, Shopify then only asks for the 6-digit code (email passed as login_hint). Signed-in shoppers get a link to their account.
+  @param {string} [mode] - 'login' (default) or 'register'
+{%- enddoc -%}
+{%- liquid
+  assign ef_mode = mode | default: 'login'
+  assign ef_account = routes.root_url | append: '/pages/account' | replace: '//', '/'
+  assign ef_action = routes.root_url | append: '/customer_authentication/login' | replace: '//', '/'
+  if ef_mode == 'register'
+    assign ef_title = 'blko.acct.register.title' | t
+    assign ef_lead = 'blko.acct.register.lead' | t
+    assign ef_heading = 'blko.acct.register.heading' | t
+    assign ef_submit = 'blko.acct.register.submit' | t
+    assign ef_switch_text = 'blko.acct.register.have' | t
+    assign ef_switch_label = 'blko.acct.register.login' | t
+    assign ef_switch_url = pages['login'].url | default: routes.account_login_url
+  else
+    assign ef_title = 'blko.acct.login.title' | t
+    assign ef_lead = 'blko.acct.login.lead' | t
+    assign ef_heading = 'blko.acct.login.heading' | t
+    assign ef_submit = 'blko.acct.code.continue' | t
+    assign ef_switch_text = 'blko.acct.code.new_here' | t
+    assign ef_switch_label = 'blko.acct.login.create' | t
+    assign ef_switch_url = pages['register'].url | default: routes.account_register_url
+  endif
+-%}
+<section class="blko-head-compact" aria-labelledby="ph-title">
+  <div class="blko-container">
+    <h1 id="ph-title">{{ ef_title }}</h1>
+    <p>{{ ef_lead }}</p>
+  </div>
+</section>
+<section class="blko-section">
+  <div class="blko-container">
+    <div class="blko-auth blko-auth--solo blko-ps-wide">
+      <div class="blko-card">
+        {%- if customer -%}
+          <h2>{{ 'blko.acct.code.signed_in' | t: name: customer.first_name }}</h2>
+          <a class="blko-btn blko-btn--block" href="{{ ef_account }}">{{ 'blko.acct.code.to_account' | t }}</a>
+        {%- else -%}
+          <h2>{{ ef_heading }}</h2>
+          <form action="{{ ef_action }}" method="get" novalidate data-acct-email>
+            <div class="blko-field">
+              <label for="acct-email">{{ 'blko.acct.field.email' | t }}</label>
+              <input class="blko-input" id="acct-email" name="login_hint" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+            </div>
+            <input type="hidden" name="return_to" value="{{ ef_account }}" data-acct-return>
+            <button class="blko-btn blko-btn--block" type="submit" data-track="cta-{{ ef_mode }}-submit">{{ ef_submit }}</button>
+            <p class="blko-cta-note">{{ 'blko.acct.code.note' | t }}</p>
+          </form>
+          <p class="blko-auth__links"><span>{{ ef_switch_text }}</span><a class="blko-link" href="{{ ef_switch_url }}">{{ ef_switch_label }}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

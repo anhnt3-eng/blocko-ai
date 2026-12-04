@@ -89,7 +89,7 @@
     <div class="blko-od-card">
       <div class="blko-od-card__head"><h1>{{ 'blko.account.sign_in_title' | t }}</h1></div>
       <p>{{ 'blko.account.sign_in_text' | t }}</p>
-      <a class="blko-btn" href="{{ routes.account_login_url }}?return_url={{ routes.root_url | append: '/pages/account' | replace: '//', '/' }}" data-track="cta-account-signin">{{ 'blko.account.sign_in_button' | t }}</a>
+      <a class="blko-btn" href="{% render 'login-url', return_to: '/pages/account' %}" data-track="cta-account-signin">{{ 'blko.account.sign_in_button' | t }}</a>
     </div>
   </div>
 </section>

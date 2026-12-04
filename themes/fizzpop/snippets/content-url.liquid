@@ -23,9 +23,9 @@
       when 'account'
         echo routes.account_url
       when 'login'
-        echo routes.account_login_url
+        render 'login-url'
       when 'register'
-        echo routes.account_register_url
+        render 'login-url', mode: 'register'
       when 'blog'
         assign cu_blog = blogs.news.url | default: blogs.first.url
         echo cu_blog | default: routes.root_url

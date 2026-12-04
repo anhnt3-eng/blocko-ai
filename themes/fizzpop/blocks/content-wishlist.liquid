@@ -21,7 +21,7 @@
     <div class="blko-wishlist-state" data-blko-state="guest">
       <h2>{% render 'content-copy', text: guest_heading, esc: true %}</h2>
       <p>{% render 'content-copy', text: guest_text, esc: true %}</p>
-      <p><a class="blko-btn" href="{{ routes.account_login_url }}">{{ 'blko.loyalty.sign_in' | t }}</a></p>
+      <p><a class="blko-btn" href="{% render 'login-url' %}">{{ 'blko.loyalty.sign_in' | t }}</a></p>
     </div>
     {%- endunless -%}
     <div class="blko-wishlist-bar"><p><strong data-wishlist-count>0</strong> {{ 'blko.content.wishlist.saved' | t }}</p></div>

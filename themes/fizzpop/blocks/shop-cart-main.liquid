@@ -96,8 +96,8 @@
                 <p class="blko-redeem__head"><strong data-redeem-balance></strong></p>
                 <p class="blko-cta-note"><a class="blko-link" href="{{ routes.account_url }}" data-track="link-redeem-account">{{ 'blko.shop.cart.points_how' | t }}</a></p>
               {%- else -%}
-                <p class="blko-redeem__head"><a class="blko-link" href="{{ routes.account_login_url }}" data-track="cta-redeem-cart-signin">{{ 'blko.shop.cart.points_signin' | t }}</a></p>
-                <p class="blko-cta-note"><a class="blko-link" href="{{ routes.account_register_url }}">{{ 'blko.shop.cart.points_join' | t }}</a></p>
+                <p class="blko-redeem__head"><a class="blko-link" href="{% render 'login-url' %}" data-track="cta-redeem-cart-signin">{{ 'blko.shop.cart.points_signin' | t }}</a></p>
+                <p class="blko-cta-note"><a class="blko-link" href="{% render 'login-url', mode: 'register' %}">{{ 'blko.shop.cart.points_join' | t }}</a></p>
               {%- endif -%}
             </div>
           </details>
