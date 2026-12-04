@@ -120,7 +120,7 @@ Data-layer JS: the HTML copy runs on mock data, the theme copy reads Shopify or 
 | wishlist.js | Handles synced with /apps/blocko/wishlist and real cards from /products/<handle>.js, not a mock catalog. |
 
 ## Unused HTML images
-In the HTML pages but not theme assets: the theme reads them from store data (collection, article and product images, `og:image` from settings). Not shipped, not in files-manifest.json.
+In the HTML pages but not theme assets: the theme reads them from store data (collection, article and product images, `og:image` from settings). Not shipped, not in files-manifest.json (in `themes-data/<id>/`, never inside the theme folder).
 
 - img/armful-2.webp: og:image of list-collections.
 - img/armful-3.webp: article image (blog, coming-soon card) from the store article.
@@ -159,4 +159,4 @@ HTML classes with no markup in the theme Liquid (and none built by theme JS). Re
 - `templates/page.privacy-request.liquid` + `blocks/content-privacy-request.liquid`: the privacy request form (Shopify contact form tagged privacy-request). Needs a page with handle `privacy-request` (listed in store-data.json pages_missing_for_theme).
 - `assets/bundle-pdp.css` replaces `shop-bundle.css` (the `--blko-pbg` edit was moved into the HTML `bundle-pdp.css` first, files are cmp-identical). Holds `blko-bp__save`, loaded by product.bundle and product.mix-match.
 - `assets/addresses.js`, `assets/subs-manage.js` are identical copies of the HTML files that no template loads (the theme uses `acct-addresses.js`, `acct-subs-manage.js`). Dead, not deleted.
-- Mega menu promo tile: image falls back to `group-stack.webp` (Shopify Files via files-manifest.json), title and CTA fall back to locale keys (Canvas ignores schema defaults).
+- Mega menu promo tile: image falls back to `group-stack.webp` (Shopify Files via files-manifest.json (in `themes-data/<id>/`, never inside the theme folder)), title and CTA fall back to locale keys (Canvas ignores schema defaults).

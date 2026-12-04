@@ -499,7 +499,7 @@
         "name": "Quản lý đăng ký"
       },
       "acct_subscriptions_card": {
-        "name": "Thẻ đăng ký trong tài khoản"
+        "name": "Thẻ đăng ký tài khoản"
       }
     },
     "blko": {
@@ -718,7 +718,7 @@
         }
       },
       "content_empty": {
-        "name": "Danh sách hoặc trạng thái trống",
+        "name": "Trạng thái trống",
         "heading": {
           "label": "Tiêu đề"
         },
@@ -905,7 +905,7 @@
         }
       },
       "content_page_body": {
-        "name": "Nội dung trang (từ trang quản trị)",
+        "name": "Nội dung trang",
         "heading": {
           "label": "Tiêu đề"
         }
