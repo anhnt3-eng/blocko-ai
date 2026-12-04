@@ -1,5 +1,5 @@
 {% doc %}
-  Reviews hub (Blocko block "reviews"). Summary and list are read from /apps/blocko/reviews by content-pages.js; the write-a-review form posts to the same endpoint. Reviews are stored by Blocko until a reviews app is connected.
+  Reviews hub (Blocko block "reviews"). Summary and list are read from /apps/blocko/reviews by content-pages.js; the write-a-review modal (snippets/review-modal.liquid) posts to the same endpoint. Reviews are stored by Blocko until a reviews app is connected.
   @param {string} [heading]
   @param {string} [write_heading]
   @param {string} [write_text]
@@ -34,25 +34,7 @@
         </div>
       </div>
     </div>
-    <dialog class="blko-modal" id="write" data-blko-modal aria-labelledby="r-write">
-      <div class="blko-modal__box">
-        <button class="blko-modal__close" type="button" data-blko-modal-close aria-label="{{ 'blko.content.reviews.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <div class="blko-section__head"><h2 id="r-write">{% render 'content-copy', text: write_heading, esc: true %}</h2><p>{% render 'content-copy', text: write_text, esc: true %}</p></div>
-        <div class="blko-card">
-          <form data-blko-submit="reviews" novalidate data-track="form-review">
-            <div class="blko-field"><label for="r-flavor">{{ 'blko.content.reviews.product' | t }}</label><select class="blko-select" id="r-flavor" name="product" required><option value="">{{ 'blko.content.reviews.product_choose' | t }}</option>{%- for p in pick.products limit: 60 -%}<option value="{{ p.handle }}">{{ p.title | escape }}</option>{%- endfor -%}</select><span class="blko-field__err" hidden>{{ 'blko.content.reviews.product_err' | t }}</span></div>
-            <div class="blko-field"><label for="r-rating">{{ 'blko.content.reviews.rating' | t }}</label><select class="blko-select" id="r-rating" name="rating" required><option value="">{{ 'blko.content.reviews.rating_choose' | t }}</option><option value="5">{{ 'blko.content.reviews.stars_5' | t }}</option><option value="4">{{ 'blko.content.reviews.stars_4' | t }}</option><option value="3">{{ 'blko.content.reviews.stars_3' | t }}</option><option value="2">{{ 'blko.content.reviews.stars_2' | t }}</option><option value="1">{{ 'blko.content.reviews.stars_1' | t }}</option></select><span class="blko-field__err" hidden>{{ 'blko.content.reviews.rating_err' | t }}</span></div>
-            <div class="blko-field"><label for="r-title">{{ 'blko.content.reviews.headline' | t }}</label><input class="blko-input" id="r-title" name="title" type="text" required><span class="blko-field__err" hidden>{{ 'blko.content.reviews.headline_err' | t }}</span></div>
-            <div class="blko-field"><label for="r-body">{{ 'blko.content.reviews.body' | t }}</label><textarea class="blko-textarea" id="r-body" name="body" required></textarea><span class="blko-field__err" hidden>{{ 'blko.content.reviews.body_err' | t }}</span></div>
-            <div class="blko-field"><label for="r-name">{{ 'blko.content.form.name' | t }}</label><input class="blko-input" id="r-name" name="name" type="text" autocomplete="name" value="{{ customer.first_name | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.name_err' | t }}</span></div>
-            <div class="blko-field"><label for="r-email">{{ 'blko.content.form.email' | t }}</label><input class="blko-input" id="r-email" name="email" type="email" autocomplete="email" value="{{ customer.email | escape }}" required><span class="blko-field__err" hidden>{{ 'blko.content.form.email_err' | t }}</span></div>
-            <button class="blko-btn blko-btn--block" type="submit" data-track="cta-reviews-submit">{{ 'blko.content.reviews.submit' | t }}</button>
-          </form>
-          <p class="blko-alert blko-alert--ok" data-blko-ok role="status" hidden>{{ 'blko.content.reviews.thanks' | t }}</p>
-          <p class="blko-alert blko-alert--err" data-blko-err role="alert" hidden>{{ 'blko.content.form.failed' | t }}</p>
-        </div>
-      </div>
-    </dialog>
+    {% render 'review-modal', products: pick.products, heading: write_heading, text: write_text %}
   </div>
 </section>
 

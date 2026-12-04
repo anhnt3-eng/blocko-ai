@@ -1,15 +1,12 @@
 {% doc %}
   Product reviews (Blocko block "reviews"). Summary is rendered from the reviews.rating / rating_count metafields; the list, rating bars and filters are filled by shop-reviews.js from /apps/blocko/reviews?product_id=. Hidden state "empty" shows when there are no reviews.
 {% enddoc %}
-{%- capture pg_reviews -%}{% render 'content-url', to: 'reviews' %}{%- endcapture -%}
 {%- liquid
   assign d_heading = 'blko.shop.reviews.heading' | t
   assign d_write = 'blko.shop.reviews.write' | t
   assign heading = heading | default: d_heading
   assign write_label = write_label | default: d_write
-  if write_url == blank
-    assign write_url = pg_reviews | append: '?write=1&product=' | append: product.handle
-  endif
+  assign write_href = write_url | default: '#write'
   assign rv_product = product
   assign rv_raw = rv_product.metafields.reviews.rating.value
   assign rv_avg = rv_raw.rating | default: rv_raw
@@ -21,7 +18,7 @@
   assign rv_avg_num = rv_avg | plus: 0
   assign rv_avg_round = rv_avg_num | round
 -%}
-<section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50" data-write-url="{{ write_url }}">
+<section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50">
   <i hidden data-blko-block="reviews"></i>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="reviews-title">{{ heading | escape }}</h2></div>
@@ -31,7 +28,7 @@
           <p class="blko-reviews__score"><strong data-rv-avg>{{ rv_avg_num | round: 1 }}</strong> {{ 'blko.shop.reviews.out_of' | t }}</p>
           <p><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= rv_avg_round -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span></p>
           <p class="blko-cta-note">{{ 'blko.shop.reviews.from_count' | t: count: rv_count }}</p>
-          <a class="blko-btn blko-btn--ghost" href="{{ write_url }}" data-track="cta-pdp-write-review">{{ write_label | escape }}</a>
+          <a class="blko-btn blko-btn--ghost" href="{{ write_href }}" data-track="cta-pdp-write-review">{{ write_label | escape }}</a>
         </div>
         <div class="blko-reviews__list" data-rv-list aria-live="polite" hidden></div>
       </div>
@@ -43,12 +40,13 @@
         <div class="blko-reviews__list">
           <p><strong>{{ 'blko.shop.reviews.empty_title' | t }}</strong></p>
           <p class="blko-cta-note">{{ 'blko.shop.reviews.empty_text' | t: title: rv_product.title }}</p>
-          <a class="blko-btn" href="{{ write_url }}" data-track="cta-pdp-first-review">{{ 'blko.shop.reviews.write_first' | t }}</a>
+          <a class="blko-btn" href="{{ write_href }}" data-track="cta-pdp-first-review">{{ 'blko.shop.reviews.write_first' | t }}</a>
         </div>
       </div>
     </div>
   </div>
   {%- render 'shop-reviews-strings' -%}
+  {%- if write_url == blank -%}{%- render 'review-modal', product: rv_product, heading: write_label, text: '' -%}{%- endif -%}
 </section>
 {% schema %}
 {

@@ -1,4 +1,4 @@
-/* Content pages that read Blocko (/apps/blocko/*): reviews hub + write form, rewards sections, referral link, order lookup,
+/* Content pages that read Blocko (/apps/blocko/*): reviews hub (write form: review-modal.js), rewards sections, referral link, order lookup,
    gift pack picker, copy buttons. No mock data: every list is rendered from the endpoint named in data-endpoint.
    Response shapes are accepted loosely (see each function). Text comes from <script type="application/json" data-strings> inside each block. */
 (function () {
@@ -39,54 +39,6 @@
       $('[data-blko-state="filled"]', rev).hidden = false; $('[data-blko-state="empty"]', rev).hidden = true;
     }).catch(function () {});
   }
-  /* generic JSON form: <form data-blko-submit="reviews"> posts its fields as JSON to the section's endpoint */
-  $$('form[data-blko-submit]').forEach(function (f) {
-    var scope = f.parentNode, ok = $('[data-blko-ok]', scope), err = $('[data-blko-err]', scope), root = f.closest('[data-endpoint]') || $('[data-blko-app="reviews"]');
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var good = true;
-      $$('[required]', f).forEach(function (i) {
-        var v = i.checkValidity() && String(i.value).trim() !== '', box = i.closest('.blko-field');
-        if (box) { box.classList.toggle('has-error', !v); var m = $('.blko-field__err', box); if (m) m.hidden = v; }
-        if (!v) good = false;
-      });
-      if (!good) return;
-      var body = {}; new FormData(f).forEach(function (v, k) { body[k] = v; });
-      var url = f.closest('section[data-endpoint]') ? f.closest('section[data-endpoint]').getAttribute('data-endpoint') : $('[data-blko-app="reviews"]').getAttribute('data-endpoint');
-      ok.hidden = true; err.hidden = true;
-      fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { if (!r.ok) throw 0; f.reset(); ok.hidden = false; }).catch(function () { err.hidden = false; });
-    });
-  });
-
-  /* write-a-review modal: <dialog data-blko-modal> holds the form; a[href="#write"] opens it (href stays as no-JS fallback),
-     also opened by #write or ?write=1 in the URL; ?product=<handle> preselects the flavor */
-  var dlg = $('dialog[data-blko-modal]');
-  if (dlg && typeof dlg.showModal === 'function') {
-    var lastBtn = null, htmlEl = document.documentElement;
-    var openModal = function (from) {
-      if (dlg.open) return;
-      lastBtn = from || null;
-      var okEl = $('[data-blko-ok]', dlg), errEl = $('[data-blko-err]', dlg);
-      if (okEl) okEl.hidden = true;
-      if (errEl) errEl.hidden = true;
-      var sel = $('select[name="product"]', dlg), h = new URLSearchParams(location.search).get('product');
-      if (sel && h) { var o = $$('option', sel).filter(function (x) { return x.value === h; })[0]; if (o) sel.value = h; }
-      htmlEl.classList.add('blko-modal-open');
-      dlg.showModal();
-      var first = $('select, input, textarea', dlg); if (first) first.focus();
-    };
-    dlg.addEventListener('close', function () {
-      htmlEl.classList.remove('blko-modal-open');
-      if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
-    });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-blko-modal-close]')) dlg.close(); });
-    $$('a[href="#write"]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); openModal(a); });
-    });
-    if (location.hash === '#write' || new URLSearchParams(location.search).get('write') === '1') openModal(null);
-  }
-
   /* rewards: /apps/blocko/loyalty -> { program: { earn: [{title|name, label|points, description, icon}], tiers: [{name, threshold, perks: []}], redeem: [{title|name, cost, description}] }, customer: { points, tier } } */
   var loy = $$('[data-blko-app^="loyalty-"]').filter(function (n) { return n.getAttribute('data-endpoint'); });
   if (loy.length) {

@@ -226,4 +226,4 @@
 .blko-modal__close:hover,.blko-modal__close:focus-visible{border-color:var(--color-primary);color:var(--color-primary)}
 html.blko-modal-open{overflow:hidden}
 .blko-msg--typing{flex-wrap:wrap;align-items:center}.blko-msg--typing .blko-msg__wait{flex-basis:100%;margin-top:var(--space-1);font-size:var(--text-xs);color:var(--color-text-soft)}.blko-msg--typing .blko-msg__wait:empty{display:none}
-.blko-modal form{display:grid;row-gap:var(--space-4)}.blko-modal form>.blko-field{margin:0}
+.blko-modal form{display:grid;row-gap:var(--space-4)}.blko-modal form>.blko-field,#write.blko-modal form>.blko-field+.blko-field{margin:0}
