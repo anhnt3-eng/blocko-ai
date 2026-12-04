@@ -76,13 +76,13 @@
     var ath = $('[data-chat-agent-thread]', chat), aq = $('[data-chat-agent-q]', chat);
     var bubble = function (cls, text) { var b = document.createElement('div'); b.className = 'blko-msg' + cls; b.textContent = text; ath.appendChild(b); ath.scrollTop = ath.scrollHeight; return b; };
     /* reply: greeting / thanks / best FAQ match (typo tolerant); no match = 3 suggested questions instead of a dead end */
-    var norm = function (t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd'); };
+    var fold = function (t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd'); };
     var GREET = /^(hi+|hey+|hello+|helo+|hallo|yo|hiya|good (morning|afternoon|evening)|xin chao|chao|alo|el+o?)\b[\s!.?]*$/;
     var THANKS = /^(thanks?|thank you|thx|ty|cam on|cảm ơn)\b/;
     var score = function (text) {
-      var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (norm(text).match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; });
+      var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (fold(text).match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; });
       return faqs.map(function (f) {
-        var q = norm(f.q), hay = q + ' ' + norm(f.a), sc = 0;
+        var q = fold(f.q), hay = q + ' ' + fold(f.a), sc = 0;
         words.forEach(function (w) { var hit = hay.indexOf(w) > -1 ? w : (w.length >= 5 && hay.indexOf(w.slice(0, 4)) > -1 ? w.slice(0, 4) : ''); if (hit) sc += q.indexOf(hit) > -1 ? 2 : 1; });
         return { f: f, sc: sc };
       }).sort(function (x, y) { return y.sc - x.sc; });
@@ -94,7 +94,7 @@
       ath.appendChild(box); ath.scrollTop = ath.scrollHeight;
     };
     var reply = function (text) {
-      var t = norm(text).trim();
+      var t = fold(text).trim();
       if (GREET.test(t)) { bubble(' blko-msg--ai', str.chatGreet || ''); chips(faqs); return; }
       if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); return; }
       var ranked = score(text);
