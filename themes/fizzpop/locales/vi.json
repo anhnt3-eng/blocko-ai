@@ -35,7 +35,11 @@
       "checkout": "Thanh toán an toàn",
       "view": "Xem giỏ hàng",
       "promise_skip": "Bỏ qua hoặc hủy bất cứ lúc nào",
-      "promise_guarantee": "Đảm bảo hài lòng về hương vị trong 45 ngày"
+      "promise_guarantee": "Đảm bảo hài lòng về hương vị trong 45 ngày",
+      "bundle": "Combo: {{ name }}",
+      "bundle_default": "Ưu đãi combo",
+      "bundle_saving": "Tiết kiệm combo",
+      "promise_reviews": "{{ rating }} sao, {{ count }} đánh giá"
     },
     "cookie": {
       "label": "Thông báo cookie",

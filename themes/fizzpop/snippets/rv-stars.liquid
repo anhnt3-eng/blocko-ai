@@ -1,0 +1,6 @@
+{%- doc -%}
+  Filled and empty star glyphs for a rating, same as the stars() helper in shop-reviews.js and content-pages.js.
+  @param {number} n - rating 0 to 5, rounded to the nearest whole star
+{%- enddoc -%}
+{%- assign rvs_n = n | plus: 0 | round -%}
+{%- for i in (1..5) -%}{%- if i <= rvs_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}

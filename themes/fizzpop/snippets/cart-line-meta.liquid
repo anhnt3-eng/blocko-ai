@@ -1,0 +1,33 @@
+{%- doc -%}
+  Cart line details shared by the cart drawer and the cart page: variant, subscription plan badge, bundle badge (AOV.ai offer name from the _aov_bundles property and the avada_bundle.offer shop metafield), visible properties and line discounts. A bundle discount code (AOVAI_...) shows as the bundle name.
+  @param {object} item - the cart line item
+{%- enddoc -%}
+{%- liquid
+  assign clm_bundle = ''
+  assign clm_raw = item.properties['_aov_bundles']
+  if clm_raw != blank
+    assign clm_id = clm_raw | split: '"offerId":"' | last | split: '"' | first
+    for clm_offer in shop.metafields.avada_bundle.offer.value
+      if clm_offer.id == clm_id
+        assign clm_bundle = clm_offer.name | default: clm_offer.offerTitle
+        break
+      endif
+    endfor
+    if clm_bundle == blank
+      assign clm_bundle = 'blko.cart.bundle_default' | t
+    endif
+  endif
+-%}
+{%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}
+{%- if item.selling_plan_allocation != blank or clm_bundle != blank -%}
+  <p class="blko-line__badges">
+    {%- if item.selling_plan_allocation != blank -%}<span class="blko-cp-badge">{% render 'icon', name: 'calendar', size: 14 %}{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>{%- endif -%}
+    {%- if clm_bundle != blank -%}<span class="blko-cp-badge blko-cp-badge--bundle">{% render 'icon', name: 'gift', size: 14 %}{{ 'blko.cart.bundle' | t: name: clm_bundle }}</span>{%- endif -%}
+  </p>
+{%- endif -%}
+{%- for prop in item.properties -%}{%- assign first_char = prop.first | slice: 0 -%}{%- if first_char != '_' and prop.last != blank -%}<p class="blko-line__meta">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}{%- endfor -%}
+{%- for da in item.line_level_discount_allocations -%}
+  {%- assign clm_title = da.discount_application.title -%}
+  {%- if clm_bundle != blank and clm_title contains 'AOVAI_' -%}{%- assign clm_title = 'blko.cart.bundle_saving' | t -%}{%- endif -%}
+  <p class="blko-line__meta blko-line__disc">{{ clm_title | escape }} (-{{ da.amount | money }})</p>
+{%- endfor -%}

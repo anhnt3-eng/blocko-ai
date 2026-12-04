@@ -47,8 +47,7 @@
             {%- if item.image != blank -%}{{ item.image | image_url: width: 144 | image_tag: width: 72, height: 90, alt: '', loading: 'lazy' }}{%- else -%}<img src="{% render 'blko-img-url', name: 'group-stack.webp', width: 144 %}" width="72" height="90" alt="" loading="lazy">{%- endif -%}
             <div>
               <h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
-              {%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}
-              {%- for prop in item.properties -%}{%- assign first_char = prop.first | slice: 0 -%}{%- if first_char != '_' and prop.last != blank -%}<p class="blko-line__meta">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}{%- endfor -%}
+              {%- render 'cart-line-meta', item: item -%}
               <div class="blko-qty" data-blko-qty>
                 <button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button>
                 <input type="number" min="0" value="{{ item.quantity }}" aria-label="{{ 'blko.cart.quantity' | t }}" data-line-key="{{ item.key }}">
@@ -80,6 +79,8 @@
       <button class="blko-btn blko-btn--block blko-cart-checkout" type="submit" name="checkout" form="blko-cart-form" data-track="cta-cart-checkout">{{ 'blko.cart.checkout' | t }}{% render 'icon', name: 'lock' %}</button>
       <a class="blko-cart-view" href="{{ routes.cart_url }}" data-track="cta-cart-view">{{ 'blko.cart.view' | t }}</a>
       <ul class="blko-cart-promise">
+        {%- assign cd_count = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0 -%}
+        {%- if cd_count > 0 -%}{%- assign cd_rating = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0 | round: 1 -%}<li>{% render 'icon', name: 'star' %}<span>{{ 'blko.cart.promise_reviews' | t: rating: cd_rating, count: cd_count }}</span></li>{%- endif -%}
         <li>{% render 'icon', name: 'calendar' %}<span>{{ 'blko.cart.promise_skip' | t }}</span></li>
         <li>{% render 'icon', name: 'shield' %}<span>{{ 'blko.cart.promise_guarantee' | t }}</span></li>
       </ul>

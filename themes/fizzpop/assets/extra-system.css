@@ -201,3 +201,4 @@
 
 /* price range rows: label hugs the input (user 2026-12-04 gap) */
 .blko-fopt:has(.blko-input){gap:var(--space-2)}.blko-fopt:has(.blko-input) span{flex:0 0 2.5em;text-align:right}
+.blko-line__badges{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-1) 0 0}.blko-cp-badge{display:inline-flex;align-items:center;gap:4px}.blko-cp-badge--bundle{background:var(--color-surface-alt,var(--color-line));color:var(--color-text)}

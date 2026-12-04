@@ -16,7 +16,8 @@
 
   /* reviews: { average, count, reviews: [{ rating, title, body, author|name, date, product }] } (or a plain array of reviews) */
   var rev = $('[data-blko-app="reviews"]');
-  if (rev) {
+  /* data-ssr: summary and first 10 reviews are already in the HTML (Judge.me reviews_grid metafield), so no first fetch */
+  if (rev && !rev.hasAttribute('data-ssr')) {
     var S = strs(rev);
     getJSON(rev.getAttribute('data-endpoint')).then(function (d) {
       var list = Array.isArray(d) ? d : (d && (d.reviews || d.items)) || [];

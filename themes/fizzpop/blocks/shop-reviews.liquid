@@ -1,5 +1,5 @@
 {% doc %}
-  Product reviews (Blocko block "reviews"). Summary is rendered from the reviews.rating / rating_count metafields; the list, rating bars and filters are filled by shop-reviews.js from /apps/blocko/reviews?product_id=. Hidden state "empty" shows when there are no reviews.
+  Product reviews (Blocko block "reviews"). Summary is rendered from the reviews.rating / rating_count metafields. When product.metafields.judgeme.review_widget_data has reviews, the rating bars, filter bar and first page of reviews are rendered server-side (data-ssr) and shop-reviews.js only calls the proxy on sort, filter or show all; otherwise the list, rating bars and filters are filled by shop-reviews.js from /apps/blocko/reviews?product_id=. Hidden state "empty" shows when there are no reviews.
 {% enddoc %}
 {%- liquid
   assign d_heading = 'blko.shop.reviews.heading' | t
@@ -15,10 +15,27 @@
   if rv_avg != blank and rv_count > 0
     assign rv_has = true
   endif
+  assign rv_data = rv_product.metafields.judgeme.review_widget_data.value
+  assign rv_rows = rv_data.reviews
+  assign rv_ssr = false
+  assign rv_total = rv_data.number_of_reviews | plus: 0
+  if rv_rows.size > 0
+    assign rv_ssr = true
+    if rv_total < 1
+      assign rv_total = rv_rows.size
+    endif
+    unless rv_has
+      assign rv_has = true
+      assign rv_avg = rv_data.average_rating
+      assign rv_count = rv_data.number_of_reviews | plus: 0
+    endunless
+  endif
   assign rv_avg_num = rv_avg | plus: 0
   assign rv_avg_round = rv_avg_num | round
+  assign rv_str_stars = 'blko.shop.reviews.stars_js' | t
+  assign rv_str_verified_esc = 'blko.shop.reviews.verified' | t | escape
 -%}
-<section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50">
+<section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50"{% if rv_ssr %} data-ssr="1" data-ssr-count="{{ rv_rows.size }}"{% endif %}>
   <i hidden data-blko-block="reviews"></i>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="reviews-title">{{ heading | escape }}</h2></div>
@@ -28,9 +45,58 @@
           <p class="blko-reviews__score"><strong data-rv-avg>{{ rv_avg_num | round: 1 }}</strong> {{ 'blko.shop.reviews.out_of' | t }}</p>
           <p><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= rv_avg_round -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span></p>
           <p class="blko-cta-note">{{ 'blko.shop.reviews.from_count' | t: count: rv_count }}</p>
+          {%- if rv_ssr -%}
+          <ul class="blko-rbars">
+            {%- for n in (1..5) reversed -%}
+              {%- assign rv_c = 0 -%}
+              {%- for h in rv_data.histogram -%}{%- if h.rating == n -%}{%- assign rv_c = h.frequency | plus: 0 -%}{%- endif -%}{%- endfor -%}
+              {%- assign rv_bar_label = 'blko.shop.reviews.bar_js' | t | replace: '%N%', n | replace: '%C%', rv_c -%}
+              {%- assign rv_w = rv_c | times: 100.0 | divided_by: rv_total | round -%}
+              <li><button type="button" class="blko-rbar"{% if rv_c == 0 %} disabled{% endif %} aria-pressed="false" data-n="{{ n }}" aria-label="{{ rv_bar_label | escape }}"><span class="blko-rbar__n">{{ n }} ★</span><span class="blko-rbar__track"><span class="blko-rbar__fill" style="width:{{ rv_w }}%"></span></span><span class="blko-rbar__c">{{ rv_c }}</span></button></li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
           <a class="blko-btn blko-btn--ghost" href="{{ write_href }}" data-track="cta-pdp-write-review">{{ write_label | escape }}</a>
         </div>
+        {%- if rv_ssr -%}
+        <div class="blko-reviews__main">
+          <div class="blko-rfilter">
+            <select class="blko-select" aria-label="{{ 'blko.shop.reviews.sort' | t | escape }}">
+              <option value="recent">{{ 'blko.shop.reviews.sort_recent' | t | escape }}</option>
+              <option value="high">{{ 'blko.shop.reviews.sort_high' | t | escape }}</option>
+              <option value="low">{{ 'blko.shop.reviews.sort_low' | t | escape }}</option>
+            </select>
+            <p class="blko-rfilter__info" aria-live="polite">{{ 'blko.shop.reviews.showing_js' | t | replace: '%N%', rv_rows.size | replace: '%T%', rv_rows.size | escape }}</p>
+            <button type="button" class="blko-link blko-rfilter__clear" hidden>{{ 'blko.shop.reviews.clear' | t | escape }}</button>
+          </div>
+          <div class="blko-reviews__list" data-rv-list aria-live="polite">
+            {%- for r in rv_rows -%}
+              {%- assign rv_pic = r.pictures_urls.first -%}
+              {%- assign rv_pic_url = rv_pic.original | default: rv_pic.huge | default: rv_pic -%}
+              {%- assign rv_meta = r.reviewer_name | escape -%}
+              {%- if r.verified_buyer -%}
+                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ' · ' %}{% endif -%}
+                {%- assign rv_meta = rv_meta | append: rv_str_verified_esc -%}
+              {%- endif -%}
+              {%- if r.created_at != blank -%}
+                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ' · ' %}{% endif -%}
+                {%- assign rv_date = r.created_at | date: '%b %-d, %Y' -%}
+                {%- assign rv_meta = rv_meta | append: rv_date -%}
+              {%- endif -%}
+              <article class="blko-review"{% if forloop.index > 4 %} hidden{% endif %}>
+                <p class="blko-stars" role="img" aria-label="{{ rv_str_stars | replace: '%N%', r.rating | escape }}">{% render 'rv-stars', n: r.rating %}</p>
+                {%- if r.title != blank -%}<h3 class="blko-review__title">{{ r.title | escape }}</h3>{%- endif -%}
+                <p>{{ r.body | escape }}</p>
+                {%- if rv_pic_url != blank -%}<img src="{{ rv_pic_url | escape }}" alt="" loading="lazy" width="240" height="240">{%- endif -%}
+                <p class="blko-review__meta">{{ rv_meta }}</p>
+              </article>
+            {%- endfor -%}
+            {%- if rv_rows.size > 4 -%}<button type="button" class="blko-btn blko-btn--ghost" data-rv-all>{{ 'blko.shop.reviews.show_all_js' | t | replace: '%N%', rv_rows.size | escape }}</button>{%- endif -%}
+          </div>
+        </div>
+        {%- else -%}
         <div class="blko-reviews__list" data-rv-list aria-live="polite" hidden></div>
+        {%- endif -%}
       </div>
       <div class="blko-reviews" data-blko-state="empty"{% if rv_has %} hidden{% endif %}>
         <div class="blko-reviews__sum">

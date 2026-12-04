@@ -7,22 +7,48 @@
 {% enddoc %}
 {%- liquid
   assign pick = collection | default: collections['all']
+  assign rh_grid = shop.metafields.judgeme.reviews_grid.value
+  assign rh_rows = rh_grid.all_reviews.reviews
+  assign rh_ssr = false
+  if rh_rows.size > 0
+    assign rh_ssr = true
+    assign rh_avg = rh_grid.average_rating | plus: 0
+    assign rh_count = rh_grid.all_reviews.total_count | default: rh_grid.number_of_reviews
+    assign rh_rated = 'blko.content.reviews.rated' | t: n: '%N%'
+  endif
 -%}
-<section class="blko-section" aria-labelledby="r-sum" id="app-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" {{ block.shopify_attributes }}>
+<section class="blko-section" aria-labelledby="r-sum" id="app-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews"{% if rh_ssr %} data-ssr="1"{% endif %} {{ block.shopify_attributes }}>
   <script type="application/json" data-strings>{"rated":{{ 'blko.content.reviews.rated' | t: n: '%N%' | json }}}</script>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="r-sum">{% render 'content-copy', text: heading, esc: true %}</h2></div>
     <div data-blko-state-root="reviews">
-      <div class="blko-reviews" data-blko-state="filled" hidden>
+      <div class="blko-reviews" data-blko-state="filled"{% unless rh_ssr %} hidden{% endunless %}>
         <div class="blko-reviews__sum">
-          <p class="blko-reviews__score"><strong data-reviews-avg></strong> {{ 'blko.content.reviews.out_of' | t }}</p>
-          <p><span class="blko-stars" aria-hidden="true" data-reviews-stars></span></p>
-          <p class="blko-cta-note">{{ 'blko.content.reviews.from' | t }} <span data-reviews-count></span> {{ 'blko.content.reviews.reviews' | t }}</p>
+          <p class="blko-reviews__score"><strong data-reviews-avg>{% if rh_ssr %}{{ rh_avg | round: 1 }}{% endif %}</strong> {{ 'blko.content.reviews.out_of' | t }}</p>
+          <p><span class="blko-stars" aria-hidden="true" data-reviews-stars>{% if rh_ssr %}{% render 'rv-stars', n: rh_avg %}{% endif %}</span></p>
+          <p class="blko-cta-note">{{ 'blko.content.reviews.from' | t }} <span data-reviews-count>{% if rh_ssr %}{{ rh_count }}{% endif %}</span> {{ 'blko.content.reviews.reviews' | t }}</p>
           <a class="blko-btn" href="#write" data-track="cta-reviews-write">{{ 'blko.content.reviews.write' | t }}</a>
         </div>
-        <div class="blko-reviews__list" data-reviews-list aria-live="polite"></div>
+        <div class="blko-reviews__list" data-reviews-list aria-live="polite">
+          {%- if rh_ssr -%}
+            {%- for r in rh_rows limit: 10 -%}
+              {%- assign rh_foot = r.reviewer_name | escape -%}
+              {%- if r.product_title != blank -%}
+                {%- if rh_foot != blank %}{% assign rh_foot = rh_foot | append: ' · ' %}{% endif -%}
+                {%- assign rh_title = r.product_title | escape -%}
+                {%- assign rh_foot = rh_foot | append: rh_title -%}
+              {%- endif -%}
+              <article class="blko-review">
+                <p class="blko-rating" role="img" aria-label="{{ rh_rated | replace: '%N%', r.rating | escape }}">{% render 'rv-stars', n: r.rating %}</p>
+                {%- if r.title != blank -%}<h3>{{ r.title | escape }}</h3>{%- endif -%}
+                <p>{{ r.body | escape }}</p>
+                <footer>{{ rh_foot }}</footer>
+              </article>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
       </div>
-      <div class="blko-reviews" data-blko-state="empty">
+      <div class="blko-reviews" data-blko-state="empty"{% if rh_ssr %} hidden{% endif %}>
         <div class="blko-reviews__sum">
           <p class="blko-reviews__score"><strong>0</strong> {{ 'blko.content.reviews.reviews' | t }}</p>
           <p><span class="blko-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span></p>

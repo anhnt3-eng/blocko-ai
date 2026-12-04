@@ -62,10 +62,7 @@
               <a class="blko-cp-line__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image != blank -%}{{ item.image | image_url: width: 160 | image_tag: width: 72, height: 90, alt: '', loading: 'lazy' }}{%- endif -%}</a>
               <div class="blko-cp-line__info">
                 <h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
-                {%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}
-                {%- if item.selling_plan_allocation != blank -%}<span class="blko-cp-badge">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>{%- endif -%}
-                {%- for prop in item.properties -%}{%- assign first_char = prop.first | slice: 0 -%}{%- if first_char != '_' and prop.last != blank -%}<p class="blko-line__meta">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}{%- endfor -%}
-                {%- for da in item.line_level_discount_allocations -%}<p class="blko-line__meta blko-line__disc">{{ da.discount_application.title | escape }} (-{{ da.amount | money }})</p>{%- endfor -%}
+                {%- render 'cart-line-meta', item: item -%}
                 <div class="blko-qty" data-blko-qty>
                   <button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button>
                   <input type="number" min="0" value="{{ item.quantity }}" aria-label="{{ 'blko.cart.quantity' | t }}" data-cp-key="{{ item.key }}" name="updates[]">

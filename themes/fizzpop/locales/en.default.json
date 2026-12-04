@@ -35,7 +35,11 @@
       "checkout": "Secure checkout",
       "view": "View cart",
       "promise_skip": "Skip or cancel anytime",
-      "promise_guarantee": "45-day taste guarantee"
+      "promise_guarantee": "45-day taste guarantee",
+      "bundle": "Bundle: {{ name }}",
+      "bundle_default": "Bundle offer",
+      "bundle_saving": "Bundle saving",
+      "promise_reviews": "{{ rating }} stars, {{ count }} reviews"
     },
     "cookie": {
       "label": "Cookie notice",

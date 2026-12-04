@@ -20,9 +20,17 @@
   assign pf_count = pf.metafields.reviews.rating_count.value | default: pf.metafields.reviews.rating_count | plus: 0
   assign pf_num = pf_avg | plus: 0
   assign pf_max = max_cards | default: 3
+  assign pf_data = pf.metafields.judgeme.review_widget_data.value
+  assign pf_rows = pf_data.reviews | sort: 'created_at' | reverse
+  assign pf_ssr = false
+  if pf_rows.size > 0
+    assign pf_ssr = true
+  endif
+  assign pf_str_stars = 'blko.shop.reviews.stars_js' | t
+  assign pf_verified = 'blko.shop.reviews.verified' | t | escape
 -%}
 {%- if pf != blank -%}
-<section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}" hidden>
+<section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}"{% if pf_ssr %} data-ssr="1"{% else %} hidden{% endif %}>
   <i hidden data-blko-block="reviews"></i>
   <div class="blko-container blko-proof__grid">
     <div class="blko-proof__sum">
@@ -31,7 +39,25 @@
       <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- assign star_n = pf_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
       <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{{ button_label | escape }}</a>
     </div>
-    <ul class="blko-proof__list" data-rv-list></ul>
+    <ul class="blko-proof__list" data-rv-list>
+      {%- if pf_ssr -%}
+        {%- assign pf_shown = 0 -%}
+        {%- for rating in (1..5) reversed -%}
+          {%- for r in pf_rows -%}
+            {%- assign pf_r = r.rating | round -%}
+            {%- if pf_r == rating and pf_shown < pf_max -%}
+              {%- assign pf_shown = pf_shown | plus: 1 -%}
+              <li class="blko-proof__card">
+                <div class="blko-proof__top"><p class="blko-stars" role="img" aria-label="{{ pf_str_stars | replace: '%N%', r.rating | escape }}">{% render 'rv-stars', n: r.rating %}</p><span class="blko-proof__flavor">{{ pf.title | escape }}</span></div>
+                {%- if r.title != blank -%}<h3>{{ r.title | escape }}</h3>{%- endif -%}
+                <p class="blko-proof__body">{{ r.body | escape }}</p>
+                <div class="blko-proof__by"><span class="blko-proof__av" aria-hidden="true">{{ r.reviewer_name | default: '?' | slice: 0, 1 | upcase | escape }}</span><span><strong>{{ r.reviewer_name | escape }}</strong>{%- if r.verified_buyer -%}<small>{{ pf_verified }}</small>{%- endif -%}</span></div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endif -%}
+      </ul>
   </div>
   {%- render 'shop-reviews-strings' -%}
 </section>

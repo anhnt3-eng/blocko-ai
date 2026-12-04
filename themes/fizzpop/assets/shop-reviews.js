@@ -12,6 +12,8 @@
   var tpl = function (s, o) { return String(s || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
 
   roots.forEach(function (root) {
+    /* data-ssr: the block already holds server-rendered reviews (Judge.me metafields). No skeleton, no first fetch; the proxy is only called from the PDP controls (sort, rating filter, show all). */
+    if (root.hasAttribute('data-ssr')) { if (root.getAttribute('data-shop-reviews') !== 'proof') full(root, null); return; }
     var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
     /* loading state: skeleton cards in the PDP list until the proxy answers (it can take seconds) */
     var isProof = root.getAttribute('data-shop-reviews') === 'proof';
@@ -53,31 +55,53 @@
   function full(root, d) {
     var str = strOf(root);
     var filled = root.querySelector('[data-blko-state="filled"]'), empty = root.querySelector('[data-blko-state="empty"]');
+    var ssr = !d, loaded = !ssr;
+    if (!ssr) {
     if (!d.count) { filled.hidden = true; empty.hidden = false; return; }
     filled.hidden = false; empty.hidden = true;
-    var all = d.reviews || [], F = { rating: 0, sort: 'recent' }, showAll = false;
+    }
+    var all = ssr ? [] : d.reviews || [], F = { rating: 0, sort: 'recent' }, showAll = false;
     var sum = filled.querySelector('.blko-reviews__sum'), list = filled.querySelector('[data-rv-list]'), cta = sum.querySelector('.blko-btn');
+    var bars, so, info, clr;
+    if (ssr) {
+      bars = sum.querySelector('.blko-rbars'); so = filled.querySelector('.blko-rfilter select'); info = filled.querySelector('.blko-rfilter__info'); clr = filled.querySelector('.blko-rfilter__clear');
+    } else {
     filled.querySelector('[data-rv-avg]').textContent = Number(d.average).toFixed(1);
     filled.querySelector('[data-rv-stars]').textContent = stars(d.average);
     var hist = (d.summary && d.summary.histogram) || {};
-    var bars = el('ul', 'blko-rbars');
+    bars = el('ul', 'blko-rbars');
     [5, 4, 3, 2, 1].forEach(function (n) {
       var c = Number(hist[n] || 0), li = el('li'), b = el('button', 'blko-rbar'); b.type = 'button'; b.disabled = !c; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-n', n);
       b.setAttribute('aria-label', tpl(str.reviewBar || '%N% stars: %C%', { N: n, C: c }));
       b.appendChild(el('span', 'blko-rbar__n', n + ' ★'));
       var tr = el('span', 'blko-rbar__track'), fl = el('span', 'blko-rbar__fill'); fl.style.width = Math.round(c / d.count * 100) + '%'; tr.appendChild(fl); b.appendChild(tr);
       b.appendChild(el('span', 'blko-rbar__c', String(c)));
-      b.addEventListener('click', function () { F.rating = F.rating === n ? 0 : n; showAll = false; draw(); });
       li.appendChild(b); bars.appendChild(li);
     });
     sum.insertBefore(bars, cta || null);
-    var bar = el('div', 'blko-rfilter'), so = el('select', 'blko-select'), info = el('p', 'blko-rfilter__info'), clr = el('button', 'blko-link blko-rfilter__clear', str.reviewClear || 'Clear');
+    var bar = el('div', 'blko-rfilter'); so = el('select', 'blko-select'); info = el('p', 'blko-rfilter__info'); clr = el('button', 'blko-link blko-rfilter__clear', str.reviewClear || 'Clear');
     so.setAttribute('aria-label', str.reviewSort || 'Sort'); info.setAttribute('aria-live', 'polite'); clr.type = 'button';
     [['recent', str.reviewRecent || 'Most recent'], ['high', str.reviewHigh || 'Highest'], ['low', str.reviewLow || 'Lowest']].forEach(function (o) { so.appendChild(new Option(o[1], o[0])); });
-    so.addEventListener('change', function () { F.sort = so.value; draw(); });
-    clr.addEventListener('click', function () { F.rating = 0; showAll = false; draw(); });
     bar.appendChild(so); bar.appendChild(info); bar.appendChild(clr);
     var wrap = el('div', 'blko-reviews__main'); list.parentNode.insertBefore(wrap, list); wrap.appendChild(bar); wrap.appendChild(list);
+    }
+    /* SSR: the full list is fetched from the proxy on the first interaction, then the list is replaced as in the client-only flow */
+    var go = function (fn, undo) {
+      if (loaded) return fn();
+      var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
+      list.setAttribute('aria-busy', 'true');
+      fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
+        .then(function (x) { all = (x && x.reviews) || []; if (!all.length) throw new Error('reviews'); loaded = true; list.removeAttribute('aria-busy'); fn(); })
+        .catch(function () { list.removeAttribute('aria-busy'); if (undo) undo(); });
+    };
+    Array.prototype.forEach.call(bars.querySelectorAll('.blko-rbar'), function (b) {
+      var n = +b.getAttribute('data-n');
+      b.addEventListener('click', function () { go(function () { F.rating = F.rating === n ? 0 : n; showAll = false; draw(); }); });
+    });
+    so.addEventListener('change', function () { go(function () { F.sort = so.value; draw(); }, function () { so.value = F.sort; }); });
+    clr.addEventListener('click', function () { go(function () { F.rating = 0; showAll = false; draw(); }); });
+    if (ssr) list.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('[data-rv-all]') : null; if (t) go(function () { showAll = true; draw(); }); });
     function draw() {
       var rows = all.filter(function (r) { return !F.rating || Math.round(r.rating) === F.rating; });
       rows.sort(function (a, b) { var t = a.date < b.date ? 1 : -1; return F.sort === 'high' ? b.rating - a.rating || t : F.sort === 'low' ? a.rating - b.rating || t : t; });
