@@ -103,8 +103,10 @@
         bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
         chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
       };
-      askLlm(text, fallback);
+      /* one question at a time: a new one waits until the previous answer (or fallback) is shown */
+      queue = queue.then(function () { return new Promise(function (res) { askLlm(text, fallback, false, res); }); });
     };
+    var queue = window.Promise ? Promise.resolve() : { then: function (f) { f(); return this; } };
     /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error or 35 s timeout = the FAQ fallback */
     var convKey = 'blko:chat:conv';
     /* Chatty answers are markdown: paragraphs, - / 1. lists, # headings, **bold**, *italic*, `code`, [text](url). Built with DOM nodes only (never innerHTML); links only to this store */
@@ -158,13 +160,18 @@
       });
       if (wrap.children.length) { ath.appendChild(wrap); ath.scrollTop = ath.scrollHeight; }
     };
-    var askLlm = function (text, fallback, retried) {
+    var askLlm = function (text, fallback, retried, cb) {
+      cb = cb || function () {};
       var ep = (chat.getAttribute('data-endpoint') || '').replace(/\/faq(?=($|[?#]))/, '/ask');
-      if (!ep || ep.indexOf('/ask') < 0 || !window.fetch) { fallback(); return; }
+      if (!ep || ep.indexOf('/ask') < 0 || !window.fetch) { fallback(); cb(); return; }
       var conv = null; try { conv = sessionStorage.getItem(convKey); } catch (e) {}
       var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
+      /* Chatty AI takes 10-25 s: say so in words under the dots */
+      var note = document.createElement('small'); note.className = 'blko-msg__wait'; typing.appendChild(note);
+      var w1 = setTimeout(function () { note.textContent = str.chatWait1 || ''; ath.scrollTop = ath.scrollHeight; }, 3000);
+      var w2 = setTimeout(function () { note.textContent = str.chatWait2 || ''; }, 14000);
       var ctl = window.AbortController ? new AbortController() : null, done = false;
-      var finish = function (fn) { if (done) return; done = true; clearTimeout(tm); typing.remove(); fn(); };
+      var finish = function (fn, keep) { if (done) return; done = true; clearTimeout(tm); clearTimeout(w1); clearTimeout(w2); typing.remove(); fn(); if (!keep) cb(); };
       var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(fallback); }, 35000);
       var body = { question: text.slice(0, 500) }; if (conv) body.conversationId = conv;
       fetch(ep, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
@@ -173,7 +180,7 @@
           var d = res.d;
           if (res.st === 404 && d && d.reason === 'conversation_not_found' && !retried) {
             try { sessionStorage.removeItem(convKey); } catch (e) {}
-            finish(function () {}); askLlm(text, fallback, true); return;
+            finish(function () {}, true); askLlm(text, fallback, true, cb); return;
           }
           if (!d || !d.ok || !d.answer) throw new Error('ask');
           if (d.conversationId) { try { sessionStorage.setItem(convKey, String(d.conversationId)); } catch (e) {} }

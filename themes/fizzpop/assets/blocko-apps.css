@@ -215,11 +215,15 @@
 .blko-msg--md{white-space:normal}.blko-msg--md p{margin:0}.blko-msg--md p+p,.blko-msg--md p+ul,.blko-msg--md p+ol,.blko-msg--md ul+p,.blko-msg--md ol+p{margin-top:var(--space-2)}.blko-msg--md ul,.blko-msg--md ol{margin:0;padding-left:1.2em}.blko-msg--md li+li{margin-top:2px}.blko-msg--md code{font-size:.9em}.blko-chat__prods{display:grid;gap:var(--space-2);max-width:85%}.blko-chat__prod{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2);border:1px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface);color:inherit;text-decoration:none}.blko-chat__prod:hover{border-color:var(--color-primary)}.blko-chat__prod img{width:56px;height:56px;flex:none;object-fit:cover;border-radius:var(--radius-s)}.blko-chat__prod span{display:grid;gap:2px;min-width:0}.blko-chat__prod b{font-size:var(--text-s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blko-chat__prod small{font-size:var(--text-xs);color:var(--color-text-soft)}
 
 /* write-a-review modal (native <dialog>) */
-.blko-modal{width:min(560px,calc(100vw - var(--space-4)*2));max-height:calc(100dvh - var(--space-4)*2);margin:auto;padding:0;border:0;border-radius:var(--radius-l);background:var(--color-surface);color:inherit;box-shadow:var(--shadow-2);overflow:auto;overscroll-behavior:contain}
+.blko-modal{width:min(560px,calc(100vw - var(--space-4)*2));max-height:calc(100dvh - var(--space-4)*2);margin:auto;padding:0;border:0;border-radius:var(--radius-l);background:var(--color-surface);color:inherit;box-shadow:var(--shadow-2);overflow:hidden}
+.blko-modal[open]{display:flex;flex-direction:column}
 .blko-modal::backdrop{background:var(--overlay)}
-.blko-modal__box{position:relative;padding:var(--space-6) var(--space-5) var(--space-5)}
+.blko-modal__box{position:relative;min-height:0;padding:var(--space-6) var(--space-5) var(--space-5);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--color-line) transparent}
+@media (min-width:560px){.blko-modal form{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-4)}.blko-modal form>:nth-child(3),.blko-modal form>:nth-child(4),.blko-modal form>button{grid-column:1/-1}}
 .blko-modal__box .blko-section__head{margin:0 var(--space-6) var(--space-4) 0;text-align:left}
 .blko-modal__box .blko-card{margin:0;padding:0;border:0;box-shadow:none;background:none}
 .blko-modal__close{position:absolute;top:var(--space-3);right:var(--space-3);display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--color-line);border-radius:var(--radius-pill);background:var(--color-surface);color:inherit;cursor:pointer}
 .blko-modal__close:hover,.blko-modal__close:focus-visible{border-color:var(--color-primary);color:var(--color-primary)}
 html.blko-modal-open{overflow:hidden}
+.blko-msg--typing{flex-wrap:wrap;align-items:center}.blko-msg--typing .blko-msg__wait{flex-basis:100%;margin-top:var(--space-1);font-size:var(--text-xs);color:var(--color-text-soft)}.blko-msg--typing .blko-msg__wait:empty{display:none}
+.blko-modal form{display:grid;row-gap:var(--space-4)}.blko-modal form>.blko-field{margin:0}

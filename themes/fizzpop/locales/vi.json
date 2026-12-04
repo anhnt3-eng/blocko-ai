@@ -226,7 +226,7 @@
       "search_answers": "Tìm câu trả lời",
       "no_saved_answer_matches_that": "Không có câu trả lời phù hợp. Hãy hỏi trợ lý AI của {{ name }} hoặc đội ngũ của chúng tôi ở trên.",
       "shopname_ai": "Trợ lý AI {{ name }}",
-      "online_answers_instantly": "Trực tuyến, trả lời tức thì",
+      "online_answers_instantly": "Trực tuyến, trả lời trong khoảng 20 giây",
       "hi_i_am_the_shopname": "Xin chào, mình là trợ lý của {{ name }}. Hãy hỏi mình về sản phẩm, vận chuyển, gói đăng ký hoặc đơn hàng của bạn.",
       "message_shopname_ai": "Nhắn tin cho trợ lý AI của {{ name }}",
       "need_a_person": "Cần nói chuyện với người thật?",
@@ -247,7 +247,9 @@
       "typing": "Trợ lý đang soạn tin",
       "greet": "Chào bạn! Mình là trợ lý {{ name }}. Chọn một câu hỏi bên dưới hoặc gõ câu của bạn.",
       "thanks": "Rất vui được giúp. Bạn cần gì thêm không?",
-      "suggest": "Mình chưa tìm được câu trả lời đúng. Bạn xem thử các câu dưới đây, hoặc chạm “Nói chuyện với đội ngũ” bên dưới."
+      "suggest": "Mình chưa tìm được câu trả lời đúng. Bạn xem thử các câu dưới đây, hoặc chạm “Nói chuyện với đội ngũ” bên dưới.",
+      "wait_1": "Đang tìm câu trả lời…",
+      "wait_2": "Sắp xong, đang xem các vị…"
     },
     "loyalty": {
       "shopname_rewards": "Ưu đãi {{ name }}",

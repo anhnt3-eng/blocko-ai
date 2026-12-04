@@ -226,7 +226,7 @@
       "search_answers": "Search answers",
       "no_saved_answer_matches_that": "No saved answer matches that. Ask {{ name }} AI or our team above.",
       "shopname_ai": "{{ name }} AI",
-      "online_answers_instantly": "Online, answers instantly",
+      "online_answers_instantly": "Online, replies in about 20 seconds",
       "hi_i_am_the_shopname": "Hi, I am the {{ name }} assistant. Ask me about products, shipping, subscriptions or your order.",
       "message_shopname_ai": "Message {{ name }} AI",
       "need_a_person": "Need a person?",
@@ -247,7 +247,9 @@
       "typing": "Assistant is typing",
       "greet": "Hi there! I am the {{ name }} assistant. Pick a question below or type your own.",
       "thanks": "Happy to help. Anything else?",
-      "suggest": "I could not find an exact answer. Maybe one of these helps, or tap “Talk to our team” below."
+      "suggest": "I could not find an exact answer. Maybe one of these helps, or tap “Talk to our team” below.",
+      "wait_1": "Looking that up for you…",
+      "wait_2": "Almost there, checking our flavors…"
     },
     "loyalty": {
       "shopname_rewards": "{{ name }} Rewards",
