@@ -25,7 +25,7 @@
         if (!d || d.connected === false) return;
         var sm = d.summary || {}; if (d.count == null) d.count = sm.count; if (d.average == null) d.average = sm.average;
         if (root.getAttribute('data-shop-reviews') === 'proof') proof(root, d); else full(root, d);
-      }).catch(function () { unSkel(); });
+      }).catch(function () { if (!/shopifycdn\.com$/.test(location.hostname)) unSkel(); /* Canvas preview: proxy unreachable, keep skeletons so the layout reads right */ });
   });
 
   function proof(root, d) {

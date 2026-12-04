@@ -40,8 +40,9 @@
     <h3>{{ title | escape }}</h3>
     {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
     {%- capture ln_min %}{% render 'collection-min-price', collection: ln_coll %}{% endcapture -%}
-    {%- if ln_min != blank -%}
-      <p class="blko-fline__price">{{ ln_min | plus: 0 | money }}{% if unit != blank %} <span class="blko-cta-note">{{ unit | escape }}</span>{% endif %}</p>
+    {%- assign ln_min_n = ln_min | strip | plus: 0 -%}
+    {%- if ln_min_n > 0 -%}
+      <p class="blko-fline__price">{{ ln_min_n | money }}{% if unit != blank %} <span class="blko-cta-note">{{ unit | escape }}</span>{% endif %}</p>
     {%- endif -%}
     <a class="blko-btn" href="{{ ln_coll.url }}" data-track="cta-fiber-{{ ln_h }}">{{ cta_label | escape }}</a>
   </div>
