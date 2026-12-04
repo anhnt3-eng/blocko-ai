@@ -198,3 +198,6 @@
 .blko-empty{text-align:center;background:var(--color-surface);border:2px dashed var(--color-line);border-radius:var(--radius-l);padding:var(--space-7) var(--space-5);display:grid;gap:var(--space-3);justify-items:center}
 .blko-empty img{width:min(260px,70%);height:auto;border-radius:var(--radius-xl);background:var(--flavor-grape)}
 .blko-empty .blko-inline-form{width:100%;justify-content:center}
+
+/* price range rows: label hugs the input (user 2026-12-04 gap) */
+.blko-fopt:has(.blko-input) span{flex:0 0 3.5em}

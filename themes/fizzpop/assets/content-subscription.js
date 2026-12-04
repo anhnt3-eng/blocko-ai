@@ -21,7 +21,9 @@
       var label = document.createElement('label'), input = document.createElement('input'), b = document.createElement('b');
       label.className = 'blko-sub-freqcard';
       input.type = 'radio'; input.name = 'frequency'; input.value = pl.id; input.checked = i === 0;
-      b.textContent = pl.name;
+      /* "Deliver every 2 weeks, 15% off" -> "2 weeks" (HTML card label); full name stays in the summary */
+      var m = /(\d+)\s*(day|week|month|year)s?/i.exec(pl.name || ''); b.textContent = m ? m[1] + ' ' + m[2].toLowerCase() + (m[1] === '1' ? '' : 's') : pl.name;
+      if (m) label.title = pl.name;
       label.appendChild(input); label.appendChild(b); plansBox.appendChild(label);
     });
     planId = p.plans.length ? p.plans[0].id : null;

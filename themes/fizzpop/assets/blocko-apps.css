@@ -199,3 +199,9 @@
 .blko-chat__send{flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);cursor:pointer}
 .blko-chat__send:hover{background:var(--color-primary-hover)}
 .blko-chat__handoff{margin:0;font-size:var(--text-xs);color:var(--color-text-soft);text-align:center}
+
+/* reviews list loading state (user 2026-12-04: "phải có loading") */
+.blko-rv-skel{height:132px;margin-bottom:var(--space-3);border-radius:var(--radius-m);background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
+@keyframes blko-rv-skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.blko-rv-skel{animation:none}}
+.blko-proof__card.blko-rv-skel{height:auto;min-height:300px;margin:0;opacity:.9}

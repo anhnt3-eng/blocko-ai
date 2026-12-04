@@ -13,13 +13,19 @@
 
   roots.forEach(function (root) {
     var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
+    /* loading state: skeleton cards in the PDP list until the proxy answers (it can take seconds) */
+    var isProof = root.getAttribute('data-shop-reviews') === 'proof';
+    var sk = isProof ? root.querySelector('[data-rv-list]') : root.querySelector('[data-blko-state="filled"] [data-rv-list]');
+    var unSkel = function () { if (!sk || !sk.hasAttribute('aria-busy')) return; sk.removeAttribute('aria-busy'); Array.prototype.slice.call(sk.querySelectorAll('.blko-rv-skel')).forEach(function (n) { n.remove(); }); if (!sk.children.length) { if (isProof) root.hidden = true; else sk.hidden = true; } };
+    if (sk && !sk.children.length) { if (isProof) root.hidden = false; sk.hidden = false; sk.setAttribute('aria-busy', 'true'); for (var i = 0; i < 3; i++) sk.appendChild(el(isProof ? 'li' : 'div', isProof ? 'blko-proof__card blko-rv-skel' : 'blko-rv-skel')); }
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
       .then(function (d) {
+        unSkel();
         if (!d || d.connected === false) return;
         var sm = d.summary || {}; if (d.count == null) d.count = sm.count; if (d.average == null) d.average = sm.average;
         if (root.getAttribute('data-shop-reviews') === 'proof') proof(root, d); else full(root, d);
-      }).catch(function () {});
+      }).catch(function () { unSkel(); });
   });
 
   function proof(root, d) {
