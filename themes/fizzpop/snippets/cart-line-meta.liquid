@@ -11,18 +11,12 @@
       avada_bundle.offer is a legacy json_string metafield: Liquid gets the raw string, so the offer name is cut out of it (the first "name" after the offer id belongs to that offer).
     endcomment
     assign clm_json = shop.metafields.avada_bundle.offer.value | default: shop.metafields.avada_bundle.offer | json
-    assign clm_mark = '\\"id\\":\\"' | append: clm_id | append: '\\"'
-    unless clm_json contains clm_mark
-      assign clm_json = shop.metafields.avada_bundle.offer.value | default: shop.metafields.avada_bundle.offer
-      assign clm_mark = '"id":"' | append: clm_id | append: '"'
-    endunless
-    if clm_id != blank and clm_json contains clm_mark
-      assign clm_tail = clm_json | split: clm_mark | last
-      if clm_mark contains '\\'
-        assign clm_bundle = clm_tail | split: '\\"name\\":\\"' | slice: 1 | first | split: '\\"' | first
-      else
-        assign clm_bundle = clm_tail | split: '"name":"' | slice: 1 | first | split: '"' | first
-      endif
+    assign clm_plain = '"id":"' | append: clm_id | append: '"'
+    assign clm_esc = '\\"id\\":\\"' | append: clm_id | append: '\\"'
+    if clm_id != blank and clm_json contains clm_plain
+      assign clm_bundle = clm_json | split: clm_plain | last | split: '"name":"' | slice: 1 | first | split: '"' | first
+    elsif clm_id != blank and clm_json contains clm_esc
+      assign clm_bundle = clm_json | split: clm_esc | last | split: '\\"name\\":\\"' | slice: 1 | first | split: '\\"' | first
     endif
     if clm_bundle == blank
       assign clm_bundle = 'blko.cart.bundle_default' | t
