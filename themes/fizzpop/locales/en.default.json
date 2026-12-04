@@ -79,6 +79,14 @@
       "products_count": {
         "one": "{{ count }} flavor",
         "other": "{{ count }} flavors"
+      },
+      "links": {
+        "shop": "All flavors",
+        "bundle_builder": "Build a box",
+        "subscription": "Subscribe and save",
+        "gift_offer": "Gift offers",
+        "gift_card": "Gift cards",
+        "locator": "Find in store"
       }
     },
     "mobile": {
@@ -759,6 +767,7 @@
       "reviews": {
         "body": "Your review",
         "body_err": "Tell us what you thought.",
+        "close": "Close",
         "from": "From",
         "headline": "Headline",
         "headline_err": "Give your review a headline.",

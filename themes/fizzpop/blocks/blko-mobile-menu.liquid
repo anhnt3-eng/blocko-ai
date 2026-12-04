@@ -29,9 +29,11 @@
           </ul>
           <ul class="blko-menu-list">
             <li><a href="{{ link.url }}">{{ 'blko.header.view_all' | t }}</a></li>
+            {%- assign hd_extra = 0 -%}
             {%- for child in link.links -%}
-              {%- unless child.type == 'collection_link' -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endunless -%}
+              {%- unless child.type == 'collection_link' -%}{%- assign hd_extra = hd_extra | plus: 1 -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endunless -%}
             {%- endfor -%}
+            {%- if hd_extra == 0 and forloop.first -%}{%- render 'mega-shop-links' -%}{%- endif -%}
           </ul>
         </div>
       {%- endif -%}

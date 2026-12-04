@@ -59,6 +59,34 @@
     });
   });
 
+  /* write-a-review modal: <dialog data-blko-modal> holds the form; a[href="#write"] opens it (href stays as no-JS fallback),
+     also opened by #write or ?write=1 in the URL; ?product=<handle> preselects the flavor */
+  var dlg = $('dialog[data-blko-modal]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var lastBtn = null, htmlEl = document.documentElement;
+    var openModal = function (from) {
+      if (dlg.open) return;
+      lastBtn = from || null;
+      var okEl = $('[data-blko-ok]', dlg), errEl = $('[data-blko-err]', dlg);
+      if (okEl) okEl.hidden = true;
+      if (errEl) errEl.hidden = true;
+      var sel = $('select[name="product"]', dlg), h = new URLSearchParams(location.search).get('product');
+      if (sel && h) { var o = $$('option', sel).filter(function (x) { return x.value === h; })[0]; if (o) sel.value = h; }
+      htmlEl.classList.add('blko-modal-open');
+      dlg.showModal();
+      var first = $('select, input, textarea', dlg); if (first) first.focus();
+    };
+    dlg.addEventListener('close', function () {
+      htmlEl.classList.remove('blko-modal-open');
+      if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-blko-modal-close]')) dlg.close(); });
+    $$('a[href="#write"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openModal(a); });
+    });
+    if (location.hash === '#write' || new URLSearchParams(location.search).get('write') === '1') openModal(null);
+  }
+
   /* rewards: /apps/blocko/loyalty -> { program: { earn: [{title|name, label|points, description, icon}], tiers: [{name, threshold, perks: []}], redeem: [{title|name, cost, description}] }, customer: { points, tier } } */
   var loy = $$('[data-blko-app^="loyalty-"]').filter(function (n) { return n.getAttribute('data-endpoint'); });
   if (loy.length) {

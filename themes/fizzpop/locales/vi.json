@@ -79,6 +79,14 @@
       "products_count": {
         "one": "{{ count }} vị",
         "other": "{{ count }} vị"
+      },
+      "links": {
+        "shop": "Tất cả hương vị",
+        "bundle_builder": "Tự chọn thùng",
+        "subscription": "Đăng ký định kỳ",
+        "gift_offer": "Ưu đãi quà tặng",
+        "gift_card": "Thẻ quà tặng",
+        "locator": "Tìm cửa hàng"
       }
     },
     "mobile": {
@@ -759,6 +767,7 @@
       "reviews": {
         "body": "Đánh giá của bạn",
         "body_err": "Hãy cho chúng tôi biết cảm nhận của bạn.",
+        "close": "Đóng",
         "from": "Từ",
         "headline": "Tiêu đề",
         "headline_err": "Hãy đặt tiêu đề cho đánh giá.",

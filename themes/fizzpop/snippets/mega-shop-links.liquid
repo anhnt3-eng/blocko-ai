@@ -1,0 +1,18 @@
+{%- doc -%}
+  Default shop links for a mega menu column when the store menu only holds collections (as in the HTML design): all flavors, build a box, subscribe, gift offers, gift cards, find in store. A link whose page or product does not exist is skipped.
+{%- enddoc -%}
+{%- assign msl_keys = 'shop,bundle-builder,subscription,gift-offer,gift-card,locator' | split: ',' -%}
+{%- for msl_key in msl_keys -%}
+  {%- liquid
+    if msl_key == 'gift-card'
+      assign msl_url = all_products['fizzpop-gift-card'].url
+    else
+      capture msl_url
+        render 'content-url', to: msl_key
+      endcapture
+      assign msl_url = msl_url | strip
+    endif
+    assign msl_label = 'blko.header.links.' | append: msl_key | replace: '-', '_'
+  -%}
+  {%- if msl_url != blank and msl_url != routes.root_url -%}<li><a href="{{ msl_url }}">{{ msl_label | t }}</a></li>{%- endif -%}
+{%- endfor -%}

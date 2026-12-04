@@ -7,7 +7,9 @@
   assign d_write = 'blko.shop.reviews.write' | t
   assign heading = heading | default: d_heading
   assign write_label = write_label | default: d_write
-  assign write_url = write_url | default: pg_reviews
+  if write_url == blank
+    assign write_url = pg_reviews | append: '?write=1&product=' | append: product.handle
+  endif
   assign rv_product = product
   assign rv_raw = rv_product.metafields.reviews.rating.value
   assign rv_avg = rv_raw.rating | default: rv_raw
