@@ -83,7 +83,7 @@
         {%- if eyebrow != blank -%}<p class="blko-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
         <h1 id="pdp-title">{{ pd.title | escape }}</h1>
         {%- if rv_count > 0 and rv_num > 0 -%}
-          <p class="blko-rating-line"><span class="blko-stars" aria-hidden="true">{%- for i in (1..5) -%}{%- if i <= rv_num -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span> <a href="#app-reviews">{{ 'blko.shop.pdp.rating_line' | t: rating: rv_num, count: rv_count }}</a></p>
+          <p class="blko-rating-line"><span class="blko-stars" aria-hidden="true">{%- assign star_n = rv_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span> <a href="#app-reviews">{{ 'blko.shop.pdp.rating_line' | t: rating: rv_num, count: rv_count }}</a></p>
         {%- endif -%}
         {%- if tagline != blank -%}<p>{{ tagline | escape }}</p>{%- endif -%}
 
@@ -130,8 +130,9 @@
           {%- endunless -%}
 
           <i hidden data-blko-block="bundle-qty"></i>
-          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" hidden>
+          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" aria-busy="true">
             <legend>{{ 'blko.shop.pdp.buy_more' | t }}</legend>
+            <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
           </fieldset>
 
           {%- if has_plans -%}

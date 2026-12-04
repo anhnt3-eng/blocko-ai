@@ -28,7 +28,7 @@
     <div class="blko-proof__sum">
       <p class="blko-eyebrow">{{ eyebrow | escape }}</p>
       <h2 id="proof-title">{{ heading | escape }}</h2>
-      <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= pf_num -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
+      <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- assign star_n = pf_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
       <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{{ button_label | escape }}</a>
     </div>
     <ul class="blko-proof__list" data-rv-list></ul>

@@ -150,11 +150,19 @@
     }
     var offersUrl = tiersBox && tiersBox.getAttribute('data-endpoint');
     var offersPromise = offersUrl ? fetch(offersUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; }) : Promise.resolve({ offers: [] });
-    offersPromise.then(function (d) {
-      var vol = (d.offers || []).filter(function (o) { return o.type === 'volume' && o.tiers && o.tiers.length; })[0];
-      if (!vol || !tiersBox) return;
-      offer = vol; drawTiers(); tiersBox.hidden = false; paint();
-    });
+    /* loading: skeleton rows are in the markup; last answer is cached per url so the next PDP paints at once */
+    var offersKey = 'blko:offers:' + offersUrl, drawnId = null;
+    function applyOffers(d) {
+      if (!tiersBox) return;
+      $$('.blko-rv-skel', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.removeAttribute('aria-busy');
+      var vol = ((d && d.offers) || []).filter(function (o) { return o.type === 'volume' && o.tiers && o.tiers.length; })[0];
+      if (!vol) { offer = null; tier = null; drawnId = null; $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.hidden = true; paint(); return; }
+      var sig = vol.id + JSON.stringify(vol.tiers); if (sig === drawnId) return;
+      $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); });
+      offer = vol; drawnId = sig; drawTiers(); tiersBox.hidden = false; paint();
+    }
+    try { var cachedOffers = JSON.parse(sessionStorage.getItem(offersKey) || 'null'); if (cachedOffers) applyOffers(cachedOffers); } catch (x) {}
+    offersPromise.then(function (d) { try { sessionStorage.setItem(offersKey, JSON.stringify(d)); } catch (x) {} applyOffers(d); });
 
     /* add to cart */
     var submit = function (e) {

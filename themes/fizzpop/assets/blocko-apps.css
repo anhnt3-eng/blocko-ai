@@ -205,3 +205,4 @@
 @keyframes blko-rv-skel{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.blko-rv-skel{animation:none}}
 .blko-proof__card.blko-rv-skel{height:auto;min-height:300px;margin:0;opacity:.9}
+.blko-tiers .blko-rv-skel{display:block;height:52px;margin:0 0 var(--space-2);border-radius:var(--radius-pill)}
