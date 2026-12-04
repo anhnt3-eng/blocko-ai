@@ -633,7 +633,7 @@
         "tone": {
           "label": "Tông màu",
           "options": {
-            "": "Không",
+            "none": "Không",
             "grape": "Nho",
             "berry": "Berry",
             "citrus": "Cam chanh",
@@ -669,7 +669,7 @@
         "tone": {
           "label": "Nền",
           "options": {
-            "": "Đơn giản",
+            "none": "Đơn giản",
             "tint": "Sắc độ",
             "pop": "Pop"
           }
@@ -1005,7 +1005,7 @@
         "tone": {
           "label": "Nền",
           "options": {
-            "": "Đơn giản",
+            "none": "Đơn giản",
             "tint": "Sắc độ",
             "pop": "Pop"
           }
@@ -1064,7 +1064,7 @@
         "tone": {
           "label": "Nền",
           "options": {
-            "": "Đơn giản",
+            "none": "Đơn giản",
             "tint": "Sắc độ"
           }
         },

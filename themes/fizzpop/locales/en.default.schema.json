@@ -633,7 +633,7 @@
         "tone": {
           "label": "Tone",
           "options": {
-            "": "None",
+            "none": "None",
             "grape": "Grape",
             "berry": "Berry",
             "citrus": "Citrus",
@@ -669,7 +669,7 @@
         "tone": {
           "label": "Background",
           "options": {
-            "": "Plain",
+            "none": "Plain",
             "tint": "Tint",
             "pop": "Pop"
           }
@@ -1005,7 +1005,7 @@
         "tone": {
           "label": "Background",
           "options": {
-            "": "Plain",
+            "none": "Plain",
             "tint": "Tint",
             "pop": "Pop"
           }
@@ -1064,7 +1064,7 @@
         "tone": {
           "label": "Background",
           "options": {
-            "": "Plain",
+            "none": "Plain",
             "tint": "Tint"
           }
         },
