@@ -200,4 +200,4 @@
 .blko-empty .blko-inline-form{width:100%;justify-content:center}
 
 /* price range rows: label hugs the input (user 2026-12-04 gap) */
-.blko-fopt:has(.blko-input) span{flex:0 0 3.5em}
+.blko-fopt:has(.blko-input){gap:var(--space-2)}.blko-fopt:has(.blko-input) span{flex:0 0 2.5em;text-align:right}
