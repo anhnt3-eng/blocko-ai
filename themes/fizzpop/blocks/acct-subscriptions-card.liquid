@@ -8,7 +8,7 @@
 <section class="blko-od-card blko-dash-subs" aria-labelledby="acct-sub" data-blko-app="acct-subs" data-endpoint="{{ routes.root_url }}apps/blocko/subscriptions" data-blko-state-root="subscription" data-str-every="{{ 'blko.acct.subs.every' | t: n: '%N%' | escape }}" data-str-next="{{ 'blko.acct.subs.next' | t | escape }}" data-str-paused="{{ 'blko.acct.manage.paused' | t | escape }}">
   <div class="blko-od-card__head"><h2 id="acct-sub">{{ 'blko.acct.subs.title' | t }}</h2><a class="blko-link" href="{% render 'content-url', to: 'subscriptions-manage' %}" data-track="cta-account-manage-subs">{{ 'blko.acct.subs.manage' | t }}</a></div>
   <div data-blko-state="subscribed" hidden><div class="blko-stack" data-acct-subs-list></div></div>
-  <div data-blko-state="none">
+  <div class="blko-dash-subs__none" data-blko-state="none">
     <p><strong>{{ 'blko.acct.subs.none_title' | t }}</strong></p>
     <p class="blko-cta-note">{{ 'blko.acct.subs.none_text' | t: percent: pct }}</p>
     <a class="blko-btn" href="{% render 'content-url', to: 'subscription' %}" data-track="cta-account-subscribe">{{ 'blko.acct.subs.cta' | t: percent: pct }}</a>
