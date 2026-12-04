@@ -30,14 +30,15 @@
   assign pf_verified = 'blko.shop.reviews.verified' | t | escape
 -%}
 {%- if pf != blank -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}"{% if pf_ssr %} data-ssr="1"{% else %} hidden{% endif %}>
   <i hidden data-blko-block="reviews"></i>
   <div class="blko-container blko-proof__grid">
     <div class="blko-proof__sum">
       <p class="blko-eyebrow">{{ eyebrow | escape }}</p>
-      <h2 id="proof-title">{{ heading | escape }}</h2>
+      <h2 id="proof-title">{% render 'blko-config', key: 'reviews', field: 'heading', fallback: heading, esc: true %}</h2>
       <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- assign star_n = pf_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
-      <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{{ button_label | escape }}</a>
+      <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{% render 'blko-config', key: 'reviews', field: 'button', fallback: button_label, esc: true %}</a>
     </div>
     <ul class="blko-proof__list" data-rv-list>
       {%- if pf_ssr -%}
@@ -61,6 +62,7 @@
   </div>
   {%- render 'shop-reviews-strings' -%}
 </section>
+{%- endunless -%}
 {%- endif -%}
 {% schema %}
 {

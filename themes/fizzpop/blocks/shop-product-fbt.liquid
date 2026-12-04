@@ -12,15 +12,16 @@
   assign coll_ids = product.collections | map: 'id' | join: ','
 -%}
 {%- if product.available -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-fbt', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section" aria-labelledby="fbt-title" id="app-bundle-fbt" data-blko-app="bundle-fbt" data-shop-fbt data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}" data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-image="{{ product.featured_image | image_url: width: 240 }}" data-variant="{{ fv.id }}" data-price="{{ fv.price }}" hidden>
   <i hidden data-blko-block="bundle-fbt"></i>
   <div class="blko-container">
-    <div class="blko-section__head"><h2 id="fbt-title">{{ heading | escape }}</h2>{% if text != blank %}<p>{{ text | escape }}</p>{% endif %}</div>
+    <div class="blko-section__head"><h2 id="fbt-title">{% render 'blko-config', key: 'bundle-fbt', field: 'heading', fallback: heading, esc: true %}</h2>{%- capture blko_text -%}{% render 'blko-config', key: 'bundle-fbt', field: 'text', fallback: text, esc: true %}{%- endcapture -%}{% if blko_text != blank %}<p>{{ blko_text }}</p>{% endif %}</div>
     <div class="blko-fbt">
       <ul class="blko-fbt__list" data-fbt-list></ul>
       <div class="blko-fbt__buy">
         <p class="blko-cta-price">{{ 'blko.shop.pdp.total' | t }} <strong data-fbt-total></strong> <small class="blko-cta-note" data-fbt-note></small></p>
-        <button class="blko-btn" type="button" data-fbt-add data-track="cta-pdp-fbt-add">{{ add_label | escape }}</button>
+        <button class="blko-btn" type="button" data-fbt-add data-track="cta-pdp-fbt-add">{% render 'blko-config', key: 'bundle-fbt', field: 'button', fallback: add_label, esc: true %}</button>
       </div>
     </div>
   </div>
@@ -31,6 +32,7 @@
   "saving": {{ 'blko.shop.pdp.saving_js' | t | json }}
   }</script>
 </section>
+{%- endunless -%}
 {%- endif -%}
 {% schema %}
 {

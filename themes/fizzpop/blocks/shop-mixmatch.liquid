@@ -17,11 +17,12 @@
 <section class="blko-section blko-mm-head" aria-labelledby="mm-title">
   <div class="blko-container">
     {%- render 'breadcrumb', trail_1_title: '', current: product.title -%}
-    <h1 id="mm-title">{{ title | escape }}</h1>
-    {%- if lead != blank -%}<p class="blko-banner__lead">{{ lead | escape }}</p>{%- endif -%}
+    <h1 id="mm-title">{% render 'blko-config', key: 'bundle-mix', field: 'heading', fallback: title, esc: true %}</h1>
+    {%- capture blko_lead -%}{% render 'blko-config', key: 'bundle-mix', field: 'text', fallback: lead, esc: true %}{%- endcapture -%}{%- if blko_lead != blank -%}<p class="blko-banner__lead">{{ blko_lead }}</p>{%- endif -%}
   </div>
 </section>
 
+{%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-mix', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" aria-labelledby="mm-pick-title" id="app-bundle-mix" data-blko-app="bundle-mix" data-shop-mix data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}" data-threshold="{{ thr | times: 100 }}">
   <i hidden data-blko-block="bundle-mix"></i>
   <div class="blko-container">
@@ -63,7 +64,7 @@
           <p class="blko-bp__save" data-mm-save hidden></p>
         </div>
         <div class="blko-cta-row">
-          <button class="blko-btn" type="button" data-mm-add data-track="cta-mix-add" disabled>{{ 'blko.shop.mix.add_pack' | t }}</button>
+          <button class="blko-btn" type="button" data-mm-add data-track="cta-mix-add" disabled>{%- assign blko_fb = 'blko.shop.mix.add_pack' | t -%}{% render 'blko-config', key: 'bundle-mix', field: 'button', fallback: blko_fb %}</button>
         </div>
         <div class="blko-bb__tools">
           <button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-mm-surprise data-track="cta-mix-surprise">{{ 'blko.shop.mix.surprise' | t }}</button>
@@ -81,6 +82,7 @@
   "mmPriceFor": {{ 'blko.shop.mix.price_for_js' | t | json }}
   }</script>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_mixmatch.name",

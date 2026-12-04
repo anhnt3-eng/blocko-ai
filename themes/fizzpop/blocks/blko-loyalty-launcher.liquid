@@ -1,6 +1,7 @@
 {% doc %}
   Rewards launcher (Blocko block "loyalty-launcher"). Guests get links to Shopify customer accounts; members see points, tier, rewards, ways to earn and tiers read from /apps/blocko/loyalty by loyalty.js. Hidden by the layout when settings.show_loyalty is off.
 {% enddoc %}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-launcher', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="loyalty-launcher"></i>
 <div class="blko-launcher" id="app-loyalty-launcher" data-blko-app="loyalty-launcher" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}">
   <section class="blko-loyalty" id="blko-launcher-panel" role="dialog" aria-modal="true" aria-label="{{ 'blko.loyalty.shopname_rewards' | t: name: shop.name }}" hidden>
@@ -19,9 +20,10 @@
     </div>
     <div class="blko-loyalty__view" data-loyalty-view="referral" hidden><div class="blko-loyalty__body"><p class="blko-loyalty__eyebrow">{{ 'blko.loyalty.better_with_friends' | t }}</p><h2>{{ 'blko.loyalty.refer_a_friend' | t }}</h2><p class="blko-loyalty__intro">{{ 'blko.loyalty.share_your_link_you_earn' | t }}</p><div class="blko-loyalty__code"><code data-loyalty-referral></code><button class="blko-btn blko-btn--sm" type="button" data-loyalty-copy="referral">{{ 'blko.loyalty.copy' | t }}</button></div><p class="blko-alert blko-alert--ok" data-loyalty-copy-message aria-live="polite" hidden>{{ 'blko.loyalty.referral_link_copied' | t }}</p></div></div>
   </section>
-  <button class="blko-launcher__btn" type="button" aria-expanded="false" aria-controls="blko-launcher-panel" data-track="open-launcher">{% render 'icon', name: 'gift', class: 'blko-launcher__ico' %}<span>{{ 'blko.loyalty.rewards' | t }}</span></button>
+  <button class="blko-launcher__btn" type="button" aria-expanded="false" aria-controls="blko-launcher-panel" data-track="open-launcher">{% render 'icon', name: 'gift', class: 'blko-launcher__ico' %}<span>{%- assign blko_fb = 'blko.loyalty.rewards' | t -%}{% render 'blko-config', key: 'loyalty-launcher', field: 'button', fallback: blko_fb %}</span></button>
 </div>
 
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.blko.blko_loyalty_launcher.name",

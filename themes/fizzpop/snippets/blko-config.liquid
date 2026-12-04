@@ -1,0 +1,32 @@
+{% doc %}
+  Reads the Blocko config metafield (shop.metafields.blocko.config, type json, contract v1) for one block.
+  No metafield, no key or blank value: prints the fallback (or nothing), so the theme renders as before.
+
+  field 'enabled': prints 'off' when blocks.<key>.enabled is false, otherwise nothing. Use:
+    {%- capture blko_off -%}{%- render 'blko-config', key: 'chat', field: 'enabled' -%}{%- endcapture -%}
+    {%- unless blko_off == 'off' -%} ... {%- endunless -%}
+  field 'heading' | 'text' | 'button': prints the escaped override when it is a non-blank string, else the fallback.
+
+  @param {string} key - data-blko-block key, e.g. 'reviews'
+  @param {string} field - enabled | heading | text | button
+  @param {string} [fallback] - value printed when there is no override
+  @param {boolean} [esc] - escape the fallback too (pass true where the original output used | escape)
+{% enddoc %}
+{%- liquid
+  assign blko_cfg = shop.metafields.blocko.config.value
+  assign blko_b = blko_cfg.blocks[key]
+  if field == 'enabled'
+    if blko_b.enabled == false
+      echo 'off'
+    endif
+  else
+    assign blko_v = blko_b[field]
+    if blko_v != blank
+      echo blko_v | escape
+    elsif esc
+      echo fallback | escape
+    else
+      echo fallback
+    endif
+  endif
+-%}

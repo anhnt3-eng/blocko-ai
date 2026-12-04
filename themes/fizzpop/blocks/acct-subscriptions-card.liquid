@@ -4,16 +4,18 @@
 {%- liquid
   assign pct = settings.subscription_percent | default: 15
 -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'subscribe-manage', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="subscribe-manage"></i>
 <section class="blko-od-card blko-dash-subs" aria-labelledby="acct-sub" data-blko-app="acct-subs" data-endpoint="{{ routes.root_url }}apps/blocko/subscriptions" data-blko-state-root="subscription" data-str-every="{{ 'blko.acct.subs.every' | t: n: '%N%' | escape }}" data-str-next="{{ 'blko.acct.subs.next' | t | escape }}" data-str-paused="{{ 'blko.acct.manage.paused' | t | escape }}">
-  <div class="blko-od-card__head"><h2 id="acct-sub">{{ 'blko.acct.subs.title' | t }}</h2><a class="blko-link" href="{% render 'content-url', to: 'subscriptions-manage' %}" data-track="cta-account-manage-subs">{{ 'blko.acct.subs.manage' | t }}</a></div>
+  <div class="blko-od-card__head"><h2 id="acct-sub">{%- assign blko_fb = 'blko.acct.subs.title' | t -%}{% render 'blko-config', key: 'subscribe-manage', field: 'heading', fallback: blko_fb %}</h2><a class="blko-link" href="{% render 'content-url', to: 'subscriptions-manage' %}" data-track="cta-account-manage-subs">{{ 'blko.acct.subs.manage' | t }}</a></div>
   <div data-blko-state="subscribed" hidden><div class="blko-stack" data-acct-subs-list></div></div>
   <div class="blko-dash-subs__none" data-blko-state="none">
     <p><strong>{{ 'blko.acct.subs.none_title' | t }}</strong></p>
-    <p class="blko-cta-note">{{ 'blko.acct.subs.none_text' | t: percent: pct }}</p>
-    <a class="blko-btn" href="{% render 'content-url', to: 'subscription' %}" data-track="cta-account-subscribe">{{ 'blko.acct.subs.cta' | t: percent: pct }}</a>
+    <p class="blko-cta-note">{%- assign blko_fb = 'blko.acct.subs.none_text' | t: percent: pct -%}{% render 'blko-config', key: 'subscribe-manage', field: 'text', fallback: blko_fb %}</p>
+    <a class="blko-btn" href="{% render 'content-url', to: 'subscription' %}" data-track="cta-account-subscribe">{%- assign blko_fb = 'blko.acct.subs.cta' | t: percent: pct -%}{% render 'blko-config', key: 'subscribe-manage', field: 'button', fallback: blko_fb %}</a>
   </div>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.acct.acct_subscriptions_card.name",

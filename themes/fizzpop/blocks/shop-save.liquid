@@ -62,27 +62,31 @@
       {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
     </div>
     <div class="blko-save">
+{%- capture blko_off -%}{%- render 'blko-config', key: 'subscribe', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
       <article class="blko-save__card blko-save__card--sub" aria-labelledby="sub-title" data-blko-app="subscribe" id="app-home-subscribe">
         <i hidden data-blko-block="subscribe"></i>
           {%- if sub_image != blank -%}{% render 'image', image: sub_image, alt: sub_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- else -%}{% render 'content-img', asset: 'home-sub-refill', alt: d_sub_img_alt, w: 900, h: 600, class: 'blko-save__img', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
           <p class="blko-eyebrow">{{ sub_eyebrow | escape }}</p>
-          <h3 id="sub-title">{{ sub_heading | escape }}</h3>
-          <p>{{ sub_text | escape }}</p>
+          <h3 id="sub-title">{% render 'blko-config', key: 'subscribe', field: 'heading', fallback: sub_heading, esc: true %}</h3>
+          <p>{% render 'blko-config', key: 'subscribe', field: 'text', fallback: sub_text, esc: true %}</p>
           <ol class="blko-steps">{%- for st in step_list -%}{%- assign st_text = st | strip -%}{%- if st_text != blank -%}<li>{{ st_text | escape }}</li>{%- endif -%}{%- endfor -%}</ol>
           <div class="blko-cta-row">
-            <a class="blko-btn" href="{{ sub_url }}" data-track="cta-subscribe">{{ sub_button | escape }}</a>
+            <a class="blko-btn" href="{{ sub_url }}" data-track="cta-subscribe">{% render 'blko-config', key: 'subscribe', field: 'button', fallback: sub_button, esc: true %}</a>
             {%- if sp_from_money != blank -%}<span class="blko-cta-price">{{ 'blko.shop.save.from_price' | t: price: sp_from_money }}{% if sub_unit != blank %} <small class="blko-cta-note">{{ sub_unit | escape }}</small>{% endif %}</span>{%- endif -%}
           </div>
       </article>
+{%- endunless -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-points', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
       <article class="blko-save__card blko-save__card--pts" aria-labelledby="rewards-title" data-blko-app="loyalty-points" id="app-home-rewards" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-pts-label="{{ 'blko.shop.save.pts' | t }}">
         <i hidden data-blko-block="loyalty-points"></i>
           {%- if rw_image != blank -%}{% render 'image', image: rw_image, alt: rw_image_alt, class: 'blko-save__img', width: 900, widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- else -%}{% render 'content-img', asset: 'home-rewards-gifts', alt: d_rw_img_alt, w: 900, h: 600, class: 'blko-save__img', sizes: '(min-width: 900px) 40vw, 100vw' %}{%- endif -%}
           <p class="blko-eyebrow">{{ rw_eyebrow | escape }}</p>
-          <h3 id="rewards-title">{{ rw_heading | escape }}</h3>
-          <p>{{ rw_text | escape }}</p>
+          <h3 id="rewards-title">{% render 'blko-config', key: 'loyalty-points', field: 'heading', fallback: rw_heading, esc: true %}</h3>
+          <p>{% render 'blko-config', key: 'loyalty-points', field: 'text', fallback: rw_text, esc: true %}</p>
           <ul class="blko-save__pts" data-shop-rewards hidden></ul>
-          <div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="{{ rw_url }}" data-track="cta-rewards">{{ rw_button | escape }}</a></div>
+          <div class="blko-cta-row"><a class="blko-btn blko-btn--ghost" href="{{ rw_url }}" data-track="cta-rewards">{% render 'blko-config', key: 'loyalty-points', field: 'button', fallback: rw_button, esc: true %}</a></div>
       </article>
+{%- endunless -%}
     </div>
   </div>
 </section>

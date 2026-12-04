@@ -1,13 +1,15 @@
 {% doc %}
   Cookie bar. Blocko block "cookie": consent copy and state through /apps/blocko/consent. Choice is remembered in localStorage by theme.js.
 {% enddoc %}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'cookie', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="cookie"></i>
 <div class="blko-cookie" id="app-cookie" data-blko-app="cookie" role="region" aria-label="{{ 'blko.cookie.label' | t }}" hidden>
-  <p>{{ 'blko.cookie.text' | t }}{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">{{ 'blko.cookie.read' | t }}</a>{% endif %}</p>
-  <button class="blko-btn blko-btn--light blko-btn--sm" type="button" data-blko-cookie="accept">{{ 'blko.cookie.accept' | t }}</button>
+  <p>{%- assign blko_fb = 'blko.cookie.text' | t -%}{% render 'blko-config', key: 'cookie', field: 'text', fallback: blko_fb %}{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">{{ 'blko.cookie.read' | t }}</a>{% endif %}</p>
+  <button class="blko-btn blko-btn--light blko-btn--sm" type="button" data-blko-cookie="accept">{%- assign blko_fb = 'blko.cookie.accept' | t -%}{% render 'blko-config', key: 'cookie', field: 'button', fallback: blko_fb %}</button>
   <button class="blko-btn blko-btn--ghost blko-btn--sm blko-cookie__btn" type="button" data-blko-cookie="decline">{{ 'blko.cookie.reject' | t }}</button>
   {%- if shop.privacy_policy -%}<a class="blko-btn blko-btn--ghost blko-btn--sm blko-cookie__btn" href="{{ shop.privacy_policy.url }}">{{ 'blko.cookie.settings' | t }}</a>{%- endif -%}
 </div>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.blko.blko_cookie_bar.name",

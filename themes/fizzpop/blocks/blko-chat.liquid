@@ -1,11 +1,12 @@
 {% doc %}
   Chat launcher. Blocko block "chat": FAQ answers load from /apps/blocko/faq (chat.js in blocko-apps.js); "Talk to our team" posts Shopify's contact form. Hidden by the layout when settings.show_chat is off.
 {% enddoc %}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'chat', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="chat"></i>
 <div class="blko-chat" id="app-chat" data-blko-app="chat" data-blko-state-root="chat" data-endpoint="{{ routes.root_url }}apps/blocko/faq">
   <section class="blko-chat__panel" id="blko-chat-panel" role="dialog" aria-label="{{ 'blko.chat.shopname_chat' | t: name: shop.name }}" hidden>
     <header class="blko-chat__head">
-      <h2 class="blko-chat__title">{{ 'blko.chat.how_can_we_help' | t }}</h2>
+      <h2 class="blko-chat__title">{%- assign blko_fb = 'blko.chat.how_can_we_help' | t -%}{% render 'blko-config', key: 'chat', field: 'heading', fallback: blko_fb %}</h2>
       <button class="blko-iconbtn" type="button" data-chat-close aria-label="{{ 'blko.chat.close_chat' | t }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -50,10 +51,11 @@
   </section>
   <button class="blko-chat__btn" type="button" aria-expanded="false" aria-controls="blko-chat-panel" data-track="open-chat">
     <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.800-5A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    <span>{{ 'blko.chat.chat' | t }}</span>
+    <span>{%- assign blko_fb = 'blko.chat.chat' | t -%}{% render 'blko-config', key: 'chat', field: 'button', fallback: blko_fb %}</span>
   </button>
 </div>
 
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.blko.blko_chat.name",

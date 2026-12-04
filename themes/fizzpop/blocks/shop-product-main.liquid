@@ -129,16 +129,19 @@
             {%- endfor -%}
           {%- endunless -%}
 
+{%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-qty', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
           <i hidden data-blko-block="bundle-qty"></i>
           <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" aria-busy="true">
-            <legend>{{ 'blko.shop.pdp.buy_more' | t }}</legend>
+            <legend>{%- assign blko_fb = 'blko.shop.pdp.buy_more' | t -%}{% render 'blko-config', key: 'bundle-qty', field: 'heading', fallback: blko_fb %}</legend>
             <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
           </fieldset>
+{%- endunless -%}
 
           {%- if has_plans -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'subscribe', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
             <i hidden data-blko-block="subscribe"></i>
             <fieldset class="blko-subbox" id="app-subscribe" data-blko-app="subscribe">
-              <legend>{{ 'blko.shop.pdp.purchase_options' | t }}</legend>
+              <legend>{%- assign blko_fb = 'blko.shop.pdp.purchase_options' | t -%}{% render 'blko-config', key: 'subscribe', field: 'heading', fallback: blko_fb %}</legend>
               <label class="blko-popt"><input type="radio" form="shop-pdp-form" name="purchase" value="once" checked><span>{{ 'blko.shop.pdp.one_time' | t }}</span></label>
               {%- for g in pd.selling_plan_groups -%}
                 {%- assign g_adj = g.selling_plans.first.price_adjustments.first -%}
@@ -150,8 +153,9 @@
                   </select>
                 </div>
               {%- endfor -%}
-              <p class="blko-cta-note">{{ 'blko.shop.pdp.subscribe_note' | t }}</p>
+              <p class="blko-cta-note">{%- assign blko_fb = 'blko.shop.pdp.subscribe_note' | t -%}{% render 'blko-config', key: 'subscribe', field: 'text', fallback: blko_fb %}</p>
             </fieldset>
+{%- endunless -%}
           {%- endif -%}
 
           {%- if pd.available -%}
@@ -163,23 +167,27 @@
             <div class="blko-soldout__note" data-shop-soldout>
               <p><strong>{{ 'blko.shop.pdp.soldout_title' | t }}</strong></p>
               <p class="blko-cta-note">{{ 'blko.shop.pdp.soldout_text' | t }}</p>
+{%- capture blko_off -%}{%- render 'blko-config', key: 'notify', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
               <i hidden data-blko-block="notify"></i>
               <form class="blko-inline-form" id="shop-notify" data-blko-app="notify" data-endpoint="{{ routes.root_url }}apps/blocko/notify" data-product-id="{{ pd.id }}" data-variant-id="{{ cur.id }}" novalidate>
                 <label class="blko-sr" for="notify-email">{{ 'blko.shop.pdp.notify_email' | t }}</label>
                 <input class="blko-input" id="notify-email" name="email" type="email" required autocomplete="email" placeholder="{{ 'blko.shop.pdp.notify_email' | t }}">
-                <button class="blko-btn" type="submit" data-track="cta-pdp-notify">{{ 'blko.shop.pdp.notify_button' | t }}</button>
+                <button class="blko-btn" type="submit" data-track="cta-pdp-notify">{%- assign blko_fb = 'blko.shop.pdp.notify_button' | t -%}{% render 'blko-config', key: 'notify', field: 'button', fallback: blko_fb %}</button>
               </form>
               <p class="blko-alert blko-alert--ok" data-notify-ok role="status" hidden>{{ 'blko.shop.pdp.notify_ok' | t }}</p>
               <p class="blko-alert" data-notify-err role="alert" hidden>{{ 'blko.shop.pdp.notify_err' | t }}</p>
+{%- endunless -%}
               <button class="blko-btn" type="button" disabled>{{ 'blko.product.sold_out' | t }}</button>
             </div>
           {%- endif -%}
 
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-points', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
         <i hidden data-blko-block="loyalty-points"></i>
         <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" hidden>
           <span data-blko-state="guest"{% if customer %} hidden{% endif %}>{{ 'blko.shop.pdp.points_guest_html' | t }} <a class="blko-link" href="{% render 'login-url', mode: 'register' %}" data-track="link-pdp-join">{{ 'blko.shop.pdp.points_join' | t }}</a></span>
           <span data-blko-state="member"{% unless customer %} hidden{% endunless %}>{{ 'blko.shop.pdp.points_member_html' | t }}</span>
         </p>
+{%- endunless -%}
 
         {%- if trust_list.size > 0 -%}
           <ul class="blko-trust">

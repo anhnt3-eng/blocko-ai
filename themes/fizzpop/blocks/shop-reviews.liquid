@@ -35,10 +35,11 @@
   assign rv_str_stars = 'blko.shop.reviews.stars_js' | t
   assign rv_str_verified_esc = 'blko.shop.reviews.verified' | t | escape
 -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50"{% if rv_ssr %} data-ssr="1" data-ssr-count="{{ rv_rows.size }}"{% endif %}>
   <i hidden data-blko-block="reviews"></i>
   <div class="blko-container">
-    <div class="blko-section__head"><h2 id="reviews-title">{{ heading | escape }}</h2></div>
+    <div class="blko-section__head"><h2 id="reviews-title">{% render 'blko-config', key: 'reviews', field: 'heading', fallback: heading, esc: true %}</h2></div>
     <div data-blko-state-root="reviews">
       <div class="blko-reviews" data-blko-state="filled"{% unless rv_has %} hidden{% endunless %}>
         <div class="blko-reviews__sum">
@@ -56,7 +57,7 @@
             {%- endfor -%}
           </ul>
           {%- endif -%}
-          <a class="blko-btn blko-btn--ghost" href="{{ write_href }}" data-track="cta-pdp-write-review">{{ write_label | escape }}</a>
+          <a class="blko-btn blko-btn--ghost" href="{{ write_href }}" data-track="cta-pdp-write-review">{% render 'blko-config', key: 'reviews', field: 'button', fallback: write_label, esc: true %}</a>
         </div>
         {%- if rv_ssr -%}
         <div class="blko-reviews__main">
@@ -114,6 +115,7 @@
   {%- render 'shop-reviews-strings' -%}
   {%- if write_url == blank -%}{%- render 'review-modal', product: rv_product, heading: write_label, text: '' -%}{%- endif -%}
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_reviews.name",

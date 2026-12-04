@@ -40,13 +40,15 @@
   }</script>
 </section>
 {%- if rec_coll.products_count > 0 -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'cart-upsell', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" data-blko-app="cart-upsell" aria-labelledby="pop-title">
   <i hidden data-blko-block="cart-upsell"></i>
   <div class="blko-container">
-    <div class="blko-section__head"><h2 id="pop-title">{{ d_recs_empty | escape }}</h2><p>{{ 'blko.shop.cart.recs_empty_text' | t }}</p></div>
+    <div class="blko-section__head"><h2 id="pop-title">{% render 'blko-config', key: 'cart-upsell', field: 'heading', fallback: d_recs_empty, esc: true %}</h2><p>{%- assign blko_fb = 'blko.shop.cart.recs_empty_text' | t -%}{% render 'blko-config', key: 'cart-upsell', field: 'text', fallback: blko_fb %}</p></div>
     <div class="blko-grid blko-grid--4">{%- for p in rec_coll.products limit: rec_count -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}</div>
   </div>
 </section>
+{%- endunless -%}
 {%- endif -%}
 {%- else -%}
 <section class="blko-page-head"><div class="blko-container"><h1>{{ 'blko.shop.cart.title' | t }}</h1>{% if thr > 0 %}<p>{{ 'blko.shop.cart.free_ship_note' | t: amount: thr_money }}</p>{% endif %}</div></section>
@@ -80,6 +82,7 @@
       </div>
       <aside class="blko-card blko-summary" aria-label="{{ 'blko.shop.cart.summary' | t }}">
         <h3>{{ 'blko.shop.cart.summary' | t }}</h3>
+{%- capture blko_off -%}{%- render 'blko-config', key: 'free-gift', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
         <i hidden data-blko-block="free-gift"></i>
         <div id="app-free-gift-page" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
           {%- if thr > 0 -%}
@@ -87,10 +90,12 @@
             <div class="blko-ship-bar" aria-hidden="true"><span style="width:{{ ship_pct }}%"></span></div>
           {%- endif -%}
         </div>
+{%- endunless -%}
         <div class="blko-cart-accordions">
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-redeem', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
           <i hidden data-blko-block="loyalty-redeem"></i>
           <details class="blko-cart-acc" data-blko-app="loyalty-redeem" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" data-pts-label="{{ 'blko.shop.cart.points_balance' | t }}" hidden>
-            <summary><span>{{ 'blko.shop.cart.use_points' | t }}</span><small data-redeem-sub></small></summary>
+            <summary><span>{%- assign blko_fb = 'blko.shop.cart.use_points' | t -%}{% render 'blko-config', key: 'loyalty-redeem', field: 'heading', fallback: blko_fb %}</span><small data-redeem-sub></small></summary>
             <div class="blko-cart-acc__body blko-redeem">
               {%- if customer -%}
                 <p class="blko-redeem__head"><strong data-redeem-balance></strong></p>
@@ -101,6 +106,7 @@
               {%- endif -%}
             </div>
           </details>
+{%- endunless -%}
           <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.note' | t }}</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="cart-note">{{ 'blko.cart.note_label' | t }}</label><textarea id="cart-note" name="note" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.note_placeholder' | t }}">{{ cart.note }}</textarea></div></details>
           <details class="blko-cart-acc"><summary><span>{{ 'blko.shop.cart.discount_code' | t }}</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="cart-discount">{{ 'blko.shop.cart.discount_code' | t }}</label><div class="blko-cart-code"><input id="cart-discount" type="text" autocomplete="off" data-cp-code><button class="blko-btn blko-btn--ghost" type="button" data-cp-apply data-track="cta-cartpage-apply-code">{{ 'blko.shop.cart.apply' | t }}</button></div><p class="blko-cta-note" data-cp-code-msg role="status" aria-live="polite" hidden></p></div></details>
           <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.gift' | t }}</span></summary><div class="blko-cart-acc__body"><label for="cart-gift">{{ 'blko.cart.gift_label' | t }}</label><textarea id="cart-gift" name="attributes[Gift message]" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.gift_placeholder' | t }}">{{ cart.attributes['Gift message'] }}</textarea></div></details>
@@ -122,10 +128,11 @@
   }</script>
 </section>
 {%- if rec_coll.products_count > 0 -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'cart-upsell', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint blko-cartpage-recs" data-blko-app="cart-upsell" data-blko-cartpage-recs aria-labelledby="up-title">
   <i hidden data-blko-block="cart-upsell"></i>
   <div class="blko-container">
-    <div class="blko-section__head"><h2 id="up-title">{{ recs_heading | escape }}</h2></div>
+    <div class="blko-section__head"><h2 id="up-title">{% render 'blko-config', key: 'cart-upsell', field: 'heading', fallback: recs_heading, esc: true %}</h2></div>
     <div class="blko-grid blko-grid--4">
       {%- assign rec_shown = 0 -%}
       {%- for p in rec_coll.products -%}
@@ -135,6 +142,7 @@
     </div>
   </div>
 </section>
+{%- endunless -%}
 {%- endif -%}
 {%- endif -%}
 {% schema %}

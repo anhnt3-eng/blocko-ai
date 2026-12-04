@@ -1,13 +1,15 @@
 {% doc %}
   Account dashboard loyalty card (Blocko block "loyalty"). Reads points, tier and next tier from /apps/blocko/loyalty (acct-account.js). Hidden until data arrives; stays hidden when the program is not connected.
 {% enddoc %}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="loyalty"></i>
 <section class="blko-od-card blko-acct-loyalty" id="acct-loyalty" data-blko-app="acct-loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" aria-labelledby="acct-loyalty-t" hidden>
-  <div class="blko-od-card__head"><h2 id="acct-loyalty-t">{{ 'blko.acct.loyalty.title' | t }}</h2><a class="blko-link" href="{% render 'content-url', to: 'rewards' %}" data-track="cta-account-rewards">{{ 'blko.acct.loyalty.see_rewards' | t }}</a></div>
+  <div class="blko-od-card__head"><h2 id="acct-loyalty-t">{%- assign blko_fb = 'blko.acct.loyalty.title' | t -%}{% render 'blko-config', key: 'loyalty', field: 'heading', fallback: blko_fb %}</h2><a class="blko-link" href="{% render 'content-url', to: 'rewards' %}" data-track="cta-account-rewards">{%- assign blko_fb = 'blko.acct.loyalty.see_rewards' | t -%}{% render 'blko-config', key: 'loyalty', field: 'button', fallback: blko_fb %}</a></div>
   <p class="blko-acct-loyalty__pts"><strong data-acct-points>0</strong> {{ 'blko.acct.loyalty.points' | t }} <span class="blko-dash-tier" data-acct-tier hidden></span></p>
   <div class="blko-lw__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{{ 'blko.loyalty.progress_to_next_tier' | t }}" hidden><i data-acct-progress></i></div>
   <p class="blko-cta-note" data-acct-next hidden></p>
 </section>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.acct.acct_loyalty_card.name",

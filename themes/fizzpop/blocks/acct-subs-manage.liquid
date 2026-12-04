@@ -4,6 +4,7 @@
 {%- liquid
   assign pct = settings.subscription_percent | default: 15
 -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'subscribe-manage', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <i hidden data-blko-block="subscribe-manage"></i>
 <div class="blko-acct__main blko-msubs" data-blko-app="subscribe-manage" data-endpoint="{{ routes.root_url }}apps/blocko/subscriptions" data-loading="true" data-str-every="{{ 'blko.acct.subs.every' | t: n: '%N%' | escape }}" data-str-active="{{ 'blko.acct.manage.active' | t | escape }}" data-str-paused="{{ 'blko.acct.manage.paused' | t | escape }}" data-str-cancelled="{{ 'blko.acct.manage.cancelled' | t | escape }}" data-str-pause="{{ 'blko.acct.manage.pause' | t | escape }}" data-str-resume="{{ 'blko.acct.manage.resume' | t | escape }}" data-str-ships="{{ 'blko.acct.manage.next_ships' | t | escape }}" data-str-skipped="{{ 'blko.acct.manage.skipped' | t | escape }}" data-str-paused-msg="{{ 'blko.acct.manage.paused_msg' | t | escape }}" data-str-cancelled-msg="{{ 'blko.acct.manage.cancelled_msg' | t | escape }}" data-str-saved="{{ 'blko.acct.manage.saved' | t | escape }}" data-str-flavor="{{ 'blko.acct.manage.flavor' | t | escape }}">
   <p class="blko-cta-note" data-msubs-loading role="status">{{ 'blko.acct.manage.loading' | t }}</p>
@@ -61,6 +62,7 @@
     </article>
   </template>
 </div>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:blko_schema.acct.acct_subs_manage.name",

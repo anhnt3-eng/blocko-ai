@@ -9,6 +9,7 @@
   {%- endif -%}
   {%- render 'theme-styles' -%}
   {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {%- render 'blko-config-theme' -%}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ 'blocko-apps.css' | asset_url | stylesheet_tag }}
   {{ 'loyalty.css' | asset_url | stylesheet_tag }}
