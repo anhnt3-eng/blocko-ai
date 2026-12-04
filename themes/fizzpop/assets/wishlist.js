@@ -42,8 +42,13 @@
     if (grid) grid.hidden = !data.length;
     var sig = data.join(',');
     if (!grid || sig === rendered) return; rendered = sig;
-    Promise.all(data.map(function (h) { return fetch('/products/' + encodeURIComponent(h) + '.js').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })).then(function (items) {
-      grid.textContent = ''; items.filter(Boolean).forEach(function (p) { grid.appendChild(card(p)); }); update();
+    Promise.all(data.map(function (h) { return fetch('/products/' + encodeURIComponent(h) + '.js').then(function (r) { return r.ok ? r.json() : (r.status === 404 ? 'gone' : null); }).catch(function () { return null; }); })).then(function (items) {
+      var gone = data.filter(function (h, i) { return items[i] === 'gone'; });
+      if (gone.length) { save(data.filter(function (h) { return gone.indexOf(h) < 0; })); return; }
+      var ok = items.filter(function (p) { return p && p !== 'gone'; });
+      grid.textContent = ''; ok.forEach(function (p) { grid.appendChild(card(p)); });
+      if (!ok.length) { grid.hidden = true; if (emptyBox) emptyBox.hidden = false; }
+      update();
     });
   }
   document.addEventListener('click', function (e) {
