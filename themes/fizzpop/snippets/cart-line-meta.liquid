@@ -19,20 +19,22 @@
       assign clm_bundle = clm_json | split: clm_esc | last | split: '\\"name\\":\\"' | slice: 1 | first | split: '\\"' | first
     endif
     if clm_bundle == blank
-      assign clm_bundle = 'blko.cart.bundle_default' | t
+      assign clm_label = 'blko.cart.bundle_default' | t
+    else
+      assign clm_label = 'blko.cart.bundle' | t: name: clm_bundle
     endif
   endif
 -%}
 {%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}
-{%- if item.selling_plan_allocation != blank or clm_bundle != blank -%}
+{%- if item.selling_plan_allocation != blank or clm_raw != blank -%}
   <p class="blko-line__badges">
     {%- if item.selling_plan_allocation != blank -%}<span class="blko-cp-badge">{% render 'icon', name: 'calendar', size: 14 %}{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>{%- endif -%}
-    {%- if clm_bundle != blank -%}<span class="blko-cp-badge blko-cp-badge--bundle">{% render 'icon', name: 'gift', size: 14 %}{{ 'blko.cart.bundle' | t: name: clm_bundle }}</span>{%- endif -%}
+    {%- if clm_raw != blank -%}<span class="blko-cp-badge blko-cp-badge--bundle">{% render 'icon', name: 'gift', size: 14 %}{{ clm_label }}</span>{%- endif -%}
   </p>
 {%- endif -%}
 {%- for prop in item.properties -%}{%- assign first_char = prop.first | slice: 0 -%}{%- if first_char != '_' and prop.last != blank -%}<p class="blko-line__meta">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}{%- endfor -%}
 {%- for da in item.line_level_discount_allocations -%}
   {%- assign clm_title = da.discount_application.title -%}
-  {%- if clm_bundle != blank and clm_title contains 'AOVAI_' -%}{%- assign clm_title = 'blko.cart.bundle_saving' | t -%}{%- endif -%}
+  {%- if clm_raw != blank and clm_title contains 'AOVAI_' -%}{%- assign clm_title = 'blko.cart.bundle_saving' | t -%}{%- endif -%}
   <p class="blko-line__meta blko-line__disc">{{ clm_title | escape }} (-{{ da.amount | money }})</p>
 {%- endfor -%}

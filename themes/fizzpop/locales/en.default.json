@@ -37,7 +37,7 @@
       "promise_skip": "Skip or cancel anytime",
       "promise_guarantee": "45-day taste guarantee",
       "bundle": "Bundle: {{ name }}",
-      "bundle_default": "Bundle offer",
+      "bundle_default": "Bundle deal",
       "bundle_saving": "Bundle saving",
       "promise_reviews": "{{ rating }} stars, {{ count }} reviews"
     },
