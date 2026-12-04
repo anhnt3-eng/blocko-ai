@@ -1,8 +1,7 @@
 {%- comment -%} Home. Every block reads its content from block settings, collections, products, the blog and Blocko endpoints. Order of blocks = order of sections on the page. {%- endcomment -%}
 {% assign page_css = 'pages-shop.css,extra-commerce.css' %}
 {% assign page_js = 'shop-apps.js,shop-reviews.js' %}
-{% block 'shop-strings' %}
-{% endblock %}
+{%- assign tab_best = 'blko.shop.tabs.bestsellers' | t -%}
 {% block 'shop-hero', price_collection: collections['all'] %}
 {% endblock %}
 
@@ -10,8 +9,7 @@
 {% endblock %}
 
 {% block 'shop-collection-tabs' %}
-  {%- assign tab_best = 'blko.shop.tabs.bestsellers' | t -%}
-  {% block 'shop-collection-tabs--tab', tab_collection: collections['all'], tab_label: tab_best, limit: 4, item_index: 1 %}{% endblock %}
+  {% block 'shop-collection-tabs--tab', tab_collection: collections['bestsellers'], tab_label: tab_best, limit: 4, item_index: 1 %}{% endblock %}
   {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-9g-fiber'], limit: 4, item_index: 2 %}{% endblock %}
   {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-6g-fiber'], limit: 4, item_index: 3 %}{% endblock %}
   {% block 'shop-collection-tabs--tab', tab_collection: collections['shop-limited-edition'], limit: 4, item_index: 4 %}{% endblock %}

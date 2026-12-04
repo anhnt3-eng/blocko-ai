@@ -450,9 +450,6 @@
           "info": "Default: all products."
         }
       },
-      "shop_strings": {
-        "name": "Shop strings"
-      },
       "shop_why__item": {
         "name": "Why point",
         "icon": {

@@ -18,4 +18,4 @@
 
 {% assign nf_pop = 'blko.content.not_found.popular' | t %}
 {% assign nf_pop_text = 'blko.content.not_found.popular_text' | t %}
-{% block 'content-products', uid: 'pop-title', tone: 'tint', heading: nf_pop, text: nf_pop_text, cols: 4, count: 4 %}{% endblock %}
+{% block 'content-products', collection: collections['all'], uid: 'pop-title', tone: 'tint', heading: nf_pop, text: nf_pop_text, cols: 4, count: 4 %}{% endblock %}

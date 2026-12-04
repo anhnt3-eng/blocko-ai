@@ -1,14 +1,10 @@
 {%- doc -%}
-  Price with optional compare-at. Compare-at shows only when it is higher than the price.
+  Price text with optional compare-at. HTML product cards print the bare price inside the parent (p.blko-pcard__price), so no wrapper element. Compare-at shows only when it is higher than the price.
   @param {number} price - cents
   @param {number} [compare_at] - cents
-  @param {string} [class] - class on the wrapper
 {%- enddoc -%}
-<span class="blko-price{% if class != blank %} {{ class }}{% endif %}">
-  {%- if compare_at > price -%}
-    <s class="blko-price__was"><span class="blko-sr">{{ 'blko.general.regular_price' | t }}</span>{{ compare_at | money }}</s>
-    <span class="blko-price__now"><span class="blko-sr">{{ 'blko.general.sale_price' | t }}</span>{{ price | money }}</span>
-  {%- else -%}
-    <span class="blko-price__now">{{ price | money }}</span>
-  {%- endif -%}
-</span>
+{%- if compare_at > price -%}
+  <s class="blko-price__was"><span class="blko-sr">{{ 'blko.general.regular_price' | t }}</span>{{ compare_at | money }}</s> <span class="blko-sr">{{ 'blko.general.sale_price' | t }}</span>{{ price | money }}
+{%- else -%}
+  {{- price | money -}}
+{%- endif -%}

@@ -7,13 +7,11 @@
 {% enddoc %}
 {%- liquid
   assign coll = collection
-  if coll == blank
-    assign coll = collections['all']
-  endif
   assign size = size | default: 12
   assign limit = limit | default: 40
   assign step_list = steps | default: '' | split: ';'
 -%}
+{%- if coll != blank and coll.products_count > 0 -%}
 <section class="blko-section" aria-labelledby="bb-title" {{ block.shopify_attributes }}>
   <div class="blko-container">
     <h2 id="bb-title" class="blko-sr">{{ 'blko.content.bundle.choose' | t: size: size }}</h2>
@@ -29,7 +27,7 @@
             {%- assign v = p.selected_or_first_available_variant -%}
             {%- if p.available and v.available -%}
             <article class="blko-bb__card" data-bb-card data-qty="0" data-variant="{{ v.id }}" data-price="{{ v.price }}" data-title="{{ p.title | escape }}">
-              <div class="blko-bb__pic">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 15vw, 40vw' %}</div>
+              <div class="blko-bb__pic">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 15vw, 40vw', fallback: true %}</div>
               <div class="blko-bb__body"><h3>{{ p.title | escape }}</h3>{%- if p.metafields.custom.fiber_g != blank -%}<small>{{ 'blko.content.bundle.fiber' | t: g: p.metafields.custom.fiber_g.value }}</small>{%- endif -%}
                 <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="{{ 'blko.content.bundle.remove_one' | t: title: p.title }}" disabled>&minus;</button><output aria-live="polite" aria-label="{{ p.title | escape }}">0</output><button type="button" data-step="1" aria-label="{{ 'blko.content.bundle.add_one' | t: title: p.title }}">+</button></div>
               </div>
@@ -58,6 +56,7 @@
     <script type="application/json" data-bb-strings>{"count":{{ 'blko.content.bundle.count' | t | json }},"more":{{ 'blko.content.bundle.more' | t | json }},"more_one":{{ 'blko.content.bundle.more_one' | t | json }},"full":{{ 'blko.content.bundle.full' | t | json }},"per_box":{{ 'blko.content.bundle.per_box' | t | json }},"added":{{ 'blko.content.bundle.added' | t | json }}}</script>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

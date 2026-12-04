@@ -16,9 +16,6 @@
   assign cols = cols | default: 4
   assign uid = uid | default: 'products'
   assign coll = collection
-  if coll == blank
-    assign coll = collections['all']
-  endif
 -%}
 {%- if coll.products_count > 0 -%}
 {% capture cw_inner %}

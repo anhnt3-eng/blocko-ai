@@ -7,6 +7,7 @@
   @param {string} [widths] - comma list (default 320, 640, 960, 1280, 1600)
   @param {number} [width] - largest requested width (default 1600)
   @param {boolean} [priority] - true = loading eager + fetchpriority high
+  @param {boolean} [fallback] - when image is blank, print the generic can-stack picture from Shopify Files (product images only; never an empty box)
 {%- enddoc -%}
 {%- liquid
   assign img_widths = widths | default: '320, 640, 960, 1280, 1600'
@@ -20,4 +21,6 @@
   {%- else -%}
     {{ image | image_url: width: img_max | image_tag: widths: img_widths, sizes: img_sizes, class: class, alt: img_alt, loading: 'lazy' }}
   {%- endif -%}
+{%- elsif fallback -%}
+  <img src="{% render 'blko-img-url', name: 'group-stack.webp', width: img_max %}" alt="{{ img_alt }}" width="1000" height="1211"{% if class != blank %} class="{{ class }}"{% endif %}{% if priority %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
 {%- endif -%}

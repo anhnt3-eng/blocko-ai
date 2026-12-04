@@ -12,7 +12,7 @@
   {% block 'content-stats--item', svg: "<path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/>", value: '[percent]', label: 'off when you subscribe' %}{% endblock %}
 {% endblock %}
 
-{% block 'content-products', uid: 'packs-title', tone: 'tint', heading: 'Pick a pack', text: 'Same price, different moods.', cols: 3, count: 3, foot_label: 'Build your own box', foot_to: 'bundle-builder', foot_class: 'blko-btn blko-btn--ghost' %}{% endblock %}
+{% block 'content-products', collection: collections['variety-packs'], uid: 'packs-title', tone: 'tint', heading: 'Pick a pack', text: 'Same price, different moods.', cols: 3, count: 3, foot_label: 'Build your own box', foot_to: 'bundle-builder', foot_class: 'blko-btn blko-btn--ghost' %}{% endblock %}
 
 {% block 'content-accordion', uid: 'lf', heading: 'Pack questions' %}
   {% block 'content-accordion--item', uid: 'lf', item_index: 1, question: 'Do I pick the flavors?', answer: '<p>No. Each variety pack comes with a set mix, so there is nothing to decide. Want full control? Use the box builder.</p>' %}{% endblock %}

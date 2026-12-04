@@ -141,31 +141,7 @@
     });
   });
 
-  /* order lookup: /apps/blocko/track?order=&email= -> { found, name|order, status, steps: [{label, date, done}] } */
-  var tr = $('[data-blko-app="track-order"]');
-  if (tr && $('[data-track-form]', tr)) {
-    var form = $('[data-track-form]', tr), res = $('[data-track-result]', tr), none = $('[data-track-none]', tr);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var o = $('[name=order]', form), em = $('[name=email]', form);
-      var okO = /^#?\d{3,}$/.test(o.value.trim()), okE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
-      [[o, okO], [em, okE]].forEach(function (p) { var b = p[0].closest('.blko-field'); b.classList.toggle('has-error', !p[1]); $('.blko-field__err', b).hidden = p[1]; });
-      res.hidden = true; none.hidden = true;
-      if (!okO || !okE) return;
-      var url = tr.getAttribute('data-endpoint') + '?order=' + encodeURIComponent(o.value.trim().replace('#', '')) + '&email=' + encodeURIComponent(em.value.trim());
-      getJSON(url).then(function (d) {
-        if (!d || d.found === false) { none.hidden = false; return; }
-        $('[data-track-name]', res).textContent = d.name || d.order || o.value.trim();
-        $('[data-track-status]', res).textContent = d.status || '';
-        var ol = $('[data-track-steps]', res); ol.textContent = '';
-        (d.steps || []).forEach(function (s, i, all) {
-          var li = el('li'); li.appendChild(el('strong', null, s.label || s.title)); if (s.date) li.appendChild(el('span', 'blko-ec-note', s.date));
-          if (s.done) li.classList.add('is-done'); ol.appendChild(li);
-        });
-        res.hidden = false;
-      }).catch(function () { none.hidden = false; });
-    });
-  }
+  /* order lookup: no /apps/blocko/track route exists. content-track.liquid lists the signed-in customer's orders and links guests to the account page, so no JS runs here. */
 
   /* gift pack picker: the CTA follows the chosen pack */
   var gift = $('[data-gift-pick]');

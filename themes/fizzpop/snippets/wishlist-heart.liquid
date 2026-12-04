@@ -1,5 +1,6 @@
 {%- doc -%}
   Wishlist heart. Blocko wishlist block: state is kept by wishlist.js (localStorage, synced through /apps/blocko/wishlist). Place inside a position:relative card.
   @param {product} product
+  @param {string} [class] - extra class(es), e.g. blko-gallery__heart
 {%- enddoc -%}
-<button class="blko-wishlist-heart" type="button" data-blko-app="wishlist" data-wishlist="{{ product.handle }}" data-title="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'blko.wishlist.save' | t: title: product.title }}">{% render 'icon', name: 'heart' %}<span class="blko-sr">{{ 'blko.wishlist.save_short' | t }}</span></button>
+<button class="blko-wishlist-heart{% if class != blank %} {{ class }}{% endif %}" type="button" data-blko-app="wishlist" data-wishlist="{{ product.handle }}" data-title="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'blko.wishlist.save' | t: title: product.title }}">{% render 'icon', name: 'heart' %}</button>

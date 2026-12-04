@@ -50,7 +50,7 @@
     elsif sp_adj.value_type == 'price'
       assign sp_from = sp_adj.value
     endif
-    if sp_from != blank
+    if sp_from != blank and sp_from > 0
       assign sp_from_money = sp_from | money
     endif
   endif
@@ -72,7 +72,7 @@
           <ol class="blko-steps">{%- for st in step_list -%}{%- assign st_text = st | strip -%}{%- if st_text != blank -%}<li>{{ st_text | escape }}</li>{%- endif -%}{%- endfor -%}</ol>
           <div class="blko-cta-row">
             <a class="blko-btn" href="{{ sub_url }}" data-track="cta-subscribe">{{ sub_button | escape }}</a>
-            {%- if sp_from != blank -%}<span class="blko-cta-price">{{ 'blko.shop.save.from_price' | t: price: sp_from_money }}{% if sub_unit != blank %} <small class="blko-cta-note">{{ sub_unit | escape }}</small>{% endif %}</span>{%- endif -%}
+            {%- if sp_from_money != blank -%}<span class="blko-cta-price">{{ 'blko.shop.save.from_price' | t: price: sp_from_money }}{% if sub_unit != blank %} <small class="blko-cta-note">{{ sub_unit | escape }}</small>{% endif %}</span>{%- endif -%}
           </div>
         </div>
       </article>

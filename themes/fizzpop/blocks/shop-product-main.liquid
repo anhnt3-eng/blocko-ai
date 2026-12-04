@@ -70,7 +70,12 @@
               {%- endif -%}
             </div>
           {%- endfor -%}
-          {%- render 'wishlist-heart', product: pd -%}
+          {%- if pd.images.size == 0 -%}
+            <div class="blko-gallery__main" data-flavor="{{ flavor }}"{% if main_bg != blank %} style="{{ main_bg }}"{% endif %}>
+              {% render 'image', image: pd.featured_image, alt: pd.title, width: 1200, widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 50vw, 100vw', priority: true, fallback: true %}
+            </div>
+          {%- endif -%}
+          {%- render 'wishlist-heart', product: pd, class: 'blko-gallery__heart' -%}
         </div>
       </div>
 
@@ -96,6 +101,9 @@
           </div>
         {%- endif -%}
 
+          <p class="blko-buy__price" aria-live="polite"><span data-blko-price>{{ cur.price | money }}</span> <s data-blko-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s></p>
+          <p class="blko-buy__save" data-blko-saving{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{%- if cur.compare_at_price > cur.price -%}{%- assign save_amt = cur.compare_at_price | minus: cur.price | money -%}{{ 'blko.shop.pdp.you_save' | t: amount: save_amt }}{%- endif -%}</p>
+
         {%- if line_list.size > 0 and mode != 'bundle' -%}
           <fieldset class="blko-opts" data-shop-lines>
             <legend>{{ 'blko.shop.pdp.pick_line' | t }}</legend>
@@ -120,9 +128,6 @@
               </fieldset>
             {%- endfor -%}
           {%- endunless -%}
-
-          <p class="blko-buy__price" aria-live="polite"><span data-blko-price>{{ cur.price | money }}</span> <s data-blko-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s></p>
-          <p class="blko-buy__save" data-blko-saving{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{%- if cur.compare_at_price > cur.price -%}{%- assign save_amt = cur.compare_at_price | minus: cur.price | money -%}{{ 'blko.shop.pdp.you_save' | t: amount: save_amt }}{%- endif -%}</p>
 
           <i hidden data-blko-block="bundle-qty"></i>
           <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" hidden>
@@ -184,6 +189,29 @@
     </div>
     <form action="{{ routes.cart_add_url }}" method="post" id="shop-pdp-form" data-shop-form novalidate></form>
   </div>
+  <script type="application/json" data-shop-pdp-data>
+  {
+    "id": {{ pd.id }},
+    "handle": {{ pd.handle | json }},
+    "title": {{ pd.title | json }},
+    "moneyFormat": {{ shop.money_format | json }},
+    "hasOnlyDefault": {{ pd.has_only_default_variant }},
+    "mode": {{ mode | json }},
+    "variants": [
+      {%- for v in pd.variants -%}
+      {"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "available": {{ v.available }}, "image": {{ v.featured_image.id | default: 0 }},
+       "plans": [{%- for sa in v.selling_plan_allocations -%}{"id": {{ sa.selling_plan.id }}, "price": {{ sa.price }}, "compare": {{ sa.compare_at_price | default: 0 }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    "selected": {{ cur.id }},
+    "strings": {
+      "add": {{ 'blko.shop.pdp.add_to_cart' | t | json }},
+      "soldOut": {{ 'blko.product.sold_out' | t | json }},
+      "unavailable": {{ 'blko.shop.pdp.unavailable' | t | json }},
+      "youSave": {{ 'blko.shop.pdp.you_save_js' | t | json }}
+    }
+  }
+  </script>
 </section>
 
 {%- if use_sticky and pd.available -%}
@@ -193,23 +221,6 @@
 </div>
 {%- endif -%}
 
-<script type="application/json" id="shop-pdp-data">
-{
-  "id": {{ pd.id }},
-  "handle": {{ pd.handle | json }},
-  "title": {{ pd.title | json }},
-  "moneyFormat": {{ shop.money_format | json }},
-  "hasOnlyDefault": {{ pd.has_only_default_variant }},
-  "mode": {{ mode | json }},
-  "variants": [
-    {%- for v in pd.variants -%}
-    {"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "available": {{ v.available }}, "image": {{ v.featured_image.id | default: 0 }},
-     "plans": [{%- for sa in v.selling_plan_allocations -%}{"id": {{ sa.selling_plan.id }}, "price": {{ sa.price }}, "compare": {{ sa.compare_at_price | default: 0 }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}
-    {%- endfor -%}
-  ],
-  "selected": {{ cur.id }}
-}
-</script>
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_product_main.name",

@@ -3,8 +3,43 @@
 {% enddoc %}
 <footer class="blko-footer">
   {%- render 'newsletter' -%}
+      {%- assign shown = 0 -%}
+      {%- capture ft_cols_html -%}
+        {%- comment -%} Columns: footer_menu_1..4 settings; blank slots fall back to menus footer-shop/learn/help/programs; if none exist, the "footer" menu is split into columns of 6. {%- endcomment -%}
+        {%- assign fb_handles = 'footer-shop,footer-learn,footer-help,footer-programs' | split: ',' -%}
+        {%- assign fb_ids = 'shop,about,help,programs' | split: ',' -%}
+        {%- assign any_named = false -%}
+        {%- for h in fb_handles -%}{%- if linklists[h].links.size > 0 -%}{%- assign any_named = true -%}{%- endif -%}{%- endfor -%}
+        {%- for n in (1..4) -%}
+          {%- assign i = n | minus: 1 -%}
+          {%- assign fm_key = 'footer_menu_' | append: n -%}
+          {%- assign fm = settings[fm_key] -%}
+          {%- if fm == blank or fm.links.size == 0 -%}
+            {%- assign fh = fb_handles[i] -%}
+            {%- assign fm = linklists[fh] -%}
+          {%- endif -%}
+          {%- if fm != blank and fm.links.size > 0 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- render 'footer-col', title: fm.title, uid: fb_ids[i], links: fm.links, limit: 99 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if shown == 0 and any_named == false -%}
+          {%- assign flat = linklists.footer -%}
+          {%- if flat.links.size > 0 -%}
+            {%- assign parts = flat.links.size | divided_by: 6.0 | ceil -%}
+            {%- assign parts = parts | at_most: 4 -%}
+            {%- for n in (1..parts) -%}
+              {%- assign off = n | minus: 1 | times: 6 -%}
+              {%- if n == 1 -%}{%- assign flat_title = flat.title -%}{%- else -%}{%- assign flat_title = 'blko.footer.more' | t -%}{%- endif -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {%- render 'footer-col', title: flat_title, uid: n, links: flat.links, offset: off, limit: 6, title_hidden: n -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign ft_n = shown | at_least: 1 -%}
   <div class="blko-container">
-    <div class="blko-footer__grid">
+    <div class="blko-footer__grid" style="--ft-cols:{{ ft_n }}">
       <div class="blko-footer__brand">
         {%- render 'logo' -%}
         {%- if settings.footer_about != blank -%}<p>{{ settings.footer_about | escape }}</p>{%- else -%}<p>{{ 'blko.footer.about' | t }}</p>{%- endif -%}
@@ -21,36 +56,7 @@
         {%- endcapture -%}
         {%- if social_items != blank -%}<ul class="blko-social" aria-label="{{ 'blko.footer.social' | t }}">{{ social_items }}</ul>{%- endif -%}
       </div>
-      {%- comment -%} Columns: footer_menu_1..4 settings; blank slots fall back to menus footer-shop/learn/help/programs; if none exist, the "footer" menu is split into columns of 6. {%- endcomment -%}
-      {%- assign fb_handles = 'footer-shop,footer-learn,footer-help,footer-programs' | split: ',' -%}
-      {%- assign fb_ids = 'shop,about,help,programs' | split: ',' -%}
-      {%- assign shown = 0 -%}
-      {%- assign any_named = false -%}
-      {%- for h in fb_handles -%}{%- if linklists[h].links.size > 0 -%}{%- assign any_named = true -%}{%- endif -%}{%- endfor -%}
-      {%- for n in (1..4) -%}
-        {%- assign i = n | minus: 1 -%}
-        {%- assign fm_key = 'footer_menu_' | append: n -%}
-        {%- assign fm = settings[fm_key] -%}
-        {%- if fm == blank or fm.links.size == 0 -%}
-          {%- assign fh = fb_handles[i] -%}
-          {%- assign fm = linklists[fh] -%}
-        {%- endif -%}
-        {%- if fm != blank and fm.links.size > 0 -%}
-          {%- assign shown = shown | plus: 1 -%}
-          {%- render 'footer-col', title: fm.title, uid: fb_ids[i], links: fm.links, limit: 99 -%}
-        {%- endif -%}
-      {%- endfor -%}
-      {%- if shown == 0 and any_named == false -%}
-        {%- assign flat = linklists.footer -%}
-        {%- if flat.links.size > 0 -%}
-          {%- assign parts = flat.links.size | divided_by: 6.0 | ceil -%}
-          {%- assign parts = parts | at_most: 4 -%}
-          {%- for n in (1..parts) -%}
-            {%- assign off = n | minus: 1 | times: 6 -%}
-            {%- render 'footer-col', title: flat.title, uid: n, links: flat.links, offset: off, limit: 6 -%}
-          {%- endfor -%}
-        {%- endif -%}
-      {%- endif -%}
+      {{ ft_cols_html }}
     </div>
     <div class="blko-footer__bar">
       <div class="blko-footer__left">

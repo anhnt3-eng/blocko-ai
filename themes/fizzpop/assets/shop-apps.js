@@ -2,8 +2,7 @@
    Rewards card reads redeem options from /apps/blocko/loyalty (same endpoint as the launcher). */
 (function () {
   'use strict';
-  var faq = document.querySelector('[data-shop-faq]');
-  if (faq) {
+  Array.prototype.slice.call(document.querySelectorAll('[data-shop-faq]')).forEach(function (faq) {
     fetch(faq.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('faq'); return r.json(); })
       .then(function (d) {
@@ -20,12 +19,11 @@
         });
         if (n) faq.hidden = false;
       }).catch(function () {});
-  }
+  });
 })();
 (function () {
   'use strict';
-  var card = document.querySelector('[data-blko-app="loyalty-points"][data-endpoint]');
-  if (!card) return;
+  Array.prototype.slice.call(document.querySelectorAll('[data-blko-app="loyalty-points"][data-endpoint]')).forEach(function (card) {
   var list = card.querySelector('[data-shop-rewards]');
   if (!list) return;
   fetch(card.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
@@ -44,4 +42,5 @@
       list.hidden = false;
     })
     .catch(function () {});
+  });
 })();

@@ -6,7 +6,7 @@
 
 {% block 'content-hero', title: 'Gift the fizz. Look like a legend.', lead: 'Send a box of prebiotic soda to someone you like. Pick a pack or build a custom box.', alt: 'A hand placing a soda can into a shipping box', banner: 'banner-gift-offer' %}{% endblock %}
 
-{% block 'content-gift-pick', uid: 'gp-title', heading: 'Pick the pack', text: 'Three variety packs, four flavors each. Choose one, then send it.', button_label: 'Gift this pack', note: 'Prefer to let them choose? <a class="blko-link" href="[to:gift-card]">Send a gift card</a>.' %}{% endblock %}
+{% block 'content-gift-pick', collection: collections['variety-packs'], uid: 'gp-title', heading: 'Pick the pack', text: 'Three variety packs, four flavors each. Choose one, then send it.', button_label: 'Gift this pack', note: 'Prefer to let them choose? <a class="blko-link" href="[to:gift-card]">Send a gift card</a>.' %}{% endblock %}
 
 {% block 'content-cards', cols: '3', tone: 'tint', uid: 'gh-title', heading: 'Gifting in three moves', grid_class: 'blko-ec-steps3', foot_label: 'Build a custom box', foot_to: 'bundle-builder', foot_class: 'blko-btn blko-btn--ghost' %}
   {% block 'content-cards--card', title: 'Pick the box', text: 'A variety pack, or build a custom 12-can box in the box builder.', ec: true %}{% endblock %}

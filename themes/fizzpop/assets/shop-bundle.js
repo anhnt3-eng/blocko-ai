@@ -2,17 +2,17 @@
    1) Fixed bundle / variety pack "What's inside" (Blocko bundle-fixed): adds can counts from the AOV fixed bundle offer (/apps/blocko/bundles)
       and builds the list from the offer when custom.line_products is empty.
    2) Mix and match (Blocko bundle-mix): pick N cans from a collection; the pick goes to the cart as one line of the size variant with line item properties.
-   Strings: #shop-strings. */
+   Strings: <script data-blko-strings> inside each block root. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
-  var str = {}; try { str = JSON.parse($('#shop-strings').textContent); } catch (x) {}
+  var strOf = function (root) { var n = root && root.querySelector('script[data-blko-strings]'); try { return JSON.parse(n.textContent); } catch (x) { return {}; } };
   var root = cfg.root || '/';
   var tpl = function (s, o) { return String(s || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
   var money = function (c) {
-    var f = (window.Shopify && Shopify.money_format) || str.moneyFormat || '{{amount}}', n = c / 100;
+    var f = (window.Shopify && Shopify.money_format) || strMm.moneyFormat || '{{amount}}', n = c / 100;
     return f.replace(/\{\{\s*(\w+)\s*\}\}/, function (m, k) {
       var d = /no_decimals/.test(k) ? 0 : 2, comma = /comma/.test(k), p = n.toFixed(d).split('.'), i = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, comma ? '.' : ',');
       return p[1] ? i + (comma ? ',' : '.') + p[1] : i;
@@ -23,6 +23,7 @@
 
   /* ---------- fixed bundle: what's inside ---------- */
   var inside = $('[data-shop-bundle-inside]');
+  var strIn = strOf(inside), strMm = {};
   if (inside) {
     getJson(inside.getAttribute('data-endpoint')).then(function (d) {
       var handle = inside.getAttribute('data-handle');
@@ -32,7 +33,7 @@
       var qtyOf = {};
       offer.products.forEach(function (p) { if (p.handle) qtyOf[p.handle] = p.quantity || 1; });
       var total = offer.products.reduce(function (a, p) { return a + (p.quantity || 1); }, 0);
-      var lede = $('[data-bp-lede]', inside); if (lede) lede.textContent = tpl(str.bundleLede, { N: offer.products.length, T: total });
+      var lede = $('[data-bp-lede]', inside); if (lede) lede.textContent = tpl(strIn.bundleLede, { N: offer.products.length, T: total });
       var mark = function (li, q) {
         var b = $('[data-bp-qty]', li), c = $('[data-bp-count]', li);
         if (b) { b.textContent = 'x' + q; b.hidden = false; }
@@ -61,6 +62,7 @@
   /* ---------- mix and match ---------- */
   var mix = $('[data-shop-mix]');
   if (mix) {
+    strMm = strOf(mix);
     var cards = $$('[data-mm-card]', mix), sizes = $$('input[name=mm-size]', mix);
     var bar = $('[data-mm-bar]', mix), count = $('[data-mm-count]', mix), msg = $('[data-mm-msg]', mix), list = $('[data-mm-list]', mix), price = $('[data-mm-price]', mix), addBtn = $('[data-mm-add]', mix);
     var save = $('[data-mm-save]', mix), offer = null;
@@ -75,13 +77,13 @@
         b[0].disabled = q === 0; b[1].disabled = full; c.classList.toggle('is-picked', q > 0);
       });
       bar.max = s.n || 12; bar.value = n; bar.textContent = n;
-      count.textContent = tpl(str.mmCount, { N: n, T: s.n });
-      msg.textContent = full ? str.mmFull : tpl(str.mmMore, { R: Math.max(0, s.n - n) });
+      count.textContent = tpl(strMm.mmCount, { N: n, T: s.n });
+      msg.textContent = full ? strMm.mmFull : tpl(strMm.mmMore, { R: Math.max(0, s.n - n) });
       list.textContent = '';
       cards.forEach(function (c) { var q = parseInt(c.getAttribute('data-qty'), 10) || 0; if (q) { var li = document.createElement('li'); li.textContent = c.getAttribute('data-title') + ' x ' + q; list.appendChild(li); } });
       var perCan = s.n ? s.price / s.n : 0;
       price.textContent = money(s.price) + ' ';
-      var sm = document.createElement('small'); sm.textContent = tpl(str.mmPriceFor, { N: s.n, P: money(Math.round(perCan)) }); price.appendChild(sm);
+      var sm = document.createElement('small'); sm.textContent = tpl(strMm.mmPriceFor, { N: s.n, P: money(Math.round(perCan)) }); price.appendChild(sm);
       if (save) { save.hidden = true; }
       addBtn.disabled = !(full && s.id);
     }
@@ -115,8 +117,8 @@
       addBtn.disabled = true;
       postJson(cfg.cartAddUrl || root + 'cart/add.js', { items: [{ id: s.id, quantity: 1, properties: props }] })
         .then(function () { return offer ? postJson(root + 'cart/update.js', { discount: offer.code }).catch(function () {}) : null; })
-        .then(function () { return window.BlkoCart ? window.BlkoCart.refresh() : null; })
-        .then(function () { if (window.BlkoCart) window.BlkoCart.open(); })
+        .then(function () { var promises = []; document.dispatchEvent(new CustomEvent('blko:cart:updated', { detail: { promises: promises } })); return Promise.all(promises); })
+        .then(function () { document.dispatchEvent(new CustomEvent('blko:cart:open')); })
         .catch(function () {}).then(function () { paint(); });
     });
     paint();

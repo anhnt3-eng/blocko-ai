@@ -20,9 +20,6 @@
       endunless
     endfor
   endif
-  if rel_coll == blank
-    assign rel_coll = collections['all']
-  endif
 -%}
 {%- if rel_coll.products_count > 1 -%}
 <section class="blko-section blko-section--tint" aria-labelledby="rel-title">

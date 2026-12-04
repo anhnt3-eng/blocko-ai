@@ -35,6 +35,9 @@
       {%- if thr > 0 -%}<p class="blko-cta-note">{{ 'blko.shop.cart.free_ship_note' | t: amount: thr_money }}</p>{%- endif -%}
     </div>
   </div>
+  <script type="application/json" data-blko-strings>{
+  "codeInvalid": {{ 'blko.shop.cart.code_invalid' | t | json }}
+  }</script>
 </section>
 {%- if rec_coll.products_count > 0 -%}
 <section class="blko-section blko-section--tint" data-blko-app="cart-upsell" aria-labelledby="pop-title">
@@ -117,6 +120,9 @@
       </aside>
     </form>
   </div>
+  <script type="application/json" data-blko-strings>{
+  "codeInvalid": {{ 'blko.shop.cart.code_invalid' | t | json }}
+  }</script>
 </section>
 {%- if rec_coll.products_count > 0 -%}
 <section class="blko-section blko-section--tint blko-cartpage-recs" data-blko-app="cart-upsell" data-blko-cartpage-recs aria-labelledby="up-title">

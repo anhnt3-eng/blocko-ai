@@ -6,7 +6,7 @@
 
 {% block 'content-subscription', view: 'hero', alt: 'A tall [shop] soda glass with citrus and kiwi on a lavender table', title: 'Soda on tap', lead: 'Your favorite fizz, right when your fridge needs it. Save [percent] on every box.', link_label: 'Already a subscriber? Manage it', attrs: 'High fiber,Less sugar,Non-GMO' %}{% endblock %}
 
-{% block 'content-subscription', view: 'picker', eyebrow: 'Your plan', heading: 'Pick your fridge favorite', text: 'Every box is 12 cans. Switch it up before any delivery.' %}{% endblock %}
+{% block 'content-subscription', view: 'picker', collection: collections['all'], eyebrow: 'Your plan', heading: 'Pick your fridge favorite', text: 'Every box is 12 cans. Switch it up before any delivery.' %}{% endblock %}
 
 {% block 'content-benefits', uid: 'benefits-title', tone: 'tint', eyebrow: 'A better refill', heading: 'The perks that keep things fizzy' %}
   {% block 'content-benefits--item', asset: 'sub-price', alt: '[shop] multipacks stacked and ready to stock a shelf', w: 800, h: 1000, title: 'Our best price', text: 'Save [percent] on every 12-pack, automatically.' %}{% endblock %}
@@ -27,8 +27,6 @@
   {% block 'content-accordion--item', uid: 'sub-faq', item_index: 5, question: 'How do I pay?', answer: '<p>Your saved payment method is charged when each subscription order is prepared. You can update it from your account.</p>' %}{% endblock %}
   {% block 'content-accordion--item', uid: 'sub-faq', item_index: 6, question: 'Can I skip, swap or cancel?', answer: '<p>Yes. Skip a delivery, swap flavors, change the pace or cancel from your account whenever you need. No fees, no calls.</p>' %}{% endblock %}
 {% endblock %}
-
-{% block 'content-products', uid: 'favorite-title', tone: 'tint', heading: 'Not sure? Start with a favorite', cols: 4, count: 4 %}{% endblock %}
 
 {% block 'content-subscription', view: 'attrs', attrs: 'High fiber,Less sugar,Non-GMO,Prebiotics,Digestive support,Vegan,Gluten free,Paleo' %}{% endblock %}
 

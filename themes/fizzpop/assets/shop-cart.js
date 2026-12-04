@@ -7,7 +7,7 @@
   var page = $('[data-blko-cartpage]');
   if (!page) return;
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
-  var str = {}; try { str = JSON.parse($('#shop-strings').textContent); } catch (x) {}
+  var str = {}; try { str = JSON.parse($('script[data-blko-strings]', page).textContent); } catch (x) {}
   var root = cfg.root || '/';
   var post = function (url, body) {
     return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })

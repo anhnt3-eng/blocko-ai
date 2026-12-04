@@ -450,9 +450,6 @@
           "info": "Mặc định: tất cả sản phẩm."
         }
       },
-      "shop_strings": {
-        "name": "Chuỗi văn bản cửa hàng"
-      },
       "shop_why__item": {
         "name": "Lý do",
         "icon": {

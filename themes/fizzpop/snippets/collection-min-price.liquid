@@ -1,14 +1,18 @@
 {%- doc -%}
-  Prints the lowest variant price (in cents, no currency) among the first 50 products of a collection, or nothing when empty. Liquid has no collection.price_min, so this loops. Capture it, then pipe to money.
+  Prints the lowest available variant price above 0 (in cents, no currency) among the first 50 products of a collection, or nothing when empty. Free (0.00) products such as the AOV bundle test product are ignored. Liquid has no collection.price_min, so this loops. Capture it, then pipe to money.
   @param {collection} collection
 {%- enddoc -%}
 {%- liquid
   assign cmp_min = 0
   for p in collection.products limit: 50
-    if p.available and p.price_min > 0
-      if cmp_min == 0 or p.price_min < cmp_min
-        assign cmp_min = p.price_min
-      endif
+    if p.available
+      for v in p.variants
+        if v.available and v.price > 0
+          if cmp_min == 0 or v.price < cmp_min
+            assign cmp_min = v.price
+          endif
+        endif
+      endfor
     endif
   endfor
   if cmp_min > 0

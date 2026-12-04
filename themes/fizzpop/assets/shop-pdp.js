@@ -1,20 +1,23 @@
-/* fizzpop shop-pdp.js: product page. Reads #shop-pdp-data (real variants, selling plan allocations) rendered by blocks/shop-product-main.liquid.
+/* fizzpop shop-pdp.js: product page. Reads <script data-shop-pdp-data> inside the [data-shop-pdp] block root (real variants, selling plan allocations) rendered by blocks/shop-product-main.liquid.
    - option radios -> variant, URL ?variant=, gallery image, price, availability
    - purchase options: one-time vs selling plan (+ frequency select)
    - quantity break: Blocko "bundle-qty" from /apps/blocko/bundles (AOV volume offer). Needs line property _aov_bundles and the offer code applied via /cart/update.js
    - frequently bought together: Blocko "bundle-fbt" (same endpoint), product data from /products/<handle>.js
    - points line: Blocko "loyalty-points" from /apps/blocko/loyalty
    - sold out: notify me posts to /apps/blocko/notify
-   Strings: #shop-strings (block shop-strings). No mock data. */
+   Strings: data.strings (buy box) and <script data-blko-strings> inside the FBT block. Everything is queried relative to its own block root. No mock data. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
-  var str = {}; try { str = JSON.parse($('#shop-strings').textContent); } catch (x) {}
   var tpl = function (s, o) { return String(s || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
-  var dataEl = $('#shop-pdp-data');
+  var section = $('[data-shop-pdp]');
+  var dataEl = section && $('script[data-shop-pdp-data]', section);
   var data = dataEl ? JSON.parse(dataEl.textContent) : null;
+  var str = (data && data.strings) || {}, fmtFbt = null;
+  /* the sticky bar is a sibling of the section inside the same block */
+  var ownSticky = function () { var n = section && section.nextElementSibling; return n && n.hasAttribute('data-blko-sticky-cta') ? n : null; };
 
   /* money from the store format ({{amount}}, {{amount_no_decimals}}, comma variants) */
   function fix(n, d, th, dec) {
@@ -22,7 +25,7 @@
     return p[1] ? i + dec + p[1] : i;
   }
   function money(cents) {
-    var f = (data && data.moneyFormat) || (window.Shopify && Shopify.money_format) || '{{amount}}', n = cents / 100;
+    var f = (data && data.moneyFormat) || (window.Shopify && Shopify.money_format) || fmtFbt || '{{amount}}', n = cents / 100;
     return f.replace(/\{\{\s*(\w+)\s*\}\}/, function (m, k) {
       if (k === 'amount_no_decimals') return fix(n, 0, ',', '.');
       if (k === 'amount_with_comma_separator') return fix(n, 2, '.', ',');
@@ -41,12 +44,11 @@
     var root = cfg.root || '/';
     return postJson(cfg.cartAddUrl || root + 'cart/add.js', { items: items })
       .then(function () { return code ? postJson(root + 'cart/update.js', { discount: code }).catch(function () {}) : null; })
-      .then(function () { return window.BlkoCart ? window.BlkoCart.refresh() : null; })
-      .then(function () { if (window.BlkoCart) window.BlkoCart.open(); });
+      .then(function () { var promises = []; document.dispatchEvent(new CustomEvent('blko:cart:updated', { detail: { promises: promises } })); return Promise.all(promises); })
+      .then(function () { document.dispatchEvent(new CustomEvent('blko:cart:open')); });
   }
 
   /* ---------- buy box ---------- */
-  var section = $('[data-shop-pdp]');
   if (section && data) {
     var form = $('[data-shop-form]', section), qty = $('[data-shop-qty]', section), addBtn = $('[data-shop-add]', section);
     var idInput = $('[data-shop-variant-id]', section), priceEl = $('[data-blko-price]', section), wasEl = $('[data-blko-was]', section);
@@ -77,12 +79,12 @@
       priceEl.textContent = money(calc.total);
       if (wasEl) { wasEl.textContent = money(ref); wasEl.hidden = !(ref > calc.total); }
       if (savingEl) { savingEl.hidden = !(ref > calc.total); savingEl.textContent = ref > calc.total ? tpl(str.youSave, { amount: money(ref - calc.total) }) : ''; }
-      var sticky = $('[data-blko-sticky-price]'); if (sticky) sticky.textContent = money(calc.total);
+      var stickyP = ownSticky(), sticky = stickyP && $('[data-blko-sticky-price]', stickyP); if (sticky) sticky.textContent = money(calc.total);
       if (addBtn) {
         addBtn.disabled = !variant.available;
         addBtn.textContent = variant.available ? str.add : str.soldOut;
       }
-      $$('#app-loyalty-points [data-blko-points]').forEach(function (e) { var r = parseFloat(e.getAttribute('data-rate') || '0'); if (r) e.textContent = Math.floor(calc.total / 100 * r); });
+      $$('[data-blko-app="loyalty-points"] [data-blko-points]', section).forEach(function (e) { var r = parseFloat(e.getAttribute('data-rate') || '0'); if (r) e.textContent = Math.floor(calc.total / 100 * r); });
     }
     function setVariant(v) {
       variant = v; if (idInput) idInput.value = v.id;
@@ -167,14 +169,14 @@
     if (form) form.addEventListener('submit', submit);
 
     /* sticky bar */
-    var sticky = $('[data-blko-sticky-cta]');
+    var sticky = ownSticky();
     if (sticky && addBtn && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { var r = en[0]; sticky.hidden = r.isIntersecting || r.boundingClientRect.top > 0; }).observe(addBtn);
       var sb = $('[data-blko-sticky-add]', sticky); if (sb) sb.addEventListener('click', function () { submit(); });
     }
 
     /* points line: rate from the loyalty program when the endpoint knows it */
-    var pbox = $('#app-loyalty-points');
+    var pbox = $('[data-blko-app="loyalty-points"]', section);
     if (pbox) {
       fetch(pbox.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('loyalty'); return r.json(); })
@@ -190,11 +192,11 @@
     }
 
     /* sold out: notify me */
-    var nf = $('#shop-notify');
+    var nf = $('[data-blko-app="notify"]', section);
     if (nf) {
       nf.addEventListener('submit', function (e) {
         e.preventDefault();
-        var ok = $('[data-notify-ok]'), er = $('[data-notify-err]'); ok.hidden = er.hidden = true;
+        var ok = $('[data-notify-ok]', section), er = $('[data-notify-err]', section); ok.hidden = er.hidden = true;
         var email = nf.elements.email.value.trim(); if (!email || !nf.elements.email.checkValidity()) { er.hidden = false; return; }
         postJson(nf.getAttribute('data-endpoint'), { email: email, productId: nf.getAttribute('data-product-id'), variantId: nf.getAttribute('data-variant-id'), handle: data.handle })
           .then(function () { ok.hidden = false; nf.reset(); }).catch(function () { er.hidden = false; });
@@ -208,6 +210,8 @@
   /* ---------- frequently bought together (Blocko bundle-fbt) ---------- */
   var fbt = $('[data-shop-fbt]');
   if (fbt) {
+    var fs = {}; try { fs = JSON.parse($('script[data-blko-strings]', fbt).textContent); } catch (x) {}
+    fmtFbt = fs.moneyFormat;
     var list = $('[data-fbt-list]', fbt), totalNode = $('[data-fbt-total]', fbt), note = $('[data-fbt-note]', fbt), btn = $('[data-fbt-add]', fbt);
     var items = [], fo = null;
     fetch(fbt.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
@@ -234,7 +238,7 @@
           lab.className = 'blko-fbt__item'; cb.type = 'checkbox'; cb.checked = true; cb.disabled = !!it.self; cb.setAttribute('data-i', i);
           lab.appendChild(cb);
           if (it.image) { var im = document.createElement('img'); im.src = String(it.image).replace(/(\.\w+)(\?|$)/, '_240x$1$2'); im.alt = ''; im.width = 120; im.height = 120; im.loading = 'lazy'; lab.appendChild(im); }
-          sp.appendChild(document.createTextNode(it.title + ' ')); sm.textContent = (it.self ? str.fbtThis + ' · ' : '') + money(it.price); sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
+          sp.appendChild(document.createTextNode(it.title + ' ')); sm.textContent = (it.self ? fs.fbtThis + ' · ' : '') + money(it.price); sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
           cb.addEventListener('change', recalc);
         });
         fbt.hidden = false; recalc();
@@ -244,7 +248,7 @@
       var sum = on.reduce(function (a, x) { return a + x.price; }, 0), off = 0;
       if (fo && on.length > 1) off = fo.discountType === 'percentage' ? Math.round(sum * fo.discountValue / 100) : Math.round((fo.discountValue || 0) * 100);
       totalNode.textContent = money(Math.max(0, sum - off));
-      if (note) note.textContent = off ? tpl(str.saving, { amount: money(off) }) : tpl(str.fbtCount, { N: on.length });
+      if (note) note.textContent = off ? tpl(fs.saving, { amount: money(off) }) : tpl(fs.fbtCount, { N: on.length });
       btn.disabled = !on.length;
     };
     btn.addEventListener('click', function () {
@@ -257,9 +261,9 @@
   }
 })();
 
-/* flavor switcher (.blko-swatch): server-rendered links, this only opens and closes the menu */
-(function () {
-  var sw = document.querySelector('[data-pdp-swatch]');
+/* flavor switcher (.blko-swatch): server-rendered links, this only opens and closes the menu. One per product block. */
+Array.prototype.slice.call(document.querySelectorAll('[data-shop-pdp]')).forEach(function (block) {
+  var sw = block.querySelector('[data-pdp-swatch]');
   if (!sw) return;
   var sbtn = sw.querySelector('.blko-swatch__btn'), smenu = sw.querySelector('.blko-swatch__menu');
   if (!sbtn || !smenu) return;
@@ -270,4 +274,4 @@
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !smenu.hidden) { e.preventDefault(); var a = [].slice.call(smenu.querySelectorAll('a')), k = a.indexOf(document.activeElement); a[Math.max(0, Math.min(a.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); }
   });
   document.addEventListener('click', function (e) { if (!sw.contains(e.target)) sset(false); });
-})();
+});

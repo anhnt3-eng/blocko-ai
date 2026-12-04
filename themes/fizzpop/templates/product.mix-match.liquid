@@ -1,7 +1,5 @@
 {%- comment -%} Mix and match: pick N cans. Sizes = product variants, flavors = collection. {%- endcomment -%}
 {% assign page_css = 'extra-commerce.css,pdp.css,bundle-pdp.css' %}
 {% assign page_js = 'shop-bundle.js' %}
-{% block 'shop-strings' %}
-{% endblock %}
 {% block 'shop-mixmatch', flavors_collection: collections['drinks'] %}
 {% endblock %}

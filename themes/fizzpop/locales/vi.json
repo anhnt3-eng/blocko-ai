@@ -51,7 +51,8 @@
       "on_network": "{{ name }} trên {{ network }}",
       "region": "Quốc gia và tiền tệ",
       "payment": "Phương thức thanh toán",
-      "legal": "Pháp lý"
+      "legal": "Pháp lý",
+      "more": "Thêm"
     },
     "general": {
       "skip_to_content": "Chuyển đến nội dung",
@@ -965,7 +966,7 @@
         "points_guest_html": "Nhận <strong data-blko-points>0</strong> điểm với đơn hàng này.",
         "points_join": "Tham gia Rewards",
         "points_member_html": "Bạn sẽ nhận <strong data-blko-points>0</strong> điểm với đơn hàng này. Số dư: <strong data-blko-balance></strong>",
-        "trust_lines": "Miễn phí giao hàng | Cho đơn từ {{ threshold }} và đơn đăng ký\nĐổi trả dễ dàng | Báo cho chúng tôi nếu đơn hàng có vấn đề"
+        "trust_lines": "Giao ở nhiệt độ phòng | Không cần tủ lạnh trong hộp\nMiễn phí giao hàng | Cho đơn từ {{ threshold }} và đơn đăng ký\nNội địa Mỹ | Chưa giao hàng quốc tế"
       },
       "story": {
         "eyebrow": "Về sản phẩm này",

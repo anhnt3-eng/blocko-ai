@@ -32,9 +32,7 @@
     <span class="blko-badge">{{ 'blko.product.sale' | t }}</span>
   {%- endif -%}
   <a class="blko-pcard__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-    {%- if product.featured_image != blank -%}
-      {%- render 'image', image: product.featured_image, alt: product.title, width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 25vw, 50vw', priority: priority -%}
-    {%- endif -%}
+    {%- render 'image', image: product.featured_image, alt: product.title, width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 25vw, 50vw', priority: priority, fallback: true -%}
   </a>
   <div class="blko-pcard__body">
     <{{ pc_heading }} class="blko-pcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ pc_heading }}>

@@ -51,7 +51,8 @@
       "on_network": "{{ name }} on {{ network }}",
       "region": "Country and currency",
       "payment": "Payment methods",
-      "legal": "Legal"
+      "legal": "Legal",
+      "more": "More"
     },
     "general": {
       "skip_to_content": "Skip to content",
@@ -965,7 +966,7 @@
         "points_guest_html": "Earn <strong data-blko-points>0</strong> points with this order.",
         "points_join": "Join Rewards",
         "points_member_html": "You will earn <strong data-blko-points>0</strong> points with this order. Balance: <strong data-blko-balance></strong>",
-        "trust_lines": "Free shipping | On orders over {{ threshold }} and subscriptions\nEasy returns | Tell us if anything is wrong with your order"
+        "trust_lines": "Ships room temp | No fridge needed in the box\nFree shipping | On orders over {{ threshold }} and subscriptions\nContiguous US | No international shipping yet"
       },
       "story": {
         "eyebrow": "About this product",

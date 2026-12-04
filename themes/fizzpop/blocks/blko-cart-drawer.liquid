@@ -1,5 +1,5 @@
 {% doc %}
-  Cart drawer. Server-rendered from the cart object; theme.js refreshes it by fetching /cart?view=drawer (templates/cart.drawer.liquid renders this same block). Free shipping bar reads settings.free_shipping_threshold. Blocko blocks inside: free-gift (/apps/blocko/offers), cart-upsell (recommendations).
+  Cart drawer. Server-rendered from the cart object; theme.js refreshes it by fetching /cart?view=drawer (templates/cart.drawer.liquid renders this same block). Free shipping bar reads settings.free_shipping_threshold. Blocko blocks inside: free-gift marker (the Blocko beacon reads /apps/blocko/offers itself and fills #app-free-gift; this theme does no offers fetch and prints no gift UI), cart-upsell (recommendations).
 {% enddoc %}
 {%- liquid
   assign thr = settings.free_shipping_threshold | default: 70 | times: 100
@@ -34,7 +34,7 @@
         {%- if best.size > 0 -%}
           <ul class="blko-bestrow" aria-label="{{ 'blko.cart.bestsellers' | t }}">
             {%- for p in best limit: 4 -%}
-              <li><a href="{{ p.url }}">{% render 'image', image: p.featured_image, alt: p.title, width: 280, widths: '140, 280', sizes: '96px' %}<span>{{ p.title | escape }}</span></a></li>
+              <li><a href="{{ p.url }}">{% render 'image', image: p.featured_image, alt: p.title, width: 280, widths: '140, 280', sizes: '96px', fallback: true %}<span>{{ p.title | escape }}</span></a></li>
             {%- endfor -%}
           </ul>
         {%- endif -%}
@@ -44,7 +44,7 @@
       <ul class="blko-cart-lines" data-blko-cart-lines aria-label="{{ 'blko.cart.lines' | t }}">
         {%- for item in cart.items -%}
           <li class="blko-line" data-line-key="{{ item.key }}">
-            {%- if item.image != blank -%}{{ item.image | image_url: width: 144 | image_tag: width: 72, height: 90, alt: '', loading: 'lazy' }}{%- else -%}<span></span>{%- endif -%}
+            {%- if item.image != blank -%}{{ item.image | image_url: width: 144 | image_tag: width: 72, height: 90, alt: '', loading: 'lazy' }}{%- else -%}<img src="{% render 'blko-img-url', name: 'group-stack.webp', width: 144 %}" width="72" height="90" alt="" loading="lazy">{%- endif -%}
             <div>
               <h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
               {%- unless item.product.has_only_default_variant -%}<p class="blko-line__meta">{{ item.variant.title | escape }}</p>{%- endunless -%}

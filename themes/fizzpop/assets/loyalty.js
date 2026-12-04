@@ -7,7 +7,7 @@
   var cfg = {};
   try { cfg = JSON.parse(document.getElementById('blko-config').textContent); } catch (x) {}
   var str = cfg.strings || {};
-  var panel = document.getElementById('blko-launcher-panel'), trigger = root.querySelector('.blko-launcher__btn');
+  var panel = root.querySelector('.blko-loyalty'), trigger = root.querySelector('.blko-launcher__btn');
   var views = Array.prototype.slice.call(root.querySelectorAll('[data-loyalty-view]'));
   var back = root.querySelector('[data-loyalty-back]'), closeButton = root.querySelector('[data-loyalty-close]');
   var signedIn = root.getAttribute('data-signed-in') === 'true', endpoint = root.getAttribute('data-endpoint'), refEndpoint = root.getAttribute('data-referral-endpoint');
@@ -84,7 +84,7 @@
   });
   /* member tabs: Redeem / Earn / VIP / Profile */
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-lw-tab]'));
-  var pick = function (tab) { tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; }); tab.focus(); };
+  var pick = function (tab) { tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; root.querySelector('[id="' + t.getAttribute('aria-controls') + '"]').hidden = !on; }); tab.focus(); };
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length]); } });

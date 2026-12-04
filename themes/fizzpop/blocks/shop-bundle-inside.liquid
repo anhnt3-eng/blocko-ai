@@ -18,7 +18,7 @@
         {%- assign it_tag = it.metafields.custom.tagline.value | default: it.metafields.custom.tagline -%}
         {%- capture it_bg %}{% render 'product-bg', product: it %}{% endcapture -%}
         <li class="blko-bp__flavor" data-flavor="{{ it_flavor }}" data-handle="{{ it.handle }}"{% if it_bg != blank %} style="{{ it_bg }}"{% endif %}>
-          <a class="blko-bp__pic" href="{{ it.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: it.featured_image, alt: '', width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 20vw, 50vw' %}<span class="blko-bp__x3" data-bp-qty hidden></span></a>
+          <a class="blko-bp__pic" href="{{ it.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: it.featured_image, alt: '', width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 20vw, 50vw', fallback: true %}<span class="blko-bp__x3" data-bp-qty hidden></span></a>
           <div class="blko-bp__fbody">
             <h3><a href="{{ it.url }}">{{ it.title | escape }}</a></h3>
             {%- if it_tag != blank -%}<p>{{ it_tag | escape }}</p>{%- endif -%}
@@ -29,6 +29,9 @@
       {%- endfor -%}
     </ul>
   </div>
+  <script type="application/json" data-blko-strings>{
+  "bundleLede": {{ 'blko.shop.bundle.inside_text_js' | t | json }}
+  }</script>
 </section>
 {% schema %}
 {

@@ -111,6 +111,7 @@ Data-layer JS: the HTML copy runs on mock data, the theme copy reads Shopify or 
 | File | Reason |
 |---|---|
 | blocko-apps.js | Chat FAQ list comes from /apps/blocko/faq and strings from #blko-config, not from demo markup. |
+| content-pages.js | Order lookup: the HTML form called a mock lookup; the app has no /apps/blocko/track route, so that handler is removed. The block lists a signed-in customer's orders (Liquid) and sends guests to the account login (Shopify order flow). |
 | faq.js | Comment only plus none of the demo ?state= logic. |
 | loyalty.js | Points, tier, rewards, earn ways and tiers from /apps/blocko/loyalty. Sign in and join are Shopify customer account links. |
 | search.js | Shopify predictive search (/search/suggest.json) instead of a static catalog. |

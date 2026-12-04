@@ -1,9 +1,9 @@
 {% doc %}
-  One tab of Home collection tabs: a button (the parent splits it into the tab bar) and a product panel from a collection.
+  One tab of Home collection tabs: a self-contained product panel from a collection. It carries its own label (data-tab-label); the tab button is built from it by theme.js inside the nearest [role=tablist] sibling bar.
   @param {number} [item_index]
 {% enddoc %}
 {%- liquid
-  assign tab_h = tab_collection.handle | default: tab_collection | default: 'all'
+  assign tab_h = tab_collection.handle | default: tab_collection
   assign tab_coll = collections[tab_h]
   assign tab_label = tab_label | default: tab_coll.title
   assign tab_limit = limit | default: 4
@@ -15,15 +15,14 @@
   endif
   assign tab_dom = block.id | default: tab_h
 -%}
-<!--blko-tb--><button type="button" role="tab" id="ht-{{ tab_dom }}" aria-controls="hp-{{ tab_dom }}" aria-selected="{{ tab_on }}"{% unless tab_on %} tabindex="-1"{% endunless %} data-home-tab data-shop-tab-btn {{ block.shopify_attributes }}>{{ tab_label | escape }}</button><!--blko-tp-->
-<div class="blko-home-tabs__panel" role="tabpanel" id="hp-{{ tab_dom }}" aria-labelledby="ht-{{ tab_dom }}"{% unless tab_on %} hidden{% endunless %}>
-  {%- if tab_coll.products_count > 0 -%}
-    <div class="blko-grid blko-grid--4">
-      {%- for p in tab_coll.products limit: tab_limit -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}
-    </div>
-    <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="{{ tab_coll.url }}" data-track="cta-home-tab-{{ tab_h }}">{{ cta_label | escape }}</a></div>
-  {%- endif -%}
+{%- if tab_h != blank and tab_coll.products_count > 0 -%}
+<div class="blko-home-tabs__panel" role="tabpanel" id="hp-{{ tab_dom }}" aria-labelledby="ht-{{ tab_dom }}" data-tab-label="{{ tab_label | escape }}" {{ block.shopify_attributes }}{% unless tab_on %} hidden{% endunless %}>
+  <div class="blko-grid blko-grid--4">
+    {%- for p in tab_coll.products limit: tab_limit -%}{% render 'product-card', product: p, heading: 'h3' %}{%- endfor -%}
+  </div>
+  <div class="blko-section__foot"><a class="blko-btn blko-btn--ghost" href="{{ tab_coll.url }}" data-track="cta-home-tab-{{ tab_h }}">{{ cta_label | escape }}</a></div>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_collection_tabs__tab.name",

@@ -4,11 +4,13 @@
   @param {string} [kind] - prose, card, lead or note
   @param {boolean} [use_page] - print page.content (admin body) instead of html when it is not empty
   @param {boolean} [narrow]
+  @param {string} [narrow_class] - class for narrow prose (default blko-narrow; page.liquid uses blko-ps-narrow because pages-shop.css is what it loads)
   @param {string} [button_label]
   @param {string} [button_to]
 {% enddoc %}
 {%- liquid
   assign kind = kind | default: 'prose'
+  assign narrow_class = narrow_class | default: 'blko-narrow'
 -%}
 {%- capture body %}{% if use_page and page.content != blank %}{{ page.content }}{% else %}{% render 'content-copy', text: html %}{% endif %}{% endcapture -%}
 {%- if kind == 'card' -%}
@@ -18,9 +20,9 @@
 {%- elsif kind == 'note' -%}
 <p class="blko-fine blko-note" {{ block.shopify_attributes }}>{{ body }}</p>
 {%- else -%}
-<div class="blko-prose{% if narrow %} blko-narrow{% endif %}" {{ block.shopify_attributes }}>{{ body }}</div>
+<div class="blko-prose{% if narrow %} {{ narrow_class }}{% endif %}" {{ block.shopify_attributes }}>{{ body }}</div>
 {%- endif -%}
-{%- if button_label != blank -%}<div class="blko-cta-row"><a class="blko-btn" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a></div>{%- endif -%}
+{%- if button_label != blank -%}<div class="blko-section__foot"><a class="blko-btn" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a></div>{%- endif -%}
 
 {% schema %}
 {

@@ -74,18 +74,23 @@
         sec.hidden = !row.children.length;
       }).catch(function () { sec.hidden = true; });
   }
+  /* cart drawer: listens to blko:cart:updated (refresh) and blko:cart:open on document; handlers push promises to e.detail.promises when the caller wants to wait */
   function refreshDrawer() {
-    var cur = document.getElementById('cart-drawer'); if (!cur) return Promise.resolve();
+    var cur = $('[data-blko-cart-root]'); if (!cur) return Promise.resolve();
     return fetch((cfg.cartUrl || '/cart') + '?view=drawer', { headers: { Accept: 'text/html' } }).then(function (r) { return r.text(); }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, 'text/html'), next = doc.getElementById('cart-drawer');
+      var doc = new DOMParser().parseFromString(html, 'text/html'), next = doc.querySelector('[data-blko-cart-root]');
       if (!next) return;
       cur.innerHTML = next.innerHTML;
       var c = $('[data-blko-cart-count]', cur); setCount(c ? parseInt(c.textContent, 10) || 0 : 0);
       initUpsell();
     });
   }
+  document.addEventListener('blko:cart:updated', function (e) { var p = refreshDrawer(); if (e.detail && e.detail.promises) e.detail.promises.push(p); });
+  document.addEventListener('blko:cart:open', function () { openDrawer($('[data-blko-cart-root]')); });
+  function cartUpdated() { var promises = []; document.dispatchEvent(new CustomEvent('blko:cart:updated', { detail: { promises: promises } })); return Promise.all(promises); }
+  function cartOpen() { document.dispatchEvent(new CustomEvent('blko:cart:open')); }
   function addToCart(items) {
-    return post(cfg.cartAddUrl || '/cart/add.js', { items: items }).then(function () { return refreshDrawer(); }).then(function () { openDrawer(document.getElementById('cart-drawer')); });
+    return post(cfg.cartAddUrl || '/cart/add.js', { items: items }).then(cartUpdated).then(cartOpen);
   }
   function changeLine(key, qty) {
     return post(cfg.cartChangeUrl || '/cart/change.js', { id: key, quantity: qty }).then(function (cart) {
@@ -93,7 +98,7 @@
       setCount(cart.item_count); location.reload();
     });
   }
-  window.BlkoCart = { add: addToCart, refresh: refreshDrawer, open: function () { openDrawer(document.getElementById('cart-drawer')); }, change: changeLine };
+  window.BlkoCart = { add: addToCart, refresh: cartUpdated, open: cartOpen, change: changeLine };
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-add]');
     if (a) {
@@ -116,7 +121,7 @@
   document.addEventListener('change', function (e) {
     var i = e.target.closest('input[data-line-key]');
     if (i) { changeLine(i.getAttribute('data-line-key'), Math.max(0, parseInt(i.value, 10) || 0)).catch(function () {}); return; }
-    var n = e.target.closest('#cart-drawer textarea');
+    var n = e.target.closest('[data-blko-cart-root] textarea');
     if (n) {
       var note = $('#drawer-note'), gift = $('#drawer-gift');
       post((cfg.root || '/') + 'cart/update.js', { note: note ? note.value : '', attributes: { 'Gift message': gift ? gift.value : '' } }).catch(function () {});
@@ -256,6 +261,12 @@
       b.addEventListener('click', function () {
         ck.hidden = true;
         try { localStorage.setItem('blko-cookie', b.getAttribute('data-blko-cookie')); } catch (x) {}
+        /* tell the Blocko app (fire and forget): accept = all, decline = rejected */
+        try {
+          var aid = localStorage.getItem('blko-anon');
+          if (!aid) { aid = 'a' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('blko-anon', aid); }
+          fetch('/apps/blocko/consent', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ anonymousId: aid, choice: b.getAttribute('data-blko-cookie') === 'accept' ? 'all' : 'rejected' }) }).catch(function () {});
+        } catch (x) {}
       });
     });
   }
@@ -288,12 +299,27 @@
   }, true);
 })();
 
-/* home: collection tabs (Shop our collections) */
+/* home: collection tabs (Shop our collections). One instance = one [role=tablist] bar plus the panels next to it; several can sit on a page. */
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-home-tab]'));
-  var pick = function (t, focus) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  Array.prototype.slice.call(document.querySelectorAll('.blko-home-tabs[role=tablist]')).forEach(function (bar) {
+    var scope = bar.parentNode, find = function (id) { return scope.querySelector('[id="' + id + '"]'); };
+    if (bar.hasAttribute('data-blko-tabs-build')) {
+      var first = null, anyOn = false;
+      Array.prototype.slice.call(scope.children).forEach(function (p) { if (p.getAttribute('role') === 'tabpanel' && p.hasAttribute('data-tab-label')) { if (!first) first = p; if (!p.hidden) anyOn = true; } });
+      if (first && !anyOn) first.hidden = false;
+      Array.prototype.slice.call(scope.children).forEach(function (p) {
+        if (p.getAttribute('role') !== 'tabpanel' || !p.hasAttribute('data-tab-label')) return;
+        var b = document.createElement('button'), on = !p.hidden;
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.id = p.getAttribute('aria-labelledby'); b.setAttribute('aria-controls', p.id);
+        b.setAttribute('aria-selected', String(on)); if (!on) b.tabIndex = -1; b.setAttribute('data-home-tab', ''); b.textContent = p.getAttribute('data-tab-label');
+        bar.appendChild(b);
+      });
+    }
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-home-tab]'));
+    var pick = function (t, focus) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; var pn = find(x.getAttribute('aria-controls')); if (pn) pn.hidden = !on; }); if (focus) t.focus(); };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+    });
   });
 })();

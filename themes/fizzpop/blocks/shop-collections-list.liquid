@@ -21,13 +21,14 @@
 <section class="blko-section" aria-labelledby="col-title">
   <div class="blko-container">
     {%- if ft != blank and ft.products_count > 0 -%}
+      {%- capture ft_min %}{% render 'collection-min-price', collection: ft %}{% endcapture -%}
       <div class="blko-ps-feature">
         <div class="blko-ps-feature__pic">{% render 'image', image: ft_img, alt: ft_alt, width: 1800, widths: '600, 900, 1200, 1800', sizes: '(min-width: 900px) 50vw, 100vw' %}</div>
         <div class="blko-ps-feature__txt">
           <p class="blko-eyebrow">{{ d_feat | escape }}</p>
           <h2 id="feat-title">{{ ft.title | escape }}</h2>
           {%- if ft.description != blank -%}<p>{{ ft.description | strip_html | truncate: 180 }}</p>{%- endif -%}
-          <div class="blko-cta-row"><a class="blko-btn" href="{{ ft.url }}" data-track="cta-collections-featured">{{ 'blko.shop.collections.shop_collection' | t: title: ft.title }}</a>{% if ft.price_min > 0 %}<span class="blko-cta-price">{{ ft.price_min | money }}</span>{% endif %}</div>
+          <div class="blko-cta-row"><a class="blko-btn" href="{{ ft.url }}" data-track="cta-collections-featured">{{ 'blko.shop.collections.shop_collection' | t: title: ft.title }}</a>{% if ft_min != blank %}<span class="blko-cta-price">{{ ft_min | plus: 0 | money }}</span>{% endif %}</div>
         </div>
       </div>
     {%- endif -%}

@@ -24,6 +24,12 @@
       </div>
     </div>
   </div>
+  <script type="application/json" data-blko-strings>{
+  "moneyFormat": {{ shop.money_format | json }},
+  "fbtThis": {{ 'blko.shop.fbt.this_item' | t | json }},
+  "fbtCount": {{ 'blko.shop.fbt.count_js' | t | json }},
+  "saving": {{ 'blko.shop.pdp.saving_js' | t | json }}
+  }</script>
 </section>
 {%- endif -%}
 {% schema %}

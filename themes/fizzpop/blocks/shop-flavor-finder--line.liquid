@@ -2,7 +2,7 @@
   One line card of the flavor finder. Image, tag, text and the collection it links to. Price is the lowest in that collection.
 {% enddoc %}
 {%- liquid
-  assign ln_h = line_collection.handle | default: line_collection | default: 'all'
+  assign ln_h = line_collection.handle | default: line_collection
   assign ln_coll = collections[ln_h]
   assign title = title | default: ln_coll.title
   assign text = text | default: ln_coll.description | strip_html | truncate: 140
@@ -30,6 +30,7 @@
   assign tag = tag | default: ln_def_tag
   assign ln_alt = image_alt | default: ln_asset_alt
 -%}
+{%- if ln_h != blank and ln_coll.products_count > 0 -%}
 <li class="blko-fline" {{ block.shopify_attributes }}>
   <figure class="blko-fline__media">
     {%- if ln_img != blank -%}{% render 'image', image: ln_img, alt: image_alt, width: 800, widths: '400, 600, 800', sizes: '(min-width: 900px) 33vw, 100vw' %}{%- elsif ln_asset != blank -%}{% render 'content-img', asset: ln_asset, alt: ln_alt, w: 800, h: 600, sizes: '(min-width: 900px) 33vw, 100vw' %}{%- endif -%}
@@ -45,6 +46,7 @@
     <a class="blko-btn" href="{{ ln_coll.url }}" data-track="cta-fiber-{{ ln_h }}">{{ cta_label | escape }}</a>
   </div>
 </li>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.shop.shop_flavor_finder__line.name",

@@ -1,0 +1,17 @@
+{%- doc -%}
+  JSON strings for shop-reviews.js. Printed inside each reviews block root, read relative to that root.
+{%- enddoc -%}
+<script type="application/json" data-blko-strings>
+{
+  "reviewStars": {{ 'blko.shop.reviews.stars_js' | t | json }},
+  "reviewBar": {{ 'blko.shop.reviews.bar_js' | t | json }},
+  "reviewClear": {{ 'blko.shop.reviews.clear' | t | json }},
+  "reviewSort": {{ 'blko.shop.reviews.sort' | t | json }},
+  "reviewRecent": {{ 'blko.shop.reviews.sort_recent' | t | json }},
+  "reviewHigh": {{ 'blko.shop.reviews.sort_high' | t | json }},
+  "reviewLow": {{ 'blko.shop.reviews.sort_low' | t | json }},
+  "reviewShowing": {{ 'blko.shop.reviews.showing_js' | t | json }},
+  "reviewVerified": {{ 'blko.shop.reviews.verified' | t | json }},
+  "reviewAll": {{ 'blko.shop.reviews.show_all_js' | t | json }}
+}
+</script>

@@ -6,7 +6,7 @@
   @param {string} [trail_2_url]
   @param {string} current - current page title (last crumb, aria-current)
 {%- enddoc -%}
-<nav class="blko-breadcrumb-wrap" aria-label="{{ 'blko.general.breadcrumb' | t }}">
+<nav aria-label="{{ 'blko.general.breadcrumb' | t }}">
   <ol class="blko-breadcrumb">
     <li><a href="{{ routes.root_url }}">{{ 'blko.general.home' | t }}</a></li>
     {%- if trail_1_title != blank -%}<li>{% if trail_1_url != blank %}<a href="{{ trail_1_url }}">{{ trail_1_title | escape }}</a>{% else %}{{ trail_1_title | escape }}{% endif %}</li>{%- endif -%}

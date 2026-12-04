@@ -5,11 +5,12 @@
   @param {object} links - linklist.links
   @param {number} [offset] - skip this many links (default 0)
   @param {number} [limit] - show at most this many links (default 6)
+  @param {number} [title_hidden] - 2 or more: continuation column of a split menu, desktop heading visually hidden (mobile accordion button keeps the label)
 {%- enddoc -%}
 {%- assign col_offset = offset | default: 0 -%}
 {%- assign col_limit = limit | default: 6 -%}
 <div class="blko-footer__col">
-  <p class="blko-footer__title">{{ title | escape }}</p>
+  <p class="blko-footer__title{% if title_hidden > 1 %} blko-sr{% endif %}">{{ title | escape }}</p>
   <button type="button" aria-expanded="false" aria-controls="ft-{{ uid }}">{{ title | escape }}</button>
   <ul id="ft-{{ uid }}">
     {%- for link in links limit: col_limit offset: col_offset -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}

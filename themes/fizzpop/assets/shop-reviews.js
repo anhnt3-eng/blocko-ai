@@ -1,11 +1,11 @@
 /* fizzpop shop-reviews.js: Blocko reviews block. Reads /apps/blocko/reviews?product_id=ID.
    Response: { connected, average, count, summary: { histogram }, reviews: [{ author, rating, title, body, date, verified, photo_url }] }.
-   data-shop-reviews="full" fills .blko-reviews (PDP), "proof" fills the home cards. Strings come from #shop-strings (block shop-strings). */
+   data-shop-reviews="full" fills .blko-reviews (PDP), "proof" fills the home cards. Strings come from a <script data-blko-strings> inside each block root. */
 (function () {
   'use strict';
   var roots = Array.prototype.slice.call(document.querySelectorAll('[data-shop-reviews]'));
   if (!roots.length) return;
-  var str = {}; try { str = JSON.parse(document.getElementById('shop-strings').textContent); } catch (x) {}
+  var strOf = function (root) { var n = root && root.querySelector('script[data-blko-strings]'); try { return JSON.parse(n.textContent); } catch (x) { return {}; } };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var stars = function (n) { n = Math.round(n); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
   var fmt = function (d) { try { return new Date(d).toLocaleDateString(document.documentElement.lang || 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return d || ''; } };
@@ -22,6 +22,7 @@
   });
 
   function proof(root, d) {
+    var str = strOf(root);
     var list = root.querySelector('[data-rv-list]'), rows = (d.reviews || []).slice().sort(function (a, b) { return b.rating - a.rating || (a.date < b.date ? 1 : -1); }), max = parseInt(root.getAttribute('data-max'), 10) || 3;
     if (!d.count || !rows.length) return;
     root.querySelector('[data-rv-avg]').textContent = Number(d.average).toFixed(1);
@@ -43,6 +44,7 @@
   }
 
   function full(root, d) {
+    var str = strOf(root);
     var filled = root.querySelector('[data-blko-state="filled"]'), empty = root.querySelector('[data-blko-state="empty"]');
     if (!d.count) { filled.hidden = true; empty.hidden = false; return; }
     filled.hidden = false; empty.hidden = true;
