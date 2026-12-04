@@ -7,7 +7,7 @@
   assign type = type | default: 'store_location'
   assign locs = shop.metaobjects[type].values
 -%}
-<section class="blko-section blko-locator-full" aria-labelledby="loc-title" data-loc data-loc-map id="app-store-locator" data-blko-app="store-locator" {{ block.shopify_attributes }}>
+<section class="blko-section blko-locator-full" aria-labelledby="loc-title" data-loc data-loc-map id="app-store-locator" data-blko-app="store-locator" data-endpoint="{{ routes.root_url }}apps/blocko/locator" {{ block.shopify_attributes }}>
   <div class="blko-container">
     <h2 id="loc-title" class="blko-sr">{% render 'content-copy', text: heading, esc: true %}</h2>
     <div class="blko-locator">

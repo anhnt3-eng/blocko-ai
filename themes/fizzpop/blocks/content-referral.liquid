@@ -5,7 +5,7 @@
   @param {string} [login_label]
   @param {string} [join_label]
 {% enddoc %}
-<section class="blko-section blko-section--pop" aria-labelledby="share-title" id="app-referral" data-blko-app="referral" data-blko-state-root="loyalty" {{ block.shopify_attributes }}>
+<section class="blko-section blko-section--pop" aria-labelledby="share-title" id="app-referral" data-blko-app="referral" data-endpoint="{{ routes.root_url }}apps/blocko/referral" data-blko-state-root="loyalty" {{ block.shopify_attributes }}>
   <script type="application/json" data-strings>{"invited":{{ 'blko.content.referral.invited' | t | json }},"ordered":{{ 'blko.content.referral.ordered' | t | json }},"earned":{{ 'blko.content.referral.earned' | t | json }},"copied":{{ 'blko.loyalty.copied' | t | json }}}</script>
   <div class="blko-container blko-ec-narrow blko-center">
     <h2 id="share-title">{% render 'content-copy', text: heading, esc: true %}</h2>
