@@ -1,9 +1,10 @@
 {% doc %}
-  Prints the page body written in the Shopify admin (page.content) in a prose section. Renders nothing when the body is empty.
+  Prints the page body written in the Shopify admin (page.content) in a prose section. Off by default on designed templates
+  (they carry their own copy, like the HTML): renders only when the block setting "show" is on and the body is not empty.
   @param {string} [heading]
   @param {boolean} [compact] - no section padding wrapper change (reserved)
 {% enddoc %}
-{%- if page.content != blank -%}
+{%- if block.settings.show == true and page.content != blank -%}
 <section class="blko-section" {{ block.shopify_attributes }}>
   <div class="blko-container">
     <div class="blko-prose blko-ps-narrow">
@@ -18,6 +19,12 @@
 {
   "name": "t:blko_schema.content.content_page_body.name",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "default": false,
+      "label": "t:blko_schema.content.content_page_body.show.label"
+    },
     {
       "type": "text",
       "id": "heading",

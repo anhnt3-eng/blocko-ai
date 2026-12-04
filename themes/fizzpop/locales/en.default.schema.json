@@ -908,6 +908,9 @@
         "name": "Page body (admin content)",
         "heading": {
           "label": "Heading"
+        },
+        "show": {
+          "label": "Show page body"
         }
       },
       "content_policy_doc": {

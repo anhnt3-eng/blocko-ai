@@ -908,6 +908,9 @@
         "name": "Nội dung trang",
         "heading": {
           "label": "Tiêu đề"
+        },
+        "show": {
+          "label": "Hiện nội dung trang"
         }
       },
       "content_policy_doc": {
