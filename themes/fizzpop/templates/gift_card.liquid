@@ -13,7 +13,7 @@
   <div class="blko-container">
     <div class="blko-split">
       <div class="blko-split__pic blko-gc-visual">
-        {%- if gift_card.product.featured_image -%}{% render 'image', image: gift_card.product.featured_image, alt: gc_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 45vw, 100vw', priority: true %}{%- endif -%}
+        {%- if gift_card.product.featured_image -%}{% render 'image', image: gift_card.product.featured_image, alt: gc_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 45vw, 100vw', priority: true %}{%- else -%}<img src="{% render 'blko-img-url', name: 'mood-creamy.webp', width: 1200 %}" alt="" width="1200" height="1500" loading="eager">{%- endif -%}
         <div class="blko-gc-card" aria-hidden="true">
           <span class="blko-gc-card__brand">{{ shop.name | escape }}</span>
           <span class="blko-gc-card__amt">{{ gift_card.balance | money }}</span>

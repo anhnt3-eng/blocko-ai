@@ -17,6 +17,7 @@
     assign rv_has = true
   endif
   assign rv_avg_num = rv_avg | plus: 0
+  assign rv_avg_round = rv_avg_num | round
 -%}
 <section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50" data-write-url="{{ write_url }}">
   <i hidden data-blko-block="reviews"></i>
@@ -26,11 +27,11 @@
       <div class="blko-reviews" data-blko-state="filled"{% unless rv_has %} hidden{% endunless %}>
         <div class="blko-reviews__sum">
           <p class="blko-reviews__score"><strong data-rv-avg>{{ rv_avg_num | round: 1 }}</strong> {{ 'blko.shop.reviews.out_of' | t }}</p>
-          <p><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= rv_avg_num -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span></p>
+          <p><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- for i in (1..5) -%}{%- if i <= rv_avg_round -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span></p>
           <p class="blko-cta-note">{{ 'blko.shop.reviews.from_count' | t: count: rv_count }}</p>
           <a class="blko-btn blko-btn--ghost" href="{{ write_url }}" data-track="cta-pdp-write-review">{{ write_label | escape }}</a>
         </div>
-        <div class="blko-reviews__list" data-rv-list aria-live="polite"></div>
+        <div class="blko-reviews__list" data-rv-list aria-live="polite" hidden></div>
       </div>
       <div class="blko-reviews" data-blko-state="empty"{% if rv_has %} hidden{% endif %}>
         <div class="blko-reviews__sum">

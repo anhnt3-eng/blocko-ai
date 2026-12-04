@@ -154,6 +154,7 @@
 .blko-rfilter__clear{background:none;border:0;padding:0;font:inherit;font-size:var(--text-s);cursor:pointer}
 .blko-reviews__list{border-style:solid;border-width:1px}
 .blko-reviews__main{min-width:0}
+.blko-reviews:has(>.blko-reviews__list[hidden]){grid-template-columns:minmax(0,1fr)}
 /* open chat panel sits above the accessibility launcher (user 2026-12-03) */
 .blko-chat:has(.blko-chat__panel:not([hidden])){z-index:62}
 /* chat v2: purple header like the accessibility panel, only the body scrolls (user 2026-12-03) */

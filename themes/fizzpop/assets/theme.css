@@ -843,6 +843,7 @@ html.blko-a11y-stop-animations .blko-marquee__track{animation:none}
 
 /* collection SEO block v2 (user 2026-12-03 "xấu"): text + facts left, FAQ right */
 .blko-seo__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-7);align-items:start}
+.blko-seo__grid:not(:has(.blko-seo__faq)){grid-template-columns:minmax(0,1fr)}
 .blko-seo__txt{display:grid;gap:var(--space-3)}
 .blko-seo__txt .blko-eyebrow{justify-self:start}
 .blko-seo__txt h2{margin:0;font-size:var(--text-2xl)}

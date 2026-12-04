@@ -76,7 +76,7 @@
       rows.sort(function (a, b) { var t = a.date < b.date ? 1 : -1; return F.sort === 'high' ? b.rating - a.rating || t : F.sort === 'low' ? a.rating - b.rating || t : t; });
       Array.prototype.forEach.call(bars.querySelectorAll('.blko-rbar'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-n') === F.rating)); });
       info.textContent = tpl(str.reviewShowing || '%N% reviews', { N: rows.length, T: all.length });
-      clr.hidden = !F.rating; list.textContent = '';
+      clr.hidden = !F.rating; list.textContent = ''; list.hidden = false;
       rows.slice(0, showAll ? rows.length : 4).forEach(function (r) {
         var a = el('article', 'blko-review'), s = el('p', 'blko-stars', stars(r.rating));
         s.setAttribute('role', 'img'); s.setAttribute('aria-label', tpl(str.reviewStars || '%N% / 5', { N: r.rating }));

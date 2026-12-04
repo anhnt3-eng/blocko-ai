@@ -13,6 +13,8 @@
   assign narrow_class = narrow_class | default: 'blko-narrow'
 -%}
 {%- capture body %}{% if use_page and page.content != blank %}{{ page.content }}{% else %}{% render 'content-copy', text: html %}{% endif %}{% endcapture -%}
+{%- assign body_s = body | strip_html | strip -%}
+{%- if body_s != blank or body contains '<img' -%}
 {%- if kind == 'card' -%}
 <div class="blko-narrow blko-card" {{ block.shopify_attributes }}>{{ body }}</div>
 {%- elsif kind == 'lead' -%}
@@ -23,6 +25,8 @@
 <div class="blko-prose{% if narrow %} {{ narrow_class }}{% endif %}" {{ block.shopify_attributes }}>{{ body }}</div>
 {%- endif -%}
 {%- if button_label != blank -%}<div class="blko-section__foot"><a class="blko-btn" href="{% render 'content-url', to: button_to %}">{% render 'content-copy', text: button_label, esc: true %}</a></div>{%- endif -%}
+
+{%- endif -%}
 
 {% schema %}
 {
