@@ -12,11 +12,11 @@
     endcomment
     assign clm_json = shop.metafields.avada_bundle.offer.value | default: shop.metafields.avada_bundle.offer | json
     assign clm_plain = '"id":"' | append: clm_id | append: '"'
-    assign clm_esc = '\\"id\\":\\"' | append: clm_id | append: '\\"'
+    assign clm_esc = '\"id\":\"' | append: clm_id | append: '\"'
     if clm_id != blank and clm_json contains clm_plain
       assign clm_bundle = clm_json | split: clm_plain | last | split: '"name":"' | slice: 1 | first | split: '"' | first
     elsif clm_id != blank and clm_json contains clm_esc
-      assign clm_bundle = clm_json | split: clm_esc | last | split: '\\"name\\":\\"' | slice: 1 | first | split: '\\"' | first
+      assign clm_bundle = clm_json | split: clm_esc | last | split: '\"name\":\"' | slice: 1 | first | split: '\"' | first
     endif
     if clm_bundle == blank
       assign clm_label = 'blko.cart.bundle_default' | t
