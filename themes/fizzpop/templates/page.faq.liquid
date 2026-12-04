@@ -1,5 +1,5 @@
-{% assign page_css = 'extra-brand.css,faq.css' %}
-{% assign page_js = 'content-faq.js' %}
+{% assign page_css = 'extra-brand.css,faq.css,pages-brand.css' %}
+{% assign page_js = 'content-faq.js,pages-brand.js' %}
 {% capture seo_fallback %}Answers about {{ shop.name }} storage, the 6g and 9g fiber lines, shipping costs, subscriptions, payments and ingredients, plus our 45-day guarantee.{% endcapture %}
 {% assign seo_description = page_description | default: seo_fallback %}
 {% render 'content-json-ld', type: 'FAQPage', description: seo_description %}

@@ -50,7 +50,7 @@
   if (section && data) {
     var form = $('[data-shop-form]', section), qty = $('[data-shop-qty]', section), addBtn = $('[data-shop-add]', section);
     var idInput = $('[data-shop-variant-id]', section), priceEl = $('[data-blko-price]', section), wasEl = $('[data-blko-was]', section);
-    var totalEl = $('[data-blko-total]', section), savingEl = $('[data-blko-saving]', section), saveLine = $('[data-shop-save]', section);
+    var savingEl = $('[data-blko-saving]', section);
     var variant = data.variants.filter(function (v) { return v.id === data.selected; })[0] || data.variants[0];
     var planId = null, tier = null, offer = null;
 
@@ -72,18 +72,11 @@
     function paint() {
       var n = Math.max(1, parseInt(qty ? qty.value : '1', 10) || 1), calc = tierTotal(n);
       if (qty) qty.value = n;
-      var p = planId ? planFor(variant, planId) : null, shown = p ? p.price : variant.price, was = p ? (p.compare || variant.compare) : variant.compare;
-      priceEl.textContent = money(shown);
-      if (wasEl) { wasEl.textContent = money(was); wasEl.hidden = !(was > shown); }
-      if (saveLine) { saveLine.hidden = !(variant.compare > variant.price); if (!saveLine.hidden) saveLine.textContent = tpl(str.youSave, { amount: money(variant.compare - variant.price) }); }
-      if (totalEl) totalEl.textContent = money(calc.total);
-      if (savingEl) savingEl.textContent = calc.off ? tpl(str.saving, { amount: money(calc.off) }) : '';
-      $$('[data-opt-price]', section).forEach(function (el) {
-        var k = el.getAttribute('data-opt-price');
-        if (k === 'once') { el.textContent = money(variant.price); return; }
-        var sel = $('[data-plan-select="' + k + '"]', section), pl = sel ? planFor(variant, sel.value) : null;
-        el.textContent = pl ? money(pl.price) : '';
-      });
+      var p = planId ? planFor(variant, planId) : null, was = p ? p.compare : 0;
+      var ref = Math.max(variant.compare || 0, variant.price, was || 0) * n;
+      priceEl.textContent = money(calc.total);
+      if (wasEl) { wasEl.textContent = money(ref); wasEl.hidden = !(ref > calc.total); }
+      if (savingEl) { savingEl.hidden = !(ref > calc.total); savingEl.textContent = ref > calc.total ? tpl(str.youSave, { amount: money(ref - calc.total) }) : ''; }
       var sticky = $('[data-blko-sticky-price]'); if (sticky) sticky.textContent = money(calc.total);
       if (addBtn) {
         addBtn.disabled = !variant.available;
@@ -144,23 +137,13 @@
       var rows = offer.tiers.slice().sort(function (a, b) { return a.quantity - b.quantity; });
       if (!rows.length || rows[0].quantity > 1) rows.unshift({ quantity: 1, discountType: 'percentage', discountValue: 0, label: '' });
       rows.forEach(function (t, i) {
-        var lab = document.createElement('label'), inp = document.createElement('input'), span = document.createElement('span'), strong = document.createElement('strong'), small = document.createElement('small');
+        var lab = document.createElement('label'), inp = document.createElement('input'), span = document.createElement('span'), strong = document.createElement('strong');
         lab.className = 'blko-tier'; inp.type = 'radio'; inp.name = 'tier'; inp.value = t.quantity; if (i === 0) inp.checked = true;
         strong.textContent = t.label || tpl(tiersBox.getAttribute('data-tier-label'), { N: t.quantity });
-        small.setAttribute('data-tier-price', ''); span.appendChild(strong); span.appendChild(small);
+        span.appendChild(strong);
         if (t.discountValue) { var em = document.createElement('em'); em.textContent = t.discountType === 'percentage' ? tpl(tiersBox.getAttribute('data-tier-save'), { N: t.discountValue + '%' }) : tpl(tiersBox.getAttribute('data-tier-save'), { N: money(t.discountValue * 100) }); span.appendChild(em); }
         lab.appendChild(inp); lab.appendChild(span); tiersBox.appendChild(lab);
-        inp.addEventListener('change', function () { qty.value = t.quantity; syncTier(t.quantity); paint(); priceTiers(); });
-      });
-      priceTiers();
-    }
-    function priceTiers() {
-      $$('[data-tier-price]', tiersBox).forEach(function (el, i) {
-        var rows = offer.tiers.slice().sort(function (a, b) { return a.quantity - b.quantity; });
-        if (!rows.length || rows[0].quantity > 1) rows.unshift({ quantity: 1, discountType: 'percentage', discountValue: 0 });
-        var t = rows[i]; if (!t) return;
-        var base = unit() * t.quantity, off = t.discountType === 'percentage' ? Math.round(base * t.discountValue / 100) : Math.round(t.discountValue * 100);
-        el.textContent = money(Math.max(0, base - (t.discountValue ? off : 0)));
+        inp.addEventListener('change', function () { qty.value = t.quantity; syncTier(t.quantity); paint(); });
       });
     }
     var offersUrl = tiersBox && tiersBox.getAttribute('data-endpoint');
@@ -272,4 +255,19 @@
         .catch(function () {}).then(function () { btn.disabled = false; });
     });
   }
+})();
+
+/* flavor switcher (.blko-swatch): server-rendered links, this only opens and closes the menu */
+(function () {
+  var sw = document.querySelector('[data-pdp-swatch]');
+  if (!sw) return;
+  var sbtn = sw.querySelector('.blko-swatch__btn'), smenu = sw.querySelector('.blko-swatch__menu');
+  if (!sbtn || !smenu) return;
+  var sset = function (open) { sbtn.setAttribute('aria-expanded', String(open)); smenu.hidden = !open; if (open) { var c = smenu.querySelector('[aria-current]') || smenu.querySelector('a'); if (c) { smenu.scrollTop = c.parentNode.offsetTop - 8; c.focus(); } } };
+  sbtn.addEventListener('click', function () { sset(smenu.hidden); });
+  sw.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !smenu.hidden) { sset(false); sbtn.focus(); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !smenu.hidden) { e.preventDefault(); var a = [].slice.call(smenu.querySelectorAll('a')), k = a.indexOf(document.activeElement); a[Math.max(0, Math.min(a.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!sw.contains(e.target)) sset(false); });
 })();

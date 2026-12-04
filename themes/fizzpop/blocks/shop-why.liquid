@@ -25,7 +25,7 @@
       <figure class="blko-why__lineup">{% render 'image', image: lineup_image, alt: lineup_alt, width: 1600, widths: '640, 960, 1280, 1600', sizes: '(min-width: 1200px) 1200px, 100vw' %}</figure>
     {%- else -%}
       {%- assign wl_alt = lineup_alt | default: d_lineup_alt -%}
-      <figure class="blko-why__lineup">{% render 'content-img', asset: 'home-why-lineup', alt: wl_alt, w: 1600, h: 420, sizes: '(min-width: 1200px) 1200px, 100vw' %}</figure>
+      <figure class="blko-why__lineup"><img src="{% render 'blko-img-url', name: 'content-home-why-lineup.webp' %}" alt="{{ wl_alt | escape }}" width="1600" height="420" sizes="(min-width: 1200px) 1200px, 100vw" loading="lazy"></figure>
     {%- endif -%}
     <div class="blko-section__foot"><a class="blko-btn" href="{{ button_url }}" data-track="cta-why-find">{{ button_label | escape }}</a></div>
   </div>

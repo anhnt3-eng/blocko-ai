@@ -1,6 +1,9 @@
 {% doc %}
   Subscription page. view hero = intro with product image, picker = plan builder from products that have selling plans, manage = member box (links to the customer account). Needs subscription.css and content-subscription.js. The discount is read from the selling plan, nothing is hardcoded.
-  @param {string} [view] - hero, picker or manage
+  @param {string} [view] - hero, picker, steps, manage, favs, attrs or sticky
+  @param {string} [alt] - hero banner alt
+  @param {string} [steps] - steps view: title|text pairs separated by semicolons
+  @param {string} [handles] - favs view: product handles separated by commas
   @param {string} [title]
   @param {string} [lead]
   @param {string} [attrs] - hero highlights separated by commas
@@ -21,15 +24,31 @@
   assign limit = limit | default: 24
   assign attr_list = attrs | default: '' | split: ','
   assign sub_title = title | default: page.title
+  assign attr_icons = 'fiber,sugar,leaf,prebiotic,digest,vegan,gluten,paleo' | split: ','
 -%}
 {%- if view == 'hero' -%}
+<svg class="blko-sub-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-fiber" viewBox="0 0 24 24"><path d="M12 21V8M12 8c0-2.5 1.5-4 3.5-4.5M12 8c0-2.5-1.5-4-3.5-4.5M12 13c0-2 1.5-3.5 3.5-4M12 13c0-2-1.5-3.5-3.5-4M12 18c0-2 1.5-3.5 3.5-4M12 18c0-2-1.5-3.5-3.5-4"/></symbol>
+<symbol id="i-sugar" viewBox="0 0 24 24"><path d="M6 5h12v14H6zM12 9v6M9.5 12.5L12 15l2.5-2.5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8-8"/></symbol>
+<symbol id="i-prebiotic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-digest" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/></symbol>
+<symbol id="i-vegan" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 5.500 5 5.500 5 9.500 7.500 12 12 12zM12 14c0-3 2.500-5 7-5 0 3.500-2.500 5-7 5z"/></symbol>
+<symbol id="i-gluten" viewBox="0 0 24 24"><path d="M12 21V6M12 6c0-1.500 1-2.500 2.500-3M12 10c0-2 1.500-3 3.500-3.500M12 10c0-2-1.500-3-3.500-3.500M12 15c0-2 1.500-3 3.500-3.500M12 15c0-2-1.500-3-3.500-3.500M4 4l16 16"/></symbol>
+<symbol id="i-paleo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/></symbol>
+<symbol id="i-can" viewBox="0 0 24 24"><path d="M8 3h8v2l1 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7l1-2zM7 9h10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></symbol>
+</defs></svg>
 <section class="blko-sub-hero" aria-labelledby="sub-title" {{ block.shopify_attributes }}>
+<picture class="blko-sub-hero__bg"><source media="(max-width: 700px)" srcset="{% render 'blko-img-url', name: 'banner-subscription-m.webp' %}"><img src="{% render 'blko-img-url', name: 'banner-subscription-d.webp' %}" alt="{% render 'content-copy', text: alt, esc: true %}" width="2880" height="800" fetchpriority="high"></picture>
   <div class="blko-container blko-sub-hero__in">
     <div class="blko-sub-hero__copy">
       <h1 id="sub-title">{% render 'content-copy', text: sub_title, esc: true %}</h1>
       {%- if lead != blank %}<p class="blko-sub-hero__lead">{% render 'content-copy', text: lead, esc: true %}</p>{% endif -%}
       {%- if link_label != blank %}<p><a class="blko-link" href="#member-box" data-track="cta-subscription-manage">{% render 'content-copy', text: link_label, esc: true %}</a></p>{% endif -%}
-      {%- if attr_list.size > 0 -%}<ul class="blko-sub-attrs">{%- for a in attr_list -%}{%- assign a_label = a | strip -%}<li>{% render 'icon', name: 'shield', class: 'blko-sub-ico' %}<span>{% render 'content-copy', text: a_label, esc: true %}</span></li>{%- endfor -%}</ul>{%- endif -%}
+      {%- if attr_list.size > 0 -%}<ul class="blko-sub-attrs">{%- for a in attr_list -%}{%- assign a_label = a | strip -%}<li><svg class="blko-sub-ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{ attr_icons[forloop.index0] | default: 'leaf' }}"/></svg><span>{% render 'content-copy', text: a_label, esc: true %}</span></li>{%- endfor -%}</ul>{%- endif -%}
     </div>
     <div class="blko-sub-hero__product"><img data-sub-hero-img src="" alt="" width="560" height="736" hidden></div>
   </div>
@@ -41,12 +60,37 @@
     <div class="blko-sub-plan">
       <form class="blko-sub-form" data-subscription-form>
         <fieldset class="blko-sub-flavors"><legend>{{ 'blko.content.subscription.choose' | t }}</legend>
+          {%- assign n_all = 0 -%}{%- assign n_9g = 0 -%}{%- assign n_6g = 0 -%}{%- assign n_minis = 0 -%}{%- assign n_variety = 0 -%}
+          {%- for p in coll.products limit: limit -%}
+            {%- if p.selling_plan_groups.size > 0 and p.available -%}
+              {%- assign n_all = n_all | plus: 1 -%}
+              {%- for pc in p.collections -%}
+                {%- case pc.handle -%}
+                  {%- when 'shop-9g-fiber' -%}{%- assign n_9g = n_9g | plus: 1 -%}
+                  {%- when 'shop-6g-fiber' -%}{%- assign n_6g = n_6g | plus: 1 -%}
+                  {%- when 'olipop-minis' -%}{%- assign n_minis = n_minis | plus: 1 -%}
+                  {%- when 'variety-packs' -%}{%- assign n_variety = n_variety | plus: 1 -%}
+                {%- endcase -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <div class="blko-sub-filter" role="group" aria-label="{{ 'blko.content.subscription.filter' | t }}"><button type="button" class="blko-sub-filter__btn" data-sub-filter="all" aria-pressed="true">{{ 'blko.content.subscription.filter_all' | t }} <span>{{ n_all }}</span></button><button type="button" class="blko-sub-filter__btn" data-sub-filter="9g" aria-pressed="false">{{ 'blko.content.subscription.filter_9g' | t }} <span>{{ n_9g }}</span></button><button type="button" class="blko-sub-filter__btn" data-sub-filter="6g" aria-pressed="false">{{ 'blko.content.subscription.filter_6g' | t }} <span>{{ n_6g }}</span></button><button type="button" class="blko-sub-filter__btn" data-sub-filter="minis" aria-pressed="false">{{ 'blko.content.subscription.filter_minis' | t }} <span>{{ n_minis }}</span></button><button type="button" class="blko-sub-filter__btn" data-sub-filter="variety" aria-pressed="false">{{ 'blko.content.subscription.filter_variety' | t }} <span>{{ n_variety }}</span></button></div>
           <div class="blko-sub-flavor-grid">
             {%- assign sub_count = 0 -%}
             {%- for p in coll.products limit: limit -%}
               {%- if p.selling_plan_groups.size > 0 and p.available -%}
                 {%- assign sub_count = sub_count | plus: 1 -%}
-                <label class="blko-sub-flavor"><input type="radio" name="flavor" value="{{ p.handle }}"{% if sub_count == 1 %} checked{% endif %}><span class="blko-sub-flavor__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 15vw, 40vw' %}</span><span class="blko-sub-flavor__check">{% render 'icon', name: 'star' %}</span><b>{{ p.title | escape }}</b></label>
+                {%- assign p_line = '' -%}
+                {%- for pc in p.collections -%}
+                  {%- case pc.handle -%}
+                    {%- when 'shop-9g-fiber' -%}{%- assign p_line = p_line | append: ' 9g' -%}
+                    {%- when 'shop-6g-fiber' -%}{%- assign p_line = p_line | append: ' 6g' -%}
+                    {%- when 'olipop-minis' -%}{%- assign p_line = p_line | append: ' minis' -%}
+                    {%- when 'variety-packs' -%}{%- assign p_line = p_line | append: ' variety' -%}
+                  {%- endcase -%}
+                {%- endfor -%}
+                {%- assign p_blurb = p.metafields.custom.tagline.value | default: p.metafields.custom.tagline -%}
+                <label class="blko-sub-flavor" data-line="{{ p_line | strip }}"><input type="radio" name="flavor" value="{{ p.handle }}"{% if sub_count == 1 %} checked{% endif %}><span class="blko-sub-flavor__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 15vw, 40vw' %}</span><span class="blko-sub-flavor__check"><svg class="blko-sub-ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span><b>{{ p.title | escape }}</b><small>{{ 'blko.content.subscription.box_size' | t }}</small>{%- if p_blurb != blank -%}<em>{{ p_blurb | escape }}</em>{%- endif -%}</label>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -90,6 +134,21 @@
 ]
   </script>
 </section>
+{%- elsif view == 'steps' -%}
+{%- assign step_list = steps | default: '' | split: ';' -%}
+{%- assign step_icons = 'can,cal,box' | split: ',' -%}
+<section class="blko-section" aria-labelledby="works-title" {{ block.shopify_attributes }}><div class="blko-container">
+<div class="blko-section__head">{%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}<h2 id="works-title">{% render 'content-copy', text: heading, esc: true %}</h2></div>
+<ol class="blko-sub-steps">{%- for st in step_list -%}{%- assign st_parts = st | split: '|' -%}<li><svg class="blko-sub-ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{ step_icons[forloop.index0] | default: 'box' }}"/></svg><h3>{% render 'content-copy', text: st_parts[0], esc: true %}</h3><p>{% render 'content-copy', text: st_parts[1], esc: true %}</p></li>{%- endfor -%}</ol></div></section>
+{%- elsif view == 'attrs' -%}
+<section class="blko-section blko-sub-attr-row" aria-label="{{ shop.name | escape }}" {{ block.shopify_attributes }}><div class="blko-container"><ul>{%- for a in attr_list -%}{%- assign a_label = a | strip -%}<li><svg class="blko-sub-ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{ attr_icons[forloop.index0] | default: 'leaf' }}"/></svg><span>{% render 'content-copy', text: a_label, esc: true %}</span></li>{%- endfor -%}</ul></div></section>
+{%- elsif view == 'favs' -%}
+{%- assign fav_handles = handles | default: '' | split: ',' -%}
+<section class="blko-section blko-section--tint" aria-labelledby="favorite-title" {{ block.shopify_attributes }}><div class="blko-container">
+<div class="blko-section__head">{%- if eyebrow != blank %}<p class="blko-eyebrow">{% render 'content-copy', text: eyebrow, esc: true %}</p>{% endif -%}<h2 id="favorite-title">{% render 'content-copy', text: heading, esc: true %}</h2></div>
+<div class="blko-grid blko-grid--4 blko-sub-favs">{%- for fh in fav_handles -%}{%- assign fh_key = fh | strip -%}{%- assign fp = all_products[fh_key] -%}{%- if fp != blank and fp.selling_plan_groups.size > 0 and fp.available -%}{%- assign fp_blurb = fp.metafields.custom.tagline.value | default: fp.metafields.custom.tagline -%}<article class="blko-sub-fav"><div class="blko-sub-fav__media">{% render 'image', image: fp.featured_image, alt: fp.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 20vw, 50vw' %}</div><h3>{{ fp.title | escape }}</h3>{%- if fp_blurb != blank -%}<p>{{ fp_blurb | escape }}</p>{%- endif -%}<button class="blko-btn blko-btn--ghost blko-btn--block" type="button" data-sub-pick="{{ fp.handle }}" data-track="cta-subscription-favorite-{{ fp.handle }}">{{ 'blko.content.subscription.subscribe_now' | t }}</button></article>{%- endif -%}{%- endfor -%}</div></div></section>
+{%- elsif view == 'sticky' -%}
+<div class="blko-sub-sticky" data-sub-sticky hidden {{ block.shopify_attributes }}><img data-sub-sticky-img src="" alt="" width="560" height="736" hidden><span class="blko-sub-sticky__txt"><b data-sub-sticky-name></b><small data-sub-sticky-frequency></small></span><strong data-sub-sticky-price></strong><button class="blko-btn" type="button" data-sub-sticky-add data-track="cta-subscription-sticky-add" disabled>{{ 'blko.content.subscription.subscribe' | t }}</button></div>
 {%- else -%}
 <section class="blko-section blko-section--tint" id="member-box" aria-labelledby="manage-title" {{ block.shopify_attributes }}>
   <div class="blko-container">
@@ -122,6 +181,22 @@
         {
           "value": "picker",
           "label": "t:blko_schema.content.content_subscription.view.options.picker"
+        },
+        {
+          "value": "steps",
+          "label": "t:blko_schema.content.content_subscription.view.options.steps"
+        },
+        {
+          "value": "attrs",
+          "label": "t:blko_schema.content.content_subscription.view.options.attrs"
+        },
+        {
+          "value": "favs",
+          "label": "t:blko_schema.content.content_subscription.view.options.favs"
+        },
+        {
+          "value": "sticky",
+          "label": "t:blko_schema.content.content_subscription.view.options.sticky"
         },
         {
           "value": "manage",

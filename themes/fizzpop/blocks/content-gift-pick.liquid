@@ -22,7 +22,7 @@
   <legend class="blko-sr">{{ 'blko.content.gift.choose' | t }}</legend>
   <div class="blko-ps-picks__grid">
     {%- for p in coll.products limit: count -%}
-      <label class="blko-ps-pick"><input type="radio" name="pack" value="{{ p.handle }}" data-url="{{ p.url }}" data-title="{{ p.title | escape }}"{% if forloop.first %} checked{% endif %}><span class="blko-ps-pick__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 20vw, 40vw' %}</span><span class="blko-ps-pick__body"><strong>{{ p.title | escape }}</strong>{% render 'price', price: p.price, compare_at: p.compare_at_price %}</span></label>
+      <label class="blko-ps-pick"><input type="radio" name="pack" value="{{ p.handle }}" data-url="{{ p.url }}" data-title="{{ p.title | escape }}"{% if forloop.first %} checked{% endif %}><span class="blko-ps-pick__media">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 560', sizes: '(min-width: 900px) 20vw, 40vw' %}</span><span class="blko-ps-pick__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>{{ p.title | escape }}</b><small>{{ p.price | money }}</small>{%- assign gp_blurb = p.metafields.custom.tagline.value | default: p.metafields.custom.tagline -%}{%- if gp_blurb != blank -%}<em>{{ gp_blurb | escape }}</em>{%- endif -%}</label>
     {%- endfor -%}
   </div>
 </fieldset>

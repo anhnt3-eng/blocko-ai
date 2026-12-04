@@ -29,7 +29,7 @@
     var program = d.program || {}, cust = d.customer || {}, points = Number(cust.points || 0);
     var earnRow = function (r) { var li = el('li'); li.appendChild(el('span', 'blko-lw__ico')); var box = el('span'); box.appendChild(el('strong', null, r.title || r.name || '')); box.appendChild(el('small', null, r.label || (r.points ? '+' + num(r.points) + ' ' + (str.loyaltyPoints || '') : ''))); li.appendChild(box); return li; };
     fill('[data-loyalty-earn]', program.earn, earnRow);
-    fill('[data-loyalty-earn-guest]', program.earn, earnRow);
+    fill('[data-loyalty-earn-guest]', program.earn, function (r) { var li = earnRow(r), ic = li.firstChild; ic.className = 'blko-loyalty__earn-icon'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = '+'; return li; });
     var rewards = $('[data-loyalty-rewards]');
     if (rewards) {
       rewards.textContent = '';

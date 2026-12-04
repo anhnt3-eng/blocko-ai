@@ -10,6 +10,7 @@
 .blko-article__cta{margin-top:var(--space-6)}
 .blko-blog-pager{margin-top:var(--space-6);text-align:center}
 .blko-post .blko-meta span{font-weight:700;color:var(--color-text)}
+.blko-anchor-nav{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;margin-bottom:var(--space-6)}
 .blko-anchor-nav .blko-pill[aria-current="true"]{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
 /* faq */
 .blko-faq-group{margin-bottom:var(--space-7)}
@@ -26,3 +27,4 @@
 .blko-contact form .blko-btn{margin-top:var(--space-5)}
 .blko-contact .blko-alert{margin-top:var(--space-3)}
 .blko-contact .blko-stack{display:grid;gap:var(--space-4)}
+.blko-narrow{max-width:760px;margin-inline:auto}

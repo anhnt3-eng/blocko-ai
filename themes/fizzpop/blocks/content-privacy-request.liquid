@@ -1,0 +1,84 @@
+{% doc %}
+  Privacy request page body: rights list, steps and a request form (Shopify contact form, tagged privacy-request, so it arrives as an email). Needs content-forms.js.
+{% enddoc %}
+<section class="blko-section" {{ block.shopify_attributes }}>
+  <div class="blko-container">
+    <div class="blko-pr">
+      <aside class="blko-pr__side">
+        <h2>{{ 'blko.content.privacy.rights_title' | t }}</h2>
+        <ul class="blko-pr__rights">
+          <li><span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>{{ 'blko.content.privacy.see_title' | t }}</h3><p>{{ 'blko.content.privacy.see_text' | t }}</p></div></li>
+          <li><span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><div><h3>{{ 'blko.content.privacy.fix_title' | t }}</h3><p>{{ 'blko.content.privacy.fix_text' | t }}</p></div></li>
+          <li><span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><div><h3>{{ 'blko.content.privacy.delete_title' | t }}</h3><p>{{ 'blko.content.privacy.delete_text' | t }}</p></div></li>
+          <li><span class="blko-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3>{{ 'blko.content.privacy.limit_title' | t }}</h3><p>{{ 'blko.content.privacy.limit_text' | t }}</p></div></li>
+          </ul>
+        <h2>{{ 'blko.content.privacy.next_title' | t }}</h2>
+        <ol class="blko-pr__next">
+          <li><b>{{ 'blko.content.privacy.next_1_b' | t }}</b> {{ 'blko.content.privacy.next_1' | t }}</li>
+          <li><b>{{ 'blko.content.privacy.next_2_b' | t }}</b> {{ 'blko.content.privacy.next_2' | t }}</li>
+          <li><b>{{ 'blko.content.privacy.next_3_b' | t }}</b> {{ 'blko.content.privacy.next_3' | t }}</li>
+        </ol>
+        <p class="blko-pr__alt">{{ 'blko.content.privacy.alt' | t }} <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p>
+      </aside>
+      <div class="blko-pr__form">
+      <div class="blko-card">
+        <h2>{{ 'blko.content.privacy.form_title' | t }}</h2>
+        <p class="blko-cta-note">{{ 'blko.content.privacy.form_note' | t }} <a href="{% render 'content-url', to: 'privacy' %}">{{ 'blko.content.privacy.form_note_link' | t }}</a>.</p>
+        <div>
+          {%- form 'contact', class: 'blko-cform', id: 'blko-privacy-form', novalidate: 'novalidate' -%}
+            <input type="hidden" name="contact[tags]" value="privacy-request">
+            <div class="blko-field">
+              <label for="pr-first">{{ 'blko.content.privacy.first' | t }}</label>
+              <input class="blko-input" id="pr-first" name="contact[First name]" type="text" autocomplete="given-name" required>
+              <p class="blko-field__err" id="pr-first-err" hidden>{{ 'blko.content.privacy.first_err' | t }}</p>
+            </div>
+
+            <div class="blko-field">
+              <label for="pr-last">{{ 'blko.content.privacy.last' | t }}</label>
+              <input class="blko-input" id="pr-last" name="contact[Last name]" type="text" autocomplete="family-name" required>
+              <p class="blko-field__err" id="pr-last-err" hidden>{{ 'blko.content.privacy.last_err' | t }}</p>
+            </div>
+
+            <div class="blko-field">
+              <label for="pr-email">{{ 'blko.content.privacy.email' | t }}</label>
+              <input class="blko-input" id="pr-email" name="contact[email]" type="email" autocomplete="email" required>
+              <p class="blko-field__err" id="pr-email-err" hidden>{{ 'blko.content.privacy.email_err' | t }}</p>
+            </div>
+
+            <div class="blko-field">
+              <label for="pr-type">{{ 'blko.content.privacy.type' | t }}</label>
+              <select class="blko-select" id="pr-type" name="contact[Request type]" required>
+                <option value="">{{ 'blko.content.privacy.type_choose' | t }}</option>
+                <option>{{ 'blko.content.privacy.type_know' | t }}</option>
+                <option>{{ 'blko.content.privacy.type_correct' | t }}</option>
+                <option>{{ 'blko.content.privacy.type_delete' | t }}</option>
+                <option>{{ 'blko.content.privacy.type_limit' | t }}</option>
+              </select>
+              <p class="blko-field__err" id="pr-type-err" hidden>{{ 'blko.content.privacy.type_err' | t }}</p>
+            </div>
+            <div class="blko-field">
+              <label for="pr-details">{{ 'blko.content.privacy.details' | t }}</label>
+              <textarea class="blko-textarea" id="pr-details" name="contact[body]"></textarea>
+            </div>
+            <div class="blko-field blko-field--check">
+              <input id="pr-confirm" name="contact[Confirmed]" type="checkbox" value="yes" required>
+              <label for="pr-confirm">{{ 'blko.content.privacy.confirm' | t }}</label>
+            </div>
+            <button class="blko-btn" type="submit" data-track="cta-privacy-submit">{{ 'blko.content.privacy.send' | t }}</button>
+          {%- endform -%}
+          <p class="blko-alert blko-alert--ok" role="status" data-blko-ok hidden>{{ 'blko.content.privacy.ok' | t }}</p>
+<p class="blko-alert blko-alert--err" role="alert" data-blko-err hidden>{{ 'blko.content.form.failed' | t }}</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:blko_schema.content.content_privacy_request.name",
+  "settings": []
+}
+{% endschema %}

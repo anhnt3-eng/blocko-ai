@@ -1,5 +1,5 @@
 {% doc %}
-  Email and SMS sign up. Email posts the Shopify customer form (tagged newsletter). SMS sign up is not offered (Blocko has no signup route).
+  Email and SMS sign up. Email posts the Shopify customer form (tagged newsletter). SMS posts JSON to /apps/blocko/signup (content-forms.js).
   @param {string} [button_label]
   @param {string} [note]
 {% enddoc %}
@@ -9,12 +9,22 @@
     <div>
       {%- form 'customer', class: 'blko-cform blko-ec-form', id: 'blko-signup-form', novalidate: 'novalidate' -%}
         <input type="hidden" name="contact[tags]" value="newsletter,signup-page">
+        <fieldset class="blko-ps-picks">
+          <legend class="blko-eyebrow">{% assign su_legend = legend | default: 'How should we reach you?' %}{% render 'content-copy', text: su_legend, esc: true %}</legend>
+          <ul class="blko-ec-chips">
+            <li><label><input type="radio" name="channel" value="email" checked><span>{{ 'blko.content.signup.email' | t }}</span></label></li>
+            <li><label><input type="radio" name="channel" value="sms"><span>{{ 'blko.content.signup.sms' | t }}</span></label></li>
+          </ul>
+        </fieldset>
         <div class="blko-field" data-email-only><label for="su-email">{{ 'blko.content.form.email' | t }}</label><input class="blko-input" id="su-email" name="contact[email]" type="email" autocomplete="email" required><span class="blko-field__err" hidden>{{ 'blko.content.form.email_err' | t }}</span></div>
+        <div class="blko-field" data-sms-only hidden><label for="su-phone">{{ 'blko.content.signup.phone' | t }}</label><input class="blko-input" id="su-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="blko-field__err" hidden>{{ 'blko.content.signup.phone_err' | t }}</span></div>
+        {%- if sms_note != blank %}<p class="blko-ec-note" data-sms-only hidden>{% render 'content-copy', text: sms_note, esc: true %}</p>{% endif %}
         <button class="blko-btn" type="submit" data-track="cta-signup-submit">{% render 'content-copy', text: button_label, esc: true %}</button>
         {%- if note != blank %}<p class="blko-cta-note">{% render 'content-copy', text: note, esc: true %}</p>{% endif -%}
       {%- endform -%}
       <p class="blko-alert blko-alert--ok" data-blko-ok hidden role="status">{{ 'blko.content.signup.ok' | t }}</p>
       <p class="blko-alert blko-alert--err" data-blko-err hidden role="alert">{{ 'blko.content.form.failed' | t }}</p>
+      <script type="application/json" data-sms-endpoint>{{ routes.root_url | append: 'apps/blocko/signup' | json }}</script>
     </div>
   </div>
 </section>

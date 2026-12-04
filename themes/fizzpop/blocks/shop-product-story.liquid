@@ -80,7 +80,7 @@
             </div>
             {%- assign first_panel = true -%}
             {%- if ingredients != blank -%}
-              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-ing" aria-labelledby="pdpi-tab-ing"{% unless first_panel %} hidden{% endunless %}><p>{{ ingredients | escape | newline_to_br }}</p></div>
+              <div class="blko-tabs__panel blko-pdpi__panel" role="tabpanel" id="pdpi-panel-ing" aria-labelledby="pdpi-tab-ing"{% unless first_panel %} hidden{% endunless %}><p>{{ ingredients | escape | newline_to_br }}</p><ul class="blko-pdpi__tags"><li>{{ 'blko.shop.story.tag_vegan' | t }}</li><li>{{ 'blko.shop.story.tag_non_gmo' | t }}</li><li>{{ 'blko.shop.story.tag_gluten_free' | t }}</li>{%- if caf == 0 -%}<li>{{ 'blko.shop.story.tag_caffeine_free' | t }}</li>{%- elsif caf != blank -%}<li>{{ 'blko.shop.story.caffeine_mg' | t: n: caf }} {{ 'blko.shop.story.caffeine_sub' | t }}</li>{%- endif -%}</ul></div>
               {%- assign first_panel = false -%}
             {%- endif -%}
             {%- if has_nut -%}

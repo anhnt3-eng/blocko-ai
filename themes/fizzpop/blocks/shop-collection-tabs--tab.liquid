@@ -1,5 +1,5 @@
 {% doc %}
-  One tab of Home collection tabs: a button (moved into the tab bar by the parent) and a product panel from a collection.
+  One tab of Home collection tabs: a button (the parent splits it into the tab bar) and a product panel from a collection.
   @param {number} [item_index]
 {% enddoc %}
 {%- liquid
@@ -15,7 +15,7 @@
   endif
   assign tab_dom = block.id | default: tab_h
 -%}
-<button type="button" role="tab" id="ht-{{ tab_dom }}" aria-controls="hp-{{ tab_dom }}" aria-selected="{{ tab_on }}"{% unless tab_on %} tabindex="-1"{% endunless %} data-home-tab data-shop-tab-btn {{ block.shopify_attributes }}>{{ tab_label | escape }}</button>
+<!--blko-tb--><button type="button" role="tab" id="ht-{{ tab_dom }}" aria-controls="hp-{{ tab_dom }}" aria-selected="{{ tab_on }}"{% unless tab_on %} tabindex="-1"{% endunless %} data-home-tab data-shop-tab-btn {{ block.shopify_attributes }}>{{ tab_label | escape }}</button><!--blko-tp-->
 <div class="blko-home-tabs__panel" role="tabpanel" id="hp-{{ tab_dom }}" aria-labelledby="ht-{{ tab_dom }}"{% unless tab_on %} hidden{% endunless %}>
   {%- if tab_coll.products_count > 0 -%}
     <div class="blko-grid blko-grid--4">

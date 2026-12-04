@@ -57,6 +57,34 @@
           "label": "Liên kết nút khuyến mãi"
         }
       },
+      "shop_collection_seo": {
+        "name": "SEO và FAQ bộ sưu tập",
+        "eyebrow": {
+          "label": "Dòng nhỏ phía trên"
+        },
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "text_1": {
+          "label": "Đoạn 1"
+        },
+        "text_2": {
+          "label": "Đoạn 2"
+        },
+        "facts": {
+          "label": "Số liệu",
+          "info": "Mỗi dòng một mục: giá trị|nhãn"
+        },
+        "faq_heading": {
+          "label": "Tiêu đề FAQ"
+        },
+        "metaobject_type": {
+          "label": "Loại metaobject"
+        },
+        "max": {
+          "label": "Số câu hỏi hiển thị"
+        }
+      },
       "shop_collection_tabs__tab": {
         "name": "Tab bộ sưu tập",
         "tab_label": {
@@ -1001,6 +1029,24 @@
           "label": "Liên kết nút (mã trang hoặc URL)"
         }
       },
+      "content_gift_buy": {
+        "name": "Mua thẻ quà tặng",
+        "heading": {
+          "label": "Tiêu đề"
+        },
+        "lead": {
+          "label": "Giới thiệu"
+        },
+        "button_label": {
+          "label": "Nhãn nút"
+        },
+        "note": {
+          "label": "Chữ nhỏ dưới nút"
+        }
+      },
+      "content_privacy_request": {
+        "name": "Yêu cầu quyền riêng tư"
+      },
       "content_signup": {
         "name": "Đăng ký",
         "legend": {
@@ -1108,6 +1154,10 @@
           "options": {
             "hero": "Hero",
             "picker": "Chọn gói đăng ký",
+            "steps": "Cách hoạt động",
+            "attrs": "Hàng thuộc tính",
+            "favs": "Vị yêu thích",
+            "sticky": "Thanh cố định",
             "manage": "Khối quản lý"
           }
         },

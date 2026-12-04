@@ -15,14 +15,14 @@
 .blko-tier,.blko-popt{position:relative;display:block}
 .blko-tier input,.blko-popt input{position:absolute;opacity:0;width:1px;height:1px}
 .blko-tier span,.blko-popt span{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--tap);padding:var(--space-2) var(--space-4);border:2px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface);cursor:pointer}
-.blko-tier em{font-style:normal;font-weight:700;color:var(--color-success);background:var(--color-success-soft);border-radius:var(--radius-pill);padding:0 var(--space-3)}
-.blko-tier small{color:var(--color-text-soft);font-size:var(--text-s)}
+.blko-tier span{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.blko-tier em{grid-column:2;justify-self:end;font-style:normal;font-weight:700;color:var(--color-success);background:var(--color-success-soft);border-radius:var(--radius-pill);padding:0 var(--space-3)}
 .blko-tier input:checked+span,.blko-popt input:checked+span{border-color:var(--color-primary);background:var(--color-surface-alt);box-shadow:0 0 0 3px var(--color-highlight)}
 .blko-tier input:focus-visible+span,.blko-popt input:focus-visible+span{outline:3px solid var(--color-focus);outline-offset:2px}
 .blko-popt__freq{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
 .blko-popt__freq[hidden]{display:none}
 .blko-popt__freq .blko-select{width:auto;min-width:140px}
-.blko-buytotal{margin:0;font-size:var(--text-m)}
+.blko-buy__save{margin:0;font-weight:700;font-size:var(--text-s);color:var(--color-success)}
 .blko-points{margin:0;font-size:var(--text-s);background:var(--flavor-grape);border-radius:var(--radius-m);padding:var(--space-3) var(--space-4)}
 .blko-stars{color:var(--color-accent);letter-spacing:.1em}
 .blko-rating-line{margin:0;font-size:var(--text-s)}
@@ -63,7 +63,10 @@
 
 .blko-points .blko-link{color:var(--color-text)}
 
-[data-blko-state][hidden]{display:none}
+/* mock data note (design review only, hidden in Liquid) */
+.blko-mock-note{display:inline-flex;width:fit-content;align-items:center;margin:var(--space-2) 0 0;padding:0 var(--space-2);border:1px dashed var(--color-text-soft);border-radius:var(--radius-pill);font:700 var(--text-xs)/1.6 var(--font-body);color:var(--color-text-soft);background:var(--color-surface)}
+.blko-section--pop .blko-mock-note{margin-inline:auto}
+[data-blko-state][hidden],[data-blko-mock][hidden]{display:none}
 .blko-progress{height:10px;border-radius:var(--radius-pill);background:var(--color-line);overflow:hidden}
 .blko-progress span{display:block;height:100%;background:var(--color-primary);border-radius:inherit}
 .blko-linkbtn{background:none;border:0;padding:0;min-height:var(--tap);cursor:pointer;color:var(--color-primary-hover);text-decoration:underline}
@@ -133,6 +136,7 @@
 .blko-sub__next{font-weight:700;margin:var(--space-1) 0 var(--space-3)}
 @media (max-width:900px){.blko-me{grid-template-columns:1fr}}
 
+/* user 2026-12-03: no visible "Sample data" tags on pages; mock stays marked by data-blko-mock, legend lives on preview.html */
 .blko-mock-note{display:none!important}
 
 /* reviews filters (Judge.me style): star bars + flavor/sort toolbar */
@@ -194,6 +198,3 @@
 .blko-chat__send{flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);cursor:pointer}
 .blko-chat__send:hover{background:var(--color-primary-hover)}
 .blko-chat__handoff{margin:0;font-size:var(--text-xs);color:var(--color-text-soft);text-align:center}
-
-.blko-launcher__btn .blko-launcher__ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.blko-lw__ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

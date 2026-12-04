@@ -89,3 +89,73 @@ Colors map to the base tokens in tokens.css (`--color-grape` = color_primary, `-
 
 ## Verification
 `shopify theme check --path themes/fizzpop`: 0 errors, 17 warnings (OrphanedSnippet until templates exist, UndefinedObject for template-scope vars `page_css/page_js/seo_*`, RemoteAsset for Google Fonts).
+
+## JS mapping
+HTML JS that is not copied: the behavior is covered by split theme-only files (real Shopify data instead of mock data). `parity_check.py` checks 2a and 3 read this table. Hooks = attribute substrings (comma separated) looked up in the HTML page: the HTML file only matters on pages that contain a hook, and there the template must load one of the theme files.
+
+| HTML file | Theme file(s) | Hooks |
+|---|---|---|
+| bundle-pdp.js | shop-bundle.js | data-bp-, data-mm |
+| extra-commerce.js | content-bundle.js, content-subscription.js, content-pages.js, content-forms.js | data-bb-card, data-sub-pick, data-track-form, data-copy, data-signup |
+| extra-system.js | shop-collection.js, shop-cart.js, shop-pdp.js, content-giftcard.js | data-blko-collection, data-blko-search-grid, data-blko-cartpage, data-blko-gift, data-blko-buy |
+| pages-shop.js | content-pages.js, shop-collection.js | data-gift-pick, data-ps-search |
+| pdp.js | shop-pdp.js | data-blko-buy, data-pdp |
+| addresses.js | acct-addresses.js | |
+| subs-manage.js | acct-subs-manage.js | |
+
+Which theme file covers what: bundle builder = content-bundle.js; subscription picker = content-subscription.js; track order, copy link, gift pack picker = content-pages.js; signup email/SMS tabs = content-forms.js; collection and search filters, sort, density = shop-collection.js (server side filtering); cart page = shop-cart.js; product options, sticky bar = shop-pdp.js; fixed bundle and mix and match = shop-bundle.js; gift card amount = content-giftcard.js.
+
+## JS diverged (allowed by M2)
+Data-layer JS: the HTML copy runs on mock data, the theme copy reads Shopify or `/apps/blocko/*`. Never copy the HTML file over these.
+
+| File | Reason |
+|---|---|
+| blocko-apps.js | Chat FAQ list comes from /apps/blocko/faq and strings from #blko-config, not from demo markup. |
+| faq.js | Comment only plus none of the demo ?state= logic. |
+| loyalty.js | Points, tier, rewards, earn ways and tiers from /apps/blocko/loyalty. Sign in and join are Shopify customer account links. |
+| search.js | Shopify predictive search (/search/suggest.json) instead of a static catalog. |
+| subscription.js | body[data-blko-signed-in] replaces the ?state= switch (page itself runs on content-subscription.js). |
+| theme.js | Cart is the Shopify AJAX API with a server rendered drawer (/cart?view=drawer) and /recommendations upsell, not a localStorage demo cart. |
+| wishlist.js | Handles synced with /apps/blocko/wishlist and real cards from /products/<handle>.js, not a mock catalog. |
+
+## Unused HTML images
+In the HTML pages but not theme assets: the theme reads them from store data (collection, article and product images, `og:image` from settings). Not shipped, not in files-manifest.json.
+
+- img/armful-2.webp: og:image of list-collections.
+- img/armful-3.webp: article image (blog, coming-soon card) from the store article.
+- img/armful-5.webp: home blog card, article image from the store article.
+- img/blog-minis.webp: article image from the store article.
+- img/group-2.webp: article image from the store article.
+- img/group-4.webp: article image from the store article.
+- img/hero-cans-armful.webp: og:image, theme uses settings.og_image.
+- img/mood-tropical.webp: og:image / collection image from the store.
+- img/pdp-raspberry-sherbet-intro.webp: product story picture = product image 2 from the store.
+- img/pdp-strawberry-vanilla-intro.webp: product story picture = product image 2 from the store.
+- img/tile-6g.webp: collection tile picture = collection image from the store.
+- img/tile-9g.webp: collection tile picture = collection image from the store.
+
+## Classes not in Liquid
+HTML classes with no markup in the theme Liquid (and none built by theme JS). Read by `parity_check.py` check 1. Classes a theme JS builds are found by the script itself (blko-tier, blko-fbt__item, blko-rw-earn__pts, blko-sub-freqcard, ...).
+
+- blko-callout: merchant article body. The class is written by the author inside the article HTML, the theme only styles it.
+- blko-mock-note: mock-only "Sample data" note (data-blko-mock-note), never shipped.
+- blko-opts--pack: mock-only pack option row of the product demo.
+- blko-loyalty__consent: demo join form inside the rewards widget. Join and sign in are Shopify customer accounts (links), see gap 4.
+- blko-loyalty__divider: demo sign in view of the rewards widget, replaced by customer account links (gap 4).
+- blko-loyalty__text-button: demo sign out / forgot password buttons of the rewards widget, handled by Shopify customer accounts (gap 4).
+- blko-loyalty__detail-list: demo "More ways to earn" view; the member Earn tab lists the same data from /apps/blocko/loyalty.
+- blko-soldout: sold-out product top (product-sold-out.html). Sold out is a state of the buy box (blocks/shop-product-main.liquid, class blko-soldout__note), owned by the buy box work. OPEN.
+- blko-soldout__info: same as blko-soldout (buy box). OPEN.
+- blko-soldout__main: same as blko-soldout (buy box). OPEN.
+- blko-soldout__pic: same as blko-soldout (buy box). OPEN.
+- blko-soldout__price: same as blko-soldout (buy box). OPEN.
+- blko-sub-tag: "Popular" badge on the 4 week option. Selling plans carry no popularity flag, so the theme does not guess one.
+- blko-switch: "Subscribe and save" toggle of the bundle builder. The builder adds one custom box line and has no selling plan to attach, so the toggle is not shipped. OPEN (needs a product decision).
+- blko-switch__track: part of blko-switch.
+
+## Added in the static gate pass (2026-12-04)
+- `templates/product.gift-card.liquid` + `blocks/content-gift-buy.liquid`: the gift card purchase page (gift-card.html). Needs in the store: a gift card product with 4 variants ($25, $50, $75, $100) and template suffix `gift-card`. Not in store-data.json yet (OPEN, D1). `templates/gift_card.liquid` stays the page a recipient sees.
+- `templates/page.privacy-request.liquid` + `blocks/content-privacy-request.liquid`: the privacy request form (Shopify contact form tagged privacy-request). Needs a page with handle `privacy-request` (listed in store-data.json pages_missing_for_theme).
+- `assets/bundle-pdp.css` replaces `shop-bundle.css` (the `--blko-pbg` edit was moved into the HTML `bundle-pdp.css` first, files are cmp-identical). Holds `blko-bp__save`, loaded by product.bundle and product.mix-match.
+- `assets/addresses.js`, `assets/subs-manage.js` are identical copies of the HTML files that no template loads (the theme uses `acct-addresses.js`, `acct-subs-manage.js`). Dead, not deleted.
+- Mega menu promo tile: image falls back to `group-stack.webp` (Shopify Files via files-manifest.json), title and CTA fall back to locale keys (Canvas ignores schema defaults).

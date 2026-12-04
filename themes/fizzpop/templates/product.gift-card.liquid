@@ -1,0 +1,29 @@
+{% assign page_css = 'info.css,extra-system.css,pages-shop.css' %}
+{% assign page_js = 'info.js,content-giftcard.js' %}
+{% capture seo_fallback %}Send a {{ shop.name }} gift card by email in minutes. Pick an amount, add a note, and let them choose the flavors. It never expires.{% endcapture %}
+{% assign seo_description = product.description | strip_html | truncate: 160 | default: seo_fallback %}
+{% render 'json-ld-product', product: product %}
+
+{% block 'content-hero', style: 'compact', title: 'Give the gift of fizz.', lead: 'Let someone else pick the flavors. Choose an amount, add a note and we handle the rest.', crumb_title: 'Gift card' %}{% endblock %}
+
+{% block 'content-gift-buy' %}{% endblock %}
+
+{% block 'content-steps', uid: 'gc-how', tone: 'tint', eyebrow: 'How it works', heading: 'Three steps to a happy fridge' %}
+  {% block 'content-steps--step', item_index: 1, svg: "<rect x='3' y='8' width='18' height='13' rx='1'/><path d='M12 8v13M3 12h18M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z'/>", title: 'Pick an amount', text: 'From $25 to $100. Add a note so they know who to thank.' %}{% endblock %}
+  {% block 'content-steps--step', item_index: 2, svg: "<path d='M22 2L11 13M22 2l-7 20-4-9-9-4z'/>", title: 'We email it', text: 'The card lands in their inbox within minutes, with your note on top.' %}{% endblock %}
+  {% block 'content-steps--step', item_index: 3, svg: "<path d='M7 4h10l1 3v12l-1 2H7l-1-2V7z'/><path d='M6 9h12M6 17h12'/>", title: 'They pick the fizz', text: 'Any flavor, any pack, even a subscription. Their call.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-tiles', uid: 'gc-know', heading: 'Good to know', cols: 4 %}
+  {% block 'content-tiles--tile', svg: "<path d='M6 9a3 3 0 1 0 0 6c3 0 9-6 12-6a3 3 0 1 1 0 6c-3 0-9-6-12-6z'/>", title: 'Never expires', text: 'Use it next week or next year. The balance stays put.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<path d='M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1'/><path d='M18 3v4h-4M6 21v-4h4'/>", title: 'Works on subscriptions', text: 'Spend it on a box every month until it runs out.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/>", title: 'Send it later', text: 'Pick a delivery date at checkout for birthdays and holidays.' %}{% endblock %}
+  {% block 'content-tiles--tile', svg: "<rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 7l9 6 9-6'/>", title: 'Digital only', text: 'No plastic, no shipping wait. Just an email with a code.' %}{% endblock %}
+{% endblock %}
+
+{% block 'content-accordion', uid: 'gq', tone: 'tint', heading: 'Gift card questions', text: 'Still not sure? Our team replies within one business day.', side: true, button_label: 'Contact us', button_to: 'contact' %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 1, question: 'How do they use the gift card?', answer: '<p>They enter the code at checkout. If the order costs more than the card, they pay the rest with any card.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 2, question: 'Can I check the balance?', answer: '<p>Yes. Enter the code at checkout and the remaining balance shows before you pay.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 3, question: 'What if they did not get the email?', answer: '<p>Ask them to check spam first. Still missing? Send us the order number and we will resend it.</p>' %}{% endblock %}
+  {% block 'content-accordion--item', uid: 'gq', item_index: 4, question: 'Can I get a refund on a gift card?', answer: '<p>Gift cards cannot be refunded or swapped for cash, but they never expire.</p>' %}{% endblock %}
+{% endblock %}

@@ -13,6 +13,7 @@
   @param {number} [w]
   @param {number} [h]
   @param {boolean} [wide] - wide picture
+  @param {boolean} [story] - larger story typography (blko-story)
   @param {boolean} [eager]
   @param {string} [button_label]
   @param {string} [button_to]
@@ -20,7 +21,7 @@
   @param {string} [button2_to]
 {% enddoc %}
 {%- assign uid = uid | default: 'split' -%}
-<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
+<section class="blko-section{% if tone != blank %} blko-section--{{ tone }}{% endif %}{% if story %} blko-story{% endif %}" aria-labelledby="{{ uid }}-h" {{ block.shopify_attributes }}>
   <div class="blko-container">
     <div class="blko-split">
       <div class="blko-split__pic{% if wide %} blko-split__pic--wide{% endif %}">{% render 'content-img', image: image, asset: asset, alt: alt, w: w, h: h, eager: eager %}</div>

@@ -1,4 +1,4 @@
-/* Subscription page: product + delivery plan picker built from real selling plans.
+/* Subscription page: product + delivery plan picker built from real selling plans, line filter, favorites and sticky bar.
    Data: <script type="application/json" data-sub-data> printed by the block (handle, title, image, variant id, price, plans with computed price, in cents).
    Adds the variant with its selling_plan through BlkoCart. The discount comes from the selling plan, nothing is hardcoded. */
 (function () {
@@ -29,7 +29,7 @@
   function update() {
     if (!current) return;
     var pl = current.plans.filter(function (x) { return String(x.id) === String(planId); })[0] || current.plans[0];
-    setImg($('[data-sub-hero-img]'), current); setImg($('[data-sub-summary-img]', root), current);
+    setImg($('[data-sub-hero-img]'), current); setImg($('[data-sub-summary-img]', root), current); setImg($('[data-sub-sticky-img]'), current);
     $('[data-sub-summary-name]', root).textContent = current.title;
     $('[data-sub-summary-frequency]', root).textContent = pl ? pl.name : '';
     $('[data-sub-price]', root).textContent = pl ? money(pl.price) : money(current.price);
@@ -39,6 +39,12 @@
       save.textContent = Math.round((1 - pl.price / current.price) * 100) + '%'; save.hidden = false;
     } else { cmp.hidden = true; save.hidden = true; }
     addBtn.disabled = !pl;
+    var sn = $('[data-sub-sticky-name]'); if (sn) {
+      sn.textContent = current.title;
+      $('[data-sub-sticky-frequency]').textContent = pl ? pl.name : '';
+      $('[data-sub-sticky-price]').textContent = pl ? money(pl.price) : money(current.price);
+      $('[data-sub-sticky-add]').disabled = !pl;
+    }
   }
   function pick(handle) {
     current = data.filter(function (p) { return p.handle === handle; })[0] || data[0];
@@ -47,9 +53,40 @@
   }
   if (form) form.addEventListener('change', function (e) { if (e.target.name === 'flavor') pick(e.target.value); });
   plansBox.addEventListener('change', function (e) { if (e.target.name === 'frequency') { planId = e.target.value; update(); } });
-  addBtn.addEventListener('click', function () {
+  var add = function () {
     if (!current || !planId || !window.BlkoCart) return;
     window.BlkoCart.add([{ id: current.variant, quantity: 1, selling_plan: planId }]);
+  };
+  addBtn.addEventListener('click', add);
+  var stickyAdd = $('[data-sub-sticky-add]'); if (stickyAdd) stickyAdd.addEventListener('click', add);
+
+  /* quick filter tabs: show only the flavors of one line (9g, 6g, MINIs, variety packs) */
+  $$('[data-sub-filter]', root).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-sub-filter');
+      $$('[data-sub-filter]', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $$('.blko-sub-flavor', form).forEach(function (l) {
+        l.hidden = k !== 'all' && (' ' + l.getAttribute('data-line') + ' ').indexOf(' ' + k + ' ') < 0;
+      });
+    });
+  });
+
+  /* sticky add bar: visible once the picker is scrolled past */
+  var bar = $('[data-sub-sticky]');
+  if (bar) {
+    var sticky = function () { bar.hidden = !(root.getBoundingClientRect().bottom < 0); };
+    window.addEventListener('scroll', sticky, { passive: true }); window.addEventListener('resize', sticky); sticky();
+  }
+
+  /* favorites: preselect the flavor and scroll to the picker */
+  $$('[data-sub-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = $('input[name=flavor][value="' + b.getAttribute('data-sub-pick') + '"]', form);
+      if (!r) return;
+      r.checked = true; pick(r.value);
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      r.focus({ preventScroll: true });
+    });
   });
   var first = $('input[name=flavor]:checked', root) || $('input[name=flavor]', root);
   if (first) { first.checked = true; pick(first.value); }

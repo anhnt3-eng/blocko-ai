@@ -1,5 +1,5 @@
 {%- comment -%} Product page. Sold-out state, single/multi variant, selling plans, quantity breaks and FBT are all handled inside shop-product-main / shop-product-fbt, so product.sold-out.liquid is not needed. {%- endcomment -%}
-{% assign page_css = 'extra-system.css,pdp.css,extra-commerce.css' %}
+{% if product.available %}{% assign page_css = 'extra-system.css,pdp.css,extra-commerce.css' %}{% else %}{% assign page_css = 'extra-system.css,pdp.css,extra-commerce.css,extra-account.css' %}{% endif %}
 {% assign page_js = 'shop-pdp.js,shop-reviews.js,shop-apps.js' %}
 {% block 'shop-strings' %}
 {% endblock %}

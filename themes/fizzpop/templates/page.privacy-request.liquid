@@ -1,0 +1,11 @@
+{% assign page_css = 'info.css,extra-account.css,pages-shop.css' %}
+{% assign page_js = 'content-forms.js' %}
+{% capture seo_fallback %}Ask {{ shop.name }} to show, fix, delete or limit sharing of your personal info. California residents, we answer within 45 days.{% endcapture %}
+{% assign seo_description = page_description | default: seo_fallback %}
+{% render 'content-json-ld', type: 'WebPage', description: seo_description %}
+
+{% block 'content-hero', style: 'compact', title: 'Privacy request', lead: 'California residents: ask to see, fix or delete your personal info.' %}{% endblock %}
+
+{% block 'content-privacy-request' %}{% endblock %}
+
+{% block 'content-page-body' %}{% endblock %}

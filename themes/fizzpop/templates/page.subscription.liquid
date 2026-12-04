@@ -4,7 +4,7 @@
 {% assign seo_description = page_description | default: seo_fallback %}
 {% render 'content-json-ld', type: 'WebPage', description: seo_description %}
 
-{% block 'content-subscription', view: 'hero', title: 'Soda on tap', lead: 'Your favorite fizz, right when your fridge needs it. Save [percent] on every box.', link_label: 'Already a subscriber? Manage it', attrs: 'High fiber,Less sugar,Non-GMO' %}{% endblock %}
+{% block 'content-subscription', view: 'hero', alt: 'A tall [shop] soda glass with citrus and kiwi on a lavender table', title: 'Soda on tap', lead: 'Your favorite fizz, right when your fridge needs it. Save [percent] on every box.', link_label: 'Already a subscriber? Manage it', attrs: 'High fiber,Less sugar,Non-GMO' %}{% endblock %}
 
 {% block 'content-subscription', view: 'picker', eyebrow: 'Your plan', heading: 'Pick your fridge favorite', text: 'Every box is 12 cans. Switch it up before any delivery.' %}{% endblock %}
 
@@ -15,11 +15,7 @@
   {% block 'content-benefits--item', asset: 'sub-flex', alt: 'A bright citrus drink next to a [shop] can', w: 800, h: 1000, title: 'No strings attached', text: 'Swap, skip or cancel whenever your plans change.' %}{% endblock %}
 {% endblock %}
 
-{% block 'content-cards', cols: '3', uid: 'works-title', eyebrow: 'Easy does it', heading: 'How your refill works' %}
-  {% block 'content-cards--card', title: '1. Pick a flavor', text: 'Choose one favorite or start with a variety pack.' %}{% endblock %}
-  {% block 'content-cards--card', title: '2. Set your pace', text: 'Every 2, 4 or 6 weeks, whatever fits your fridge.' %}{% endblock %}
-  {% block 'content-cards--card', title: '3. Make room', text: 'We send your fizz with [percent] already off.' %}{% endblock %}
-{% endblock %}
+{% block 'content-subscription', view: 'steps', eyebrow: 'Easy does it', heading: 'How your refill works', steps: '1. Pick a flavor|Choose one favorite or start with a variety pack.;2. Set your pace|Every 2, 4 or 6 weeks, whatever fits your fridge.;3. Make room|We send your fizz with [percent] already off.' %}{% endblock %}
 
 {% block 'content-subscription', view: 'manage', eyebrow: 'Your subscription', heading: 'Manage your next box', manage_text: 'Sign in to skip, swap or edit your next box.' %}{% endblock %}
 
@@ -33,5 +29,11 @@
 {% endblock %}
 
 {% block 'content-products', uid: 'favorite-title', tone: 'tint', heading: 'Not sure? Start with a favorite', cols: 4, count: 4 %}{% endblock %}
+
+{% block 'content-subscription', view: 'attrs', attrs: 'High fiber,Less sugar,Non-GMO,Prebiotics,Digestive support,Vegan,Gluten free,Paleo' %}{% endblock %}
+
+{% block 'content-subscription', view: 'favs', eyebrow: 'First box jitters?', heading: 'Not sure? Start with a favorite', handles: 'strawberry-vanilla,classic-grape,cherry-cola,cream-soda' %}{% endblock %}
+
+{% block 'content-subscription', view: 'sticky' %}{% endblock %}
 
 {% block 'content-page-body' %}{% endblock %}

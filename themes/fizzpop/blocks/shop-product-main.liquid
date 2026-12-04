@@ -82,6 +82,20 @@
         {%- endif -%}
         {%- if tagline != blank -%}<p>{{ tagline | escape }}</p>{%- endif -%}
 
+        {%- if bc_coll.products_count > 1 -%}
+          {%- assign sw_label = 'blko.shop.pdp.switch_flavor' | t -%}
+          <div class="blko-swatch" data-pdp-swatch>
+            <p class="blko-swatch__label" id="pdp-switch-l"><strong>{{ sw_label }}:</strong> {{ pd.title | escape }}</p>
+            <button type="button" class="blko-swatch__btn" aria-expanded="false" aria-controls="pdp-switch" aria-labelledby="pdp-switch-l"><span class="blko-swatch__thumb" data-flavor="{{ flavor }}">{%- if pd.featured_image != blank -%}<img src="{{ pd.featured_image | image_url: width: 56 }}" alt="" width="28" height="36">{%- endif -%}</span><span>{{ pd.title | escape }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="blko-swatch__menu" id="pdp-switch" hidden>
+              {%- for sp in bc_coll.products limit: 50 -%}
+                {%- capture sp_flavor %}{% render 'flavor-token', product: sp %}{% endcapture -%}
+                <li><a href="{{ sp.url }}"{% if sp.id == pd.id %} aria-current="page"{% endif %}><span class="blko-swatch__thumb" data-flavor="{{ sp_flavor | strip }}">{%- if sp.featured_image != blank -%}<img src="{{ sp.featured_image | image_url: width: 56 }}" alt="" width="28" height="36" loading="lazy">{%- endif -%}</span><span>{{ sp.title | escape }}</span></a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
         {%- if line_list.size > 0 and mode != 'bundle' -%}
           <fieldset class="blko-opts" data-shop-lines>
             <legend>{{ 'blko.shop.pdp.pick_line' | t }}</legend>
@@ -94,22 +108,21 @@
           </fieldset>
         {%- endif -%}
 
-        <form action="{{ routes.cart_add_url }}" method="post" id="shop-pdp-form" data-shop-form novalidate>
-          <input type="hidden" name="id" value="{{ cur.id }}" data-shop-variant-id>
+          <input type="hidden" form="shop-pdp-form" name="id" value="{{ cur.id }}" data-shop-variant-id>
           {%- unless pd.has_only_default_variant -%}
             {%- for opt in pd.options_with_values -%}
               {%- assign opt_i = forloop.index0 -%}
               <fieldset class="blko-opts" data-shop-option="{{ opt_i }}">
                 <legend>{{ opt.name | escape }}: <span data-shop-option-label>{{ opt.selected_value | escape }}</span></legend>
                 {%- for val in opt.values -%}
-                  <label class="blko-opt"><input type="radio" name="option-{{ opt_i }}" value="{{ val | escape }}"{% if val == opt.selected_value %} checked{% endif %}><span>{{ val | escape }}</span></label>
+                  <label class="blko-opt"><input type="radio" form="shop-pdp-form" name="option-{{ opt_i }}" value="{{ val | escape }}"{% if val == opt.selected_value %} checked{% endif %}><span>{{ val | escape }}</span></label>
                 {%- endfor -%}
               </fieldset>
             {%- endfor -%}
           {%- endunless -%}
 
-          <p class="blko-buy__price"><span data-blko-price>{{ cur.price | money }}</span> <s data-blko-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s></p>
-          {%- if mode == 'bundle' -%}<p class="blko-bp__save" data-shop-save{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{%- if cur.compare_at_price > cur.price -%}{%- assign save_amt = cur.compare_at_price | minus: cur.price | money -%}{{ 'blko.shop.pdp.you_save' | t: amount: save_amt }}{%- endif -%}</p>{%- endif -%}
+          <p class="blko-buy__price" aria-live="polite"><span data-blko-price>{{ cur.price | money }}</span> <s data-blko-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s></p>
+          <p class="blko-buy__save" data-blko-saving{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{%- if cur.compare_at_price > cur.price -%}{%- assign save_amt = cur.compare_at_price | minus: cur.price | money -%}{{ 'blko.shop.pdp.you_save' | t: amount: save_amt }}{%- endif -%}</p>
 
           <i hidden data-blko-block="bundle-qty"></i>
           <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" hidden>
@@ -120,10 +133,10 @@
             <i hidden data-blko-block="subscribe"></i>
             <fieldset class="blko-subbox" id="app-subscribe" data-blko-app="subscribe">
               <legend>{{ 'blko.shop.pdp.purchase_options' | t }}</legend>
-              <label class="blko-popt"><input type="radio" name="purchase" value="once" checked><span>{{ 'blko.shop.pdp.one_time' | t }}<strong data-opt-price="once">{{ cur.price | money }}</strong></span></label>
+              <label class="blko-popt"><input type="radio" form="shop-pdp-form" name="purchase" value="once" checked><span>{{ 'blko.shop.pdp.one_time' | t }}</span></label>
               {%- for g in pd.selling_plan_groups -%}
                 {%- assign g_adj = g.selling_plans.first.price_adjustments.first -%}
-                <label class="blko-popt"><input type="radio" name="purchase" value="g{{ forloop.index0 }}" data-blko-sub><span>{%- if g_adj.value_type == 'percentage' -%}{{ 'blko.shop.pdp.subscribe_save' | t: percent: g_adj.value }}{%- else -%}{{ g.name | escape }}{%- endif -%}<strong data-opt-price="g{{ forloop.index0 }}"></strong></span></label>
+                <label class="blko-popt"><input type="radio" form="shop-pdp-form" name="purchase" value="g{{ forloop.index0 }}" data-blko-sub><span>{%- if g_adj.value_type == 'percentage' -%}{{ 'blko.shop.pdp.subscribe_save' | t: percent: g_adj.value }}{%- else -%}{{ g.name | escape }}{%- endif -%}</span></label>
                 <div class="blko-popt__freq" data-freq="g{{ forloop.index0 }}" hidden>
                   <label for="sub-freq-{{ forloop.index0 }}">{{ 'blko.shop.pdp.deliver_every' | t }}</label>
                   <select class="blko-select" id="sub-freq-{{ forloop.index0 }}" data-plan-select="g{{ forloop.index0 }}">
@@ -137,10 +150,9 @@
 
           {%- if pd.available -%}
             <div class="blko-buyrow">
-              <div class="blko-qty" data-blko-qty><button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button><input type="number" min="1" value="1" name="quantity" aria-label="{{ 'blko.cart.quantity' | t }}" data-shop-qty><button type="button" data-step="1" aria-label="{{ 'blko.cart.more' | t }}">+</button></div>
-              <button class="blko-btn" type="submit" data-shop-add data-track="cta-pdp-add"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'blko.shop.pdp.add_to_cart' | t }}{% else %}{{ 'blko.product.sold_out' | t }}{% endif %}</button>
+              <div class="blko-qty" data-blko-qty><button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button><input type="number" min="1" value="1" form="shop-pdp-form" name="quantity" aria-label="{{ 'blko.cart.quantity' | t }}" data-shop-qty><button type="button" data-step="1" aria-label="{{ 'blko.cart.more' | t }}">+</button></div>
+              <button class="blko-btn" type="submit" form="shop-pdp-form" data-shop-add data-track="cta-pdp-add"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'blko.shop.pdp.add_to_cart' | t }}{% else %}{{ 'blko.product.sold_out' | t }}{% endif %}</button>
             </div>
-            <p class="blko-buytotal">{{ 'blko.shop.pdp.total' | t }} <strong data-blko-total>{{ cur.price | money }}</strong> <span class="blko-cta-note" data-blko-saving></span></p>
           {%- else -%}
             <div class="blko-soldout__note" data-shop-soldout>
               <p><strong>{{ 'blko.shop.pdp.soldout_title' | t }}</strong></p>
@@ -156,7 +168,6 @@
               <button class="blko-btn" type="button" disabled>{{ 'blko.product.sold_out' | t }}</button>
             </div>
           {%- endif -%}
-        </form>
 
         <i hidden data-blko-block="loyalty-points"></i>
         <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" hidden>
@@ -171,6 +182,7 @@
         {%- endif -%}
       </div>
     </div>
+    <form action="{{ routes.cart_add_url }}" method="post" id="shop-pdp-form" data-shop-form novalidate></form>
   </div>
 </section>
 

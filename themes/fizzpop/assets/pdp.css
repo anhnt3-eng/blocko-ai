@@ -96,7 +96,7 @@
 }
 
 /* PDP quick flavor switcher: dropdown with flavor thumbs (user 2026-12-03 "làm kiểu select như drinkolipop") */
-.blko-pdp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (min-width:901px){.blko-pdp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .blko-swatch{position:relative;margin-top:var(--space-4);max-width:440px}
 .blko-swatch__label{margin:0 0 var(--space-2);font-size:var(--text-s)}
 .blko-swatch__btn,.blko-swatch__menu a{display:flex;align-items:center;gap:var(--space-3);width:100%;text-align:left;font:700 var(--text-s) var(--font-body);color:var(--color-text);text-decoration:none}

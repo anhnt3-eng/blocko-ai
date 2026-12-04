@@ -1,5 +1,5 @@
 {% doc %}
-  Home "Shop our collections": tabs, one panel per child block (shop-collection-tabs--tab). Tabs are wired by theme.js ([data-home-tab]). Each child prints its own button and panel.
+  Home "Shop our collections": tabs, one panel per child block (shop-collection-tabs--tab). Tabs are wired by theme.js ([data-home-tab]). Each child prints a button and a panel between markers; this block splits them into the tab bar and the panels.
 {% enddoc %}
 {%- liquid
   assign d_heading = 'blko.shop.tabs.heading' | t
@@ -15,9 +15,11 @@
       <h2 id="flavors-title">{{ heading | escape }}</h2>
       {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
     </div>
-    <div class="blko-home-tabs-wrap" role="tablist" aria-label="{{ label | escape }}">
-      {{ content }}
-    </div>
+    {%- assign tab_parts = content | split: '<!--blko-tb-->' -%}
+    {%- capture tab_btns -%}{%- for part in tab_parts -%}{%- assign bp = part | split: '<!--blko-tp-->' -%}{{ bp[0] }}{%- endfor -%}{%- endcapture -%}
+    {%- capture tab_panels -%}{%- for part in tab_parts -%}{%- assign bp = part | split: '<!--blko-tp-->' -%}{{ bp[1] }}{%- endfor -%}{%- endcapture -%}
+    <div class="blko-home-tabs" role="tablist" aria-label="{{ label | escape }}">{{ tab_btns }}</div>
+    {{ tab_panels }}
   </div>
 </section>
 {% schema %}

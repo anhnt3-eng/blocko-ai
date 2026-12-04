@@ -151,7 +151,7 @@
   <script src="{{ 'search.js' | asset_url }}" defer></script>
   <script src="{{ 'a11y.js' | asset_url }}" defer></script>
   <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
-  {%- if request.page_type == 'policy' -%}<script src="{{ 'policy.js' | asset_url }}" defer></script>{%- endif -%}
+  {%- if request.page_type == 'policy' -%}<script src="{{ 'policy.js' | asset_url }}" defer></script><script src="{{ 'info.js' | asset_url }}" defer></script>{%- endif -%}
   {%- comment -%} Templates list their page js with: {% assign page_js = 'faq.js' %} {%- endcomment -%}
   {%- if page_js != blank -%}
     {%- assign page_js_list = page_js | split: ',' -%}
