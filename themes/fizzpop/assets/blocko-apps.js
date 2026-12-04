@@ -107,17 +107,56 @@
     };
     /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error or 35 s timeout = the FAQ fallback */
     var convKey = 'blko:chat:conv';
-    /* Chatty answers use markdown links [text](url) and **bold**: same-store links become <a>, everything else stays text (never innerHTML) */
-    var linkify = function (el, txt) {
-      var re = /\[([^\]]+)\]\(([^)\s]+)\)|(\/products\/[a-z0-9][a-z0-9-]*)/gi, last = 0, m;
-      var text = function (t) { if (t) el.appendChild(document.createTextNode(t.replace(/\*\*|__/g, ''))); };
+    /* Chatty answers are markdown: paragraphs, - / 1. lists, # headings, **bold**, *italic*, `code`, [text](url). Built with DOM nodes only (never innerHTML); links only to this store */
+    var mdLink = function (href) {
+      try { var u = new URL(href, location.origin); if ((u.origin === location.origin || /\.myshopify\.com$/.test(u.hostname)) && u.pathname.charAt(0) === '/') return u.pathname + u.search + u.hash; } catch (e) {}
+      return null;
+    };
+    var mdInline = function (el, txt) {
+      var re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|`([^`]+)`|\*([^*\s][^*]*)\*|(\/products\/[a-z0-9][a-z0-9-]*)/gi, last = 0, m, n;
       while ((m = re.exec(txt))) {
-        text(txt.slice(last, m.index)); last = re.lastIndex;
-        var href = m[2] || m[3], label = m[1] || m[3], path = null;
-        try { var u = new URL(href, location.origin); if (u.origin === location.origin || /\.myshopify\.com$/.test(u.hostname)) path = u.pathname + u.search; } catch (e) {}
-        if (path && path.charAt(0) === '/') { var a = document.createElement('a'); a.href = path; a.textContent = label.replace(/\*\*|__/g, ''); el.appendChild(a); } else text(label);
+        if (m.index > last) el.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        last = re.lastIndex;
+        if (m[1]) { var href = mdLink(m[2]); if (href) { n = document.createElement('a'); n.href = href; mdInline(n, m[1]); } else { n = document.createElement('span'); mdInline(n, m[1]); } }
+        else if (m[3] || m[4]) { n = document.createElement('strong'); mdInline(n, m[3] || m[4]); }
+        else if (m[5]) { n = document.createElement('code'); n.textContent = m[5]; }
+        else if (m[6]) { n = document.createElement('em'); mdInline(n, m[6]); }
+        else { n = document.createElement('a'); n.href = m[7]; n.textContent = m[7]; }
+        el.appendChild(n);
       }
-      text(txt.slice(last));
+      if (last < txt.length) el.appendChild(document.createTextNode(txt.slice(last)));
+    };
+    var linkify = function (el, txt) {
+      el.classList.add('blko-msg--md');
+      var list = null, para = null;
+      String(txt).replace(/\r/g, '').split('\n').forEach(function (line) {
+        var t = line.trim(), li = t.match(/^(?:[-*•]|(\d+)[.)])\s+(.*)$/), h = t.match(/^#{1,6}\s+(.*)$/);
+        if (!t) { list = null; para = null; return; }
+        if (li) {
+          var tag = li[1] ? 'OL' : 'UL';
+          if (!list || list.tagName !== tag) { list = document.createElement(tag); el.appendChild(list); }
+          var item = document.createElement('li'); mdInline(item, li[2]); list.appendChild(item); para = null; return;
+        }
+        list = null;
+        if (h) { var hp = document.createElement('p'), b = document.createElement('strong'); mdInline(b, h[1]); hp.appendChild(b); el.appendChild(hp); para = null; return; }
+        if (para) para.appendChild(document.createElement('br')); else { para = document.createElement('p'); el.appendChild(para); }
+        mdInline(para, t);
+      });
+    };
+    /* Product cards from Chatty's sources (image, title, price) under the answer */
+    var money = function (v, cur) { try { return new Intl.NumberFormat(document.documentElement.lang || 'en', { style: 'currency', currency: cur || 'USD' }).format(+v); } catch (e) { return '$' + v; } };
+    var prodCards = function (list) {
+      if (!list || !list.length) return;
+      var wrap = document.createElement('div'); wrap.className = 'blko-chat__prods';
+      list.slice(0, 4).forEach(function (p) {
+        if (!p || !p.path || p.path.indexOf('/products/') !== 0) return;
+        var a = document.createElement('a'); a.className = 'blko-chat__prod'; a.href = p.path;
+        if (p.image && p.image.indexOf('https://cdn.shopify.com/') === 0) { var im = document.createElement('img'); im.src = p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=160'; im.alt = ''; im.loading = 'lazy'; im.width = 56; im.height = 56; a.appendChild(im); }
+        var tx = document.createElement('span'), ti = document.createElement('b'); ti.textContent = p.title; tx.appendChild(ti);
+        if (p.price) { var pr = document.createElement('small'); pr.textContent = money(p.price, p.currency) + (p.available === false ? ' · ' + (str.soldOut || 'Sold out') : ''); tx.appendChild(pr); }
+        a.appendChild(tx); wrap.appendChild(a);
+      });
+      if (wrap.children.length) { ath.appendChild(wrap); ath.scrollTop = ath.scrollHeight; }
     };
     var askLlm = function (text, fallback, retried) {
       var ep = (chat.getAttribute('data-endpoint') || '').replace(/\/faq(?=($|[?#]))/, '/ask');
@@ -138,7 +177,7 @@
           }
           if (!d || !d.ok || !d.answer) throw new Error('ask');
           if (d.conversationId) { try { sessionStorage.setItem(convKey, String(d.conversationId)); } catch (e) {} }
-          finish(function () { var b = bubble(' blko-msg--ai', ''); linkify(b, String(d.answer)); ath.scrollTop = ath.scrollHeight; });
+          finish(function () { var b = bubble(' blko-msg--ai', ''); linkify(b, String(d.answer)); prodCards(d.products); ath.scrollTop = ath.scrollHeight; });
         })
         .catch(function () { finish(fallback); });
     };
