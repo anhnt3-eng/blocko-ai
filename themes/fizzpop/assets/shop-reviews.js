@@ -121,6 +121,6 @@
         b.addEventListener('click', function () { showAll = true; draw(); }); list.appendChild(b);
       }
     }
-    draw();
+    if (!ssr) draw();
   }
 })();
