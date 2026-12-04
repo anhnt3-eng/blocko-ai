@@ -30,7 +30,7 @@
       <p>{{ 'blko.shop.cart.empty_text' | t }}</p>
       <div class="blko-cta-row">
         <a class="blko-btn" href="{{ routes.all_products_collection_url }}" data-track="cta-cart-empty-shop">{{ 'blko.shop.cart.empty_cta' | t }}</a>
-        {%- capture rec_min %}{% render 'collection-min-price', collection: rec_coll %}{% endcapture -%}{%- if rec_min != blank -%}{%- assign from_money = rec_min | plus: 0 | money -%}<span class="blko-cta-price">{{ 'blko.shop.cart.from_price' | t: price: from_money }}</span>{%- endif -%}
+        {%- capture rec_min %}{% render 'collection-min-price', collection: rec_coll %}{% endcapture -%}{%- assign rec_min = rec_min | strip | plus: 0 -%}{%- if rec_min > 0 -%}{%- assign from_money = rec_min | money -%}<span class="blko-cta-price">{{ 'blko.shop.cart.from_price' | t: price: from_money }}</span>{%- endif -%}
       </div>
       {%- if thr > 0 -%}<p class="blko-cta-note">{{ 'blko.shop.cart.free_ship_note' | t: amount: thr_money }}</p>{%- endif -%}
     </div>

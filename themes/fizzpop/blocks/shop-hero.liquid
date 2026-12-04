@@ -33,8 +33,9 @@
     <div class="blko-cta-row">
       <a class="blko-btn" href="{{ button_url }}" data-track="cta-hero-shop">{{ button_label | escape }}</a>
       {%- capture hero_min %}{% render 'collection-min-price', collection: price_coll %}{% endcapture -%}
-      {%- if hero_min != blank -%}
-        {%- assign hero_from = hero_min | plus: 0 | money -%}
+      {%- assign hero_min = hero_min | strip | plus: 0 -%}
+      {%- if hero_min > 0 -%}
+        {%- assign hero_from = hero_min | money -%}
         <span class="blko-cta-price">{{ 'blko.shop.hero.from_price' | t: price: hero_from }}</span>
       {%- endif -%}
     </div>
