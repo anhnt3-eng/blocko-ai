@@ -78,5 +78,7 @@
   var f = document.querySelector('[data-acct-email]'); if (!f) return;
   var r = new URLSearchParams(location.search).get('return_to');
   if (r && r.charAt(0) === '/' && r.charAt(1) !== '/') f.querySelector('[data-acct-return]').value = r;
-  f.addEventListener('submit', function (e) { var i = f.querySelector('input[type=email]'); if (!i.checkValidity()) { e.preventDefault(); i.setAttribute('aria-invalid', 'true'); i.reportValidity(); } });
+  var i = f.querySelector('input[type=email]'), er = f.querySelector('.blko-field__err');
+  f.addEventListener('submit', function (e) { var bad = !i.value || !i.checkValidity(); i.setAttribute('aria-invalid', String(bad)); er.hidden = !bad; if (bad) { e.preventDefault(); i.focus(); } });
+  i.addEventListener('input', function () { if (!er.hidden && i.checkValidity()) { er.hidden = true; i.setAttribute('aria-invalid', 'false'); } });
 })();

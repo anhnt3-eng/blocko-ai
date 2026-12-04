@@ -535,7 +535,8 @@
         "note": "Chúng tôi gửi mã 6 số qua email. Không cần mật khẩu.",
         "new_here": "Lần đầu ghé?",
         "signed_in": "Chào {{ name }}, bạn đã đăng nhập",
-        "to_account": "Vào tài khoản"
+        "to_account": "Vào tài khoản",
+        "email_err": "Nhập email hợp lệ."
       }
     },
     "content": {

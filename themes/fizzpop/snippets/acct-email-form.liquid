@@ -18,7 +18,7 @@
     assign ef_title = 'blko.acct.login.title' | t
     assign ef_lead = 'blko.acct.login.lead' | t
     assign ef_heading = 'blko.acct.login.heading' | t
-    assign ef_submit = 'blko.acct.code.continue' | t
+    assign ef_submit = 'blko.acct.login.submit' | t
     assign ef_switch_text = 'blko.acct.code.new_here' | t
     assign ef_switch_label = 'blko.acct.login.create' | t
     assign ef_switch_url = pages['register'].url | default: routes.account_register_url
@@ -42,7 +42,8 @@
           <form action="{{ ef_action }}" method="get" novalidate data-acct-email>
             <div class="blko-field">
               <label for="acct-email">{{ 'blko.acct.field.email' | t }}</label>
-              <input class="blko-input" id="acct-email" name="login_hint" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+              <input class="blko-input" id="acct-email" name="login_hint" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="acct-email-err" required>
+              <p class="blko-field__err" id="acct-email-err" hidden>{{ 'blko.acct.code.email_err' | t }}</p>
             </div>
             <input type="hidden" name="return_to" value="{{ ef_account }}" data-acct-return>
             <button class="blko-btn blko-btn--block" type="submit" data-track="cta-{{ ef_mode }}-submit">{{ ef_submit }}</button>
@@ -52,5 +53,6 @@
         {%- endif -%}
       </div>
     </div>
+    {%- render 'acct-proof' -%}
   </div>
 </section>
