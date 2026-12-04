@@ -1,5 +1,5 @@
 /* fizzpop shop-reviews.js: Blocko reviews block. Reads /apps/blocko/reviews?product_id=ID.
-   Response: { connected, average, count, summary: { histogram }, reviews: [{ author, rating, title, body, date, verified, photo_url }] }.
+   Response: { connected, summary: { average, count, histogram } } (top-level average/count also accepted), reviews: [{ author, rating, title, body, date, verified, photo_url }] }.
    data-shop-reviews="full" fills .blko-reviews (PDP), "proof" fills the home cards. Strings come from a <script data-blko-strings> inside each block root. */
 (function () {
   'use strict';
@@ -17,6 +17,7 @@
       .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
       .then(function (d) {
         if (!d || d.connected === false) return;
+        var sm = d.summary || {}; if (d.count == null) d.count = sm.count; if (d.average == null) d.average = sm.average;
         if (root.getAttribute('data-shop-reviews') === 'proof') proof(root, d); else full(root, d);
       }).catch(function () {});
   });

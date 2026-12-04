@@ -112,7 +112,17 @@
       "on_this_page": "On this page",
       "questions": "Questions about this policy?",
       "contact": "Contact us",
-      "policies": "Policies"
+      "policies": "Policies",
+      "intro": {
+        "privacy": "This policy explains what {{ shop }} collects when you visit our store or buy from us, how we use it, and the choices you have.",
+        "terms": "These terms cover your use of the {{ shop }} online store and your purchases. By browsing or ordering, you agree to them.",
+        "refund": "We want every order to be great. Here is what happens if something goes wrong, or if you just do not love it.",
+        "shipping": "Here is where we ship, how long it takes, and what it costs.",
+        "subscription": "Subscribe and save on the products you love. Here is how billing, changes, and cancelling work.",
+        "contact": "Who runs {{ shop }} and how to reach us about an order, a privacy question or a legal matter.",
+        "legal": "The company behind this store, who is responsible for its content, and how intellectual property on this site may be used."
+      },
+      "read_time": "{{ count }} min read"
     },
     "product": {
       "add": "Add",
@@ -225,7 +235,7 @@
       "chat": "Chat",
       "answers_count": "%COUNT% answers",
       "answer_count": "%COUNT% answer",
-      "fallback": "I am not sure about that one. Tap \"Talk to our team\" below and a person will pick it up.",
+      "fallback": "I am not sure about that one. Tap “Talk to our team” below and a person will pick it up.",
       "typing": "Assistant is typing"
     },
     "loyalty": {

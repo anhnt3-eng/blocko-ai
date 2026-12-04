@@ -112,7 +112,17 @@
       "on_this_page": "Trong trang này",
       "questions": "Có thắc mắc về chính sách này?",
       "contact": "Liên hệ chúng tôi",
-      "policies": "Chính sách"
+      "policies": "Chính sách",
+      "intro": {
+        "privacy": "Chính sách này giải thích {{ shop }} thu thập gì khi bạn ghé cửa hàng hoặc mua hàng, cách chúng tôi dùng dữ liệu và lựa chọn của bạn.",
+        "terms": "Điều khoản này áp dụng khi bạn dùng cửa hàng trực tuyến {{ shop }} và khi mua hàng. Khi duyệt web hoặc đặt hàng, bạn đồng ý với chúng.",
+        "refund": "Chúng tôi muốn mọi đơn hàng đều tốt. Đây là cách xử lý khi có sự cố, hoặc khi bạn không thích sản phẩm.",
+        "shipping": "Nơi chúng tôi giao hàng, thời gian giao và chi phí.",
+        "subscription": "Đăng ký để tiết kiệm cho sản phẩm bạn yêu thích. Đây là cách tính tiền, thay đổi và huỷ.",
+        "contact": "Ai vận hành {{ shop }} và cách liên hệ về đơn hàng, quyền riêng tư hoặc vấn đề pháp lý.",
+        "legal": "Công ty đứng sau cửa hàng, ai chịu trách nhiệm nội dung, và cách dùng tài sản trí tuệ trên trang này."
+      },
+      "read_time": "{{ count }} phút đọc"
     },
     "product": {
       "add": "Thêm",
@@ -225,7 +235,7 @@
       "chat": "Trò chuyện",
       "answers_count": "%COUNT% câu trả lời",
       "answer_count": "%COUNT% câu trả lời",
-      "fallback": "Mình chưa chắc về câu này. Hãy chạm \"Nói chuyện với đội ngũ của chúng tôi\" bên dưới và sẽ có người hỗ trợ bạn.",
+      "fallback": "Mình chưa chắc về câu này. Hãy chạm “Nói chuyện với đội ngũ của chúng tôi” bên dưới và sẽ có người hỗ trợ bạn.",
       "typing": "Trợ lý đang soạn tin"
     },
     "loyalty": {

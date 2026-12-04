@@ -1,0 +1,37 @@
+{%- doc -%}
+  Icon for a Shopify policy link, picked from its url (privacy, terms, refund, shipping, subscription, contact, legal).
+  @param {string} url
+{%- enddoc -%}
+{%- liquid
+  assign k = 'legal'
+  if url contains 'privacy'
+    assign k = 'privacy'
+  endif
+  if url contains 'terms'
+    assign k = 'terms'
+  endif
+  if url contains 'refund'
+    assign k = 'refund'
+  endif
+  if url contains 'shipping'
+    assign k = 'shipping'
+  endif
+  if url contains 'subscription'
+    assign k = 'subscription'
+  endif
+  if url contains 'contact'
+    assign k = 'contact'
+  endif
+  if url contains 'legal'
+    assign k = 'legal'
+  endif
+-%}
+{%- case k -%}
+  {%- when 'privacy' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+  {%- when 'terms' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>
+  {%- when 'refund' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>
+  {%- when 'shipping' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+  {%- when 'subscription' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+  {%- when 'contact' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/></svg>
+  {%- when 'legal' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12"/><path d="M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+{%- endcase -%}

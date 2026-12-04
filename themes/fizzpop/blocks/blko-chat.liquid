@@ -2,7 +2,7 @@
   Chat launcher. Blocko block "chat": FAQ answers load from /apps/blocko/faq (chat.js in blocko-apps.js); "Talk to our team" posts Shopify's contact form. Hidden by the layout when settings.show_chat is off.
 {% enddoc %}
 <i hidden data-blko-block="chat"></i>
-<div class="blko-chat" id="app-chat" data-blko-app="chat" data-blko-state-root="chat">
+<div class="blko-chat" id="app-chat" data-blko-app="chat" data-blko-state-root="chat" data-endpoint="{{ routes.root_url }}apps/blocko/faq">
   <section class="blko-chat__panel" id="blko-chat-panel" role="dialog" aria-label="{{ 'blko.chat.shopname_chat' | t: name: shop.name }}" hidden>
     <header class="blko-chat__head">
       <h2 class="blko-chat__title">{{ 'blko.chat.how_can_we_help' | t }}</h2>

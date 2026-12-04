@@ -109,3 +109,8 @@
 .blko-cart-promise svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .blko-cart-view{display:block;margin:var(--space-2) 0 0;text-align:center;font-weight:700;font-size:var(--text-s);color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;min-height:32px;line-height:32px}
 .blko-cart-view:hover{color:var(--color-primary-hover)}
+
+/* line title is a link on Shopify: keep the heading look (user 2026-12-04 cart drawer); no double rule above the recommendations */
+.blko-line h3 a{color:inherit;text-decoration:none}
+.blko-line h3 a:hover{text-decoration:underline}
+.blko-cart-lines>li:last-child{border-bottom:0}

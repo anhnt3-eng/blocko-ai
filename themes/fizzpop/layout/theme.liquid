@@ -72,32 +72,60 @@
   {%- if settings.show_accessibility != false -%}{%- block 'blko-accessibility' -%}{%- endblock -%}{%- endif -%}
   <main id="main">
     {%- if request.page_type == 'policy' -%}
-      <section class="blko-section blko-pol">
+      {%- liquid
+        assign pol_title = ''
+        assign pol_url = ''
+        assign pol_body = ''
+        for p in shop.policies
+          if p.url == request.path
+            assign pol_title = p.title
+            assign pol_url = p.url
+            assign pol_body = p.body
+          endif
+        endfor
+        assign pol_key = 'legal'
+        assign pol_keys = 'privacy,terms,refund,shipping,subscription,contact' | split: ','
+        for k in pol_keys
+          if pol_url contains k
+            assign pol_key = k
+            break
+          endif
+        endfor
+        assign pol_words = pol_body | strip_html | split: ' ' | size
+        assign pol_min = pol_words | divided_by: 200 | plus: 1
+        assign policies_label = 'blko.policy.policies' | t
+        assign pol_intro_key = 'blko.policy.intro.' | append: pol_key
+      -%}
+      <section class="blko-pol-head" aria-labelledby="ph-title">
         <div class="blko-container">
-          {%- assign policies_label = 'blko.policy.policies' | t -%}
-          {%- render 'breadcrumb', trail_1_title: policies_label, current: policy.title -%}
-          <div class="blko-pol__grid">
-            <aside class="blko-pol__side">
-              <nav class="blko-pol__nav" aria-label="{{ 'blko.policy.legal_pages' | t }}">
-                <p class="blko-pol__label">{{ 'blko.policy.legal_and_help' | t }}</p>
-                <ul>
-                  {%- for p in shop.policies -%}
-                    <li><a href="{{ p.url }}"{% if p.url == policy.url %} aria-current="page"{% endif %}><span>{{ p.title | escape }}</span></a></li>
-                  {%- endfor -%}
-                </ul>
-              </nav>
-              <div class="blko-pol__help">
-                <p><strong>{{ 'blko.policy.questions' | t }}</strong></p>
-                <a class="blko-link" href="{% render 'content-url', to: 'contact' %}" data-track="link-policy-contact">{{ 'blko.policy.contact' | t }} <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </aside>
-            <div class="blko-pol__main">
-              <nav class="blko-pol__toc" aria-label="{{ 'blko.policy.on_this_page' | t }}" data-pol-toc hidden>
-                <p class="blko-pol__label">{{ 'blko.policy.on_this_page' | t }}</p>
-                <ol></ol>
-              </nav>
-              {{ content_for_layout }}
+          {%- render 'breadcrumb', trail_1_title: policies_label, current: pol_title -%}
+          <h1 id="ph-title">{{ pol_title | escape }}</h1>
+          <p>{{ pol_intro_key | t: shop: shop.name }}</p>
+          <p class="blko-pol-head__meta"><span>{{ 'blko.policy.read_time' | t: count: pol_min }}</span></p>
+        </div>
+      </section>
+      <section class="blko-section blko-pol">
+        <div class="blko-container blko-pol__grid">
+          <aside class="blko-pol__side">
+            <nav class="blko-pol__nav" aria-label="{{ 'blko.policy.legal_pages' | t }}">
+              <p class="blko-pol__label">{{ 'blko.policy.legal_and_help' | t }}</p>
+              <ul>
+                {%- for p in shop.policies -%}
+                  <li><a href="{{ p.url }}"{% if p.url == request.path %} aria-current="page"{% endif %}>{% render 'policy-icon', url: p.url %}<span>{{ p.title | escape }}</span></a></li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+            <div class="blko-pol__help">
+              <p><strong>{{ 'blko.policy.questions' | t }}</strong></p>
+              <a class="blko-link" href="{% render 'content-url', to: 'contact' %}" data-track="link-policy-contact">{{ 'blko.policy.contact' | t }} <span aria-hidden="true">&rarr;</span></a>
             </div>
+          </aside>
+          <div class="blko-pol__main">
+            <nav class="blko-pol__toc" aria-label="{{ 'blko.policy.on_this_page' | t }}" data-pol-toc hidden>
+              <p class="blko-pol__label">{{ 'blko.policy.on_this_page' | t }}</p>
+              <ol></ol>
+            </nav>
+            {{ content_for_layout }}
           </div>
         </div>
       </section>
