@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['age-verification'].enabled == false -%}
 <i hidden data-blko-block="age-verification"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -67,6 +68,7 @@ if(editor||!ok()){
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Age verification","enabled_on":{"groups":["footer"]},"presets":[{"name":"Blocko Age verification"}],"settings":[
 {"type":"text","id":"heading","label":"Heading","default":"Age verification"},

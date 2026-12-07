@@ -1,0 +1,88 @@
+{%- unless shop.metafields.blocko.config.value.blocks['nutrition-tabs'].enabled == false -%}
+<i hidden data-blko-block="nutrition-tabs"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- liquid
+  assign k1 = section.settings.mf_ing | default: 'custom.ingredients' | split: '.'
+  assign k2 = section.settings.mf_nut | default: 'custom.nutrition' | split: '.'
+  assign k3 = section.settings.mf_ben | default: 'custom.benefits' | split: '.'
+  assign ing = product.metafields[k1[0]][k1[1]].value
+  if ing == blank
+    assign ing = product.description | strip_html | strip | truncate: 700
+  endif
+  assign nut = product.metafields[k2[0]][k2[1]].value
+  if nut == blank
+    assign nut = section.settings.nutrition | default: 'Calories|35;Total fat|0g;Sodium|10mg;Total carbohydrate|12g;Dietary fiber|9g;Total sugar|2g;Protein|0g'
+  endif
+  assign nut = nut | newline_to_br | strip_newlines | replace: '<br />', ';'
+  assign rows = nut | split: ';'
+  assign ben = product.metafields[k3[0]][k3[1]].value
+  if ben == blank
+    assign ben = section.settings.benefits | default: 'Prebiotic fiber for gut health;Low sugar, big flavor;Plant-based ingredients;No artificial sweeteners'
+  endif
+  assign ben = ben | newline_to_br | strip_newlines | replace: '<br />', ';'
+  assign bens = ben | split: ';'
+-%}
+<div class="blko-nt" id="blko-nt-{{ section.id }}">
+<style>
+#blko-nt-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-nt-{{ section.id }} .h{font-weight:700;font-size:18px;margin:0 0 12px}
+#blko-nt-{{ section.id }} .tabs{display:flex;gap:6px;border-bottom:1px solid rgba(0,0,0,.12);margin-bottom:14px;overflow-x:auto}
+#blko-nt-{{ section.id }} .tabs button{padding:10px 14px;border:0;background:none;font:inherit;font-weight:600;font-size:15px;color:inherit;opacity:.65;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+#blko-nt-{{ section.id }} .tabs button[aria-selected=true]{opacity:1;color:var(--c);border-color:var(--c)}
+#blko-nt-{{ section.id }} .p{font-size:15px;line-height:1.6;max-width:640px}
+#blko-nt-{{ section.id }} .nf{max-width:340px;border:2px solid currentColor;padding:10px 12px;border-radius:6px}
+#blko-nt-{{ section.id }} .nf h4{margin:0 0 4px;font-size:24px;font-weight:800;line-height:1.1}
+#blko-nt-{{ section.id }} .nf table{width:100%;border-collapse:collapse;font-size:15px}
+#blko-nt-{{ section.id }} .nf th{text-align:left;font-weight:600}
+#blko-nt-{{ section.id }} .nf th,#blko-nt-{{ section.id }} .nf td{padding:6px 0;border-top:1px solid rgba(0,0,0,.2)}
+#blko-nt-{{ section.id }} .nf td{text-align:right}
+#blko-nt-{{ section.id }} .nf .top th,#blko-nt-{{ section.id }} .nf .top td{border-top:8px solid currentColor;font-size:18px;font-weight:800}
+#blko-nt-{{ section.id }} ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+#blko-nt-{{ section.id }} li{display:flex;gap:8px;align-items:flex-start}
+#blko-nt-{{ section.id }} li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+</style>
+<h3 class="h">{{ section.settings.heading | default: 'Ingredients & nutrition' }}</h3>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true">{{ section.settings.t1 | default: 'Ingredients' }}</button>
+<button role="tab" aria-selected="false">{{ section.settings.t2 | default: 'Nutrition facts' }}</button>
+<button role="tab" aria-selected="false">{{ section.settings.t3 | default: 'Benefits' }}</button>
+</div>
+<div role="tabpanel" class="p">{{ ing | escape }}</div>
+<div role="tabpanel" hidden><div class="nf"><h4>Nutrition Facts</h4><table>
+{%- for r in rows -%}{%- assign c = r | split: '|' -%}{%- if c.size > 1 -%}<tr{% if forloop.first %} class="top"{% endif %}><th>{{ c[0] | strip | escape }}</th><td>{{ c[1] | strip | escape }}</td></tr>{%- endif -%}{%- endfor -%}
+</table></div></div>
+<div role="tabpanel" hidden><ul>{%- for b in bens -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<li>{{ bt | escape }}</li>{%- endif -%}{%- endfor -%}</ul></div>
+<script>
+(function(){var r=document.getElementById('blko-nt-{{ section.id }}'),b=r.querySelectorAll('[role=tab]'),p=r.querySelectorAll('[role=tabpanel]');
+b.forEach(function(x,i){x.addEventListener('click',function(){b.forEach(function(y,j){y.setAttribute('aria-selected',i===j?'true':'false');p[j].hidden=i!==j})})})})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Nutrition Tabs","settings":[{"type":"paragraph","content":"Reads product metafields when they exist, otherwise the description (ingredients) and the text below."},{"type":"text","id":"heading","label":"Heading","default":"Ingredients & nutrition"},{"type":"text","id":"t1","label":"Tab 1","default":"Ingredients"},{"type":"text","id":"t2","label":"Tab 2","default":"Nutrition facts"},{"type":"text","id":"t3","label":"Tab 3","default":"Benefits"},{"type":"text","id":"mf_ing","label":"Ingredients metafield","default":"custom.ingredients","info":"namespace.key"},{"type":"text","id":"mf_nut","label":"Nutrition metafield","default":"custom.nutrition","info":"Lines like Calories|35"},{"type":"text","id":"mf_ben","label":"Benefits metafield","default":"custom.benefits","info":"One benefit per line"},{"type":"textarea","id":"nutrition","label":"Nutrition rows (used without a metafield)","default":"Calories|35;Total fat|0g;Sodium|10mg;Total carbohydrate|12g;Dietary fiber|9g;Total sugar|2g;Protein|0g","info":"Name|amount, separated by ;"},{"type":"textarea","id":"benefits","label":"Benefits (used without a metafield)","default":"Prebiotic fiber for gut health;Low sugar, big flavor;Plant-based ingredients;No artificial sweeteners","info":"Separated by ;"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Nutrition Tabs"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

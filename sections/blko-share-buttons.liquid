@@ -1,0 +1,56 @@
+{%- unless shop.metafields.blocko.config.value.blocks['share-buttons'].enabled == false -%}
+<i hidden data-blko-block="share-buttons"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+<div class="blko-sb" id="blko-sb-{{ section.id }}">
+<style>
+#blko-sb-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-sb-{{ section.id }} .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+#blko-sb-{{ section.id }} .r b{margin-right:4px}
+#blko-sb-{{ section.id }} .r a,#blko-sb-{{ section.id }} .r button{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border:1px solid rgba(0,0,0,.18);border-radius:999px;background:#fff;color:#111;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+#blko-sb-{{ section.id }} .r a:hover,#blko-sb-{{ section.id }} .r button:hover{border-color:var(--c);color:var(--c)}
+</style>
+<div class="r"><b>{{ section.settings.label | default: 'Share' }}</b>
+<button type="button" data-k="copy">Copy link</button>
+<a data-k="x" target="_blank" rel="noopener">X</a>
+<a data-k="fb" target="_blank" rel="noopener">Facebook</a>
+<a data-k="pin" target="_blank" rel="noopener">Pinterest</a>
+<a data-k="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+(function(){var r=document.getElementById('blko-sb-{{ section.id }}'),u=location.origin+location.pathname,t={{ product.title | json }},
+im={%- if product.featured_image -%}{{ product.featured_image | image_url: width: 1000 | prepend: 'https:' | json }}{%- else -%}""{%- endif -%},e=encodeURIComponent,
+L={x:'https://twitter.com/intent/tweet?url='+e(u)+'&text='+e(t),fb:'https://www.facebook.com/sharer/sharer.php?u='+e(u),pin:'https://pinterest.com/pin/create/button/?url='+e(u)+'&media='+e(im)+'&description='+e(t),wa:'https://wa.me/?text='+e(t+' '+u)};
+r.querySelectorAll('a').forEach(function(a){a.href=L[a.dataset.k]});
+var b=r.querySelector('button'),o=b.textContent;b.addEventListener('click',function(){var d=function(){b.textContent='Copied!';setTimeout(function(){b.textContent=o},1600)};
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,d);else d()});
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Share Buttons","settings":[{"type":"text","id":"label","label":"Label","default":"Share"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Share Buttons"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

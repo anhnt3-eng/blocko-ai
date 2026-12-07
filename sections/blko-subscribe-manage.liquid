@@ -1,0 +1,71 @@
+{%- unless shop.metafields.blocko.config.value.blocks['subscribe-manage'].enabled == false -%}
+<i hidden data-blko-block="subscribe-manage"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- if customer -%}
+<div class="blko-sm" id="blko-sm-{{ section.id }}" style="--c:{{ section.settings.color }}">
+  <h2 class="blko-sm__h">{{ section.settings.heading | escape }}</h2>
+  <p class="blko-sm__empty" data-empty hidden>{{ section.settings.empty | escape }}</p>
+  <ul class="blko-sm__list" data-list></ul>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-sm-{{ section.id }}');
+if (!root) return;
+var base = '{{ shop.secure_url }}/';
+var list = root.querySelector('[data-list]');
+var empty = root.querySelector('[data-empty]');
+var labels = {skip: {{ section.settings.skip | json }}, pause: {{ section.settings.pause | json }}, resume: {{ section.settings.resume | json }}, cancel: {{ section.settings.cancel | json }}};
+function send(body) {
+return fetch(base + 'apps/blocko/subscriptions', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)}).then(function (r) { if (!r.ok) throw r; });
+}
+function row(s) {
+var li = document.createElement('li');
+var id = s.id || s.subscription_id;
+var paused = String(s.status || '').toLowerCase() === 'paused';
+var name = document.createElement('strong');
+name.textContent = s.product_title || s.title || s.name || '';
+var meta = document.createElement('span');
+meta.textContent = (s.status || 'active') + (s.next_billing_date ? ', next ' + new Date(s.next_billing_date).toLocaleDateString() : '');
+li.appendChild(name);
+li.appendChild(meta);
+[['skip', 'skip'], [paused ? 'resume' : 'pause', paused ? 'resume' : 'pause'], ['cancel', 'cancel']].forEach(function (a) {
+var b = document.createElement('button');
+b.type = 'button';
+b.textContent = labels[a[0]];
+b.addEventListener('click', function () {
+b.disabled = true;
+send({action: a[1], id: id}).then(load).catch(function () { b.disabled = false; });
+});
+li.appendChild(b);
+});
+return li;
+}
+function load() {
+fetch(base + 'apps/blocko/subscriptions', {credentials: 'same-origin', headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+var subs = d.subscriptions || [];
+list.textContent = '';
+subs.forEach(function (s) { list.appendChild(row(s)); });
+empty.hidden = subs.length > 0;
+}).catch(function () { empty.hidden = false; });
+}
+load();
+})();
+</script>
+{%- endif -%}
+<style>
+.blko-sm { max-width: 1200px; margin: 16px auto; padding: 20px 16px; color: #1b1633; }
+.blko-sm__h { margin: 0 0 12px; font-size: 20px; }
+.blko-sm__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.blko-sm__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.blko-sm__list span { flex: 1 1 140px; font-size: 14px; opacity: .7; text-transform: capitalize; }
+.blko-sm__list button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--c); background: #fff; color: var(--c); }
+.blko-sm__list button:disabled { opacity: .5; }
+.blko-sm__empty[hidden] { display: none; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Manage Subs","settings":[{"type":"text","id":"heading","label":"Heading","default":"Your subscriptions"},{"type":"text","id":"empty","label":"Empty text","default":"You have no active subscriptions."},{"type":"text","id":"skip","label":"Skip button","default":"Skip next"},{"type":"text","id":"pause","label":"Pause button","default":"Pause"},{"type":"text","id":"resume","label":"Resume button","default":"Resume"},{"type":"text","id":"cancel","label":"Cancel button","default":"Cancel"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Manage Subs"}],"enabled_on":{"templates":["customers/account"]}}
+{% endschema %}

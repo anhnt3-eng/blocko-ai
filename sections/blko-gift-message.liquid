@@ -1,0 +1,59 @@
+{%- unless shop.metafields.blocko.config.value.blocks['gift-message'].enabled == false -%}
+<i hidden data-blko-block="gift-message"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+<div class="blko-gm" id="blko-gm-{{ section.id }}">
+<style>
+#blko-gm-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-gm-{{ section.id }} .b{max-width:460px;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:14px;display:grid;gap:10px;font-size:15px}
+#blko-gm-{{ section.id }} label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+#blko-gm-{{ section.id }} input[type=checkbox]{width:20px;height:20px;accent-color:var(--c)}
+#blko-gm-{{ section.id }} textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid rgba(0,0,0,.2);border-radius:10px;font:inherit;box-sizing:border-box}
+#blko-gm-{{ section.id }} .w{font-weight:500}
+</style>
+<div class="b">
+<label><input type="checkbox" class="g"> {{ section.settings.label | default: 'This is a gift' }}</label>
+<div class="m" hidden>
+<textarea name="properties[Gift message]" maxlength="200" placeholder="{{ section.settings.placeholder | default: 'Write a short message (200 characters)' | escape }}" disabled></textarea>
+<input type="hidden" name="properties[_gift]" value="true" disabled>
+{%- if section.settings.wrap != blank -%}
+<label class="w"><input type="checkbox" class="wr"> {{ section.settings.wrap_text | default: 'Add gift wrap' }} ({{ section.settings.wrap.selected_or_first_available_variant.price | money }})</label>
+{%- endif -%}
+</div></div>
+<script>
+(function(){var r=document.getElementById('blko-gm-{{ section.id }}'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',g=r.querySelector('.g'),m=r.querySelector('.m'),f=document.querySelector('form[action*="/cart/add"]'),
+W={%- if section.settings.wrap != blank -%}{{ section.settings.wrap.selected_or_first_available_variant.id }}{%- else -%}0{%- endif -%},wr=r.querySelector('.wr');
+if(f){if(!f.id)f.id='blko-gm-form-{{ section.id }}';r.querySelectorAll('textarea,input[type=hidden]').forEach(function(e){e.setAttribute('form',f.id)})}
+g.addEventListener('change',function(){m.hidden=!g.checked;m.querySelectorAll('textarea,input[type=hidden]').forEach(function(e){e.disabled=!g.checked})});
+if(f&&W)f.addEventListener('submit',function(){if(g.checked&&wr&&wr.checked)fetch(R+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:W,quantity:1}]}),keepalive:true})},true);
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Gift Options","settings":[{"type":"paragraph","content":"Adds the gift message as a line item property on the product, and can add a gift wrap product to the cart."},{"type":"text","id":"label","label":"Toggle text","default":"This is a gift"},{"type":"text","id":"placeholder","label":"Message placeholder","default":"Write a short message (200 characters)"},{"type":"product","id":"wrap","label":"Gift wrap product (optional)"},{"type":"text","id":"wrap_text","label":"Gift wrap text","default":"Add gift wrap"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Gift Options"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

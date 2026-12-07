@@ -1,0 +1,44 @@
+{%- unless shop.metafields.blocko.config.value.blocks['order-limits-notice'].enabled == false -%}
+<i hidden data-blko-block="order-limits-notice"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  assign blko_max = section.settings.max | default: 10
+  assign blko_unit = section.settings.unit | default: 'items'
+  assign blko_msg = section.settings.message | default: 'You can order up to {max} {unit} at a time.'
+  assign blko_msg = blko_msg | replace: '{max}', blko_max | replace: '{unit}', blko_unit
+-%}
+{%- if blko_show -%}
+<div class="blko-ol" id="blko-ol-{{ section.id }}">
+<style>
+#blko-ol-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:12px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-ol-{{ section.id }} .n{max-width:460px;display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--c);border-radius:12px;font-size:14px;background:rgba(0,0,0,.02)}
+#blko-ol-{{ section.id }} svg{flex:none;color:var(--c)}
+</style>
+<div class="n"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>{{ blko_msg | escape }}</span></div>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Order Limit","settings":[{"type":"paragraph","content":"Tells shoppers the most they can buy at once. It only shows the notice: Avada Order Limits enforces the limit itself at checkout, so set the same number in that app."},{"type":"number","id":"max","label":"Maximum per order","default":10},{"type":"text","id":"unit","label":"Unit","default":"items"},{"type":"text","id":"message","label":"Message","default":"You can order up to {max} {unit} at a time.","info":"{max} and {unit} are replaced."},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Order Limit"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

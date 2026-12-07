@@ -1,0 +1,50 @@
+{%- unless shop.metafields.blocko.config.value.blocks['usage-steps'].enabled == false -%}
+<i hidden data-blko-block="usage-steps"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+<div class="blko-us" id="blko-us-{{ section.id }}">
+<style>
+#blko-us-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-us-{{ section.id }} .h{font-weight:700;font-size:18px;margin:0 0 12px}
+#blko-us-{{ section.id }} ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+#blko-us-{{ section.id }} li{position:relative;display:grid;gap:4px;justify-items:start;padding:18px 16px;border:1px solid rgba(0,0,0,.1);border-radius:16px;font-size:14px}
+#blko-us-{{ section.id }} li svg{width:34px;height:34px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#blko-us-{{ section.id }} li b{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;display:grid;place-items:center}
+#blko-us-{{ section.id }} li strong{font-size:16px;margin-top:6px}
+#blko-us-{{ section.id }} li span{opacity:.75;line-height:1.4}
+</style>
+<h3 class="h">{{ section.settings.heading | default: 'How to enjoy' }}</h3>
+<ol>
+{%- assign i1 = section.settings.i1 | default: "snow" -%}<li><svg viewBox="0 0 24 24"><path d="{%- case i1 -%}{%- when 'snow' -%}M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5{%- when 'glass' -%}M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM7 9h10{%- when 'smile' -%}M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01{%- when 'leaf' -%}M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16zM4 20c3-6 6-9 11-11{%- when 'drop' -%}M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500z{%- when 'bolt' -%}M13 2 4 14h7l-1 8 9-12h-7z{%- when 'heart' -%}M20.8 4.6a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.200l7.800-7.700 1-1.100a5.500 5.500 0 0 0 0-7.800z{%- when 'star' -%}M12 2l3.1 6.3 6.900 1-5 4.900 1.200 6.800L12 17.800 5.800 21l1.200-6.800-5-4.900 6.900-1z{%- endcase -%}"/></svg><b>1</b><strong>{{ section.settings.t1 | default: "Chill" | escape }}</strong><span>{{ section.settings.x1 | default: "Keep it in the fridge until it is ice cold." | escape }}</span></li>
+{%- assign i2 = section.settings.i2 | default: "glass" -%}<li><svg viewBox="0 0 24 24"><path d="{%- case i2 -%}{%- when 'snow' -%}M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5{%- when 'glass' -%}M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM7 9h10{%- when 'smile' -%}M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01{%- when 'leaf' -%}M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16zM4 20c3-6 6-9 11-11{%- when 'drop' -%}M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500z{%- when 'bolt' -%}M13 2 4 14h7l-1 8 9-12h-7z{%- when 'heart' -%}M20.8 4.6a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.200l7.800-7.700 1-1.100a5.500 5.500 0 0 0 0-7.800z{%- when 'star' -%}M12 2l3.1 6.3 6.900 1-5 4.900 1.200 6.800L12 17.800 5.800 21l1.200-6.800-5-4.900 6.900-1z{%- endcase -%}"/></svg><b>2</b><strong>{{ section.settings.t2 | default: "Pour over ice" | escape }}</strong><span>{{ section.settings.x2 | default: "Crack it open and pour into a tall glass." | escape }}</span></li>
+{%- assign i3 = section.settings.i3 | default: "smile" -%}<li><svg viewBox="0 0 24 24"><path d="{%- case i3 -%}{%- when 'snow' -%}M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5{%- when 'glass' -%}M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM7 9h10{%- when 'smile' -%}M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01{%- when 'leaf' -%}M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16zM4 20c3-6 6-9 11-11{%- when 'drop' -%}M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500z{%- when 'bolt' -%}M13 2 4 14h7l-1 8 9-12h-7z{%- when 'heart' -%}M20.8 4.6a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.200l7.800-7.700 1-1.100a5.500 5.500 0 0 0 0-7.800z{%- when 'star' -%}M12 2l3.1 6.3 6.900 1-5 4.900 1.200 6.800L12 17.800 5.800 21l1.200-6.800-5-4.900 6.900-1z{%- endcase -%}"/></svg><b>3</b><strong>{{ section.settings.t3 | default: "Enjoy" | escape }}</strong><span>{{ section.settings.x3 | default: "Sip slowly and feel good." | escape }}</span></li>
+</ol>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Usage Steps","settings":[{"type":"text","id":"heading","label":"Heading","default":"How to enjoy"},{"type":"select","id":"i1","label":"Step 1 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"snow"},{"type":"text","id":"t1","label":"Step 1 title","default":"Chill"},{"type":"text","id":"x1","label":"Step 1 text","default":"Keep it in the fridge until it is ice cold."},{"type":"select","id":"i2","label":"Step 2 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"glass"},{"type":"text","id":"t2","label":"Step 2 title","default":"Pour over ice"},{"type":"text","id":"x2","label":"Step 2 text","default":"Crack it open and pour into a tall glass."},{"type":"select","id":"i3","label":"Step 3 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"smile"},{"type":"text","id":"t3","label":"Step 3 title","default":"Enjoy"},{"type":"text","id":"x3","label":"Step 3 text","default":"Sip slowly and feel good."},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Usage Steps"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

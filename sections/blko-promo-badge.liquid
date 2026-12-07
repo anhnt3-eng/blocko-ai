@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['promo-badge'].enabled == false -%}
 <i hidden data-blko-block="promo-badge"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -144,6 +145,7 @@
 </div>
 {%- endif -%}
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Promo Badge","enabled_on":{"templates":["product"]},"presets":[{"name":"Blocko Promo Badge"}],"settings":[{"type":"paragraph","content":"Two modes. AOV mode: with an active AOV.ai campaign that applies to this product the badge shows its offer; text and colors come from AOV.ai. Settings mode: shows the badge text below on every product, or only products in the chosen collection. The badge only advertises, create the matching Shopify discount so checkout honors it."},{"type":"checkbox","id":"use_aov","label":"Use the AOV.ai campaign when there is one","default":true},{"type":"text","id":"badge","label":"Badge text (settings mode)","default":"Free gift over $60"},{"type":"collection","id":"collection","label":"Only for this collection (blank = all)"},{"type":"text","id":"text","label":"AOV offer text","default":"Spend {amount}, get {reward}"},{"type":"text","id":"gift_text","label":"AOV text on the gift product","default":"Free gift with orders over {amount}"},{"type":"text","id":"ship","label":"AOV shipping reward","default":"free shipping"},{"type":"text","id":"off","label":"AOV order discount reward","default":"{discount} off"},{"type":"text","id":"qty_text","label":"AOV text for quantity offers","default":"Buy {amount} items, get {reward}"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}]}
 {% endschema %}

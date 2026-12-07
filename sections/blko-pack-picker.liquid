@@ -1,0 +1,72 @@
+{%- unless shop.metafields.blocko.config.value.blocks['pack-picker'].enabled == false -%}
+<i hidden data-blko-block="pack-picker"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- assign v0 = product.selected_or_first_available_variant -%}
+<div class="blko-pp" id="blko-pp-{{ section.id }}" hidden>
+<style>
+#blko-pp-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-pp-{{ section.id }} .h{font-weight:700;font-size:18px;margin:0 0 12px}
+#blko-pp-{{ section.id }} .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:560px}
+#blko-pp-{{ section.id }} .k{position:relative;text-align:left;padding:16px 14px 12px;border:2px solid rgba(0,0,0,.12);border-radius:14px;background:#fff;color:#111;font:inherit;cursor:pointer;display:grid;gap:2px}
+#blko-pp-{{ section.id }} .k[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+#blko-pp-{{ section.id }} .k[disabled]{opacity:.45;cursor:not-allowed}
+#blko-pp-{{ section.id }} .k strong{font-size:17px}
+#blko-pp-{{ section.id }} .k .pc{font-size:20px;font-weight:800;color:var(--c)}
+#blko-pp-{{ section.id }} .k small{font-size:14px;opacity:.7}
+#blko-pp-{{ section.id }} .k em{font-style:normal;font-size:12px;font-weight:700;color:#0a7d3c;background:#e3f6ea;border-radius:999px;padding:2px 8px;justify-self:start;margin-top:4px}
+#blko-pp-{{ section.id }} .rb{position:absolute;top:-10px;right:10px;background:var(--c);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+</style>
+<h3 class="h">{{ section.settings.heading | default: 'Pick your pack' }}</h3>
+<div class="g"></div>
+<script>
+(function(){var r=document.getElementById('blko-pp-{{ section.id }}'),g=r.querySelector('.g'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+var MF={{ shop.money_format | json }};function $(c){return MF.replace(/\{\{\s*\w+\s*\}\}/,(c/100).toFixed(2))}
+var V=[{%- for v in product.variants -%}{"id":{{ v.id }},"t":{{ v.title | json }},"p":{{ v.price }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+POP={{ section.settings.popular | default: '12' | json }},UNIT={{ section.settings.unit | default: 'can' | json }},BTN={{ section.settings.button | default: 'Add NAME to cart' | json }},LBL,cur={{ v0.id }},bt;
+if(V.length<2){return}
+function n(v){var m=/(\d+)/.exec(v.t);return m?+m[1]:1}
+var max=0;V.forEach(function(v){var pc=v.p/n(v);if(pc>max)max=pc});
+V.forEach(function(v){var b=document.createElement('button'),c=n(v),pc=v.p/c,s=Math.round((1-pc/max)*100);b.type='button';b.className='k';b.disabled=!v.a;b.dataset.id=v.id;
+function a(tag,txt,cl){var e=document.createElement(tag);e.textContent=txt;if(cl)e.className=cl;b.appendChild(e)}
+a('strong',v.t);a('span',$(Math.round(pc))+' / '+UNIT,'pc');a('small',$(v.p)+(c>1?' total':''));
+if(s>=1&&s<=60&&c>1)a('em','Save '+s+'%');
+if(POP&&v.t.toLowerCase().indexOf(POP.toLowerCase())>-1&&v.a)a('span','Most popular','rb');
+b.addEventListener('click',function(){pick(v.id)});g.appendChild(b)});
+function pick(id){cur=id;var v=V.filter(function(x){return x.id==id})[0],e=document.querySelector('form[action*="/cart/add"] [name="id"]');
+if(e){e.value=id;e.dispatchEvent(new Event('change',{bubbles:true}))}
+g.querySelectorAll('.k').forEach(function(k){k.setAttribute('aria-pressed',k.dataset.id==id)});
+bt=bt||document.querySelector('form[action*="/cart/add"] [type="submit"],form[action*="/cart/add"] button[name="add"]');
+if(bt&&v){if(LBL===undefined)LBL=bt.textContent;bt.textContent=BTN.split('NAME').join(v.t)+' - '+$(v.p)}}
+r.hidden=false;pick(cur);
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Pack Picker","settings":[{"type":"paragraph","content":"Uses the product's real variants. A per-can price is the variant price divided by the number in its title (12 Pack = 12). The button label follows the selected pack."},{"type":"text","id":"heading","label":"Heading","default":"Pick your pack"},{"type":"text","id":"unit","label":"Unit name","default":"can"},{"type":"text","id":"popular","label":"Most popular pack (text in the variant title)","default":"12"},{"type":"text","id":"button","label":"Button text (NAME = pack)","default":"Add NAME to cart"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Pack Picker"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

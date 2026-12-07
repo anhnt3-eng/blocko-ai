@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['tiered-rewards'].enabled == false -%}
 <i hidden data-blko-block="tiered-rewards"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -134,6 +135,7 @@ w=()=>{clearTimeout(q);q=setTimeout(u,350)};
 new PerformanceObserver(l=>l.getEntries().some(e=>/\/cart\/(add|change|update)/.test(e.name))&&w()).observe({entryTypes:['resource']});
 ['cart:updated','cart:refresh','blko:cart:changed'].forEach(e=>document.addEventListener(e,w));u()})()</script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Tiered Rewards","enabled_on":{"templates":["cart","product"]},"presets":[{"name":"Blocko Tiered Rewards"}],"settings":[{"type":"paragraph","content":"Two modes. AOV mode: with an active AOV.ai campaign (milestone, cart value, quantity, collection, shipping or order goal) it lists its tiers and progress; nothing shows if the active campaign has no tiers. Settings mode: up to 3 tiers below, smallest amount first. It only DISPLAYS tiers; create the matching Shopify discounts or gifts so checkout delivers them."},{"type":"checkbox","id":"use_aov","label":"Use the AOV.ai campaign when there is one","default":true},{"type":"text","id":"header","label":"Header (blank = AOV.ai / Rewards)"},{"type":"text","id":"desc","label":"Description (blank = AOV.ai)"},{"type":"text","id":"spend","label":"Tier label","default":"Spend {amount}"},{"type":"text","id":"spend_qty","label":"AOV tier label (items)","default":"Buy {amount} items"},{"type":"text","id":"progress_qty","label":"Progress text (items)","default":"Add {amount} more items for your next reward"},{"type":"text","id":"ship","label":"AOV shipping reward","default":"Free shipping"},{"type":"text","id":"off","label":"AOV discount reward","default":"{discount} off"},{"type":"text","id":"togo","label":"To go text","default":"{amount} to go"},{"type":"text","id":"progress","label":"Progress text","default":"Spend {amount} more for your next reward"},{"type":"text","id":"done","label":"All unlocked text","default":"You unlocked every reward"},{"type":"number","id":"a1","label":"Tier 1 amount (shop currency)","default":30},{"type":"text","id":"l1","label":"Tier 1 reward","default":"Free shipping"},{"type":"number","id":"a2","label":"Tier 2 amount"},{"type":"text","id":"l2","label":"Tier 2 reward"},{"type":"number","id":"a3","label":"Tier 3 amount"},{"type":"text","id":"l3","label":"Tier 3 reward"}]}
 {% endschema %}

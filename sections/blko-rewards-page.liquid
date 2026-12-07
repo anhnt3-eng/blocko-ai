@@ -1,0 +1,57 @@
+{%- unless shop.metafields.blocko.config.value.blocks['rewards-page'].enabled == false -%}
+<i hidden data-blko-block="rewards-page"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+<div class="blko-rp" id="blko-rp-{{ section.id }}" hidden style="--c:{{ section.settings.color }}">
+<div class="blko-rp__in">
+<h2>{{ section.settings.heading | escape }}</h2>
+<p>{{ section.settings.intro | escape }}</p>
+<p class="blko-rp__bal" hidden></p>
+<h2>{{ section.settings.earn_heading | escape }}</h2>
+<ul class="blko-rp__earn"></ul>
+<h2>{{ section.settings.redeem_heading | escape }}</h2>
+<ul class="blko-rp__redeem"></ul>
+<h2>{{ section.settings.tiers_heading | escape }}</h2>
+<ul class="blko-rp__tiers"></ul>
+<h2>{{ section.settings.ref_heading | escape }}</h2>
+<p>{{ section.settings.ref_text | escape }}</p>
+</div>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-rp-{{ section.id }}');
+if (!root) return;
+var $ = function (s) { return root.querySelector(s); };
+var el = function (p, tag, cls, txt) { var n = document.createElement(tag); n.className = cls || ''; n.textContent = txt || ''; p.appendChild(n); return n; };
+var base = '{{ shop.secure_url }}/';
+fetch(base + 'apps/blocko/loyalty', {headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+if (!d.connected) throw 0;
+root.hidden = false;
+var p = d.program;
+var list = function (sel, items, line) {
+var ul = $(sel);
+if (!items.length) { ul.previousElementSibling.hidden = true; return; }
+items.forEach(function (i) { var li = el(ul, 'li'); el(li, 'strong', '', line[0](i)); el(li, 'small', '', line[1](i)); });
+};
+list('.blko-rp__earn', p.earn || [], [function (e) { return e.title; }, function (e) { return e.label || '+' + e.points + ' {{ section.settings.points_word | escape }}'; }]);
+list('.blko-rp__redeem', p.redeem || [], [function (e) { return e.title; }, function (e) { return e.cost + ' {{ section.settings.points_word | escape }}'; }]);
+list('.blko-rp__tiers', p.tiers || [], [function (e) { return e.name; }, function (e) { return e.threshold ? e.threshold + ' {{ section.settings.points_word | escape }}' : ''; }]);
+if (d.customer) { var b = $('.blko-rp__bal'); b.hidden = false; b.textContent = d.customer.points + ' {{ section.settings.points_word | escape }}'; }
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+<style>
+.blko-rp[hidden], .blko-rp [hidden] { display: none; }
+.blko-rp__in { max-width: 1000px; margin-inline: auto; padding: 40px 16px; }
+.blko-rp__bal { display: inline-block; padding: 8px 18px; border-radius: 999px; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #000)); color: #fff; font-weight: 600; }
+.blko-rp ul { list-style: none; margin: 12px 0 28px; padding: 0; display: grid; gap: 10px; }
+.blko-rp ul { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.blko-rp li { display: grid; justify-items: center; gap: 8px; padding: 18px 14px; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; text-align: center; }
+.blko-rp li small { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-weight: 700; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Rewards Page","settings":[{"type":"text","id":"heading","label":"Heading","default":"Rewards"},{"type":"textarea","id":"intro","label":"How it works","default":"Earn points every time you shop. Redeem them for rewards at checkout."},{"type":"text","id":"earn_heading","label":"Earn heading","default":"Ways to earn"},{"type":"text","id":"redeem_heading","label":"Rewards heading","default":"Rewards to redeem"},{"type":"text","id":"tiers_heading","label":"Tiers heading","default":"VIP tiers"},{"type":"text","id":"ref_heading","label":"Referral heading","default":"Refer a friend"},{"type":"textarea","id":"ref_text","label":"Referral text","default":"Share your link. You both get a reward on their first order."},{"type":"text","id":"points_word","label":"Points word","default":"points"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Rewards Page"}],"enabled_on":{"templates":["page"]}}
+{% endschema %}

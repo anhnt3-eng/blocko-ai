@@ -1,0 +1,53 @@
+{%- unless shop.metafields.blocko.config.value.blocks['loyalty-account'].enabled == false -%}
+<i hidden data-blko-block="loyalty-account"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- if customer -%}
+<div class="blko-la" id="blko-la-{{ section.id }}" hidden style="--c:{{ section.settings.color }}">
+  <h2 class="blko-la__h">{{ section.settings.heading | escape }}</h2>
+  <p class="blko-la__pts"><b data-pts>0</b> <span>{{ section.settings.points_label | escape }}</span> <em data-tier hidden></em></p>
+  <div class="blko-la__bar" hidden><i></i></div>
+  <p class="blko-la__next" data-next hidden></p>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-la-{{ section.id }}');
+if (!root) return;
+var base = '{{ shop.secure_url }}/';
+var $ = function (s) { return root.querySelector(s); };
+fetch(base + 'apps/blocko/loyalty', {credentials: 'same-origin', headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+if (!d.connected || !d.customer) throw 0;
+var pts = Number(d.customer.points || 0);
+$('[data-pts]').textContent = pts.toLocaleString();
+if (d.customer.tier) { var t = $('[data-tier]'); t.textContent = d.customer.tier; t.hidden = false; }
+var tiers = ((d.program || {}).tiers || []).slice().sort(function (a, b) { return a.threshold - b.threshold; });
+var next = tiers.filter(function (t) { return t.threshold > pts; })[0];
+if (next) {
+$('.blko-la__bar').hidden = false;
+$('.blko-la__bar i').style.width = Math.min(100, Math.round(pts / next.threshold * 100)) + '%';
+var n = $('[data-next]');
+n.textContent = next.name + ': ' + (next.threshold - pts).toLocaleString() + ' / ' + next.threshold.toLocaleString();
+n.hidden = false;
+}
+root.hidden = false;
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+{%- endif -%}
+<style>
+.blko-la[hidden] { display: none; }
+.blko-la { max-width: 1200px; margin: 16px auto; padding: 20px 16px; border-radius: 16px; background: color-mix(in srgb, var(--c) 8%, #fff); color: #1b1633; }
+.blko-la__h { margin: 0 0 8px; font-size: 18px; }
+.blko-la__pts { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.blko-la__pts b { font-size: 32px; color: var(--c); }
+.blko-la__pts em { font-style: normal; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--c); color: #fff; }
+.blko-la__bar { height: 8px; margin-top: 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, #fff); overflow: hidden; }
+.blko-la__bar i { display: block; height: 100%; background: var(--c); }
+.blko-la__next { margin: 8px 0 0; font-size: 14px; opacity: .75; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Loyalty Card","settings":[{"type":"text","id":"heading","label":"Heading","default":"Your rewards"},{"type":"text","id":"points_label","label":"Points label","default":"points"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Loyalty Card"}],"enabled_on":{"templates":["customers/account"]}}
+{% endschema %}

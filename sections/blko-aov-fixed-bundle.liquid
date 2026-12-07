@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['aov-fixed-bundle'].enabled == false -%}
 <i hidden data-blko-block="aov-fixed-bundle"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -33,7 +34,7 @@ M={{ shop.money_format | json }},INC={{ section.settings.included | json }},SAV=
 m=c=>M.replace(/\{\{\s*\w+\s*\}\}/,(c/100).toFixed(2)),
 e=(g,x,p)=>{const n=document.createElement(g);n.textContent=x||'';p.appendChild(n);return n},
 G=h=>fetch(R+'products/'+h+'.js').then(r=>r.json()).catch(()=>0),
-img=(p,d)=>{if(!p.featured_image)return;const i=document.createElement('img');i.alt='';i.width=i.height=160;i.src=p.featured_image+(p.featured_image.indexOf('?')<0?'?':'&')+'width=160';d.appendChild(i)};
+img=(p,d)=>{if(!p.featured_image)return;const i=document.createElement('img');i.alt='';i.width=i.height=160;i.loading='lazy';i.src=p.featured_image+(p.featured_image.indexOf('?')<0?'?':'&')+'width=160';d.appendChild(i)};
 let O=[],a,b;try{O={{ shop.metafields.avada_bundle.offer | json }};if(typeof O==='string')O=JSON.parse(O);
 O=(O||[]).filter(x=>x.type==='product-fixed-bundle'&&x.status==='active');
 a=O.find(x=>x.productHandle==='{{ product.handle }}');
@@ -50,6 +51,7 @@ d.className='r p';img(p,d);t.className='g';d.appendChild(t);
 e('span',PR.replace('[off]',v).replace('[title]',p.title),t);e('a',LK,t).href=p.url;s.hidden=false})}
 })();</script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko AOV Fixed Bundle","enabled_on":{"templates":["product"]},"presets":[{"name":"Blocko AOV Fixed Bundle"}],"settings":[{"type":"paragraph","content":"Shows AOV.ai Fixed bundle info: contents on the bundle page, a promo card on component products. Turn off AOV.ai's widget to avoid a duplicate."},{"type":"text","id":"included","label":"Bundle page heading","default":"Included in this bundle"},{"type":"text","id":"saving","label":"Saving text","default":"You save [amount] vs buying separately"},{"type":"text","id":"promo","label":"Promo text","default":"Save [off] with [title]"},{"type":"text","id":"link","label":"Link text","default":"View bundle"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}]}
 {% endschema %}

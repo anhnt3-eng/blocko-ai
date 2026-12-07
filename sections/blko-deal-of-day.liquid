@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['deal-of-day'].enabled == false -%}
 <i hidden data-blko-block="deal-of-day"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- assign p = section.settings.product -%}
@@ -15,7 +16,7 @@
 </style>
 <div class="blko-dd" id="blko-dd-{{ section.id }}" data-end="{{ section.settings.end | escape }}" style="--c:{{ section.settings.color }}" hidden>
 <div class="c">
-{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 320 }}" width="160" height="{{ 160 | divided_by: p.featured_image.aspect_ratio | round }}" alt="{{ p.title | escape }}">{%- endif -%}<div class="i"><h2>{{ section.settings.heading }}</h2><strong>{{ p.title }}</strong>
+{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 320 }}" width="160" height="{{ 160 | divided_by: p.featured_image.aspect_ratio | round }}" alt="{{ p.title | escape }}" loading="lazy">{%- endif -%}<div class="i"><h2>{{ section.settings.heading }}</h2><strong>{{ p.title }}</strong>
 {{ av.price | money }}{%- if av.compare_at_price > av.price -%}<s>{{ av.compare_at_price | money }}</s>{%- endif -%}
 <div class="t">{%- assign u = section.settings.units | split: ',' -%}{%- for x in u -%}<span><b></b>{{ x }}</span>{%- endfor -%}</div>
 <button type="button"{% unless av.available %} disabled{% endunless %}>{% if av.available %}{{ section.settings.button }}{% else %}{{ section.settings.soldout }}{% endif %}</button>
@@ -32,6 +33,7 @@ fetch(R+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'}
 .then(function(x){if(!x.ok)throw 0;document.dispatchEvent(new CustomEvent('blko:cart:open'));document.dispatchEvent(new CustomEvent('blko:cart:changed'));b.disabled=false})
 .catch(function(){location.href=R+'cart'})}})();</script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Deal of the Day","enabled_on":{"templates":["index","product"]},"presets":[{"name":"Blocko Deal of the Day"}],
 "settings":[

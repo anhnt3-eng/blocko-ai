@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['size-chart'].enabled == false -%}
 <i hidden data-blko-block="size-chart"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -63,6 +64,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Size Chart","settings":[{"type":"paragraph","content":"The 4 example rows below are EXAMPLE values. Edit them to match your real sizes."},{"type":"text","id":"button","label":"Button text","default":"Size chart"},{"type":"text","id":"header","label":"Columns (comma-separated)","default":"Size,Chest,Waist,Hips"},{"type":"text","id":"unit","label":"Unit note","default":"All measurements in inches."},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"blocks":[{"type":"row","name":"Row","settings":[{"type":"text","id":"label","label":"Size label","default":"S"},{"type":"text","id":"values","label":"Values (comma-separated)","default":"36,30,38"}]}],"presets":[{"name":"Blocko Size Chart","blocks":[{"type":"row","settings":{"label":"XS","values":"34,28,36"}},{"type":"row","settings":{"label":"S","values":"36,30,38"}},{"type":"row","settings":{"label":"M","values":"38,32,40"}},{"type":"row","settings":{"label":"L","values":"40,34,42"}}]}],"enabled_on":{"templates":["product"]}}
 {% endschema %}

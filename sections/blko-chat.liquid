@@ -1,0 +1,76 @@
+{%- unless shop.metafields.blocko.config.value.blocks['chat'].enabled == false -%}
+<i hidden data-blko-block="chat"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- comment -%}FAQ from shop metafields first (Chatty avada_faq, else faq_item metaobjects); the /faq proxy is the fallback.{%- endcomment -%}
+{%- assign blko_qs = shop.metafields.avada_faq.questions.value -%}
+<div class="blko-ch" id="blko-ch-{{ section.id }}" style="--c:{{ section.settings.color }}">
+  <section class="blko-ch__panel" hidden role="dialog" aria-label="{{ section.settings.heading | escape }}">
+    <header><strong>{{ section.settings.heading | escape }}</strong><button type="button" data-close aria-label="Close">&times;</button></header>
+    <input type="search" data-q placeholder="{{ section.settings.search | escape }}" aria-label="{{ section.settings.search | escape }}">
+    <div class="blko-ch__list" data-list>
+{%- if blko_qs.size > 0 -%}
+{%- for q in blko_qs -%}{%- if q.published != false and q.question != blank and q.answer != blank -%}<details><summary>{{ q.question | strip_html }}</summary><p>{{ q.answer | strip_html }}</p></details>{%- endif -%}{%- endfor -%}
+{%- else -%}
+{%- for m in shop.metaobjects.faq_item.values -%}{%- if m.question != blank and m.answer != blank -%}<details><summary>{{ m.question | strip_html }}</summary><p>{{ m.answer | strip_html }}</p></details>{%- endif -%}{%- endfor -%}
+{%- endif -%}
+</div>
+    <p class="blko-ch__none" data-none hidden>{{ section.settings.none | escape }}</p>
+  </section>
+  <button type="button" class="blko-ch__btn" data-open aria-expanded="false">{{ section.settings.button | escape }}</button>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-ch-{{ section.id }}');
+if (!root) return;
+var $ = function (s) { return root.querySelector(s); };
+var panel = $('.blko-ch__panel'), list = $('[data-list]'), none = $('[data-none]'), items = [], loaded = false;
+list.querySelectorAll('details').forEach(function (d) { items.push({q: d.firstChild.textContent, a: d.lastChild.textContent}); });
+loaded = items.length > 0;
+function paint() {
+var q = $('[data-q]').value.trim().toLowerCase(), n = 0;
+list.textContent = '';
+items.forEach(function (it) {
+if (q && (it.q + ' ' + it.a).toLowerCase().indexOf(q) < 0) return;
+n++;
+var d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+s.textContent = it.q;
+p.textContent = it.a;
+d.appendChild(s);
+d.appendChild(p);
+list.appendChild(d);
+});
+none.hidden = n > 0;
+}
+function load() {
+if (loaded) return;
+loaded = true;
+fetch('{{ shop.secure_url }}/apps/blocko/faq', {headers: {Accept: 'application/json'}}).then(function (r) { return r.json(); }).then(function (d) {
+items = (d.questions || d.items || []).map(function (x) { return {q: String(x.question || x.q || ''), a: String(x.answer || x.a || '')}; });
+paint();
+}).catch(paint);
+}
+$('[data-open]').addEventListener('click', function () {
+panel.hidden = !panel.hidden;
+this.setAttribute('aria-expanded', String(!panel.hidden));
+load();
+});
+$('[data-close]').addEventListener('click', function () { panel.hidden = true; });
+$('[data-q]').addEventListener('input', paint);
+})();
+</script>
+<style>
+.blko-ch { position: fixed; right: 16px; bottom: 16px; z-index: 900; font-family: inherit; }
+.blko-ch__btn { font: inherit; font-weight: 700; cursor: pointer; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--c); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.blko-ch__panel { position: absolute; right: 0; bottom: 56px; width: min(360px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; padding: 16px; border-radius: 18px; background: #fff; color: #1b1633; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.blko-ch__panel[hidden], .blko-ch__none[hidden] { display: none; }
+.blko-ch__panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.blko-ch__panel header button { font-size: 22px; background: none; border: 0; cursor: pointer; }
+.blko-ch__panel input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid rgba(0,0,0,.15); border-radius: 12px; font: inherit; }
+.blko-ch__list details { padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.blko-ch__list summary { cursor: pointer; font-weight: 600; }
+.blko-ch__list p { margin: 8px 0 0; font-size: 14px; opacity: .8; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Chat","settings":[{"type":"text","id":"heading","label":"Heading","default":"How can we help?"},{"type":"text","id":"button","label":"Button label","default":"Chat"},{"type":"text","id":"search","label":"Search placeholder","default":"Search answers"},{"type":"text","id":"none","label":"No match text","default":"No saved answer matches that."},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Chat"}],"enabled_on":{"groups":["footer"]}}
+{% endschema %}

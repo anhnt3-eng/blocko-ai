@@ -1,0 +1,62 @@
+{%- unless shop.metafields.blocko.config.value.blocks['points-earn'].enabled == false -%}
+<i hidden data-blko-block="points-earn"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show and product -%}
+<div class="blko-pe" id="blko-pe-{{ section.id }}" hidden style="--c:{{ section.settings.color }}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v10M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/></svg></span><b></b></div>
+<script>
+(function () {
+var root = document.getElementById('blko-pe-{{ section.id }}');
+if (!root) return;
+var base = '{{ shop.secure_url }}/';
+var rate = {{ section.settings.points_per_dollar | default: 1 | json }};
+var price = {{ product.selected_or_first_available_variant.price | default: 0 }} / 100;
+fetch(base + 'apps/blocko/loyalty', {headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+if (!d.connected) throw 0;
+(d.program.earn || []).forEach(function (e) {
+var m = /(\d+)\s*pts?\s*per\s*\$([\d.]+)/.exec(e.label || '');
+if (m) rate = Number(m[1]) / Number(m[2]);
+});
+var pts = Math.floor(price * rate);
+if (!pts) throw 0;
+root.querySelector('b').textContent = {{ section.settings.text | json }}.replace('{points}', pts);
+root.hidden = false;
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+{%- endif -%}
+<style>
+.blko-pe[hidden] { display: none; }
+.blko-pe { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+.blko-pe span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: #fff; }
+.blko-pe b { font-weight: 600; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Points Earn","settings":[{"type":"text","id":"text","label":"Text","info":"{points} becomes the points this product earns.","default":"Earn {points} points with this purchase"},{"type":"number","id":"points_per_dollar","label":"Fallback points per currency unit","info":"Used until Joy sends its earning rule.","default":1},{"type":"color","id":"color","label":"Accent","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Points Earn"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

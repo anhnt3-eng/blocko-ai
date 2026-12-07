@@ -1,0 +1,72 @@
+{%- unless shop.metafields.blocko.config.value.blocks['loyalty-launcher'].enabled == false -%}
+<i hidden data-blko-block="loyalty-launcher"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+<div class="blko-ll" id="blko-ll-{{ section.id }}" hidden style="--c:{{ section.settings.color }}">
+<div class="blko-ll__panel" hidden>
+<div class="blko-ll__hero">
+<strong>{{ section.settings.heading | escape }}</strong>
+<p class="blko-ll__bal"></p>
+<div class="blko-ll__bar" hidden><span></span></div>
+<small class="blko-ll__next"></small>
+</div>
+<ul class="blko-ll__list blko-ll__earn"></ul>
+<small class="blko-ll__h">{{ section.settings.redeem_heading | escape }}</small>
+<ul class="blko-ll__list blko-ll__redeem"></ul>
+<small class="blko-ll__pow">Powered by Joy</small>
+</div>
+<button type="button" class="blko-ll__btn" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span>{{ section.settings.button | escape }}</span><b hidden></b></button>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-ll-{{ section.id }}');
+if (!root) return;
+var $ = function (s) { return root.querySelector(s); };
+var el = function (p, tag, cls, txt) { var n = document.createElement(tag); n.className = cls || ''; n.textContent = txt || ''; p.appendChild(n); return n; };
+var base = '{{ shop.secure_url }}/';
+fetch(base + 'apps/blocko/loyalty', {headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+if (!d.connected) throw 0;
+root.hidden = false;
+var p = d.program, c = d.customer;
+(p.earn || []).forEach(function (e) { var li = el($('.blko-ll__earn'), 'li'); el(li, 'i', '', '+'); el(li, 'strong', '', e.title); el(li, 'em', '', e.label || e.points + ' pts'); });
+(p.redeem || []).forEach(function (e) { var li = el($('.blko-ll__redeem'), 'li'); el(li, 'i', '', '%'); el(li, 'strong', '', e.title); el(li, 'em', '', e.cost + ' {{ section.settings.points_word | escape }}'); });
+if (!(p.redeem || []).length) $('.blko-ll__h').hidden = true;
+$('.blko-ll__bal').textContent = c ? c.points + ' {{ section.settings.points_word | escape }}' + (c.tier ? ', ' + c.tier : '') : {{ section.settings.signin | json }};
+if (c) {
+var b = $('.blko-ll__btn b'); b.hidden = false; b.textContent = c.points;
+var nx = null;
+(p.tiers || []).forEach(function (t) { if (!nx && t.threshold > c.points) nx = t; });
+if (nx) { $('.blko-ll__bar').hidden = false; $('.blko-ll__bar span').style.width = Math.min(100, c.points / nx.threshold * 100) + '%'; $('.blko-ll__next').textContent = (nx.threshold - c.points) + ' points to ' + nx.name; }
+}
+$('.blko-ll__btn').addEventListener('click', function () {
+var panel = $('.blko-ll__panel');
+panel.hidden = !panel.hidden;
+this.setAttribute('aria-expanded', String(!panel.hidden));
+});
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+<style>
+.blko-ll[hidden], .blko-ll [hidden] { display: none; }
+.blko-ll { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: grid; gap: 12px; justify-items: end; }
+.blko-ll__btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border: 0; border-radius: 999px; background: var(--c); color: #fff; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+.blko-ll__btn b { min-width: 24px; padding: 2px 7px; margin-right: -8px; border-radius: 999px; background: #fff; color: var(--c); font-size: 13px; text-align: center; }
+.blko-ll__panel { width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; display: grid; gap: 8px; padding: 0 0 12px; border-radius: 18px; background: #fff; color: #111; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.blko-ll__hero { display: grid; gap: 8px; padding: 18px; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #000)); color: #fff; }
+.blko-ll__bal { margin: 0; font-size: 26px; font-weight: 800; }
+.blko-ll__bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.3); }
+.blko-ll__bar span { display: block; height: 100%; border-radius: 4px; background: #fff; }
+.blko-ll__h { padding: 4px 16px 0; color: #666; }
+.blko-ll__list { list-style: none; margin: 0; padding: 0 12px; display: grid; gap: 8px; }
+.blko-ll__list li { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; }
+.blko-ll__list i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-style: normal; font-weight: 800; }
+.blko-ll__list strong { flex: 1; }
+.blko-ll__list em { padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-size: 13px; font-style: normal; font-weight: 700; }
+.blko-ll__pow { text-align: center; color: #888; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Loyalty Launcher","settings":[{"type":"text","id":"button","label":"Button","default":"Rewards"},{"type":"text","id":"heading","label":"Panel title","default":"Your rewards"},{"type":"text","id":"earn_heading","label":"Earn heading","default":"Ways to earn"},{"type":"text","id":"redeem_heading","label":"Redeem heading","default":"Rewards"},{"type":"text","id":"points_word","label":"Points word","default":"points"},{"type":"text","id":"signin","label":"Signed out text","default":"Sign in to see your points"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Loyalty Launcher"}],"enabled_on":{"groups":["footer"]}}
+{% endschema %}

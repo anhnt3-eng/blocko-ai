@@ -1,0 +1,58 @@
+{%- unless shop.metafields.blocko.config.value.blocks['vip-tiers'].enabled == false -%}
+<i hidden data-blko-block="vip-tiers"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+<div class="blko-vt" id="blko-vt-{{ section.id }}" hidden style="--c:{{ section.settings.color }}">
+<div class="blko-vt__in">
+<h2>{{ section.settings.heading | escape }}</h2>
+<p class="blko-vt__you" hidden></p>
+<div class="blko-vt__bar" hidden><span></span></div>
+<ul class="blko-vt__list"></ul>
+</div>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-vt-{{ section.id }}');
+if (!root) return;
+var $ = function (s) { return root.querySelector(s); };
+var el = function (p, tag, cls, txt) { var n = document.createElement(tag); n.className = cls || ''; n.textContent = txt || ''; p.appendChild(n); return n; };
+var base = '{{ shop.secure_url }}/';
+fetch(base + 'apps/blocko/loyalty', {headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+var tiers = d.connected ? d.program.tiers || [] : [];
+if (!tiers.length) throw 0;
+root.hidden = false;
+var pts = d.customer ? d.customer.points : null;
+var next = null;
+tiers.forEach(function (t) { if (pts !== null && !next && t.threshold > pts) next = t; });
+tiers.forEach(function (t) {
+var li = el($('.blko-vt__list'), 'li', d.customer && d.customer.tier === t.name ? 'is-now' : '');
+el(li, 'span', 'blko-vt__ic', '★');
+el(li, 'strong', '', t.name);
+el(li, 'small', '', t.threshold ? t.threshold + ' {{ section.settings.points_word | escape }}' : {{ section.settings.start | json }});
+});
+if (pts !== null) {
+var you = $('.blko-vt__you');
+you.hidden = false;
+you.textContent = pts + ' {{ section.settings.points_word | escape }}' + (next ? ', ' + (next.threshold - pts) + ' {{ section.settings.to_go | escape }} ' + next.name : '');
+if (next) { $('.blko-vt__bar').hidden = false; $('.blko-vt__bar span').style.width = Math.min(100, pts / next.threshold * 100) + '%'; }
+}
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+<style>
+.blko-vt[hidden], .blko-vt [hidden] { display: none; }
+.blko-vt__in { max-width: 1200px; margin-inline: auto; padding: 40px 16px; }
+.blko-vt__bar { height: 8px; border-radius: 4px; background: rgba(0,0,0,.08); margin: 12px 0; }
+.blko-vt__bar span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 70%, #000)); }
+.blko-vt__list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.blko-vt__list li { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; text-align: center; }
+.blko-vt__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
+.blko-vt__list li.is-now { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
+@media (min-width: 750px) { .blko-vt__list { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko VIP Tiers","settings":[{"type":"text","id":"heading","label":"Heading","default":"VIP tiers"},{"type":"text","id":"points_word","label":"Points word","default":"points"},{"type":"text","id":"to_go","label":"To next tier text","default":"points to"},{"type":"text","id":"start","label":"Starting tier text","default":"Starting tier"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko VIP Tiers"}],"enabled_on":{"templates":["page","index","product"]}}
+{% endschema %}

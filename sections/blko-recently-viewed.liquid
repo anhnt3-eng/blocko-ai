@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['recently-viewed'].enabled == false -%}
 <i hidden data-blko-block="recently-viewed"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -53,13 +54,14 @@ Promise.all(H.map(function(h){return fetch(R+'products/'+encodeURIComponent(h)+'
 .then(function(P){P=P.filter(Boolean);if(!P.length)return;
 P.forEach(function(p){var a=document.createElement('a'),i=document.createElement('div'),n=document.createElement('div'),pr=document.createElement('div');
 a.href=R+'products/'+p.handle;
-var src=p.featured_image;if(src){var im=document.createElement('img');im.src=src.replace(/(\.\w+)(\?|$)/,'_400x$1$2');im.alt=p.title;im.loading='lazy';a.appendChild(im)}
+var src=p.featured_image;if(src){var im=document.createElement('img');im.src=src.replace(/(\.\w+)(\?|$)/,'_400x$1$2');im.alt=p.title;im.width=im.height=400;im.loading='lazy';a.appendChild(im)}
 i.className='i';n.className='n';n.textContent=p.title;pr.className='p';pr.textContent=money(p.price);
 i.appendChild(n);i.appendChild(pr);a.appendChild(i);g.appendChild(a)});
 r.hidden=false})
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Recently Viewed","settings":[{"type":"text","id":"heading","label":"Heading","default":"Recently viewed"},{"type":"range","id":"count","label":"Products to show","min":2,"max":8,"step":1,"default":4},{"type":"color","id":"color","label":"Price color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Recently Viewed"}],"enabled_on":{"templates":["product","collection","index"]}}
 {% endschema %}

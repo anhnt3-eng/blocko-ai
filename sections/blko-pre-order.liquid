@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['pre-order'].enabled == false -%}
 <i hidden data-blko-block="pre-order"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -57,6 +58,7 @@ body:JSON.stringify({items:[{id:v.id,quantity:1,properties:{_preorder:true}}]})}
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Pre-order","settings":[{"type":"text","id":"button","label":"Button text","default":"Pre-order"},{"type":"text","id":"note","label":"Shipping note","default":"Ships when back in stock. You are charged today."},{"type":"text","id":"error","label":"Error message","default":"Could not add to cart. Try again."},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Pre-order"}],"enabled_on":{"templates":["product"]}}
 {% endschema %}

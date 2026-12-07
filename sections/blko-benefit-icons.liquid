@@ -1,0 +1,64 @@
+{%- unless shop.metafields.blocko.config.value.blocks['benefit-icons'].enabled == false -%}
+<i hidden data-blko-block="benefit-icons"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- liquid
+  assign k = section.settings.mf | default: 'custom.benefits' | split: '.'
+  assign mfv = product.metafields[k[0]][k[1]].value
+  if mfv != blank
+    assign mfv = mfv | newline_to_br | strip_newlines | replace: '<br />', ';'
+    assign mfl = mfv | split: ';'
+  endif
+-%}
+<div class="blko-bi" id="blko-bi-{{ section.id }}">
+<style>
+#blko-bi-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-bi-{{ section.id }} ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#blko-bi-{{ section.id }} li{display:grid;gap:4px;justify-items:start;padding:16px 14px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,#fff);font-size:14px}
+#blko-bi-{{ section.id }} li svg{width:30px;height:30px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+#blko-bi-{{ section.id }} li strong{font-size:16px;line-height:1.25}
+#blko-bi-{{ section.id }} li span{opacity:.7}
+</style>
+<ul>
+{%- if mfl -%}
+{%- for b in mfl limit: 4 -%}{%- assign bp = b | split: '|' -%}{%- assign bi = section.settings.i1 | default: 'leaf' -%}<li><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16zM4 20c3-6 6-9 11-11"/></svg><strong>{{ bp[0] | strip | escape }}</strong>{%- if bp[1] -%}<span>{{ bp[1] | strip | escape }}</span>{%- endif -%}</li>{%- endfor -%}
+{%- else -%}
+{%- assign t1 = section.settings.t1 | default: "9g prebiotic fiber" -%}{%- if t1 != blank -%}<li><svg viewBox="0 0 24 24" data-i="{{ section.settings.i1 | default: 'leaf' }}"><path d=""/></svg><strong>{{ t1 | escape }}</strong><span>{{ section.settings.x1 | default: "For a happy gut" | escape }}</span></li>{%- endif -%}
+{%- assign t2 = section.settings.t2 | default: "2 to 5g sugar" -%}{%- if t2 != blank -%}<li><svg viewBox="0 0 24 24" data-i="{{ section.settings.i2 | default: 'drop' }}"><path d=""/></svg><strong>{{ t2 | escape }}</strong><span>{{ section.settings.x2 | default: "Not a candy bar in a can" | escape }}</span></li>{%- endif -%}
+{%- assign t3 = section.settings.t3 | default: "Plant powered" -%}{%- if t3 != blank -%}<li><svg viewBox="0 0 24 24" data-i="{{ section.settings.i3 | default: 'heart' }}"><path d=""/></svg><strong>{{ t3 | escape }}</strong><span>{{ section.settings.x3 | default: "Real botanicals" | escape }}</span></li>{%- endif -%}
+{%- assign t4 = section.settings.t4 | default: "Caffeine free" -%}{%- if t4 != blank -%}<li><svg viewBox="0 0 24 24" data-i="{{ section.settings.i4 | default: 'bolt' }}"><path d=""/></svg><strong>{{ t4 | escape }}</strong><span>{{ section.settings.x4 | default: "Drink it any time" | escape }}</span></li>{%- endif -%}
+
+{%- endif -%}
+</ul>
+<script>
+(function(){var P={"snow":"M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5","glass":"M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM7 9h10","smile":"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01","leaf":"M11 20A7 7 0 0 1 4 13C4 7 9 4 20 4c0 11-3 16-9 16zM4 20c3-6 6-9 11-11","drop":"M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500z","bolt":"M13 2 4 14h7l-1 8 9-12h-7z","heart":"M20.8 4.6a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.200l7.800-7.700 1-1.100a5.500 5.500 0 0 0 0-7.800z","star":"M12 2l3.1 6.3 6.900 1-5 4.900 1.200 6.800L12 17.800 5.800 21l1.200-6.800-5-4.900 6.900-1z"};document.querySelectorAll('#blko-bi-{{ section.id }} svg').forEach(function(s){s.firstChild.setAttribute('d',P[s.dataset.i]||P.leaf)})})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Benefit Icons","settings":[{"type":"paragraph","content":"Tiles come from a product metafield (lines like Title|Detail) when it exists, otherwise from the four tiles below."},{"type":"text","id":"mf","label":"Benefits metafield","default":"custom.benefits","info":"namespace.key"},{"type":"select","id":"i1","label":"Tile 1 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"leaf"},{"type":"text","id":"t1","label":"Tile 1 title","default":"9g prebiotic fiber"},{"type":"text","id":"x1","label":"Tile 1 detail","default":"For a happy gut"},{"type":"select","id":"i2","label":"Tile 2 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"drop"},{"type":"text","id":"t2","label":"Tile 2 title","default":"2 to 5g sugar"},{"type":"text","id":"x2","label":"Tile 2 detail","default":"Not a candy bar in a can"},{"type":"select","id":"i3","label":"Tile 3 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"heart"},{"type":"text","id":"t3","label":"Tile 3 title","default":"Plant powered"},{"type":"text","id":"x3","label":"Tile 3 detail","default":"Real botanicals"},{"type":"select","id":"i4","label":"Tile 4 icon","options":[{"value":"snow","label":"Snow"},{"value":"glass","label":"Glass"},{"value":"smile","label":"Smile"},{"value":"leaf","label":"Leaf"},{"value":"drop","label":"Drop"},{"value":"bolt","label":"Bolt"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"bolt"},{"type":"text","id":"t4","label":"Tile 4 title","default":"Caffeine free"},{"type":"text","id":"x4","label":"Tile 4 detail","default":"Drink it any time"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Benefit Icons"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

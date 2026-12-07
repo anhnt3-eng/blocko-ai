@@ -1,88 +1,89 @@
+{%- unless shop.metafields.blocko.config.value.blocks['rewards-bar'].enabled == false -%}
 <i hidden data-blko-block="rewards-bar"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
-  assign s = section.settings
-  assign now = 'now' | date: '%s' | plus: 0
-  assign types = 'milestone-reward,gift-with-cart-value,buy-x-get-y,gift-with-quantity-purchase,gift-with-collection-value,shipping-goal,order-goal'
-  assign camp = nil
-  if s.use_aov
-    for c in shop.metafields.avada_free_gifts.giftCampaigns.value
-      assign e = c.endDate | date: '%s' | plus: 0
-      assign st = c.startDate | date: '%s' | plus: 0
-      assign okc = false
-      if c.status == 'active' and types contains c.type and st <= now
-        assign okc = true
-      endif
-      if c.enabledEndDate and e < now
-        assign okc = false
-      endif
-      if c.giftProducts.size == 0 and c.type != 'shipping-goal' and c.type != 'order-goal'
-        assign okc = false
-      endif
-      if c.triggerType != 'cart-value' and 'milestone-reward,gift-with-cart-value' contains c.type
-        assign okc = false
-      endif
-      if okc
-        assign camp = c
-        break
-      endif
-    endfor
-  endif
-  assign aov = false
-  assign ga = 0
-  assign gv = nil
-  assign code = nil
-  assign qty = false
-  assign pre = s.text
-  assign post = s.done
-  if camp
-    assign aov = true
-    assign tier = camp.discountInformation.first
-    assign g = camp.giftProducts.first
-    assign code = camp.code
-    assign did = camp.discountCodeAppId | split: '/' | last
-    assign tc = ''
-    assign rew = s.ship
-    case camp.type
-      when 'milestone-reward'
-        assign tc = '~tmr'
-      when 'gift-with-cart-value'
-        assign tc = '~tca'
-      when 'gift-with-collection-value'
-        assign tc = '~tco'
-      when 'gift-with-quantity-purchase'
-        assign tc = '~tqu'
-        assign qty = true
-      when 'buy-x-get-y'
-        assign tc = '~txy'
-        assign qty = true
-      when 'order-goal'
-        assign rew = s.off
-        assign qty = camp.enabledTriggerQuantity
-    endcase
-    if qty
-      assign ga = camp.triggerQuantity | plus: 0
-      assign pre = s.text_qty
-    elsif tier
-      assign ga = tier.triggerValue | times: 100 | round
-      assign pre = tier.beforeAchievedMessage | default: s.text
-    else
-      assign ga = camp.minimumTriggerValue | times: 100 | round
-    endif
-    if g
-      assign gp = all_products[g.handle]
-      assign gv = gp.selected_or_first_available_variant.id | default: g.variants.first.id
-      assign rew = s.reward | replace: '{gift}', g.title
-    endif
-    assign tp = camp.triggerProducts | map: 'id'
-    assign tcl = camp.triggerCollections | map: 'handle'
-    assign prop = camp.id | append: tc | append: '~d' | append: did
-    assign post = camp.postAchieveMessage | default: s.done
-  elsif s.gift_product != blank and s.gift_at > 0
-    assign gv = s.gift_product.selected_or_first_available_variant.id
-    assign ga = s.gift_at | times: 100 | round
-    assign prop = '1'
-  endif
+assign s = section.settings
+assign now = 'now' | date: '%s' | plus: 0
+assign types = 'milestone-reward,gift-with-cart-value,buy-x-get-y,gift-with-quantity-purchase,gift-with-collection-value,shipping-goal,order-goal'
+assign camp = nil
+if s.use_aov
+for c in shop.metafields.avada_free_gifts.giftCampaigns.value
+assign e = c.endDate | date: '%s' | plus: 0
+assign st = c.startDate | date: '%s' | plus: 0
+assign okc = false
+if c.status == 'active' and types contains c.type and st <= now
+assign okc = true
+endif
+if c.enabledEndDate and e < now
+assign okc = false
+endif
+if c.giftProducts.size == 0 and c.type != 'shipping-goal' and c.type != 'order-goal'
+assign okc = false
+endif
+if c.triggerType != 'cart-value' and 'milestone-reward,gift-with-cart-value' contains c.type
+assign okc = false
+endif
+if okc
+assign camp = c
+break
+endif
+endfor
+endif
+assign aov = false
+assign ga = 0
+assign gv = nil
+assign code = nil
+assign qty = false
+assign pre = s.text
+assign post = s.done
+if camp
+assign aov = true
+assign tier = camp.discountInformation.first
+assign g = camp.giftProducts.first
+assign code = camp.code
+assign did = camp.discountCodeAppId | split: '/' | last
+assign tc = ''
+assign rew = s.ship
+case camp.type
+when 'milestone-reward'
+assign tc = '~tmr'
+when 'gift-with-cart-value'
+assign tc = '~tca'
+when 'gift-with-collection-value'
+assign tc = '~tco'
+when 'gift-with-quantity-purchase'
+assign tc = '~tqu'
+assign qty = true
+when 'buy-x-get-y'
+assign tc = '~txy'
+assign qty = true
+when 'order-goal'
+assign rew = s.off
+assign qty = camp.enabledTriggerQuantity
+endcase
+if qty
+assign ga = camp.triggerQuantity | plus: 0
+assign pre = s.text_qty
+elsif tier
+assign ga = tier.triggerValue | times: 100 | round
+assign pre = tier.beforeAchievedMessage | default: s.text
+else
+assign ga = camp.minimumTriggerValue | times: 100 | round
+endif
+if g
+assign gp = all_products[g.handle]
+assign gv = gp.selected_or_first_available_variant.id | default: g.variants.first.id
+assign rew = s.reward | replace: '{gift}', g.title
+endif
+assign tp = camp.triggerProducts | map: 'id'
+assign tcl = camp.triggerCollections | map: 'handle'
+assign prop = camp.id | append: tc | append: '~d' | append: did
+assign post = camp.postAchieveMessage | default: s.done
+elsif s.gift_product != blank and s.gift_at > 0
+assign gv = s.gift_product.selected_or_first_available_variant.id
+assign ga = s.gift_at | times: 100 | round
+assign prop = '1'
+endif
 -%}
 {%- if aov or section.blocks.size > 0 -%}
 <style>
@@ -123,6 +124,7 @@ u();document.addEventListener('visibilitychange',()=>{document.hidden||q()});
 ['cart:updated','cart:refresh','blko:cart:changed'].forEach(e=>document.addEventListener(e,q));
 if(window.PerformanceObserver)try{new PerformanceObserver(l=>{l.getEntries().some(e=>/\/cart\/(add|change|update|clear)/.test(e.name))&&q()}).observe({type:'resource',buffered:false})}catch(e){}})();</script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Rewards Bar","enabled_on":{"groups":["header"]},"max_blocks":3,"presets":[{"name":"Blocko Rewards Bar","blocks":[{"type":"tier","settings":{"amount":50,"label":"Free shipping"}}]}],
 "blocks":[{"type":"tier","name":"Milestone","settings":[

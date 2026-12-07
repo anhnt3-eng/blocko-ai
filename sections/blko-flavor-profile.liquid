@@ -1,0 +1,73 @@
+{%- unless shop.metafields.blocko.config.value.blocks['flavor-profile'].enabled == false -%}
+<i hidden data-blko-block="flavor-profile"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- liquid
+  assign k = section.settings.mf | default: 'custom.flavor_profile' | split: '.'
+  assign spec = product.metafields[k[0]][k[1]].value
+  if spec == blank
+    assign spec = section.settings.meters | default: 'Sweetness:4,Fizz:8,Fruity:6,Creamy:3'
+  endif
+  assign meters = spec | split: ','
+  assign k2 = section.settings.mf_tastes | default: 'custom.tastes_like' | split: '.'
+  assign tastes = product.metafields[k2[0]][k2[1]].value
+  if tastes == blank
+    assign tastes = section.settings.tastes | default: 'Root beer, Vanilla, Sarsaparilla'
+  endif
+  assign chips = tastes | split: ','
+-%}
+<div class="blko-fp" id="blko-fp-{{ section.id }}">
+<style>
+#blko-fp-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-fp-{{ section.id }} .b{max-width:460px}
+#blko-fp-{{ section.id }} .h{font-weight:700;font-size:18px;margin:0 0 12px}
+#blko-fp-{{ section.id }} .m{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+#blko-fp-{{ section.id }} .m i{display:block;height:10px;border-radius:10px;background:rgba(0,0,0,.08);overflow:hidden}
+#blko-fp-{{ section.id }} .m i b{display:block;height:100%;width:0;border-radius:10px;background:var(--c);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#blko-fp-{{ section.id }} .m span:last-child{text-align:right;opacity:.65}
+#blko-fp-{{ section.id }} .t{margin-top:14px;font-size:15px;font-weight:600}
+#blko-fp-{{ section.id }} .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#blko-fp-{{ section.id }} .ch span{padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-size:14px;font-weight:600}
+</style>
+<div class="b"><h3 class="h">{{ section.settings.heading | default: 'Flavor profile' }}</h3>
+{%- for m in meters -%}{%- assign p = m | split: ':' -%}{%- if p.size > 1 -%}{%- assign n = p[1] | strip | plus: 0 | at_most: 10 | at_least: 0 -%}
+<div class="m"><span>{{ p[0] | strip | escape }}</span><i><b data-w="{{ n | times: 10 }}"></b></i><span>{{ n }}/10</span></div>
+{%- endif -%}{%- endfor -%}
+{%- if chips.size > 0 -%}<div class="t">{{ section.settings.tastes_label | default: 'Tastes like' }}</div>
+<div class="ch">{%- for c in chips -%}{%- assign ct = c | strip -%}{%- if ct != blank -%}<span>{{ ct | escape }}</span>{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+</div>
+<script>
+(function(){var r=document.getElementById('blko-fp-{{ section.id }}');
+function go(){r.querySelectorAll('b[data-w]').forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'})}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.disconnect()}});o.observe(r)}else go();
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Flavor Profile","settings":[{"type":"paragraph","content":"Meters come from a product metafield, or from the text below."},{"type":"text","id":"heading","label":"Heading","default":"Flavor profile"},{"type":"text","id":"mf","label":"Meters metafield","default":"custom.flavor_profile","info":"namespace.key"},{"type":"text","id":"meters","label":"Meters (used without a metafield)","default":"Sweetness:4,Fizz:8,Fruity:6,Creamy:3","info":"Name:0 to 10, separated by commas"},{"type":"text","id":"tastes_label","label":"Chips title","default":"Tastes like"},{"type":"text","id":"mf_tastes","label":"Tastes-like metafield","default":"custom.tastes_like"},{"type":"text","id":"tastes","label":"Tastes like (used without a metafield)","default":"Root beer, Vanilla, Sarsaparilla","info":"Separated by commas"},{"type":"color","id":"color","label":"Accent color","default":"#c2410c"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Flavor Profile"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

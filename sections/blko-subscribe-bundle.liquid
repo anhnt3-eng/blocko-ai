@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['subscribe-bundle'].enabled == false -%}
 <i hidden data-blko-block="subscribe-bundle"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -66,6 +67,7 @@ function fill(t,o){return t.replace(/\{(\w+)\}/g,(z,k)=>o[k]==null?z:o[k])}
 document.addEventListener('change',ev=>{const f=F();if(f&&ev.target==f&&D[f.value]&&f.value!=S.v){S.v=f.value;S.i=0;R_()}});
 fetch(R+'products/{{ product.handle }}.js').then(r=>r.json()).then(j=>{j.variants.forEach(x=>D[x.id]&&(D[x.id].p=x.price));R_()}).catch(()=>0);R_()})();</script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Subscribe Bundle","enabled_on":{"templates":["product"]},"presets":[{"name":"Blocko Subscribe Bundle"}],"settings":[{"type":"text","id":"label1","label":"Tier 1 label","default":"1 pack"},{"type":"range","id":"off1","label":"Tier 1 saving %","min":0,"max":50,"default":0},{"type":"text","id":"label2","label":"Tier 2 label","default":"2 packs"},{"type":"range","id":"off2","label":"Tier 2 saving %","min":0,"max":50,"default":10},{"type":"text","id":"label3","label":"Tier 3 label","default":"3 packs"},{"type":"range","id":"off3","label":"Tier 3 saving %","min":0,"max":50,"default":15},{"type":"select","id":"badge","label":"Badge on tier","options":[{"value":"0","label":"None"},{"value":"1","label":"Tier 1"},{"value":"2","label":"Tier 2"},{"value":"3","label":"Tier 3"}],"default":"2"},{"type":"text","id":"badge_text","label":"Badge text","default":"Most popular"},{"type":"text","id":"per_text","label":"Per-pack text","default":"{price} per pack"},{"type":"text","id":"sub_title","label":"Subscribe option","default":"Subscribe & save"},{"type":"text","id":"one_title","label":"One-time option","default":"One-time"},{"type":"text","id":"freq_text","label":"Frequency label","default":"Delivery frequency"},{"type":"text","id":"button","label":"Button text","default":"Add to cart"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"paragraph","content":"The tier % is display only. Create a Shopify automatic discount that applies to one-time AND subscription purchases, or shoppers will not be charged the tier price."},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}]}
 {% endschema %}

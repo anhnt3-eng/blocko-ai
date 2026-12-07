@@ -1,0 +1,65 @@
+{%- unless shop.metafields.blocko.config.value.blocks['delivery-estimate'].enabled == false -%}
+<i hidden data-blko-block="delivery-estimate"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+<div class="blko-de" id="blko-de-{{ section.id }}">
+<style>
+#blko-de-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-de-{{ section.id }} .b{max-width:460px;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:14px;display:grid;gap:10px}
+#blko-de-{{ section.id }} .l{display:flex;gap:10px;align-items:center;font-size:15px}
+#blko-de-{{ section.id }} .l svg{flex:none;width:22px;height:22px;stroke:var(--c);fill:none;stroke-width:2}
+#blko-de-{{ section.id }} .bar{height:8px;border-radius:8px;background:rgba(0,0,0,.08);overflow:hidden}
+#blko-de-{{ section.id }} .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:8px;transition:width .4s}
+</style>
+<div class="b">
+<div class="l"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="d"></span></div>
+<div class="f" hidden><div class="l"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg><span class="ft"></span></div><div class="bar"><i></i></div></div>
+</div>
+<script>
+(function(){var r=document.getElementById('blko-de-{{ section.id }}'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+var MF={{ shop.money_format | json }};function $(c){return MF.replace(/\{\{\s*\w+\s*\}\}/,(c/100).toFixed(2))}
+var CUT={{ section.settings.cutoff | default: 14 }},DAYS={{ section.settings.days | default: 3 }},FREE={{ section.settings.free_from | default: 70 }}*100,
+T1={{ section.settings.text | default: 'Order within TIME, arrives DATE' | json }},T2={{ section.settings.free_text | default: 'AMOUNT away from free shipping' | json }},T3={{ section.settings.free_done | default: 'You get free shipping' | json }},
+d=r.querySelector('.d'),fx=r.querySelector('.f'),ft=r.querySelector('.ft'),bar=r.querySelector('.bar i');
+function work(x){var w=x.getDay();return w>0&&w<6}
+function tick(){var n=new Date(),c=new Date(n);c.setHours(CUT,0,0,0);var ship=new Date(n);
+if(n>=c||!work(n)){ship.setDate(ship.getDate()+1);c=new Date(ship);c.setHours(CUT,0,0,0);ship.setHours(0,0,0,0)}
+while(!work(ship))ship.setDate(ship.getDate()+1);
+var a=new Date(ship),k=0;while(k<DAYS){a.setDate(a.getDate()+1);if(work(a))k++}
+var ms=Math.max(0,c-n),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+var tm=(h?h+'h ':'')+m+'m '+(h?'':s+'s');
+d.textContent=T1.split('TIME').join(tm.trim()).split('DATE').join(a.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}
+tick();setInterval(tick,1000);
+if(FREE>0)fetch(R+'cart.js').then(function(x){return x.json()}).then(function(c){var t=c.total_price,left=FREE-t;fx.hidden=false;
+ft.textContent=left>0?T2.split('AMOUNT').join($(left)):T3;bar.style.width=Math.min(100,Math.round(t/FREE*100))+'%'}).catch(function(){});
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Delivery Estimate","settings":[{"type":"paragraph","content":"The date skips weekends and uses the shopper's own clock. Set the free shipping minimum to your store's rate."},{"type":"range","id":"cutoff","label":"Order cutoff hour (24h)","min":8,"max":22,"step":1,"default":14},{"type":"range","id":"days","label":"Business days to deliver","min":1,"max":10,"step":1,"default":3},{"type":"number","id":"free_from","label":"Free shipping from (store currency)","default":70,"info":"0 hides the progress bar."},{"type":"text","id":"text","label":"Delivery text (TIME, DATE)","default":"Order within TIME, arrives DATE"},{"type":"text","id":"free_text","label":"Progress text (AMOUNT)","default":"AMOUNT away from free shipping"},{"type":"text","id":"free_done","label":"Free shipping reached","default":"You get free shipping"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Delivery Estimate"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

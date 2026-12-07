@@ -1,0 +1,82 @@
+{%- unless shop.metafields.blocko.config.value.blocks['product-faq'].enabled == false -%}
+<i hidden data-blko-block="product-faq"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  assign blko_qs = shop.metafields.avada_faq.questions.value
+  assign blko_chatty = false
+  if section.settings.use_chatty and blko_qs.size > 0
+    assign blko_chatty = true
+    assign blko_cid = ''
+    if section.settings.category != blank
+      assign blko_cname = section.settings.category | strip | downcase
+      for blko_k in shop.metafields.avada_faq.categories.value
+        assign blko_kn = blko_k.question | downcase
+        if blko_kn == blko_cname
+          assign blko_cid = blko_k.id
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if blko_show -%}
+{%- assign q1 = section.settings.q1 | default: 'How fast do you ship?' -%}
+<div class="blko-fq" id="blko-fq-{{ section.id }}">
+<style>
+#blko-fq-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-fq-{{ section.id }} .h{font-weight:700;font-size:18px;margin:0 0 8px}
+#blko-fq-{{ section.id }} .w{max-width:720px}
+#blko-fq-{{ section.id }} details{border-bottom:1px solid rgba(0,0,0,.12)}
+#blko-fq-{{ section.id }} summary{list-style:none;cursor:pointer;padding:14px 28px 14px 0;font-weight:600;font-size:16px;position:relative}
+#blko-fq-{{ section.id }} summary::-webkit-details-marker{display:none}
+#blko-fq-{{ section.id }} summary:after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--c);font-weight:400}
+#blko-fq-{{ section.id }} details[open] summary:after{content:"\2212"}
+#blko-fq-{{ section.id }} details div{padding:0 0 16px;font-size:15px;line-height:1.6;opacity:.85}
+</style>
+<h3 class="h">{{ section.settings.heading | default: 'Good to know' }}</h3>
+<div class="w">
+{%- if blko_chatty -%}
+{%- assign blko_shown = 0 -%}
+{%- for blko_q in blko_qs -%}
+{%- if blko_q.published == false or blko_shown >= section.settings.max -%}{%- continue -%}{%- endif -%}
+{%- if section.settings.category != blank and blko_q.categoryId != blko_cid -%}{%- continue -%}{%- endif -%}
+{%- assign blko_shown = blko_shown | plus: 1 -%}
+<details><summary>{{ blko_q.question | escape }}</summary><div>{{ blko_q.answer }}</div></details>
+{%- endfor -%}
+{%- elsif section.settings.q1 == blank and section.settings.a1 == blank -%}
+<details><summary>How fast do you ship?</summary><div>Orders placed before the cutoff leave within 1 business day. Delivery takes 3 to 5 business days.</div></details><details><summary>How should I store it?</summary><div>Keep cans in a cool, dry place. Chill before drinking. Once opened, drink within a day.</div></details><details><summary>What is inside?</summary><div>See the Ingredients tab above. Everything on the label is plant based.</div></details><details><summary>Can I return it?</summary><div>Yes. If you do not love it, contact us within 30 days.</div></details>
+{%- else -%}
+{%- if section.settings.q1 != blank -%}<details><summary>{{ section.settings.q1 | escape }}</summary><div>{{ section.settings.a1 | escape | newline_to_br }}</div></details>{%- endif -%}
+{%- if section.settings.q2 != blank -%}<details><summary>{{ section.settings.q2 | escape }}</summary><div>{{ section.settings.a2 | escape | newline_to_br }}</div></details>{%- endif -%}
+{%- if section.settings.q3 != blank -%}<details><summary>{{ section.settings.q3 | escape }}</summary><div>{{ section.settings.a3 | escape | newline_to_br }}</div></details>{%- endif -%}
+{%- if section.settings.q4 != blank -%}<details><summary>{{ section.settings.q4 | escape }}</summary><div>{{ section.settings.a4 | escape | newline_to_br }}</div></details>{%- endif -%}
+
+{%- endif -%}
+</div>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Product FAQ","settings":[{"type":"paragraph","content":"Questions about shipping, storage and ingredients. Leave a question empty to hide it. With Chatty, its FAQ shows instead. Product Q&A is a separate block."},{"type":"text","id":"heading","label":"Heading","default":"Good to know"},{"type":"text","id":"q1","label":"Question 1","default":"How fast do you ship?"},{"type":"textarea","id":"a1","label":"Answer 1","default":"Orders placed before the cutoff leave within 1 business day. Delivery takes 3 to 5 business days."},{"type":"text","id":"q2","label":"Question 2","default":"How should I store it?"},{"type":"textarea","id":"a2","label":"Answer 2","default":"Keep cans in a cool, dry place. Chill before drinking. Once opened, drink within a day."},{"type":"text","id":"q3","label":"Question 3","default":"What is inside?"},{"type":"textarea","id":"a3","label":"Answer 3","default":"See the Ingredients tab above. Everything on the label is plant based."},{"type":"text","id":"q4","label":"Question 4","default":"Can I return it?"},{"type":"textarea","id":"a4","label":"Answer 4","default":"Yes. If you do not love it, contact us within 30 days."},{"type":"text","id":"q5","label":"Question 5"},{"type":"textarea","id":"a5","label":"Answer 5"},{"type":"checkbox","id":"use_chatty","label":"Use my Chatty FAQ when there is one","default":true,"info":"Reads the questions you wrote in Chatty. Otherwise the questions below show."},{"type":"text","id":"category","label":"Chatty category","info":"Show only this Chatty category, for example Shipping. Leave empty for all."},{"type":"range","id":"max","label":"Most Chatty questions","min":1,"max":20,"step":1,"default":8},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Product FAQ"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

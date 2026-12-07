@@ -1,0 +1,65 @@
+{%- unless shop.metafields.blocko.config.value.blocks['variant-buttons'].enabled == false -%}
+<i hidden data-blko-block="variant-buttons"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- assign v0 = product.selected_or_first_available_variant -%}
+<div class="blko-vb" id="blko-vb-{{ section.id }}" hidden>
+<style>
+#blko-vb-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-vb-{{ section.id }} .o{margin-bottom:14px}
+#blko-vb-{{ section.id }} .o>b{display:block;font-size:15px;margin-bottom:8px}
+#blko-vb-{{ section.id }} .o>b span{font-weight:500;opacity:.7}
+#blko-vb-{{ section.id }} .r{display:flex;flex-wrap:wrap;gap:8px}
+#blko-vb-{{ section.id }} .r button{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border:2px solid rgba(0,0,0,.15);border-radius:999px;background:#fff;color:#111;font:inherit;font-size:15px;cursor:pointer}
+#blko-vb-{{ section.id }} .r button[aria-pressed=true]{border-color:var(--c);color:var(--c);font-weight:600}
+#blko-vb-{{ section.id }} .r button.x{opacity:.5;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(0,0,0,.45),transparent calc(50% + 1px)),#fff}
+#blko-vb-{{ section.id }} .r i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background-size:cover;background-position:center}
+</style>
+<div class="g"></div>
+<script>
+(function(){var r=document.getElementById('blko-vb-{{ section.id }}'),g=r.querySelector('.g'),
+O=[{%- for o in product.options_with_values -%}{"n":{{ o.name | json }},"v":{{ o.values | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+V=[{%- for v in product.variants -%}{"id":{{ v.id }},"o":{{ v.options | json }},"a":{{ v.available | json }}{%- if v.featured_image -%},"i":{{ v.featured_image | image_url: width: 80 | json }}{%- endif -%}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+sel={{ v0.options | json }},bt={};
+if(V.length<2){return}
+function ok(k,val){var t=sel.slice();t[k]=val;return V.some(function(v){return v.a&&v.o.every(function(x,i){return x===t[i]})})}
+function draw(){g.textContent='';O.forEach(function(o,k){var d=document.createElement('div'),h=document.createElement('b'),s=document.createElement('span'),row=document.createElement('div');d.className='o';row.className='r';
+h.textContent=o.n+': ';s.textContent=sel[k];h.appendChild(s);d.appendChild(h);
+o.v.forEach(function(val){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',sel[k]===val);if(!ok(k,val))b.className='x';
+if(/colou?r/i.test(o.n)){var i=document.createElement('i'),m=V.filter(function(v){return v.o[k]===val&&v.i})[0];if(m)i.style.backgroundImage='url('+m.i+')';else i.style.background=val.replace(/\s/g,'').toLowerCase();b.appendChild(i)}
+b.appendChild(document.createTextNode(val));b.addEventListener('click',function(){sel[k]=val;pick()});row.appendChild(b)});d.appendChild(row);g.appendChild(d)})}
+function pick(){var v=V.filter(function(x){return x.o.every(function(y,i){return y===sel[i]})})[0];draw();if(!v)return;
+var e=document.querySelector('form[action*="/cart/add"] [name="id"]');if(e){e.value=v.id;e.dispatchEvent(new Event('change',{bubbles:true}))}
+var u=new URL(location.href);u.searchParams.set('variant',v.id);history.replaceState(null,'',u)}
+r.hidden=false;draw();
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Variant Buttons","settings":[{"type":"paragraph","content":"Shows each option as buttons. Color options also show a swatch (the variant image, or the color name). Options with no stock are crossed out."},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Variant Buttons"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

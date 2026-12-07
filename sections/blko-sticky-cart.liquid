@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['sticky-cart'].enabled == false -%}
 <i hidden data-blko-block="sticky-cart"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- assign s = section.settings -%}
@@ -7,6 +8,7 @@
 </script>
 </div>
 <script src="{{ shop.secure_url }}/apps/blocko/drawer.js" defer></script>
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Sticky Cart","enabled_on":{"groups":["header","footer"]},"presets":[{"name":"Blocko Sticky Cart"}],"settings":[{"type":"text","id":"label","label":"Button text","default":"Cart"},{"type":"select","id":"pos","label":"Position","default":"right","options":[{"value":"right","label":"Bottom right"},{"value":"left","label":"Bottom left"}]},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"paragraph","content":"Opens any Blocko cart drawer on this page. Without one, it goes to the cart page."}]}
 {% endschema %}

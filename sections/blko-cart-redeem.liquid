@@ -1,0 +1,59 @@
+{%- unless shop.metafields.blocko.config.value.blocks['cart-redeem'].enabled == false -%}
+<i hidden data-blko-block="cart-redeem"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+<div class="blko-cr" id="blko-cr-{{ section.id }}" hidden style="--c:{{ section.settings.color }}">
+<div class="blko-cr__head"><strong>{{ section.settings.heading | escape }}</strong>
+<small class="blko-cr__bal"></small></div>
+<select aria-label="{{ section.settings.heading | escape }}"></select>
+<button type="button" class="blko-cr__btn">{{ section.settings.button | escape }}</button>
+<small class="blko-cr__msg" role="status"></small>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-cr-{{ section.id }}');
+if (!root) return;
+var $ = function (s) { return root.querySelector(s); };
+var base = '{{ shop.secure_url }}/';
+var msg = function (t) { $('.blko-cr__msg').textContent = t; };
+fetch(base + 'apps/blocko/loyalty', {headers: {Accept: 'application/json'}}).then(function (r) {
+if (!r.ok) throw r;
+return r.json();
+}).then(function (d) {
+if (!d.connected || !(d.program.redeem || []).length) throw 0;
+root.hidden = false;
+var pts = d.customer ? d.customer.points : null;
+var sel = $('select');
+d.program.redeem.forEach(function (p) {
+var o = document.createElement('option');
+o.value = p.id;
+o.textContent = p.title + ' (' + p.cost + ' points)';
+o.disabled = pts !== null && p.cost > pts;
+sel.appendChild(o);
+});
+$('.blko-cr__bal').textContent = pts === null ? {{ section.settings.signin | json }} : pts + ' {{ section.settings.points_word | escape }}';
+$('button').addEventListener('click', function () {
+if (pts === null) { location.href = {{ routes.account_login_url | json }}; return; }
+$('button').disabled = true;
+fetch(base + 'apps/blocko/loyalty/redeem', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({programId: sel.value})}).then(function (r) {
+return r.json();
+}).then(function (res) {
+if (!res.ok) { msg(res.message || ''); $('button').disabled = false; return; }
+location.href = base + 'discount/' + encodeURIComponent(res.code) + '?redirect=' + encodeURIComponent({{ routes.cart_url | json }});
+}).catch(function () { msg(''); $('button').disabled = false; });
+});
+}).catch(function () { root.hidden = true; });
+})();
+</script>
+<style>
+.blko-cr[hidden] { display: none; }
+.blko-cr { display: grid; gap: 10px; margin: 12px 0; padding: 16px; border: 1px solid rgba(0,0,0,.12); border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.blko-cr__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.blko-cr__bal { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); font-weight: 700; }
+.blko-cr select { padding: 10px; border-radius: 12px; border: 1px solid rgba(0,0,0,.2); font: inherit; background: #fff; }
+.blko-cr__btn { padding: 12px; border: 0; border-radius: 999px; background: var(--c); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.blko-cr__btn:disabled { opacity: .6; }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Cart Redeem","settings":[{"type":"text","id":"heading","label":"Heading","default":"Use your points"},{"type":"text","id":"button","label":"Button","default":"Redeem"},{"type":"text","id":"points_word","label":"Points word","default":"points available"},{"type":"text","id":"signin","label":"Signed out text","default":"Sign in to use your points"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Cart Redeem"}],"enabled_on":{"templates":["cart"],"groups":["header"]}}
+{% endschema %}

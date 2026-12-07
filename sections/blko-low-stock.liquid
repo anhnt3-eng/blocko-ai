@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['low-stock'].enabled == false -%}
 <i hidden data-blko-block="low-stock"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -50,6 +51,7 @@ sync();setInterval(sync,400);document.addEventListener('change',sync);
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Low Stock","settings":[{"type":"paragraph","content":"Uses real Shopify inventory. Shows only for variants with Shopify inventory tracking on and Continue selling when out of stock turned off."},{"type":"range","id":"threshold","label":"Show when stock is at or below","min":1,"max":50,"step":1,"default":5},{"type":"text","id":"text","label":"Text (NUM = quantity left)","default":"Only NUM left in stock"},{"type":"color","id":"color","label":"Bar color","default":"#d72c0d"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Low Stock"}],"enabled_on":{"templates":["product"]}}
 {% endschema %}

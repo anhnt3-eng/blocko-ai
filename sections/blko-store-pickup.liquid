@@ -1,0 +1,53 @@
+{%- unless shop.metafields.blocko.config.value.blocks['store-pickup'].enabled == false -%}
+<i hidden data-blko-block="store-pickup"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+<div class="blko-sp" id="blko-sp-{{ section.id }}" hidden>
+<style>
+#blko-sp-{{ section.id }}{max-width:1200px;margin-inline:auto;padding:20px 16px;font:inherit;--c:{{ section.settings.color | default: '#6538bd' }}}
+#blko-sp-{{ section.id }} .b{max-width:460px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:14px;font-size:15px}
+#blko-sp-{{ section.id }} .b svg{flex:none;width:24px;height:24px;stroke:var(--c);fill:none;stroke-width:2;margin-top:1px}
+#blko-sp-{{ section.id }} .b strong{display:block}
+#blko-sp-{{ section.id }} .b small{font-size:14px;opacity:.7}
+</style>
+<div class="b"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><div><strong></strong><small></small></div></div>
+<script>
+(function(){var r=document.getElementById('blko-sp-{{ section.id }}'),
+M={ {%- for v in product.variants -%}"{{ v.id }}":[{%- for s in v.store_availabilities -%}{%- if s.available and s.pick_up_enabled -%}{"n":{{ s.location.name | json }},"t":{{ s.pick_up_time | json }}},{%- endif -%}{%- endfor -%}0],{%- endfor -%}"0":[0]},
+T={{ section.settings.text | default: 'Pickup available at LOCATION' | json }},s=r.querySelector('strong'),m=r.querySelector('small'),last;
+function sync(){var e=document.querySelector('form[action*="/cart/add"] [name="id"]'),id=(e&&e.value)||new URLSearchParams(location.search).get('variant')||'{{ product.selected_or_first_available_variant.id }}';
+if(id===last)return;last=id;var l=(M[id]||[]).filter(function(x){return x&&x.n});
+if(!l.length){r.hidden=true;return}
+s.textContent=T.split('LOCATION').join(l[0].n);m.textContent=l[0].t||'';r.hidden=false}
+sync();setInterval(sync,500);document.addEventListener('change',sync);
+})();
+</script>
+</div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Store Pickup","settings":[{"type":"paragraph","content":"Uses the real local pickup availability of each variant. It stays hidden when pickup is off or the item is not in stock at a pickup location."},{"type":"text","id":"text","label":"Text (LOCATION)","default":"Pickup available at LOCATION"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Store Pickup"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

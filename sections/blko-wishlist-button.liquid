@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['wishlist-button'].enabled == false -%}
 <i hidden data-blko-block="wishlist-button"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -29,6 +30,7 @@
 <div class="blko-wlb" id="blko-wlb-{{ section.id }}" data-blko-wl="button"><script type="application/json" data-blko-cfg>{"save":{{ section.settings.label_save | json }},"saved":{{ section.settings.label_saved | json }},"color":{{ section.settings.color | json }},"item":{"handle":{{ product.handle | json }},"id":{{ product.id }},"title":{{ product.title | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}""{% endif %},"price":{{ v.price | default: 0 }},"variantId":{{ v.id | default: 0 }}}}</script></div>
 <style>.blko-wlb{max-width:1200px;margin-inline:auto;padding:16px}</style>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Wishlist Button","settings":[{"type":"text","id":"label_save","label":"Save","default":"Save"},{"type":"text","id":"label_saved","label":"Saved","default":"Saved"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Wishlist Button"}],"enabled_on":{"templates":["product"]}}
 {% endschema %}

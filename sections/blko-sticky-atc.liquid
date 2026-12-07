@@ -1,3 +1,4 @@
+{%- unless shop.metafields.blocko.config.value.blocks['sticky-atc'].enabled == false -%}
 <i hidden data-blko-block="sticky-atc"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
@@ -85,6 +86,7 @@ if(t&&d){t.click()}else if(d&&d.open){d.open()}else{location.href=R+'cart'}})
 })();
 </script>
 {%- endif -%}
+{%- endunless -%}
 {% schema %}
 {"name":"Blocko Sticky ATC","settings":[{"type":"checkbox","id":"show_on_mobile","label":"Show on mobile","default":true},{"type":"text","id":"button","label":"Button text","default":"Add to cart"},{"type":"text","id":"soldout","label":"Sold out text","default":"Sold out"},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}],"presets":[{"name":"Blocko Sticky ATC"}],"enabled_on":{"templates":["product"]}}
 {% endschema %}

@@ -1,0 +1,84 @@
+{%- unless shop.metafields.blocko.config.value.blocks['purchase-options'].enabled == false -%}
+<i hidden data-blko-block="purchase-options"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign blko_show = true
+  if product and section.settings.only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == section.settings.only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and section.settings.only_tag != blank
+    assign blko_tag = section.settings.only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- assign st = section.settings -%}
+{%- assign blko_opts = st.options | default: 'one||One-time|Pay once;sub||Subscribe and save|Delivered on a schedule;bundle|:3:15|Bundle and save|Buy 3, save more' -%}
+{%- assign blko_head = st.heading | default: 'How do you want it?' -%}
+{%- assign blko_color = st.color | default: '#6538bd' -%}
+{%- assign blko_def = st.default_option | default: 1 -%}
+<style>
+.blko-po{display:block;max-width:1200px;margin-inline:auto;padding:24px 16px;font:inherit;color:#17151d}
+.blko-po>*{max-width:520px}.blko-po h2{margin:0 0 14px;font-size:1.25em}
+.blko-po .r{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;margin-bottom:12px;background:#fff;color:inherit;font:inherit;text-align:left;border:1px solid rgba(0,0,0,.15);border-radius:12px;cursor:pointer}
+.blko-po .r[aria-pressed=true]{border:2px solid var(--c);padding:11px 13px}
+.blko-po .d{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,.35);flex:none}
+.blko-po .r[aria-pressed=true] .d{border:5px solid var(--c)}
+.blko-po .g{flex:1}.blko-po small{display:block;opacity:.7;font-size:.9em}.blko-po s{opacity:.55}
+.blko-po .t{position:absolute;top:-9px;right:14px;background:var(--c);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px}
+.blko-po select{width:100%;padding:10px;margin:-4px 0 12px;border:1px solid rgba(0,0,0,.2);border-radius:10px;background:#fff;color:inherit;font:inherit}
+</style>
+<div class="blko-po" id="blko-po-{{ section.id }}" style="--c:{{ blko_color }}" hidden></div>
+<script>(()=>{
+const s=document.getElementById('blko-po-{{ section.id }}'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',J={'Content-Type':'application/json'},
+M={{ shop.money_format | json }},SAVE={{ st.show_savings | default: true, allow_false: true | json }},DEF=+{{ blko_def | json }}-1,
+D={ {%- for v in product.variants -%}{{ v.id }}:{p:{{ v.price }},a:[{%- for al in v.selling_plan_allocations -%}[{{ al.selling_plan.id }},{{ al.selling_plan_group_id | json }},{{ al.price }},{{ al.selling_plan.name | json }}],{%- endfor -%}]},{%- endfor -%} },
+O={{ blko_opts | json }}.split(';').map(x=>{const p=x.split('|');return{k:p[0],r:(p[1]||'').split(':'),t:p[2]||'',s:p[3]||''}}).filter(o=>o.t),
+m=c=>M.replace(/\{\{\s*\w+\s*\}\}/,(c/100).toFixed(2)),
+F=()=>document.querySelector('form[action*="/cart/add"]'),
+e=(g,x,p,c)=>{const n=document.createElement(g);if(x)n.textContent=x;if(c)n.className=c;p&&p.appendChild(n);return n};
+let V=(()=>{const i=document.querySelector('form[action*="/cart/add"] [name=id]');return i&&D[i.value]?i.value:'{{ product.selected_or_first_available_variant.id }}'})(),
+A=[],X={},K=Math.min(Math.max(DEF,0),Math.max(O.length-1,0)),offers=[];
+if({{ st.use_aov | default: true, allow_false: true | json }})try{let o={{ shop.metafields.avada_bundle.offer | json }};if(typeof o==='string')o=JSON.parse(o);
+offers=(o||[]).filter(x=>x.type==='volume-discount'&&x.status==='active'&&(x.triggerProducts||[]).some(p=>String(p.id)==='{{ product.id }}'))}catch(z){}
+function rows(){const v=D[V];return O.map((o,i)=>{
+if(o.k==='sub'){const a=v.a.filter(x=>x[1]==o.r[0]);if(!a.length)return null;
+const c=a.find(x=>x[0]==(X[i]||o.r[1]))||a[0],pc=Math.round((1-c[2]/v.p)*100);return{o,i,a,c,price:c[2],was:v.p,pc,qty:1,plan:c[0]}}
+if(o.k==='bundle'){const q=+o.r[1]||1;let pc=+o.r[2]||0,of=offers.find(x=>String(x.id)==o.r[0])||(o.r[0]==='quantity-breaks'?offers[0]:0),
+t=of&&(of.discountInformation||[]).find(d=>d.quantity==q&&d.discountType==='percentage');if(t)pc=t.discountValue;
+return{o,i,price:v.p*q*(100-pc)/100|0,was:v.p*q,pc,qty:q,of:t&&of}}
+return{o,i,price:v.p,was:v.p,pc:0,qty:1}}).filter(Boolean)}
+function sync(r){const f=F();if(!f)return;const set=(n,val)=>{let i=f.querySelector('[name="'+n+'"]');
+if(val==null){i&&i.tagName==='INPUT'&&i.type==='hidden'&&i.remove();return}
+if(!i){i=document.createElement('input');i.type='hidden';i.name=n;f.appendChild(i)}i.value=val};
+set('selling_plan',r.plan||null);set('quantity',r.qty);set('properties[_aov_bundles]',r.of?JSON.stringify({offerId:r.of.id}):null);
+if(r.of&&r.pc>0&&r.of.code)fetch(R+'cart.js').then(a=>a.json()).then(c=>{const k=c.discount_codes.map(d=>d.code);if(!k.includes(r.of.code)){k.push(r.of.code);
+return fetch(R+'cart/update.js',{method:'POST',headers:J,body:JSON.stringify({discount:k.join(',')})})}}).catch(()=>0)}
+function draw(){const L=rows();s.textContent='';s.hidden=L.length<2;if(s.hidden)return;
+if(K>=L.length)K=0;e('h2',{{ blko_head | json }},s);
+L.forEach((r,j)=>{const b=e('button',0,s,'r');b.type='button';b.setAttribute('aria-pressed',j==K);b.onclick=()=>{K=j;draw()};
+e('span',0,b,'d');const g=e('span',0,b,'g');e('strong',r.o.t,g);const sub=r.o.s||(r.c&&r.c[3])||'';if(sub)e('small',sub,g);
+if(r.price<r.was)e('s',m(r.was),b);e('strong',m(r.price),b);if(SAVE&&r.pc>0)e('span','Save '+r.pc+'%',b,'t');
+if(j==K&&r.a&&r.a.length>1){const l=e('select',0,s);l.setAttribute('aria-label','Delivery frequency');
+r.a.forEach(x=>{const o=e('option',x[3],l);o.value=x[0];o.selected=x[0]==r.plan});l.onchange=()=>{X[r.i]=l.value;draw()}}});
+sync(L[K])}
+document.addEventListener('change',ev=>{const f=F(),i=f&&f.querySelector('[name=id]');if(i&&ev.target==i&&D[i.value]&&i.value!=V){V=i.value;draw()}});
+draw()})();</script>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Purchase Options","enabled_on":{"templates":["product"]},"presets":[{"name":"Blocko Purchase Options"}],"settings":[{"type":"text","id":"heading","label":"Heading","default":"How do you want it?"},{"type":"textarea","id":"options","label":"Options","info":"Set by the Blocko editor. One option per ;, fields split by |: kind, ref, title, subtitle.","default":"one||One-time|Pay once;sub||Subscribe and save|Delivered on a schedule;bundle|:3:15|Bundle and save|Buy 3, save more"},{"type":"range","id":"default_option","label":"Preselected option","min":1,"max":8,"step":1,"default":1},{"type":"checkbox","id":"use_aov","label":"Use AOV.ai offers when they exist","default":true},{"type":"checkbox","id":"show_savings","label":"Show savings %","default":true},{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},{"type":"header","content":"Show on"},{"type":"collection","id":"only_collection","label":"Only products in this collection","info":"Leave both empty to show on every product."},{"type":"text","id":"only_tag","label":"Only products with this tag"}]}
+{% endschema %}
