@@ -1,0 +1,100 @@
+{%- assign uid = block.id | default: 'blko' -%}
+{%- assign st_heading = heading | default: 'Build your box' -%}
+{%- assign st_size = size | default: 3 -%}
+{%- assign st_mid = mid | default: 10 -%}
+{%- assign st_full = full | default: 20 -%}
+{%- assign st_progress = progress | default: '{n}/{max} in your box' -%}
+{%- assign st_off = off | default: '{off}% off' -%}
+{%- assign st_pick = pick | default: 'Pick {n} more' -%}
+{%- assign st_add = add | default: 'Add box for {price}' -%}
+{%- assign box_handle = box_collection.handle | default: box_collection -%}
+{%- assign st_collection = collections[box_handle] -%}
+{%- unless shop.metafields.blocko.config.value.blocks['build-a-box'].enabled == false -%}
+<i hidden data-blko-block="build-a-box"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+  assign st_color = color | default: '#6538bd'
+  assign st_use_aov = true
+  if use_aov == false
+    assign st_use_aov = false
+  endif
+  assign oc_handle = only_collection.handle | default: only_collection
+  assign oc = collections[oc_handle]
+  assign st_only_tag = only_tag
+-%}
+{%- liquid
+  assign blko_show = true
+  if product and oc != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.id == oc.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and st_only_tag != blank
+    assign blko_tag = st_only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if blko_show -%}
+{%- capture gj -%}[{% assign sp='' %}{% for p in st_collection.products limit:8 %}{% if p.available %}{{ sp }}{"id":{{ p.first_available_variant.id }},"p":{{ p.first_available_variant.price }},"q":0,"t":{{ p.title|json }},"i":{% if p.featured_image %}{{ p.featured_image|image_url:width:96|json }}{% else %}""{% endif %}}{% assign sp=',' %}{% endif %}{% endfor %}]{%- endcapture -%}
+<style>
+.blko-bb{max-width:1200px;margin-inline:auto;padding:40px 16px;
+>*{max-width:520px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.t{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;background:#fff;color:#17151d;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:inherit;cursor:pointer}
+.on{border-color:var(--c)}
+& img{width:48px;height:48px;flex:none;border-radius:8px;object-fit:cover}
+& span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+& em{margin-left:auto;font-style:normal;font-weight:600}
+& .m{flex:none;width:28px;height:28px;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:#fff;color:#17151d;font:inherit;cursor:pointer}
+& progress{width:100%;margin:6px 0 16px;accent-color:var(--c)}
+.a{width:100%;padding:12px;border:0;border-radius:99px;background:#17151d;color:#fff;font:inherit;cursor:pointer;&:disabled{opacity:.5}}}
+</style>
+<div class="blko-bb" id="blko-bb-{{ uid }}" data-blko-data="" style="--c:{{ st_color }}" hidden>
+<h2>{{ st_heading }}</h2>
+<div class="gr"></div>
+<div class="n"></div><progress max="{{ st_size }}" value="0"></progress>
+<button type="button" class="a"></button>
+</div>
+<script>(async()=>{var s=document.getElementById('blko-bb-{{ uid }}'),$=x=>s.querySelector(x),b=$('.a'),gr=$('.gr'),pg=$('progress'),r=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',J={'Content-Type':'application/json'},N={{ st_size }},
+L={{ gj }},T=[{quantity:2,discountValue:{{ st_mid }}},{quantity:N,discountValue:{{ st_full }}}],pc=1,need=N,o,
+m=c=>{{ shop.money_format|json }}.replace(/\{\{\s*\w+\s*\}\}/,(c/100).toFixed(2)),
+e=(g,x,p)=>{var n=document.createElement(g);n.textContent=x||'';p.appendChild(n);return n};
+if({{ st_use_aov|json }})try{o={{ shop.metafields.avada_bundle.offer|json }};if(typeof o==='string')o=JSON.parse(o);
+o=(o||[]).find(x=>x.type==='bundle-builder'&&(!x.status||x.status==='active')&&x.bundleBuilderProductHandle==={{ product.handle|json }}&&(x.discountOptions||[]).length);
+if(o){var A=(await Promise.all((o.offerProducts||[]).map(p=>fetch(r+'products/'+p.handle+'.js').then(r=>r.json()).catch(()=>0)))).map(p=>{var v=p&&p.variants.find(v=>v.available);return v&&{id:v.id,p:v.price,q:0,t:p.title,i:p.featured_image&&p.featured_image+(p.featured_image.indexOf('?')<0?'?':'&')+'width=96'}}).filter(Boolean);
+if(A.length){L=A;T=o.discountOptions.slice().sort((a,c)=>a.quantity-c.quantity);pc=o.discountType!=='fixed';need=T[0].quantity;s.dataset.blkoData=JSON.stringify([{k:'aov-offer:'+o.id,v:T.map(t=>t.quantity+':'+t.discountValue+(pc?'%':'')).join(',')}]);$('h2').textContent=o.offerTitle||''}else o=0}}catch(x){o=0}
+var lb=t=>pc?t.discountValue+'%':m(t.discountValue*100),
+u=()=>{var n=0,t=0;L.forEach(i=>{n+=i.q;t+=i.q*i.p;i.x.classList.toggle('on',i.q>0);i.c.textContent=o&&i.q?i.q:'';i.d.hidden=!(o&&i.q)});
+var cu=T.filter(x=>x.quantity<=n).pop(),nx=T.find(x=>x.quantity>n),d=cu?pc?t*cu.discountValue/100:Math.min(t,cu.discountValue*100):0;
+$('.n').textContent=o?nx?'Add '+(nx.quantity-n)+' more to save '+lb(nx):'You save '+lb(cu):{{ st_progress|json }}.replace('{n}',n).replace('{max}',N)+(cu&&cu.discountValue?', '+{{ st_off|json }}.replace('{off}',cu.discountValue):'');
+pg.max=o?nx?nx.quantity:n||1:N;pg.value=n;b.disabled=n<need;
+b.textContent=(n<need?{{ st_pick|json }}.replace('{n}',need-n):{{ st_add|json }}).replace('{price}',m(Math.round(t-d)))};
+L.forEach(c=>{var x=c.x=e('div',0,gr),i;x.className='t';x.tabIndex=0;x.setAttribute('role','button');
+if(c.i){i=e('img',0,x);i.src=c.i;i.alt='';i.width=i.height=96}e('span',c.t,x);c.c=e('em',0,x);
+c.d=e('button','−',x);c.d.type='button';c.d.className='m';
+x.onclick=()=>{if(o)c.q++;else c.q=c.q?0:L.reduce((a,y)=>a+y.q,0)<N?1:0;u()};
+x.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target==x)x.click()};
+c.d.onclick=ev=>{ev.stopPropagation();c.q=o?c.q-1:0;u()}});
+u();s.hidden=false;
+b.onclick=async()=>{b.disabled=true;try{var z=Math.random().toString(36).slice(2,7),
+items=L.filter(i=>i.q).map(i=>o?{id:i.id,quantity:i.q,properties:{_aov_offerId:o.id,_aov_offerType:'bundle-builder',_aov_bundleGroup:o.id+'|'+z+'|'}}:{id:i.id,quantity:1}),
+a=await fetch(r+'cart/add.js',{method:'POST',headers:J,body:JSON.stringify({items})});if(!a.ok)throw await a.json();
+if(o&&o.code){var c=(await(await fetch(r+'cart.js')).json()).discount_codes.map(d=>d.code);if(!c.includes(o.code))c.push(o.code);
+await fetch(r+'cart/update.js',{method:'POST',headers:J,body:JSON.stringify({discount:c.join(',')})})}
+location.href=r+'cart'}catch(x){u();b.textContent=x.description||b.textContent}}})();</script>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Build a Box","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"collection","id":"box_collection","label":"Collection"},{"type":"range","id":"size","label":"Items per box","min":2,"max":6,"default":3},{"type":"range","id":"mid","label":"Saving % (2+ items)","min":0,"max":50,"default":10},{"type":"range","id":"full","label":"Saving % full box","min":0,"max":50,"default":20},{"type":"text","id":"progress","label":"Progress text"},{"type":"text","id":"off","label":"Saving text"},{"type":"text","id":"pick","label":"Button before full"},{"type":"text","id":"add","label":"Button when full"},{"type":"color","id":"color","label":"Accent color"},{"type":"checkbox","id":"use_aov","label":"Use the AOV.ai offer when there is one"},{"type":"collection","id":"only_collection","label":"Only products in this collection"},{"type":"text","id":"only_tag","label":"Only products with this tag"}]}
+{% endschema %}
