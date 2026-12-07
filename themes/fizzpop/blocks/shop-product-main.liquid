@@ -161,9 +161,14 @@
     {%- endunless -%}
     {%- if blko_hit -%}{%- assign blko_vol = o -%}{%- assign blko_mode = '1' -%}{%- break -%}{%- endif -%}
   {%- endfor -%}
+{%- elsif shop.metafields.avada_bundle.offer != blank -%}
+  {%- assign blko_mode = '2' -%}
+{%- endif -%}
+{%- if blko_mode == '2' -%}
+<script type="application/json" id="blko-aov-offer">{{ shop.metafields.avada_bundle.offer.value | default: shop.metafields.avada_bundle.offer | json }}</script>
 {%- endif -%}
 {%- if blko_mode != '0' -%}
-          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty"{% if blko_mode == '1' %} data-blko-ssr="1" data-offer-id="{{ blko_vol.id | escape }}" data-offer-code="{{ blko_vol.code | escape }}"{% else %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}"{% unless blko_mode == '1' %} aria-busy="true"{% endunless %}>
+          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty"{% if blko_mode == '1' %} data-blko-ssr="1" data-offer-id="{{ blko_vol.id | escape }}" data-offer-code="{{ blko_vol.code | escape }}"{% else %}{% if blko_mode == '2' %} data-blko-inline="1" data-product-id="{{ pd.id }}" data-collection-ids="{{ coll_ids }}" hidden{% endif %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}"{% if blko_mode == '' %} aria-busy="true"{% endif %}>
             <legend>{%- assign blko_fb = 'blko.shop.pdp.buy_more' | t -%}{% render 'blko-config', key: 'bundle-qty', field: 'heading', fallback: blko_fb %}</legend>
             {%- if blko_mode == '1' -%}
               {%- assign blko_rows = blko_vol.discountInformation | sort: 'quantity' -%}
@@ -184,7 +189,7 @@
                 {%- endif -%}
                 </span></label>
               {%- endfor -%}
-            {%- else -%}
+            {%- elsif blko_mode == '' -%}
               <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
             {%- endif -%}
           </fieldset>

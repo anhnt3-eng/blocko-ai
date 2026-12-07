@@ -106,7 +106,22 @@
       var guard = 500; while (picked() < s.n && guard--) { var c = cards[Math.floor(Math.random() * cards.length)]; setQty(c, (parseInt(c.getAttribute('data-qty'), 10) || 0) + 1); }
       paint();
     });
-    if (mix.getAttribute('data-blko-ssr')) { var mmCode = mix.getAttribute('data-offer-code'); offer = mmCode ? { code: mmCode } : null; }
+    var mmInline = (function () {
+      /* setting field delivered as a JSON string: parse it here, no network */
+      var el = document.getElementById('blko-aov-mix'), list, handle = (location.pathname.match(/\/products\/([^/?#]+)/) || [])[1], read = false, code = '';
+      if (!el || mix.getAttribute('data-blko-ssr')) return null;
+      try { list = JSON.parse(el.textContent); } catch (x) { return null; }
+      (Array.isArray(list) ? list : []).forEach(function (x) {
+        try { if (typeof x === 'string') x = JSON.parse(x); } catch (e) { return; }
+        x = x && (x.setting || x); if (typeof x === 'string') { try { x = JSON.parse(x); } catch (e) { return; } }
+        if (!x || !x.status) return;
+        read = true;
+        if (!code && x.status === 'active' && x.code && x.mixMatchProductHandle === handle) code = String(x.code);
+      });
+      return read ? { code: code } : null;
+    })();
+    if (mmInline) { offer = mmInline.code ? { code: mmInline.code } : null; }
+    else if (mix.getAttribute('data-blko-ssr')) { var mmCode = mix.getAttribute('data-offer-code'); offer = mmCode ? { code: mmCode } : null; }
     else getJson(mix.getAttribute('data-endpoint')).then(function (d) {
       var handle = (location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
       offer = ((d && d.offers) || []).filter(function (o) { return o.type === 'mix-match' && o.code && (!o.productHandle || o.productHandle === handle); })[0] || null;

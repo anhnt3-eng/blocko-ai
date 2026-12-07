@@ -150,6 +150,43 @@
     }
     function wireTier(inp, q) { inp.addEventListener('change', function () { qty.value = q; syncTier(q); paint(); }); }
     var offersUrl = tiersBox && tiersBox.getAttribute('data-endpoint');
+    /* avada_bundle.offer is a json_string metafield: Liquid inlines it, pick the offer here (same rules as the Liquid path), no network */
+    function inlineOffer() {
+      var el = document.getElementById('blko-aov-offer'), list;
+      try { list = JSON.parse(el.textContent); if (typeof list === 'string') list = JSON.parse(list); } catch (x) { return undefined; }
+      if (list && !Array.isArray(list) && typeof list === 'object') list = list.id ? [list] : Object.keys(list).map(function (k) { return list[k]; });
+      if (!Array.isArray(list) || !list.length) return undefined;
+      var gid = function (v) { return String(v == null ? '' : (v && v.id != null ? v.id : v)).split('/').pop(); };
+      var pid = tiersBox.getAttribute('data-product-id'), cids = (tiersBox.getAttribute('data-collection-ids') || '').split(',').filter(Boolean), now = Date.now();
+      var o = list.filter(function (x) {
+        if (!x || typeof x !== 'object' || !/volume/i.test(String(x.type || '')) || x.enabledDiscount === false) return false;
+        if (x.status && x.status !== 'active') return false;
+        var t0 = x.startDate ? Date.parse(x.startDate) : NaN, t1 = x.endDate ? Date.parse(x.endDate) : NaN;
+        if ((!isNaN(t0) && now < t0) || (!isNaN(t1) && now > t1)) return false;
+        var tp = (x.triggerProducts || []).map(gid), tc = (x.triggerCollections || []).map(gid);
+        if (!Array.isArray(x.discountInformation) || !x.discountInformation.length) return false;
+        return (!tp.length && !tc.length) || tp.indexOf(pid) > -1 || tc.some(function (c) { return cids.indexOf(c) > -1; });
+      })[0];
+      if (!o) return null;
+      return {
+        id: String(o.id || ''), code: o.code ? String(o.code) : null,
+        tiers: o.discountInformation.map(function (r) {
+          var q = Number(r.quantity) || 1;
+          return { quantity: q, discountType: r.discountType === 'percentage' ? 'percentage' : 'fixed', discountValue: Number(r.discountValue) || 0, label: String(r.title || '').replace(/\{\{\s*product_quantity\s*\}\}/g, q) };
+        })
+      };
+    }
+    var inl = tiersBox && tiersBox.getAttribute('data-blko-inline') ? inlineOffer() : undefined;
+    if (inl !== undefined) {
+      /* parsed fine: draw now; nothing matched = hide, no fetch */
+      tiersBox.removeAttribute('aria-busy');
+      if (inl) { offer = inl; drawTiers(); tiersBox.hidden = false; paint(); }
+      offersUrl = null;
+    } else if (tiersBox && tiersBox.getAttribute('data-blko-inline')) {
+      /* script empty or unreadable: fetch path with its skeleton */
+      for (var si = 0; si < 3; si++) { var sk = document.createElement('span'); sk.className = 'blko-rv-skel'; sk.setAttribute('aria-hidden', 'true'); tiersBox.appendChild(sk); }
+      tiersBox.setAttribute('aria-busy', 'true'); tiersBox.hidden = false;
+    }
     if (tiersBox && tiersBox.getAttribute('data-blko-ssr')) {
       /* tiers rendered by Liquid from the avada_bundle.offer metafield: adopt them, no fetch, no redraw */
       offer = { id: tiersBox.getAttribute('data-offer-id'), code: tiersBox.getAttribute('data-offer-code') || null, tiers: [] };
