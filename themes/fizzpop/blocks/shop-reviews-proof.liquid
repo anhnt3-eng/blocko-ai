@@ -32,7 +32,7 @@
 {%- if pf != blank -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}"{% if pf_ssr %} data-ssr="1"{% else %} hidden{% endif %}>
-  <i hidden data-blko-block="reviews"></i>
+  <i hidden data-blko-block="reviews" data-blko-data='{% if pf_num > 0 and pf_count > 0 %}[{"k":"reviews:{{ pf.id }}","v":"{{ pf_num | round: 1 }}/{{ pf_count }}"}]{% endif %}'></i>
   <div class="blko-container blko-proof__grid">
     <div class="blko-proof__sum">
       <p class="blko-eyebrow">{{ eyebrow | escape }}</p>

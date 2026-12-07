@@ -9,7 +9,7 @@
 -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-fixed', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" aria-labelledby="inside-title" id="app-bundle-fixed" data-blko-app="bundle-fixed" data-shop-bundle-inside data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}" data-handle="{{ product.handle }}" data-cans="{{ 'blko.shop.bundle.cans' | t }}" data-see="{{ 'blko.shop.bundle.see_flavor' | t }}"{% if items.size == 0 %} hidden{% endif %}>
-  <i hidden data-blko-block="bundle-fixed"></i>
+  <i hidden data-blko-block="bundle-fixed" data-blko-data=""></i>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="inside-title">{% render 'blko-config', key: 'bundle-fixed', field: 'heading', fallback: heading, esc: true %}</h2><p data-bp-lede>{{ 'blko.shop.bundle.inside_text' | t: count: items.size }}</p></div>
     <ul class="blko-bp__flavors" data-bp-flavors>

@@ -12,6 +12,14 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
   var tpl = function (s, o) { return String(s || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
+  /* data coverage: tell the Blocko beacon which store data a block shows (set on its marker) */
+  var report = function (block, k, v) { $$('i[data-blko-block="' + block + '"]').forEach(function (m) { m.setAttribute('data-blko-data', JSON.stringify([{ k: k, v: v }])); }); };
+  var reportOffer = function (o) {
+    if (!o || !o.id || !o.tiers || !o.tiers.length) return;
+    var v = o.tiers.slice().sort(function (a, b) { return a.quantity - b.quantity; }).filter(function (t) { return t.discountValue; })
+      .map(function (t) { return t.quantity + ':' + t.discountValue + (t.discountType === 'percentage' ? '%' : ''); }).join(',');
+    if (v) report('bundle-qty', 'aov-offer:' + String(o.id).split('/').pop(), v);
+  };
   var section = $('[data-shop-pdp]');
   var dataEl = section && $('script[data-shop-pdp-data]', section);
   var data = dataEl ? JSON.parse(dataEl.textContent) : null;
@@ -180,7 +188,7 @@
     if (inl !== undefined) {
       /* parsed fine: draw now; nothing matched = hide, no fetch */
       tiersBox.removeAttribute('aria-busy');
-      if (inl) { offer = inl; drawTiers(); tiersBox.hidden = false; paint(); }
+      if (inl) { offer = inl; drawTiers(); tiersBox.hidden = false; paint(); reportOffer(offer); }
       offersUrl = null;
     } else if (tiersBox && tiersBox.getAttribute('data-blko-inline')) {
       /* script empty or unreadable: fetch path with its skeleton */
@@ -195,6 +203,7 @@
         offer.tiers.push({ quantity: q, discountType: inp.getAttribute('data-type'), discountValue: parseFloat(inp.getAttribute('data-value')) || 0 });
         wireTier(inp, q);
       });
+      reportOffer(offer);
     }
     var offersPromise = offersUrl ? fetch(offersUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; }) : Promise.resolve({ offers: [] });
     /* loading: skeleton rows are in the markup; last answer is cached per url so the next PDP paints at once */
@@ -206,7 +215,7 @@
       if (!vol) { offer = null; tier = null; drawnId = null; $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.hidden = true; paint(); return; }
       var sig = vol.id + JSON.stringify(vol.tiers); if (sig === drawnId) return;
       $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); });
-      offer = vol; drawnId = sig; drawTiers(); tiersBox.hidden = false; paint();
+      offer = vol; drawnId = sig; drawTiers(); tiersBox.hidden = false; paint(); reportOffer(offer);
     }
     /* fetch only as fallback: server-rendered tiers (or no metafield offer) have no endpoint */
     if (offersUrl) {
@@ -243,6 +252,7 @@
           var prog = d.program || {}, rate = Number(prog.pointsPerCurrency || prog.points_per_dollar || prog.rate || 0);
           if (!rate) { var earn = (prog.earn || []).filter(function (x) { return /purchase|order|spend/i.test((x.title || x.name || '') + (x.type || '')); })[0]; rate = earn ? Number(earn.rate || earn.points || 0) : 0; }
           if (!rate) return;
+          report('loyalty-points', 'joy-points', String(rate));
           $$('[data-blko-points]', pbox).forEach(function (e) { e.setAttribute('data-rate', rate); });
           var bal = $('[data-blko-balance]', pbox); if (bal && d.customer) bal.textContent = Number(d.customer.points || 0).toLocaleString(document.documentElement.lang || 'en-US');
           pbox.hidden = false; paint();
@@ -277,6 +287,7 @@
       .then(function (d) {
         fo = (d.offers || []).filter(function (o) { return o.type === 'fbt' && o.products && o.products.length; })[0];
         if (!fo) return null;
+        report('bundle-fbt', 'aov-offer:' + String(fo.id).split('/').pop(), fo.discountType === 'percentage' ? fo.discountValue + '%' : Number(fo.discountValue || 0).toFixed(2));
         var handles = fo.products.map(function (p) { return p.handle; }).filter(Boolean).slice(0, 3);
         return Promise.all(handles.map(function (h) { return fetch((cfg.root || '/') + 'products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }));
       })

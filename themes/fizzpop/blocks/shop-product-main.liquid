@@ -130,7 +130,7 @@
           {%- endunless -%}
 
 {%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-qty', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-          <i hidden data-blko-block="bundle-qty"></i>
+          <i hidden data-blko-block="bundle-qty" data-blko-data=""></i>
 {%- comment -%} Metafield first: avada_bundle.offer is rendered here, the proxy fetch in shop-pdp.js only runs when the metafield is missing. {%- endcomment -%}
 {%- assign blko_mf = shop.metafields.avada_bundle.offer.value -%}
 {%- assign blko_mode = '' -%}
@@ -198,7 +198,8 @@
 
           {%- if has_plans -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'subscribe', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-            <i hidden data-blko-block="subscribe"></i>
+{%- assign blko_sg = pd.selling_plan_groups.first -%}{%- assign blko_sa = blko_sg.selling_plans.first.price_adjustments.first -%}
+            <i hidden data-blko-block="subscribe"{% if blko_sa.value_type == 'percentage' %} data-blko-data='[{"k":"subscription:{{ blko_sg.id }}","v":"{{ blko_sa.value }}%"}]'{% endif %}></i>
             <fieldset class="blko-subbox" id="app-subscribe" data-blko-app="subscribe">
               <legend>{%- assign blko_fb = 'blko.shop.pdp.purchase_options' | t -%}{% render 'blko-config', key: 'subscribe', field: 'heading', fallback: blko_fb %}</legend>
               <label class="blko-popt"><input type="radio" form="shop-pdp-form" name="purchase" value="once" checked><span>{{ 'blko.shop.pdp.one_time' | t }}</span></label>
@@ -241,7 +242,7 @@
           {%- endif -%}
 
 {%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-points', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-        <i hidden data-blko-block="loyalty-points"></i>
+        <i hidden data-blko-block="loyalty-points" data-blko-data=""></i>
         <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" hidden>
           <span data-blko-state="guest"{% if customer %} hidden{% endif %}>{{ 'blko.shop.pdp.points_guest_html' | t }} <a class="blko-link" href="{% render 'login-url', mode: 'register' %}" data-track="link-pdp-join">{{ 'blko.shop.pdp.points_join' | t }}</a></span>
           <span data-blko-state="member"{% unless customer %} hidden{% endunless %}>{{ 'blko.shop.pdp.points_member_html' | t }}</span>

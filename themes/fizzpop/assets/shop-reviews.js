@@ -26,6 +26,9 @@
         unSkel();
         if (!d || d.connected === false) return;
         var sm = d.summary || {}; if (d.count == null) d.count = sm.count; if (d.average == null) d.average = sm.average;
+        /* data coverage: tell the Blocko beacon which rating this block shows */
+        var mk = root.querySelector('i[data-blko-block]'), avgN = Number(d.average), cntN = Number(d.count);
+        if (mk && avgN > 0 && cntN > 0) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + root.getAttribute('data-product-id'), v: (Math.round(avgN * 10) / 10) + '/' + cntN }]));
         if (root.getAttribute('data-shop-reviews') === 'proof') proof(root, d); else full(root, d);
       }).catch(function () { if (!/shopifycdn\.com$/.test(location.hostname)) unSkel(); /* Canvas preview: proxy unreachable, keep skeletons so the layout reads right */ });
   });
