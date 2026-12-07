@@ -25,7 +25,7 @@
   endif
 -%}
 {%- if blko_show and product -%}
-<div class="blko-pe" id="blko-pe-{{ section.id }}" hidden style="--c:{{ section.settings.color }}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v10M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/></svg></span><b></b></div>
+<div class="blko-pe" id="blko-pe-{{ section.id }}" data-blko-data="" hidden style="--c:{{ section.settings.color }}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v10M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/></svg></span><b></b></div>
 <script>
 (function () {
 var root = document.getElementById('blko-pe-{{ section.id }}');
@@ -40,7 +40,7 @@ return r.json();
 if (!d.connected) throw 0;
 (d.program.earn || []).forEach(function (e) {
 var m = /(\d+)\s*pts?\s*per\s*\$([\d.]+)/.exec(e.label || '');
-if (m) rate = Number(m[1]) / Number(m[2]);
+if (m) { rate = Number(m[1]) / Number(m[2]); root.setAttribute('data-blko-data', JSON.stringify([{k: 'joy-points', v: String(Math.round(rate * 100) / 100)}])); }
 });
 var pts = Math.floor(price * rate);
 if (!pts) throw 0;

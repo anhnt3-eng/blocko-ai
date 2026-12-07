@@ -37,7 +37,7 @@
 .blko-qb .n{display:flex;align-items:center;border-radius:99px;background:rgba(0,0,0,.06)}.blko-qb .n button{width:36px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;font-size:18px;cursor:pointer}.blko-qb .n i{min-width:20px;text-align:center;font-style:normal;font-weight:700}
 .blko-qb .src{margin:0;font-size:13px;opacity:.6}.blko-qb .src:empty{display:none}
 </style>
-<div class="blko-qb" id="blko-qb-{{ section.id }}" style="--c:{{ st.color | default: 'var(--color-primary,var(--color-accent,var(--accent,var(--primary,#17151d))))' }}"><h2></h2><div></div><p class="src"></p><div class="q"><span class="n"><button type="button">-</button><i>1</i><button type="button">+</button></span><button type="button">{{ st.button }}</button></div></div>
+<div class="blko-qb" id="blko-qb-{{ section.id }}" data-blko-data="" style="--c:{{ st.color | default: 'var(--color-primary,var(--color-accent,var(--accent,var(--primary,#17151d))))' }}"><h2></h2><div></div><p class="src"></p><div class="q"><span class="n"><button type="button">-</button><i>1</i><button type="button">+</button></span><button type="button">{{ st.button }}</button></div></div>
 <script>(async()=>{
 const s=document.getElementById('blko-qb-{{ section.id }}'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',J={'Content-Type':'application/json'},
 M={{ shop.money_format | json }},V0={{ product.selected_or_first_available_variant.id }},P0={{ product.selected_or_first_available_variant.price }},
@@ -57,6 +57,7 @@ if(!o&&X){L.textContent='';e('small','Live prices load on your store',L);b.style
 D=o&&o.discountInformation;
 if(D&&D.length)k=Math.max(0,D.findIndex(t=>t.isDefault));
 else{o=0;D=[{%- for n in (1..3) -%}{%- assign a = 'off' | append: n -%}{%- assign g = 'tag' | append: n -%}{%- assign d = st[a] | default: 0 -%}{quantity:{{ n }},discountType:'percentage',discountValue:{{ d }},isDefault:true,badgeText:{{ st[g] | json }},title:{{ st.buy | append: ' ' | append: n | json }},subTitle:{{ st.save | append: ' ' | append: d | append: '%' | json }}},{%- endfor -%}]}
+if(o)s.dataset.blkoData=JSON.stringify([{k:'aov-offer:'+o.id,v:D.map(t=>t.quantity+':'+(t.discountType==='percentage'?t.discountValue+'%':(+t.discountValue).toFixed(2))).join(',')}]);
 s.querySelector('h2').textContent=(o&&o.volumeTitle)||{{ st.heading | json }};
 const p=P[(F()||{}).value]||P0;
 D.forEach((t,i)=>{const q=t.quantity,pc=t.discountType==='percentage',d=pc?t.discountValue:0,full=p*q,

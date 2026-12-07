@@ -1,0 +1,66 @@
+{%- unless shop.metafields.blocko.config.value.blocks['discounts'].enabled == false -%}
+<i hidden data-blko-block="discounts"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- liquid
+assign s = section.settings
+assign pl = ''
+if s.style == 'bar'
+  assign pl = 'announcement'
+elsif s.style == 'drawer'
+  assign pl = 'cart-drawer'
+endif
+-%}
+<style>
+.blko-dc{font:inherit;color:#17151d}
+.blko-dc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.blko-dc li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.blko-dc small{opacity:.7}
+.blko-dc button{font:inherit;cursor:pointer;border:1px dashed var(--c);background:transparent;color:inherit;border-radius:6px;padding:2px 10px}
+.blko-dc button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.blko-dc-bar{background:var(--c);color:#fff;padding:10px 16px;text-align:center}
+.blko-dc-bar ul{justify-content:center}.blko-dc-bar li{justify-content:center}
+.blko-dc-bar button{border-color:#fff}
+.blko-dc-badge{max-width:1200px;margin-inline:auto;padding:8px 16px}
+.blko-dc-badge strong{background:var(--c);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600}
+.blko-dc-drawer{padding:12px 16px;border:1px solid rgba(0,0,0,.12);border-radius:12px}
+.blko-dc-drawer ul{flex-direction:column;gap:10px}
+.blko-dc-drawer strong{color:var(--c)}
+</style>
+<div class="blko-dc blko-dc-{{ s.style }}" id="blko-dc-{{ section.id }}" style="--c:{{ s.color }}"{% if pl != blank %} data-blko-placement="{{ pl }}"{% endif %} data-blko-data="" hidden>
+<ul></ul>
+</div>
+<script>(()=>{var el=document.getElementById('blko-dc-{{ section.id }}'),ul=el.querySelector('ul'),ST={{ s.style | json }},LIM={{ s.limit | default: 3 | json }},PID={{ product.id | json }},CI={{ product.collections | map: 'id' | json }},mf={{ shop.money_format | json }},
+T={off:{{ s.off | json }},code:{{ s.code_text | json }},copy:{{ s.copy | json }},copied:{{ s.copied | json }},sub:{{ s.min_subtotal | json }},qty:{{ s.min_qty | json }},ends:{{ s.ends | json }}};
+function $(n){var c=Math.round(n*100);return window.Shopify&&Shopify.formatMoney?Shopify.formatMoney(c,mf):n.toFixed(2)}
+function ok(d){var a=d.appliesTo||{};if(ST!=='badge'||a.type==='all')return true;if(!PID)return false;
+if(a.type==='products')return a.ids.indexOf(String(PID))>-1;return a.ids.some(function(i){return CI.map(String).indexOf(i)>-1})}
+function add(p,t,c){var e=document.createElement(t);e.textContent=t==='button'?c:p;if(c&&t!=='button')e.className=c;return e}
+fetch('{{ shop.secure_url }}/apps/blocko/discounts',{headers:{Accept:'application/json'}}).then(function(x){return x.json()}).then(function(r){
+var list=(r.discounts||[]).filter(ok).slice(0,LIM);if(!list.length)return;
+list.forEach(function(d){var li=document.createElement('li'),off=T.off.replace('{value}',d.value.slice(-1)==='%'?d.value:$(+d.value)),m=[];
+li.appendChild(add(off,'strong'));if(d.title&&ST!=='badge')li.appendChild(add(d.title,'span'));
+if(d.minimum)m.push(d.minimum.type==='subtotal'?T.sub.replace('{amount}',$(d.minimum.value)):T.qty.replace('{qty}',d.minimum.value));
+if(d.endsAt&&T.ends)m.push(T.ends.replace('{date}',new Date(d.endsAt).toLocaleDateString()));
+if(m.length)li.appendChild(add(m.join(', '),'small'));
+if(d.code){li.appendChild(add(T.code.replace('{code}',d.code),'span'));var b=add('','button',T.copy);b.type='button';
+b.onclick=function(){var done=function(){b.textContent=T.copied;setTimeout(function(){b.textContent=T.copy},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(d.code).then(done,function(){});else done()};li.appendChild(b)}
+ul.appendChild(li)});
+el.setAttribute('data-blko-data',JSON.stringify(list.map(function(d){return{k:'discount:'+d.id,v:d.value.slice(-1)==='%'?d.value:(+d.value).toFixed(2)}})));
+el.hidden=false}).catch(function(){})})();</script>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Discounts","enabled_on":{"templates":["product","cart","index","collection"],"groups":["header"]},"presets":[{"name":"Blocko Discounts"}],
+"settings":[
+{"type":"select","id":"style","label":"Style","default":"bar","options":[{"value":"bar","label":"Announcement bar"},{"value":"badge","label":"Product badge"},{"value":"drawer","label":"Cart drawer line"}]},
+{"type":"number","id":"limit","label":"Discounts to show","default":3},
+{"type":"text","id":"off","label":"Discount text","default":"{value} off"},
+{"type":"text","id":"code_text","label":"Code text","default":"Use code {code}"},
+{"type":"text","id":"copy","label":"Copy button","default":"Copy code"},
+{"type":"text","id":"copied","label":"Copied text","default":"Copied"},
+{"type":"text","id":"min_subtotal","label":"Minimum spend text","default":"Spend {amount} or more"},
+{"type":"text","id":"min_qty","label":"Minimum items text","default":"Buy {qty} or more"},
+{"type":"text","id":"ends","label":"Ends text","default":"Ends {date}"},
+{"type":"color","id":"color","label":"Accent color","default":"#6538bd"},
+{"type":"paragraph","content":"Shows your active Shopify discounts, automatic and code. Nothing shows when there are none. Product badge shows only discounts that apply to the product."}]}
+{% endschema %}

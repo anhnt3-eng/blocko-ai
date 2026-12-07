@@ -34,7 +34,7 @@
 .blko-fb img{width:40px;height:40px;border-radius:8px;object-fit:cover}
 .blko-fb button{width:100%;padding:12px;border:0;border-radius:99px;background:#17151d;color:#fff;font:inherit;cursor:pointer}
 </style>
-<div class="blko-fb" id="blko-fb-{{ section.id }}" style="--c:{{ st.color }}"><h2></h2><p></p><div class="l"></div><button type="button"></button></div>
+<div class="blko-fb" id="blko-fb-{{ section.id }}" data-blko-data="" style="--c:{{ st.color }}"><h2></h2><p></p><div class="l"></div><button type="button"></button></div>
 <script>(async()=>{
 const s=document.getElementById('blko-fb-{{ section.id }}'),R=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',J={'Content-Type':'application/json'},
 M={{ shop.money_format | json }},T={{ st.button | json }},b=s.querySelector('button'),L=s.querySelector('.l'),
@@ -51,6 +51,7 @@ if(!o){I.push(...[{%- for p in st.list -%}{%- if p.available and p.id != product
 if(I.length<2)try{(await(await fetch(R+'recommendations/products.json?product_id={{ product.id }}&limit=2&intent=complementary')).json()).products.filter(p=>p.available).forEach(p=>add(p,0))}catch(x){}}
 const pc=!o||o.discountType==='percentage',dv=o?(o.enabledDiscount?o.discountValue||0:0):{{ st.off }},
 vt=pc?dv+'%':m(dv*100);
+if(o)s.dataset.blkoData=JSON.stringify([{k:'aov-offer:'+o.id,v:pc?dv+'%':(+dv).toFixed(2)}]);
 s.querySelector('h2').textContent=o?o.offerTitle||'':{{ st.heading | json }};
 const dp=s.querySelector('p');dp.textContent=o?(o.offerDescription||'').replace(/\{\{\s*value_discount\s*\}\}/,vt):'';dp.hidden=!dp.textContent;
 const C=I.map(i=>{const l=e('label',0,L),k=e('input',0,l);l.className='r';k.type='checkbox';k.checked=!o||o.autoSelectOfferedItems!==false||!!i.t;k.disabled=!!i.t;k.onchange=u;

@@ -27,7 +27,7 @@
 -%}
 {%- if blko_show and product -%}
 {%- if product.featured_image -%}{%- assign blko_img = product.featured_image | image_url: width: 96 -%}{%- endif -%}
-<div id="blko-reviews" data-blko-rv style="--c:{{ section.settings.color | default: 'var(--color-primary,var(--color-accent,var(--accent,var(--primary,#17151d))))' }}"><script type="application/json" data-blko-cfg>{"variant":{{ section.settings.variant | json }},"form":{{ section.settings.review_form | json }},"heading":{{ section.settings.heading | json }},"label":{{ section.settings.label | json }},"empty":{{ section.settings.empty | json }},"section":"{{ section.id }}","productId":"{{ product.id }}","handle":{{ product.handle | json }},"productTitle":{{ product.title | json }},"image":{{ blko_img | json }},"name":{{ customer.first_name | json }},"email":{{ customer.email | json }}}</script></div>
+<div id="blko-reviews" data-blko-rv data-blko-data="" style="--c:{{ section.settings.color | default: 'var(--color-primary,var(--color-accent,var(--accent,var(--primary,#17151d))))' }}"><script type="application/json" data-blko-cfg>{"variant":{{ section.settings.variant | json }},"form":{{ section.settings.review_form | json }},"heading":{{ section.settings.heading | json }},"label":{{ section.settings.label | json }},"empty":{{ section.settings.empty | json }},"section":"{{ section.id }}","productId":"{{ product.id }}","handle":{{ product.handle | json }},"productTitle":{{ product.title | json }},"image":{{ blko_img | json }},"name":{{ customer.first_name | json }},"email":{{ customer.email | json }}}</script></div>
 {%- endif -%}
 {%- endunless -%}
 {% schema %}

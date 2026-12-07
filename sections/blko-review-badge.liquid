@@ -2,7 +2,7 @@
 <i hidden data-blko-block="review-badge"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 <script src="{{ shop.secure_url }}/apps/blocko/review-badge.js" defer></script>
-<div class="blko-rb-cfg" id="blko-rb-{{ section.id }}" data-blko-rb hidden><script type="application/json" data-blko-cfg>{"selector":{{ section.settings.selector | json }},"showCount":{{ section.settings.show_count | json }},"min":{{ section.settings.min_rating | default: 0 | json }},"label":{{ section.settings.label | default: 'reviews' | json }}}</script></div>
+<div class="blko-rb-cfg" id="blko-rb-{{ section.id }}" data-blko-rb data-blko-data="" hidden><script type="application/json" data-blko-cfg>{"selector":{{ section.settings.selector | json }},"showCount":{{ section.settings.show_count | json }},"min":{{ section.settings.min_rating | default: 0 | json }},"label":{{ section.settings.label | default: 'reviews' | json }}}</script></div>
 {%- endunless -%}
 {% schema %}
 {"name":"Blocko Star badge","settings":[{"type":"paragraph","content":"Adds stars and a review count to product cards on collection, search and home pages. One install covers every page."},{"type":"checkbox","id":"show_count","label":"Show review count","default":true},{"type":"select","id":"min_rating","label":"Minimum rating to show","default":"0","options":[{"value":"0","label":"Show all"},{"value":"3","label":"3 stars and up"},{"value":"4","label":"4 stars and up"},{"value":"4.5","label":"4.5 stars and up"}]},{"type":"text","id":"label","label":"Reviews word (screen readers)","default":"reviews"},{"type":"text","id":"selector","label":"Card CSS selector (blank = auto)"}],"presets":[{"name":"Blocko Star badge"}],"enabled_on":{"groups":["footer"]}}

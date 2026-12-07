@@ -2,7 +2,7 @@
 <i hidden data-blko-block="drawer-upsell"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- assign s = section.settings -%}
-<div data-blko-drawer id="blko-du-{{ section.id }}" style="--blko-accent:{{ s.color }}">
+<div data-blko-drawer id="blko-du-{{ section.id }}" data-blko-placement="cart-drawer"{% if s.source == "aov" %} data-blko-data=""{% endif %} style="--blko-accent:{{ s.color }}">
 <script type="application/json" data-blko-cfg>
 {"moneyFormat":{{ shop.money_format | json }},"title":{{ s.title | json }},"empty":{{ s.empty | json }},"checkout":{{ s.co | json }},"viewCart":{{ s.vc | json }},"upsell":{"source":{{ s.source | json }},"title":{{ s.uh | json }},"add":{{ s.add | json }},"limit":{{ s.limit }}{%- if s.source == "aov" -%},"offers":{{ shop.metafields.avada_bundle.offer | json }}{%- endif -%} } }
 </script>

@@ -46,7 +46,7 @@
 {%- assign blko_n = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
 {%- assign blko_rv = product.metafields.reviews.rating.value -%}
 {%- if blko_n > 0 and blko_rv.rating -%}{%- assign blko_avg = blko_rv.rating | times: 5.0 | divided_by: blko_rv.scale_max | round: 1 -%}{%- endif -%}
-<a class="blko-rs" id="blko-rs-{{ section.id }}" href="#blko-reviews" hidden{% if blko_avg %} data-n="{{ blko_n }}" data-avg="{{ blko_avg }}"{% endif %} data-pid="{{ product.id }}" data-label="{{ blko_label | escape }}" data-empty="{{ blko_empty | escape }}" data-show-empty="{{ section.settings.show_empty }}">
+<a class="blko-rs" id="blko-rs-{{ section.id }}" href="#blko-reviews" data-blko-data="" hidden{% if blko_avg %} data-n="{{ blko_n }}" data-avg="{{ blko_avg }}"{% endif %} data-pid="{{ product.id }}" data-label="{{ blko_label | escape }}" data-empty="{{ blko_empty | escape }}" data-show-empty="{{ section.settings.show_empty }}">
 <span class="s" aria-hidden="true" style="font-size:{{ blko_px }}px"><i style="width:0"></i></span><span class="t"></span>
 </a>
 <script>
@@ -57,6 +57,7 @@ var t=a.querySelector('.t'),f=a.querySelector('i'),d=a.dataset;
 function show(n,avg){
 if(!n&&d.showEmpty!=='true')return;
 f.style.width=(n?avg*20:0)+'%';
+if(n)a.setAttribute('data-blko-data',JSON.stringify([{k:'reviews:'+d.pid,v:avg+'/'+n}]));
 t.textContent=n?avg+' ('+n+' '+d.label+')':d.empty;
 a.setAttribute('aria-label',n?avg+' out of 5, '+n+' '+d.label:d.empty);
 if(!document.getElementById('blko-reviews'))a.removeAttribute('href');

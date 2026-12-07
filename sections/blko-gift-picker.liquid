@@ -10,29 +10,62 @@
 .blko-gp button{margin-top:auto;padding:10px;border:0;border-radius:99px;background:var(--c);color:#fff;font:inherit}
 .blko-gp button:disabled{opacity:.6}
 </style>
-{% assign o = section.settings %}<div class="blko-gp" id="blko-gp-{{ section.id }}" style="--c:{{ o.color }}" data-min="{{ o.min | times: 100 }}">
+{%- liquid
+assign o = section.settings
+assign now = 'now' | date: '%s' | plus: 0
+assign camp = nil
+assign min = o.min | times: 100
+if o.use_aov
+  for c in shop.metafields.avada_free_gifts.giftCampaigns.value
+    assign e = c.endDate | date: '%s' | plus: 0
+    assign sd = c.startDate | date: '%s' | plus: 0
+    assign th = c.discountInformation.first.triggerValue | default: c.minimumTriggerValue | times: 100 | round
+    if c.status == 'active' and c.type == 'gift-with-cart-value' and c.triggerType == 'cart-value' and sd <= now and c.giftProducts.size > 0 and th > 0
+      unless c.enabledEndDate and e < now
+        assign camp = c
+        assign min = th
+        break
+      endunless
+    endif
+  endfor
+endif
+if camp
+  assign did = camp.discountCodeAppId | split: '/' | last
+  assign prop = camp.id | append: '~tca~d' | append: did
+endif
+-%}
+<div class="blko-gp" id="blko-gp-{{ section.id }}" style="--c:{{ o.color }}" data-min="{{ min }}"{% if camp %} data-blko-data=""{% endif %}>
 <h2>{{ o.heading }}</h2>
-<p hidden></p><div class="g" hidden>{% for i in (1..3) %}{% assign k = 'gift_' | append: i %}{% assign p = o[k] %}
+<p hidden></p><div class="g" hidden>{% for i in (1..3) %}{%- liquid
+if camp
+  assign p = all_products[camp.giftProducts[forloop.index0].handle]
+else
+  assign k = 'gift_' | append: i
+  assign p = o[k]
+endif
+-%}
 {% if p != blank %}{% assign v = p.variants | where: 'available' | first %}
 {% if v %}<div class="c" data-v="{{ v.id }}">{% if p.featured_image %}<img width="200" height="200" src="{{ p.featured_image | image_url: width: 200 }}" alt="" loading="lazy">{% endif %}
 <strong>{{ p.title }}</strong><span><s>{{ v.price | money }}</s> <b>{{ o.free }}</b></span>
 <button>{{ o.choose }}</button></div>{% endif %}{% endif %}{% endfor %}
 </div></div>
-<script>(()=>{var s=document.getElementById('blko-gp-{{ section.id }}'),r=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',mn=+s.dataset.min,L={{ o.locked | json }},C={{ o.choose | json }},H={{ o.chosen | json }},mf={{ shop.money_format | json }},lk=s.querySelector('p'),g=s.querySelector('.g');
+<script>(()=>{var s=document.getElementById('blko-gp-{{ section.id }}'),r=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/',mn=+s.dataset.min,ID={{ camp.id | json }},PR={{ prop | json }},CODE={{ camp.code | json }},L={{ o.locked | json }},C={{ o.choose | json }},H={{ o.chosen | json }},mf={{ shop.money_format | json }},lk=s.querySelector('p'),g=s.querySelector('.g');
 function $(c){return window.Shopify&&Shopify.formatMoney?Shopify.formatMoney(c,mf):(c/100).toFixed(2)}
 function j(u,b){return fetch(r+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(x=>{if(!x.ok)throw 0})}
 function rm(a){return a.reduce((p,i)=>p.then(()=>j('cart/change.js',{id:i.key,quantity:0})),Promise.resolve())}
-function gf(i){return(i.properties||{})._blko_gift==='1'}
+function gf(i){var q=i.properties||{};return ID?String(q._aovCampId||'').split('~')[0]==ID:q._blko_gift==='1'}
+if(ID)s.dataset.blkoData=JSON.stringify([{k:'aov-gift:'+ID,v:(mn/100).toFixed(2)}]);
 fetch(r+'cart.js').then(x=>x.json()).then(c=>{var gs=c.items.filter(gf),sub=c.items.reduce((t,i)=>t+(gf(i)?0:i.final_line_price),0);
 if(sub<mn){g.hidden=true;lk.hidden=false;lk.textContent=L.replace('{amount}',$(mn-sub));if(gs.length)rm(gs).then(()=>location.reload());return}
 lk.hidden=!(g.hidden=false);
 s.querySelectorAll('.c').forEach(e=>{var b=e.querySelector('button'),on=gs.some(i=>i.variant_id==e.dataset.v);e.classList.toggle('on',on);b.textContent=on?H:C;
-b.disabled=on;b.onclick=()=>{b.disabled=true;j('cart/add.js',{items:[{id:+e.dataset.v,quantity:1,properties:{_blko_gift:'1'}}]}).then(()=>rm(gs)).then(()=>location.reload()).catch(()=>{b.disabled=false})}})})})();</script>
+b.disabled=on;b.onclick=()=>{b.disabled=true;j('cart/add.js',{items:[{id:+e.dataset.v,quantity:1,properties:ID?{_aovCampId:PR}:{_blko_gift:'1'}}]}).then(()=>rm(gs)).then(()=>CODE&&fetch(r+'cart.js').then(x=>x.json()).then(c=>{var cs=c.discount_codes.map(d=>d.code);return cs.includes(CODE)||j('cart/update.js',{discount:cs.concat(CODE).join(',')})})).then(()=>location.reload()).catch(()=>{b.disabled=false})}})})})();</script>
 {%- endunless -%}
 {% schema %}
 {"name":"Blocko Gift Picker","enabled_on":{"templates":["cart"]},"presets":[{"name":"Blocko Gift Picker"}],
 "settings":[
 {"type":"text","id":"heading","label":"Heading","default":"Choose your free gift"},
+{"type":"checkbox","id":"use_aov","label":"Use the AOV.ai free gift campaign when there is one","default":true},
 {"type":"number","id":"min","label":"Minimum spend","default":75},
 {"type":"product","id":"gift_1","label":"Gift 1"},
 {"type":"product","id":"gift_2","label":"Gift 2"},
@@ -42,5 +75,5 @@ b.disabled=on;b.onclick=()=>{b.disabled=true;j('cart/add.js',{items:[{id:+e.data
 {"type":"text","id":"free","label":"Free label","default":"Free"},
 {"type":"text","id":"locked","label":"Locked text","default":"Spend {amount} more to choose a free gift"},
 {"type":"color","id":"color","label":"Accent color","default":"#6538bd"},
-{"type":"paragraph","content":"Create an automatic discount: 100% off these gift products with the same minimum spend, so checkout charges 0."}]}
+{"type":"paragraph","content":"AOV mode: an active AOV.ai cart-value gift campaign sets the gifts, the minimum spend and the discount. Settings mode: the gifts above, so create an automatic discount: 100% off these gift products with the same minimum spend, so checkout charges 0."}]}
 {% endschema %}
