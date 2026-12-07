@@ -22,8 +22,18 @@
   </div>
 </section>
 
+{%- comment -%} Metafield first: the discount code of the matching active avada_bundle.mixMatchOffers entry is read here; the proxy fetch only runs when no entry could be read. {%- endcomment -%}
+{%- assign blko_mm_read = false -%}
+{%- assign blko_mm_code = '' -%}
+{%- assign blko_mm_all = shop.metafields.avada_bundle.mixMatchOffers.value -%}
+{%- for m in blko_mm_all -%}
+  {%- assign blko_s = m.setting.value | default: m.setting | default: m -%}
+  {%- if blko_s.status == blank -%}{%- continue -%}{%- endif -%}
+  {%- assign blko_mm_read = true -%}
+  {%- if blko_s.status == 'active' and blko_s.code != blank and blko_s.mixMatchProductHandle == product.handle -%}{%- assign blko_mm_code = blko_s.code -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-mix', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-<section class="blko-section blko-section--tint" aria-labelledby="mm-pick-title" id="app-bundle-mix" data-blko-app="bundle-mix" data-shop-mix data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}" data-threshold="{{ thr | times: 100 }}">
+<section class="blko-section blko-section--tint" aria-labelledby="mm-pick-title" id="app-bundle-mix" data-blko-app="bundle-mix" data-shop-mix{% if blko_mm_read %} data-blko-ssr="1" data-offer-code="{{ blko_mm_code | escape }}"{% else %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-threshold="{{ thr | times: 100 }}">
   <i hidden data-blko-block="bundle-mix"></i>
   <div class="blko-container">
     <h2 id="mm-pick-title" class="blko-sr">{{ 'blko.shop.mix.choose' | t }}</h2>

@@ -1,5 +1,5 @@
 {% doc %}
-  FAQ page body. Questions come from the metaobject type (fields: question, answer, category) and are server rendered with FAQPage JSON-LD. When the type has no entries the block asks Blocko (/apps/blocko/faq) and content-faq.js renders the groups. Needs page_js content-faq.js and faq.css.
+  FAQ page body. Questions come from the metaobject type (fields: question, answer, category) and are server rendered with FAQPage JSON-LD. The Chatty metafields avada_faq.questions / categories come first; then the metaobject type. When neither has entries the block asks Blocko (/apps/blocko/faq) and content-faq.js renders the groups. Needs page_js content-faq.js and faq.css.
   @param {string} [type] - metaobject type handle (default faq_item)
   @param {string} [help_title]
   @param {string} [help_text]
@@ -9,14 +9,44 @@
 {%- liquid
   assign type = type | default: 'faq_item'
   assign entries = shop.metaobjects[type].values
+  assign fq = shop.metafields.avada_faq.questions.value
+  assign fc = shop.metafields.avada_faq.categories.value
+  assign use_chatty = false
+  assign q_cat_s = ''
+  if fq.size > 0
+    for q in fq
+      assign q_cname = 'general'
+      for c in fc
+        assign c_id = c.id | default: c.categoryId | append: ''
+        assign q_cid = q.categoryId | append: ''
+        if c_id == q_cid and c.question != blank
+          assign q_cname = c.question | strip_html | strip
+        endif
+      endfor
+      assign q_cat_s = q_cat_s | append: q_cname | append: '~~'
+      if q.published != false and q.question != blank and q.answer != blank
+        assign use_chatty = true
+      endif
+    endfor
+  endif
+  assign q_cat = q_cat_s | split: '~~'
   assign cat_keys = ''
-  for entry in entries
-    assign entry_cat = entry.category.value | default: entry.category | default: 'general'
-    assign cat_keys = cat_keys | append: entry_cat | append: '||'
-  endfor
+  if use_chatty
+    for q in fq
+      if q.published == false or q.question == blank or q.answer == blank
+        continue
+      endif
+      assign cat_keys = cat_keys | append: q_cat[forloop.index0] | append: '||'
+    endfor
+  else
+    for entry in entries
+      assign entry_cat = entry.category.value | default: entry.category | default: 'general'
+      assign cat_keys = cat_keys | append: entry_cat | append: '||'
+    endfor
+  endif
   assign cats = cat_keys | split: '||' | uniq
   assign has_entries = false
-  if entries.size > 0
+  if use_chatty or entries.size > 0
     assign has_entries = true
   endif
   assign contact_url = ''
@@ -36,10 +66,16 @@
         {%- for cat in cats -%}
           {%- assign cat_handle = cat | handleize -%}
           {%- assign cat_count = 0 -%}
+          {%- if use_chatty -%}
+            {%- for q in fq -%}
+              {%- if q.published != false and q.question != blank and q.answer != blank and q_cat[forloop.index0] == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
           {%- for entry in entries -%}
             {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
             {%- if entry_cat == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
           {%- endfor -%}
+          {%- endif -%}
           <a class="blko-faq-nav__link" href="#{{ cat_handle }}" data-faq-link="{{ cat_handle }}" data-track="pill-faq-{{ cat_handle }}"><span class="blko-faq-nav__ic">{% render 'icon', name: 'chat' %}</span><span class="blko-faq-nav__name">{{ cat | escape }}</span><span class="blko-faq-nav__count">{{ cat_count }}</span></a>
         {%- endfor -%}
       </nav>
@@ -54,13 +90,29 @@
       {%- for cat in cats -%}
         {%- assign cat_handle = cat | handleize -%}
         {%- assign cat_count = 0 -%}
+        {%- if use_chatty -%}
+          {%- for q in fq -%}
+            {%- if q.published != false and q.question != blank and q.answer != blank and q_cat[forloop.index0] == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
         {%- for entry in entries -%}
           {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
           {%- if entry_cat == cat -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
         <div class="blko-faq-group" data-faq-group="{{ cat_handle }}">
           <div class="blko-faq-group__head"><span class="blko-faq-group__chip">{% render 'icon', name: 'chat' %}</span><h2 id="{{ cat_handle }}" class="blko-faq-group__title">{{ cat | escape }}</h2><span class="blko-faq-group__count">{{ 'blko.content.faq.questions_count' | t: n: cat_count }}</span></div>
           <div class="blko-acc">
+            {%- if use_chatty -%}
+            {%- for q in fq -%}
+              {%- if q.published != false and q.question != blank and q.answer != blank and q_cat[forloop.index0] == cat -%}
+                <div class="blko-acc__item">
+                  <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="faq-{{ forloop.index }}" id="faq-{{ forloop.index }}-btn">{{ q.question | strip_html | escape }}</button></h3>
+                  <div class="blko-acc__panel" id="faq-{{ forloop.index }}" role="region" aria-labelledby="faq-{{ forloop.index }}-btn" hidden>{{ q.answer | strip_html | escape }}</div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- else -%}
             {%- for entry in entries -%}
               {%- assign entry_cat = entry.category.value | default: entry.category | default: 'general' -%}
               {%- if entry_cat == cat -%}
@@ -70,6 +122,7 @@
                 </div>
               {%- endif -%}
             {%- endfor -%}
+            {%- endif -%}
           </div>
         </div>
       {%- endfor -%}
@@ -79,9 +132,18 @@
 {%- if has_entries -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- if use_chatty -%}
+{%- assign ld_n = 0 -%}
+{%- for q in fq -%}
+{%- if q.published == false or q.question == blank or q.answer == blank -%}{%- continue -%}{%- endif -%}
+{%- if ld_n > 0 -%},{%- endif -%}{%- assign ld_n = ld_n | plus: 1 -%}
+{"@type":"Question","name":{{ q.question | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ q.answer | strip_html | json }}}}
+{%- endfor -%}
+{%- else -%}
 {%- for entry in entries -%}
 {"@type":"Question","name":{{ entry.question.value | json }},"acceptedAnswer":{"@type":"Answer","text":{{ entry.answer | metafield_text | json }}}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
+{%- endif -%}
 ]}
 </script>
 {%- endif -%}

@@ -131,10 +131,64 @@
 
 {%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-qty', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
           <i hidden data-blko-block="bundle-qty"></i>
-          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty" data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}" data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}" aria-busy="true">
+{%- comment -%} Metafield first: avada_bundle.offer is rendered here, the proxy fetch in shop-pdp.js only runs when the metafield is missing. {%- endcomment -%}
+{%- assign blko_mf = shop.metafields.avada_bundle.offer.value -%}
+{%- assign blko_mode = '' -%}
+{%- assign blko_vol = nil -%}
+{%- if blko_mf.first.type != blank -%}
+  {%- assign blko_mode = '0' -%}
+  {%- assign blko_now = 'now' | date: '%s' | times: 1 -%}
+  {%- assign blko_pid = pd.id | append: '' -%}
+  {%- assign blko_colls = ',' | append: coll_ids | append: ',' -%}
+  {%- for o in blko_mf -%}
+    {%- unless o.type contains 'volume' and o.enabledDiscount != false and o.discountInformation.size > 0 -%}{%- continue -%}{%- endunless -%}
+    {%- if o.status != blank and o.status != 'active' -%}{%- continue -%}{%- endif -%}
+    {%- assign blko_t0 = 0 -%}{%- assign blko_t1 = 0 -%}
+    {%- if o.startDate != blank -%}{%- assign blko_t0 = o.startDate | date: '%s' | times: 1 -%}{%- endif -%}
+    {%- if o.endDate != blank -%}{%- assign blko_t1 = o.endDate | date: '%s' | times: 1 -%}{%- endif -%}
+    {%- if blko_t0 > blko_now or blko_t1 > 0 and blko_now > blko_t1 -%}{%- continue -%}{%- endif -%}
+    {%- assign blko_hit = false -%}
+    {%- if o.triggerProducts.size == 0 and o.triggerCollections.size == 0 -%}{%- assign blko_hit = true -%}{%- endif -%}
+    {%- for p in o.triggerProducts -%}
+      {%- assign blko_x = p.id | default: p | append: '' | split: '/' | last -%}
+      {%- if blko_x == blko_pid -%}{%- assign blko_hit = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- unless blko_hit -%}
+      {%- for c in o.triggerCollections -%}
+        {%- assign blko_x = c.id | default: c | append: '' | split: '/' | last | prepend: ',' | append: ',' -%}
+        {%- if blko_colls contains blko_x -%}{%- assign blko_hit = true -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endunless -%}
+    {%- if blko_hit -%}{%- assign blko_vol = o -%}{%- assign blko_mode = '1' -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if blko_mode != '0' -%}
+          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty"{% if blko_mode == '1' %} data-blko-ssr="1" data-offer-id="{{ blko_vol.id | escape }}" data-offer-code="{{ blko_vol.code | escape }}"{% else %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}"{% unless blko_mode == '1' %} aria-busy="true"{% endunless %}>
             <legend>{%- assign blko_fb = 'blko.shop.pdp.buy_more' | t -%}{% render 'blko-config', key: 'bundle-qty', field: 'heading', fallback: blko_fb %}</legend>
-            <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
+            {%- if blko_mode == '1' -%}
+              {%- assign blko_rows = blko_vol.discountInformation | sort: 'quantity' -%}
+              {%- assign blko_first_q = blko_rows.first.quantity | times: 1 -%}
+              {%- if blko_first_q > 1 -%}
+                <label class="blko-tier"><input type="radio" name="tier" value="1" data-type="percentage" data-value="0" checked><span><strong>{{ 'blko.shop.pdp.tier_label' | t | replace: '%N%', 1 }}</strong></span></label>
+              {%- endif -%}
+              {%- for r in blko_rows -%}
+                {%- assign blko_q = r.quantity | times: 1 -%}
+                {%- assign blko_dv = r.discountValue | times: 1 -%}
+                {%- assign blko_dt = 'fixed' -%}{%- if r.discountType == 'percentage' -%}{%- assign blko_dt = 'percentage' -%}{%- endif -%}
+                {%- assign blko_lab = r.title | replace: '{{product_quantity}}', blko_q | replace: '{{ product_quantity }}', blko_q -%}
+                {%- if blko_lab == blank -%}{%- assign blko_lab = 'blko.shop.pdp.tier_label' | t | replace: '%N%', blko_q -%}{%- endif -%}
+                <label class="blko-tier"><input type="radio" name="tier" value="{{ blko_q }}" data-type="{{ blko_dt }}" data-value="{{ blko_dv }}"{% if forloop.first and blko_first_q <= 1 %} checked{% endif %}><span><strong>{{ blko_lab | escape }}</strong>
+                {%- if blko_dv > 0 -%}
+                  {%- if blko_dt == 'percentage' -%}{%- assign blko_amt = blko_dv | append: '%' -%}{%- else -%}{%- assign blko_amt = blko_dv | times: 100 | money -%}{%- endif -%}
+                  <em>{{ 'blko.shop.pdp.tier_save' | t | replace: '%N%', blko_amt }}</em>
+                {%- endif -%}
+                </span></label>
+              {%- endfor -%}
+            {%- else -%}
+              <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
+            {%- endif -%}
           </fieldset>
+{%- endif -%}
 {%- endunless -%}
 
           {%- if has_plans -%}

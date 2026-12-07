@@ -145,10 +145,20 @@
         span.appendChild(strong);
         if (t.discountValue) { var em = document.createElement('em'); em.textContent = t.discountType === 'percentage' ? tpl(tiersBox.getAttribute('data-tier-save'), { N: t.discountValue + '%' }) : tpl(tiersBox.getAttribute('data-tier-save'), { N: money(t.discountValue * 100) }); span.appendChild(em); }
         lab.appendChild(inp); lab.appendChild(span); tiersBox.appendChild(lab);
-        inp.addEventListener('change', function () { qty.value = t.quantity; syncTier(t.quantity); paint(); });
+        wireTier(inp, t.quantity);
       });
     }
+    function wireTier(inp, q) { inp.addEventListener('change', function () { qty.value = q; syncTier(q); paint(); }); }
     var offersUrl = tiersBox && tiersBox.getAttribute('data-endpoint');
+    if (tiersBox && tiersBox.getAttribute('data-blko-ssr')) {
+      /* tiers rendered by Liquid from the avada_bundle.offer metafield: adopt them, no fetch, no redraw */
+      offer = { id: tiersBox.getAttribute('data-offer-id'), code: tiersBox.getAttribute('data-offer-code') || null, tiers: [] };
+      $$('input[name=tier]', tiersBox).forEach(function (inp) {
+        var q = parseInt(inp.value, 10);
+        offer.tiers.push({ quantity: q, discountType: inp.getAttribute('data-type'), discountValue: parseFloat(inp.getAttribute('data-value')) || 0 });
+        wireTier(inp, q);
+      });
+    }
     var offersPromise = offersUrl ? fetch(offersUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; }) : Promise.resolve({ offers: [] });
     /* loading: skeleton rows are in the markup; last answer is cached per url so the next PDP paints at once */
     var offersKey = 'blko:offers:' + offersUrl, drawnId = null;
@@ -161,8 +171,11 @@
       $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); });
       offer = vol; drawnId = sig; drawTiers(); tiersBox.hidden = false; paint();
     }
+    /* fetch only as fallback: server-rendered tiers (or no metafield offer) have no endpoint */
+    if (offersUrl) {
     try { var cachedOffers = JSON.parse(sessionStorage.getItem(offersKey) || 'null'); if (cachedOffers) applyOffers(cachedOffers); } catch (x) {}
     offersPromise.then(function (d) { try { sessionStorage.setItem(offersKey, JSON.stringify(d)); } catch (x) {} applyOffers(d); });
+    }
 
     /* add to cart */
     var submit = function (e) {
