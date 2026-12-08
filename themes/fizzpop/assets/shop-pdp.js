@@ -356,6 +356,7 @@
   var parse = function (v) { try { if (typeof v === 'string') v = JSON.parse(v); } catch (x) { return []; } return Array.isArray(v) ? v : (v && v.offers) || []; };
   var applies = function (o) {
     if (!o || o.type !== 'upsell' || (o.status && o.status !== 'active') || (o.page && o.page !== 'product_page')) return false;
+    if (o.triggerProductIds && o.triggerProductIds.length) return o.triggerProductIds.some(function (i) { return String(i).split('/').pop() === pid; });
     if (!o.triggerCondition || o.triggerCondition === 'all-products') return true;
     return (o.triggerProducts || []).some(function (p) { return String(p.id).split('/').pop() === pid || p.handle === self; });
   };
@@ -368,7 +369,7 @@
     if (p.featured_image) { var im = document.createElement('img'); im.alt = ''; im.width = 240; im.height = 240; im.loading = 'lazy'; im.src = String(p.featured_image).replace(/(\.\w+)(\?|$)/, '_480x$1$2'); a = document.createElement('a'); a.href = p.url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.appendChild(im); d.appendChild(a); }
     h.className = 'blko-rel__title'; var tl = document.createElement('a'); tl.href = p.url; tl.textContent = p.title; h.appendChild(tl);
     var now = v.price;
-    if (o.enabledDiscount && o.discountValue) now = o.discountType === 'percentage' ? Math.round(v.price * (100 - o.discountValue) / 100) : Math.max(0, v.price - Math.round(o.discountValue * 100));
+    if (o.enabledDiscount !== false && o.discountValue) now = o.discountType === 'percentage' ? Math.round(v.price * (100 - o.discountValue) / 100) : Math.max(0, v.price - Math.round(o.discountValue * 100));
     pr.className = 'blko-rel__price'; pr.textContent = now < v.price ? String(rs.priceOff || '').replace('%was%', fmt(v.price)).replace('%now%', fmt(now)) : fmt(v.price);
     b.type = 'button'; b.className = 'blko-btn blko-btn--sm'; b.textContent = rs.add; b.setAttribute('data-track', 'cta-pdp-related-add');
     b.addEventListener('click', function () {
@@ -401,7 +402,7 @@
           if (textEl) textEl.hidden = !!o.offerTitle;
           if (grid) grid.hidden = true;
           box.hidden = false; rel.hidden = false;
-          report('product-recs', 'aov-offer:' + String(o.id).split('/').pop(), o.enabledDiscount ? (o.discountType === 'percentage' ? o.discountValue + '%' : Number(o.discountValue || 0).toFixed(2)) : '0');
+          report('product-recs', 'aov-offer:' + String(o.id).split('/').pop(), o.enabledDiscount !== false && o.discountValue ? (o.discountType === 'percentage' ? o.discountValue + '%' : Number(o.discountValue || 0).toFixed(2)) : '0');
           done(false, true);
         });
     }).catch(function () { done(true); });

@@ -5,7 +5,7 @@
 .blko-bp__flavors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
 .blko-bp__flavor{display:grid;grid-template-rows:auto 1fr;background:var(--color-surface);border:2px solid var(--color-line);border-radius:var(--radius-m);overflow:hidden}
 .blko-bp__pic{position:relative;display:grid;place-items:center;padding:var(--space-4);background:var(--color-surface-alt)}
-.blko-bp__pic img{height:170px;width:auto;object-fit:contain}
+.blko-bp__pic img{height:170px;width:auto;aspect-ratio:560/736;object-fit:contain}
 .blko-bp__x3{position:absolute;top:var(--space-2);right:var(--space-2);min-width:var(--tap);min-height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);font:700 var(--text-m) var(--font-display)}
 .blko-bp__flavor[data-flavor=grape] .blko-bp__pic{background:var(--blko-pbg,var(--flavor-grape))}
 .blko-bp__flavor[data-flavor=berry] .blko-bp__pic{background:var(--blko-pbg,var(--flavor-berry))}
