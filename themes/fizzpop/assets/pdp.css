@@ -41,7 +41,7 @@
 .blko-pdpi__facts{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);list-style:none;padding:0;border-block:1px solid var(--color-line)}
 .blko-pdpi__facts li+li{border-left:1px solid var(--color-line)}
 .blko-pdpi__facts a,.blko-pdpi__facts span{display:grid;justify-items:center;align-content:start;gap:var(--space-1);height:100%;padding:var(--space-4) var(--space-2);text-align:center;color:var(--color-text);text-decoration:none}
-.blko-pdpi__facts a:hover strong{color:var(--color-primary-hover)}
+.blko-pdpi__facts a:hover strong{color:var(--color-primary-text)}
 .blko-pdpi__facts a:focus-visible{outline:3px solid var(--color-focus);outline-offset:-3px}
 .blko-pdpi__facts svg{width:32px;height:32px;color:var(--color-primary-text)}
 .blko-pdpi__facts strong{font:700 var(--text-xl) var(--font-display);line-height:1.1}

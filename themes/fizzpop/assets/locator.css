@@ -13,7 +13,7 @@
 .blko-store.is-active{border-color:var(--color-primary)}
 .blko-store__head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2);flex-wrap:wrap}
 .blko-store__name{margin:0;font:700 var(--text-l) var(--font-display);color:var(--color-text)}
-.blko-store__type{background:var(--color-surface-alt);color:var(--color-primary-hover);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font:700 var(--text-xs) var(--font-body)}
+.blko-store__type{background:var(--color-surface-alt);color:var(--color-primary-text);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font:700 var(--text-xs) var(--font-body)}
 .blko-store__meta{margin:0;color:var(--color-text-soft);font-size:var(--text-s)}
 .blko-store__meta strong{color:var(--color-text)}
 .blko-store__dist{color:var(--color-accent);font-weight:700}
@@ -29,7 +29,7 @@
 .blko-locator__map .leaflet-popup-content-wrapper{border-radius:var(--radius-m);box-shadow:var(--shadow-1);color:var(--color-text)}
 .blko-locator__map .leaflet-popup-content{margin:var(--space-3) var(--space-4);font:400 var(--text-s) var(--font-body)}
 .blko-locator__map .leaflet-popup-content strong{display:block;font:700 var(--text-m) var(--font-display)}
-.blko-locator__map .leaflet-container a{color:var(--color-primary-hover)}
+.blko-locator__map .leaflet-container a{color:var(--color-primary-text)}
 .blko-locator__map .leaflet-control-attribution{font-size:var(--text-xs)}
 @media (min-width:901px){
   .blko-locator{grid-template-columns:380px minmax(0,1fr);align-items:start}

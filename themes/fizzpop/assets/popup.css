@@ -4,6 +4,7 @@
 .blko-popup__scrim{position:absolute;inset:0;background:var(--overlay)}
 .blko-popup__dialog{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(780px,100%);max-height:calc(100dvh - var(--space-6));overflow:auto;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-xl);box-shadow:var(--shadow-2)}
 .blko-popup__dialog:focus{outline:none}
+.blko-popup__dialog--noimg{grid-template-columns:minmax(0,1fr);width:min(460px,100%)}
 .blko-popup__pic{margin:0;background:var(--color-surface-alt);min-height:100%}
 .blko-popup__pic img{display:block;width:100%;height:100%;object-fit:cover}
 .blko-popup__body{position:relative;display:grid;align-content:center;gap:var(--space-3);padding:var(--space-7) var(--space-6) var(--space-6)}

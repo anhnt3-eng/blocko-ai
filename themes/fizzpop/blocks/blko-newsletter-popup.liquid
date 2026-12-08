@@ -39,11 +39,18 @@
   data-popup-copied="{{ 'blko.popup.copied' | t | escape }}" data-popup-copy-manual="{{ 'blko.popup.copy_manual' | t | escape }}">
   <div class="blko-popup__scrim" data-popup-close></div>
   <div class="blko-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-text" tabindex="-1">
+    {%- if pop_img == blank -%}
+      {%- assign pop_prod_img = collections['bestsellers'].products.first.featured_image -%}
+      {%- if pop_prod_img == blank -%}{%- assign pop_prod_img = collections.all.products.first.featured_image -%}{%- endif -%}
+    {%- endif -%}
     <figure class="blko-popup__pic">
       {%- if pop_img != blank -%}
         {{ pop_img | image_url: width: 880 | image_tag: widths: '440, 660, 880', sizes: '(min-width: 601px) 380px, 0px', alt: pop_alt, loading: 'lazy' }}
       {%- else -%}
-        <img src="{% render 'blko-img-url', name: 'hero-cans-armful.webp' %}" alt="{{ 'blko.popup.image_alt' | t | escape }}" width="880" height="1105" loading="lazy" data-popup-fallback-img>
+        {%- comment -%} Theme asset copy first. A Canvas draft may point asset_url at the stored starter (404): onerror swaps to a real product image, or removes the picture column. {%- endcomment -%}
+        <img src="{{ 'hero-cans-armful.webp' | asset_url }}" alt="{{ pop_alt_d | escape }}" width="880" height="1105" loading="lazy" data-popup-fallback-img
+          {%- if pop_prod_img != blank %} data-alt-src="{{ pop_prod_img | image_url: width: 880 }}"{% endif %}
+          onerror="var f=this.getAttribute('data-alt-src');if(f){this.removeAttribute('data-alt-src');this.src=f}else{this.closest('figure').hidden=true;this.closest('.blko-popup__dialog').classList.add('blko-popup__dialog--noimg')}">
       {%- endif -%}
     </figure>
     <div class="blko-popup__body">

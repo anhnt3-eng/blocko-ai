@@ -8,7 +8,7 @@
 .blko-card[data-tone="apple"]{background:var(--flavor-apple)}
 .blko-card[data-tone="banana"]{background:var(--flavor-banana)}
 .blko-card[data-tone="orange"]{background:var(--flavor-orange)}
-.blko-num{font:700 var(--text-xl) var(--font-display);color:var(--color-primary-hover);display:block}
+.blko-num{font:700 var(--text-xl) var(--font-display);color:var(--color-primary-text);display:block}
 .blko-lead{font-size:var(--text-m);max-width:60ch;margin-inline:auto}
 .blko-narrow{max-width:760px;margin-inline:auto}
 .blko-cmp td:first-child,.blko-cmp th:first-child{font-weight:700}

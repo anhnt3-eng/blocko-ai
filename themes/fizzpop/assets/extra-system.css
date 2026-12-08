@@ -17,7 +17,7 @@
 .blko-gallery__alt img{width:100%;height:auto}
 .blko-buy{display:grid;gap:var(--space-4)}
 .blko-buy h1{font-size:var(--text-2xl)}
-.blko-buy__price{font:700 var(--text-xl) var(--font-display);color:var(--color-primary-hover)}
+.blko-buy__price{font:700 var(--text-xl) var(--font-display);color:var(--color-primary-text)}
 .blko-buy__price s{font-size:var(--text-m);color:var(--color-text-soft);margin-left:var(--space-2)}
 .blko-opts{border:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .blko-opts legend{font-weight:700;margin-bottom:var(--space-2)}
@@ -110,7 +110,7 @@
 .blko-ctool__dens svg{width:22px;height:22px;fill:currentColor}
 .blko-fchips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-4)}
 .blko-fchips[hidden]{display:none}
-.blko-fchip{display:inline-flex;width:fit-content;align-items:center;gap:var(--space-2);min-height:var(--tap);padding:0 var(--space-3) 0 var(--space-4);border:2px solid var(--color-primary);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-primary-hover);font-weight:700;font-size:var(--text-s);cursor:pointer}
+.blko-fchip{display:inline-flex;width:fit-content;align-items:center;gap:var(--space-2);min-height:var(--tap);padding:0 var(--space-3) 0 var(--space-4);border:2px solid var(--color-primary);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-primary-text);font-weight:700;font-size:var(--text-s);cursor:pointer}
 .blko-fchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
 .blko-cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
 .blko-cgrid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}

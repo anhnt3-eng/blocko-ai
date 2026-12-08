@@ -74,7 +74,7 @@ p.blko-points[data-loading]>*{visibility:hidden}
 [data-blko-state][hidden],[data-blko-mock][hidden]{display:none}
 .blko-progress{height:10px;border-radius:var(--radius-pill);background:var(--color-line);overflow:hidden}
 .blko-progress span{display:block;height:100%;background:var(--color-primary);border-radius:inherit}
-.blko-linkbtn{background:none;border:0;padding:0;min-height:var(--tap);cursor:pointer;color:var(--color-primary-hover);text-decoration:underline}
+.blko-linkbtn{background:none;border:0;padding:0;min-height:var(--tap);cursor:pointer;color:var(--color-primary-text);text-decoration:underline}
 
 /* cart drawer: upsell + empty-state bestsellers */
 .blko-upsell{margin-top:var(--space-4);padding:var(--space-3) var(--space-4);border:2px dashed var(--color-line);border-radius:var(--radius-m)}
