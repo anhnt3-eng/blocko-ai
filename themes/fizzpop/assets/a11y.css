@@ -144,5 +144,7 @@ html.blko-a11y-text-magnifier .blko-a11y-mag:not([hidden]){display:block}
   .blko-loyalty{position:fixed;inset:var(--blko-top-gap) 0 0 0;width:auto;height:auto;max-height:none;margin:0;border-radius:var(--radius-l) var(--radius-l) 0 0}
 }
 @media (max-width:600px){
+  /* sheets cover the dial while open (the dial hides): no dial margin, or the 100dvh-16px sheet is pushed above the viewport */
+  html.blko-dial-on .blko-chat__panel,html.blko-dial-on .blko-loyalty{margin-bottom:0}
   .blko-a11y__panel{bottom:0;max-height:calc(100dvh - var(--blko-top-gap))}
 }

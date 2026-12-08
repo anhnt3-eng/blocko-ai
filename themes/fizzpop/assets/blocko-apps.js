@@ -133,9 +133,9 @@
     var score = function (text) {
       var stop = ' you your the and can does what how are with for any get need there this that have when will ', words = (fold(text).match(/[a-z0-9]{3,}/g) || []).filter(function (w) { return stop.indexOf(' ' + w + ' ') < 0; });
       return faqs.map(function (f) {
-        var q = fold(f.q), hay = q + ' ' + fold(f.a), sc = 0;
-        words.forEach(function (w) { var hit = hay.indexOf(w) > -1 ? w : (w.length >= 5 && hay.indexOf(w.slice(0, 4)) > -1 ? w.slice(0, 4) : ''); if (hit) sc += q.indexOf(hit) > -1 ? 2 : 1; });
-        return { f: f, sc: sc };
+        var q = fold(f.q), hay = q + ' ' + fold(f.a), sc = 0, all = words.length > 0;
+        words.forEach(function (w) { var hit = hay.indexOf(w) > -1 ? w : (w.length >= 5 && hay.indexOf(w.slice(0, 4)) > -1 ? w.slice(0, 4) : ''); if (hit) sc += q.indexOf(hit) > -1 ? 2 : 1; else all = false; });
+        return { f: f, sc: sc, all: all };
       }).sort(function (x, y) { return y.sc - x.sc; });
     };
     var chips = function (list) {
@@ -155,7 +155,9 @@
       if (GREET.test(t)) { bubble(' blko-msg--ai', str.chatGreet || ''); chips(faqs); done(); return; }
       if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); done(); return; }
       var ranked = score(text);
-      if (ranked.length && ranked[0].sc >= 2) { bubble(' blko-msg--ai', ranked[0].f.a); done(); return; }
+      /* answer locally only when every content word of the question is in that FAQ (same rule as the backend matchFaq); else /ask */
+      var best = ranked.filter(function (r) { return r.all && r.sc >= 2; })[0];
+      if (best) { bubble(' blko-msg--ai', best.f.a); done(); return; }
       var fallback = function () {
         bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
         chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
