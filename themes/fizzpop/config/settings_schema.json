@@ -215,6 +215,28 @@
         "default": 120
       },
       {
+        "type": "range",
+        "id": "radius_card",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "select",
+        "id": "radius_button",
+        "label": "Button shape",
+        "options": [
+          { "value": "999", "label": "Pill" },
+          { "value": "16", "label": "Rounded" },
+          { "value": "6", "label": "Soft square" },
+          { "value": "0", "label": "Square" }
+        ],
+        "default": "999"
+      },
+      {
         "type": "image_picker",
         "id": "favicon",
         "label": "Favicon"

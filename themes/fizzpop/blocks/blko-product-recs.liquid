@@ -8,7 +8,7 @@
 <i hidden data-blko-block="product-recs"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
-  assign st_color = color | default: '#6538bd'
+  assign st_color = color | default: 'var(--color-primary)'
   assign st_use_aov = true
   if use_aov == false
     assign st_use_aov = false
@@ -45,7 +45,7 @@
 .blko-pr{max-width:1200px;margin-inline:auto;padding:40px 16px}
 .blko-pr[hidden]{display:none}
 .blko-pr .l{display:grid;gap:10px;max-width:560px}
-.blko-pr .r{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;color:#17151d;border:1px solid rgba(0,0,0,.12);border-radius:12px}
+.blko-pr .r{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line);border-radius:12px}
 .blko-pr img{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .blko-pr .g{flex:1;min-width:0;display:grid;gap:2px}
 .blko-pr a{color:inherit;text-decoration:none;font-weight:600}

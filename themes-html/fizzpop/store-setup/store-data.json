@@ -22,11 +22,10 @@
   "berry-season",
   "olipop-holiday-gifts",
   "black-friday-sale",
-  "frontpage"
- ],
- "collections_missing_for_theme": [
+  "frontpage",
   "bestsellers"
  ],
+ "collections_missing_for_theme": [],
  "menus": {
   "main-menu": "Shop, Learn, Subscribe, Find a store",
   "footer": "FAQ ... CA Transparency (17 links)",
@@ -56,13 +55,15 @@
   "page.track-order": "track-your-order",
   "page.bundle-builder": "bundle-builder",
   "page.why-us": "why-olipop",
-  "page.wishlist": "wishlist"
+  "page.wishlist": "wishlist",
+  "page.login": "login",
+  "page.register": "register",
+  "page.wholesale": "wholesale",
+  "page.reviews": "reviews",
+  "page.gift-offer": "gift-offer",
+  "page.privacy-request": "privacy-request"
  },
- "pages_missing_for_theme": [
-  "wholesale",
-  "reviews",
-  "gift-offer"
- ],
+ "pages_missing_for_theme": [],
  "product_metafields": {
   "custom.tagline": "single_line_text_field",
   "custom.story": "multi_line_text_field",
@@ -77,7 +78,20 @@
   "custom.how_to_enjoy": "multi_line_text_field",
   "custom.line_products": "list.product_reference",
   "reviews.rating": "rating (21 products)",
-  "reviews.rating_count": "number_integer"
+  "reviews.rating_count": "number_integer",
+  "custom.bg_color": "color"
+ },
+ "app_metafields_read_by_theme": {
+  "avada_bundle.offer": "AOV.ai Bundle, shop JSON (blko-build-a-box, blko-product-recs); empty = block hides",
+  "avada_bundle.mixMatchOffers": "AOV.ai Bundle, shop metaobject list (shop-mixmatch)",
+  "avada_faq.questions": "Chatty FAQ, shop JSON (content-faq)",
+  "avada_faq.categories": "Chatty FAQ, shop JSON (content-faq)",
+  "avada_free_gifts.giftCampaigns": "AOV.ai Free Gift, shop JSON (blko-bogo)",
+  "blocko.config": "Blocko app, shop JSON written by the app (blko-bogo, blko-build-a-box, cart blocks)",
+  "judgeme.all_reviews_rating": "Judge.me, shop value (blko-cart-drawer)",
+  "judgeme.all_reviews_count": "Judge.me, shop value (blko-cart-drawer)",
+  "judgeme.reviews_grid": "Judge.me, shop HTML (content-reviews)",
+  "judgeme.review_widget_data": "Judge.me, product JSON (shop-reviews, shop-reviews-proof)"
  },
  "app_metafields_on_products": [
   "Fixed Bundle (Product) JSON (AOV)",
@@ -128,5 +142,11 @@
   "Translate & Adapt",
   "Messaging",
   "anhnt-blocko (proxy /apps/blocko)"
- ]
+ ],
+ "missing_definitions_2026-12-08": {
+  "custom.flavor": "product metafield definition missing",
+  "custom.product": "article metafield definition missing",
+  "metaobject faq_item": "missing",
+  "metaobject store_location": "missing"
+ }
 }

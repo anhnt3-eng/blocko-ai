@@ -1,0 +1,52 @@
+{% doc %}
+  Blocko Reviews (block "review-summary"). Mounts the Blocko reviews widget (/apps/blocko/reviews.js) on the product page. Reads reviews only through the Blocko app proxy. Written from sections/blko-review-summary.liquid; the live Canvas copy could not be read (no code view reachable read-only).
+  @param {string} [heading]
+  @param {string} [label]
+  @param {string} [empty_text]
+  @param {string} [color]
+  @param {string} [review_form] - modal or inline
+  @param {string} [variant] - full or compact
+  @param {collection} [only_collection]
+  @param {string} [only_tag]
+{% enddoc %}
+{%- unless shop.metafields.blocko.config.value.blocks['review-summary'].enabled == false -%}
+{%- liquid
+  assign heading = heading | default: 'Customer reviews'
+  assign label = label | default: 'reviews'
+  assign empty_text = empty_text | default: 'No reviews yet. Be the first to write one.'
+  assign review_form = review_form | default: 'modal'
+  assign variant = variant | default: 'full'
+  assign blko_color = color | default: 'var(--color-grape)'
+  assign blko_show = true
+  if product and only_collection != blank
+    assign blko_show = false
+    for blko_c in product.collections
+      if blko_c.handle == only_collection or blko_c.id == only_collection.id
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+  if product and blko_show and only_tag != blank
+    assign blko_tag = only_tag | strip | downcase
+    assign blko_show = false
+    for blko_t in product.tags
+      assign blko_tt = blko_t | downcase
+      if blko_tt == blko_tag
+        assign blko_show = true
+        break
+      endif
+    endfor
+  endif
+-%}
+<i hidden data-blko-block="review-summary"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+<script src="{{ shop.secure_url }}/apps/blocko/reviews.js" defer></script>
+{%- if blko_show and product -%}
+{%- if product.featured_image -%}{%- assign blko_img = product.featured_image | image_url: width: 96 -%}{%- endif -%}
+<div id="blko-reviews" data-blko-rv data-blko-data="" style="--c:{{ blko_color }}"><script type="application/json" data-blko-cfg>{"variant":{{ variant | json }},"form":{{ review_form | json }},"heading":{{ heading | json }},"label":{{ label | json }},"empty":{{ empty_text | json }},"section":"{{ block.id }}","productId":"{{ product.id }}","handle":{{ product.handle | json }},"productTitle":{{ product.title | json }},"image":{{ blko_img | json }},"name":{{ customer.first_name | json }},"email":{{ customer.email | json }}}</script></div>
+{%- endif -%}
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Reviews","settings":[]}
+{% endschema %}

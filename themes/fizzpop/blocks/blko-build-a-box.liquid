@@ -13,7 +13,7 @@
 <i hidden data-blko-block="build-a-box"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
-  assign st_color = color | default: '#6538bd'
+  assign st_color = color | default: 'var(--color-primary)'
   assign st_use_aov = true
   if use_aov == false
     assign st_use_aov = false
@@ -51,14 +51,14 @@
 .blko-bb{max-width:1200px;margin-inline:auto;padding:40px 16px;
 >*{max-width:520px}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.t{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;background:#fff;color:#17151d;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:inherit;cursor:pointer}
+.t{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line);border-radius:12px;font:inherit;cursor:pointer}
 .on{border-color:var(--c)}
 & img{width:48px;height:48px;flex:none;border-radius:8px;object-fit:cover}
 & span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 & em{margin-left:auto;font-style:normal;font-weight:600}
-& .m{flex:none;width:28px;height:28px;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:#fff;color:#17151d;font:inherit;cursor:pointer}
+& .m{flex:none;width:28px;height:28px;border:1px solid var(--color-line);border-radius:50%;background:var(--color-surface);color:var(--color-ink);font:inherit;cursor:pointer}
 & progress{width:100%;margin:6px 0 16px;accent-color:var(--c)}
-.a{width:100%;padding:12px;border:0;border-radius:99px;background:#17151d;color:#fff;font:inherit;cursor:pointer;&:disabled{opacity:.5}}}
+.a{width:100%;padding:12px;border:0;border-radius:99px;background:var(--color-ink);color:#fff;font:inherit;cursor:pointer;&:disabled{opacity:.5}}}
 </style>
 <div class="blko-bb" id="blko-bb-{{ uid }}" data-blko-data="" style="--c:{{ st_color }}" hidden>
 <h2>{{ st_heading }}</h2>

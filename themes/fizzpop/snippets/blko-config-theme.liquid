@@ -1,7 +1,7 @@
 {% doc %}
   Design token overrides from the Blocko config metafield (shop.metafields.blocko.config, theme.*). Prints nothing when the metafield or all values are missing or invalid.
   Colors must be #hex (3-8 digits), radius digits only, font names letters/digits/spaces only; anything else is ignored.
-  Render once in layout/theme.liquid after tokens.css.
+  Render once in layout/theme.liquid after tokens.css and theme-styles (precedence: tokens < theme settings < this). Colors are written to both the role var and the base var (--color-grape, --color-bubble-deep, --color-cream, --color-ink) so every component follows.
 {% enddoc %}
 {%- liquid
   assign t = shop.metafields.blocko.config.value.theme
@@ -12,6 +12,7 @@
   assign fonts_q = ''
 
   assign color_fields = 'color_primary,color_accent,color_bg,color_text' | split: ','
+  assign color_alias = '--color-grape,--color-bubble-deep,--color-cream,--color-ink' | split: ','
   assign color_vars = '--color-primary,--color-accent,--color-bg,--color-text' | split: ','
   for f in color_fields
     assign v = t[f] | strip
@@ -27,6 +28,7 @@
       endfor
       if ok
         assign css = css | append: color_vars[forloop.index0] | append: ':' | append: v | append: ';'
+        assign css = css | append: color_alias[forloop.index0] | append: ':' | append: v | append: ';'
       endif
     endif
   endfor

@@ -1,4 +1,5 @@
-/* fizzpop design tokens. The ONLY file allowed to contain raw hex. INTERNAL ONLY theme. */
+/* fizzpop design tokens. The ONLY file allowed to contain raw hex. INTERNAL ONLY theme.
+   DEFAULTS ONLY: loaded before snippets/theme-styles (theme settings) and snippets/blko-config-theme (blocko.config.theme), which override the base vars. */
 :root {
   /* brand */
   --color-grape: #6a4be8;
@@ -15,7 +16,7 @@
   --color-success-soft: #d9f5e3;
   --color-error: #b3261e;
   --color-error-soft: #ffe0dd;
-  --color-focus: #2a1b5c;
+  --color-focus: var(--color-ink);
   --color-error-on-dark: #ffe3e0; /* error text on ink / gradient surfaces, >= 4.5:1 */
 
   /* flavor surfaces (light tints, ink text passes AA: min 10:1) */
@@ -48,8 +49,8 @@
   --color-warning-soft: #fff0cc;
   --color-info: #0b5cad;
   --color-info-soft: #dcecff;
-  --color-sale: #a3175c;
-  --color-overlay: rgba(42, 27, 92, 0.55);
+  --color-sale: color-mix(in srgb, var(--color-bubble-deep) 88%, #000);
+  --color-overlay: color-mix(in srgb, var(--color-ink) 55%, transparent);
 
   /* semantic */
   --color-text: var(--color-ink);
@@ -61,10 +62,10 @@
   --gradient-scrim: linear-gradient(90deg, var(--color-overlay) 0%, var(--color-overlay) 45%, transparent 100%); /* legibility scrim only */
 
   /* shadows + overlays */
-  --shadow-1: 0 6px 24px rgba(106, 75, 232, 0.12);
-  --shadow-2: 0 20px 60px rgba(42, 27, 92, 0.35);
-  --shadow-chip: 0 6px 20px rgba(42, 27, 92, 0.15);
-  --overlay: rgba(42, 27, 92, 0.55);
+  --shadow-1: 0 6px 24px color-mix(in srgb, var(--color-grape) 12%, transparent);
+  --shadow-2: 0 20px 60px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  --shadow-chip: 0 6px 20px color-mix(in srgb, var(--color-ink) 15%, transparent);
+  --overlay: color-mix(in srgb, var(--color-ink) 55%, transparent);
   --bubble-fill: rgba(255, 255, 255, 0.14);
   --bubble-line: rgba(255, 255, 255, 0.35);
 

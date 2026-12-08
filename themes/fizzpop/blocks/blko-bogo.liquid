@@ -15,7 +15,7 @@
 <i hidden data-blko-block="bogo"></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
-  assign st_color = color | default: '#6538bd'
+  assign st_color = color | default: 'var(--color-primary)'
   assign st_use_aov = true
   if use_aov == false
     assign st_use_aov = false
@@ -105,12 +105,12 @@
 <style>
 .blko-bg{max-width:1200px;margin-inline:auto;padding:40px 16px;font:inherit}
 .blko-bg>*{max-width:520px}.blko-bg h2{margin:0 0 20px}
-.blko-bg .r{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;background:#fff;color:#17151d;border:1px solid rgba(0,0,0,.12);border-radius:12px;cursor:pointer}
+.blko-bg .r{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line);border-radius:12px;cursor:pointer}
 .blko-bg .r:has(input:checked){border-color:var(--c)}
 .blko-bg input{accent-color:var(--c)}.blko-bg .g{flex:1}.blko-bg img{width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin:6px 4px 0 0}
 .blko-bg .t{position:absolute;top:-9px;right:14px;background:var(--c);color:#fff;font-size:10px;padding:2px 9px;border-radius:99px}
-.blko-bg b{color:#1a7f4b;font-size:10px}
-.blko-bg button{width:100%;padding:12px;border:0;border-radius:99px;background:#17151d;color:#fff;font:inherit;cursor:pointer}
+.blko-bg b{color:var(--color-success);font-size:10px}
+.blko-bg button{width:100%;padding:12px;border:0;border-radius:99px;background:var(--color-ink);color:#fff;font:inherit;cursor:pointer}
 </style>
 <div class="blko-bg" id="blko-bg-{{ uid }}" style="--c:{{ st_color }}"{% if camp %} data-blko-data='[{"k":"aov-gift:{{ camp.id | escape }}","v":"{{ qx }}:{{ qy }}"}]'{% endif %}>
 {%- if st_heading != blank -%}<h2>{{ st_heading }}</h2>{%- endif -%}

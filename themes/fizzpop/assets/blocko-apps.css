@@ -184,7 +184,7 @@
 .blko-chat__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:var(--space-2);margin:0 calc(-1 * var(--space-5));padding:var(--space-3) var(--space-5);background:var(--color-surface);border-bottom:1px solid var(--color-line)}
 .blko-chat__backbtn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--color-text);cursor:pointer}
 .blko-chat__backbtn:hover{background:var(--color-surface-alt)}
-.blko-chat__dot{width:8px;height:8px;border-radius:50%;background:var(--color-success,#1f9d55)}
+.blko-chat__dot{width:8px;height:8px;border-radius:50%;background:var(--color-success)}
 .blko-chat__view--agent:not([hidden]){display:flex;flex-direction:column;overflow:hidden;gap:var(--space-3);padding-bottom:var(--space-4)}
 .blko-chat__view--agent .blko-chat__thread{flex:1;min-height:260px;max-height:none;align-content:end;padding:var(--space-1) 2px}
 .blko-msg--ai{justify-self:start;border-bottom-left-radius:4px}
