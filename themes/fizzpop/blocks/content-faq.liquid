@@ -107,8 +107,8 @@
             {%- for q in fq -%}
               {%- if q.published != false and q.question != blank and q.answer != blank and q_cat[forloop.index0] == cat -%}
                 <div class="blko-acc__item">
-                  <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="faq-{{ forloop.index }}" id="faq-{{ forloop.index }}-btn">{{ q.question | strip_html | escape }}</button></h3>
-                  <div class="blko-acc__panel" id="faq-{{ forloop.index }}" role="region" aria-labelledby="faq-{{ forloop.index }}-btn" hidden>{{ q.answer | strip_html | escape }}</div>
+                  <h3><button class="blko-acc__btn" type="button" aria-expanded="false" aria-controls="faq-{{ forloop.index }}" id="faq-{{ forloop.index }}-btn">{{ q.question | strip_html | escape_once }}</button></h3>
+                  <div class="blko-acc__panel" id="faq-{{ forloop.index }}" role="region" aria-labelledby="faq-{{ forloop.index }}-btn" hidden>{{ q.answer | strip_html | escape_once }}</div>
                 </div>
               {%- endif -%}
             {%- endfor -%}

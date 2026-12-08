@@ -43,7 +43,7 @@
     q('[data-msub-every]').textContent = s.every ? S('every').replace('%N%', s.every) + ',' : '';
     if (s.price != null) q('[data-msub-price]').textContent = money(s.price);
     if (s.was && Number(s.was) > Number(s.price)) { var w = q('[data-msub-was]'); w.textContent = money(s.was); w.hidden = false; }
-    if (s.image) { var im = document.createElement('img'); im.src = s.image; im.alt = s.alt; im.loading = 'lazy'; im.width = 560; im.height = 736; q('[data-msub-pic]').appendChild(im); }
+    if (s.image) { var im = document.createElement('img'); im.alt = s.alt; im.loading = 'lazy'; im.src = s.image; im.width = 560; im.height = 736; q('[data-msub-pic]').appendChild(im); }
     var status = q('[data-msub-status]'), msg = q('[data-msub-msg]'), date = q('[data-msub-date]'), pause = q('[data-msub-pause]'), skip = q('[data-msub-skip]'), cancelBtn = q('[data-msub-cancel]'), box = q('[data-msub-confirm]');
     var paint = function () {
       status.textContent = off ? S('cancelled') : paused ? S('paused') : S('active'); status.classList.toggle('is-paused', paused || off);

@@ -72,7 +72,7 @@
   function setCount(n) { $$('[data-blko-cart-count]').forEach(function (b) { b.textContent = n || ''; b.hidden = !n; }); }
   function recCard(row, title, imgUrl, priceText, variantId, offer) {
     var card = document.createElement('article'); card.className = 'blko-cart-rec';
-    var img = document.createElement('img'); img.width = 64; img.height = 64; img.alt = ''; img.loading = 'lazy'; img.src = imgUrl || '';
+    var img = document.createElement('img'); img.width = 64; img.height = 64; img.alt = ''; img.loading = 'lazy'; img.src = imgUrl || ''; 
     var box = document.createElement('div'), h = document.createElement('h4'), pr = document.createElement('p');
     h.textContent = title; pr.textContent = priceText; box.appendChild(h); box.appendChild(pr);
     var add = document.createElement('button'); add.type = 'button'; add.className = 'blko-btn blko-btn--ghost'; add.textContent = str.recsAdd || 'Add';

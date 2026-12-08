@@ -24,7 +24,7 @@
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   function card(p) {
     var art = el('article', 'blko-pcard'), media = el('a', 'blko-pcard__media'); media.href = p.url; media.tabIndex = -1; media.setAttribute('aria-hidden', 'true');
-    var src = p.featured_image; if (src) { var img = el('img'); img.src = src.indexOf('//') === 0 ? 'https:' + src : src; img.alt = p.title; img.width = 560; img.height = 736; img.loading = 'lazy'; media.appendChild(img); }
+    var src = p.featured_image; if (src) { var img = el('img'); img.alt = p.title; img.width = 560; img.height = 736; img.loading = 'lazy'; img.src = src.indexOf('//') === 0 ? 'https:' + src : src; media.appendChild(img); }
     var body = el('div', 'blko-pcard__body'), h = el('h2', 'blko-pcard__title'), a = el('a', null, p.title); a.href = p.url; h.appendChild(a); body.appendChild(h);
     var row = el('div', 'blko-pcard__row'), price = el('p', 'blko-pcard__price', money(p.price)); row.appendChild(price);
     var v = (p.variants || []).filter(function (x) { return x.available; })[0], btn = el('button', 'blko-btn blko-btn--sm', v ? str.add : str.soldOut); btn.type = 'button';

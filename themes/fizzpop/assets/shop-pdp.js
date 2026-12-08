@@ -318,7 +318,7 @@
           var li = document.createElement('li'), lab = document.createElement('label'), cb = document.createElement('input'), sp = document.createElement('span'), sm = document.createElement('small');
           lab.className = 'blko-fbt__item'; cb.type = 'checkbox'; cb.checked = true; cb.disabled = !!it.self; cb.setAttribute('data-i', i);
           lab.appendChild(cb);
-          if (it.image) { var im = document.createElement('img'); im.src = String(it.image).replace(/(\.\w+)(\?|$)/, '_240x$1$2'); im.alt = ''; im.width = 120; im.height = 120; im.loading = 'lazy'; lab.appendChild(im); }
+          if (it.image) { var im = document.createElement('img'); im.alt = ''; im.width = 120; im.height = 120; im.loading = 'lazy'; im.src = String(it.image).replace(/(\.\w+)(\?|$)/, '_240x$1$2'); lab.appendChild(im); }
           sp.appendChild(document.createTextNode(it.title + ' ')); sm.textContent = (it.self ? fs.fbtThis + ', ' : '') + money(it.price); sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
           cb.addEventListener('change', recalc);
         });
@@ -365,7 +365,7 @@
     var vid = wanted && wanted.variantId ? parseInt(String(wanted.variantId).split('/').pop(), 10) : v.id;
     var d = document.createElement('article'), a = document.createElement('a'), h = document.createElement('h3'), pr = document.createElement('p'), b = document.createElement('button');
     d.className = 'blko-rel__card';
-    if (p.featured_image) { var im = document.createElement('img'); im.src = String(p.featured_image).replace(/(\.\w+)(\?|$)/, '_480x$1$2'); im.alt = ''; im.width = 240; im.height = 240; im.loading = 'lazy'; a = document.createElement('a'); a.href = p.url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.appendChild(im); d.appendChild(a); }
+    if (p.featured_image) { var im = document.createElement('img'); im.alt = ''; im.width = 240; im.height = 240; im.loading = 'lazy'; im.src = String(p.featured_image).replace(/(\.\w+)(\?|$)/, '_480x$1$2'); a = document.createElement('a'); a.href = p.url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.appendChild(im); d.appendChild(a); }
     h.className = 'blko-rel__title'; var tl = document.createElement('a'); tl.href = p.url; tl.textContent = p.title; h.appendChild(tl);
     var now = v.price;
     if (o.enabledDiscount && o.discountValue) now = o.discountType === 'percentage' ? Math.round(v.price * (100 - o.discountValue) / 100) : Math.max(0, v.price - Math.round(o.discountValue * 100));

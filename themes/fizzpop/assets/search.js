@@ -23,7 +23,7 @@
   function productRow(p, q) {
     var li = el('li', 'blko-search-result');
     var imgUrl = (p.image || (p.featured_image && p.featured_image.url) || '');
-    if (imgUrl) { var img = el('img'); img.src = imgUrl; img.alt = ''; img.width = 48; img.height = 64; img.loading = 'lazy'; li.appendChild(img); }
+    if (imgUrl) { var img = el('img'); img.alt = ''; img.width = 48; img.height = 64; img.loading = 'lazy'; img.src = imgUrl; li.appendChild(img); }
     var a = el('a', 'blko-search-result__main'); a.href = p.url; mark(a, p.title, q);
     if (p.price) a.appendChild(el('small', null, money(p.price)));
     li.appendChild(a); return li;

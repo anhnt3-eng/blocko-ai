@@ -162,7 +162,7 @@
         var a = el('article', 'blko-review'), s = el('p', 'blko-stars', stars(r.rating));
         s.setAttribute('role', 'img'); s.setAttribute('aria-label', tpl(str.reviewStars || '%N% / 5', { N: r.rating }));
         a.appendChild(s); if (r.title) a.appendChild(el('h3', 'blko-review__title', r.title)); a.appendChild(el('p', null, r.body || ''));
-        if (r.photo_url) { var im = el('img'); im.src = r.photo_url; im.alt = ''; im.loading = 'lazy'; im.width = 240; im.height = 240; a.appendChild(im); }
+        if (r.photo_url) { var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = r.photo_url; im.width = 240; im.height = 240; a.appendChild(im); }
         a.appendChild(el('p', 'blko-review__meta', [r.author, r.verified ? (str.reviewVerified || '') : '', fmt(r.date)].filter(Boolean).join(', ')));
         list.appendChild(a);
       });
