@@ -33,6 +33,7 @@
 .blko-bp__nut .blko-tabs__btn{cursor:pointer}
 
 /* mix and match */
+.blko-mm-pdp .blko-buyrow,.blko-mm-pdp .blko-sticky-atc{display:none!important}
 .blko-mm-head{padding-bottom:var(--space-5)}
 .blko-mm-head .blko-banner__lead{margin:0}
 .blko-mm-sizes{border:0;padding:0;margin:0 0 var(--space-2);display:flex;flex-wrap:wrap;gap:var(--space-3)}

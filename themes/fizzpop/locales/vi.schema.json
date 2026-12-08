@@ -273,6 +273,9 @@
           "info": "Chỉ cho metafield JSON. Để trống = in mọi khóa."
         }
       },
+      "shop_mixmatch_auto": {
+        "name": "Mix and match (PDP)"
+      },
       "shop_mixmatch": {
         "name": "Mix and match",
         "title": {

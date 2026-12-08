@@ -273,6 +273,9 @@
           "info": "Only for JSON metafields. Empty = print every key."
         }
       },
+      "shop_mixmatch_auto": {
+        "name": "Mix and match (PDP)"
+      },
       "shop_mixmatch": {
         "name": "Mix and match",
         "title": {

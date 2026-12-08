@@ -1,0 +1,40 @@
+{% doc %}
+  Mix and match builder on the DEFAULT product template (Blocko block "bundle-mix"). Hidden and empty by default: nothing renders and no space is reserved. When /apps/blocko/bundles (the response the layout already fetches, shared through window.blkoFetch) has a mix-match offer whose productHandle equals this product, the builder of templates/product.mix-match.liquid is loaded (/products/handle?view=mix-match), put here, and the normal add to cart is hidden. Pack size = offer slots, flavors = products of the offer. No offer: no change.
+{% enddoc %}
+{%- liquid
+  assign coll_ids = product.collections | map: 'id' | join: ','
+  assign mm_url = routes.root_url | append: 'apps/blocko/bundles?product_id=' | append: product.id | append: '&handle=' | append: product.handle | append: '&collection_ids=' | append: coll_ids
+-%}
+<div data-mm-auto hidden></div>
+<script>
+(function () {
+  var host = document.currentScript.previousElementSibling;
+  if (!host || !window.blkoFetch) return;
+  var handle = {{ product.handle | json }}, root = {{ routes.root_url | json }}, url = {{ mm_url | json }};
+  window.blkoFetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var o = ((d && d.offers) || []).filter(function (x) { return x.type === 'mix-match' && x.code && x.productHandle === handle; })[0];
+      if (!o) return;
+      return fetch(root + 'products/' + encodeURIComponent(handle) + '?view=mix-match', { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) {
+          var sec = html && new DOMParser().parseFromString(html, 'text/html').getElementById('app-bundle-mix');
+          if (!sec) return;
+          sec = document.importNode(sec, true);
+          sec.removeAttribute('data-blko-ssr'); sec.removeAttribute('data-offer-code'); sec.setAttribute('data-endpoint', url);
+          var m = sec.querySelector('i[data-blko-block="bundle-mix"]'); if (m) m.setAttribute('data-blko-data', '');
+          var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = {{ 'bundle-pdp.css' | asset_url | json }}; document.head.appendChild(css);
+          host.appendChild(sec); host.hidden = false;
+          document.documentElement.classList.add('blko-mm-pdp');
+          var js = document.createElement('script'); js.src = {{ 'shop-bundle.js' | asset_url | json }}; document.body.appendChild(js);
+        });
+    }).catch(function () {});
+})();
+</script>
+{% schema %}
+{
+  "name": "t:blko_schema.shop.shop_mixmatch_auto.name",
+  "settings": []
+}
+{% endschema %}
