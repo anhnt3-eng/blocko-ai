@@ -27,7 +27,7 @@
     $$('[data-blko-sticky-cta]').forEach(function (x) { if (window.MutationObserver) new MutationObserver(place).observe(x, { attributes: true, attributeFilter: ['hidden'] }); });
   })();
 
-  /* chat (Blocko block "chat"): FAQ list from /apps/blocko/faq, matched answers in the agent view, contact form is a Shopify form */
+  /* chat (Blocko block "chat"): FAQ list from /apps/blocko/faq, matched answers in the agent view, live chat hands off to the Chatty widget, contact form (Shopify) is the fallback */
   var chat = $('[data-blko-app="chat"]');
   if (chat) {
     var cbtn = $('.blko-chat__btn', chat), cpanel = $('.blko-chat__panel', chat);
@@ -40,7 +40,54 @@
     cbtn.addEventListener('click', function () { cset(cpanel.hidden); });
     $('[data-chat-close]', chat).addEventListener('click', function () { cset(false, true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cpanel.hidden) cset(false, true); });
-    chat.addEventListener('click', function (e) { var g = e.target.closest('[data-chat-go]'); if (g) show(g.getAttribute('data-chat-go')); });
+    chat.addEventListener('click', function (e) { var g = e.target.closest('[data-chat-go]'); if (!g) return; var v = g.getAttribute('data-chat-go'); if (v === 'convo') handoff(); else show(v); });
+
+    /* live chat: Chatty's widget is only driven here, never loaded by the theme. window.$chatty exists when the merchant enabled the Chatty app embed.
+       No widget within 3 s = the /contact form (view convo) with the AI transcript in the message. */
+    var team = $$('[data-chat-team-label]', chat), trans = [], online = false, chattyP = null;
+    var cget = function (k) { return chat.getAttribute('data-' + k) || ''; };
+    var cpush = function (a) { window.$chatty.push(a); };
+    var whenChatty = function (ms) {
+      if (window.$chatty) return Promise.resolve(true);
+      if (chattyP) return chattyP;
+      chattyP = new Promise(function (res) {
+        var t0 = Date.now(), iv = setInterval(function () {
+          if (window.$chatty) { clearInterval(iv); res(true); } else if (Date.now() - t0 >= ms) { clearInterval(iv); chattyP = null; res(false); }
+        }, 200);
+      });
+      return chattyP;
+    };
+    var relabel = function () { team.forEach(function (n) { n.textContent = online && cget('team-online') ? cget('team-online') : n.getAttribute('data-label'); }); };
+    var tail = function (max) {
+      var out = '', i = trans.length;
+      while (i-- > 0) { var line = (trans[i].r === 'you' ? cget('you') : cget('ai')) + ': ' + trans[i].t; if ((line + '\n' + out).length > max) break; out = line + '\n' + out; }
+      return out.trim();
+    };
+    var lastQ = function () { for (var i = trans.length - 1; i >= 0; i--) if (trans[i].r === 'you') return trans[i].t; return ''; };
+    var openChatty = function () {
+      var em = cget('customer-email'), nm = cget('customer-name');
+      if (em || nm) { var who = {}; if (em) who.email = em; if (nm) who.name = nm; cpush(['do', 'identify', who]); }
+      var q = lastQ(), tr = tail(600);
+      if (q) cpush(['set', 'message:text', (q + (tr && tr !== q ? '\n\n' + tr : '')).slice(0, 800)]);
+      cpush(['do', 'chat:open']);
+      cset(false); chat.hidden = true;
+    };
+    var openForm = function () {
+      show('convo');
+      var msg = $('#chat-msg', chat), nm = $('#chat-name', chat), em = $('#chat-email', chat);
+      if (nm && !nm.value) nm.value = cget('customer-name');
+      if (em && !em.value) em.value = cget('customer-email');
+      if (msg && !msg.value.trim()) msg.value = tail(1800);
+    };
+    function handoff() {
+      cbtn.setAttribute('aria-busy', 'true');
+      whenChatty(3000).then(function (ok) { cbtn.removeAttribute('aria-busy'); if (ok) openChatty(); else openForm(); });
+    }
+    whenChatty(3000).then(function (ok) {
+      if (!ok) return;
+      cpush(['on', 'agent:available', function () { online = true; relabel(); }]);
+      cpush(['on', 'agent:unavailable', function () { online = false; relabel(); }]);
+    });
 
     var list = $('[data-chat-list]', chat), cnt = $('[data-chat-count]', chat), none = $('[data-chat-none]', chat), faqs = [], loaded = false;
     var norm = function (d) {
@@ -184,13 +231,13 @@
           }
           if (!d || !d.ok || !d.answer) throw new Error('ask');
           if (d.conversationId) { try { sessionStorage.setItem(convKey, String(d.conversationId)); } catch (e) {} }
-          finish(function () { var b = bubble(' blko-msg--ai', ''); linkify(b, String(d.answer)); prodCards(d.products); ath.scrollTop = ath.scrollHeight; });
+          finish(function () { var b = bubble(' blko-msg--ai', ''); linkify(b, String(d.answer)); trans.push({ r: 'ai', t: String(d.answer).slice(0, 400) }); prodCards(d.products); ath.scrollTop = ath.scrollHeight; if (d.handoff === true) handoff(); });
         })
         .catch(function () { finish(fallback); });
     };
     function ask(text) {
       if (!text) return;
-      bubble(' blko-msg--you', text);
+      bubble(' blko-msg--you', text); trans.push({ r: 'you', t: text });
       var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
       setTimeout(function () { typing.remove(); reply(text); }, 500);
     }

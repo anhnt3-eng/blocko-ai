@@ -88,6 +88,7 @@
 .blko-chat__btn:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
 .blko-chat__panel{width:min(380px,calc(100vw - 2 * var(--space-4)));max-height:min(620px,calc(100vh - 140px));overflow:auto;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5) var(--space-5);box-shadow:var(--shadow-2);display:grid;gap:var(--space-3);align-content:start}
 .blko-chat__panel[hidden]{display:none}
+.blko-chat[hidden]{display:none}
 .blko-chat__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
 .blko-chat__title{font-size:var(--text-l)}
 .blko-chat__view{display:grid;gap:var(--space-3)}
