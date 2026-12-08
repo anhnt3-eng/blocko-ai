@@ -97,7 +97,7 @@
     });
     sum.insertBefore(bars, cta || null);
     var bar = el('div', 'blko-rfilter'); so = el('select', 'blko-select'); info = el('p', 'blko-rfilter__info'); clr = el('button', 'blko-link blko-rfilter__clear', str.reviewClear || 'Clear');
-    so.setAttribute('aria-label', str.reviewSort || 'Sort'); info.setAttribute('aria-live', 'polite'); clr.type = 'button';
+    so.id = so.name = 'rv-sort'; so.setAttribute('aria-label', str.reviewSort || 'Sort'); info.setAttribute('aria-live', 'polite'); clr.type = 'button';
     [['recent', str.reviewRecent || 'Most recent'], ['high', str.reviewHigh || 'Highest'], ['low', str.reviewLow || 'Lowest']].forEach(function (o) { so.appendChild(new Option(o[1], o[0])); });
     bar.appendChild(so); bar.appendChild(info); bar.appendChild(clr);
     var wrap = el('div', 'blko-reviews__main'); list.parentNode.insertBefore(wrap, list); wrap.appendChild(bar); wrap.appendChild(list);

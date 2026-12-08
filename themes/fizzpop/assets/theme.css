@@ -167,7 +167,7 @@ legend:not(.blko-sr)+*{clear:both}
 .blko-pcard{position:relative;display:flex;flex-direction:column;background:var(--color-surface);border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-1);transition:transform .2s var(--ease)}
 .blko-pcard:hover{transform:translateY(-4px)}
 .blko-pcard__media{display:grid;place-items:center;background:var(--flavor-grape);aspect-ratio:3/4;padding:12% 18%}
-.blko-pcard__media img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.blko-pcard__media img{width:100%;height:100%;object-fit:contain}
 .blko-pcard[data-flavor=grape] .blko-pcard__media{background:var(--blko-pbg,var(--flavor-grape))}
 .blko-pcard[data-flavor=berry] .blko-pcard__media{background:var(--blko-pbg,var(--flavor-berry))}
 .blko-pcard[data-flavor=cherry] .blko-pcard__media{background:var(--blko-pbg,var(--flavor-cherry))}
@@ -669,8 +669,8 @@ html.blko-a11y-stop-animations .blko-marquee__track{animation:none}
 @media (max-width:900px){.blko-why__list{grid-template-columns:1fr 1fr;grid-auto-flow:row}.blko-proof__list,.blko-save{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.blko-why__list{grid-template-columns:1fr;grid-auto-flow:row}}
 .blko-save__card{background:var(--color-surface);box-shadow:var(--shadow-1)}.blko-save__card--sub{border-top:6px solid var(--color-primary)}.blko-save__card--pts{border-top:6px solid var(--color-sale)}.blko-save__pts li{background:var(--color-surface-alt)}
-.blko-why__lineup{margin:var(--space-6) 0 0;border-radius:var(--radius-l);overflow:hidden}
-.blko-why__lineup img{display:block;width:100%;height:auto}
+.blko-why__lineup{margin:var(--space-6) 0 0;border-radius:var(--radius-l);overflow:hidden;aspect-ratio:1600/420}
+.blko-why__lineup img{display:block;width:100%;height:100%;object-fit:cover}
 .blko-save__card{padding:0 0 var(--space-6);overflow:hidden}
 .blko-save__card>:not(.blko-save__img){margin-inline:var(--space-6)}
 .blko-save__img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:var(--space-2)}
