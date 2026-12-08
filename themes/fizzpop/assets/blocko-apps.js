@@ -43,12 +43,15 @@
     chat.addEventListener('click', function (e) { var g = e.target.closest('[data-chat-go]'); if (!g) return; var v = g.getAttribute('data-chat-go'); if (v === 'convo') handoff(); else show(v); });
 
     /* live chat: Chatty's widget is only driven here, never loaded by the theme. window.$chatty exists when the merchant enabled the Chatty app embed.
-       No widget within 3 s = the /contact form (view convo) with the AI transcript in the message. */
+       No widget (at once if no Chatty embed on the page, else after 3 s) = the /contact form (view convo) with the AI transcript in the message. */
     var team = $$('[data-chat-team-label]', chat), trans = [], online = false, chattyP = null;
     var cget = function (k) { return chat.getAttribute('data-' + k) || ''; };
     var cpush = function (a) { window.$chatty.push(a); };
+    /* embed present = a Chatty script tag or element is on the page; absent = no wait at all */
+    var embedHere = function () { return !!document.querySelector('script[src*="chatty" i],[id*="chatty" i],[class*="chatty" i]'); };
     var whenChatty = function (ms) {
       if (window.$chatty) return Promise.resolve(true);
+      if (!embedHere()) return Promise.resolve(false);
       if (chattyP) return chattyP;
       chattyP = new Promise(function (res) {
         var t0 = Date.now(), iv = setInterval(function () {
