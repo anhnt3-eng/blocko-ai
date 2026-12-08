@@ -23,6 +23,10 @@
       "remove": "Remove",
       "recs": "You might also like",
       "recs_add": "Add",
+      "gift_more": "Spend %AMOUNT% more for a free %GIFT%.",
+      "gift_more_qty": "Add %N% more to get a free %GIFT%.",
+      "gift_unlocked": "You unlocked a free %GIFT%.",
+      "gift_fallback": "gift",
       "recs_prev": "Previous suggestion",
       "recs_next": "Next suggestion",
       "note": "Add a note",
@@ -909,6 +913,7 @@
           "one": "From {{ count }} review",
           "other": "From {{ count }} reviews"
         },
+        "from_count_js": "From %N% reviews",
         "reviews": "reviews",
         "write": "Write a review",
         "write_first": "Write the first review",

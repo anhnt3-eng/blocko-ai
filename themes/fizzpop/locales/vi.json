@@ -23,6 +23,10 @@
       "remove": "Xóa",
       "recs": "Có thể bạn cũng thích",
       "recs_add": "Thêm",
+      "gift_more": "Mua thêm %AMOUNT% để nhận quà tặng %GIFT%.",
+      "gift_more_qty": "Thêm %N% sản phẩm nữa để nhận quà tặng %GIFT%.",
+      "gift_unlocked": "Bạn đã mở khóa quà tặng %GIFT%.",
+      "gift_fallback": "miễn phí",
       "recs_prev": "Gợi ý trước",
       "recs_next": "Gợi ý tiếp theo",
       "note": "Thêm ghi chú",
@@ -909,6 +913,7 @@
           "one": "Từ {{ count }} đánh giá",
           "other": "Từ {{ count }} đánh giá"
         },
+        "from_count_js": "Từ %N% đánh giá",
         "reviews": "đánh giá",
         "write": "Viết đánh giá",
         "write_first": "Viết đánh giá đầu tiên",

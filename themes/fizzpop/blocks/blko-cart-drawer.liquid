@@ -1,5 +1,5 @@
 {% doc %}
-  Cart drawer. Server-rendered from the cart object; theme.js refreshes it by fetching /cart?view=drawer (templates/cart.drawer.liquid renders this same block). Free shipping bar reads settings.free_shipping_threshold. Blocko blocks inside: free-gift marker (the Blocko beacon reads /apps/blocko/offers itself and fills #app-free-gift; this theme does no offers fetch and prints no gift UI), cart-upsell (recommendations).
+  Cart drawer. Server-rendered from the cart object; theme.js refreshes it by fetching /cart?view=drawer (templates/cart.drawer.liquid renders this same block). Free shipping bar reads settings.free_shipping_threshold. Blocko blocks inside: free-gift marker (theme.js initGift reads /apps/blocko/offers and fills #app-free-gift; the container hides when there is no campaign), cart-upsell (AOV upsell offers from /apps/blocko/bundles, Shopify recommendations as fallback).
 {% enddoc %}
 {%- liquid
   assign thr = settings.free_shipping_threshold | default: 70 | times: 100

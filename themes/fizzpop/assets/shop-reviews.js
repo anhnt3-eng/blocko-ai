@@ -12,7 +12,7 @@
   var tpl = function (s, o) { return String(s || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
 
   roots.forEach(function (root) {
-    /* data-ssr: the block already holds server-rendered reviews (Judge.me metafields). No skeleton, no first fetch; the proxy is only called from the PDP controls (sort, rating filter, show all). */
+    /* data-ssr: the block already holds server-rendered reviews (Judge.me metafields). No skeleton; full() calls the proxy once to update the header and keep the list for sort, rating filter, show all. */
     if (root.hasAttribute('data-ssr')) { if (root.getAttribute('data-shop-reviews') !== 'proof') full(root, null); return; }
     var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
     /* loading state: skeleton cards in the PDP list until the proxy answers (it can take seconds) */
@@ -89,13 +89,38 @@
     var wrap = el('div', 'blko-reviews__main'); list.parentNode.insertBefore(wrap, list); wrap.appendChild(bar); wrap.appendChild(list);
     }
     /* SSR: the full list is fetched from the proxy on the first interaction, then the list is replaced as in the client-only flow */
+    var proxyP = null;
+    var fetchProxy = function () {
+      if (!proxyP) proxyP = fetch(root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
+        .then(function (x) { if (!x || x.connected === false || !((x.reviews || []).length)) throw new Error('reviews'); return x; });
+      return proxyP;
+    };
+    /* the server-rendered header (Judge.me metafield) is only the first paint: the proxy aggregate (own + Judge.me) replaces it */
+    var applyHeader = function (x) {
+      var sm = x.summary || {}, avg = Number(x.average != null ? x.average : sm.average), cnt = Number(x.count != null ? x.count : sm.count);
+      if (!(avg > 0) || !(cnt > 0)) return;
+      var a = sum.querySelector('[data-rv-avg]'), st = sum.querySelector('[data-rv-stars]'), ct = sum.querySelector('[data-rv-count]');
+      if (a) a.textContent = avg.toFixed(1);
+      if (st) st.textContent = stars(avg);
+      if (ct && str.reviewCount) ct.textContent = tpl(str.reviewCount, { N: cnt });
+      var h = sm.histogram || {};
+      Array.prototype.forEach.call(bars ? bars.querySelectorAll('.blko-rbar') : [], function (b) {
+        var n = +b.getAttribute('data-n'), c = Number(h[n] || 0), fl = b.querySelector('.blko-rbar__fill'), cc = b.querySelector('.blko-rbar__c');
+        if (fl) fl.style.width = Math.round(c / cnt * 100) + '%';
+        if (cc) cc.textContent = String(c);
+        b.disabled = !c;
+        b.setAttribute('aria-label', tpl(str.reviewBar || '%N% stars: %C%', { N: n, C: c }));
+      });
+      var mk = root.querySelector('i[data-blko-block]');
+      if (mk) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + root.getAttribute('data-product-id'), v: (Math.round(avg * 10) / 10) + '/' + cnt }]));
+    };
+    if (ssr) fetchProxy().then(function (x) { applyHeader(x); all = x.reviews; loaded = true; }).catch(function () {});
+    /* SSR: until the proxy answers, the first interaction waits for it, then the list is replaced as in the client-only flow */
     var go = function (fn, undo) {
       if (loaded) return fn();
-      var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
       list.setAttribute('aria-busy', 'true');
-      fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
-        .then(function (x) { all = (x && x.reviews) || []; if (!all.length) throw new Error('reviews'); loaded = true; list.removeAttribute('aria-busy'); fn(); })
+      fetchProxy().then(function (x) { all = x.reviews; applyHeader(x); loaded = true; list.removeAttribute('aria-busy'); fn(); })
         .catch(function () { list.removeAttribute('aria-busy'); if (undo) undo(); });
     };
     Array.prototype.forEach.call(bars.querySelectorAll('.blko-rbar'), function (b) {
