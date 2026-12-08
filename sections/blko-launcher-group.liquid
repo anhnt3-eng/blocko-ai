@@ -1,0 +1,74 @@
+{%- unless shop.metafields.blocko.config.value.blocks['launcher-group'].enabled == false -%}
+<i hidden data-blko-block="launcher-group"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- comment -%}Phones only (768px and below). Two or more floating launchers (rewards, chat, accessibility) become one toggle with a menu; one stays as it is; none renders nothing. The real launchers keep working, the menu clicks them.{%- endcomment -%}
+<div class="blko-sd" id="blko-sd-{{ section.id }}" style="--c:{{ section.settings.color | default: '#6538bd' }}" hidden>
+<div class="blko-sd__menu" id="blko-sd-m-{{ section.id }}" hidden>
+<button type="button" hidden data-t=".blko-ll__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>{{ section.settings.rewards | default: 'Rewards' | escape }}</button>
+<button type="button" hidden data-t=".blko-ch__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></svg>{{ section.settings.chat | default: 'Chat' | escape }}</button>
+<button type="button" hidden data-t=".blko-ax .axo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 9l7 1.5L19 9M12 10.5v4.5l-3 6M12 15l3 6"/></svg>{{ section.settings.access | default: 'Accessibility' | escape }}</button>
+</div>
+<button type="button" class="blko-sd__btn" aria-expanded="false" aria-controls="blko-sd-m-{{ section.id }}" aria-label="{{ section.settings.label | default: 'Quick actions' | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<script>
+(function () {
+var root = document.getElementById('blko-sd-{{ section.id }}');
+if (!root) return;
+var de = document.documentElement, btn = root.querySelector('.blko-sd__btn'), menu = root.querySelector('.blko-sd__menu');
+var items = [].slice.call(menu.children), mq = window.matchMedia('(max-width:768px)'), was = false;
+var panels = ['.blko-ll__panel', '.blko-ch__panel', '.blko-ax section'];
+function live(s) { var e = document.querySelector(s); return e && !e.closest('[hidden]') ? e : null; }
+function shown() { return items.filter(function (i) { return !i.hidden; }); }
+function setOpen(o, f) {
+menu.hidden = !o; btn.setAttribute('aria-expanded', String(o));
+if (o) shown()[0].focus(); else if (f) btn.focus();
+}
+function sync() {
+items.forEach(function (i) { i.hidden = !live(i.getAttribute('data-t')); });
+var on = mq.matches && shown().length > 1;
+var open = panels.some(function (s) { var p = document.querySelector(s); return p && !p.hidden; });
+de.classList.toggle('blko-sd-on', on);
+root.hidden = !on || open;
+if (root.hidden && !menu.hidden) setOpen(false, false);
+if (was && !open && on) btn.focus();
+was = open;
+}
+btn.addEventListener('click', function () { setOpen(menu.hidden, false); });
+items.forEach(function (i) {
+i.addEventListener('click', function () { var r = live(i.getAttribute('data-t')); setOpen(false, false); if (r) r.click(); });
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setOpen(false, true); });
+document.addEventListener('click', function (e) { if (!menu.hidden && !root.contains(e.target)) setOpen(false, false); });
+menu.addEventListener('keydown', function (e) {
+if (e.key !== 'Tab') return;
+var s = shown(), k = s.indexOf(document.activeElement);
+if ((e.shiftKey && k === 0) || (!e.shiftKey && k === s.length - 1)) { e.preventDefault(); btn.focus(); }
+});
+if (window.MutationObserver) new MutationObserver(sync).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+sync(); document.addEventListener('DOMContentLoaded', sync); window.addEventListener('load', sync);
+})();
+</script>
+<style>
+.blko-sd { display: none; }
+@media (max-width: 768px) {
+.blko-sd { position: fixed; right: 16px; bottom: 16px; z-index: 41; display: flex; flex-direction: column; align-items: flex-end; }
+.blko-sd[hidden], .blko-sd [hidden] { display: none; }
+.blko-sd__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--c); color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.25); cursor: pointer; }
+.blko-sd svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.blko-sd__btn svg { width: 24px; height: 24px; stroke-width: 2; transition: transform .2s; }
+.blko-sd__btn[aria-expanded=true] svg { transform: rotate(45deg); }
+.blko-sd__menu { position: absolute; right: 0; bottom: 60px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.blko-sd__menu button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #cfcbdb; border-radius: 999px; background: #fff; color: #1a1a1a; font: inherit; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); cursor: pointer; }
+.blko-sd__menu svg { color: var(--c); }
+.blko-sd button:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+html.blko-sd-on .blko-ll__btn, html.blko-sd-on .blko-ch__btn, html.blko-sd-on .blko-ax .axo { display: none; }
+html.blko-sd-on .blko-ll__panel, html.blko-sd-on .blko-ch__panel { margin-bottom: 0; }
+html.blko-sd-on .blko-ax section { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .blko-sd__btn svg { transition: none; } }
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Launcher group","settings":[{"type":"text","id":"label","label":"Button label","default":"Quick actions"},{"type":"text","id":"rewards","label":"Rewards label","default":"Rewards"},{"type":"text","id":"chat","label":"Chat label","default":"Chat"},{"type":"text","id":"access","label":"Accessibility label","default":"Accessibility"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Launcher group"}],"enabled_on":{"groups":["footer"]}}
+{% endschema %}
