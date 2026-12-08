@@ -65,11 +65,12 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       var list = d && (d.offers || d.bundles || (Array.isArray(d) ? d : [])) || [];
-      var o = d && (d.offer || list.filter(function (x) { return x && x.type === 'bundle-builder' && (x.discountOptions || []).length; })[0] || list[0] || null);
+      var tiersOf = function (x) { return (x && (x.tiers || x.discountOptions)) || []; };
+      var o = d && (d.offer || list.filter(function (x) { return x && x.type === 'bundle-builder' && tiersOf(x).length; })[0] || list.filter(function (x) { return x && x.type === 'bundle-builder'; })[0] || null);
       var text = o && (o.description || o.title || o.name);
       if (offer && text) { offer.textContent = text; offer.hidden = false; }
       /* data coverage: tell the Blocko beacon which tiers this box shows (only values from the proxy) */
-      var tiers = o && (o.id || o.offerId) && Array.isArray(o.discountOptions) ? o.discountOptions.slice().sort(function (x, y) { return x.quantity - y.quantity; }) : [];
+      var tiers = o && (o.id || o.offerId) && tiersOf(o).length ? tiersOf(o).slice().sort(function (x, y) { return x.quantity - y.quantity; }) : [];
       if (tiers.length) {
         var v = tiers.map(function (t) { return t.quantity + ':' + t.discountValue + ((t.discountType || o.discountType) !== 'fixed' ? '%' : ''); }).join(',');
         Array.prototype.forEach.call(document.querySelectorAll('i[data-blko-block="build-a-box"]'), function (m) { m.setAttribute('data-blko-data', JSON.stringify([{ k: 'aov-offer:' + (o.id || o.offerId), v: v }])); });
