@@ -13,7 +13,7 @@
     var ck = $('.blko-cookie'), docEl = document.documentElement;
     var place = function () {
       var h = ck && !ck.hidden ? ck.offsetHeight + 16 : 0, cta = 0;
-      if (window.innerWidth <= 900) $$('.blko-bb__rail,[data-blko-sticky-cta]').forEach(function (x) { if (!x.hidden && x.offsetParent !== null) cta = Math.max(cta, x.offsetHeight); });
+      if (window.innerWidth <= 900) $$('.blko-bb__rail,[data-blko-sticky-cta]').forEach(function (x) { if (!x.hidden && x.getClientRects().length) cta = Math.max(cta, x.offsetHeight); });
       docEl.style.setProperty('--blko-cookie-h', h + 'px');
       docEl.style.setProperty('--blko-cta-h', cta ? cta + 'px' : '0px');
     };
@@ -24,7 +24,7 @@
       if (window.MutationObserver) new MutationObserver(place).observe(ck, { attributes: true, attributeFilter: ['hidden'] });
       ck.addEventListener('click', function () { setTimeout(place, 0); });
     }
-    $$('[data-blko-sticky-cta]').forEach(function (x) { if (window.MutationObserver) new MutationObserver(place).observe(x, { attributes: true, attributeFilter: ['hidden'] }); });
+    $$('[data-blko-sticky-cta]').forEach(function (x) { if (window.ResizeObserver) new ResizeObserver(place).observe(x); if (window.MutationObserver) new MutationObserver(place).observe(x, { attributes: true, attributeFilter: ['hidden'] }); });
   })();
 
   /* chat (Blocko block "chat"): FAQ list from /apps/blocko/faq, matched answers in the agent view, live chat hands off to the Chatty widget, contact form (Shopify) is the fallback */
