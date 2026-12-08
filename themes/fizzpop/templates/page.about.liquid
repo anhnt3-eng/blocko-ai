@@ -9,11 +9,11 @@
 
 {% block 'content-split', tone: 'tint', uid: 'st1', story: true, asset: 'group-1', alt: 'Stack of [shop] cans in grape, root beer, strawberry vanilla and cherry cola against a blue sky', wide: true, w: 1800, h: 1200, eyebrow: 'Chapter one', heading: 'Soda was never the problem. The sugar was.', text: '<p>We love the fizz, the flavors and the snap of a cold can. What we did not love was 40 grams of sugar riding along. So we kept the nostalgia and rebuilt the inside.</p><p>The result is a soda with plant fiber, botanicals and real fruit juice, at 5g of sugar or less per can.</p>' %}{% endblock %}
 
-{% block 'content-timeline', uid: 'timeline-title', heading: 'How we got here', text: 'From a home kitchen to 23 flavors on the shelf.' %}
-  {% block 'content-timeline--item', year: '2018', title: 'The kitchen batch', text: 'Two friends, one blender and a lot of flat tests. Batch 47 finally tasted like soda.' %}{% endblock %}
-  {% block 'content-timeline--item', year: '2019', title: 'The first can', text: 'Vintage Cola ships to 30 local shops. It sells out in a week.' %}{% endblock %}
+{% block 'content-timeline', uid: 'timeline-title', heading: 'How we got here', text: 'From a home kitchen to the shelf.' %}
+  {% block 'content-timeline--item', year: '2018', title: 'The kitchen batch', text: 'Two friends, one blender and a lot of flat tests until it finally tasted like soda.' %}{% endblock %}
+  {% block 'content-timeline--item', year: '2019', title: 'The first can', text: 'The first cans reach local shops.' %}{% endblock %}
   {% block 'content-timeline--item', year: '2022', title: 'Two fiber lines', text: 'The 9g line for fiber fans and the lighter 6g line for everyday sipping.' %}{% endblock %}
-  {% block 'content-timeline--item', year: '2026', title: '23 flavors', text: 'From Cream Soda to Watermelon Lime, plus MINIs and variety packs.' %}{% endblock %}
+  {% block 'content-timeline--item', year: '2026', title: 'The full range', text: 'Single flavors, MINIs and variety packs.' %}{% endblock %}
 {% endblock %}
 
 {% block 'content-split', tone: 'tint', uid: 'st2', story: true, asset: 'group-3', alt: 'Close-up of [shop] cans in Vintage Cola, Ginger Lemon and other flavors', wide: true, w: 1800, h: 1200, eyebrow: 'Chapter two', heading: 'Feel good should fit real life.', text: '<p>No cleanse, no powders, no 6 a.m. routine. Just a can you can grab at lunch, after the gym or at movie night, with 6g to 9g of prebiotic fiber doing quiet work in the background.</p><p>Every flavor is a childhood favorite grown up: Cream Soda, Root Beer, Cherry Cola, Orange Cream and 19 more.</p>' %}{% endblock %}
@@ -25,11 +25,8 @@
   {% block 'content-vals--item', tone: 'lime', svg: "<circle cx='9' cy='8' r='3'/><circle cx='17' cy='9' r='2.5'/><path d='M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.5 1.3-4.5 3-4.5s4 2 4 4.5'/>", title: 'Good for people', text: 'We care how things are made, who makes them and where the leftovers go.' %}{% endblock %}
 {% endblock %}
 
-{% block 'content-bignums', uid: 'impact', heading: 'The numbers so far', text: 'Our estimate for 2018 to 2026.', note: 'Sugar estimate assumes a 39g-sugar soda swap and about 3g of sugar per can.' %}
-  {% block 'content-bignums--item', value: '1M lbs', label: 'of fiber added to American diets' %}{% endblock %}
-  {% block 'content-bignums--item', value: '1M lbs', label: 'of sugar swapped out' %}{% endblock %}
-  {% block 'content-bignums--item', value: '23', label: 'flavors on the shelf' %}{% endblock %}
-  {% block 'content-bignums--item', value: '5g', label: 'of sugar or less per can' %}{% endblock %}
+{% block 'content-bignums', uid: 'impact', heading: 'The numbers so far' %}
+  {% block 'content-bignums--item', value: collections.all.products_count, label: 'products on the shelf' %}{% endblock %}
 {% endblock %}
 
 {% block 'content-endcard', uid: 'about-cta', asset: 'home-why-lineup', alt: 'Seven [shop] cans in a row: Lemon Lime, Classic Grape, Classic Root Beer, Strawberry Vanilla, Vintage Cola, Cherry Vanilla and Orange Squeeze', w: 1600, h: 420, heading: 'Ready to meet the cans?', text: 'Start with a variety pack and find your forever flavor.', button_label: 'Shop variety packs', button_to: 'shop' %}{% endblock %}

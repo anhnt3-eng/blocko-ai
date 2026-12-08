@@ -3,7 +3,7 @@
   @param {string} [value]
   @param {string} [label]
 {% enddoc %}
-<li {{ block.shopify_attributes }}><strong>{{ value | escape }}</strong><span>{% render 'content-copy', text: label, esc: true %}</span></li>
+{%- if value != blank -%}<li {{ block.shopify_attributes }}><strong>{{ value | escape }}</strong><span>{% render 'content-copy', text: label, esc: true %}</span></li>{%- endif -%}
 
 {% schema %}
 {

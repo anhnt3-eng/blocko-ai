@@ -72,6 +72,12 @@
       },
       {
         "type": "color",
+        "id": "color_button_text",
+        "label": "Button text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
         "id": "color_success",
         "label": "Success",
         "default": "#0b6b3a"
