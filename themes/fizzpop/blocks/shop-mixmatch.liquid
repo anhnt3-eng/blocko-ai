@@ -40,7 +40,7 @@
   <i hidden data-blko-block="bundle-mix" data-blko-data='{% if blko_mm_read and blko_mm_id != blank %}[{"k":"aov-mm:{{ blko_mm_id }}","v":"{{ blko_mm_val }}"}]{% endif %}'></i>
   <div class="blko-container">
     <h2 id="mm-pick-title" class="blko-sr">{{ 'blko.shop.mix.choose' | t }}</h2>
-    <fieldset class="blko-mm-sizes" data-mm-sizes>
+    <fieldset class="blko-mm-sizes" data-mm-sizes{% if product.variants.size < 2 or product.has_only_default_variant %} hidden{% endif %}>
       <legend>{{ 'blko.shop.mix.pack_size' | t }}</legend>
       {%- for v in product.variants -%}
         <label class="blko-mm-size"><input type="radio" name="mm-size" value="{{ v.id }}" data-title="{{ v.title | escape }}" data-price="{{ v.price }}"{% if v.available == false %} disabled{% endif %}{% if v.id == product.selected_or_first_available_variant.id %} checked{% endif %}><span><strong>{{ v.title | escape }}</strong><small>{{ v.price | money }}</small></span></label>

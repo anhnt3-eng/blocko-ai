@@ -27,6 +27,16 @@
           var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = {{ 'bundle-pdp.css' | asset_url | json }}; document.head.appendChild(css);
           host.appendChild(sec); host.hidden = false;
           document.documentElement.classList.add('blko-mm-pdp');
+          var cta = document.querySelector('[data-mm-cta]'), head = sec.querySelector('#mm-pick-title');
+          if (cta) {
+            cta.hidden = false; cta.style.display = '';
+            cta.addEventListener('click', function (e) {
+              e.preventDefault();
+              var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+              if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
+            });
+          }
           var js = document.createElement('script'); js.src = {{ 'shop-bundle.js' | asset_url | json }}; document.body.appendChild(js);
         });
     }).catch(function () {});

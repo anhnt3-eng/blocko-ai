@@ -264,6 +264,7 @@
               <div class="blko-qty" data-blko-qty><button type="button" data-step="-1" aria-label="{{ 'blko.cart.fewer' | t }}">-</button><input type="number" min="1" value="1" form="shop-pdp-form" name="quantity" aria-label="{{ 'blko.cart.quantity' | t }}" data-shop-qty><button type="button" data-step="1" aria-label="{{ 'blko.cart.more' | t }}">+</button></div>
               <button class="blko-btn" type="submit" form="shop-pdp-form" data-shop-add data-track="cta-pdp-add"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'blko.shop.pdp.add_to_cart' | t }}{% else %}{{ 'blko.product.sold_out' | t }}{% endif %}</button>
             </div>
+            <a class="blko-btn" href="#app-bundle-mix" data-mm-cta hidden style="display:none">{{ 'blko.shop.mix.choose' | t }}</a>
           {%- else -%}
             <div class="blko-soldout__note" data-shop-soldout>
               <p><strong>{{ 'blko.shop.pdp.soldout_title' | t }}</strong></p>
