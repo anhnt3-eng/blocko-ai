@@ -936,3 +936,8 @@ a.blko-eyebrow::after{content:"";position:absolute;inset:calc((var(--tap) - 100%
 :is(h1,h2,h3,h4)+:is(p,.blko-lead,.blko-banner__lead,.blko-cta-note,.blko-msub__meta):not(.blko-od-card__head>*,.blko-sr){margin-top:var(--rhythm-title)}
 .blko-card>h2+div,.blko-contact__form>h2+form{margin-top:var(--rhythm-block)}
 div>.blko-link,li>.blko-link,td>.blko-link,.blko-auth__links>.blko-link,.blko-faq-help__l>.blko-link{min-width:var(--tap)}
+/* rich text: merchant HTML (tables, media, pre) stays inside its box */
+:is(.blko-prose,.rte,.blko-chead__desc) table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+:is(.blko-prose,.rte,.blko-chead__desc) :is(img,video,iframe,svg){max-width:100%;height:auto}
+:is(.blko-prose,.rte,.blko-chead__desc) iframe{width:100%}
+:is(.blko-prose,.rte,.blko-chead__desc) pre{max-width:100%;overflow-x:auto}
