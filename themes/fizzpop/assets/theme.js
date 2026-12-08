@@ -50,6 +50,25 @@
   var post = function (url, body) {
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('cart'); return r.json(); });
   };
+  /* GET proxy calls: one retry with backoff on 5xx (never on 4xx). Shared as window.blkoFetch. */
+  var bfetch = window.blkoFetch = function (url, opts, tried) {
+    return fetch(url, opts).then(function (r) {
+      if (r.status >= 500 && !tried) return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return bfetch(url, opts, true); });
+      return r;
+    });
+  };
+  /* Discount codes are a set: Shopify keeps only what the last /cart/update.js {discount} sends, so every apply sends the codes already on the cart
+     (applicable ones, e.g. a customer's WELCOME15) plus the new ones, comma-joined. A code that does not apply is not retried. Resolves to the cart or null. */
+  window.blkoApplyCodes = function (codes) {
+    var root = cfg.root || '/', want = (codes || []).filter(Boolean);
+    if (!want.length) return Promise.resolve(null);
+    return fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (cart) {
+      var all = [], seen = {};
+      (cart.discount_codes || []).filter(function (d) { return d.applicable; }).map(function (d) { return d.code; }).concat(want).forEach(function (c) { var k = String(c).toLowerCase(); if (!seen[k]) { seen[k] = 1; all.push(c); } });
+      if (all.length === (cart.discount_codes || []).filter(function (d) { return d.applicable; }).length) return cart;
+      return post(root + 'cart/update.js', { discount: all.join(',') });
+    }).catch(function () { return null; });
+  };
   function setCount(n) { $$('[data-blko-cart-count]').forEach(function (b) { b.textContent = n || ''; b.hidden = !n; }); }
   function recCard(row, title, imgUrl, priceText, variantId, offer) {
     var card = document.createElement('article'); card.className = 'blko-cart-rec';
@@ -63,7 +82,7 @@
   }
   /* AOV upsell offer from the Blocko proxy (/apps/blocko/bundles); resolves to null when there is none */
   function aovUpsell(pid, inCart) {
-    return fetch((cfg.root || '/') + 'apps/blocko/bundles?product_id=' + encodeURIComponent(pid), { headers: { Accept: 'application/json' } })
+    return bfetch((cfg.root || '/') + 'apps/blocko/bundles?product_id=' + encodeURIComponent(pid), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         var o = d && d.connected && (d.offers || []).filter(function (x) { return x.type === 'upsell' && x.products && x.products.length; })[0];
@@ -116,7 +135,7 @@
   var GIFT_CODE = { 'milestone-reward': 'mr', 'gift-with-cart-value': 'ca', 'buy-x-get-y': 'xy', 'gift-with-quantity-purchase': 'qu' };
   var fill = function (t, o) { return String(t || '').replace(/%(\w+)%/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
   function gifts() {
-    if (!offersP) offersP = fetch((cfg.root || '/') + 'apps/blocko/offers', { headers: { Accept: 'application/json' } })
+    if (!offersP) offersP = bfetch((cfg.root || '/') + 'apps/blocko/offers', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { return d && d.connected ? (d.offers || []).filter(function (o) { return GIFT_CODE[o.campaignType] && o.gifts && o.gifts[0] && o.gifts[0].variantIds && o.gifts[0].variantIds[0]; }) : []; })
       .catch(function () { return []; });
@@ -173,7 +192,7 @@
             if (w.add) {
               var o = w.add, props = { _aovCampId: o.id + '~t' + GIFT_CODE[o.campaignType] + '~d' + o.discountId };
               return post((cfg.root || '/') + 'cart/add.js', { items: [{ id: Number(o.gifts[0].variantIds[0]), quantity: 1, properties: props }] })
-                .then(function () { try { sessionStorage.setItem(w.flag, '1'); } catch (x) {} return o.code ? post((cfg.root || '/') + 'cart/update.js', { discount: o.code }) : null; })
+                .then(function () { try { sessionStorage.setItem(w.flag, '1'); } catch (x) {} return o.code ? window.blkoApplyCodes([o.code]) : null; })
                 .catch(function () { giftFailed[o.id] = true; });
             }
             try { sessionStorage.removeItem(w.flag); } catch (x) {}
@@ -183,6 +202,35 @@
       });
     }).catch(function () { giftBusy = false; });
   }
+  /* drawer extras from the Blocko proxy: shop rating trust line (no product_id) and the loyalty redeem prompt. Each answer is fetched once per page. */
+  var shopRvP = null, loyP = null;
+  function initDrawerApps() {
+    var root = $('[data-blko-cart-root]'); if (!root) return;
+    var tl = $('[data-blko-trust-reviews]', root);
+    if (tl) {
+      if (!shopRvP) shopRvP = bfetch((cfg.root || '/') + 'apps/blocko/reviews?per_page=1', { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      shopRvP.then(function (d) {
+        var sm = (d && d.summary) || {}, avg = Number(d && d.average != null ? d.average : sm.average), cnt = Number(d && d.count != null ? d.count : sm.count);
+        if (!d || d.connected === false || !(avg > 0) || !(cnt > 0)) return;
+        var sp = $('span', tl); if (sp) sp.textContent = String(tl.getAttribute('data-tpl') || '').replace('%R%', (Math.round(avg * 10) / 10).toFixed(1)).replace('%C%', cnt);
+        tl.hidden = false;
+      });
+    }
+    var red = $('[data-blko-app="loyalty-redeem"]', root);
+    if (red) {
+      if (!loyP) loyP = bfetch(red.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      loyP.then(function (d) {
+        if (!d || d.connected === false) return;
+        var pts = d.customer && d.customer.points, label = red.getAttribute('data-pts-label') || '%N%';
+        var bal = $('[data-redeem-balance]', red), sub = $('[data-redeem-sub]', red);
+        if (red.getAttribute('data-signed-in') === 'true' && pts != null) {
+          var txt = label.replace('%N%', Number(pts).toLocaleString(document.documentElement.lang || 'en-US'));
+          if (bal) bal.textContent = txt; if (sub) sub.textContent = txt;
+        }
+        red.hidden = false;
+      });
+    }
+  }
   /* cart drawer: listens to blko:cart:updated (refresh) and blko:cart:open on document; handlers push promises to e.detail.promises when the caller wants to wait */
   function refreshDrawer() {
     var cur = $('[data-blko-cart-root]'); if (!cur) return Promise.resolve();
@@ -191,7 +239,7 @@
       if (!next) return;
       cur.innerHTML = next.innerHTML;
       var c = $('[data-blko-cart-count]', cur); setCount(c ? parseInt(c.textContent, 10) || 0 : 0);
-      initUpsell(); initGift();
+      initUpsell(); initGift(); initDrawerApps();
     });
   }
   document.addEventListener('blko:cart:updated', function (e) { var p = refreshDrawer(); if (e.detail && e.detail.promises) e.detail.promises.push(p); });
@@ -216,7 +264,7 @@
       var id = parseInt(a.getAttribute('data-variant-id'), 10); if (!id) return;
       var q = parseInt(a.getAttribute('data-qty') || '1', 10), label = a.textContent, aov = a.getAttribute('data-aov-offer'), code = a.getAttribute('data-aov-code'), line = { id: id, quantity: q }; a.disabled = true;
       if (aov) line.properties = { _aov_bundles: JSON.stringify({ offerId: aov, isUpsell: true }) };
-      post(cfg.cartAddUrl || '/cart/add.js', { items: [line] }).then(function () { return aov && code ? post((cfg.root || '/') + 'cart/update.js', { discount: code }).catch(function () {}) : null; }).then(cartUpdated).then(cartOpen).catch(function () {}).then(function () { a.disabled = false; a.textContent = label; });
+      post(cfg.cartAddUrl || '/cart/add.js', { items: [line] }).then(function () { return aov && code ? window.blkoApplyCodes([code]) : null; }).then(cartUpdated).then(cartOpen).catch(function () {}).then(function () { a.disabled = false; a.textContent = label; });
       return;
     }
     var r = e.target.closest('[data-remove]');
@@ -239,7 +287,7 @@
     var sel = e.target.closest('select[data-blko-autosubmit]');
     if (sel && sel.form) sel.form.submit();
   });
-  initUpsell(); initGift();
+  initUpsell(); initGift(); initDrawerApps();
 
   /* tabs: <div data-blko-tabs> with [role=tab][aria-controls] and [role=tabpanel] */
   $$('[data-blko-tabs]').forEach(function (root) {

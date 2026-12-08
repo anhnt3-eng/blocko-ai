@@ -5,6 +5,7 @@
    Strings: <script data-blko-strings> inside each block root. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
@@ -21,7 +22,7 @@
       return p[1] ? i + (comma ? ',' : '.') + p[1] : i;
     });
   };
-  var getJson = function (url) { return fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  var getJson = function (url) { return bfetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   var postJson = function (url, body) { return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('post'); return r.json(); }); };
 
   /* ---------- fixed bundle: what's inside ---------- */
@@ -137,7 +138,7 @@
       cards.forEach(function (c) { var q = parseInt(c.getAttribute('data-qty'), 10) || 0; if (q) props[c.getAttribute('data-title')] = String(q); });
       addBtn.disabled = true;
       postJson(cfg.cartAddUrl || root + 'cart/add.js', { items: [{ id: s.id, quantity: 1, properties: props }] })
-        .then(function () { return offer ? postJson(root + 'cart/update.js', { discount: offer.code }).catch(function () {}) : null; })
+        .then(function () { return offer ? (window.blkoApplyCodes ? window.blkoApplyCodes([offer.code]) : postJson(root + 'cart/update.js', { discount: offer.code }).catch(function () {})) : null; })
         .then(function () { var promises = []; document.dispatchEvent(new CustomEvent('blko:cart:updated', { detail: { promises: promises } })); return Promise.all(promises); })
         .then(function () { document.dispatchEvent(new CustomEvent('blko:cart:open')); })
         .catch(function () {}).then(function () { paint(); });

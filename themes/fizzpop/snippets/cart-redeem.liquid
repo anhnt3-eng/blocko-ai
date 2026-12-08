@@ -1,0 +1,16 @@
+{%- comment -%} Guest/signed-in loyalty redeem prompt (Blocko block loyalty-redeem). Filled from /apps/blocko/loyalty by shop-cart.js (cart page) and theme.js initDrawerApps (drawer). Param: placement. {%- endcomment -%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-redeem', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
+          <i hidden data-blko-block="loyalty-redeem"{% if placement != blank %} data-blko-placement="{{ placement }}"{% endif %}></i>
+          <details class="blko-cart-acc" data-blko-app="loyalty-redeem" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" data-pts-label="{{ 'blko.shop.cart.points_balance' | t }}" hidden>
+            <summary><span>{%- assign blko_fb = 'blko.shop.cart.use_points' | t -%}{% render 'blko-config', key: 'loyalty-redeem', field: 'heading', fallback: blko_fb %}</span><small data-redeem-sub></small></summary>
+            <div class="blko-cart-acc__body blko-redeem">
+              {%- if customer -%}
+                <p class="blko-redeem__head"><strong data-redeem-balance></strong></p>
+                <p class="blko-cta-note"><a class="blko-link" href="{{ routes.account_url }}" data-track="link-redeem-account">{{ 'blko.shop.cart.points_how' | t }}</a></p>
+              {%- else -%}
+                <p class="blko-redeem__head"><a class="blko-link" href="{% render 'login-url' %}" data-track="cta-redeem-cart-signin">{{ 'blko.shop.cart.points_signin' | t }}</a></p>
+                <p class="blko-cta-note"><a class="blko-link" href="{% render 'login-url', mode: 'register' %}">{{ 'blko.shop.cart.points_join' | t }}</a></p>
+              {%- endif -%}
+            </div>
+          </details>
+{%- endunless -%}

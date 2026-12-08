@@ -3,6 +3,7 @@
    When that list is empty the data-endpoint (/apps/blocko/locator) is read instead (array or stores|locations|items). Text comes from <script data-loc-strings>. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var root = document.querySelector('[data-loc-map]');
   if (!root || !window.L) return;
   var $ = function (s) { return root.querySelector(s); };
@@ -92,7 +93,7 @@
   if (local.length) start(local);
   else {
     start([]);
-    fetch(root.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    bfetch(root.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { var a = d && (Array.isArray(d) ? d : d.stores || d.locations || d.items); if (a && a.length) start(a); })
       .catch(function () {});

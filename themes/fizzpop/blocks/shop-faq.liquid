@@ -1,5 +1,5 @@
 {% doc %}
-  FAQ accordion. Reads the metaobject type in "Metaobject type" (default faq_item, fields question + answer). Hidden when the store has no entries (Blocko has no FAQ route). FAQPage JSON-LD is printed only for the visible metaobject entries.
+  FAQ accordion. Reads the metaobject type in "Metaobject type" (default faq_item, fields question + answer). On product pages the questions come from Chatty through /apps/blocko/faq (shop-apps.js; questions naming the product first, then general) and the metaobject entries are only the fallback when the proxy returns nothing (the section stays hidden until the proxy has answered). Hidden when neither has entries. FAQPage JSON-LD follows whichever list is shown.
 {% enddoc %}
 {%- liquid
   assign d_heading = 'blko.shop.faq.heading' | t
@@ -9,11 +9,12 @@
   assign faq_max = max | default: 8
   assign faq_uid = block.id | default: 'faq'
 -%}
-{%- if mo_list.size > 0 -%}
-<section class="blko-section" aria-labelledby="faq-title-{{ faq_uid }}" id="app-faq-{{ faq_uid }}">
+{%- assign faq_remote = false -%}{%- if request.page_type == 'product' -%}{%- assign faq_remote = true -%}{%- endif -%}
+{%- if mo_list.size > 0 or faq_remote -%}
+<section class="blko-section" aria-labelledby="faq-title-{{ faq_uid }}" id="app-faq-{{ faq_uid }}"{% if faq_remote %} data-shop-faq data-endpoint="{{ routes.root_url }}apps/blocko/faq" data-product-title="{{ product.title | escape }}" data-max="{{ faq_max }}"{% endif %}{% if mo_list.size == 0 or faq_remote %} hidden{% endif %}>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="faq-title-{{ faq_uid }}">{{ heading | escape }}</h2></div>
-    <div class="blko-acc">
+    <div class="blko-acc" data-faq-list>
       {%- for item in mo_list limit: faq_max -%}
         {%- if item.question != blank and item.answer != blank -%}
         <div class="blko-acc__item"><h3><button class="blko-acc__btn" type="button" id="fq-{{ faq_uid }}-{{ forloop.index }}" aria-expanded="false" aria-controls="fa-{{ faq_uid }}-{{ forloop.index }}">{{ item.question | escape }}</button></h3><div class="blko-acc__panel" id="fa-{{ faq_uid }}-{{ forloop.index }}" role="region" aria-labelledby="fq-{{ faq_uid }}-{{ forloop.index }}" hidden>{{ item.answer }}</div></div>
@@ -21,8 +22,7 @@
       {%- endfor -%}
     </div>
   </div>
-</section>
-<script type="application/ld+json">
+<script type="application/ld+json" data-faq-ld>
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {%- assign faq_first = true -%}
 {%- for item in mo_list limit: faq_max -%}{%- if item.question != blank and item.answer != blank -%}{%- unless faq_first -%},{%- endunless -%}{%- assign faq_first = false -%}
@@ -30,6 +30,7 @@
 {%- endif -%}{%- endfor -%}
 ]}
 </script>
+</section>
 {%- endif -%}
 {% schema %}
 {

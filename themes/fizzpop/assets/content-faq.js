@@ -2,6 +2,7 @@
    the groups are first built from /apps/blocko/faq (array or questions|faqs|items|faq, each with question|q|title, answer|a|body, category|cat). */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var root = document.querySelector('[data-blko-app="faq"]');
   if (!root) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -101,7 +102,7 @@
   });
 
   if (root.getAttribute('data-faq-remote') === 'true') {
-    fetch(root.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    bfetch(root.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (d) { build(Array.isArray(d) ? d : (d.questions || d.faqs || d.items || d.faq || [])); init(); })
       .catch(function () {});

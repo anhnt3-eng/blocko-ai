@@ -8,6 +8,7 @@
    Strings: data.strings (buy box) and <script data-blko-strings> inside the FBT block. Everything is queried relative to its own block root. No mock data. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {}; try { cfg = JSON.parse($('#blko-config').textContent); } catch (x) {}
@@ -51,7 +52,7 @@
   function addItems(items, code) {
     var root = cfg.root || '/';
     return postJson(cfg.cartAddUrl || root + 'cart/add.js', { items: items })
-      .then(function () { return code ? postJson(root + 'cart/update.js', { discount: code }).catch(function () {}) : null; })
+      .then(function () { return code ? (window.blkoApplyCodes ? window.blkoApplyCodes([code]) : postJson(root + 'cart/update.js', { discount: code }).catch(function () {})) : null; })
       .then(function () { var promises = []; document.dispatchEvent(new CustomEvent('blko:cart:updated', { detail: { promises: promises } })); return Promise.all(promises); })
       .then(function () { document.dispatchEvent(new CustomEvent('blko:cart:open')); });
   }
@@ -214,7 +215,7 @@
       });
       reportOffer(offer);
     }
-    var offersPromise = offersUrl ? fetch(offersUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; }) : Promise.resolve({ offers: [] });
+    var offersPromise = offersUrl ? bfetch(offersUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; }) : Promise.resolve({ offers: [] });
     /* loading: skeleton rows are in the markup; last answer is cached per url so the next PDP paints at once */
     var offersKey = 'blko:offers:' + offersUrl, drawnId = null;
     function applyOffers(d) {
@@ -255,7 +256,7 @@
     /* points line: rate from the loyalty program when the endpoint knows it */
     var pbox = $('[data-blko-app="loyalty-points"]', section);
     if (pbox) {
-      fetch(pbox.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      bfetch(pbox.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('loyalty'); return r.json(); })
         .then(function (d) {
           if (!d || d.connected === false) return;
@@ -292,7 +293,7 @@
     fmtFbt = fs.moneyFormat;
     var list = $('[data-fbt-list]', fbt), totalNode = $('[data-fbt-total]', fbt), note = $('[data-fbt-note]', fbt), btn = $('[data-fbt-add]', fbt);
     var items = [], fo = null;
-    fetch(fbt.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    bfetch(fbt.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : { offers: [] }; })
       .then(function (d) {
         fo = (d.offers || []).filter(function (o) { return o.type === 'fbt' && o.products && o.products.length; })[0];
@@ -381,7 +382,7 @@
     if (!skip.length || !grid) return;
     $$('.blko-pcard', grid).forEach(function (c) { if (skip.indexOf(c.getAttribute('data-handle')) > -1) c.remove(); });
   };
-  fetch(rel.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+  bfetch(rel.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : { offers: [] }; }).catch(function () { return { offers: [] }; })
     .then(function (d) {
       var offers = (d.offers || []).concat(parse(rs.metafield));

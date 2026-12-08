@@ -2,6 +2,7 @@
    Data comes only from the Blocko app proxy (/apps/blocko/*); nothing is mocked. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var cfg = {};
@@ -117,7 +118,7 @@
     function loadFaq() {
       if (loaded) return; loaded = true;
       if (!chat.getAttribute('data-endpoint')) { faqs = []; draw(); return; }
-      fetch(chat.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      bfetch(chat.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('faq'); return r.json(); })
         .then(function (d) { faqs = norm(d); draw(); if (!views.agent.hidden) emptyChips(); })
         .catch(function () { faqs = []; draw(); });

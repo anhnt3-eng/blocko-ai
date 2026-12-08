@@ -2,6 +2,7 @@
    The bundle discount is applied by the Blocko / AOV offer at checkout; /apps/blocko/bundles is only read to show the offer text. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var bb = document.querySelector('[data-bb]');
   if (!bb) return;
   var $ = function (s, r) { return (r || bb).querySelector(s); };
@@ -60,7 +61,7 @@
   });
   render();
   var offer = $('[data-bb-offer]');
-  fetch(bb.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+  bfetch(bb.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       var o = d && (d.offer || (d.bundles && d.bundles[0]) || (Array.isArray(d) ? d[0] : null));

@@ -82,9 +82,8 @@
       <div class="blko-buy" data-blko-buy>
         {%- if eyebrow != blank -%}<p class="blko-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
         <h1 id="pdp-title">{{ pd.title | escape }}</h1>
-        {%- if rv_count > 0 and rv_num > 0 -%}
-          <p class="blko-rating-line"><span class="blko-stars" aria-hidden="true">{%- assign star_n = rv_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span> <a href="#app-reviews">{{ 'blko.shop.pdp.rating_line' | t: rating: rv_num, count: rv_count }}</a></p>
-        {%- endif -%}
+        {%- assign star_n = rv_num | round -%}
+        <p class="blko-rating-line" data-pdp-rating data-tpl="{{ 'blko.shop.pdp.rating_line' | t: rating: '%R%', count: '%C%' }}"{% unless rv_count > 0 and rv_num > 0 %} hidden{% endunless %}><span class="blko-stars" aria-hidden="true">{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span> <a href="#app-reviews">{{ 'blko.shop.pdp.rating_line' | t: rating: rv_num, count: rv_count }}</a></p>
         {%- if tagline != blank -%}<p>{{ tagline | escape }}</p>{%- endif -%}
 
         {%- if bc_coll.products_count > 1 -%}

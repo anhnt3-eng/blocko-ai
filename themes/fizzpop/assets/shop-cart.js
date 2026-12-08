@@ -2,6 +2,7 @@
    applies a discount code (/cart/update.js {discount}) and fills the Blocko loyalty-redeem balance from /apps/blocko/loyalty. */
 (function () {
   'use strict';
+  var bfetch = function () { return (window.blkoFetch || fetch).apply(window, arguments); }; /* GET proxy calls: one retry on 5xx (theme.js blkoFetch) */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var page = $('[data-blko-cartpage]');
@@ -32,7 +33,8 @@
     var apply = function () {
       var code = codeIn.value.trim(); if (!code) return;
       codeBtn.disabled = true; codeMsg.hidden = true;
-      post(root + 'cart/update.js', { discount: code }).then(function (cart) {
+      (window.blkoApplyCodes ? window.blkoApplyCodes([code]) : post(root + 'cart/update.js', { discount: code })).then(function (cart) {
+        if (!cart) throw new Error('code');
         var found = (cart.discount_codes || []).some(function (d) { return d.code.toLowerCase() === code.toLowerCase() && d.applicable; });
         if (found) { location.reload(); return; }
         codeMsg.textContent = str.codeInvalid || ''; codeMsg.hidden = false; codeBtn.disabled = false;
@@ -44,7 +46,7 @@
 
   var red = $('[data-blko-app="loyalty-redeem"]', page);
   if (red) {
-    fetch(red.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    bfetch(red.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('loyalty'); return r.json(); })
       .then(function (d) {
         if (!d || d.connected === false) return;

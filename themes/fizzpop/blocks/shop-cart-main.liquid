@@ -92,21 +92,7 @@
         </div>
 {%- endunless -%}
         <div class="blko-cart-accordions">
-{%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-redeem', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-          <i hidden data-blko-block="loyalty-redeem"></i>
-          <details class="blko-cart-acc" data-blko-app="loyalty-redeem" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" data-pts-label="{{ 'blko.shop.cart.points_balance' | t }}" hidden>
-            <summary><span>{%- assign blko_fb = 'blko.shop.cart.use_points' | t -%}{% render 'blko-config', key: 'loyalty-redeem', field: 'heading', fallback: blko_fb %}</span><small data-redeem-sub></small></summary>
-            <div class="blko-cart-acc__body blko-redeem">
-              {%- if customer -%}
-                <p class="blko-redeem__head"><strong data-redeem-balance></strong></p>
-                <p class="blko-cta-note"><a class="blko-link" href="{{ routes.account_url }}" data-track="link-redeem-account">{{ 'blko.shop.cart.points_how' | t }}</a></p>
-              {%- else -%}
-                <p class="blko-redeem__head"><a class="blko-link" href="{% render 'login-url' %}" data-track="cta-redeem-cart-signin">{{ 'blko.shop.cart.points_signin' | t }}</a></p>
-                <p class="blko-cta-note"><a class="blko-link" href="{% render 'login-url', mode: 'register' %}">{{ 'blko.shop.cart.points_join' | t }}</a></p>
-              {%- endif -%}
-            </div>
-          </details>
-{%- endunless -%}
+{%- render 'cart-redeem' -%}
           <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.note' | t }}</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="cart-note">{{ 'blko.cart.note_label' | t }}</label><textarea id="cart-note" name="note" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.note_placeholder' | t }}">{{ cart.note }}</textarea></div></details>
           <details class="blko-cart-acc"><summary><span>{{ 'blko.shop.cart.discount_code' | t }}</span></summary><div class="blko-cart-acc__body"><label class="blko-sr" for="cart-discount">{{ 'blko.shop.cart.discount_code' | t }}</label><div class="blko-cart-code"><input id="cart-discount" type="text" autocomplete="off" data-cp-code><button class="blko-btn blko-btn--ghost" type="button" data-cp-apply data-track="cta-cartpage-apply-code">{{ 'blko.shop.cart.apply' | t }}</button></div><p class="blko-cta-note" data-cp-code-msg role="status" aria-live="polite" hidden></p></div></details>
           <details class="blko-cart-acc"><summary><span>{{ 'blko.cart.gift' | t }}</span></summary><div class="blko-cart-acc__body"><label for="cart-gift">{{ 'blko.cart.gift_label' | t }}</label><textarea id="cart-gift" name="attributes[Gift message]" class="blko-textarea" rows="2" placeholder="{{ 'blko.cart.gift_placeholder' | t }}">{{ cart.attributes['Gift message'] }}</textarea></div></details>
