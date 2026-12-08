@@ -283,7 +283,7 @@
       "answers_count": "%COUNT% câu trả lời",
       "answer_count": "%COUNT% câu trả lời",
       "fallback": "Mình chưa chắc về câu này. Hãy chạm “Nói chuyện với đội ngũ của chúng tôi” bên dưới và sẽ có người hỗ trợ bạn.",
-      "typing": "Fizzbot đang soạn tin",
+      "typing": "Trợ lý AI {{ name }} đang soạn tin",
       "greet": "Chào bạn! Mình là trợ lý {{ name }}. Chọn một câu hỏi bên dưới hoặc gõ câu của bạn.",
       "thanks": "Rất vui được giúp. Bạn cần gì thêm không?",
       "suggest": "Mình chưa tìm được câu trả lời đúng. Bạn xem thử các câu dưới đây, hoặc chạm “Nói chuyện với đội ngũ” bên dưới.",

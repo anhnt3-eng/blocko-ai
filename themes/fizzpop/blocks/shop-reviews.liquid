@@ -33,7 +33,7 @@
   assign rv_avg_num = rv_avg | plus: 0
   assign rv_avg_round = rv_avg_num | round
   assign rv_str_stars = 'blko.shop.reviews.stars_js' | t
-  assign rv_str_verified_esc = 'blko.shop.reviews.verified' | t | escape
+  assign rv_str_verified_esc = 'blko.shop.reviews.verified' | t
 -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50"{% if rv_ssr %} data-ssr="1" data-ssr-count="{{ rv_rows.size }}"{% endif %}>
@@ -62,13 +62,13 @@
         {%- if rv_ssr -%}
         <div class="blko-reviews__main">
           <div class="blko-rfilter">
-            <select class="blko-select" aria-label="{{ 'blko.shop.reviews.sort' | t | escape }}">
-              <option value="recent">{{ 'blko.shop.reviews.sort_recent' | t | escape }}</option>
-              <option value="high">{{ 'blko.shop.reviews.sort_high' | t | escape }}</option>
-              <option value="low">{{ 'blko.shop.reviews.sort_low' | t | escape }}</option>
+            <select class="blko-select" aria-label="{{ 'blko.shop.reviews.sort' | t }}">
+              <option value="recent">{{ 'blko.shop.reviews.sort_recent' | t }}</option>
+              <option value="high">{{ 'blko.shop.reviews.sort_high' | t }}</option>
+              <option value="low">{{ 'blko.shop.reviews.sort_low' | t }}</option>
             </select>
             <p class="blko-rfilter__info" aria-live="polite">{{ 'blko.shop.reviews.showing_js' | t | replace: '%N%', rv_rows.size | replace: '%T%', rv_rows.size | escape }}</p>
-            <button type="button" class="blko-link blko-rfilter__clear" hidden>{{ 'blko.shop.reviews.clear' | t | escape }}</button>
+            <button type="button" class="blko-link blko-rfilter__clear" hidden>{{ 'blko.shop.reviews.clear' | t }}</button>
           </div>
           <div class="blko-reviews__list" data-rv-list aria-live="polite">
             {%- for r in rv_rows -%}

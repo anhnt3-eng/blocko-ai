@@ -22,9 +22,9 @@
   else
     assign blko_v = blko_b[field]
     if blko_v != blank
-      echo blko_v | escape
+      echo blko_v | escape_once
     elsif esc
-      echo fallback | escape
+      echo fallback | escape_once
     else
       echo fallback
     endif

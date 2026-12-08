@@ -50,9 +50,9 @@
     endif
   endif
 -%}
-<title>{{ meta_title | strip | escape }}{% unless meta_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}{% if current_page > 1 %} | {{ 'blko.general.page_n' | t: n: current_page }}{% endif %}</title>
+<title>{{ meta_title | strip | escape_once }}{% unless meta_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}{% if current_page > 1 %} | {{ 'blko.general.page_n' | t: n: current_page }}{% endif %}</title>
 {%- if meta_desc != blank %}
-<meta name="description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape }}">
+<meta name="description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape_once }}">
 {%- endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 {%- if rel_pages > 1 and template.name != 'search' %}
@@ -70,8 +70,8 @@
 {%- endif %}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:type" content="{{ og_kind }}">
-<meta property="og:title" content="{{ meta_title | strip | escape }}">
-<meta property="og:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+<meta property="og:title" content="{{ meta_title | strip | escape_once }}">
+<meta property="og:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape_once }}">
 <meta property="og:url" content="{{ canonical_url }}">
 {%- if meta_image != blank %}
 <meta property="og:image" content="https:{{ meta_image | image_url: width: 1200 }}">
@@ -90,8 +90,8 @@
 <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ meta_title | strip | escape }}">
-<meta name="twitter:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+<meta name="twitter:title" content="{{ meta_title | strip | escape_once }}">
+<meta name="twitter:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape_once }}">
 {%- if meta_image != blank %}
 <meta name="twitter:image" content="https:{{ meta_image | image_url: width: 1200 }}">
 {%- endif %}

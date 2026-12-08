@@ -87,9 +87,7 @@
     setTimeout(fire, cfg.delay * 1000);
     window.addEventListener('scroll', onScroll, { passive: true });
   };
-  /* wait for the cookie bar to be dismissed first */
-  var ck = document.querySelector('.blko-cookie');
-  var waiting = function () { return ck && !ck.hidden; };
-  var go = function () { if (!waiting()) start(); else { var mo = new MutationObserver(function () { if (!waiting()) { mo.disconnect(); start(); } }); mo.observe(ck, { attributes: true, attributeFilter: ['hidden'] }); } };
+  /* not gated on the cookie bar: the popup sits above it (z-index 90 over 80) and the bar stays when it closes */
+  var go = start;
   if (document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', function () { setTimeout(go, 0); });
 })();

@@ -36,7 +36,7 @@
 <i hidden data-blko-block="newsletter-popup"></i>
 <div class="blko-popup" id="blko-newsletter-popup" data-blko-popup hidden
   data-popup-delay="{{ pop_delay }}" data-popup-scroll="{{ pop_scroll }}" data-popup-days="{{ pop_days }}" data-popup-pages="{{ pop_pages }}" data-popup-percent="{{ pop_percent }}" data-popup-code="{{ pop_code | escape }}"
-  data-popup-copied="{{ 'blko.popup.copied' | t | escape }}" data-popup-copy-manual="{{ 'blko.popup.copy_manual' | t | escape }}">
+  data-popup-copied="{{ 'blko.popup.copied' | t }}" data-popup-copy-manual="{{ 'blko.popup.copy_manual' | t }}">
   <div class="blko-popup__scrim" data-popup-close></div>
   <div class="blko-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-text" tabindex="-1">
     {%- if pop_img == blank -%}
@@ -77,7 +77,7 @@
           <div class="blko-field{% if pop_state == 'error' %} has-error{% endif %}">
             <label for="popup-email">{{ 'blko.popup.email' | t }}</label>
             <input class="blko-input" id="popup-email" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ 'blko.popup.email_placeholder' | t }}" required aria-describedby="popup-err"{% if pop_state == 'error' %} aria-invalid="true"{% endif %}>
-            <span class="blko-field__err" id="popup-err" role="alert"{% unless pop_state == 'error' %} hidden{% endunless %} data-popup-msg="{{ 'blko.popup.email_error' | t | escape }}">{% if pop_state == 'error' %}{{ 'blko.popup.email_error' | t }}{% endif %}</span>
+            <span class="blko-field__err" id="popup-err" role="alert"{% unless pop_state == 'error' %} hidden{% endunless %} data-popup-msg="{{ 'blko.popup.email_error' | t }}">{% if pop_state == 'error' %}{{ 'blko.popup.email_error' | t }}{% endif %}</span>
           </div>
           <button class="blko-btn blko-btn--block" type="submit" data-track="cta-popup-join">{{ 'blko.popup.button' | t: percent: pop_percent }}</button>
           {%- if shop.privacy_policy.url != blank -%}

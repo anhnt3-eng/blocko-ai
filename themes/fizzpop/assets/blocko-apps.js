@@ -64,7 +64,7 @@
     var relabel = function () { team.forEach(function (n) { n.textContent = online && cget('team-online') ? cget('team-online') : n.getAttribute('data-label'); }); };
     var tail = function (max) {
       var out = '', i = trans.length;
-      while (i-- > 0) { var line = (trans[i].r === 'you' ? cget('you') : cget('ai')) + ': ' + trans[i].t; if ((line + '\n' + out).length > max) break; out = line + '\n' + out; }
+      while (i-- > 0) { var line = (trans[i].r === 'you' ? cget('you') : cget('ai')) + ': ' + trans[i].t; if (out.split('\n')[0] === line) continue; if ((line + '\n' + out).length > max) break; out = line + '\n' + out; }
       return out.trim();
     };
     var lastQ = function () { for (var i = trans.length - 1; i >= 0; i--) if (trans[i].r === 'you') return trans[i].t; return ''; };
@@ -72,7 +72,7 @@
       var em = cget('customer-email'), nm = cget('customer-name');
       if (em || nm) { var who = {}; if (em) who.email = em; if (nm) who.name = nm; cpush(['do', 'identify', who]); }
       var q = lastQ(), tr = tail(600);
-      if (q) cpush(['set', 'message:text', (q + (tr && tr !== q ? '\n\n' + tr : '')).slice(0, 800)]);
+      if (q || tr) cpush(['set', 'message:text', (tr || q).slice(0, 800)]);
       cpush(['do', 'chat:open']);
       cset(false); chat.hidden = true;
     };
@@ -207,8 +207,10 @@
     var prodCards = function (list) {
       if (!list || !list.length) return;
       var wrap = document.createElement('div'); wrap.className = 'blko-chat__prods';
-      list.slice(0, 4).forEach(function (p) {
+      var seen = {};
+      list.forEach(function (p) {
         if (!p || !p.path || p.path.indexOf('/products/') !== 0) return;
+        var key = String(p.id || p.path.split('?')[0].replace(/\/+$/, '')); if (seen[key] || wrap.children.length >= 4) return; seen[key] = 1;
         var a = document.createElement('a'); a.className = 'blko-chat__prod'; a.href = p.path;
         if (p.image && p.image.indexOf('https://cdn.shopify.com/') === 0) { var im = document.createElement('img'); im.src = p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=160'; im.alt = ''; im.loading = 'lazy'; im.width = 56; im.height = 56; a.appendChild(im); }
         var tx = document.createElement('span'), ti = document.createElement('b'); ti.textContent = p.title; tx.appendChild(ti);

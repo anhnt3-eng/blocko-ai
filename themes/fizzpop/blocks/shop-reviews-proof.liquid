@@ -23,7 +23,7 @@
     assign pf_ssr = true
   endif
   assign pf_str_stars = 'blko.shop.reviews.stars_js' | t
-  assign pf_verified = 'blko.shop.reviews.verified' | t | escape
+  assign pf_verified = 'blko.shop.reviews.verified' | t
 -%}
 {%- if pf != blank -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
