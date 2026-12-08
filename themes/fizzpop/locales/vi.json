@@ -1072,7 +1072,10 @@
       },
       "related": {
         "heading": "Hợp khi kết hợp",
-        "text": "Thêm sản phẩm cùng dòng."
+        "text": "Thêm sản phẩm cùng dòng.",
+        "add": "Thêm",
+        "added": "Đã thêm",
+        "price_off": "Giá gốc %was%, nay %now%"
       },
       "bundle": {
         "inside_heading": "Bên trong có gì",

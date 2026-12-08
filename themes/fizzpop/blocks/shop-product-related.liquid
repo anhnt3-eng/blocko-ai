@@ -1,5 +1,5 @@
 {% doc %}
-  Related products. Source: the collection in settings, else the collection the shopper came from, else the first real collection of the product. Current product is skipped.
+  Related products. First choice: the AOV upsell offer for this product (from /apps/blocko/bundles or the avada_bundle.offer shop metafield), shown with quick Add buttons that add with the AOV line property and discount code (assets/shop-pdp.js). Skips products already in the FBT offer. Otherwise: source the collection in settings, else the collection the shopper came from, else the first real collection of the product. Current product is skipped.
 {% enddoc %}
 {%- liquid
   assign d_heading = 'blko.shop.related.heading' | t
@@ -21,11 +21,17 @@
     endfor
   endif
 -%}
-{%- if rel_coll.products_count > 1 -%}
-<section class="blko-section blko-section--tint" aria-labelledby="rel-title">
+{%- assign rel_has = false -%}
+{%- if rel_coll.products_count > 1 -%}{%- assign rel_has = true -%}{%- endif -%}
+{%- if product.available or rel_has -%}
+<section class="blko-section blko-section--tint" aria-labelledby="rel-title" data-shop-related data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ product.id }}&amp;handle={{ product.handle }}&amp;collection_ids={{ product.collections | map: 'id' | join: ',' }}" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}" data-heading="{{ heading | escape }}" data-count="{{ rel_count }}" data-moneyformat="{{ shop.money_format | escape }}"{% unless rel_has %} hidden{% endunless %}>
+  <i hidden data-blko-block="product-recs" data-blko-data=""></i>
   <div class="blko-container">
-    <div class="blko-section__head"><h2 id="rel-title">{{ heading | escape }}</h2>{% if text != blank %}<p>{{ text | escape }}</p>{% endif %}</div>
-    <div class="blko-grid blko-grid--4">
+    <div class="blko-section__head"><h2 id="rel-title" data-rel-title>{{ heading | escape }}</h2>{% if text != blank %}<p data-rel-text>{{ text | escape }}</p>{% endif %}</div>
+    <div class="blko-grid blko-grid--4 blko-rel__skel" data-rel-skel aria-hidden="true">
+      {%- for i in (1..rel_count) -%}<span class="blko-rel__sk"></span>{%- endfor -%}
+    </div>
+    <div class="blko-grid blko-grid--4" data-rel-grid hidden>
       {%- assign rel_shown = 0 -%}
       {%- for p in rel_coll.products -%}
         {%- if p.id != product.id and rel_shown < rel_count -%}
@@ -34,7 +40,16 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    <div class="blko-grid blko-grid--4" data-rel-offer hidden></div>
   </div>
+  <script type="application/json" data-rel-data>{
+  "metafield": {{ shop.metafields.avada_bundle.offer | json }},
+  "add": {{ 'blko.shop.related.add' | t | json }},
+  "added": {{ 'blko.shop.related.added' | t | json }},
+  "priceOff": {{ 'blko.shop.related.price_off' | t | json }},
+  "moneyFormat": {{ shop.money_format | json }}
+  }</script>
+  <noscript><style>[data-rel-grid][hidden]{display:grid}[data-rel-skel]{display:none}</style></noscript>
 </section>
 {%- endif -%}
 {% schema %}

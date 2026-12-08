@@ -244,3 +244,15 @@ html.blko-modal-open{overflow:hidden}
 .blko-th{position:relative;display:block;flex:0 1 44px;min-width:28px;aspect-ratio:1;background:var(--color-surface-alt);border-radius:var(--radius-s);overflow:hidden;font-style:normal}
 .blko-th img{width:100%;height:100%;object-fit:contain;margin:0}
 .blko-th b{position:absolute;inset:auto 0 0;padding:1px 0;background:var(--color-success);color:var(--color-on-brand);font-size:9px;line-height:1.2;text-align:center;text-transform:uppercase}
+
+/* related products row: loading skeleton + AOV upsell cards */
+.blko-rel__sk{display:block;aspect-ratio:3/4;border-radius:var(--radius-m);background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.blko-rel__sk{animation:none}}
+.blko-rel__card{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-m);box-shadow:var(--shadow-1)}
+.blko-rel__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-s)}
+.blko-rel__title{margin:0;font-size:var(--text-m);font-weight:700}
+.blko-rel__title a{color:inherit;text-decoration:none}
+.blko-rel__price{margin:0;font-size:var(--text-s);color:var(--color-text-soft)}
+.blko-rel__card .blko-btn{width:100%}
+[data-rel-skel][hidden],[data-rel-offer][hidden]{display:none}
+[data-shop-related][hidden]{display:none}

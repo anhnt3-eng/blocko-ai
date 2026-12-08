@@ -1072,7 +1072,10 @@
       },
       "related": {
         "heading": "Pairs well with",
-        "text": "More from the same lane."
+        "text": "More from the same lane.",
+        "add": "Add",
+        "added": "Added",
+        "price_off": "Was %was%, now %now%"
       },
       "bundle": {
         "inside_heading": "What's inside",
