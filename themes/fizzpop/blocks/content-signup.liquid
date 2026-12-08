@@ -10,7 +10,7 @@
       {%- form 'customer', class: 'blko-cform blko-ec-form', id: 'blko-signup-form', novalidate: 'novalidate' -%}
         <input type="hidden" name="contact[tags]" value="newsletter,signup-page">
         <fieldset class="blko-ps-picks">
-          <legend class="blko-eyebrow">{% assign su_legend = legend | default: 'How should we reach you?' %}{% render 'content-copy', text: su_legend, esc: true %}</legend>
+          <legend>{% assign su_legend = legend | default: 'How should we reach you?' %}{% render 'content-copy', text: su_legend, esc: true %}</legend>
           <ul class="blko-ec-chips">
             <li><label><input type="radio" name="channel" value="email" checked><span>{{ 'blko.content.signup.email' | t }}</span></label></li>
             <li><label><input type="radio" name="channel" value="sms"><span>{{ 'blko.content.signup.sms' | t }}</span></label></li>

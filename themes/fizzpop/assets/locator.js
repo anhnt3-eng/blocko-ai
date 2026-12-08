@@ -82,7 +82,7 @@
     var arr = Object.keys(items).map(function (id) { return items[id]; });
     arr.forEach(function (it) {
       it.dist = miles(user[0], user[1], it.s.lat, it.s.lng);
-      it.li.querySelector('[data-dist]').textContent = '· ' + Math.round(it.dist).toLocaleString('en-US') + ' mi';
+      it.li.querySelector('[data-dist]').textContent = '(' + Math.round(it.dist).toLocaleString('en-US') + ' mi away)';
     });
     arr.sort(function (a, b) { return a.dist - b.dist; }).forEach(function (it) { list.appendChild(it.li); });
   }

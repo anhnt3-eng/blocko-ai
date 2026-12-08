@@ -43,7 +43,6 @@ main form .blko-input,main form .blko-select,main form .blko-btn:not(.blko-btn--
 
 /* image-card picker (gift offer) */
 .blko-ps-picks{border:0;margin:0 0 var(--space-5);padding:0}
-.blko-ps-picks legend{margin-bottom:var(--space-3);font:700 var(--text-m) var(--font-display)}
 .blko-ps-picks__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .blko-ps-pick{position:relative;display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-3);border:2px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface);text-align:center;cursor:pointer}
 .blko-ps-pick:hover{border-color:var(--color-primary)}

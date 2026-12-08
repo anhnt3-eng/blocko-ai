@@ -11,7 +11,6 @@
 .blko-launcher__list{margin:0;padding-left:var(--space-5);font-size:var(--text-s)}
 /* PDP: quantity breaks, purchase options, total, points */
 .blko-tiers,.blko-subbox{border:2px solid var(--color-line);border-radius:var(--radius-m);padding:var(--space-4);margin:0;min-width:0;display:grid;gap:var(--space-2)}
-.blko-tiers legend,.blko-subbox legend{font-weight:700;padding:0 var(--space-2)}
 .blko-tier,.blko-popt{position:relative;display:block}
 .blko-tier input,.blko-popt input{position:absolute;opacity:0;width:1px;height:1px}
 .blko-tier span,.blko-popt span{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--tap);padding:var(--space-2) var(--space-4);border:2px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface);cursor:pointer}

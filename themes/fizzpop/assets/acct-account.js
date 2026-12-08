@@ -45,7 +45,7 @@
     if (next && bar && note) {
       var pct = Math.min(100, Math.round(points / next.threshold * 100));
       $('[data-acct-progress]', loy).style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct); bar.hidden = false;
-      note.textContent = next.name + ' · ' + num(next.threshold - points) + ' / ' + num(next.threshold); note.hidden = false;
+      note.textContent = next.name + ', ' + num(next.threshold - points) + ' / ' + num(next.threshold); note.hidden = false;
     }
     loy.hidden = false;
   }).catch(function () {});
@@ -67,7 +67,7 @@
       var p = document.createElement('p'), bits = [];
       if (n) bits.push(every.replace('%N%', n));
       if (String(r.status || '').toLowerCase() === 'paused') bits.push(pausedLbl); else if (when) { bits.push(nextLbl + ' ' + fmtDate(when)); var t = new Date(when); if (!isNaN(t) && (!soonest || t < soonest)) soonest = t; }
-      p.textContent = bits.join(' · '); card.appendChild(p); list.appendChild(card);
+      p.textContent = bits.join(', '); card.appendChild(p); list.appendChild(card);
     });
     $('[data-blko-state="subscribed"]', subs).hidden = false; $('[data-blko-state="none"]', subs).hidden = true;
     if (soonest) { var s = $('[data-acct-next-box]'); if (s) { s.textContent = fmtDate(soonest); $('[data-acct-stat="next"]').hidden = false; } }

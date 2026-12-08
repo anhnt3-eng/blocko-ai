@@ -109,6 +109,10 @@
   --leading-snug: 1.25;
   --leading-body: 1.55;
 
+  /* vertical rhythm: heading to its text, and between blocks inside a card */
+  --rhythm-title: var(--space-2);
+  --rhythm-block: var(--space-4);
+
   /* layout */
   --container: 1200px;
   --gutter: clamp(1rem, 4vw, 2.5rem);

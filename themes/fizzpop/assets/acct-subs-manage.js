@@ -39,8 +39,8 @@
     var c = tpl.content.firstElementChild.cloneNode(true), q = function (sel) { return c.querySelector(sel); };
     var uid = 'msub-' + s.id, paused = s.status === 'paused', off = s.status === 'cancelled';
     c.setAttribute('aria-labelledby', uid + '-t'); q('h2').id = uid + '-t'; q('[data-msub-name]').textContent = s.name;
-    q('[data-msub-variant]').textContent = s.variant ? s.variant + ' ·' : '';
-    q('[data-msub-every]').textContent = s.every ? S('every').replace('%N%', s.every) + ' ·' : '';
+    q('[data-msub-variant]').textContent = s.variant ? s.variant + ',' : '';
+    q('[data-msub-every]').textContent = s.every ? S('every').replace('%N%', s.every) + ',' : '';
     if (s.price != null) q('[data-msub-price]').textContent = money(s.price);
     if (s.was && Number(s.was) > Number(s.price)) { var w = q('[data-msub-was]'); w.textContent = money(s.was); w.hidden = false; }
     if (s.image) { var im = document.createElement('img'); im.src = s.image; im.alt = s.alt; im.loading = 'lazy'; im.width = 560; im.height = 736; q('[data-msub-pic]').appendChild(im); }

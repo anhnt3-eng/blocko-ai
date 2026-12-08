@@ -42,7 +42,7 @@
       var mark = function (li, q) {
         var b = $('[data-bp-qty]', li), c = $('[data-bp-count]', li);
         if (b) { b.textContent = 'x' + q; b.hidden = false; }
-        if (c) c.textContent = tpl(cans, { N: q }) + (c.textContent ? ' · ' + c.textContent : '');
+        if (c) c.textContent = tpl(cans, { N: q }) + (c.textContent ? ', ' + c.textContent : '');
       };
       if (list.children.length) { $$('.blko-bp__flavor', list).forEach(function (li) { var q = qtyOf[li.getAttribute('data-handle')]; if (q) mark(li, q); }); inside.hidden = false; return; }
       Promise.all(offer.products.map(function (p) { return p.handle ? getJson(root + 'products/' + encodeURIComponent(p.handle) + '.js') : null; })).then(function (prods) {

@@ -22,7 +22,7 @@
       {%- if art_tag != blank %}<a class="blko-eyebrow" href="{{ blog.url }}/tagged/{{ art_tag | handleize }}">{{ art_tag | escape }}</a>{% endif -%}
       <h1 id="ph-title">{{ article.title | escape }}</h1>
       {%- if article.excerpt != blank %}<p class="blko-art-head__dek">{{ article.excerpt | strip_html | truncate: 200 }}</p>{% endif -%}
-      <div class="blko-art-byline"><span class="blko-art-byline__av" aria-hidden="true">{{ byline_initials | escape }}</span><span><strong>{{ byline | escape }}</strong><small>{{ article.published_at | time_tag: format: 'date' }} &middot; {{ 'blko.content.article.read_time' | t: minutes: minutes }}</small></span></div>
+      <div class="blko-art-byline"><span class="blko-art-byline__av" aria-hidden="true">{{ byline_initials | escape }}</span><span><strong>{{ byline | escape }}</strong><small>{{ article.published_at | time_tag: format: 'date' }}, {{ 'blko.content.article.read_time' | t: minutes: minutes }}</small></span></div>
     </div>
     {%- if article.image -%}
     <figure class="blko-art-head__pic">{% render 'image', image: article.image, alt: head_alt, width: 1200, widths: '480, 800, 1200', sizes: '(min-width: 900px) 45vw, 100vw', priority: true %}</figure>
@@ -91,7 +91,7 @@
       {%- if article.comments_count > 0 -%}
         <ul class="blko-stack">
           {%- for comment in article.comments -%}
-            <li class="blko-card"><p>{{ comment.content }}</p><p class="blko-meta">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p></li>
+            <li class="blko-card"><p>{{ comment.content }}</p><p class="blko-meta">{{ comment.author | escape }}, {{ comment.created_at | time_tag: format: 'date' }}</p></li>
           {%- endfor -%}
         </ul>
         {%- if paginate.pages > 1 -%}

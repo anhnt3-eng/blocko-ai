@@ -12,7 +12,7 @@
 .blko-ec-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;padding:0}
 .blko-ec-chips label{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--space-4);border:2px solid var(--color-line);border-radius:var(--radius-pill);background:var(--color-surface);font-weight:700;cursor:pointer}
 .blko-ec-chips input{position:absolute;opacity:0;width:1px;height:1px}
-.blko-ec-chips input:checked+span{color:var(--color-primary-text)}
+.blko-ec-chips input:checked+span{color:var(--color-text)}
 .blko-ec-chips label:has(input:checked){background:var(--color-highlight);border-color:var(--color-primary)}
 .blko-ec-chips label:has(input:focus-visible){outline:3px solid var(--color-focus);outline-offset:2px}
 .blko-ec-table-wrap{overflow-x:auto}

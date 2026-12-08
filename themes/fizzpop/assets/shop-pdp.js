@@ -319,7 +319,7 @@
           lab.className = 'blko-fbt__item'; cb.type = 'checkbox'; cb.checked = true; cb.disabled = !!it.self; cb.setAttribute('data-i', i);
           lab.appendChild(cb);
           if (it.image) { var im = document.createElement('img'); im.src = String(it.image).replace(/(\.\w+)(\?|$)/, '_240x$1$2'); im.alt = ''; im.width = 120; im.height = 120; im.loading = 'lazy'; lab.appendChild(im); }
-          sp.appendChild(document.createTextNode(it.title + ' ')); sm.textContent = (it.self ? fs.fbtThis + ' · ' : '') + money(it.price); sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
+          sp.appendChild(document.createTextNode(it.title + ' ')); sm.textContent = (it.self ? fs.fbtThis + ', ' : '') + money(it.price); sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
           cb.addEventListener('change', recalc);
         });
         fbt.hidden = false; recalc();

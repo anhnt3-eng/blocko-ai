@@ -41,7 +41,7 @@
     {%- endif -%}
     {%- if pc_show_blurb and pc_tagline != blank -%}<p class="blko-pcard__blurb">{{ pc_tagline | escape }}</p>{%- endif -%}
     <div class="blko-pcard__row">
-      <p class="blko-pcard__price">{% if pc_variant.price > 0 %}{% render 'price', price: pc_variant.price, compare_at: pc_variant.compare_at_price %}{% endif %}{% if pc_unit != blank or pc_fiber != blank %}<small>{{ pc_unit | escape }}{% if pc_fiber != blank %}{% if pc_unit != blank %} &middot; {% endif %}{{ 'blko.product.fiber_g' | t: n: pc_fiber }}{% endif %}</small>{% endif %}</p>
+      <p class="blko-pcard__price">{% if pc_variant.price > 0 %}{% render 'price', price: pc_variant.price, compare_at: pc_variant.compare_at_price %}{% endif %}{% if pc_unit != blank or pc_fiber != blank %}<small>{{ pc_unit | escape }}{% if pc_fiber != blank %}{% if pc_unit != blank %}, {% endif %}{{ 'blko.product.fiber_g' | t: n: pc_fiber }}{% endif %}</small>{% endif %}</p>
       {%- if pc_variant.price == 0 -%}
         <a class="blko-btn blko-btn--sm" href="{{ product.url }}">{{ 'blko.product.choose_options' | t }}</a>
       {%- elsif product.available -%}

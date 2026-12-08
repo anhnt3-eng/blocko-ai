@@ -50,7 +50,7 @@
           <article class="blko-post">
             {%- if article.image -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{% render 'image', image: article.image, alt: post_alt, width: 800, widths: '320, 560, 800', sizes: '(min-width: 900px) 30vw, 100vw' %}</a>{%- endif -%}
             <div class="blko-post__body">
-              <p class="blko-meta">{%- if article.tags.size > 0 -%}<span>{{ article.tags.first | escape }}</span> &middot; {% endif -%}{{ article.published_at | time_tag: format: 'date' }}</p>
+              <p class="blko-meta">{%- if article.tags.size > 0 -%}<span>{{ article.tags.first | escape }}</span>, {% endif -%}{{ article.published_at | time_tag: format: 'date' }}</p>
               <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
               <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
               <a class="blko-link" href="{{ article.url }}" data-track="link-blog-read">{{ 'blko.content.blog.read' | t }}<span class="blko-sr"> {{ article.title | escape }}</span></a>

@@ -34,7 +34,7 @@
             {%- for r in rh_rows limit: 10 -%}
               {%- assign rh_foot = r.reviewer_name | escape -%}
               {%- if r.product_title != blank -%}
-                {%- if rh_foot != blank %}{% assign rh_foot = rh_foot | append: ' · ' %}{% endif -%}
+                {%- if rh_foot != blank %}{% assign rh_foot = rh_foot | append: ', ' %}{% endif -%}
                 {%- assign rh_title = r.product_title | escape -%}
                 {%- assign rh_foot = rh_foot | append: rh_title -%}
               {%- endif -%}

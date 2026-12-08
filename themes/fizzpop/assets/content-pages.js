@@ -34,7 +34,7 @@
         a.appendChild(p);
         if (r.title) a.appendChild(el('h3', null, r.title));
         a.appendChild(el('p', null, r.body || r.text || ''));
-        var f = el('footer', null, [r.author || r.name, r.product || r.product_title].filter(Boolean).join(' · '));
+        var f = el('footer', null, [r.author || r.name, r.product || r.product_title].filter(Boolean).join(', '));
         a.appendChild(f); box.appendChild(a);
       });
       $('[data-blko-state="filled"]', rev).hidden = false; $('[data-blko-state="empty"]', rev).hidden = true;

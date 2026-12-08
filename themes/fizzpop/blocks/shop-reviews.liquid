@@ -76,11 +76,11 @@
               {%- assign rv_pic_url = rv_pic.original | default: rv_pic.huge | default: rv_pic -%}
               {%- assign rv_meta = r.reviewer_name | escape -%}
               {%- if r.verified_buyer -%}
-                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ' · ' %}{% endif -%}
+                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ', ' %}{% endif -%}
                 {%- assign rv_meta = rv_meta | append: rv_str_verified_esc -%}
               {%- endif -%}
               {%- if r.created_at != blank -%}
-                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ' · ' %}{% endif -%}
+                {%- if rv_meta != blank %}{% assign rv_meta = rv_meta | append: ', ' %}{% endif -%}
                 {%- assign rv_date = r.created_at | date: '%b %-d, %Y' -%}
                 {%- assign rv_meta = rv_meta | append: rv_date -%}
               {%- endif -%}

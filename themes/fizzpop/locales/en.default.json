@@ -195,6 +195,9 @@
       "remove_js": "Remove %TITLE% from wishlist",
       "empty": "No saved items yet."
     },
+    "dial": {
+      "toggle": "Quick actions: rewards, chat, accessibility"
+    },
     "a11y": {
       "close_accessibility_options": "Close accessibility options",
       "open_accessibility_options": "Open accessibility options",

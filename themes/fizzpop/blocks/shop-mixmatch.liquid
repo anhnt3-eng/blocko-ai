@@ -58,7 +58,7 @@
             <article class="blko-bb__card" data-mm-card data-qty="0" data-handle="{{ p.handle }}" data-title="{{ p.title | escape }}" data-flavor="{{ p_flavor }}"{% capture p_bg %}{% render 'product-bg', product: p %}{% endcapture %}{% if p_bg != blank %} style="{{ p_bg }}"{% endif %}>
               <div class="blko-bb__pic">{% render 'image', image: p.featured_image, alt: p.title, width: 560, widths: '280, 420, 560', sizes: '(min-width: 900px) 18vw, 45vw', fallback: true %}</div>
               <div class="blko-bb__body"><h3>{{ p.title | escape }}</h3>
-                {%- if p_fiber != blank or p_sugar != blank -%}<small>{% if p_fiber != blank %}{{ 'blko.product.fiber_g' | t: n: p_fiber }}{% endif %}{% if p_fiber != blank and p_sugar != blank %} &middot; {% endif %}{% if p_sugar != blank %}{{ 'blko.shop.mix.sugar_g' | t: n: p_sugar }}{% endif %}</small>{%- endif -%}
+                {%- if p_fiber != blank or p_sugar != blank -%}<small>{% if p_fiber != blank %}{{ 'blko.product.fiber_g' | t: n: p_fiber }}{% endif %}{% if p_fiber != blank and p_sugar != blank %}, {% endif %}{% if p_sugar != blank %}{{ 'blko.shop.mix.sugar_g' | t: n: p_sugar }}{% endif %}</small>{%- endif -%}
                 <div class="blko-bb__step"><button type="button" data-step="-1" aria-label="{{ 'blko.shop.mix.remove_one' | t: title: p.title }}" disabled>&minus;</button><output aria-live="polite" aria-label="{{ 'blko.shop.mix.cans_of' | t: title: p.title }}">0</output><button type="button" data-step="1" aria-label="{{ 'blko.shop.mix.add_one' | t: title: p.title }}">+</button></div>
               </div>
             </article>

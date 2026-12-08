@@ -32,7 +32,7 @@
       <div>
         <a class="blko-od-back" href="{{ routes.account_url }}" data-track="cta-order-back">{% render 'acct-ico', name: 'back' %}{{ 'blko.acct.order.all_orders' | t }}</a>
         <h1 id="ph-title">{{ 'blko.acct.order.number' | t: name: order.name }} <span class="blko-od-status{% unless order.fulfillment_status == 'fulfilled' %} blko-od-status--wait{% endunless %}">{% if order.cancelled %}{{ 'blko.acct.order.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %}</span></h1>
-        <p>{{ 'blko.acct.order.placed' | t: date: placed_date }} &middot; {{ 'blko.acct.order.items' | t: count: order_qty }} &middot; {{ order.total_price | money }}</p>
+        <p>{{ 'blko.acct.order.placed' | t: date: placed_date }}, {{ 'blko.acct.order.items' | t: count: order_qty }}, {{ order.total_price | money }}</p>
       </div>
       <div class="blko-od-head__acts">
         {%- capture reorder_json -%}[{%- for item in order.line_items -%}{%- if item.variant_id -%}{%- unless reorder_first -%},{%- endunless -%}{"id":{{ item.variant_id }},"quantity":{{ item.quantity }}}{%- assign reorder_first = false -%}{%- endif -%}{%- endfor -%}]{%- endcapture -%}
@@ -56,7 +56,7 @@
             </ol>
             {%- for fulfillment in order.fulfillments -%}
               <p class="blko-od-note">
-                {%- if fulfillment.tracking_company != blank -%}{{ fulfillment.tracking_company | escape }} &middot; {% endif -%}
+                {%- if fulfillment.tracking_company != blank -%}{{ fulfillment.tracking_company | escape }}, {% endif -%}
                 {%- if fulfillment.tracking_number != blank -%}
                   {%- if fulfillment.tracking_url != blank -%}<a href="{{ fulfillment.tracking_url }}" rel="noopener" target="_blank" data-track="cta-order-track">{{ fulfillment.tracking_number | escape }}</a>{%- else -%}{{ fulfillment.tracking_number | escape }}{%- endif -%}
                 {%- else -%}{{ 'blko.acct.order.no_tracking' | t }}{%- endif -%}
@@ -74,7 +74,7 @@
                   <a class="blko-od-item__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image -%}{% render 'image', image: item.image, alt: '', width: 240, widths: '120, 240', sizes: '80px' %}{%- endif -%}</a>
                   <div class="blko-od-item__info">
                     <h3>{%- if item.url != blank -%}<a href="{{ item.url }}">{{ item.title | escape }}</a>{%- else -%}{{ item.title | escape }}{%- endif -%}</h3>
-                    <p>{%- unless item.variant.title == 'Default Title' or item.variant == blank -%}{{ item.variant.title | escape }} &middot; {% endunless -%}{{ 'blko.acct.order.qty' | t: count: item.quantity }}{%- if item.selling_plan_allocation -%} &middot; {{ item.selling_plan_allocation.selling_plan.name | escape }}{%- endif -%}</p>
+                    <p>{%- unless item.variant.title == 'Default Title' or item.variant == blank -%}{{ item.variant.title | escape }}, {% endunless -%}{{ 'blko.acct.order.qty' | t: count: item.quantity }}{%- if item.selling_plan_allocation -%}, {{ item.selling_plan_allocation.selling_plan.name | escape }}{%- endif -%}</p>
                     {%- for property in item.properties -%}{%- assign first_char = property.first | slice: 0 -%}{%- if first_char != '_' and property.last != blank -%}<p>{{ property.first | escape }}: {{ property.last | escape }}</p>{%- endif -%}{%- endfor -%}
                     {%- for alloc in item.line_level_discount_allocations -%}<p class="blko-od-item__disc">{{ alloc.discount_application.title | escape }} (-{{ alloc.amount | money }})</p>{%- endfor -%}
                     {%- if item.url != blank -%}<p class="blko-od-item__acts"><a href="{{ item.url }}" data-track="cta-order-buy-again">{{ 'blko.acct.order.buy_again' | t }}</a><a href="{{ item.url }}#reviews" data-track="cta-order-review">{{ 'blko.acct.order.review' | t }}</a></p>{%- endif -%}

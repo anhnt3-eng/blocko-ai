@@ -530,6 +530,9 @@
           "label": "Handle danh sách liên kết"
         }
       },
+      "blko_speed_dial": {
+        "name": "quay nhanh"
+      },
       "blko_loyalty_launcher": {
         "name": "Nút tích điểm"
       },

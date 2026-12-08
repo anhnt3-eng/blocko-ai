@@ -530,6 +530,9 @@
           "label": "Link list handle"
         }
       },
+      "blko_speed_dial": {
+        "name": "speed dial"
+      },
       "blko_loyalty_launcher": {
         "name": "loyalty launcher"
       },

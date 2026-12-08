@@ -60,7 +60,7 @@
                     <ul class="blko-dash-order__pics" aria-hidden="true">
                       {%- for item in order.line_items limit: 3 -%}{%- if item.image -%}<li>{% render 'image', image: item.image, alt: '', width: 120, widths: '60, 120', sizes: '56px' %}</li>{%- endif -%}{%- endfor -%}
                     </ul>
-                    <div class="blko-dash-order__info"><h3><a href="{{ order.customer_url }}" data-track="cta-orders-view">{{ 'blko.acct.order.number' | t: name: order.name }}</a></h3><p>{{ order.created_at | time_tag: format: 'date' }} &middot; {{ 'blko.acct.order.items' | t: count: order_qty }} &middot; {{ order.total_price | money }}</p></div>
+                    <div class="blko-dash-order__info"><h3><a href="{{ order.customer_url }}" data-track="cta-orders-view">{{ 'blko.acct.order.number' | t: name: order.name }}</a></h3><p>{{ order.created_at | time_tag: format: 'date' }}, {{ 'blko.acct.order.items' | t: count: order_qty }}, {{ order.total_price | money }}</p></div>
                     <span class="blko-od-status{% if wait %} blko-od-status--wait{% endif %}">{% if order.cancelled %}{{ 'blko.acct.order.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %}</span>
                     <span class="blko-dash-order__go" aria-hidden="true">&rsaquo;</span>
                   </li>

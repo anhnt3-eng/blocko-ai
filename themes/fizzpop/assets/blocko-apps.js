@@ -212,7 +212,7 @@
         var a = document.createElement('a'); a.className = 'blko-chat__prod'; a.href = p.path;
         if (p.image && p.image.indexOf('https://cdn.shopify.com/') === 0) { var im = document.createElement('img'); im.src = p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=160'; im.alt = ''; im.loading = 'lazy'; im.width = 56; im.height = 56; a.appendChild(im); }
         var tx = document.createElement('span'), ti = document.createElement('b'); ti.textContent = p.title; tx.appendChild(ti);
-        if (p.price) { var pr = document.createElement('small'); pr.textContent = money(p.price, p.currency) + (p.available === false ? ' · ' + (str.soldOut || 'Sold out') : ''); tx.appendChild(pr); }
+        if (p.price) { var pr = document.createElement('small'); pr.textContent = money(p.price, p.currency) + (p.available === false ? ', ' + (str.soldOut || 'Sold out') : ''); tx.appendChild(pr); }
         a.appendChild(tx); wrap.appendChild(a);
       });
       if (wrap.children.length) { ath.appendChild(wrap); ath.scrollTop = ath.scrollHeight; }

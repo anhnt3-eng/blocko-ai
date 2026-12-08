@@ -195,6 +195,9 @@
       "remove_js": "Xóa %TITLE% khỏi danh sách yêu thích",
       "empty": "Chưa có sản phẩm nào được lưu."
     },
+    "dial": {
+      "toggle": "Thao tác nhanh: ưu đãi, trò chuyện, trợ năng"
+    },
     "a11y": {
       "close_accessibility_options": "Đóng tùy chọn trợ năng",
       "open_accessibility_options": "Mở tùy chọn trợ năng",
