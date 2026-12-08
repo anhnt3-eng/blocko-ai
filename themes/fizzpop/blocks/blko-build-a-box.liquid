@@ -10,7 +10,7 @@
 {%- assign box_handle = box_collection.handle | default: box_collection -%}
 {%- assign st_collection = collections[box_handle] -%}
 {%- unless shop.metafields.blocko.config.value.blocks['build-a-box'].enabled == false -%}
-<i hidden data-blko-block="build-a-box"></i>
+<i hidden data-blko-block="build-a-box" data-blko-placement="page" data-blko-data=''></i>
 <script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
 {%- liquid
   assign st_color = color | default: 'var(--color-primary)'
@@ -73,7 +73,7 @@ e=(g,x,p)=>{var n=document.createElement(g);n.textContent=x||'';p.appendChild(n)
 if({{ st_use_aov|json }})try{o={{ shop.metafields.avada_bundle.offer|json }};if(typeof o==='string')o=JSON.parse(o);
 o=(o||[]).find(x=>x.type==='bundle-builder'&&(!x.status||x.status==='active')&&x.bundleBuilderProductHandle==={{ product.handle|json }}&&(x.discountOptions||[]).length);
 if(o){var A=(await Promise.all((o.offerProducts||[]).map(p=>fetch(r+'products/'+p.handle+'.js').then(r=>r.json()).catch(()=>0)))).map(p=>{var v=p&&p.variants.find(v=>v.available);return v&&{id:v.id,p:v.price,q:0,t:p.title,i:p.featured_image&&p.featured_image+(p.featured_image.indexOf('?')<0?'?':'&')+'width=96'}}).filter(Boolean);
-if(A.length){L=A;T=o.discountOptions.slice().sort((a,c)=>a.quantity-c.quantity);pc=o.discountType!=='fixed';need=T[0].quantity;s.dataset.blkoData=JSON.stringify([{k:'aov-offer:'+o.id,v:T.map(t=>t.quantity+':'+t.discountValue+(pc?'%':'')).join(',')}]);$('h2').textContent=o.offerTitle||''}else o=0}}catch(x){o=0}
+if(A.length){L=A;T=o.discountOptions.slice().sort((a,c)=>a.quantity-c.quantity);pc=o.discountType!=='fixed';need=T[0].quantity;s.dataset.blkoData=JSON.stringify([{k:'aov-offer:'+o.id,v:T.map(t=>t.quantity+':'+t.discountValue+(pc?'%':'')).join(',')}]);document.querySelectorAll('i[data-blko-block="build-a-box"]').forEach(m=>m.setAttribute('data-blko-data',s.dataset.blkoData));$('h2').textContent=o.offerTitle||''}else o=0}}catch(x){o=0}
 var lb=t=>pc?t.discountValue+'%':m(t.discountValue*100),
 u=()=>{var n=0,t=0;L.forEach(i=>{n+=i.q;t+=i.q*i.p;i.x.classList.toggle('on',i.q>0);i.c.textContent=o&&i.q?i.q:'';i.d.hidden=!(o&&i.q)});
 var cu=T.filter(x=>x.quantity<=n).pop(),nx=T.find(x=>x.quantity>n),d=cu?pc?t*cu.discountValue/100:Math.min(t,cu.discountValue*100):0;

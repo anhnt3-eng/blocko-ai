@@ -19,7 +19,7 @@
     <button class="blko-iconbtn" type="button" data-blko-close aria-label="{{ 'blko.cart.close' | t }}">{% render 'icon', name: 'close' %}</button>
   </div>
 {%- capture blko_off -%}{%- render 'blko-config', key: 'free-gift', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-  <i hidden data-blko-block="free-gift" data-blko-placement="cart-drawer"></i>
+  <i hidden data-blko-block="free-gift" data-blko-placement="cart-drawer" data-blko-data=''></i>
   <div class="blko-cart-gift" id="app-free-gift" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
     {%- if thr > 0 and cart.item_count > 0 -%}
       {%- if remaining > 0 -%}

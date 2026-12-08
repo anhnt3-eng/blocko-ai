@@ -169,6 +169,9 @@
       span.style.width = Math.min(100, Math.round(pr.have / pr.need * 100)) + '%'; bar.appendChild(span);
       row.className = 'blko-gifts__row'; row.appendChild(p); row.appendChild(bar); host.appendChild(row);
     });
+    /* data coverage: one row per gift message shown, value = threshold (amount or item count) */
+    var gd = rows.map(function (r) { return { k: 'aov-gift:' + r.o.id, v: r.pr.qty ? String(r.pr.need) : (r.pr.need / 100).toFixed(2) }; });
+    Array.prototype.forEach.call(document.querySelectorAll('i[data-blko-block="free-gift"]'), function (m) { m.setAttribute('data-blko-data', JSON.stringify(gd)); });
     box.hidden = !box.children.length || !box.textContent.trim();
   }
   function initGift() {

@@ -20,6 +20,7 @@
       {%- for s in step_list -%}{%- assign sp = s | split: '|' -%}<li><div><strong>{% render 'content-copy', text: sp[0], esc: true %}</strong><span>{% render 'content-copy', text: sp[1], esc: true %}</span></div></li>{%- endfor -%}
     </ol>
     {%- endif -%}
+    <i hidden data-blko-block="build-a-box" data-blko-placement="page" data-blko-data=''></i>
     <div class="blko-bb" data-bb id="app-bundle-builder" data-blko-app="bundle-builder" data-endpoint="{{ routes.root_url }}apps/blocko/bundles" data-max="{{ size }}">
       <div>
         <div class="blko-bb__grid">

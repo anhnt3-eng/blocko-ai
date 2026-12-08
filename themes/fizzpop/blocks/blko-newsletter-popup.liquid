@@ -34,6 +34,7 @@
 {%- capture blko_off -%}{%- render 'blko-config', key: 'newsletter-popup', field: 'enabled' -%}{%- endcapture -%}
 {%- if pop_show and blko_off != 'off' -%}
 <i hidden data-blko-block="newsletter-popup"></i>
+<i hidden data-blko-block="discounts" data-blko-placement="announcement" data-blko-data='[{"kind":"discount","code":"{{ pop_code | escape }}","v":"{{ pop_percent }}%"}]'></i>
 <div class="blko-popup" id="blko-newsletter-popup" data-blko-popup hidden
   data-popup-delay="{{ pop_delay }}" data-popup-scroll="{{ pop_scroll }}" data-popup-days="{{ pop_days }}" data-popup-pages="{{ pop_pages }}" data-popup-percent="{{ pop_percent }}" data-popup-code="{{ pop_code | escape }}"
   data-popup-copied="{{ 'blko.popup.copied' | t }}" data-popup-copy-manual="{{ 'blko.popup.copy_manual' | t }}">

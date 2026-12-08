@@ -83,7 +83,7 @@
       <aside class="blko-card blko-summary" aria-label="{{ 'blko.shop.cart.summary' | t }}">
         <h3>{{ 'blko.shop.cart.summary' | t }}</h3>
 {%- capture blko_off -%}{%- render 'blko-config', key: 'free-gift', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
-        <i hidden data-blko-block="free-gift"></i>
+        <i hidden data-blko-block="free-gift" data-blko-placement="cart" data-blko-data=''></i>
         <div class="blko-gifts" id="app-free-gift-page" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
           {%- if thr > 0 -%}
             {%- if remaining > 0 -%}

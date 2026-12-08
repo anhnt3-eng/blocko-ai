@@ -37,7 +37,7 @@
 -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--tint" aria-labelledby="reviews-title" id="app-reviews" data-blko-app="reviews" data-shop-reviews="full" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ rv_product.id }}" data-per-page="50"{% if rv_ssr %} data-ssr="1" data-ssr-count="{{ rv_rows.size }}"{% endif %}>
-  <i hidden data-blko-block="reviews" data-blko-data='{% if rv_has %}[{"k":"reviews:{{ rv_product.id }}","v":"{{ rv_avg_num | round: 1 }}/{{ rv_count }}"}]{% endif %}'></i>
+  <i hidden data-blko-block="reviews" data-blko-data=''></i>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="reviews-title">{% render 'blko-config', key: 'reviews', field: 'heading', fallback: heading, esc: true %}</h2></div>
     <div data-blko-state-root="reviews">
