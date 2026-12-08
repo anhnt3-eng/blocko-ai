@@ -147,7 +147,8 @@
     if (o.campaignType === 'buy-x-get-y' || o.campaignType === 'gift-with-quantity-purchase') {
       var hs = o.triggerProductHandles || [], need = Number(o.triggerQuantity) || 0;
       var have = real.reduce(function (n, i) { return n + (!hs.length || hs.indexOf(i.handle) >= 0 ? i.quantity : 0); }, 0);
-      return need ? { qty: true, have: have, need: need, met: have >= need } : null;
+      var item = hs.length === 1 ? hs[0].replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : '';
+      return need ? { qty: true, have: have, need: need, met: have >= need, item: item } : null;
     }
     var need$ = Math.round((Number((o.thresholds || [])[0]) || 0) * 100);
     if (!need$) return null;
@@ -162,7 +163,7 @@
       var gname = r.o.gifts[0].title || str.giftFallback || 'gift', pr = r.pr, p = document.createElement('p'), row = document.createElement('div');
       var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }, b = function (t) { return '<strong>' + esc(t) + '</strong>'; };
       p.className = 'blko-cart-note'; p.setAttribute('aria-live', 'polite');
-      p.innerHTML = pr.met ? fill(esc(str.giftUnlocked), { GIFT: b(gname) }) : pr.qty ? fill(esc(str.giftMoreQty), { N: b(pr.need - pr.have), GIFT: b(gname) }) : fill(esc(str.giftMore), { AMOUNT: b(money(pr.need - pr.have)), GIFT: b(gname) });
+      p.innerHTML = pr.met ? fill(esc(str.giftUnlocked), { GIFT: b(gname) }) : pr.qty ? (pr.item && str.giftMoreItem ? fill(esc(str.giftMoreItem), { N: b(pr.need - pr.have), ITEM: b(pr.item), GIFT: b(gname) }) : fill(esc(str.giftMoreQty), { N: b(pr.need - pr.have), GIFT: b(gname) })) : fill(esc(str.giftMore), { AMOUNT: b(money(pr.need - pr.have)), GIFT: b(gname) });
       var bar = document.createElement('div'), span = document.createElement('span');
       bar.className = 'blko-ship-bar'; bar.setAttribute('aria-hidden', 'true');
       span.style.width = Math.min(100, Math.round(pr.have / pr.need * 100)) + '%'; bar.appendChild(span);

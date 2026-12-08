@@ -25,6 +25,7 @@
       "recs_add": "Thêm",
       "gift_more": "Mua thêm %AMOUNT% để nhận quà tặng %GIFT%.",
       "gift_more_qty": "Thêm %N% sản phẩm nữa để nhận quà tặng %GIFT%.",
+      "gift_more_item": "Thêm %N% %ITEM% nữa để nhận quà tặng %GIFT%.",
       "gift_unlocked": "Bạn đã mở khóa quà tặng %GIFT%.",
       "gift_fallback": "miễn phí",
       "recs_prev": "Gợi ý trước",

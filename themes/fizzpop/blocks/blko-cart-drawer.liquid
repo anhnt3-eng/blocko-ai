@@ -22,8 +22,12 @@
   <i hidden data-blko-block="free-gift" data-blko-placement="cart-drawer"></i>
   <div class="blko-cart-gift" id="app-free-gift" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
     {%- if thr > 0 and cart.item_count > 0 -%}
-      <p data-blko-ship-msg aria-live="polite">{% if remaining > 0 %}{{ 'blko.cart.add_more' | t: amount: remaining_money }}{% else %}{{ 'blko.cart.unlocked' | t }}{% endif %}</p>
-      <div class="blko-ship-bar" aria-hidden="true"><span data-blko-ship-bar style="width:{{ ship_pct }}%"></span></div>
+      {%- if remaining > 0 -%}
+        {%- capture ship_msg -%}{{ 'blko.cart.add_more' | t: amount: '[[A]]' | replace: '[[A]]', '<strong>[[M]]</strong>' | replace: '[[M]]', remaining_money }}{%- endcapture -%}
+      {%- else -%}
+        {%- assign ship_msg = 'blko.cart.unlocked' | t -%}
+      {%- endif -%}
+      <div class="blko-gifts__row"><p data-blko-ship-msg aria-live="polite">{{ ship_msg }}</p><div class="blko-ship-bar" aria-hidden="true"><span data-blko-ship-bar style="width:{{ ship_pct }}%"></span></div></div>
     {%- endif -%}
   </div>
 {%- endunless -%}
