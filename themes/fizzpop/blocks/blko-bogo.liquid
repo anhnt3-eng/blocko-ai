@@ -101,29 +101,34 @@
   endif
 -%}
 {%- if blko_show -%}
-{%- capture im -%}{%- if product.featured_image -%}<img width="56" height="56" src="{{ product.featured_image | image_url: width: 56 }}" alt="" loading="lazy">{%- endif -%}{%- endcapture -%}
+{%- capture im -%}{%- if product.featured_image -%}<span class="i"><img width="56" height="56" src="{{ product.featured_image | image_url: width: 56 }}" alt="" loading="lazy"></span>{%- endif -%}{%- endcapture -%}
+{%- capture imf -%}{%- if product.featured_image -%}<span class="i f"><img width="56" height="56" src="{{ product.featured_image | image_url: width: 56 }}" alt="" loading="lazy"><b>{{ st_free }}</b></span>{%- endif -%}{%- endcapture -%}
 <style>
 .blko-bg{max-width:1200px;margin-inline:auto;padding:40px 16px;font:inherit}
 .blko-bg>*{max-width:520px}.blko-bg h2{margin:0 0 20px}
 .blko-bg .r{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line);border-radius:12px;cursor:pointer}
 .blko-bg .r:has(input:checked){border-color:var(--c)}
-.blko-bg input{accent-color:var(--c)}.blko-bg .g{flex:1}.blko-bg img{width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin:6px 4px 0 0}
+.blko-bg input{accent-color:var(--c);flex:none}.blko-bg .g{flex:1;min-width:0}
+.blko-bg .th{display:flex;flex-flow:row nowrap;gap:6px;margin-top:6px}
+.blko-bg .i{position:relative;display:block;flex:0 1 44px;min-width:28px;aspect-ratio:1;background:var(--color-surface-alt);border-radius:8px;overflow:hidden}
+.blko-bg .i img{width:100%;height:100%;object-fit:contain;margin:0}
+.blko-bg .i b{position:absolute;inset:auto 0 0;padding:1px 0;background:var(--color-success);color:#fff;font-size:9px;line-height:1.2;text-align:center;text-transform:uppercase}
+.blko-bg .p{display:flex;flex-flow:row wrap;justify-content:flex-end;align-items:center;gap:2px 8px;text-align:right}
 .blko-bg .t{position:absolute;top:-9px;right:14px;background:var(--c);color:#fff;font-size:10px;padding:2px 9px;border-radius:99px}
-.blko-bg b{color:var(--color-success);font-size:10px}
-.blko-bg button{width:100%;padding:12px;border:0;border-radius:99px;background:var(--color-ink);color:#fff;font:inherit;cursor:pointer}
+.blko-bg button{width:100%;padding:12px;border:0;border-radius:99px;background:var(--color-primary);color:var(--color-button-text);font:inherit;cursor:pointer}
 </style>
 <div class="blko-bg" id="blko-bg-{{ uid }}" style="--c:{{ st_color }}"{% if camp %} data-blko-data='[{"k":"aov-gift:{{ camp.id | escape }}","v":"{{ qx }}:{{ qy }}"}]'{% endif %}>
 {%- if st_heading != blank -%}<h2>{{ st_heading }}</h2>{%- endif -%}
 <label class="r"><input type="radio" name="g{{ uid }}" value="1"><span class="g"><strong>{{ st_l1 }}</strong></span><strong>{{ v.price | money }}</strong></label>
 {%- if camp -%}
 <label class="r">{%- if st_tag != blank -%}<span class="t">{{ st_tag }}</span>{%- endif -%}
-{%- capture gim -%}{%- if gp.featured_image -%}<img width="56" height="56" src="{{ gp.featured_image | image_url: width: 56 }}" alt="" loading="lazy">{%- endif -%}{%- endcapture -%}
-<input type="radio" name="g{{ uid }}" value="{{ qx }}" checked><span class="g"><strong>{{ lab }}</strong><br>{{ im }}{{ gim }}<b>{{ fre }}</b></span>
-<s>{{ was | money }}</s><strong>{{ v.price | times: qx | money }}</strong></label>
+{%- capture gim -%}{%- if gp.featured_image -%}<span class="i f"><img width="56" height="56" src="{{ gp.featured_image | image_url: width: 56 }}" alt="" loading="lazy"><b>{{ fre }}</b></span>{%- endif -%}{%- endcapture -%}
+<input type="radio" name="g{{ uid }}" value="{{ qx }}" checked><span class="g"><strong>{{ lab }}</strong><span class="th">{{ im }}{{ gim }}</span></span>
+<span class="p"><s>{{ was | money }}</s><strong>{{ v.price | times: qx | money }}</strong></span></label>
 {%- else -%}
 <label class="r">{%- if st_tag != blank -%}<span class="t">{{ st_tag }}</span>{%- endif -%}
-<input type="radio" name="g{{ uid }}" value="3" checked><span class="g"><strong>{{ st_l2 }}</strong><br>{{ im }}{{ im }}{{ im }}<b>{{ st_free }}</b></span>
-<s>{{ v.price | times: 3 | money }}</s><strong>{{ v.price | times: 2 | money }}</strong></label>
+<input type="radio" name="g{{ uid }}" value="3" checked><span class="g"><strong>{{ st_l2 }}</strong><span class="th">{{ im }}{{ im }}{{ imf }}</span></span>
+<span class="p"><s>{{ v.price | times: 3 | money }}</s><strong>{{ v.price | times: 2 | money }}</strong></span></label>
 {%- endif -%}
 <button type="button">{{ st_button }}</button>
 </div>
