@@ -50,13 +50,13 @@
   var post = function (url, body) {
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('cart'); return r.json(); });
   };
-  /* GET proxy calls: one retry with backoff on 5xx (never on 4xx). Shared as window.blkoFetch. */
-  var bfetch = window.blkoFetch = function (url, opts, tried) {
+  /* GET proxy calls: window.blkoFetch is defined inline in layout/theme.liquid (memoized per URL, early fetch, one retry on 5xx); this is only the fallback. */
+  var bfetch = window.blkoFetch || (window.blkoFetch = function (url, opts, tried) {
     return fetch(url, opts).then(function (r) {
       if (r.status >= 500 && !tried) return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return bfetch(url, opts, true); });
       return r;
     });
-  };
+  });
   /* Discount codes are a set: Shopify keeps only what the last /cart/update.js {discount} sends, so every apply sends the codes already on the cart
      (applicable ones, e.g. a customer's WELCOME15) plus the new ones, comma-joined. A code that does not apply is not retried. Resolves to the cart or null. */
   window.blkoApplyCodes = function (codes) {
@@ -105,7 +105,7 @@
     var sec = $('[data-blko-upsell]'); if (!sec) return;
     var row = $('[data-blko-upsell-row]', sec), url = sec.getAttribute('data-recs-url'), pid = sec.getAttribute('data-product-id');
     var inCart = (sec.getAttribute('data-in-cart') || '').split(',');
-    if (!url || !pid || !row) return;
+    if (!url || !pid || !row) { sec.hidden = true; return; }
     function shopifyRecs() {
       return fetch(url + '?product_id=' + encodeURIComponent(pid) + '&limit=6&intent=related', { headers: { Accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : { products: [] }; })
@@ -172,8 +172,11 @@
   }
   function initGift() {
     var boxes = $$('[data-blko-app="free-gift"]'); if (!boxes.length || giftBusy) return Promise.resolve();
+    /* reserved row while /offers answers; giftRender replaces it, no offers drops it */
+    if ($('.blko-line')) boxes.forEach(function (b) { if ($('[data-blko-gift]', b)) return; var h = document.createElement('div'); h.setAttribute('data-blko-gift', ''); h.innerHTML = '<span class="blko-gifts__sk" aria-hidden="true"></span>'; b.appendChild(h); });
+    var dropSk = function () { boxes.forEach(function (b) { var h = $('[data-blko-gift]', b); if (h && $('.blko-gifts__sk', h)) h.parentNode.removeChild(h); }); };
     return gifts().then(function (offers) {
-      if (!offers.length) { boxes.forEach(function (b) { if (!b.textContent.trim()) b.hidden = true; }); return; }
+      if (!offers.length) { dropSk(); boxes.forEach(function (b) { if (!b.textContent.trim()) b.hidden = true; }); return; }
       return fetch((cfg.root || '/') + 'cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (cart) {
         var rows = [], work = [];
         offers.forEach(function (o) {

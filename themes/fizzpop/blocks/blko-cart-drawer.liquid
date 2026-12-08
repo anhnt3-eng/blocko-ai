@@ -65,9 +65,10 @@
       </ul>
 {%- capture blko_off -%}{%- render 'blko-config', key: 'cart-upsell', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
       <i hidden data-blko-block="cart-upsell" data-blko-placement="cart-drawer"></i>
-      <section class="blko-cart-recs" data-blko-app="cart-upsell" data-blko-upsell data-recs-url="{{ routes.root_url }}recommendations/products.json" data-product-id="{{ cart.items.first.product_id }}" data-in-cart="{{ cart.items | map: 'product_id' | join: ',' }}" hidden aria-labelledby="drawer-recs-title">
+      <section class="blko-cart-recs" data-blko-app="cart-upsell" data-blko-upsell data-recs-url="{{ routes.root_url }}recommendations/products.json" data-product-id="{{ cart.items.first.product_id }}" data-in-cart="{{ cart.items | map: 'product_id' | join: ',' }}" aria-labelledby="drawer-recs-title">
         <div class="blko-cart-recs__head"><h3 id="drawer-recs-title">{%- assign blko_fb = 'blko.cart.recs' | t -%}{% render 'blko-config', key: 'cart-upsell', field: 'heading', fallback: blko_fb %}</h3><div class="blko-cart-recs__nav"><button type="button" class="blko-cart-recs__arrow" data-upsell-step="-1" aria-label="{{ 'blko.cart.recs_prev' | t }}" disabled>{% render 'icon', name: 'back' %}</button><button type="button" class="blko-cart-recs__arrow" data-upsell-step="1" aria-label="{{ 'blko.cart.recs_next' | t }}">{% render 'icon', name: 'next' %}</button></div></div>
-        <div class="blko-cart-recs__row" data-blko-upsell-row></div>
+        <div class="blko-cart-recs__row" data-blko-upsell-row><span class="blko-cart-rec blko-cart-rec--sk" aria-hidden="true"></span></div>
+        <noscript><style>[data-blko-upsell]{display:none}</style></noscript>
       </section>
 {%- endunless -%}
       <div class="blko-cart-accordions" data-blko-cart-foot>

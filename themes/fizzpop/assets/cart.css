@@ -130,3 +130,10 @@
 .blko-cart-acc__body.blko-redeem p{margin:0;line-height:1.4}
 .blko-cart-acc__body.blko-redeem .blko-link{color:var(--color-text);text-decoration:underline;text-underline-offset:3px;min-height:0;display:inline}
 .blko-gifts [data-blko-gift]{display:contents}
+
+/* reserved heights while the proxy answers (cart upsell row, free-gift row) */
+.blko-cart-rec--sk,.blko-gifts__sk{display:block;border-radius:var(--radius-s);background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
+.blko-cart-rec--sk{min-height:calc(56px + var(--space-2)*2 + 2px);border:0}
+.blko-gifts__sk{height:calc(var(--text-s)*1.4 + var(--space-2) + 8px)}
+.blko-cart-gift [data-blko-gift]{display:block}
+@media (prefers-reduced-motion:reduce){.blko-cart-rec--sk,.blko-gifts__sk{animation:none}}

@@ -62,6 +62,11 @@
 @media (prefers-reduced-motion:reduce){.blko-launcher{transition:none}}
 
 .blko-points .blko-link{color:var(--color-text)}
+/* points line: reserved height, shimmer until /loyalty answers (hidden when it has no rate) */
+p.blko-points{min-height:calc(var(--text-s)*1.5 + var(--space-3)*2)}
+p.blko-points[data-loading]{background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
+p.blko-points[data-loading]>*{visibility:hidden}
+@media (prefers-reduced-motion:reduce){p.blko-points[data-loading]{animation:none}}
 
 /* mock data note (design review only, hidden in Liquid) */
 .blko-mock-note{display:inline-flex;width:fit-content;align-items:center;margin:var(--space-2) 0 0;padding:0 var(--space-2);border:1px dashed var(--color-text-soft);border-radius:var(--radius-pill);font:700 var(--text-xs)/1.6 var(--font-body);color:var(--color-text-soft);background:var(--color-surface)}
@@ -245,9 +250,7 @@ html.blko-modal-open{overflow:hidden}
 .blko-th img{width:100%;height:100%;object-fit:contain;margin:0}
 .blko-th b{position:absolute;inset:auto 0 0;padding:1px 0;background:var(--color-success);color:var(--color-on-brand);font-size:9px;line-height:1.2;text-align:center;text-transform:uppercase}
 
-/* related products row: loading skeleton + AOV upsell cards */
-.blko-rel__sk{display:block;aspect-ratio:3/4;border-radius:var(--radius-m);background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
-@media (prefers-reduced-motion:reduce){.blko-rel__sk{animation:none}}
+/* related products row: AOV upsell cards (first paint is the server-rendered collection grid) */
 .blko-rel__card{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-m);box-shadow:var(--shadow-1)}
 .blko-rel__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-s)}
 .blko-rel__title{margin:0;font-size:var(--text-m);font-weight:700}

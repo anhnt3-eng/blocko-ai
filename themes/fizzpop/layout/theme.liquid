@@ -20,6 +20,41 @@
   {{ 'a11y.css' | asset_url | stylesheet_tag }}
   {{ 'wishlist.css' | asset_url | stylesheet_tag }}
   {%- if settings.popup_enabled != false and request.page_type != 'cart' -%}{{ 'popup.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  {%- liquid
+    assign blko_px = routes.root_url | append: 'apps/blocko/'
+    if request.page_type == 'product'
+      assign blko_cids = product.collections | map: 'id' | join: ','
+      assign blko_b_url = blko_px | append: 'bundles?product_id=' | append: product.id | append: '&handle=' | append: product.handle | append: '&collection_ids=' | append: blko_cids
+    endif
+  -%}
+  <script>
+  /* Blocko proxy: one request per endpoint per page load. window.blkoFetch memoizes GETs by URL (every caller gets a clone of the same in-flight response,
+     failures are not kept), retries 5xx once, and the page's endpoints start here so blocks read promises instead of starting late. Nothing waits on beacon.js. */
+  (function () {
+    var P = {{ blko_px | json }}, pid = {{ product.id | json }}, bUrl = {{ blko_b_url | json }}, shopRv = P + 'reviews?per_page=12', cache = {};
+    var run = function (url, opts, tried) {
+      return fetch(url, opts).then(function (r) {
+        if (r.status >= 500 && !tried) return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return run(url, opts, true); });
+        return r;
+      });
+    };
+    var canon = function (u) {
+      var a = u.split('?'), q = a[1] || '';
+      if (a[0] === P + 'bundles' && bUrl && ('&' + q + '&').indexOf('&product_id=' + pid + '&') > -1) return bUrl;
+      if (a[0] === P + 'reviews' && q.indexOf('product_id=') < 0) return shopRv;
+      return u;
+    };
+    var bf = window.blkoFetch = function (url, opts) {
+      if (typeof url !== 'string' || (opts && opts.method && String(opts.method).toUpperCase() !== 'GET')) return run(url, opts);
+      var u = canon(url), p = cache[u];
+      if (!p) p = cache[u] = run(u, opts).then(function (r) { if (!r.ok) delete cache[u]; return r; }, function (e) { delete cache[u]; throw e; });
+      return p.then(function (r) { return r.clone(); });
+    };
+    var go = function (u) { if (u) bf(u, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(function () {}); };
+    go(P + 'loyalty'); go(P + 'offers'); go(shopRv);
+    if (bUrl) { go(bUrl); go(P + 'reviews?product_id=' + pid + '&per_page=50'); }
+  })();
+  </script>
   {%- if request.page_type == 'policy' -%}{{ 'policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
   {%- comment -%} Templates list their page css with: {% assign page_css = 'pdp.css,extra-brand.css' %} at the top level. {%- endcomment -%}
   {%- if page_css != blank -%}

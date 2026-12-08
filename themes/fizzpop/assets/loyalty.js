@@ -53,7 +53,7 @@
   }
   function load() {
     if (loaded || !endpoint) return; loaded = true;
-    fetch(endpoint, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    (window.blkoFetch || fetch)(endpoint, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('loyalty'); return r.json(); })
       .then(function (d) {
         if (d && d.connected === false) { root.hidden = true; return; }

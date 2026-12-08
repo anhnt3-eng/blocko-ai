@@ -256,18 +256,19 @@
     /* points line: rate from the loyalty program when the endpoint knows it */
     var pbox = $('[data-blko-app="loyalty-points"]', section);
     if (pbox) {
+      var pOff = function () { pbox.removeAttribute('data-loading'); pbox.hidden = true; };
       bfetch(pbox.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('loyalty'); return r.json(); })
         .then(function (d) {
-          if (!d || d.connected === false) return;
+          if (!d || d.connected === false) return pOff();
           var prog = d.program || {}, rate = Number(prog.pointsPerCurrency || prog.points_per_dollar || prog.rate || 0);
           if (!rate) { var earn = (prog.earn || []).filter(function (x) { return /purchase|order|spend/i.test((x.title || x.name || '') + (x.type || '')); })[0]; rate = earn ? Number(earn.rate || earn.points || 0) : 0; }
-          if (!rate) return;
+          if (!rate) return pOff();
           report('loyalty-points', 'joy-points', String(rate));
           $$('[data-blko-points]', pbox).forEach(function (e) { e.setAttribute('data-rate', rate); });
           var bal = $('[data-blko-balance]', pbox); if (bal && d.customer) bal.textContent = Number(d.customer.points || 0).toLocaleString(document.documentElement.lang || 'en-US');
-          pbox.hidden = false; paint();
-        }).catch(function () {});
+          pbox.removeAttribute('data-loading'); pbox.hidden = false; paint();
+        }).catch(pOff);
     }
 
     /* sold out: notify me */
@@ -344,12 +345,11 @@
   var rel = document.querySelector('[data-shop-related]');
   if (!rel) return;
   var q = function (s) { return rel.querySelector(s); };
-  var skel = q('[data-rel-skel]'), grid = q('[data-rel-grid]'), box = q('[data-rel-offer]'), title = q('[data-rel-title]'), textEl = q('[data-rel-text]');
+  var grid = q('[data-rel-grid]'), box = q('[data-rel-offer]'), title = q('[data-rel-title]'), textEl = q('[data-rel-text]');
   var rs = {}; try { rs = JSON.parse(q('script[data-rel-data]').textContent); } catch (x) {}
   var root = (cfg.root || '/'), pid = String(rel.getAttribute('data-product-id')), self = rel.getAttribute('data-handle'), max = parseInt(rel.getAttribute('data-count'), 10) || 4;
   var fmt = function (c) { var f = rs.moneyFormat || '{{amount}}', n = c / 100; return f.replace(/\{\{\s*(\w+)\s*\}\}/, function (m, k) { return k.indexOf('no_decimals') > -1 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2); }); };
   var done = function (showGrid, items) {
-    if (skel) skel.hidden = true;
     if (showGrid && grid && grid.children.length) { grid.hidden = false; rel.hidden = false; }
     else if (!items) rel.hidden = true;
   };

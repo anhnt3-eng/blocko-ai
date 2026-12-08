@@ -284,7 +284,7 @@
 
 {%- capture blko_off -%}{%- render 'blko-config', key: 'loyalty-points', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
         <i hidden data-blko-block="loyalty-points" data-blko-data=""></i>
-        <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" hidden>
+        <p class="blko-points" id="app-loyalty-points" data-blko-app="loyalty-points" data-blko-state-root="loyalty" data-endpoint="{{ routes.root_url }}apps/blocko/loyalty" data-signed-in="{% if customer %}true{% else %}false{% endif %}" data-loading="true">
           <span data-blko-state="guest"{% if customer %} hidden{% endif %}>{{ 'blko.shop.pdp.points_guest_html' | t }} <a class="blko-link" href="{% render 'login-url', mode: 'register' %}" data-track="link-pdp-join">{{ 'blko.shop.pdp.points_join' | t }}</a></span>
           <span data-blko-state="member"{% unless customer %} hidden{% endunless %}>{{ 'blko.shop.pdp.points_member_html' | t }}</span>
         </p>

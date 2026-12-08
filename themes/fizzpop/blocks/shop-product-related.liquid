@@ -28,10 +28,7 @@
   <i hidden data-blko-block="product-recs" data-blko-data=""></i>
   <div class="blko-container">
     <div class="blko-section__head"><h2 id="rel-title" data-rel-title>{{ heading | escape }}</h2>{% if text != blank %}<p data-rel-text>{{ text | escape }}</p>{% endif %}</div>
-    <div class="blko-grid blko-grid--4 blko-rel__skel" data-rel-skel aria-hidden="true">
-      {%- for i in (1..rel_count) -%}<span class="blko-rel__sk"></span>{%- endfor -%}
-    </div>
-    <div class="blko-grid blko-grid--4" data-rel-grid hidden>
+    <div class="blko-grid blko-grid--4" data-rel-grid>
       {%- assign rel_shown = 0 -%}
       {%- for p in rel_coll.products -%}
         {%- if p.id != product.id and rel_shown < rel_count -%}
@@ -49,7 +46,6 @@
   "priceOff": {{ 'blko.shop.related.price_off' | t | json }},
   "moneyFormat": {{ shop.money_format | json }}
   }</script>
-  <noscript><style>[data-rel-grid][hidden]{display:grid}[data-rel-skel]{display:none}</style></noscript>
 </section>
 {%- endif -%}
 {% schema %}
