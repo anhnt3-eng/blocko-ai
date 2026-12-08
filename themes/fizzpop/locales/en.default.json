@@ -1007,6 +1007,8 @@
         "buy_more": "Buy more, save more",
         "tier_label": "Buy %N%",
         "tier_save": "Save %N%",
+        "bogo_label": "Buy {{ x }}, get {{ gift }} free",
+        "bogo_free": "{{ y }} FREE",
         "purchase_options": "Purchase options",
         "one_time": "One-time purchase",
         "subscribe_save": "Subscribe and save {{ percent }}%",

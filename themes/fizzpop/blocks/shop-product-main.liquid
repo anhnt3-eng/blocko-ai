@@ -129,6 +129,28 @@
             {%- endfor -%}
           {%- endunless -%}
 
+{%- comment -%} Buy X get Y (AOV free-gift campaign, type buy-x-get-y): one more radio row in the offer fieldset below, added by the buy-box Add to cart. {%- endcomment -%}
+{%- assign blko_camp = nil -%}
+{%- capture blko_bogo_off -%}{%- render 'blko-config', key: 'bogo', field: 'enabled' -%}{%- endcapture -%}
+{%- unless blko_bogo_off == 'off' -%}
+  {%- assign blko_now2 = 'now' | date: '%s' | plus: 0 -%}
+  {%- for c in shop.metafields.avada_free_gifts.giftCampaigns.value -%}
+    {%- if c.status != 'active' or c.type != 'buy-x-get-y' or c.giftProducts.size == 0 -%}{%- continue -%}{%- endif -%}
+    {%- assign sd = c.startDate | date: '%s' | plus: 0 -%}
+    {%- assign en = c.endDate | date: '%s' | plus: 0 -%}
+    {%- if sd > blko_now2 or c.enabledEndDate and en < blko_now2 -%}{%- continue -%}{%- endif -%}
+    {%- assign hit = false -%}
+    {%- if c.triggerProducts.size == 0 and c.triggerCollections.size == 0 -%}{%- assign hit = true -%}{%- endif -%}
+    {%- for tp in c.triggerProducts -%}{%- if tp.handle == pd.handle -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+    {%- for tc in c.triggerCollections -%}{%- for pc in pd.collections -%}{%- if pc.handle == tc.handle -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- if hit -%}{%- assign blko_camp = c -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if blko_camp -%}
+    {%- assign blko_gp = all_products[blko_camp.giftProducts.first.handle] -%}
+    {%- assign blko_gv = blko_gp.variants | where: 'available' | first -%}
+    {%- if blko_gv == nil or pd.available == false -%}{%- assign blko_camp = nil -%}{%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'bundle-qty', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
           <i hidden data-blko-block="bundle-qty" data-blko-data=""></i>
 {%- comment -%} Metafield first: avada_bundle.offer is rendered here, the proxy fetch in shop-pdp.js only runs when the metafield is missing. {%- endcomment -%}
@@ -167,8 +189,8 @@
 {%- if blko_mode == '2' -%}
 <script type="application/json" id="blko-aov-offer">{{ shop.metafields.avada_bundle.offer.value | default: shop.metafields.avada_bundle.offer | json }}</script>
 {%- endif -%}
-{%- if blko_mode != '0' -%}
-          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty"{% if blko_mode == '1' %} data-blko-ssr="1" data-offer-id="{{ blko_vol.id | escape }}" data-offer-code="{{ blko_vol.code | escape }}"{% else %}{% if blko_mode == '2' %} data-blko-inline="1" data-product-id="{{ pd.id }}" data-collection-ids="{{ coll_ids }}" hidden{% endif %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}"{% if blko_mode == '' %} aria-busy="true"{% endif %}>
+{%- if blko_mode != '0' or blko_camp -%}
+          <fieldset class="blko-tiers" id="app-bundle-qty" data-blko-app="bundle-qty"{% if blko_mode == '1' %} data-blko-ssr="1" data-offer-id="{{ blko_vol.id | escape }}" data-offer-code="{{ blko_vol.code | escape }}"{% elsif blko_mode != '0' %}{% if blko_mode == '2' %} data-blko-inline="1" data-product-id="{{ pd.id }}" data-collection-ids="{{ coll_ids }}" hidden{% endif %} data-endpoint="{{ routes.root_url }}apps/blocko/bundles?product_id={{ pd.id }}&amp;handle={{ pd.handle }}&amp;collection_ids={{ coll_ids }}"{% endif %} data-tier-label="{{ 'blko.shop.pdp.tier_label' | t }}" data-tier-save="{{ 'blko.shop.pdp.tier_save' | t }}"{% if blko_mode == '' %} aria-busy="true"{% endif %}>
             <legend>{%- assign blko_fb = 'blko.shop.pdp.buy_more' | t -%}{% render 'blko-config', key: 'bundle-qty', field: 'heading', fallback: blko_fb %}</legend>
             {%- if blko_mode == '1' -%}
               {%- assign blko_rows = blko_vol.discountInformation | sort: 'quantity' -%}
@@ -191,6 +213,26 @@
               {%- endfor -%}
             {%- elsif blko_mode == '' -%}
               <span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span><span class="blko-rv-skel" aria-hidden="true"></span>
+            {%- endif -%}
+            {%- if blko_camp -%}
+              {%- assign blko_qx = blko_camp.triggerQuantity | default: 2 | plus: 0 -%}
+              {%- assign blko_qy = blko_camp.giftProducts.first.quantity | default: 1 | plus: 0 -%}
+              {%- assign blko_did = blko_camp.discountCodeAppId | split: '/' | last -%}
+              {%- assign blko_was_a = cur.price | times: blko_qx -%}
+              {%- assign blko_was_b = blko_gv.price | times: blko_qy -%}
+              {%- assign blko_was = blko_was_a | plus: blko_was_b -%}
+              {%- assign blko_lab = 'blko.shop.pdp.bogo_label' | t: x: blko_qx, y: blko_qy, gift: blko_gp.title -%}
+              {%- if blko_mode == '0' -%}
+                <label class="blko-tier"><input type="radio" name="tier" value="1" data-type="percentage" data-value="0" checked><span><strong>{{ 'blko.shop.pdp.tier_label' | t | replace: '%N%', 1 }}</strong></span></label>
+              {%- endif -%}
+              <i hidden data-blko-block="bogo" data-blko-data='[{"k":"aov-gift:{{ blko_camp.id | escape }}","v":"{{ blko_qx }}:{{ blko_qy }}"}]'></i>
+              <label class="blko-tier blko-tier--bogo"><input type="radio" name="tier" value="{{ blko_qx }}" data-bogo="1" data-gift-id="{{ blko_gv.id }}" data-gift-qty="{{ blko_qy }}" data-camp="{{ blko_camp.id | append: '~txy~d' | append: blko_did | escape }}"><span><strong>{{ blko_lab | escape }}</strong>
+                <small class="blko-tier__th">
+                  {%- for i in (1..blko_qx) limit: 3 -%}{%- if cur.featured_image or pd.featured_image -%}<i class="blko-th"><img width="56" height="56" src="{{ cur.featured_image | default: pd.featured_image | image_url: width: 56 }}" alt="" loading="lazy"></i>{%- endif -%}{%- endfor -%}
+                  {%- if blko_gp.featured_image -%}<i class="blko-th"><img width="56" height="56" src="{{ blko_gp.featured_image | image_url: width: 56 }}" alt="" loading="lazy"><b>{{ 'blko.shop.pdp.bogo_free' | t: y: blko_qy }}</b></i>{%- endif -%}
+                </small>
+                <small class="blko-tier__p"><s>{{ blko_was | money }}</s> <strong>{{ cur.price | times: blko_qx | money }}</strong></small>
+              </span></label>
             {%- endif -%}
           </fieldset>
 {%- endif -%}

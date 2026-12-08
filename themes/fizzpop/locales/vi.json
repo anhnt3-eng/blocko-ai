@@ -1007,6 +1007,8 @@
         "buy_more": "Mua nhiều, tiết kiệm nhiều",
         "tier_label": "Mua %N%",
         "tier_save": "Tiết kiệm %N%",
+        "bogo_label": "Mua {{ x }}, tặng {{ gift }}",
+        "bogo_free": "TẶNG {{ y }}",
         "purchase_options": "Tùy chọn mua hàng",
         "one_time": "Mua một lần",
         "subscribe_save": "Đăng ký và tiết kiệm {{ percent }}%",

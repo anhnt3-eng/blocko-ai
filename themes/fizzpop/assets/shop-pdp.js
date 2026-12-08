@@ -62,7 +62,7 @@
     var idInput = $('[data-shop-variant-id]', section), priceEl = $('[data-blko-price]', section), wasEl = $('[data-blko-was]', section);
     var savingEl = $('[data-blko-saving]', section);
     var variant = data.variants.filter(function (v) { return v.id === data.selected; })[0] || data.variants[0];
-    var planId = null, tier = null, offer = null;
+    var planId = null, tier = null, offer = null, bogo = null;
 
     var byOptions = function () {
       var vals = $$('[data-shop-option]', section).map(function (f) { var c = $('input:checked', f); return c ? c.value : null; });
@@ -137,14 +137,23 @@
 
     /* quantity break (Blocko bundle-qty) */
     var tiersBox = $('[data-blko-app="bundle-qty"]', section);
+    var bogoIn = tiersBox && $('input[data-bogo]', tiersBox);
+    if (bogoIn) {
+      /* Buy X get Y row (AOV free-gift campaign): same radio list, same Add to cart; the gift line is added in submit */
+      var bq = parseInt(bogoIn.value, 10);
+      bogoIn.addEventListener('change', function () { qty.value = bq; bogo = bogoIn.checked ? { id: parseInt(bogoIn.getAttribute('data-gift-id'), 10), quantity: parseInt(bogoIn.getAttribute('data-gift-qty'), 10) || 1, camp: bogoIn.getAttribute('data-camp') } : null; tier = null; paint(); });
+      var baseIn = $('input[name=tier]:not([data-bogo])', tiersBox);
+      if (baseIn && !tiersBox.getAttribute('data-endpoint') && !tiersBox.getAttribute('data-blko-ssr')) baseIn.addEventListener('change', function () { qty.value = 1; bogo = null; tier = null; paint(); });
+    }
     function syncTier(n) {
+      if (bogoIn) { if (bogo && parseInt(bogoIn.value, 10) !== n) bogo = null; bogoIn.checked = !!bogo; }
       if (!offer) return;
       var match = offer.tiers.filter(function (t) { return t.quantity === n; })[0] || null;
       tier = match && match.discountValue ? { quantity: n, discountType: match.discountType, discountValue: match.discountValue, offer: offer } : null;
-      $$('input[name=tier]', tiersBox).forEach(function (r) { r.checked = parseInt(r.value, 10) === n; });
+      $$('input[name=tier]:not([data-bogo])', tiersBox).forEach(function (r) { r.checked = !bogo && parseInt(r.value, 10) === n; });
     }
     function drawTiers() {
-      var rows = offer.tiers.slice().sort(function (a, b) { return a.quantity - b.quantity; });
+      var rows = offer.tiers.slice().sort(function (a, b) { return a.quantity - b.quantity; }), bogoRow = bogoIn && bogoIn.parentNode;
       if (!rows.length || rows[0].quantity > 1) rows.unshift({ quantity: 1, discountType: 'percentage', discountValue: 0, label: '' });
       rows.forEach(function (t, i) {
         var lab = document.createElement('label'), inp = document.createElement('input'), span = document.createElement('span'), strong = document.createElement('strong');
@@ -152,11 +161,11 @@
         strong.textContent = t.label || tpl(tiersBox.getAttribute('data-tier-label'), { N: t.quantity });
         span.appendChild(strong);
         if (t.discountValue) { var em = document.createElement('em'); em.textContent = t.discountType === 'percentage' ? tpl(tiersBox.getAttribute('data-tier-save'), { N: t.discountValue + '%' }) : tpl(tiersBox.getAttribute('data-tier-save'), { N: money(t.discountValue * 100) }); span.appendChild(em); }
-        lab.appendChild(inp); lab.appendChild(span); tiersBox.appendChild(lab);
+        lab.appendChild(inp); lab.appendChild(span); tiersBox.insertBefore(lab, bogoRow || null);
         wireTier(inp, t.quantity);
       });
     }
-    function wireTier(inp, q) { inp.addEventListener('change', function () { qty.value = q; syncTier(q); paint(); }); }
+    function wireTier(inp, q) { inp.addEventListener('change', function () { bogo = null; qty.value = q; syncTier(q); paint(); }); }
     var offersUrl = tiersBox && tiersBox.getAttribute('data-endpoint');
     /* avada_bundle.offer is a json_string metafield: Liquid inlines it, pick the offer here (same rules as the Liquid path), no network */
     function inlineOffer() {
@@ -198,7 +207,7 @@
     if (tiersBox && tiersBox.getAttribute('data-blko-ssr')) {
       /* tiers rendered by Liquid from the avada_bundle.offer metafield: adopt them, no fetch, no redraw */
       offer = { id: tiersBox.getAttribute('data-offer-id'), code: tiersBox.getAttribute('data-offer-code') || null, tiers: [] };
-      $$('input[name=tier]', tiersBox).forEach(function (inp) {
+      $$('input[name=tier]:not([data-bogo])', tiersBox).forEach(function (inp) {
         var q = parseInt(inp.value, 10);
         offer.tiers.push({ quantity: q, discountType: inp.getAttribute('data-type'), discountValue: parseFloat(inp.getAttribute('data-value')) || 0 });
         wireTier(inp, q);
@@ -212,9 +221,9 @@
       if (!tiersBox) return;
       $$('.blko-rv-skel', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.removeAttribute('aria-busy');
       var vol = ((d && d.offers) || []).filter(function (o) { return o.type === 'volume' && o.tiers && o.tiers.length; })[0];
-      if (!vol) { offer = null; tier = null; drawnId = null; $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.hidden = true; paint(); return; }
+      if (!vol) { offer = null; tier = null; drawnId = null; $$('.blko-tier:not(.blko-tier--bogo)', tiersBox).forEach(function (n) { n.remove(); }); tiersBox.hidden = !bogoIn; paint(); return; }
       var sig = vol.id + JSON.stringify(vol.tiers); if (sig === drawnId) return;
-      $$('.blko-tier', tiersBox).forEach(function (n) { n.remove(); });
+      $$('.blko-tier:not(.blko-tier--bogo)', tiersBox).forEach(function (n) { n.remove(); });
       offer = vol; drawnId = sig; drawTiers(); tiersBox.hidden = false; paint(); reportOffer(offer);
     }
     /* fetch only as fallback: server-rendered tiers (or no metafield offer) have no endpoint */
@@ -230,8 +239,9 @@
       var n = Math.max(1, parseInt(qty ? qty.value : '1', 10) || 1), item = { id: variant.id, quantity: n }, code = null;
       if (planId) item.selling_plan = parseInt(planId, 10);
       if (tier && offer) { item.properties = { _aov_bundles: JSON.stringify({ offerId: offer.id }) }; code = offer.code; }
+      var items = [item]; if (bogo && n === parseInt(bogoIn.value, 10)) items.push({ id: bogo.id, quantity: bogo.quantity, properties: { _aovCampId: bogo.camp } });
       var label = addBtn ? addBtn.textContent : ''; if (addBtn) addBtn.disabled = true;
-      addItems([item], code).catch(function () {}).then(function () { if (addBtn) { addBtn.disabled = false; addBtn.textContent = label; } });
+      addItems(items, code).catch(function () {}).then(function () { if (addBtn) { addBtn.disabled = false; addBtn.textContent = label; } });
     };
     if (form) form.addEventListener('submit', submit);
 
