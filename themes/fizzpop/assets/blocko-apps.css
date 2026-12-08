@@ -268,3 +268,4 @@ html.blko-modal-open{overflow:hidden}
 .blko-th b{position:absolute;inset:auto auto calc(var(--space-1) * -1) 50%;transform:translateX(-50%);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--color-success);color:var(--color-on-brand);font:700 var(--text-xs)/1.4 var(--font-body);white-space:nowrap}
 /* launchers: rewards left, chat + accessibility stacked right, always above the cookie bar and the sticky add to cart (every width) */
 .blko-launcher,.blko-chat{bottom:calc(var(--space-4) + var(--blko-cookie-h, 0px) + var(--blko-cta-h, 0px))}
+.blko-chat__send:disabled{opacity:.5;cursor:not-allowed}.blko-chat__send:disabled:hover{background:var(--color-primary)}

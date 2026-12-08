@@ -100,13 +100,19 @@
     }).catch(function () {});
   }
 
-  /* referral: /apps/blocko/referral -> { link|url, invited, ordered, earned } */
+  /* referral: /apps/blocko/referral -> { connected, rewards: [text], link|url, invited, ordered, earned }. Not connected = card hidden; no link yet = offer line + "link appears after your first order" (members) */
   var ref = $('[data-blko-app="referral"]');
-  if (ref && $('[data-referral-member]', ref) && ref.getAttribute('data-endpoint')) {
+  if (ref && ref.getAttribute('data-endpoint')) {
     var RS = strs(ref);
     getJSON(ref.getAttribute('data-endpoint')).then(function (d) {
-      var link = d && (d.link || d.url); if (!link) return;
-      $('[data-referral-link]', ref).value = link; $('[data-referral-member]', ref).hidden = false;
+      if (!d) return;
+      if (d.connected === false) { ref.hidden = true; return; }
+      var offer = $('[data-referral-offer]', ref), rw = Array.isArray(d.rewards) ? d.rewards.filter(Boolean) : [];
+      if (offer && rw.length) { offer.textContent = rw.join(', '); offer.hidden = false; }
+      var member = $('[data-referral-member]', ref); if (!member) return;
+      var link = d.link || d.url;
+      if (!link) { var nl = $('[data-referral-nolink]', ref); if (nl && d.connected) nl.hidden = false; return; }
+      $('[data-referral-link]', ref).value = link; member.hidden = false;
       var stats = $('[data-referral-stats]', ref), rows = [[d.invited, RS.invited], [d.ordered, RS.ordered], [d.earned, RS.earned]].filter(function (r) { return r[0] != null; });
       rows.forEach(function (r) { var li = el('li'); li.appendChild(el('strong', null, r[0])); li.appendChild(el('span', null, r[1])); stats.appendChild(li); });
       stats.hidden = !rows.length;

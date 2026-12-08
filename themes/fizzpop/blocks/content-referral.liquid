@@ -9,6 +9,7 @@
   <script type="application/json" data-strings>{"invited":{{ 'blko.content.referral.invited' | t | json }},"ordered":{{ 'blko.content.referral.ordered' | t | json }},"earned":{{ 'blko.content.referral.earned' | t | json }},"copied":{{ 'blko.loyalty.copied' | t | json }}}</script>
   <div class="blko-container blko-ec-narrow blko-center">
     <h2 id="share-title">{% render 'content-copy', text: heading, esc: true %}</h2>
+    <p class="blko-ps-lead" data-referral-offer hidden></p>
     {%- unless customer -%}
     <div data-blko-state="guest">
       <p class="blko-ps-lead">{% render 'content-copy', text: guest_text, esc: true %}</p>
@@ -23,6 +24,7 @@
       </div>
       <ul class="blko-refstats" aria-label="{{ 'blko.content.referral.stats' | t }}" data-referral-stats hidden></ul>
     </div>
+    <p class="blko-ps-lead" data-referral-nolink hidden>{{ 'blko.content.referral.after_first_order' | t }}</p>
     {%- endunless -%}
   </div>
 </section>

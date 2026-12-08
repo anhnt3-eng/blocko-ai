@@ -139,31 +139,32 @@
       }).sort(function (x, y) { return y.sc - x.sc; });
     };
     var chips = function (list) {
-      if (!list.length) return;
+      if (!list.length) return null;
       var box = document.createElement('div'); box.className = 'blko-chat__chips';
       list.slice(0, 3).forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.className = 'blko-chat__chip'; b.textContent = f.q; b.addEventListener('click', function () { box.remove(); ask(f.q); }); box.appendChild(b); });
-      ath.appendChild(box); ath.scrollTop = ath.scrollHeight;
+      ath.appendChild(box); ath.scrollTop = ath.scrollHeight; return box;
     };
     /* empty state of the agent view: 3 questions from the shop's own FAQ data, never invented */
     var emptyChips = function () {
       if (!faqs.length || ath.querySelector('.blko-msg--you,[data-chat-empty-chips]')) return;
       chips(faqs); var box = ath.lastElementChild; if (box && box.className === 'blko-chat__chips') box.setAttribute('data-chat-empty-chips', '');
     };
-    var reply = function (text) {
+    var reply = function (text, done) {
+      done = done || function () {};
       var t = fold(text).trim();
-      if (GREET.test(t)) { bubble(' blko-msg--ai', str.chatGreet || ''); chips(faqs); return; }
-      if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); return; }
+      if (GREET.test(t)) { bubble(' blko-msg--ai', str.chatGreet || ''); chips(faqs); done(); return; }
+      if (THANKS.test(t)) { bubble(' blko-msg--ai', str.chatThanks || ''); done(); return; }
       var ranked = score(text);
-      if (ranked.length && ranked[0].sc >= 2) { bubble(' blko-msg--ai', ranked[0].f.a); return; }
+      if (ranked.length && ranked[0].sc >= 2) { bubble(' blko-msg--ai', ranked[0].f.a); done(); return; }
       var fallback = function () {
         bubble(' blko-msg--ai', faqs.length ? (str.chatSuggest || str.chatFallback || '') : (str.chatFallback || ''));
         chips(ranked.filter(function (r) { return r.sc > 0; }).map(function (r) { return r.f; }).concat(faqs).filter(function (f, i, arr) { return arr.indexOf(f) === i; }));
       };
       /* one question at a time: a new one waits until the previous answer (or fallback) is shown */
-      queue = queue.then(function () { return new Promise(function (res) { askLlm(text, fallback, false, res); }); });
+      queue = queue.then(function () { return new Promise(function (res) { askLlm(text, fallback, false, function () { res(); done(); }); }); });
     };
     var queue = window.Promise ? Promise.resolve() : { then: function (f) { f(); return this; } };
-    /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error or 35 s timeout = the FAQ fallback */
+    /* AI answer for free-form questions: same-origin /ask (Blocko relays to Chatty AI) beside /faq; conversationId kept per tab so follow-ups have context; any error = the FAQ fallback, 45 s timeout = error line with handoff */
     var convKey = 'blko:chat:conv';
     /* Chatty answers are markdown: paragraphs, - / 1. lists, # headings, **bold**, *italic*, `code`, [text](url). Built with DOM nodes only (never innerHTML); links only to this store */
     var mdLink = function (href) {
@@ -216,19 +217,27 @@
       });
       if (wrap.children.length) { ath.appendChild(wrap); ath.scrollTop = ath.scrollHeight; }
     };
+    /* 45 s without an answer: say so and offer the existing handoff */
+    var timedOut = function () {
+      var b = bubble(' blko-msg--ai', (str.chatTimeout || '') + ' ');
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'blko-link blko-linkbtn'; go.textContent = str.chatTalk || ''; go.addEventListener('click', handoff); b.appendChild(go);
+    };
+    /* Send stays locked while an AI answer is pending; the typed text is kept */
+    var sendBtn = $('.blko-chat__send', chat), busy = 0;
+    var setBusy = function (n) { busy = Math.max(0, busy + n); sendBtn.disabled = busy > 0; sendBtn.setAttribute('aria-disabled', busy > 0 ? 'true' : 'false'); };
     var askLlm = function (text, fallback, retried, cb) {
       cb = cb || function () {};
       var ep = (chat.getAttribute('data-endpoint') || '').replace(/\/faq(?=($|[?#]))/, '/ask');
       if (!ep || ep.indexOf('/ask') < 0 || !window.fetch) { fallback(); cb(); return; }
       var conv = null; try { conv = sessionStorage.getItem(convKey); } catch (e) {}
-      var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
-      /* Chatty AI takes 10-25 s: say so in words under the dots */
+      var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.innerHTML = '<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'; var sr = document.createElement('span'); sr.className = 'blko-sr'; sr.textContent = str.chatTyping || ''; typing.appendChild(sr);
+      /* Chatty product answers take up to ~30 s: say so in words under the dots, keep the FAQ chips in reach, lock Send meanwhile */
       var note = document.createElement('small'); note.className = 'blko-msg__wait'; typing.appendChild(note);
-      var w1 = setTimeout(function () { note.textContent = str.chatWait1 || ''; ath.scrollTop = ath.scrollHeight; }, 3000);
-      var w2 = setTimeout(function () { note.textContent = str.chatWait2 || ''; }, 14000);
+      var waitChips = chips(faqs); setBusy(1);
+      var w1 = setTimeout(function () { note.textContent = str.chatWait1 || ''; ath.scrollTop = ath.scrollHeight; }, 8000);
       var ctl = window.AbortController ? new AbortController() : null, done = false;
-      var finish = function (fn, keep) { if (done) return; done = true; clearTimeout(tm); clearTimeout(w1); clearTimeout(w2); typing.remove(); fn(); if (!keep) cb(); };
-      var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(fallback); }, 35000);
+      var finish = function (fn, keep) { if (done) return; done = true; clearTimeout(tm); clearTimeout(w1); typing.remove(); if (waitChips) waitChips.remove(); setBusy(-1); fn(); if (!keep) cb(); };
+      var tm = setTimeout(function () { if (ctl) ctl.abort(); finish(timedOut); }, 45000);
       var body = { question: text.slice(0, 500) }; if (conv) body.conversationId = conv;
       fetch(ep, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { st: r.status, d: d }; }); })
@@ -250,7 +259,7 @@
       var typing = bubble(' blko-msg--ai blko-msg--typing', ''); typing.setAttribute('aria-label', str.chatTyping || ''); typing.innerHTML = '<i></i><i></i><i></i>';
       setTimeout(function () { typing.remove(); reply(text); }, 500);
     }
-    $('[data-chat-agent-form]', chat).addEventListener('submit', function (e) { e.preventDefault(); var v = aq.value.trim(); aq.value = ''; ask(v); });
+    $('[data-chat-agent-form]', chat).addEventListener('submit', function (e) { e.preventDefault(); if (busy > 0) return; var v = aq.value.trim(); aq.value = ''; ask(v); });
 
     var q = $('[data-chat-search]', chat);
     var filter = function () {

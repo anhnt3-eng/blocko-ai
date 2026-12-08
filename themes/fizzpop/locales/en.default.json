@@ -279,12 +279,12 @@
       "answers_count": "%COUNT% answers",
       "answer_count": "%COUNT% answer",
       "fallback": "I am not sure about that one. Tap “Talk to our team” below and a person will pick it up.",
-      "typing": "Assistant is typing",
+      "typing": "Fizzbot is typing",
       "greet": "Hi there! I am the {{ name }} assistant. Pick a question below or type your own.",
       "thanks": "Happy to help. Anything else?",
       "suggest": "I could not find an exact answer. Maybe one of these helps, or tap “Talk to our team” below.",
-      "wait_1": "Looking that up for you…",
-      "wait_2": "Almost there, checking our flavors…"
+      "timeout": "Sorry, that took too long and I could not get an answer.",
+      "wait_1": "Still looking that up, this can take up to 30 seconds."
     },
     "loyalty": {
       "shopname_rewards": "{{ name }} Rewards",
@@ -804,6 +804,7 @@
       },
       "read_more": "Read more",
       "referral": {
+        "after_first_order": "Your referral link appears in your account after your first order.",
         "earned": "rewards earned",
         "invited": "friends invited",
         "link": "Referral link",

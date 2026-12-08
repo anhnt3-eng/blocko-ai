@@ -279,12 +279,12 @@
       "answers_count": "%COUNT% câu trả lời",
       "answer_count": "%COUNT% câu trả lời",
       "fallback": "Mình chưa chắc về câu này. Hãy chạm “Nói chuyện với đội ngũ của chúng tôi” bên dưới và sẽ có người hỗ trợ bạn.",
-      "typing": "Trợ lý đang soạn tin",
+      "typing": "Fizzbot đang soạn tin",
       "greet": "Chào bạn! Mình là trợ lý {{ name }}. Chọn một câu hỏi bên dưới hoặc gõ câu của bạn.",
       "thanks": "Rất vui được giúp. Bạn cần gì thêm không?",
       "suggest": "Mình chưa tìm được câu trả lời đúng. Bạn xem thử các câu dưới đây, hoặc chạm “Nói chuyện với đội ngũ” bên dưới.",
-      "wait_1": "Đang tìm câu trả lời…",
-      "wait_2": "Sắp xong, đang xem các vị…"
+      "timeout": "Xin lỗi, mất quá nhiều thời gian và mình chưa có câu trả lời.",
+      "wait_1": "Vẫn đang tìm câu trả lời, việc này có thể mất tới 30 giây."
     },
     "loyalty": {
       "shopname_rewards": "Ưu đãi {{ name }}",
@@ -804,6 +804,7 @@
       },
       "read_more": "Đọc thêm",
       "referral": {
+        "after_first_order": "Link giới thiệu của bạn sẽ hiện trong tài khoản sau đơn hàng đầu tiên.",
         "earned": "phần thưởng đã nhận",
         "invited": "bạn bè đã mời",
         "link": "Liên kết giới thiệu",
