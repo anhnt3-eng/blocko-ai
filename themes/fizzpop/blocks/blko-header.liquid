@@ -45,7 +45,7 @@
     <div class="blko-header__actions">
       <button class="blko-iconbtn" type="button" data-open-search aria-label="{{ 'blko.header.open_search' | t }}" aria-controls="search-drawer">{% render 'icon', name: 'search' %}</button>
       <a class="blko-iconbtn" href="{% if customer %}{{ routes.root_url | append: '/pages/account' | replace: '//', '/' }}{% else %}{% render 'login-url' %}{% endif %}" aria-label="{{ 'blko.header.account' | t }}">{% render 'icon', name: 'user' %}</a>
-      <a class="blko-iconbtn" href="{% render 'content-url', to: 'wishlist' %}" aria-label="{{ 'blko.header.wishlist' | t }}">{% render 'icon', name: 'heart' %}<span class="blko-count" data-wishlist-count aria-hidden="true" hidden>0</span></a>
+      <a class="blko-iconbtn" data-wishlist-link href="{% render 'content-url', to: 'wishlist' %}" aria-label="{{ 'blko.header.wishlist' | t }}">{% render 'icon', name: 'heart' %}<span class="blko-count" data-wishlist-count aria-hidden="true" hidden>0</span></a>
       <a class="blko-iconbtn" href="{{ routes.cart_url }}" data-blko-open="cart-drawer" aria-controls="cart-drawer"><span class="blko-sr">{{ 'blko.header.cart_items' | t }}</span>{% render 'icon', name: 'bag' %}<span class="blko-count" data-blko-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
     </div>
   </div>

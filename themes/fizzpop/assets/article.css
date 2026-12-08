@@ -20,7 +20,7 @@
 .blko-art__toc p,.blko-art__share>p,.blko-art__shop>p{margin:0 0 var(--space-3);font:700 var(--text-xs) var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-soft)}
 .blko-art__toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--color-line)}
 .blko-art__toc a{display:block;margin-left:-2px;padding:6px 0 6px var(--space-3);border-left:2px solid transparent;font-size:var(--text-s);line-height:1.35;color:var(--color-text-soft);text-decoration:none}
-.blko-art__toc a:hover{color:var(--color-primary)}
+.blko-art__toc a:hover{color:var(--color-primary-text)}
 .blko-art__toc a.is-active{border-left-color:var(--color-primary);color:var(--color-text);font-weight:700}
 .blko-art__body{max-width:720px;width:100%;justify-self:center}
 .blko-art__prose{font-size:1.125rem;line-height:1.75}
@@ -34,7 +34,7 @@
 .blko-art__aside{display:grid;gap:var(--space-6)}
 .blko-art__share ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1)}
 .blko-art__share a,.blko-art__share button{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--tap);padding:0 var(--space-3);border:0;border-radius:var(--radius-m);background:none;font:600 var(--text-s) var(--font-body);color:var(--color-text);text-decoration:none;cursor:pointer}
-.blko-art__share a:hover,.blko-art__share button:hover{background:var(--color-surface-alt);color:var(--color-primary)}
+.blko-art__share a:hover,.blko-art__share button:hover{background:var(--color-surface-alt);color:var(--color-primary-text)}
 .blko-art__share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blko-art__copied{margin:var(--space-2) 0 0;font-size:var(--text-xs);color:var(--color-success)}
 .blko-art__copied[hidden]{display:none}

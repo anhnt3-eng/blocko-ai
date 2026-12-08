@@ -62,7 +62,7 @@
   .blko-locator-full .blko-locator__map{height:60vh;margin-inline:calc(-1 * var(--space-4));border-radius:0;border-inline:0}
 }
 /* "Use my location": quiet text button with arrow icon (user 2026-12-03 "nút xấu") */
-.blko-locator__geo{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--space-3);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-primary);font:700 var(--text-s) var(--font-body);cursor:pointer}
+.blko-locator__geo{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--space-3);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-primary-text);font:700 var(--text-s) var(--font-body);cursor:pointer}
 .blko-locator__geo svg{width:16px;height:16px;fill:currentColor}
 .blko-locator__geo:hover{background:var(--color-surface-alt)}
 .blko-locator__geo:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}

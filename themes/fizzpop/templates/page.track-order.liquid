@@ -1,12 +1,12 @@
-{% assign page_css = 'extra-commerce.css,pages-shop.css' %}
+{% assign page_css = 'extra-commerce.css,pages-shop.css,order.css' %}
 {% assign page_js = 'content-pages.js' %}
-{% capture seo_fallback %}Look up your {{ shop.name }} order with your order number and email. See where your prebiotic soda is and what to do if a box runs late.{% endcapture %}
+{% capture seo_fallback %}Sign in to see the status of every {{ shop.name }} order. See where your prebiotic soda is and what to do if a box runs late.{% endcapture %}
 {% assign seo_description = page_description | default: seo_fallback %}
 {% render 'content-json-ld', type: 'WebPage', description: seo_description %}
 
-{% block 'content-hero', style: 'compact', title: "Where's my fizz?", lead: 'Enter your order number and email. Orders usually arrive 4 to 7 business days after you are charged.' %}{% endblock %}
+{% block 'content-hero', style: 'compact', title: "Where's my fizz?", lead: 'Sign in to see the status of every order. Orders usually arrive 4 to 7 business days after you are charged.' %}{% endblock %}
 
-{% block 'content-track', heading: 'Look up an order', text: 'Your order number is in the confirmation email, like #1042.', steps_heading: 'What happens after you order' %}
+{% block 'content-track', heading: 'Your orders', text: 'Status for every order on your account.', steps_heading: 'What happens after you order' %}
   {% block 'content-track--step', svg: "<path d='M5 12l4 4 10-10'/>", title: 'Order placed', text: 'You get a confirmation email with your order number right away.' %}{% endblock %}
   {% block 'content-track--step', svg: "<rect x='4' y='7' width='16' height='13' rx='2'/><path d='M4 11h16M9 7V4h6v3'/>", title: 'Packed with care', text: 'We box your cans within 1 to 2 business days.' %}{% endblock %}
   {% block 'content-track--step', svg: "<path d='M3 7h11v9H3z'/><path d='M14 10h4l3 3v3h-7z'/><circle cx='7' cy='18' r='2'/><circle cx='17' cy='18' r='2'/>", title: 'On the way', text: 'A tracking link lands in your inbox as soon as the box ships.' %}{% endblock %}

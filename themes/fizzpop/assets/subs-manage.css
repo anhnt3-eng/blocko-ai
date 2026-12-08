@@ -2,7 +2,7 @@
 .blko-msubs{display:grid;gap:var(--space-5)}
 .blko-msubs__sum{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
 .blko-msubs__sum li{display:grid;gap:2px;padding:var(--space-4) var(--space-5);border-radius:var(--radius-l);background:var(--color-surface);box-shadow:var(--shadow-1)}
-.blko-msubs__sum strong{font:800 var(--text-2xl)/1.1 var(--font-display);color:var(--color-primary)}
+.blko-msubs__sum strong{font:800 var(--text-2xl)/1.1 var(--font-display);color:var(--color-primary-text)}
 .blko-msubs__sum span{font-size:var(--text-xs);color:var(--color-text-soft)}
 .blko-msub{padding:var(--space-5);border-radius:var(--radius-l);background:var(--color-surface);box-shadow:var(--shadow-1)}
 .blko-msub.is-off{opacity:.6}
@@ -19,7 +19,7 @@
 .blko-msub__next{margin:var(--space-2) 0 0;font-size:var(--text-s)}
 .blko-msub__quick{display:grid;gap:var(--space-2)}
 .blko-msub__edit{margin-top:var(--space-4);border-top:1px solid var(--color-line);padding-top:var(--space-3)}
-.blko-msub__edit summary{cursor:pointer;font-weight:700;color:var(--color-primary);min-height:44px;display:flex;align-items:center}
+.blko-msub__edit summary{cursor:pointer;font-weight:700;color:var(--color-primary-text);min-height:44px;display:flex;align-items:center}
 .blko-msub__form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:var(--space-3);align-items:end;margin-top:var(--space-2)}
 .blko-msub__form .blko-field{margin:0}
 .blko-msub__foot{display:flex;justify-content:flex-end}

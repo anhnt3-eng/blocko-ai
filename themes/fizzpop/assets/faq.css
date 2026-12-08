@@ -6,7 +6,7 @@
 .blko-faq-nav::-webkit-scrollbar{display:none}
 .blko-faq-nav__link{display:inline-flex;align-items:center;gap:var(--space-2);flex:none;min-height:44px;padding:var(--space-2) var(--space-4);border:1px solid var(--color-line);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text);font:700 var(--text-s) var(--font-display);text-decoration:none}
 .blko-faq-nav__link[hidden]{display:none}
-.blko-faq-nav__ic{display:inline-flex;color:var(--color-primary)}
+.blko-faq-nav__ic{display:inline-flex;color:var(--color-primary-text)}
 .blko-faq-nav__ic svg{width:18px;height:18px}
 .blko-faq-nav__count{font:700 var(--text-xs) var(--font-body);color:var(--color-text-soft)}
 .blko-faq-nav__link[aria-current=true]{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
@@ -17,7 +17,7 @@
 .blko-faq-group{margin:0;scroll-margin-top:calc(var(--header-h) + var(--space-8))}
 .blko-faq-group[hidden]{display:none}
 .blko-faq-group__head{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
-.blko-faq-group__chip{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:var(--radius-s);background:var(--flavor-grape);color:var(--color-primary)}
+.blko-faq-group__chip{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:var(--radius-s);background:var(--flavor-grape);color:var(--color-primary-text)}
 .blko-faq-group__title{margin:0;font-size:var(--text-xl);text-align:left}
 .blko-faq-group__count{margin-left:auto;font:700 var(--text-xs) var(--font-body);color:var(--color-text-soft);white-space:nowrap}
 .blko-faq .blko-acc{max-width:none;margin:0;gap:var(--space-3)}
@@ -35,8 +35,8 @@
 .blko-faq-card:hover{transform:translateY(-3px);border-color:var(--color-primary)}
 .blko-faq-card h3{margin:0}
 .blko-faq-card p{margin:0;color:var(--color-text-soft)}
-.blko-faq-card__ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:var(--radius-s);background:var(--flavor-grape);color:var(--color-primary)}
-.blko-faq-card__go{display:inline-flex;align-items:center;gap:var(--space-2);margin-top:auto;padding-top:var(--space-2);font:700 var(--text-m) var(--font-display);color:var(--color-primary)}
+.blko-faq-card__ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:var(--radius-s);background:var(--flavor-grape);color:var(--color-primary-text)}
+.blko-faq-card__go{display:inline-flex;align-items:center;gap:var(--space-2);margin-top:auto;padding-top:var(--space-2);font:700 var(--text-m) var(--font-display);color:var(--color-primary-text)}
 @media (min-width:640px){.blko-faq-cards{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:901px){
   .blko-faq__grid{grid-template-columns:260px minmax(0,1fr);gap:var(--space-7)}

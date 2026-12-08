@@ -1,7 +1,7 @@
 
 /* ===== commerce-programs pages (subscription, rewards, referral, locator, track, bundle, signup, rules) ===== */
 .blko-ec-lead{font-size:var(--text-l);max-width:62ch;margin-inline:auto}
-.blko-ec-num{font:700 var(--text-2xl)/1 var(--font-display);color:var(--color-primary)}
+.blko-ec-num{font:700 var(--text-2xl)/1 var(--font-display);color:var(--color-primary-text)}
 .blko-ec-card h3{margin-bottom:var(--space-2)}
 .blko-ec-card p{color:var(--color-text-soft)}
 .blko-ec-flex{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
@@ -21,7 +21,7 @@
 .blko-ec-copy .blko-input{flex:1;min-width:200px}
 .blko-ec-steps3{counter-reset:ec}
 .blko-ec-steps3>*{counter-increment:ec;position:relative}
-.blko-ec-steps3>*::before{content:counter(ec);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-primary);color:var(--color-on-brand);font:700 var(--text-l) var(--font-display);margin-bottom:var(--space-3)}
+.blko-ec-steps3>*::before{content:counter(ec);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);font:700 var(--text-l) var(--font-display);margin-bottom:var(--space-3)}
 
 /* store locator */
 .blko-loc{list-style:none;padding:0;display:grid;gap:var(--space-3)}
@@ -61,10 +61,10 @@
 .blko-bb__body small{color:var(--color-text-soft)}
 .blko-bb__step{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .blko-bb__step button{width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--color-primary);background:var(--color-surface);color:var(--color-primary-hover);font:700 var(--text-l) var(--font-display);cursor:pointer}
-.blko-bb__step button:disabled{opacity:.4;cursor:not-allowed}
+.blko-bb__step button:disabled{border-color:var(--color-line);color:var(--color-text-soft);cursor:not-allowed}
 .blko-bb__step output{font:700 var(--text-l) var(--font-display);min-width:2ch;text-align:center}
 .blko-bb__rail{position:sticky;top:calc(var(--header-h) + var(--space-5));background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-5);box-shadow:var(--shadow-1);display:grid;gap:var(--space-3)}
-.blko-bb__count{font:700 var(--text-2xl)/1 var(--font-display);color:var(--color-primary)}
+.blko-bb__count{font:700 var(--text-2xl)/1 var(--font-display);color:var(--color-primary-text)}
 .blko-bb progress{width:100%;height:14px;border-radius:var(--radius-pill);border:0;background:var(--color-line);overflow:hidden;appearance:none}
 .blko-bb progress::-webkit-progress-bar{background:var(--color-line)}
 .blko-bb progress::-webkit-progress-value{background:var(--color-primary)}
@@ -74,7 +74,7 @@
 .blko-bb__price{font:700 var(--text-xl) var(--font-display)}
 .blko-bb__price small{font:400 var(--text-s) var(--font-body);color:var(--color-text-soft)}
 .blko-bb__tools{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.blko-bb [disabled].blko-btn{opacity:.55;cursor:not-allowed}
+.blko-bb [disabled].blko-btn{cursor:not-allowed}
 
 @media (max-width:900px){
   .blko-bb{grid-template-columns:1fr}
@@ -86,3 +86,11 @@
   .blko-bb__pic img{height:110px}
   .blko-bb__list{display:none}
 }
+
+/* track order: orders list (signed in) */
+.blko-to__orders{list-style:none;margin:0 0 var(--space-4);padding:0;display:grid;gap:var(--space-3)}
+.blko-to__order{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--space-3);padding:var(--space-4);border:1px solid var(--color-line);border-radius:var(--radius-m)}
+.blko-to__order h3{margin:0;font-size:var(--text-m)}
+.blko-to__order p{margin:var(--space-1) 0 0;font-size:var(--text-s);color:var(--color-text-soft)}
+.blko-to__preview{display:flex;gap:var(--space-2)}
+@media (max-width:560px){.blko-to__order{grid-template-columns:1fr auto}.blko-to__order .blko-btn{grid-column:1/-1}}

@@ -3,7 +3,7 @@
 .blko-pol-head .blko-container{display:grid;justify-items:start;gap:var(--space-3)}
 .blko-pol-head h1{margin:0;font-size:var(--text-3xl)}
 .blko-pol-head p{margin:0;max-width:62ch;color:var(--color-text-soft);font-size:var(--text-m)}
-.blko-pol-head__ico{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--radius-m);background:var(--color-surface);color:var(--color-primary);box-shadow:var(--shadow-1)}
+.blko-pol-head__ico{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--radius-m);background:var(--color-surface);color:var(--color-primary-text);box-shadow:var(--shadow-1)}
 .blko-pol-head__ico svg,.blko-pol__nav svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blko-pol-head__ico svg{width:28px;height:28px}
 .blko-pol-head__meta{display:flex;flex-wrap:wrap;gap:var(--space-2)}
@@ -14,7 +14,7 @@
 .blko-pol__nav{padding:var(--space-4);border-radius:var(--radius-l);background:var(--color-surface);box-shadow:var(--shadow-1)}
 .blko-pol__nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .blko-pol__nav a{display:flex;align-items:center;gap:var(--space-3);min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-m);font-weight:700;text-decoration:none;color:var(--color-text)}
-.blko-pol__nav svg{width:20px;height:20px;flex:none;color:var(--color-primary)}
+.blko-pol__nav svg{width:20px;height:20px;flex:none;color:var(--color-primary-text)}
 .blko-pol__nav a:hover{background:var(--color-surface-alt)}
 .blko-pol__nav a[aria-current=page]{background:var(--color-primary);color:var(--color-on-primary)}
 .blko-pol__nav a[aria-current=page] svg{color:currentColor}
@@ -26,18 +26,18 @@
 .blko-pol__toc{padding:var(--space-4) var(--space-5);border:1px solid var(--color-line);border-radius:var(--radius-l)}
 .blko-pol__toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:var(--space-6)}
 .blko-pol__toc li{break-inside:avoid;padding:3px 0;counter-increment:toc}
-.blko-pol__toc li::before{content:counter(toc,decimal-leading-zero);margin-right:var(--space-2);font:700 var(--text-xs) var(--font-body);color:var(--color-primary)}
+.blko-pol__toc li::before{content:counter(toc,decimal-leading-zero);margin-right:var(--space-2);font:700 var(--text-xs) var(--font-body);color:var(--color-primary-text)}
 .blko-pol__toc a{color:var(--color-text);font-size:var(--text-s);text-decoration:none}
-.blko-pol__toc a:hover{color:var(--color-primary);text-decoration:underline}
+.blko-pol__toc a:hover{color:var(--color-primary-text);text-decoration:underline}
 .blko-pol__body{padding:var(--space-2) var(--space-6) var(--space-6);border-radius:var(--radius-l);background:var(--color-surface);box-shadow:var(--shadow-1)}
 .blko-pol__body section{padding-top:var(--space-5);scroll-margin-top:calc(var(--header-h) + var(--space-5))}
 .blko-pol__body section+section{border-top:1px solid var(--color-line);margin-top:var(--space-5)}
 .blko-pol__body h2{display:flex;align-items:baseline;gap:var(--space-3);margin:0 0 var(--space-3);font-size:var(--text-xl)}
-.blko-pol__n{font:700 var(--text-s) var(--font-body);color:var(--color-primary)}
+.blko-pol__n{font:700 var(--text-s) var(--font-body);color:var(--color-primary-text)}
 .blko-pol__body p,.blko-pol__body ul,.blko-pol__body ol{max-width:70ch;margin:0 0 var(--space-3);color:var(--color-text)}
 .blko-pol__body ul,.blko-pol__body ol{padding-left:1.25rem}
 .blko-pol__body li+li{margin-top:var(--space-1)}
-.blko-pol__body a{color:var(--color-primary)}
+.blko-pol__body a{color:var(--color-primary-text)}
 @media (max-width:900px){
   .blko-pol__grid{grid-template-columns:1fr;gap:var(--space-5)}
   .blko-pol__side{position:static;order:2}
@@ -52,13 +52,13 @@
 :is(.blko-pol__doc,.shopify-policy__container) .rte{counter-reset:pol}
 :is(.blko-pol__doc,.shopify-policy__container) .rte h2{display:flex;align-items:baseline;gap:var(--space-3);margin:var(--space-6) 0 var(--space-3);padding-top:var(--space-6);border-top:1px solid var(--color-line);font-size:var(--text-xl);counter-increment:pol;scroll-margin-top:calc(var(--header-h) + var(--space-5))}
 :is(.blko-pol__doc,.shopify-policy__container) .rte h2:first-child{margin-top:0;padding-top:0;border-top:0}
-:is(.blko-pol__doc,.shopify-policy__container) .rte h2::before{content:counter(pol,decimal-leading-zero);font:700 var(--text-s) var(--font-body);color:var(--color-primary)}
+:is(.blko-pol__doc,.shopify-policy__container) .rte h2::before{content:counter(pol,decimal-leading-zero);font:700 var(--text-s) var(--font-body);color:var(--color-primary-text)}
 :is(.blko-pol__doc,.shopify-policy__container) .rte h3{margin:var(--space-4) 0 var(--space-2);font-size:var(--text-l)}
 :is(.blko-pol__doc,.shopify-policy__container) .rte p,:is(.blko-pol__doc,.shopify-policy__container) .rte ul,:is(.blko-pol__doc,.shopify-policy__container) .rte ol{max-width:70ch;margin:0 0 var(--space-3)}
 :is(.blko-pol__doc,.shopify-policy__container) .rte ul,:is(.blko-pol__doc,.shopify-policy__container) .rte ol{padding-left:1.25rem}
 :is(.blko-pol__doc,.shopify-policy__container) .rte li+li{margin-top:var(--space-1)}
-:is(.blko-pol__doc,.shopify-policy__container) .rte a{color:var(--color-primary)}
-.blko-pol__help button.blko-link{padding:0;border:0;background:none;font:inherit;font-size:var(--text-s);font-weight:700;color:var(--color-primary);text-decoration:underline;cursor:pointer;text-align:left;margin-top:var(--space-1)}
+:is(.blko-pol__doc,.shopify-policy__container) .rte a{color:var(--color-primary-text)}
+.blko-pol__help button.blko-link{padding:0;border:0;background:none;font:inherit;font-size:var(--text-s);font-weight:700;color:var(--color-primary-text);text-decoration:underline;cursor:pointer;text-align:left;margin-top:var(--space-1)}
 @media (max-width:900px){:is(.blko-pol__doc,.shopify-policy__container){padding:var(--space-4)}}
 
 /* v4: imported admin text (Shopify policies): meta line, sub-sections, tables that scroll inside the body */

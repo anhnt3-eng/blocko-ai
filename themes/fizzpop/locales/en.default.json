@@ -865,12 +865,15 @@
         "yours": "Your subscription"
       },
       "track": {
+        "email_hint": "Have your confirmation email? Use the View your order link in it.",
         "have_account": "Have an account?",
         "not_found": "We could not find that order. Check the number and email and try again.",
         "order_err": "Enter the number from your confirmation email.",
         "order_number": "Order number",
         "see_orders": "See all your orders",
-        "submit": "Track my order"
+        "sign_in": "Sign in to track your order",
+        "submit": "Track my order",
+        "view_order": "View order"
       },
       "wishlist": {
         "saved": "saved"

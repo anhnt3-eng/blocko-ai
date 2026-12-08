@@ -37,6 +37,7 @@
   /* roles (pages and components use ONLY these) */
   --color-primary: var(--color-grape);
   --color-primary-hover: var(--color-grape-deep);
+  --color-primary-text: color-mix(in srgb, var(--color-primary) 60%, var(--color-text)); /* brand-colored TEXT on light surfaces: >= 4.5:1 on bg (grape 7.7, citrus 5.0) without a new setting */
   --color-on-primary: var(--color-white);
   --color-accent: var(--color-bubble-deep);
   --color-on-accent: var(--color-white);
@@ -112,6 +113,7 @@
   --container: 1200px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --tap: 44px;
+  --launcher: 48px; /* round floating launcher button on mobile */
   --control-h: 52px;
   --control-radius: var(--radius-pill);
   --control-border: 2px;

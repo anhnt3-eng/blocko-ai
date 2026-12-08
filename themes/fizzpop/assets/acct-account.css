@@ -6,7 +6,7 @@
 .blko-ad__inline{display:inline}
 .blko-ad__inline button{font:inherit}
 .blko-acct-loyalty__pts{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);margin:0 0 var(--space-3)}
-.blko-acct-loyalty__pts strong{font:800 var(--text-2xl)/1.1 var(--font-display);color:var(--color-primary)}
+.blko-acct-loyalty__pts strong{font:800 var(--text-2xl)/1.1 var(--font-display);color:var(--color-primary-text)}
 .blko-acct-loyalty .blko-lw__bar{display:block;height:8px;border-radius:var(--radius-pill);background:var(--color-surface-alt);overflow:hidden;margin-bottom:var(--space-3)}
 .blko-acct-loyalty .blko-lw__bar[hidden]{display:none}
 .blko-acct-loyalty .blko-lw__bar i{display:block;height:100%;width:0;background:var(--color-primary)}

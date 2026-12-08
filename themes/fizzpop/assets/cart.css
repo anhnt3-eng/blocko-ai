@@ -12,8 +12,8 @@
 .blko-cart-drawer .blko-line img{width:64px;height:80px}
 .blko-cart-drawer .blko-line h3{margin:0;font-size:var(--text-s)}
 .blko-cart-drawer .blko-line__meta,.blko-cart-drawer .blko-line__price{margin:var(--space-1) 0;font-size:var(--text-xs)}
-.blko-cart-drawer .blko-qty button{width:36px;height:36px}
-.blko-cart-drawer .blko-qty input{width:32px;height:36px}
+.blko-cart-drawer .blko-qty button{width:var(--tap);height:var(--tap)}
+.blko-cart-drawer .blko-qty input{width:var(--tap);height:var(--tap)}
 .blko-cart-recs{border-top:1px solid var(--color-line);padding-top:var(--space-3)}
 .blko-cart-recs__head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-2)}
 .blko-cart-recs__head h3{font-size:var(--text-m);margin:0}
@@ -30,7 +30,7 @@
 .blko-cart-acc{border-bottom:1px solid var(--color-line)}
 .blko-cart-acc summary{display:flex;align-items:center;gap:var(--space-2);min-height:44px;cursor:pointer;font-weight:700;list-style:none}
 .blko-cart-acc summary::-webkit-details-marker{display:none}
-.blko-cart-acc summary::after{content:"+";margin-left:auto;color:var(--color-primary);font-size:var(--text-xl)}
+.blko-cart-acc summary::after{content:"+";margin-left:auto;color:var(--color-primary-text);font-size:var(--text-xl)}
 .blko-cart-acc[open] summary::after{content:"\2212 "}
 .blko-cart-acc summary small{margin-left:auto;color:var(--color-text-soft);font:400 var(--text-xs) var(--font-body)}
 .blko-cart-acc__body{display:grid;gap:var(--space-2);padding:0 0 var(--space-3);font-size:var(--text-s)}
@@ -74,7 +74,7 @@
 .blko-cart-recs__nav{display:flex;gap:var(--space-1)}
 .blko-cart-recs__arrow{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--color-line);border-radius:50%;background:var(--color-surface);color:var(--color-text);cursor:pointer}
 .blko-cart-recs__arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.blko-cart-recs__arrow:hover:not(:disabled){border-color:var(--color-primary);color:var(--color-primary)}
+.blko-cart-recs__arrow:hover:not(:disabled){border-color:var(--color-primary);color:var(--color-primary-text)}
 .blko-cart-recs__arrow:disabled{opacity:.35;cursor:default}
 .blko-cart-recs__row{overflow-x:auto;scrollbar-width:none;padding-bottom:0;scroll-behavior:smooth}
 .blko-cart-recs__row::-webkit-scrollbar{display:none}
@@ -90,7 +90,7 @@
 .blko-cart-pay__sum{display:grid;margin:0;padding:0 var(--space-3);color:var(--color-on-primary);line-height:1.1}
 .blko-cart-pay__sum span{font-size:var(--text-xs);opacity:.8}
 .blko-cart-pay__sum strong{font:700 var(--text-xl) var(--font-display)}
-.blko-cart-drawer__foot .blko-cart-pay__btn{flex:1;gap:var(--space-2);height:48px;min-height:48px;margin:0;background:var(--color-surface);color:var(--color-primary);border-color:var(--color-surface)}
+.blko-cart-drawer__foot .blko-cart-pay__btn{flex:1;gap:var(--space-2);height:48px;min-height:48px;margin:0;background:var(--color-surface);color:var(--color-primary-text);border-color:var(--color-surface)}
 .blko-cart-drawer__foot .blko-cart-pay__btn:hover{background:var(--color-surface-alt)}
 .blko-cart-pay__btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .blko-cart-trust{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-soft)}
@@ -107,7 +107,7 @@
 .blko-cart-promise{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);list-style:none;margin:var(--space-1) 0 0;padding:0;font-size:var(--text-xs);line-height:1.3;color:var(--color-text)}
 .blko-cart-promise li{display:flex;gap:6px;align-items:flex-start}
 .blko-cart-promise svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.blko-cart-view{display:block;margin:var(--space-2) 0 0;text-align:center;font-weight:700;font-size:var(--text-s);color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;min-height:32px;line-height:32px}
+.blko-cart-view{display:block;margin:var(--space-2) 0 0;text-align:center;font-weight:700;font-size:var(--text-s);color:var(--color-primary-text);text-decoration:underline;text-underline-offset:3px;min-height:32px;line-height:32px}
 .blko-cart-view:hover{color:var(--color-primary-hover)}
 
 /* line title is a link on Shopify: keep the heading look (user 2026-12-04 cart drawer); no double rule above the recommendations */
@@ -132,7 +132,7 @@
 .blko-gifts [data-blko-gift]{display:contents}
 
 /* reserved heights while the proxy answers (cart upsell row, free-gift row) */
-.blko-cart-rec--sk,.blko-gifts__sk{display:block;border-radius:var(--radius-s);background:linear-gradient(90deg,var(--color-surface-alt) 25%,var(--color-surface) 50%,var(--color-surface-alt) 75%);background-size:200% 100%;animation:blko-rv-skel 1.2s linear infinite}
+.blko-cart-rec--sk,.blko-gifts__sk{display:block;border-radius:var(--radius-s);background:var(--color-surface-alt);animation:blko-rv-skel 1.2s ease-in-out infinite alternate}
 .blko-cart-rec--sk{min-height:calc(56px + var(--space-2)*2 + 2px);border:0}
 .blko-gifts__sk{height:calc(var(--text-s)*1.4 + var(--space-2) + 8px)}
 .blko-cart-gift [data-blko-gift]{display:block}

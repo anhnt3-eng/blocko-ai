@@ -1,5 +1,5 @@
 {% doc %}
-  Order lookup. Signed-in customers see their orders from Liquid. Guest lookup is not available (Blocko has no track route): guests are sent to the account page.
+  Order lookup. Signed-in customers see their orders (View order = order status page). Guests are sent to sign in.
   @param {string} [uid]
   @param {string} [heading]
   @param {string} [text]
@@ -9,14 +9,38 @@
   <div class="blko-container blko-to__grid">
     <div class="blko-to__card">
       <div class="blko-to__head"><span class="blko-to__ico" aria-hidden="true">{% render 'icon', name: 'bag' %}</span><div><h2 id="track-title">{% render 'content-copy', text: heading, esc: true %}</h2><p>{% render 'content-copy', text: text, esc: true %}</p></div></div>
-      {%- if customer and customer.orders.size > 0 -%}
-        <ul class="blko-track-orders">
-          {%- for order in customer.orders limit: 5 -%}
-            <li><a href="{{ order.customer_url }}"><strong>{{ order.name }}</strong></a> <span class="blko-ec-note">{{ order.created_at | time_tag: format: 'date' }} &middot; {{ order.fulfillment_status_label }}</span></li>
-          {%- endfor -%}
-        </ul>
+      {%- if customer -%}
+        {%- if customer.orders.size > 0 -%}
+          <ul class="blko-to__orders">
+            {%- for order in customer.orders limit: 5 -%}
+              {%- liquid
+                assign order_qty = 0
+                for item in order.line_items
+                  assign order_qty = order_qty | plus: item.quantity
+                endfor
+                assign placed_date = order.created_at | date: '%b %-d, %Y'
+                assign wait = true
+                if order.fulfillment_status == 'fulfilled'
+                  assign wait = false
+                endif
+              -%}
+              <li class="blko-to__order">
+                <div><h3>{{ 'blko.acct.order.number' | t: name: order.name }}</h3><p>{{ 'blko.acct.order.placed' | t: date: placed_date }}, {{ 'blko.acct.order.items' | t: count: order_qty }}, {{ order.total_price | money }}</p></div>
+                <span class="blko-od-status{% if wait %} blko-od-status--wait{% endif %}">{% if order.cancelled %}{{ 'blko.acct.order.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %}</span>
+                <a class="blko-btn blko-btn--ghost blko-btn--sm" href="{{ order.order_status_url }}" data-track="cta-track-view">{{ 'blko.content.track.view_order' | t }}<span class="blko-sr"> {{ order.name }}</span></a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <p>{{ 'blko.acct.account.no_orders' | t }}</p>
+        {%- endif -%}
+        <p class="blko-to__alt"><a class="blko-link" href="{{ routes.account_url }}">{{ 'blko.content.track.see_orders' | t }}</a></p>
+      {%- else -%}
+        <div class="blko-stack">
+          <a class="blko-btn blko-btn--block" href="{{ routes.account_login_url }}" data-track="cta-track-signin">{{ 'blko.content.track.sign_in' | t }}</a>
+          <p class="blko-to__alt">{{ 'blko.content.track.email_hint' | t }}</p>
+        </div>
       {%- endif -%}
-      <p class="blko-to__alt">{{ 'blko.content.track.have_account' | t }} <a href="{{ routes.account_url }}">{{ 'blko.content.track.see_orders' | t }}</a></p>
     </div>
     <div class="blko-to__how">
       <h2>{% render 'content-copy', text: steps_heading, esc: true %}</h2>

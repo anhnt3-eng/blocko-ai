@@ -19,13 +19,13 @@ html.blko-a11y-stop-animations .blko-a11y__launch{transition:none}
 .blko-a11y__head>div{flex:1}
 .blko-a11y__panel .blko-a11y__head h2{margin:0;font-size:var(--text-l);color:inherit}
 .blko-a11y__panel .blko-a11y__head p{margin:0;font-size:var(--text-xs);opacity:.85}
-.blko-a11y__head-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-on-primary);color:var(--color-primary)}
+.blko-a11y__head-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-on-primary);color:var(--color-primary-text)}
 .blko-a11y__head svg,.blko-a11y__head button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blko-a11y__panel .blko-a11y__head button{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--color-on-primary) 18%,transparent);color:inherit;cursor:pointer}
 .blko-a11y__panel .blko-a11y__options{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin:0;padding:var(--space-4)}
 .blko-a11y__panel .blko-a11y__opt{position:relative;display:grid;justify-items:start;gap:var(--space-2);min-height:96px;margin:0;padding:var(--space-3);border:1.5px solid var(--color-line);border-radius:var(--radius-m);background:var(--color-surface);font-size:var(--text-s);font-weight:700;line-height:1.2;cursor:pointer;transition:border-color .15s,background-color .15s}
 .blko-a11y__opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.blko-a11y__opt-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-surface-alt);color:var(--color-primary)}
+.blko-a11y__opt-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-surface-alt);color:var(--color-primary-text)}
 .blko-a11y__opt-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .blko-a11y__opt-state{position:absolute;top:var(--space-3);right:var(--space-3);width:30px;height:18px;border-radius:99px;background:var(--color-line);transition:background-color .15s}
 .blko-a11y__opt-state::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--color-surface);transition:transform .15s}
@@ -36,7 +36,7 @@ html.blko-a11y-stop-animations .blko-a11y__launch{transition:none}
 .blko-a11y__opt:has(input:checked) .blko-a11y__opt-state::after{transform:translateX(12px)}
 .blko-a11y__opt:has(input:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}
 .blko-a11y__foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);font-size:var(--text-s)}
-.blko-a11y__panel .blko-a11y__reset{min-height:40px;margin:0;padding:0 var(--space-4);border:1.5px solid var(--color-primary);border-radius:99px;background:none;color:var(--color-primary);font-weight:700;cursor:pointer}
+.blko-a11y__panel .blko-a11y__reset{min-height:40px;margin:0;padding:0 var(--space-4);border:1.5px solid var(--color-primary);border-radius:99px;background:none;color:var(--color-primary-text);font-weight:700;cursor:pointer}
 .blko-a11y__foot a{color:var(--color-text-soft)}
 
 /* more modes (user 2026-12-03: "đang thiếu một số loại accessibility") */
@@ -94,3 +94,20 @@ html.blko-a11y-text-magnifier .blko-a11y-mag:not([hidden]){display:block}
   .blko-a11y .blko-a11y__panel .blko-a11y__head{padding-left:max(var(--space-4),env(safe-area-inset-left));padding-right:max(var(--space-4),env(safe-area-inset-right))}
 }
 @media (prefers-reduced-motion:reduce){.blko-a11y{transition:none}}
+
+/* round 2 (2026-12-08): at 768px and below the three launchers form ONE icon-only column, bottom right, above the sticky add to cart and the cookie bar.
+   Order bottom to top: chat, accessibility, rewards. The footer keeps room so last content scrolls clear. */
+@media (max-width:768px){
+  :root{--blko-launch-col:calc(var(--launcher) * 3 + var(--space-3) * 2)}
+  .blko-launcher,.blko-chat,.blko-a11y{left:auto;right:var(--space-4);align-items:flex-end;gap:var(--space-3)}
+  .blko-chat{bottom:calc(var(--space-4) + var(--blko-cookie-h, 0px) + var(--blko-cta-h, 0px))}
+  .blko-a11y{bottom:calc(var(--space-4) + var(--launcher) + var(--space-3) + var(--blko-cookie-h, 0px) + var(--blko-cta-h, 0px))}
+  .blko-launcher{bottom:calc(var(--space-4) + (var(--launcher) + var(--space-3)) * 2 + var(--blko-cookie-h, 0px) + var(--blko-cta-h, 0px))}
+  .blko-launcher__btn,.blko-chat__btn,.blko-a11y__launch{width:var(--launcher);height:var(--launcher);min-width:var(--launcher);min-height:var(--launcher);padding:0;justify-content:center;gap:0}
+  .blko-launcher__btn svg,.blko-chat__btn svg{width:24px;height:24px}
+  .blko-a11y__launch svg{width:28px;height:28px}
+  .blko-launcher__btn>span,.blko-chat__btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .blko-footer{padding-bottom:calc(var(--blko-launch-col) + var(--space-4) + var(--space-5))}
+}
+/* desktop: keep the footer legal row clear of the rewards launcher */
+@media (min-width:769px){.blko-footer{padding-bottom:calc(var(--launcher) + var(--space-4) * 2 + var(--space-3))}}
