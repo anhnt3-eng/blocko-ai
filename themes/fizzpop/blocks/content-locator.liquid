@@ -15,7 +15,7 @@
         <p class="blko-locator__title" aria-hidden="true">{{ 'blko.content.locator.find' | t }}</p>
         <form class="blko-inline-form" role="search" aria-label="{{ 'blko.content.locator.search_label' | t }}">
           <label class="blko-sr" for="loc-q">{{ 'blko.content.locator.search_hint' | t }}</label>
-          <input class="blko-input" id="loc-q" type="search" placeholder="{{ 'blko.content.locator.search_placeholder' | t }}" autocomplete="postal-code">
+          <input class="blko-input" id="loc-q" type="search" placeholder="{{ 'blko.content.locator.search_placeholder' | t }}">
           <button class="blko-btn" type="submit" data-track="cta-locator-search">{{ 'blko.content.locator.search' | t }}</button>
         </form>
         <div class="blko-locator__bar">
@@ -32,7 +32,7 @@
     <script type="application/json" data-loc-data>
 [
 {%- for loc in locs -%}
-  {"id":{{ loc.system.id | default: forloop.index | json }},"name":{{ loc.name.value | json }},"type":{{ loc.type.value | json }},"address":{{ loc.address.value | json }},"city":{{ loc.city.value | json }},"lat":{{ loc.lat.value | default: 0 | json }},"lng":{{ loc.lng.value | default: 0 | json }},"hours":{{ loc.hours.value | json }},"phone":{{ loc.phone.value | json }},"carries":{{ loc.carries.value | json }}}{% unless forloop.last %},{% endunless %}
+  {"id":{{ loc.system.id | default: forloop.index | json }},"name":{{ loc.name.value | json }},"type":{{ loc.type.value | json }},"address":{{ loc.address.value | json }},"city":{{ loc.city.value | json }},"zip":{{ loc.zip.value | default: loc.postal_code.value | json }},"lat":{{ loc.lat.value | default: 0 | json }},"lng":{{ loc.lng.value | default: 0 | json }},"hours":{{ loc.hours.value | json }},"phone":{{ loc.phone.value | json }},"carries":{{ loc.carries.value | json }}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ]
     </script>

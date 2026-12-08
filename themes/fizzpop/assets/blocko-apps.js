@@ -32,7 +32,7 @@
   if (chat) {
     var cbtn = $('.blko-chat__btn', chat), cpanel = $('.blko-chat__panel', chat);
     var views = { faq: $('[data-chat-view="faq"]', chat), agent: $('[data-chat-view="agent"]', chat), convo: $('[data-chat-view="convo"]', chat) };
-    var show = function (v) { Object.keys(views).forEach(function (k) { views[k].hidden = k !== v; }); var f = $('input', views[v]); if (f && !cpanel.hidden) f.focus(); };
+    var show = function (v) { Object.keys(views).forEach(function (k) { views[k].hidden = k !== v; }); if (v === 'agent') emptyChips(); var f = $('input', views[v]); if (f && !cpanel.hidden) f.focus(); };
     var cset = function (open, refocus) {
       cpanel.hidden = !open; cbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) { loadFaq(); var f = $('input', cpanel.querySelector('[data-chat-view]:not([hidden])')); if (f) f.focus(); } else if (refocus) cbtn.focus();
@@ -119,7 +119,7 @@
       if (!chat.getAttribute('data-endpoint')) { faqs = []; draw(); return; }
       fetch(chat.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('faq'); return r.json(); })
-        .then(function (d) { faqs = norm(d); draw(); })
+        .then(function (d) { faqs = norm(d); draw(); if (!views.agent.hidden) emptyChips(); })
         .catch(function () { faqs = []; draw(); });
     }
 
@@ -142,6 +142,11 @@
       var box = document.createElement('div'); box.className = 'blko-chat__chips';
       list.slice(0, 3).forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.className = 'blko-chat__chip'; b.textContent = f.q; b.addEventListener('click', function () { box.remove(); ask(f.q); }); box.appendChild(b); });
       ath.appendChild(box); ath.scrollTop = ath.scrollHeight;
+    };
+    /* empty state of the agent view: 3 questions from the shop's own FAQ data, never invented */
+    var emptyChips = function () {
+      if (!faqs.length || ath.querySelector('.blko-msg--you,[data-chat-empty-chips]')) return;
+      chips(faqs); var box = ath.lastElementChild; if (box && box.className === 'blko-chat__chips') box.setAttribute('data-chat-empty-chips', '');
     };
     var reply = function (text) {
       var t = fold(text).trim();

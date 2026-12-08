@@ -30,15 +30,18 @@
     var earnRow = function (r) { var li = el('li'); li.appendChild(el('span', 'blko-lw__ico')); var box = el('span'); box.appendChild(el('strong', null, r.title || r.name || '')); box.appendChild(el('small', null, r.label || (r.points ? '+' + num(r.points) + ' ' + (str.loyaltyPoints || '') : ''))); li.appendChild(box); return li; };
     fill('[data-loyalty-earn]', program.earn, earnRow);
     fill('[data-loyalty-earn-guest]', program.earn, function (r) { var li = earnRow(r), ic = li.firstChild; ic.className = 'blko-loyalty__earn-icon'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = '+'; return li; });
-    var rewards = $('[data-loyalty-rewards]');
-    if (rewards) {
+    /* rewards and tiers are read-only text, so guests see them too (the member panel and the guest view each have a list) */
+    ['[data-loyalty-rewards]', '[data-loyalty-rewards-guest]'].forEach(function (sel) {
+      var rewards = $(sel);
+      if (!rewards) return;
       rewards.textContent = '';
       (program.redeem || []).forEach(function (r) {
         var b = el('div', 'blko-loyalty__reward'); b.appendChild(el('strong', null, r.title || r.name || '')); b.appendChild(el('span', null, (str.loyaltyRedeem || '').replace('%COST%', num(r.cost)))); rewards.appendChild(b);
       });
-    }
+    });
     var tiers = (program.tiers || []).slice().sort(function (a, b) { return a.threshold - b.threshold; });
-    fill('[data-loyalty-tiers]', tiers, function (t) { var li = el('li'); if (cust.tier && cust.tier === t.name) { li.className = 'is-current'; li.setAttribute('aria-current', 'step'); } li.appendChild(el('strong', null, t.name)); li.appendChild(el('small', null, num(t.threshold) + ' ' + (str.loyaltyPoints || ''))); return li; });
+    ['[data-loyalty-tiers]', '[data-loyalty-tiers-guest]'].forEach(function (sel) { fill(sel, tiers, function (t) { var li = el('li'); if (cust.tier && cust.tier === t.name) { li.className = 'is-current'; li.setAttribute('aria-current', 'step'); } li.appendChild(el('strong', null, t.name)); li.appendChild(el('small', null, num(t.threshold) + ' ' + (str.loyaltyPoints || ''))); return li; }); });
+    ['[data-loyalty-rewards-guest]', '[data-loyalty-tiers-guest]'].forEach(function (sel) { var n = $(sel); if (n && n.previousElementSibling) { n.hidden = !n.children.length; n.previousElementSibling.hidden = n.hidden; } });
     var pts = $('[data-loyalty-points]'); if (pts) pts.textContent = num(points);
     var tier = $('[data-loyalty-tier]'); if (tier && cust.tier) { tier.textContent = cust.tier; tier.hidden = false; }
     var next = tiers.filter(function (t) { return t.threshold > points; })[0], bar = $('.blko-lw__bar'), nextEl = $('[data-loyalty-next]');
@@ -63,7 +66,7 @@
     }
   }
   var open = function (view) { lastFocus = document.activeElement; panel.hidden = false; trigger.setAttribute('aria-expanded', 'true'); load(); show(view || home(), true); };
-  var close = function (refocus) { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); if (refocus && lastFocus) lastFocus.focus(); };
+  var close = function (refocus) { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); if (refocus) trigger.focus(); };
   trigger.addEventListener('click', function () { panel.hidden ? open() : close(false); });
   closeButton.addEventListener('click', function () { close(true); });
   back.addEventListener('click', function () { show(home(), true); });

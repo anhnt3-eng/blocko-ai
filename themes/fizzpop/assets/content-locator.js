@@ -25,7 +25,7 @@
     var li = document.createElement('li');
     li.className = 'blko-store';
     li.setAttribute('data-id', s.id);
-    li.setAttribute('data-q', [s.name, addr].join(' ').toLowerCase());
+    li.setAttribute('data-q', [s.name, s.address || s.street, s.city, s.state, s.zip, s.type].join(' ').toLowerCase());
     li.innerHTML =
       '<div class="blko-store__head"><h3 class="blko-store__name">' + esc(s.name) + '</h3>' + (s.type ? '<span class="blko-store__type">' + esc(s.type) + '</span>' : '') + '</div>' +
       '<p class="blko-store__meta">' + esc(addr) + ' <span data-dist></span></p>' +
@@ -33,7 +33,7 @@
       (s.phone ? '<p class="blko-store__meta"><a href="tel:' + esc(s.phone) + '">' + esc(s.phone) + '</a></p>' : '') +
       (s.carries ? '<p class="blko-store__meta">' + esc(S.carries) + ' ' + esc(s.carries) + '</p>' : '') +
       '<div class="blko-store__actions">' +
-      '<a class="blko-btn blko-btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener" data-track="cta-locator-directions">' + esc(S.directions) + '<span class="blko-sr"> ' + esc(s.name) + '</span></a>' +
+      '<a class="blko-btn blko-btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=' + (addr ? encodeURIComponent(addr) : s.lat + ',' + s.lng) + '" target="_blank" rel="noopener" data-track="cta-locator-directions">' + esc(S.directions) + '<span class="blko-sr"> ' + esc(s.name) + '</span></a>' +
       '<button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-show data-track="cta-locator-show">' + esc(S.show) + '<span class="blko-sr">: ' + esc(s.name) + '</span></button></div>';
     var marker = L.marker([s.lat, s.lng], { icon: icon(false), title: s.name, keyboard: true })
       .bindPopup('<strong>' + esc(s.name) + '</strong><br>' + esc(addr) + (s.hours ? '<br>' + esc(s.hours) : ''))
@@ -90,5 +90,11 @@
   var local = [];
   try { local = JSON.parse($('[data-loc-data]').textContent); } catch (e) {}
   if (local.length) start(local);
-  else start([]);
+  else {
+    start([]);
+    fetch(root.getAttribute('data-endpoint'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { var a = d && (Array.isArray(d) ? d : d.stores || d.locations || d.items); if (a && a.length) start(a); })
+      .catch(function () {});
+  }
 })();
