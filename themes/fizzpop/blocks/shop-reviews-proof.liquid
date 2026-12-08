@@ -1,5 +1,5 @@
 {% doc %}
-  Home social proof (Blocko block "reviews"): a summary for the chosen product plus the best review cards read from /apps/blocko/reviews by shop-reviews.js. The whole section stays hidden until reviews load.
+  Home social proof (Blocko block "reviews"): the shop-wide rating and count (from /apps/blocko/reviews without product_id, filled by shop-reviews.js; hidden until it answers, never a single product's number) plus review cards from the chosen product. The whole section stays hidden until reviews load.
 {% enddoc %}
 {%- capture pg_reviews -%}{% render 'content-url', to: 'reviews' %}{%- endcapture -%}
 {%- liquid
@@ -15,10 +15,6 @@
   if pf == blank
     assign pf = collections['all'].products.first
   endif
-  assign pf_raw = pf.metafields.reviews.rating.value
-  assign pf_avg = pf_raw.rating | default: pf_raw
-  assign pf_count = pf.metafields.reviews.rating_count.value | default: pf.metafields.reviews.rating_count | plus: 0
-  assign pf_num = pf_avg | plus: 0
   assign pf_max = max_cards | default: 3
   assign pf_data = pf.metafields.judgeme.review_widget_data.value
   assign pf_rows = pf_data.reviews | sort: 'created_at' | reverse
@@ -32,12 +28,12 @@
 {%- if pf != blank -%}
 {%- capture blko_off -%}{%- render 'blko-config', key: 'reviews', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
 <section class="blko-section blko-section--pop blko-proof" aria-labelledby="proof-title" data-blko-app="reviews" data-shop-reviews="proof" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ pf.id }}" data-per-page="12" data-max="{{ pf_max }}" data-flavor="{{ pf.title | escape }}" data-verified="{{ 'blko.shop.reviews.verified' | t }}"{% if pf_ssr %} data-ssr="1"{% else %} hidden{% endif %}>
-  <i hidden data-blko-block="reviews" data-blko-data='{% if pf_num > 0 and pf_count > 0 %}[{"k":"reviews:{{ pf.id }}","v":"{{ pf_num | round: 1 }}/{{ pf_count }}"}]{% endif %}'></i>
+  <i hidden data-blko-block="reviews" data-blko-data=''></i>
   <div class="blko-container blko-proof__grid">
     <div class="blko-proof__sum">
       <p class="blko-eyebrow">{{ eyebrow | escape }}</p>
       <h2 id="proof-title">{% render 'blko-config', key: 'reviews', field: 'heading', fallback: heading, esc: true %}</h2>
-      <p class="blko-proof__score"><strong data-rv-avg>{{ pf_num | round: 1 }}</strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars>{%- assign star_n = pf_num | round -%}{%- for i in (1..5) -%}{%- if i <= star_n -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</span><span>{{ 'blko.shop.reviews.from_count' | t: count: pf_count }}</span></span></p>
+      <p class="blko-proof__score" data-rv-score hidden><strong data-rv-avg></strong><span><span class="blko-stars" aria-hidden="true" data-rv-stars></span><span data-rv-count></span></span></p>
       <a class="blko-btn blko-btn--light" href="{{ button_url }}" data-track="cta-proof-reviews">{% render 'blko-config', key: 'reviews', field: 'button', fallback: button_label, esc: true %}</a>
     </div>
     <ul class="blko-proof__list" data-rv-list>

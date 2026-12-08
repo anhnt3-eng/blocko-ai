@@ -13,13 +13,14 @@
 
   roots.forEach(function (root) {
     /* data-ssr: the block already holds server-rendered reviews (Judge.me metafields). No skeleton; full() calls the proxy once to update the header and keep the list for sort, rating filter, show all. */
-    if (root.hasAttribute('data-ssr')) { if (root.getAttribute('data-shop-reviews') !== 'proof') full(root, null); return; }
-    var url = root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50');
-    /* loading state: skeleton cards in the PDP list until the proxy answers (it can take seconds) */
     var isProof = root.getAttribute('data-shop-reviews') === 'proof';
+    if (root.hasAttribute('data-ssr') && !isProof) { full(root, null); return; }
+    /* proof: the band shows the whole shop's rating and count, so it asks without product_id; cards stay the server-rendered ones when present */
+    var url = root.getAttribute('data-endpoint') + '?' + (isProof ? '' : 'product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&') + 'per_page=' + (root.getAttribute('data-per-page') || '50');
+    /* loading state: skeleton cards in the PDP list until the proxy answers (it can take seconds) */
     var sk = isProof ? root.querySelector('[data-rv-list]') : root.querySelector('[data-blko-state="filled"] [data-rv-list]');
     var unSkel = function () { if (!sk || !sk.hasAttribute('aria-busy')) return; sk.removeAttribute('aria-busy'); Array.prototype.slice.call(sk.querySelectorAll('.blko-rv-skel')).forEach(function (n) { n.remove(); }); if (!sk.children.length) { if (isProof) root.hidden = true; else sk.hidden = true; } };
-    if (sk && !sk.children.length) { if (isProof) root.hidden = false; sk.hidden = false; sk.setAttribute('aria-busy', 'true'); for (var i = 0; i < 3; i++) sk.appendChild(el(isProof ? 'li' : 'div', isProof ? 'blko-proof__card blko-rv-skel' : 'blko-rv-skel')); }
+    if (sk && !sk.children.length && !root.hasAttribute('data-ssr')) { if (isProof) root.hidden = false; sk.hidden = false; sk.setAttribute('aria-busy', 'true'); for (var i = 0; i < 3; i++) sk.appendChild(el(isProof ? 'li' : 'div', isProof ? 'blko-proof__card blko-rv-skel' : 'blko-rv-skel')); }
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
       .then(function (d) {
@@ -28,7 +29,7 @@
         var sm = d.summary || {}; if (d.count == null) d.count = sm.count; if (d.average == null) d.average = sm.average;
         /* data coverage: tell the Blocko beacon which rating this block shows */
         var mk = root.querySelector('i[data-blko-block]'), avgN = Number(d.average), cntN = Number(d.count);
-        if (mk && avgN > 0 && cntN > 0) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + root.getAttribute('data-product-id'), v: (Math.round(avgN * 10) / 10) + '/' + cntN }]));
+        if (mk && avgN > 0 && cntN > 0) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + (isProof ? 'shop' : root.getAttribute('data-product-id')), v: (Math.round(avgN * 10) / 10) + '/' + cntN }]));
         if (root.getAttribute('data-shop-reviews') === 'proof') proof(root, d); else full(root, d);
       }).catch(function () { if (!/shopifycdn\.com$/.test(location.hostname)) unSkel(); /* Canvas preview: proxy unreachable, keep skeletons so the layout reads right */ });
   });
@@ -36,14 +37,17 @@
   function proof(root, d) {
     var str = strOf(root);
     var list = root.querySelector('[data-rv-list]'), rows = (d.reviews || []).slice().sort(function (a, b) { return b.rating - a.rating || (a.date < b.date ? 1 : -1); }), max = parseInt(root.getAttribute('data-max'), 10) || 3;
-    if (!d.count || !rows.length) return;
+    if (!d.count || !(Number(d.average) > 0)) return;
     root.querySelector('[data-rv-avg]').textContent = Number(d.average).toFixed(1);
     root.querySelector('[data-rv-stars]').textContent = stars(d.average);
+    root.querySelector('[data-rv-count]').textContent = tpl(str.reviewCount, { N: d.count });
+    root.querySelector('[data-rv-score]').hidden = false;
+    if (root.hasAttribute('data-ssr') || !rows.length) { root.hidden = false; return; }
     list.textContent = '';
     rows.slice(0, max).forEach(function (r) {
       var li = el('li', 'blko-proof__card'), top = el('div', 'blko-proof__top'), st = el('p', 'blko-stars', stars(r.rating));
       st.setAttribute('role', 'img'); st.setAttribute('aria-label', tpl(str.reviewStars || '%N% / 5', { N: r.rating }));
-      top.appendChild(st); top.appendChild(el('span', 'blko-proof__flavor', root.getAttribute('data-flavor') || ''));
+      top.appendChild(st); top.appendChild(el('span', 'blko-proof__flavor', r.product_title || root.getAttribute('data-flavor') || ''));
       li.appendChild(top);
       if (r.title) li.appendChild(el('h3', null, r.title));
       li.appendChild(el('p', 'blko-proof__body', r.body || ''));
@@ -113,7 +117,7 @@
         b.setAttribute('aria-label', tpl(str.reviewBar || '%N% stars: %C%', { N: n, C: c }));
       });
       var mk = root.querySelector('i[data-blko-block]');
-      if (mk) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + root.getAttribute('data-product-id'), v: (Math.round(avg * 10) / 10) + '/' + cnt }]));
+      if (mk) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + (isProof ? 'shop' : root.getAttribute('data-product-id')), v: (Math.round(avg * 10) / 10) + '/' + cnt }]));
     };
     if (ssr) fetchProxy().then(function (x) { applyHeader(x); all = x.reviews; loaded = true; }).catch(function () {});
     /* SSR: until the proxy answers, the first interaction waits for it, then the list is replaced as in the client-only flow */
