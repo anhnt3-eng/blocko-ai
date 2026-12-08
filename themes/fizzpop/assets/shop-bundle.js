@@ -50,7 +50,7 @@
           if (!p) return;
           var li = document.createElement('li'); li.className = 'blko-bp__flavor'; li.setAttribute('data-handle', p.handle);
           var a = document.createElement('a'); a.className = 'blko-bp__pic'; a.href = p.url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');
-          if (p.featured_image) { var im = document.createElement('img'); im.src = String(p.featured_image).replace(/(\.\w+)(\?|$)/, '_560x$1$2'); im.alt = ''; im.width = 560; im.height = 560; im.loading = 'lazy'; a.appendChild(im); }
+          if (p.featured_image) { var im = document.createElement('img'); im.src = String(p.featured_image).replace(/(\.\w+)(\?|$)/, '_560x$1$2'); im.alt = ''; var pv = p.media && p.media[0] && p.media[0].preview_image, ar = pv && pv.width && pv.height ? pv.width / pv.height : 560 / 736; im.width = 560; im.height = Math.round(560 / ar); im.style.aspectRatio = '560 / ' + im.height; im.loading = 'lazy'; a.appendChild(im); }
           var x = document.createElement('span'); x.className = 'blko-bp__x3'; x.setAttribute('data-bp-qty', ''); x.hidden = true; a.appendChild(x);
           var body = document.createElement('div'); body.className = 'blko-bp__fbody';
           var h = document.createElement('h3'), ha = document.createElement('a'); ha.href = p.url; ha.textContent = p.title; h.appendChild(ha);

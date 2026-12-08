@@ -104,10 +104,15 @@
     }
     /* SSR: the full list is fetched from the proxy on the first interaction, then the list is replaced as in the client-only flow */
     var proxyP = null;
+    /* data coverage: the proxy value is reported as soon as it answers, even when the list is empty (the beacon waits for this attribute, 8 s) */
+    var report = function (x) {
+      var sm = x.summary || {}, a = Number(x.average != null ? x.average : sm.average), c = Number(x.count != null ? x.count : sm.count), mk = root.querySelector('i[data-blko-block]');
+      if (mk && a > 0 && c > 0) mk.setAttribute('data-blko-data', JSON.stringify([{ k: 'reviews:' + root.getAttribute('data-product-id'), v: (Math.round(a * 10) / 10) + '/' + c }]));
+    };
     var fetchProxy = function () {
       if (!proxyP) proxyP = bfetch(root.getAttribute('data-endpoint') + '?product_id=' + encodeURIComponent(root.getAttribute('data-product-id')) + '&per_page=' + (root.getAttribute('data-per-page') || '50'), { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('reviews'); return r.json(); })
-        .then(function (x) { if (!x || x.connected === false || !((x.reviews || []).length)) throw new Error('reviews'); return x; });
+        .then(function (x) { if (x && x.connected !== false) report(x); if (!x || x.connected === false || !((x.reviews || []).length)) throw new Error('reviews'); return x; });
       return proxyP;
     };
     /* the server-rendered header (Judge.me metafield) is only the first paint: the proxy aggregate (own + Judge.me) replaces it */
