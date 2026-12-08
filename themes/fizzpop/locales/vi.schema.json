@@ -515,6 +515,9 @@
       "blko_chat": {
         "name": "Chat"
       },
+      "blko_newsletter_popup": {
+        "name": "newsletter popup"
+      },
       "blko_cookie_bar": {
         "name": "Thanh cookie"
       },

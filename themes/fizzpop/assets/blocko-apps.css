@@ -256,3 +256,12 @@ html.blko-modal-open{overflow:hidden}
 .blko-rel__card .blko-btn{width:100%}
 [data-rel-skel][hidden],[data-rel-offer][hidden]{display:none}
 [data-shop-related][hidden]{display:none}
+
+/* html-fix 2026-12-08: one offer list. Buy X get Y row: thumbs in one row, "Free" badge as a pill under the free item (same look as the HTML .blko-tier--free) */
+.blko-tier--bogo span{row-gap:var(--space-2)}
+.blko-tier--bogo span>.blko-tier__th{gap:var(--space-2);padding-bottom:var(--space-1);font-style:normal}
+.blko-th{line-height:0;overflow:visible}
+.blko-th img{border-radius:var(--radius-s);background:var(--color-surface-alt)}
+.blko-th b{position:absolute;inset:auto auto calc(var(--space-1) * -1) 50%;transform:translateX(-50%);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--color-success);color:var(--color-on-brand);font:700 var(--text-xs)/1.4 var(--font-body);white-space:nowrap}
+/* launchers: rewards left, chat + accessibility stacked right, always above the cookie bar and the sticky add to cart (every width) */
+.blko-launcher,.blko-chat{bottom:calc(var(--space-4) + var(--blko-cookie-h, 0px) + var(--blko-cta-h, 0px))}

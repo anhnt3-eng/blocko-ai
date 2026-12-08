@@ -674,12 +674,12 @@ html.blko-a11y-stop-animations .blko-marquee__track{animation:none}
 .blko-save__card--sub,.blko-save__card--pts{border-top:0}
 
 /* home proof v2: summary column + 3 quote cards */
-.blko-proof__grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,3fr);gap:var(--space-6);align-items:stretch}
+.blko-proof__grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,3fr);gap:var(--space-6);align-items:stretch}
 .blko-proof__sum{display:flex;flex-direction:column;justify-content:center;gap:var(--space-3);color:var(--color-on-dark)}
 .blko-proof__sum h2{margin:0;font-size:var(--text-2xl);color:inherit}
 .blko-proof__sum .blko-eyebrow{align-self:flex-start}
 .blko-proof__sum .blko-btn{align-self:flex-start;margin-top:var(--space-2)}
-.blko-proof__score{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin:0;min-width:0}
+.blko-proof__score{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin:0;min-width:0}
 .blko-proof__score[hidden]{display:none}
 .blko-proof__sum{min-width:0}
 .blko-proof__score strong{font:700 var(--text-5xl)/1 var(--font-display);margin:0}
@@ -692,7 +692,7 @@ html.blko-a11y-stop-animations .blko-marquee__track{animation:none}
 .blko-proof__by small{display:block;color:var(--color-success);font-size:var(--text-xs)}
 .blko-proof__av{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--color-surface-alt);color:var(--color-primary);font:700 var(--text-m) var(--font-display)}
 .blko-proof__flavor{margin-left:auto;padding:2px var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-alt);font-size:var(--text-xs);white-space:nowrap}
-@media (max-width:1100px){.blko-proof__grid{grid-template-columns:1fr}.blko-proof__sum{align-items:center;text-align:center}.blko-proof__sum .blko-eyebrow,.blko-proof__sum .blko-btn{align-self:center}}
+@media (max-width:1200px){.blko-proof__grid{grid-template-columns:minmax(0,1fr)}.blko-proof__sum{align-items:center;text-align:center}.blko-proof__sum .blko-eyebrow,.blko-proof__sum .blko-btn{align-self:center}}
 
 /* newsletter v3: gradient card above footer (user 2026-12-03 "thiết kế cho đẹp") */
 .blko-footer__nl{background:var(--color-surface);padding-block:var(--space-7) 0}
@@ -895,3 +895,23 @@ button:not(:disabled),[role="button"],summary,select,label[for],input[type="chec
 html{scrollbar-color:color-mix(in srgb,var(--color-primary) 45%,transparent) var(--color-bg)}
 *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--color-primary) 40%,transparent) transparent}
 *::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--color-primary) 40%,transparent) padding-box}*::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--color-primary) 65%,transparent)}
+
+/* html-fix 2026-12-08: proof cards may shrink */
+.blko-proof__card{min-width:0}
+
+/* html-fix 2026-12-08: home hero never overlaps its image. Stacked (image, then text) up to 900px, two columns above. */
+.blko-banner__in{width:100%}
+.blko-banner--hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;align-items:stretch;background:var(--color-surface-alt);color:var(--color-text)}
+.blko-banner--hero .blko-banner__media,.blko-banner--hero .blko-banner__media img{position:relative;inset:auto;display:block;width:100%}
+.blko-banner--hero .blko-banner__media img{height:auto;aspect-ratio:5/4;object-fit:cover}
+.blko-banner--hero .blko-banner__in{margin:0;padding:var(--space-5) var(--gutter) var(--space-6);background:var(--color-surface-alt);align-content:center}
+.blko-banner--hero .blko-banner__in>*{max-width:min(100%,60ch)}
+.blko-banner--hero h1{font-size:clamp(2.25rem,1.1rem + 3.2vw,4.25rem);line-height:var(--leading-tight);overflow-wrap:break-word}
+.blko-banner--hero .blko-banner__lead{font-size:var(--text-m)}
+.blko-banner--hero .blko-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4)}
+@media (min-width:901px){
+  .blko-banner--hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:clamp(520px,36vw,640px)}
+  .blko-banner--hero .blko-banner__media{grid-column:2;grid-row:1}
+  .blko-banner--hero .blko-banner__media img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center}
+  .blko-banner--hero .blko-banner__in{grid-column:1;grid-row:1;padding:var(--space-7) var(--space-6) var(--space-7) max(var(--gutter),calc((100vw - var(--container)) / 2 + var(--gutter)))}
+}

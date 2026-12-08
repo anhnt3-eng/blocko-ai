@@ -19,6 +19,7 @@
   {{ 'search.css' | asset_url | stylesheet_tag }}
   {{ 'a11y.css' | asset_url | stylesheet_tag }}
   {{ 'wishlist.css' | asset_url | stylesheet_tag }}
+  {%- if settings.popup_enabled != false and request.page_type != 'cart' -%}{{ 'popup.css' | asset_url | stylesheet_tag }}{%- endif -%}
   {%- if request.page_type == 'policy' -%}{{ 'policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
   {%- comment -%} Templates list their page css with: {% assign page_css = 'pdp.css,extra-brand.css' %} at the top level. {%- endcomment -%}
   {%- if page_css != blank -%}
@@ -140,6 +141,7 @@
   {%- if settings.show_loyalty != false -%}{%- block 'blko-loyalty-launcher' -%}{%- endblock -%}{%- endif -%}
   {%- if settings.show_chat != false -%}{%- block 'blko-chat' -%}{%- endblock -%}{%- endif -%}
   {%- if settings.show_cookie != false -%}{%- block 'blko-cookie-bar' -%}{%- endblock -%}{%- endif -%}
+  {%- if settings.popup_enabled != false and request.page_type != 'cart' -%}{%- block 'blko-newsletter-popup' -%}{%- endblock -%}{%- endif -%}
   <script type="application/json" id="blko-config">{
     "root": {{ routes.root_url | json }},
     "cartUrl": {{ routes.cart_url | json }},
@@ -191,6 +193,7 @@
   <script src="{{ 'search.js' | asset_url }}" defer></script>
   <script src="{{ 'a11y.js' | asset_url }}" defer></script>
   <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
+  {%- if settings.popup_enabled != false and request.page_type != 'cart' -%}<script src="{{ 'popup.js' | asset_url }}" defer></script>{%- endif -%}
   {%- if request.page_type == 'policy' -%}<script src="{{ 'policy.js' | asset_url }}" defer></script><script src="{{ 'info.js' | asset_url }}" defer></script>{%- endif -%}
   {%- comment -%} Templates list their page js with: {% assign page_js = 'faq.js' %} {%- endcomment -%}
   {%- if page_js != blank -%}

@@ -58,7 +58,9 @@
   --color-bg: var(--color-cream);
   --color-surface: var(--color-white);
   --color-on-brand: var(--color-white);
-  --gradient-pop: linear-gradient(135deg, var(--color-grape) 0%, var(--color-bubble-deep) 100%);
+  --color-pop-from: var(--color-grape);
+  --color-pop-to: var(--color-bubble-deep);
+  --gradient-pop: linear-gradient(135deg, var(--color-pop-from) 0%, var(--color-pop-to) 100%);
   --gradient-scrim: linear-gradient(90deg, var(--color-overlay) 0%, var(--color-overlay) 45%, transparent 100%); /* legibility scrim only */
 
   /* shadows + overlays */

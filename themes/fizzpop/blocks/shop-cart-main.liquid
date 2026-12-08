@@ -84,10 +84,14 @@
         <h3>{{ 'blko.shop.cart.summary' | t }}</h3>
 {%- capture blko_off -%}{%- render 'blko-config', key: 'free-gift', field: 'enabled' -%}{%- endcapture -%}{%- unless blko_off == 'off' -%}
         <i hidden data-blko-block="free-gift"></i>
-        <div id="app-free-gift-page" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
+        <div class="blko-gifts" id="app-free-gift-page" data-blko-app="free-gift" data-blko-state-root="gift" data-threshold="{{ thr }}">
           {%- if thr > 0 -%}
-            <p class="blko-cart-note" aria-live="polite">{% if remaining > 0 %}{{ 'blko.cart.add_more' | t: amount: remaining_money }}{% else %}{{ 'blko.cart.unlocked' | t }}{% endif %}</p>
-            <div class="blko-ship-bar" aria-hidden="true"><span style="width:{{ ship_pct }}%"></span></div>
+            {%- if remaining > 0 -%}
+              {%- capture ship_msg -%}{{ 'blko.cart.add_more' | t: amount: '[[A]]' | replace: '[[A]]', '<strong>[[M]]</strong>' | replace: '[[M]]', remaining_money }}{%- endcapture -%}
+            {%- else -%}
+              {%- assign ship_msg = 'blko.cart.unlocked' | t -%}
+            {%- endif -%}
+            <div class="blko-gifts__row"><p class="blko-cart-note" aria-live="polite">{{ ship_msg }}</p><div class="blko-ship-bar" aria-hidden="true"><span style="width:{{ ship_pct }}%"></span></div></div>
           {%- endif -%}
         </div>
 {%- endunless -%}

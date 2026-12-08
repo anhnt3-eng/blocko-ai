@@ -235,10 +235,22 @@
         "id": "radius_button",
         "label": "Button shape",
         "options": [
-          { "value": "999", "label": "Pill" },
-          { "value": "16", "label": "Rounded" },
-          { "value": "6", "label": "Soft square" },
-          { "value": "0", "label": "Square" }
+          {
+            "value": "999",
+            "label": "Pill"
+          },
+          {
+            "value": "16",
+            "label": "Rounded"
+          },
+          {
+            "value": "6",
+            "label": "Soft square"
+          },
+          {
+            "value": "0",
+            "label": "Square"
+          }
         ],
         "default": "999"
       },
@@ -406,6 +418,99 @@
         "id": "newsletter_success",
         "label": "Success message",
         "default": "You're on the list. Watch your inbox for the next drop."
+      }
+    ]
+  },
+  {
+    "name": "Newsletter popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "popup_enabled",
+        "label": "Show the newsletter popup",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "popup_delay_seconds",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "s",
+        "label": "Open after",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "popup_scroll_percent",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "Or open after scrolling",
+        "info": "Whichever happens first. Never opens on cart or checkout, and waits for the cookie bar.",
+        "default": 50
+      },
+      {
+        "type": "text",
+        "id": "popup_heading",
+        "label": "Heading",
+        "info": "Blank = \"Get 15% off your first order\" using the percent below."
+      },
+      {
+        "type": "textarea",
+        "id": "popup_text",
+        "label": "Text",
+        "info": "Blank = the default sentence."
+      },
+      {
+        "type": "range",
+        "id": "popup_discount_percent",
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "label": "Discount percent",
+        "default": 15
+      },
+      {
+        "type": "text",
+        "id": "popup_discount_code",
+        "label": "Discount code",
+        "info": "Create this code in Shopify admin (Discounts). Shown after sign up, with a link that applies it.",
+        "default": "WELCOME15"
+      },
+      {
+        "type": "image_picker",
+        "id": "popup_image",
+        "label": "Image",
+        "info": "Hidden on phones. Blank = the theme image."
+      },
+      {
+        "type": "range",
+        "id": "popup_show_again_days",
+        "min": 1,
+        "max": 90,
+        "step": 1,
+        "unit": " d",
+        "label": "Show again after",
+        "default": 14
+      },
+      {
+        "type": "select",
+        "id": "popup_pages",
+        "label": "Show on",
+        "options": [
+          {
+            "value": "all",
+            "label": "All pages"
+          },
+          {
+            "value": "home",
+            "label": "Home page only"
+          }
+        ],
+        "default": "all"
       }
     ]
   },

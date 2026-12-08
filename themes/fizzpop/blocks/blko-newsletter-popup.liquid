@@ -1,0 +1,103 @@
+{% doc %}
+  Newsletter popup with a welcome discount. Controlled by theme settings (Theme settings > Newsletter popup). Rendered from layout/theme.liquid, never on the cart page, never when the Blocko config metafield turns block "newsletter-popup" off.
+  Form: {% form 'customer' %} with contact[tags] = "newsletter,popup". Success / errors come from form.posted_successfully? and form.errors (page reloads, the popup reopens in the right state). assets/popup.js handles timing, once per session, localStorage days gating, cookie bar wait, focus trap and Copy.
+{% enddoc %}
+{%- liquid
+  assign pop_pages = settings.popup_pages | default: 'all'
+  assign pop_show = true
+  if settings.popup_enabled == false
+    assign pop_show = false
+  endif
+  if request.page_type == 'cart' or request.page_type == 'password'
+    assign pop_show = false
+  endif
+  if pop_pages == 'home' and template.name != 'index'
+    assign pop_show = false
+  endif
+  assign pop_percent = settings.popup_discount_percent | default: 15
+  assign pop_code = settings.popup_discount_code | default: 'WELCOME15' | strip
+  assign pop_delay = settings.popup_delay_seconds | default: 6
+  assign pop_scroll = settings.popup_scroll_percent | default: 50
+  assign pop_days = settings.popup_show_again_days | default: 14
+  assign pop_heading = settings.popup_heading
+  if pop_heading == blank
+    assign pop_heading = 'blko.popup.heading' | t: percent: pop_percent
+  endif
+  assign pop_text = settings.popup_text
+  if pop_text == blank
+    assign pop_text = 'blko.popup.text' | t
+  endif
+  assign pop_img = settings.popup_image
+  assign pop_alt_d = 'blko.popup.image_alt' | t
+  assign pop_alt = pop_img.alt | default: pop_alt_d
+-%}
+{%- capture blko_off -%}{%- render 'blko-config', key: 'newsletter-popup', field: 'enabled' -%}{%- endcapture -%}
+{%- if pop_show and blko_off != 'off' -%}
+<i hidden data-blko-block="newsletter-popup"></i>
+<div class="blko-popup" id="blko-newsletter-popup" data-blko-popup hidden
+  data-popup-delay="{{ pop_delay }}" data-popup-scroll="{{ pop_scroll }}" data-popup-days="{{ pop_days }}" data-popup-pages="{{ pop_pages }}" data-popup-percent="{{ pop_percent }}" data-popup-code="{{ pop_code | escape }}"
+  data-popup-copied="{{ 'blko.popup.copied' | t | escape }}" data-popup-copy-manual="{{ 'blko.popup.copy_manual' | t | escape }}">
+  <div class="blko-popup__scrim" data-popup-close></div>
+  <div class="blko-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-text" tabindex="-1">
+    <figure class="blko-popup__pic">
+      {%- if pop_img != blank -%}
+        {{ pop_img | image_url: width: 880 | image_tag: widths: '440, 660, 880', sizes: '(min-width: 601px) 380px, 0px', alt: pop_alt, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{% render 'blko-img-url', name: 'hero-cans-armful.webp' %}" alt="{{ 'blko.popup.image_alt' | t | escape }}" width="880" height="1105" loading="lazy" data-popup-fallback-img>
+      {%- endif -%}
+    </figure>
+    <div class="blko-popup__body">
+      <button class="blko-popup__x" type="button" data-popup-close aria-label="{{ 'blko.popup.close' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      {%- form 'customer', id: 'newsletter-popup', novalidate: 'novalidate' -%}
+        {%- liquid
+          assign pop_state = ''
+          if form.posted_successfully?
+            assign pop_state = 'success'
+          elsif form.errors
+            assign pop_state = 'error'
+            assign pop_err_all = form.errors | default_errors | downcase
+            if pop_err_all contains 'already' or pop_err_all contains 'taken'
+              assign pop_state = 'already'
+            endif
+          endif
+        -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,popup">
+        <input type="hidden" name="contact[accepts_marketing]" value="true">
+        <div data-popup-view="form"{% if pop_state == 'success' or pop_state == 'already' %} hidden{% endif %}>
+          <p class="blko-eyebrow">{{ 'blko.popup.eyebrow' | t }}</p>
+          <h2 id="popup-title">{{ pop_heading | escape }}</h2>
+          <p id="popup-text">{{ pop_text | escape }}</p>
+          <div class="blko-field{% if pop_state == 'error' %} has-error{% endif %}">
+            <label for="popup-email">{{ 'blko.popup.email' | t }}</label>
+            <input class="blko-input" id="popup-email" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ 'blko.popup.email_placeholder' | t }}" required aria-describedby="popup-err"{% if pop_state == 'error' %} aria-invalid="true"{% endif %}>
+            <span class="blko-field__err" id="popup-err" role="alert"{% unless pop_state == 'error' %} hidden{% endunless %} data-popup-msg="{{ 'blko.popup.email_error' | t | escape }}">{% if pop_state == 'error' %}{{ 'blko.popup.email_error' | t }}{% endif %}</span>
+          </div>
+          <button class="blko-btn blko-btn--block" type="submit" data-track="cta-popup-join">{{ 'blko.popup.button' | t: percent: pop_percent }}</button>
+          {%- if shop.privacy_policy.url != blank -%}
+            <p class="blko-popup__fine">{{ 'blko.popup.fine_html' | t: url: shop.privacy_policy.url }}</p>
+          {%- else -%}
+            <p class="blko-popup__fine">{{ 'blko.popup.fine' | t }}</p>
+          {%- endif -%}
+          <button class="blko-popup__no" type="button" data-popup-close data-track="cta-popup-decline">{{ 'blko.popup.no_thanks' | t }}</button>
+        </div>
+        <div data-popup-view="done"{% unless pop_state == 'success' or pop_state == 'already' %} hidden{% endunless %}>
+          <p class="blko-eyebrow">{% if pop_state == 'already' %}{{ 'blko.popup.done_eyebrow_already' | t }}{% else %}{{ 'blko.popup.done_eyebrow' | t }}{% endif %}</p>
+          <h2 id="popup-done-title" tabindex="-1">{{ 'blko.popup.done_title' | t: percent: pop_percent }}</h2>
+          <p>{% if pop_state == 'already' %}{{ 'blko.popup.done_text_already' | t }}{% else %}{{ 'blko.popup.done_text' | t }}{% endif %}</p>
+          <div class="blko-popup__code"><code data-popup-code-out>{{ pop_code | escape }}</code><button class="blko-btn blko-btn--ghost blko-btn--sm" type="button" data-popup-copy data-track="cta-popup-copy">{{ 'blko.popup.copy' | t }}</button></div>
+          <p class="blko-popup__fine" role="status" data-popup-copied-msg aria-live="polite"></p>
+          <a class="blko-btn blko-btn--block" href="/discount/{{ pop_code | url_encode }}" data-track="cta-popup-apply">{{ 'blko.popup.apply' | t }}</a>
+          <button class="blko-popup__no" type="button" data-popup-close>{{ 'blko.popup.close' | t }}</button>
+        </div>
+        {%- if pop_state != blank -%}<span data-popup-state="{{ pop_state }}" hidden></span>{%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.blko.blko_newsletter_popup.name",
+  "settings": []
+}
+{% endschema %}

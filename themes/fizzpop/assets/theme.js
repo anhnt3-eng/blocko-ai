@@ -159,13 +159,14 @@
     if (!host) { host = document.createElement('div'); host.setAttribute('data-blko-gift', ''); box.appendChild(host); }
     host.textContent = '';
     rows.forEach(function (r) {
-      var gname = r.o.gifts[0].title || str.giftFallback || 'gift', pr = r.pr, p = document.createElement('p');
+      var gname = r.o.gifts[0].title || str.giftFallback || 'gift', pr = r.pr, p = document.createElement('p'), row = document.createElement('div');
+      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }, b = function (t) { return '<strong>' + esc(t) + '</strong>'; };
       p.className = 'blko-cart-note'; p.setAttribute('aria-live', 'polite');
-      p.textContent = pr.met ? fill(str.giftUnlocked, { GIFT: gname }) : pr.qty ? fill(str.giftMoreQty, { N: pr.need - pr.have, GIFT: gname }) : fill(str.giftMore, { AMOUNT: money(pr.need - pr.have), GIFT: gname });
+      p.innerHTML = pr.met ? fill(esc(str.giftUnlocked), { GIFT: b(gname) }) : pr.qty ? fill(esc(str.giftMoreQty), { N: b(pr.need - pr.have), GIFT: b(gname) }) : fill(esc(str.giftMore), { AMOUNT: b(money(pr.need - pr.have)), GIFT: b(gname) });
       var bar = document.createElement('div'), span = document.createElement('span');
       bar.className = 'blko-ship-bar'; bar.setAttribute('aria-hidden', 'true');
       span.style.width = Math.min(100, Math.round(pr.have / pr.need * 100)) + '%'; bar.appendChild(span);
-      host.appendChild(p); host.appendChild(bar);
+      row.className = 'blko-gifts__row'; row.appendChild(p); row.appendChild(bar); host.appendChild(row);
     });
     box.hidden = !box.children.length || !box.textContent.trim();
   }

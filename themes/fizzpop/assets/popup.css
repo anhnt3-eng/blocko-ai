@@ -1,0 +1,40 @@
+/* Newsletter popup with welcome discount. Tokens only. Settings arrive as data-popup-* (theme settings in Liquid). */
+.blko-popup{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:var(--space-4)}
+.blko-popup[hidden]{display:none}
+.blko-popup__scrim{position:absolute;inset:0;background:var(--overlay)}
+.blko-popup__dialog{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(780px,100%);max-height:calc(100dvh - var(--space-6));overflow:auto;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-xl);box-shadow:var(--shadow-2)}
+.blko-popup__dialog:focus{outline:none}
+.blko-popup__pic{margin:0;background:var(--color-surface-alt);min-height:100%}
+.blko-popup__pic img{display:block;width:100%;height:100%;object-fit:cover}
+.blko-popup__body{position:relative;display:grid;align-content:center;gap:var(--space-3);padding:var(--space-7) var(--space-6) var(--space-6)}
+.blko-popup__body>div{display:grid;gap:var(--space-3)}
+.blko-popup__body>div[hidden]{display:none}
+.blko-popup__body h2{margin:0;font-size:var(--text-2xl);line-height:var(--leading-tight)}
+.blko-popup__body p{margin:0}
+.blko-popup__body .blko-eyebrow{justify-self:start}
+.blko-popup__x{position:absolute;top:var(--space-3);right:var(--space-3);display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;border-radius:50%;background:var(--color-surface-alt);color:var(--color-text);cursor:pointer}
+.blko-popup__x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.blko-popup__x:hover{background:var(--color-line)}
+.blko-popup form{display:grid;gap:var(--space-3)}
+.blko-popup .blko-field{display:grid;gap:var(--space-1)}
+.blko-popup .blko-field label{font-weight:700;font-size:var(--text-s)}
+.blko-popup .blko-field__err{color:var(--color-error)}
+.blko-popup .blko-field.has-error .blko-input{border-color:var(--color-error)}
+.blko-popup__fine{font-size:var(--text-xs);color:var(--color-text-soft)}
+.blko-popup__fine a{color:var(--color-text);text-decoration:underline;text-underline-offset:3px}
+.blko-popup__no{justify-self:start;min-height:var(--tap);padding:0;border:0;background:none;color:var(--color-text-soft);font:inherit;font-size:var(--text-s);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.blko-popup__no:hover{color:var(--color-text)}
+.blko-popup__code{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border:2px dashed var(--color-primary);border-radius:var(--radius-m);background:var(--color-surface-alt)}
+.blko-popup__code code{font:700 var(--text-xl) var(--font-display);letter-spacing:.06em;color:var(--color-text)}
+.blko-popup :focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+@media (max-width:600px){
+  .blko-popup{align-items:end;padding:0}
+  .blko-popup__dialog{grid-template-columns:minmax(0,1fr);width:100%;max-height:92dvh;border-radius:var(--radius-l) var(--radius-l) 0 0}
+  .blko-popup__pic{display:none}
+  .blko-popup__body{padding:var(--space-6) var(--space-4) var(--space-5)}
+  .blko-popup__body h2{font-size:var(--text-xl);padding-right:var(--space-6)}
+  .blko-popup .blko-input,.blko-popup .blko-btn{min-height:var(--tap)}
+}
+@media (prefers-reduced-motion:no-preference){.blko-popup:not([hidden]) .blko-popup__dialog{animation:blko-popup-in .25s var(--ease)}}
+@keyframes blko-popup-in{from{opacity:0;transform:translateY(var(--space-4))}to{opacity:1;transform:none}}
+.blko-popup [tabindex="-1"]:focus{outline:none}
