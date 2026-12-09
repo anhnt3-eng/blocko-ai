@@ -11,20 +11,33 @@
   var views = Array.prototype.slice.call(root.querySelectorAll('[data-loyalty-view]'));
   var back = root.querySelector('[data-loyalty-back]'), closeButton = root.querySelector('[data-loyalty-close]');
   var signedIn = root.getAttribute('data-signed-in') === 'true', endpoint = root.getAttribute('data-endpoint'), refEndpoint = root.getAttribute('data-referral-endpoint');
-  var openers = {}, lastFocus, opener = null, current = 'guest', loaded = false, data = null;
+  var lastFocus, current = 'guest', loaded = false, data = null, tab = 'home', pname = 'home', opener = null, openers = {}, toastTimer = 0;
+  var TABS = ['home', 'rewards', 'orders', 'profile'];
   var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var num = function (n) { return Number(n || 0).toLocaleString(document.documentElement.lang || 'en-US'); };
-  var fill = function (sel, rows, build) { var ul = $(sel); if (!ul) return; ul.textContent = ''; (rows || []).forEach(function (r) { ul.appendChild(build(r)); }); };
+  var fill = function (sel, rows, build) { $$(sel).forEach(function (ul) { ul.textContent = ''; (rows || []).forEach(function (r) { ul.appendChild(build(r)); }); }); };
+  var setText = function (sel, text) { $$(sel).forEach(function (n) { n.textContent = text; }); };
   var focusable = function () { return Array.prototype.slice.call(panel.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')).filter(function (item) { return item.offsetParent !== null; }); };
-  var PARENT = { orders: 'profile', addresses: 'profile', settings: 'profile' };
-  var show = function (view, focus, restoring) {
+  var toast = function (text) { var t = $('[data-loyalty-toast]'); if (!t) return; t.textContent = text; t.hidden = false; window.clearTimeout(toastTimer); toastTimer = window.setTimeout(function () { t.hidden = true; }, 1800); };
+  /* member panels: four footer tabs plus detail pages (vip, referral) that keep the footer */
+  var panelEls = $$('[data-lw-panel]'), tabEls = $$('[data-lw-tab]');
+  var showPanel = function (name, focus, restoring) {
+    pname = name; if (TABS.indexOf(name) > -1) tab = name;
+    panelEls.forEach(function (p) { p.hidden = p.getAttribute('data-lw-panel') !== name; });
+    tabEls.forEach(function (t) { var on = t.getAttribute('data-lw-tab') === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    back.hidden = current !== 'member' || TABS.indexOf(name) > -1;
+    if (!focus) return;
+    var live = panelEls.filter(function (p) { return !p.hidden; })[0], h = live && live.querySelector('[data-loyalty-heading]');
+    var target = restoring && opener && live && live.contains(opener) ? opener : h || live;
+    if (target) { if (!target.hasAttribute('tabindex') && !/^(BUTTON|A)$/.test(target.tagName)) target.tabIndex = -1; target.focus(); }
+  };
+  var show = function (view, focus) {
     current = view;
     views.forEach(function (item) { item.hidden = item.getAttribute('data-loyalty-view') !== view; });
-    back.hidden = view === 'guest' || view === 'member';
-    if (!focus) return;
-    var live = views.filter(function (v) { return !v.hidden; })[0], target = restoring && opener && live.contains(opener) ? opener : live.querySelector('[data-loyalty-heading]') || (opener && live.contains(opener) ? opener : focusable()[0]);
-    if (target) target.focus();
+    if (view === 'member') showPanel(pname, false); else back.hidden = true;
+    if (focus) { var f = focusable()[0]; if (f) f.focus(); }
   };
   var home = function () { return signedIn ? 'member' : 'guest'; };
 
@@ -62,6 +75,8 @@
   var asLi = function (n) { var li = el('li'); li.className = n.className; while (n.firstChild) li.appendChild(n.firstChild); return li; };
   var tpl = function (s, left, tier) { return String(s || '').replace('%LEFT%', num(left)).replace('%TIER%', tier || ''); };
 
+  var fmtDate = function (v) { var d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString(document.documentElement.lang || 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }); };
+
   function paint(d) {
     var program = d.program || {}, cust = d.customer || {}, points = Number(cust.points || 0);
     var tiers = (program.tiers || []).slice().sort(function (a, b) { return a.threshold - b.threshold; });
@@ -70,21 +85,19 @@
     var earnRow = function (member) {
       return function (r) {
         var kind = kindOf(r), done = member && (r.done === true || r.completed === true || r.claimed === true || r.earned === true || (signedIn && kind === 'signup'));
-        var sub = r.label || (r.points ? '+' + num(r.points) + ' ' + (str.loyaltyPoints || '') : '');
-        var n = row(done ? 'done' : kind, sentence(r.title || r.name), sub, done ? (str.loyaltyEarned || '') : '', done ? 'is-done' : '');
-        return asLi(n);
+        var value = r.label || (r.points ? '+' + num(r.points) + ' ' + (str.loyaltyPoints || '') : '');
+        return asLi(row(done ? 'done' : kind, sentence(r.title || r.name), r.description ? sentence(r.description) : '', done ? (str.loyaltyEarned || '') : value, done ? 'is-done' : ''));
       };
     };
     fill('[data-loyalty-earn]', program.earn, earnRow(true));
     fill('[data-loyalty-earn-guest]', program.earn, earnRow(false));
-    /* rewards: member sees affordability, guests see the cost only */
     ['[data-loyalty-rewards]', '[data-loyalty-rewards-guest]'].forEach(function (sel) {
       var box = $(sel), member = sel.indexOf('guest') < 0;
       if (!box) return;
       box.textContent = '';
       (program.redeem || []).forEach(function (r) {
         var cost = Number(r.cost || 0), ok = member && points >= cost, left = cost - points;
-        var n = row('reward', sentence(r.title || r.name), (str.loyaltyRedeem || '').replace('%COST%', num(cost)), member ? (ok ? (str.loyaltyReady || '') : tpl(str.loyaltyToGo, left)) : '', member ? (ok ? 'is-ready' : 'is-locked') : '');
+        var n = row('reward', sentence(r.title || r.name), member && !ok ? String(str.loyaltyNeed || '').replace('%LEFT%', num(left)) : '', (str.loyaltyRedeem || '').replace('%COST%', num(cost)), member ? (ok ? 'is-ready' : 'is-locked') : '');
         if (member && !ok && cost > 0) { var bar = el('span', 'blko-lw__mini'); bar.setAttribute('aria-hidden', 'true'); var fillBar = el('span'); fillBar.style.width = Math.max(0, Math.min(100, Math.round(points / cost * 100))) + '%'; bar.appendChild(fillBar); n.querySelector('.blko-lw__txt').appendChild(bar); }
         box.appendChild(n);
       });
@@ -98,18 +111,43 @@
         return li;
       });
     });
-    ['[data-loyalty-rewards-guest]', '[data-loyalty-tiers-guest]', '[data-loyalty-earn-guest]'].forEach(function (sel) { var n = $(sel); if (n && n.previousElementSibling && /eyebrow/.test(n.previousElementSibling.className) && n.previousElementSibling.tagName === 'H3') { n.hidden = !n.children.length; n.previousElementSibling.hidden = n.hidden; } });
-    var coupons = (cust.coupons || []).filter(function (c) { return c && c.code && (!c.status || c.status === 'available'); });
-    fill('[data-loyalty-coupons]', coupons, function (c) {
-      var li = el('li', 'blko-lw__row'), box = el('span', 'blko-lw__txt'), b = el('button', 'blko-lw__copy', str.copy || '');
-      li.appendChild(icon('referral')); box.appendChild(el('strong', null, c.code)); box.appendChild(el('small', null, c.description ? sentence(c.description) : (str.loyaltyCoupon || ''))); li.appendChild(box);
-      b.type = 'button'; b.setAttribute('data-loyalty-copy-code', c.code); b.setAttribute('aria-label', (str.copy || '') + ' ' + c.code); li.appendChild(b);
+    ['[data-loyalty-rewards-guest]', '[data-loyalty-tiers-guest]', '[data-loyalty-earn-guest]'].forEach(function (sel) { var n = $(sel); if (n && n.previousElementSibling && n.previousElementSibling.tagName === 'H3') { n.hidden = !n.children.length; n.previousElementSibling.hidden = n.hidden; } });
+    /* coupons: available vs used or expired, details toggle, Copy code with toast */
+    var coupons = (cust.coupons || []).filter(function (c) { return c && c.code; });
+    ['available', 'unavailable'].forEach(function (kind) {
+      var list = coupons.filter(function (c) { return (!c.status || c.status === 'available') === (kind === 'available'); });
+      fill('[data-loyalty-coupons="' + kind + '"]', list, function (c, i) {
+        var li = el('li', 'blko-lw__coupon'), top = el('div', 'blko-lw__coupon-top'), id = 'lw-cd-' + kind + '-' + c.code.replace(/\W/g, '');
+        top.appendChild(el('strong', 'blko-lw__code', c.code));
+        if (kind === 'available') { var b = el('button', 'blko-lw__copy', str.loyaltyCopyCode || ''); b.type = 'button'; b.setAttribute('data-loyalty-copy-code', c.code); b.setAttribute('aria-label', (str.loyaltyCopyCode || '') + ' ' + c.code); top.appendChild(b); }
+        li.appendChild(top); li.appendChild(el('p', 'blko-lw__coupon-title', sentence(c.title || c.description || '')));
+        var det = el('div', 'blko-lw__coupon-det'); det.id = id; det.hidden = true;
+        if (c.description) det.appendChild(el('p', null, sentence(c.description)));
+        if (c.createdAt && fmtDate(c.createdAt)) det.appendChild(el('p', null, String(str.loyaltyAdded || '').replace('%DATE%', fmtDate(c.createdAt))));
+        var t = el('button', 'blko-lw__more', str.loyaltyDetails || ''); t.type = 'button'; t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', id); t.setAttribute('data-loyalty-more', '');
+        li.appendChild(t); li.appendChild(det);
+        return li;
+      });
+    });
+    var avail = coupons.filter(function (c) { return !c.status || c.status === 'available'; }).length, cc = $('[data-loyalty-coupon-card]');
+    if (cc) { cc.hidden = !avail; setText('[data-loyalty-coupon-count]', String((avail === 1 ? str.loyaltyCouponOne : str.loyaltyCouponMany) || '').replace('%COUNT%', num(avail))); }
+    $$('.blko-lw__empty').forEach(function (p) { if (p.hasAttribute('data-lw-orders-empty')) return; var prev = p.previousElementSibling; p.hidden = !prev || prev.children.length > 0; });
+    /* optional history from the proxy (customer.activity / history), hidden when absent */
+    var acts = (cust.activity || cust.history || []).slice(0, 5), aw = $('[data-loyalty-activity-wrap]');
+    fill('[data-loyalty-activity]', acts, function (a) {
+      var pts = Number(a.points || a.amount || 0), li = el('li', 'blko-lw__row'), box = el('span', 'blko-lw__txt');
+      box.appendChild(el('strong', null, sentence(a.title || a.description || a.action || ''))); if (a.createdAt && fmtDate(a.createdAt)) box.appendChild(el('small', null, fmtDate(a.createdAt)));
+      li.appendChild(box); li.appendChild(el('span', 'blko-lw__pill ' + (pts < 0 ? 'is-neg' : 'is-pos'), (pts > 0 ? '+' : '') + num(pts)));
       return li;
     });
-    var cw = $('[data-loyalty-coupons-wrap]'); if (cw) cw.hidden = !coupons.length;
-    Array.prototype.forEach.call(root.querySelectorAll('.blko-lw__empty'), function (p) { var prev = p.previousElementSibling; p.hidden = !prev || prev.children.length > 0; });
-    var pts = $('[data-loyalty-points]'); if (pts) pts.textContent = num(points);
+    if (aw) aw.hidden = !acts.length;
+    setText('[data-loyalty-points]', num(points));
     var tier = $('[data-loyalty-tier]'); if (tier && cur) { tier.textContent = cur.name; tier.hidden = false; }
+    setText('[data-loyalty-status]', cur ? cur.name : (str.loyaltyMember || ''));
+    var pbtn = $('.blko-lw__points'); if (pbtn && !tiers.length) { pbtn.disabled = true; pbtn.classList.add('is-static'); }
+    var bday = $('[data-loyalty-birthday]'), since = $('[data-loyalty-since]'), bv = cust.birthday || cust.birthDate, sv = cust.memberSince || cust.createdAt;
+    if (bday && bv) { bday.querySelector('dd').textContent = fmtDate(bv) || bv; bday.hidden = false; }
+    if (since && sv && fmtDate(sv)) { since.querySelector('dd').textContent = fmtDate(sv); since.hidden = false; }
     var bar = $('.blko-lw__bar'), nextEl = $('[data-loyalty-next]'), lead = $('[data-loyalty-vip-next]');
     if (next && bar && nextEl) {
       var base = cur ? cur.threshold : 0, pct = Math.max(0, Math.min(100, Math.round((points - base) / (next.threshold - base) * 100)));
@@ -120,6 +158,12 @@
       if (bar) bar.hidden = true; nextEl.textContent = str.loyaltyTop || ''; nextEl.hidden = false;
       if (lead) { lead.textContent = str.loyaltyVipTop || ''; lead.hidden = false; }
     }
+  }
+  function referral(link) {
+    if (!link) return;
+    setText('[data-loyalty-referral]', link); setText('[data-loyalty-referral-profile]', link);
+    $$('[data-loyalty-referral-link]').forEach(function (n) { n.hidden = false; });
+    var box = $('[data-loyalty-refbox]'); if (box) box.hidden = false;
   }
   function load() {
     if (loaded || !endpoint) return; loaded = true;
@@ -132,29 +176,58 @@
     if (signedIn && refEndpoint) {
       fetch(refEndpoint, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('referral'); return r.json(); })
-        .then(function (d) { var link = d && (d.link || d.url); if (!link) return; $('[data-loyalty-referral]').textContent = link; $('[data-loyalty-referral-link]').hidden = false; }).catch(function () {});
+        .then(function (d) { referral(d && (d.link || d.url)); }).catch(function () {});
     }
   }
   var open = function (view) { lastFocus = document.activeElement; panel.hidden = false; trigger.setAttribute('aria-expanded', 'true'); load(); show(view || home(), true); };
   var close = function (refocus) { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); if (refocus) trigger.focus(); };
   trigger.addEventListener('click', function () { panel.hidden ? open() : close(false); });
   closeButton.addEventListener('click', function () { close(true); });
-  back.addEventListener('click', function () { opener = openers[current] || null; show(PARENT[current] || home(), true, true); });
+  back.addEventListener('click', function () { opener = openers[pname] || null; showPanel(tab, true, true); });
+  var copyText = function (text, message) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
+    toast(message);
+  };
   root.addEventListener('click', function (event) {
     var go = event.target.closest('[data-loyalty-go]');
-    if (go) { openers[go.getAttribute('data-loyalty-go')] = go; opener = go; show(go.getAttribute('data-loyalty-go'), true); return; }
-    var copy = event.target.closest('[data-loyalty-copy],[data-loyalty-copy-code]');
-    if (copy) {
-      var code = copy.getAttribute('data-loyalty-copy-code'), text = code || $('[data-loyalty-referral]').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
-      copy.textContent = str.copied || ''; if (code) copy.setAttribute('aria-live', 'polite');
-      var message = !code && copy.closest('[data-loyalty-view]').querySelector('[data-loyalty-copy-message]'); if (message) message.hidden = false;
-      window.setTimeout(function () { if (message) message.hidden = true; copy.textContent = str.copy || ''; }, 1800);
-    }
+    if (go) { var name = go.getAttribute('data-loyalty-go'); openers[name] = go; opener = go; if (TABS.indexOf(name) > -1) { showPanel(name, false); var t = $('[data-lw-tab="' + name + '"]'); if (t) t.focus(); } else showPanel(name, true); return; }
+    var tb = event.target.closest('[data-lw-tab]');
+    if (tb) { showPanel(tb.getAttribute('data-lw-tab'), false); return; }
+    var seg = event.target.closest('[data-lw-seg]');
+    if (seg) { pickSeg(seg); return; }
+    var chip = event.target.closest('[data-lw-filter]');
+    if (chip) { filterOrders(chip.getAttribute('data-lw-filter')); return; }
+    var more = event.target.closest('[data-loyalty-more]');
+    if (more) { var open_ = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', String(open_)); document.getElementById(more.getAttribute('aria-controls')).hidden = !open_; return; }
+    var code = event.target.closest('[data-loyalty-copy-code]');
+    if (code) { copyText(code.getAttribute('data-loyalty-copy-code'), str.loyaltyCodeCopied || ''); return; }
+    var copy = event.target.closest('[data-loyalty-copy]');
+    if (copy) { var src = copy.parentNode.querySelector('code'); copyText(src ? src.textContent : '', str.loyaltyReferralCopied || ''); }
   });
   document.addEventListener('keydown', function (event) {
     if (panel.hidden) return;
     if (event.key === 'Escape') { close(true); return; }
     if (event.key === 'Tab') { var items = focusable(), index = items.indexOf(document.activeElement); if (!items.length) return; if (event.shiftKey && index === 0) { event.preventDefault(); items[items.length - 1].focus(); } else if (!event.shiftKey && index === items.length - 1) { event.preventDefault(); items[0].focus(); } }
   });
+  /* arrow keys inside any tablist (footer tabs, Earn/Redeem, Available/Unavailable) */
+  $$('[role="tablist"]').forEach(function (list) {
+    list.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')), i = items.indexOf(document.activeElement);
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, to = i < 0 ? null : d ? items[(i + d + items.length) % items.length] : e.key === 'Home' ? items[0] : e.key === 'End' ? items[items.length - 1] : null;
+      if (!to) return; e.preventDefault(); to.focus(); to.click();
+    });
+  });
+  function pickSeg(btn) {
+    var list = btn.parentNode;
+    Array.prototype.forEach.call(list.querySelectorAll('[data-lw-seg]'), function (b) {
+      var on = b === btn; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      var pn = document.getElementById(b.getAttribute('aria-controls')); if (pn) pn.hidden = !on;
+    });
+  }
+  function filterOrders(kind) {
+    $$('[data-lw-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lw-filter') === kind)); });
+    var shown = 0;
+    $$('[data-lw-orders] > li').forEach(function (li) { var on = kind === 'all' || li.getAttribute('data-status') === kind; li.hidden = !on; if (on) shown++; });
+    var e = $('[data-lw-orders-empty]'); if (e) e.hidden = shown > 0;
+  }
 })();
