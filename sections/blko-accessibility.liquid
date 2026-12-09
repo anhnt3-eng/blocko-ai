@@ -8,7 +8,7 @@
   assign person = 'M12 2.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM4 8.5l8 1.5 8-1.5M12 10v4.5l-3.5 6.5M12 14.5l3.5 6.5'
 -%}
 {%- capture sv -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{%- endcapture -%}
-<div class="blko-ax" id="blko-ax-{{ section.id }}" style="--c:{{ section.settings.color }}">
+<div class="blko-ax" id="blko-ax-{{ section.id }}" data-s="{{ section.settings.style }}" style="--c:{{ section.settings.color }}">
 <section hidden role="dialog" aria-label="{{ h }}">
 <header>{{ sv }}{{ person }}"/></svg><strong>{{ h }}</strong><button data-close aria-label="Close">{{ sv }}M6 6l12 12M18 6 6 18"/></svg></button></header>
 <div class="axb">
@@ -31,48 +31,8 @@
 </section>
 <button class="axo" data-open aria-expanded="false" aria-label="{{ h }}">{{ sv }}{{ person }}"/></svg><i hidden></i></button>
 </div>
-<script>
-(()=>{
-const R=document.getElementById('blko-ax-{{section.id}}');
-if (!R) return;
-const H=document.documentElement,K='blko-ax',$=q=>R.querySelectorAll(q),P=R.querySelector('section'),O=R.querySelector('[data-open]');
-const SZ=[90,100,110,125,150],FX={contrast:'contrast(1.4)',mono:'grayscale(1)',sat:'saturate(.45)'};
-const PR={vision:[125,'contrast heads links focus'],dys:[100,'font lh ls left'],safe:[100,'motion sat'],calm:[100,'motion img heads']};
-let st={size:100,on:{}};
-try {st={...st, ...JSON.parse(localStorage.getItem(K)||'{}')};} catch (e){}
-const pon=p=>st.size>=p[0]&&p[1].split(' ').every(o=>st.on[o]);
-const apply=()=>{
-let n=st.size===100?0:1,fx=[];
-$('[data-opt]').forEach(b=>{const id=b.dataset.opt,on=!!st.on[id];b.ariaPressed=on;H.classList.toggle('ax-'+id,on);if (on){n++;FX[id]&&fx.push(FX[id]);}});
-$('[data-pre]').forEach(b=>{b.ariaPressed=pon(PR[b.dataset.pre]);});
-H.style.fontSize=st.size===100?'':st.size+'%';
-H.style.filter=fx.join(' ');
-R.querySelector('output').textContent=st.size+'%';
-R.querySelector('[data-count]').textContent=(n?n+' on, s':'S')+'aved on this device';
-O.querySelector('i').hidden=!n;
-try {localStorage.setItem(K,JSON.stringify(st));} catch (e){}
-};
-const on=(q,f)=>$(q).forEach(b=>b.addEventListener('click',()=>{f(b);apply();}));
-on('[data-opt]',b=>{st.on[b.dataset.opt]=!st.on[b.dataset.opt];});
-on('[data-pre]',b=>{const p=PR[b.dataset.pre],v=!pon(p);p[1].split(' ').forEach(o=>{st.on[o]=v;});if (p[0]>100) st.size=v?Math.max(st.size,p[0]):100;});
-on('[data-step]',b=>{const i=SZ.indexOf(st.size)+ +b.dataset.step;if (SZ[i]) st.size=SZ[i];});
-on('[data-reset]',()=>{st={size:100,on:{}};});
-const show=v=>{P.hidden=!v;O.ariaExpanded=v;};
-O.onclick=()=>show(P.hidden);
-R.querySelector('[data-close]').onclick=()=>show(false);
-apply();
-})();
-</script>
+<script src="{{ shop.secure_url }}/apps/blocko/accessibility.js" defer></script>
 <style>
-html.ax-font body *:not(.blko-ax *){font-family:Verdana,Tahoma,sans-serif!important}
-html.ax-lh body *:not(.blko-ax *){line-height:1.9!important}
-html.ax-ls body *:not(.blko-ax *){letter-spacing:.12em!important;word-spacing:.16em!important}
-html.ax-links a{text-decoration:underline!important;background:#ffec99!important;color:#000!important}
-html.ax-heads :is(h1,h2,h3,h4):not(.blko-ax *){outline:2px solid var(--c,#6538bd);outline-offset:4px}
-html.ax-left body *:not(.blko-ax *){text-align:left!important}
-html.ax-motion *,html.ax-motion *::before,html.ax-motion *::after{animation:none!important;transition:none!important}
-html.ax-img :is(img,picture,video){visibility:hidden}
-html.ax-focus :focus-visible{outline:4px solid #1a73e8!important;outline-offset:3px}
 .blko-ax{position:fixed;left:16px;bottom:16px;z-index:900;font-size:14px;line-height:1.4;color:#1b1633}
 .blko-ax svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .blko-ax button{font:inherit;cursor:pointer;color:inherit;background:#fff;border:1px solid #cfcbdb;border-radius:12px}
@@ -102,8 +62,17 @@ html.ax-focus :focus-visible{outline:4px solid #1a73e8!important;outline-offset:
 .blko-ax .axt [aria-pressed=true] svg{color:var(--c)}
 .blko-ax footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid #cfcbdb;font-size:13px;color:#6c6785}
 .blko-ax [data-reset]{padding:6px 12px;border-color:var(--c);border-radius:999px;color:var(--c);font-weight:600}
+[data-s=list] .axb{gap:16px;background:#f4f4f6}
+[data-s=list] .axp,[data-s=list] .axt{grid-template-columns:1fr;gap:0;overflow:hidden;border-radius:14px;background:#fff}
+[data-s=list] .axp button,[data-s=list] .axt button{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:0;border-top:1px solid #e6e6ea;border-radius:0;font-size:14px;font-weight:500;text-align:left;background:#fff!important;box-shadow:none!important}
+[data-s=list] .axp button:first-child,[data-s=list] .axt button:first-child{border-top:0}
+[data-s=list] .axp svg,[data-s=list] .axt svg{box-sizing:content-box;width:20px;height:20px;padding:8px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)!important}
+[data-s=list] .axp span{flex:1}
+[data-s=list] .axp button::after,[data-s=list] .axt button::after{content:"";flex:none;width:40px;height:24px;margin-left:auto;border-radius:12px;background:radial-gradient(circle at 12px 12px,#fff 9px,#0000 10px),#767680}
+[data-s=list] [aria-pressed=true]::after{background:radial-gradient(circle at 28px 12px,#fff 9px,#0000 10px),var(--c)!important}
+[data-s=list] .axs{border:0;background:#fff;min-height:56px}
 </style>
 {%- endunless -%}
 {% schema %}
-{"name":"Blocko Accessibility","settings":[{"type":"text","id":"heading","label":"Heading","default":"Accessibility"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Accessibility"}],"enabled_on":{"groups":["footer"]}}
+{"name":"Blocko Accessibility","settings":[{"type":"select","id":"style","label":"Style","default":"panel","options":[{"value":"panel","label":"Panel"},{"value":"list","label":"List"}]},{"type":"text","id":"heading","label":"Heading","default":"Accessibility"},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Accessibility"}],"enabled_on":{"groups":["footer"]}}
 {% endschema %}

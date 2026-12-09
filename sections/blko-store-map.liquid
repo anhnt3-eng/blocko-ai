@@ -1,0 +1,74 @@
+{%- unless shop.metafields.blocko.config.value.blocks['store-map'].enabled == false -%}
+<i hidden data-blko-block="store-map"></i>
+<script src="{{ shop.secure_url }}/apps/blocko/beacon.js" defer></script>
+{%- assign S = section.settings -%}
+{%- assign hl = S.heading_level | default: 'h2' -%}
+<section class="blko-sm" id="blko-sm-{{ section.id }}" style="--c:{{ S.color }}">
+{%- if S.heading != blank -%}<{{ hl }} class="sm-h">{{ S.heading | escape }}</{{ hl }}>{%- endif -%}
+{%- if S.text != blank -%}<p class="sm-t">{{ S.text | escape }}</p>{%- endif -%}
+<input type="search" class="sm-q" placeholder="{{ S.placeholder | escape }}" aria-label="{{ S.placeholder | escape }}" autocomplete="off">
+<div class="sm-g">
+<ul class="sm-l"></ul>
+<iframe class="sm-m" title="{{ S.heading | default: 'Map' | escape }}" loading="lazy" width="600" height="400" hidden></iframe>
+</div>
+<p class="sm-e" hidden>{{ S.empty | escape }}</p>
+</section>
+<script>
+(()=>{
+const R=document.getElementById('blko-sm-{{ section.id }}');
+if (!R) return;
+const $=q=>R.querySelector(q),L=$('.sm-l'),M=$('.sm-m'),E=$('.sm-e'),DIR={{ S.directions | json }};
+const el=(p,t,c,x)=>{const n=document.createElement(t);if (c) n.className=c;if (x) n.textContent=x;p.appendChild(n);return n;};
+let all=[];
+const pin=s=>{
+const la=parseFloat(s.lat),ln=parseFloat(s.lng);
+M.hidden=!(la&&ln);
+if (!M.hidden) M.src='https://www.openstreetmap.org/export/embed.html?bbox='+[ln-.012,la-.007,ln+.012,la+.007]+'&layer=mapnik&marker='+la+','+ln;
+};
+const draw=()=>{
+const q=$('.sm-q').value.trim().toLowerCase();
+const list=all.filter(s=>!q||[s.name,s.address,s.city,s.state,s.zip].join(' ').toLowerCase().includes(q));
+L.textContent='';
+E.hidden=list.length>0;
+list.forEach(s=>{
+const li=el(L,'li'),b=el(li,'button','sm-n',s.name),ad=[s.address,s.city,s.state,s.zip].filter(Boolean).join(', ');
+b.type='button';b.onclick=()=>pin(s);
+if (ad) el(li,'p','',ad);
+if (s.hours) el(li,'p','',s.hours);
+if (s.phone){const a=el(li,'a','',s.phone);a.href='tel:'+s.phone.replace(/[^+\d]/g,'');}
+if (ad){const a=el(li,'a','sm-d',DIR);a.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.name+' '+ad);a.target='_blank';a.rel='noopener';}
+});
+if (list[0]) pin(list[0]); else M.hidden=true;
+};
+fetch('{{ shop.secure_url }}/apps/blocko/locator',{headers:{Accept:'application/json'}}).then(r=>r.json()).then(d=>{
+all=d.connected?d.stores||[]:[];
+if (all.length){
+const j=document.createElement('script');j.type='application/ld+json';
+j.textContent=JSON.stringify({'@context':'https://schema.org','@graph':all.map(s=>({'@type':'LocalBusiness',name:s.name,telephone:s.phone||undefined,address:{'@type':'PostalAddress',streetAddress:s.address,addressLocality:s.city,addressRegion:s.state,postalCode:s.zip}}))});
+R.appendChild(j);
+}
+draw();
+}).catch(draw);
+$('.sm-q').oninput=draw;
+})();
+</script>
+<style>
+.blko-sm{max-width:1200px;margin-inline:auto;padding:40px 16px;display:grid;gap:16px}
+.blko-sm .sm-h{margin:0}
+.blko-sm .sm-t{margin:0;opacity:.8}
+.blko-sm .sm-q{box-sizing:border-box;width:100%;max-width:420px;min-height:44px;padding:0 14px;border:1px solid rgba(0,0,0,.25);border-radius:12px;font:inherit;font-size:16px}
+.blko-sm .sm-g{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.blko-sm .sm-l{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-height:440px;overflow:auto}
+.blko-sm .sm-l li{display:grid;gap:4px;padding:14px;border:1px solid rgba(0,0,0,.12);border-radius:12px}
+.blko-sm .sm-l p{margin:0}
+.blko-sm .sm-l a{color:var(--c);min-height:24px}
+.blko-sm .sm-n{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.blko-sm .sm-d{font-weight:600}
+.blko-sm .sm-m{width:100%;height:320px;border:0;border-radius:12px}
+.blko-sm [hidden]{display:none}
+@media(min-width:800px){.blko-sm .sm-g{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.blko-sm .sm-m{height:440px}}
+</style>
+{%- endunless -%}
+{% schema %}
+{"name":"Blocko Store Map","settings":[{"type":"text","id":"heading","label":"Heading","default":"Find a store"},{"type":"select","id":"heading_level","label":"Heading level","default":"h2","options":[{"value":"h2","label":"H2"},{"value":"h3","label":"H3"}]},{"type":"text","id":"text","label":"Text","default":"Search by city or zip code to find a store near you."},{"type":"text","id":"placeholder","label":"Search placeholder","default":"City or zip code"},{"type":"text","id":"directions","label":"Directions link","default":"Get directions"},{"type":"text","id":"empty","label":"Empty text","default":"No stores found."},{"type":"color","id":"color","label":"Accent","default":"#6538bd"}],"presets":[{"name":"Blocko Store Map"}],"enabled_on":{"templates":["*"]}}
+{% endschema %}
