@@ -2,8 +2,11 @@
 {%- liquid
   assign block_id = '404-recovery'
   assign finder = pages['shade-finder'].url
-  assign shelf = collections['bestsellers'].products
-  assign shelf_url = collections['bestsellers'].url
+  capture shelf_handle
+    render 'vm-best-handle'
+  endcapture
+  assign shelf = collections[shelf_handle].products
+  assign shelf_url = collections[shelf_handle].url
   if shelf == blank or shelf.size == 0
     assign shelf = collections.all.products
     assign shelf_url = routes.all_products_collection_url

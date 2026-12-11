@@ -39,7 +39,8 @@
           </div>
           {%- endif -%}
 
-          {%- assign sp_shelf = collections['bestsellers'].products -%}
+          {%- capture sp_handle -%}{%- render 'vm-best-handle' -%}{%- endcapture -%}
+          {%- assign sp_shelf = collections[sp_handle].products -%}
           {%- assign sp_label = 'vm.search_overlay.bestsellers' | t -%}
           {%- if sp_shelf == blank or sp_shelf.size == 0 -%}{%- assign sp_shelf = collections.all.products -%}{%- assign sp_label = 'vm.search_overlay.products' | t -%}{%- endif -%}
           {%- if sp_shelf.size > 0 -%}

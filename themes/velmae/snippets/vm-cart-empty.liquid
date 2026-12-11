@@ -6,7 +6,10 @@
 {%- liquid
   assign heading_tag = heading | default: 'h3'
   assign finder = pages['shade-finder'].url
-  assign best = collections['bestsellers']
+  capture best_handle
+    render 'vm-best-handle'
+  endcapture
+  assign best = collections[best_handle]
   assign empty_products = best.products
   assign best_url = best.url
   if empty_products == blank or empty_products.size == 0

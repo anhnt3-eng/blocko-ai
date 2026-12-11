@@ -327,5 +327,22 @@
       "blko-vm-affiliates.js"
     ],
     "reason": "no app in Blocko"
+  },
+  {
+    "id": "product-compare",
+    "name": "Product compare (swatches)",
+    "pages": [
+      "product (compare section)"
+    ],
+    "blocks": [
+      "vm-product-compare"
+    ],
+    "templates": [],
+    "locale_prefixes": [
+      "vm.product_compare",
+      "blko_schema.vm.product_compare"
+    ],
+    "assets": [],
+    "reason": "makeup only"
   }
 ]

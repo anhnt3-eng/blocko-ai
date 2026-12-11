@@ -1,0 +1,25 @@
+{%- doc -%}
+  Handle of the collection used for "bestsellers" rails. Follows store data, never requires a collection to exist.
+  Order: first handle in settings.home_bestsellers_handles, else a collection whose handle or title contains "best", else blank (callers fall back to collections.all or hide the rail). Only collections that have products count.
+{%- enddoc -%}
+{%- liquid
+  assign vb_handle = ''
+  assign vb_list = settings.home_bestsellers_handles | split: ','
+  if vb_list.size > 0
+    assign vb_first = vb_list.first | strip | handleize
+    if vb_first != blank and collections[vb_first].products_count > 0
+      assign vb_handle = vb_first
+    endif
+  endif
+  if vb_handle == blank
+    for vb_c in collections limit: 50
+      if vb_handle == blank and vb_c.products_count > 0
+        assign vb_text = vb_c.handle | append: ' ' | append: vb_c.title | downcase
+        if vb_text contains 'best'
+          assign vb_handle = vb_c.handle
+        endif
+      endif
+    endfor
+  endif
+  echo vb_handle
+-%}
