@@ -1,3 +1,7 @@
+// Mock only: canonical points at the example host in the file; on a served copy make it this origin so it validates.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', location.origin + location.pathname);
+});
 /* Velmae static demo runtime (copied to website/theme-demos/velmae/img/assets/blko-vm-demo.js by vm-web-demo.mjs).
    The demo has no Shopify server, so the theme's own requests are answered here from blko-vm-demo-data.json (answers
    recorded from the theme preview): the cart API (a demo bag kept in sessionStorage), the bag sections, product JSON,

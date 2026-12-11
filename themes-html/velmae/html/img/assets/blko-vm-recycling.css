@@ -201,9 +201,7 @@
     margin-inline: calc(-1 * var(--blko-vm-margin));
     padding: 2px var(--blko-vm-margin) var(--blko-vm-space-2);
     margin-block-end: var(--blko-vm-space-6);
-    scrollbar-width: none;
   }
-  .blko-vm-recycling-picker__rail::-webkit-scrollbar { display: none; }
   .blko-vm-recycling-tab { flex: 0 0 196px; scroll-snap-align: start; }
   .blko-vm-recycling-panel__body .blko-vm-h3 { font: 500 calc(26px * var(--blko-vm-type-scale, 1))/1.15 var(--blko-vm-font-body); letter-spacing: -.01em; }
   .blko-vm-recycling-part { grid-template-columns: 28px minmax(0, 1fr); gap: var(--blko-vm-space-1) var(--blko-vm-space-3); }

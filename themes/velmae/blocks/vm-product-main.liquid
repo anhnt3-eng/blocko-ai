@@ -257,7 +257,7 @@
         {% endif -%}
         <div class="blko-vm-product-terms">
           {% form 'product', product, id: terms_id -%}
-            <input type="hidden" name="id" value="{{ selected.id }}" data-vm-terms-variant>
+            <input type="hidden" name="id" value="{{ selected.id }}" data-vm-terms-variant><button type="submit" hidden></button>
             {{ form | payment_terms -}}
           {% endform -%}
         </div>

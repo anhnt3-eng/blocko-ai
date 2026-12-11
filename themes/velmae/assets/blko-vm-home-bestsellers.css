@@ -63,7 +63,7 @@
 .blko-vm-home-bestsellers-grid .blko-vm-wish-button svg { width: 16px; height: 16px; }
 .blko-vm-home-bestsellers-grid .blko-vm-status:empty { display: none; }
 .blko-vm-home-bestsellers-grid blko-vm-shades { display: flex; align-items: center; min-width: 0; margin-bottom: 6px; }
-.blko-vm-home-bestsellers-grid .blko-vm-chip-list { min-width: 0; flex-wrap: nowrap; gap: 2px; overflow-x: auto; padding: 3px; scrollbar-width: none; }
+.blko-vm-home-bestsellers-grid .blko-vm-chip-list { min-width: 0; flex-wrap: nowrap; gap: 2px; overflow-x: auto; padding: 3px; }
 .blko-vm-home-bestsellers-grid .blko-vm-chip { flex: 0 0 24px; min-height: 32px; width: 24px; }
 .blko-vm-home-bestsellers-grid .blko-vm-chip-face { width: 20px; }
 /* A shade without a colour (e.g. "Clear") gets the same square chip: card colour with a hairline, the name stays in its aria-label. */
@@ -81,8 +81,7 @@
   .blko-vm-home-bestsellers-head { display: grid; gap: 6px; }
   .blko-vm-home-bestsellers-head { min-width: 0; }
   .blko-vm-home-bestsellers-nav { justify-content: space-between; gap: 14px; min-width: 0; }
-  .blko-vm-home-bestsellers-tabs { flex: 1 1 auto; min-width: 0; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-  .blko-vm-home-bestsellers-tabs::-webkit-scrollbar { display: none; }
+  .blko-vm-home-bestsellers-tabs { flex: 1 1 auto; min-width: 0; gap: 16px; overflow-x: auto; }
   .blko-vm-home-bestsellers-tabs button, .blko-vm-home-bestsellers-all { font-size: 15px; }
   .blko-vm-home-bestsellers-all { flex: none; padding-left: 14px; }
   .blko-vm-home-bestsellers-layout--offer { grid-template-columns: minmax(0, 1fr); }

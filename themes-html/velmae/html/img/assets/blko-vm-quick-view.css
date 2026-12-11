@@ -29,3 +29,10 @@
   .blko-vm-quick .blko-vm-card-media { grid-row: auto; }
   .blko-vm-quick .blko-vm-card-image { max-height: 252px; object-fit: contain; }
 }
+
+.blko-vm-quick-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.blko-vm-quick-card:not(:has(.blko-vm-quick-media)) { grid-template-columns: 1fr; }
+.blko-vm-quick-media img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
+.blko-vm-quick-name { margin: 0 0 8px; font-size: 24px; }
+.blko-vm-quick-info [data-vm-price] { margin-bottom: 14px; }
+@media (max-width: 560px) { .blko-vm-quick-card { grid-template-columns: 1fr; } }

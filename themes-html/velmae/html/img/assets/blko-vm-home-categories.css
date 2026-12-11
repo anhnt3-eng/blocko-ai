@@ -25,10 +25,9 @@
 }
 @media (max-width: 749px) {
   .blko-vm-cats-list {
-    --cat-gap: 12px; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    --cat-gap: 12px; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin-inline: calc(-1 * var(--blko-vm-margin)); padding-inline: var(--blko-vm-margin); scroll-padding-inline: var(--blko-vm-margin);
   }
-  .blko-vm-cats-list::-webkit-scrollbar { display: none; }
   /* Two tiles and a peek of the third. */
   .blko-vm-cat { flex: 0 0 calc((100vw - var(--blko-vm-margin) - 2 * var(--cat-gap)) / 2.3); scroll-snap-align: start; }
   .blko-vm-cat-name { font-size: 20px; }

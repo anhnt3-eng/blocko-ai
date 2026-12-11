@@ -85,6 +85,8 @@
                 </select>
               </label>
               {%- for filter in shelf.filters -%}
+                {%- if filter.type == 'price_range' and filter.range_max == blank -%}{%- continue -%}{%- endif -%}
+                {%- if filter.type != 'price_range' and filter.values.size == 0 -%}{%- continue -%}{%- endif -%}
                 {%- assign active_count = filter.active_values.size | default: 0 -%}
                 {%- if filter.type == 'price_range' -%}
                   {%- if filter.min_value.value or filter.max_value.value -%}
@@ -114,7 +116,7 @@
               {%- endfor -%}
               <button class="blko-vm-button blko-vm-button--outline" type="submit">{{ 'vm.collection_grid.apply' | t }}</button>
               {%- if filters_active -%}<a class="blko-vm-link blko-vm-collection-sheet-clear" href="{{ clear_url }}">{{ 'vm.collection_grid.clear_all' | t }}</a>{%- endif -%}
-              <button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-close hidden>{{ 'vm.collection_grid.show_count' | t: count: paginate.items }}</button>
+              <button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-apply hidden>{{ 'vm.collection_grid.show_count' | t: count: paginate.items }}</button>
             </form>
           </details>
         </blko-vm-collection-filters>

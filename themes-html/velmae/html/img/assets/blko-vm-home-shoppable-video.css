@@ -86,7 +86,7 @@ html.vm-motion .blko-vm-home-shoppable-video-card:nth-child(3n) .blko-vm-home-sh
   .blko-vm-home-shoppable-video-intro p { font-size: 15px; }
   .blko-vm-home-shoppable-video-nav button { width: 40px; height: 40px; font-size: 16px; }
   /* Without JS: a swipe rail. */
-  .blko-vm-home-shoppable-video:not([data-flow]) .blko-vm-home-shoppable-video-track { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74vw; gap: 12px; overflow-x: auto; margin-inline: calc(-1 * var(--blko-vm-own-gutter)); padding-inline: var(--blko-vm-own-gutter); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .blko-vm-home-shoppable-video:not([data-flow]) .blko-vm-home-shoppable-video-track { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74vw; gap: 12px; overflow-x: auto; margin-inline: calc(-1 * var(--blko-vm-own-gutter)); padding-inline: var(--blko-vm-own-gutter); scroll-snap-type: x mandatory; }
   .blko-vm-home-shoppable-video:not([data-flow]) .blko-vm-home-shoppable-video-card { scroll-snap-align: start; }
 }
 @media (min-width: 750px) {

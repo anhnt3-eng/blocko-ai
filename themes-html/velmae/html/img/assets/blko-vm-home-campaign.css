@@ -30,3 +30,5 @@
   .blko-vm-home-campaign-copy { max-width: none; gap: 12px; padding: 20px var(--blko-vm-margin, 20px) 0; color: var(--color-text); }
   .blko-vm-home-campaign-copy h2 { font-size: clamp(40px, 11vw, 52px); }
 }
+.blko-vm-home-campaign-frame--no-media { height: auto; min-height: 0; background: var(--color-bg-alt); }
+.blko-vm-home-campaign-frame--no-media .blko-vm-home-campaign-copy { max-width: 720px; }

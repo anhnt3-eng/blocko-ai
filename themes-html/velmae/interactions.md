@@ -14,3 +14,13 @@ HTML = themes-html/velmae/html on a local server. Canvas = theme 169655369798, p
 | Quick view | opens from card trigger | trigger and dialog present, open not run | PASS HTML, NOT RUN Canvas |
 | Wishlist heart | `aria-pressed` toggles | button present, toggle not run | PASS HTML, NOT RUN Canvas |
 | Ingredients show full list (PDP) | toggles clamp, label flips | same JS, not run | PASS HTML, NOT RUN Canvas |
+
+## Gate run 2026-12-11 (HTML, Chrome 9022, own tab)
+
+| Behaviour | HTML | Result |
+|---|---|---|
+| Filter and sort opens as a drawer (right on desktop, left under 681px), backdrop, inside the viewport at 320 to 1920 | opens, closes on backdrop and Esc, no JS needed (details) | PASS |
+| Tick every filter checkbox (33 in the mock) | `checked` stays true after 300 ms, URL unchanged, no flash | PASS |
+| "Show N products" | count updates in place while ticking; the button applies (mock filters cards by type, price, shade, stock; Shopify submits `filter.*`) | PASS |
+| Search overlay, cart drawer, quick view, wishlist heart, mobile menu (390), accordion, ingredients toggle, localization select | all open or toggle without leaving the page | PASS |
+| JS off (sandboxed iframe, no allow-scripts) | bestsellers shows the first panel only; shoppable video is a plain list, no hidden cards | PASS |

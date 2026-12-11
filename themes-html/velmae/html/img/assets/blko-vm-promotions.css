@@ -215,7 +215,7 @@
   .blko-vm-promotions-hero { padding-block-start: var(--blko-vm-space-6); }
   .blko-vm-promotions-hero__top { grid-template-columns: 1fr; gap: var(--blko-vm-space-4); }
   .blko-vm-promotions-hero__top h1, .blko-vm-promotions-hero__aside { grid-column: 1; }
-  .blko-vm-promotions-hero__jumps { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--blko-vm-margin)); padding-inline: var(--blko-vm-margin); scrollbar-width: none; margin-block-start: var(--blko-vm-space-5); }
+  .blko-vm-promotions-hero__jumps { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--blko-vm-margin)); padding-inline: var(--blko-vm-margin); margin-block-start: var(--blko-vm-space-5); }
   .blko-vm-promotions-hero__jumps a { flex: 0 0 auto; }
   .blko-vm-promotions-hero__media { aspect-ratio: 4 / 3; margin-block-start: var(--blko-vm-space-5); }
   .blko-vm-promotions-hero__media img { object-position: 76% 50%; }

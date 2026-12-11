@@ -156,7 +156,9 @@ html.vm-motion .blko-vm-affiliates-steps[data-ready] .blko-vm-affiliates-step__p
   /* Phones: steps open like an accordion and never play on their own. */
   .blko-vm-affiliates-steps [data-vm-progress][aria-current="true"] > * { animation: none; scale: 1 1; }
   .blko-vm-affiliates-step__tab { font-size: 19px; padding-block: var(--blko-vm-space-4); }
-  .blko-vm-affiliates-kit__grid { gap: var(--blko-vm-space-6); }
+  .blko-vm-affiliates-kit__grid { grid-template-columns: minmax(0, 1fr); gap: var(--blko-vm-space-6); }
+  .blko-vm-affiliates-kit__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--blko-vm-space-4); }
+  .blko-vm-affiliates-kit__shots > li:nth-child(n) { grid-column: auto; grid-row: auto; }
   .blko-vm-affiliates-kit__shots > li:nth-child(2) { padding-block-start: var(--blko-vm-space-6); }
   .blko-vm-affiliates-rules__cols { grid-template-columns: minmax(0, 1fr); gap: var(--blko-vm-space-7); }
   .blko-vm-affiliates-rules__col li { font-size: 16px; }

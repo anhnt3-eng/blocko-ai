@@ -47,7 +47,6 @@
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
 }
 .blko-vm-pro-range__strip > li { scroll-snap-align: start; min-width: 0; }
 .blko-vm-pro-range__swatch { display: grid; gap: var(--blko-vm-space-2); color: var(--color-text); text-decoration: none; }
@@ -121,7 +120,7 @@
   .blko-vm-pro-facts dd { font-size: 22px; }
   .blko-vm-pro-facts dt { font-size: 13px; }
   .blko-vm-pro-range__row { grid-template-columns: minmax(0, 1fr); gap: var(--blko-vm-space-4); padding-block: var(--blko-vm-space-5); }
-  .blko-vm-pro-range__strip { grid-auto-columns: 96px; margin-inline: calc(-1 * var(--blko-vm-margin)); padding-inline: var(--blko-vm-margin); scroll-padding-inline: var(--blko-vm-margin); scrollbar-width: none; }
+  .blko-vm-pro-range__strip { grid-auto-columns: 96px; margin-inline: calc(-1 * var(--blko-vm-margin)); padding-inline: var(--blko-vm-margin); scroll-padding-inline: var(--blko-vm-margin); }
   .blko-vm-pro-benefits__list li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--blko-vm-space-2) var(--blko-vm-space-4); }
   .blko-vm-pro-benefits__list .blko-vm-pro-rte { grid-column: 1 / -1; grid-row: 2; }
   .blko-vm-pro-benefits__list h3 { grid-row: 1; }
@@ -133,3 +132,7 @@
 @media (prefers-reduced-motion: reduce) {
   .blko-vm-pro-range__frame img, .blko-vm-pro-apply__faq summary .blko-vm-icon { transition: none; }
 }
+/* worker-B start */
+.blko-vm-pro-hero--text .blko-vm-pro-hero__copy { grid-column: 1 / span 9; }
+@media (max-width: 989px) { .blko-vm-pro-hero--text .blko-vm-pro-hero__copy { grid-column: 1; } }
+/* worker-B end */

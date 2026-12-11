@@ -54,7 +54,7 @@
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-home-shoppable-video.css' %}
 {% render 'vm-asset', file: 'blko-vm-home-shoppable-video.js', module: true %}
-  <blko-vm-home-shoppable-video class="blko-vm-home-shoppable-video blko-vm-scheme-porcelain" data-flow data-flow-still data-label-play="{{ 'blko_vm.play_video' | t }}" data-label-pause="{{ 'blko_vm.pause_video' | t }}" data-label-mute="{{ 'blko_vm.mute_video' | t }}" data-label-unmute="{{ 'blko_vm.unmute_video' | t }}" data-label-showing="{{ 'vm.home_shoppable_video.showing' | t }}">
+  <blko-vm-home-shoppable-video class="blko-vm-home-shoppable-video blko-vm-scheme-porcelain" data-label-play="{{ 'blko_vm.play_video' | t }}" data-label-pause="{{ 'blko_vm.pause_video' | t }}" data-label-mute="{{ 'blko_vm.mute_video' | t }}" data-label-unmute="{{ 'blko_vm.unmute_video' | t }}" data-label-showing="{{ 'vm.home_shoppable_video.showing' | t }}">
     <div class="blko-vm-home-shoppable-video-inner">
       <div class="blko-vm-home-shoppable-video-head" data-vm-reveal="up">
         
@@ -74,7 +74,6 @@
 
     </div>
   </blko-vm-home-shoppable-video>
-  <noscript><style>#shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-track { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; } #shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-card { grid-area: auto; width: auto; transform: none; opacity: 1; pointer-events: auto; } #shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-product { opacity: 1; }</style></noscript>
 
 </div>
 {%- endif -%}

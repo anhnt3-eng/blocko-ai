@@ -5,14 +5,15 @@ class VelmaeCollectionFilters extends HTMLElement {
     this.#form = this.querySelector('form');
     if (!this.#form?.requestSubmit) return;
     this.#form.querySelector('[type="submit"]').hidden = true;
+    this.#mock = new URL(this.#form.action, location.href).pathname.endsWith('.html');
     this.#form.addEventListener('change', this.#apply);
-    this.querySelectorAll('[data-filters-close]').forEach(button => {
+    this.#form.querySelector('[data-filters-apply]')?.addEventListener('click', this.#submit);
+    this.querySelectorAll('[data-filters-close], [data-filters-apply]').forEach(button => {
       button.hidden = false;
-      button.addEventListener('click', this.#close);
+      if (button.matches('[data-filters-close]')) button.addEventListener('click', this.#close);
     });
     this.addEventListener('keydown', this.#key);
     document.addEventListener('click', this.#outside);
-    this.#restoreFocus();
   }
 
   disconnectedCallback() {
@@ -39,46 +40,88 @@ class VelmaeCollectionFilters extends HTMLElement {
     if (event.key === 'Escape') this.#close();
   };
 
-  get #focusKey() {
-    return `velmae:browse-focus:${location.pathname}:${this.#form.id}`;
-  }
+  // Ticking a box never reloads the page: the drawer keeps its scroll and focus, the count on the
+  // "Show N products" button updates in place, and the filters are applied when that button is pressed.
+  // Shopify: the button submits the form (filter.* params, state comes back from filter.values[].active).
+  // Static mock (form action is an .html file, nothing to filter server side): the same state filters the cards here.
+  #timer;
+  #pending;
+  #mock = false;
 
   #apply = event => {
-    const control = event.target;
-    if (!control.matches('select, input[type="checkbox"], input[type="number"]')) return;
+    if (!event.target.matches('select, input[type="checkbox"], input[type="number"]')) return;
     if (!this.#form.reportValidity()) return;
-    try {
-      sessionStorage.setItem(this.#focusKey, JSON.stringify({
-        name: control.name,
-        value: control.type === 'checkbox' ? control.value : null,
-        expires: Date.now() + 60_000
-      }));
-    } catch {
-      // Filtering still works when session storage is unavailable.
-    }
-    this.#form.requestSubmit();
+    clearTimeout(this.#timer);
+    this.#timer = setTimeout(() => this.#count(), 200);
   };
 
-  #restoreFocus() {
-    let previous;
-    try {
-      const value = sessionStorage.getItem(this.#focusKey);
-      sessionStorage.removeItem(this.#focusKey);
-      previous = JSON.parse(value);
-    } catch {
+  get #items() {
+    return Array.from(document.querySelectorAll('.blko-vm-collection-item'));
+  }
+
+  #state() {
+    const data = new FormData(this.#form);
+    const price = key => (data.get(key) === '' || data.get(key) === null ? null : Number(data.get(key)));
+    return {
+      stock: data.getAll('filter.v.availability'),
+      type: data.getAll('filter.p.product_type'),
+      shade: data.getAll('filter.v.option.shade'),
+      min: price('filter.v.price.gte'),
+      max: price('filter.v.price.lte')
+    };
+  }
+
+  #matches(item, state) {
+    const chips = Array.from(item.querySelectorAll('[data-shade][data-name]'));
+    const cents = chips.map(chip => Number(chip.dataset.price)).filter(Boolean);
+    const price = cents.length ? Math.min(...cents) / 100 : Number(item.querySelector('.blko-vm-price')?.textContent.match(/[\d.]+/)?.[0] || 0);
+    const inStock = chips.length ? chips.some(chip => chip.dataset.available !== 'false') : true;
+    return (!state.stock.length || state.stock.includes(inStock ? '1' : '0')) &&
+      (!state.type.length || state.type.includes(item.dataset.productType)) &&
+      (!state.shade.length || chips.some(chip => state.shade.includes(chip.dataset.name))) &&
+      (state.min === null || price >= state.min) && (state.max === null || price <= state.max);
+  }
+
+  #label(button, total) {
+    if (button) button.textContent = button.textContent.replace(/\d[\d,.]*/, total);
+  }
+
+  async #count() {
+    const done = this.#form.querySelector('[data-filters-apply]');
+    if (this.#mock) {
+      const state = this.#state();
+      this.#label(done, this.#items.filter(item => this.#matches(item, state)).length);
       return;
     }
-    if (!previous || previous.expires < Date.now()) return;
-    const control = Array.from(this.#form.elements).find(element =>
-      element.name === previous.name && (previous.value === null || element.value === previous.value)
-    );
-    const disclosure = this.querySelector('details');
-    disclosure.open = true;
-    const group = control?.closest('.blko-vm-collection-group');
-    if (group) group.open = true;
-    const target = control && !control.disabled ? control : (group || disclosure).querySelector('summary');
-    target?.focus();
+    this.#pending?.abort();
+    this.#pending = new AbortController();
+    const url = new URL(this.#form.action, location.href);
+    new FormData(this.#form).forEach((value, key) => { if (value !== '') url.searchParams.append(key, value); });
+    try {
+      const response = await fetch(url, { signal: this.#pending.signal });
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      this.#label(done, doc.querySelector('.blko-vm-collection-count')?.textContent.match(/\d[\d,.]*/)?.[0] || '');
+    } catch {
+      // The count stays as it was; pressing the button still applies the filters.
+    }
   }
+
+  #submit = () => {
+    if (!this.#mock) {
+      this.#form.requestSubmit();
+      return;
+    }
+    const state = this.#state();
+    let shown = 0;
+    this.#items.forEach(item => {
+      const match = this.#matches(item, state);
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+    const count = document.querySelector('.blko-vm-collection-count');
+    if (count) count.textContent = count.textContent.replace(/\d[\d,.]*/, shown);
+    this.#close();
+  };
 }
 
 if (!customElements.get('blko-vm-collection-filters')) {

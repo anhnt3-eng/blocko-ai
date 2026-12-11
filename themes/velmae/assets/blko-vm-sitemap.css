@@ -96,7 +96,7 @@
   .blko-vm-sitemap__head > *,
   .blko-vm-sitemap__groups { grid-column: 1 / -1; }
   .blko-vm-sitemap__jump { position: static; grid-column: 1 / -1; margin-inline: calc(-1 * var(--blko-vm-margin)); }
-  .blko-vm-sitemap__jump ul { display: flex; gap: var(--blko-vm-space-2); overflow-x: auto; padding: 0 var(--blko-vm-margin) var(--blko-vm-space-2); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .blko-vm-sitemap__jump ul { display: flex; gap: var(--blko-vm-space-2); overflow-x: auto; padding: 0 var(--blko-vm-margin) var(--blko-vm-space-2); scroll-snap-type: x proximity; }
   .blko-vm-sitemap__jump li { flex: none; scroll-snap-align: start; }
   .blko-vm-sitemap__jump a { padding: 10px 14px; border-radius: var(--blko-vm-radius-button, 3px); background: var(--color-card); color: var(--color-text) !important; text-decoration: none !important; }
   .blko-vm-sitemap__group { grid-template-columns: minmax(0, 1fr); }

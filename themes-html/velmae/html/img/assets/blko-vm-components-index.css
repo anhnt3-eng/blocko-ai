@@ -1,0 +1,5 @@
+.blko-vm-components-index { padding: 48px var(--blko-vm-margin, 24px); max-width: 960px; margin-inline: auto; }
+.blko-vm-components-index table { width: 100%; border-collapse: collapse; margin-block-start: 24px; font-size: 14px; }
+.blko-vm-components-index th, .blko-vm-components-index td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); text-align: start; }
+.blko-vm-components-index thead th { font-weight: 600; }
+.blko-vm-components-index tbody th { font-weight: 400; }

@@ -7,7 +7,7 @@
 .blko-vm-product-media:has(> [data-vm-thumbs-wrap][hidden]) { grid-template-columns:minmax(0,1fr); }
 .blko-vm-product-thumbs { display:grid; grid-template-rows:auto minmax(0,1fr) auto; justify-items:center; gap:8px; max-height:min(calc(100dvh - 48px),680px); }
 .blko-vm-product-thumbs[hidden] { display:none; }
-.blko-vm-product-thumbs-list { display:flex; flex-direction:column; gap:10px; overflow:auto; scrollbar-width:none; max-height:calc(5 * 95px + 4 * 10px); padding:2px; }
+.blko-vm-product-thumbs-list { display:flex; flex-direction:column; gap:10px; overflow:auto; max-height:calc(5 * 95px + 4 * 10px); padding:2px; }
 .blko-vm-product-thumbs-list button { flex:none; width:72px; height:90px; padding:0; border:1px solid transparent; border-radius:var(--blko-vm-radius-image, 8px); overflow:hidden; background:var(--color-card); cursor:pointer; opacity:.62; transition:opacity var(--blko-vm-micro, 160ms) ease-out, border-color var(--blko-vm-micro, 160ms) ease-out; }
 .blko-vm-product-thumbs-list button:hover { opacity:1; }
 .blko-vm-product-thumbs-list button[aria-current] { opacity:1; border-color:var(--color-text); }
@@ -18,8 +18,7 @@
 .blko-vm-product-round:disabled { opacity:.35; cursor:default; }
 .blko-vm-product-round .blko-vm-icon { width:18px; height:18px; }
 .blko-vm-product-stage { position:relative; min-width:0; }
-.blko-vm-product-gallery { display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:var(--blko-vm-radius-card, 8px); outline-offset:4px; }
-.blko-vm-product-gallery::-webkit-scrollbar { display:none; }
+.blko-vm-product-gallery { display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:var(--blko-vm-radius-card, 8px); outline-offset:4px; }
 .blko-vm-product-image { position:relative; margin:0; scroll-snap-align:start; overflow:hidden; background:var(--color-card); }
 .blko-vm-product-image img { display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; cursor:zoom-in; transition:transform 900ms cubic-bezier(.2,.7,.2,1); }
 @media (hover:hover) { .blko-vm-product-image:hover img { transform:scale(1.03); } }

@@ -1,3 +1,9 @@
+/* F12: one thin brand scrollbar for the page and every scroll area (drawers, overlays, rails, tab rows), defined once. Never hide it. */
+:root, * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--blko-ink) 40%, var(--blko-bg)) var(--blko-bg-alt); }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { border-radius: var(--blko-radius); background: color-mix(in srgb, var(--blko-ink) 40%, var(--blko-bg)); }
+*::-webkit-scrollbar-track { background: var(--blko-bg-alt); }
+
 .blko-vm-theme {
   --blko-vm-space-1: 4px;
   --blko-vm-space-2: 8px;
@@ -187,7 +193,6 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
   gap: 2px;
   overflow-x: auto;
   padding: 3px;
-  scrollbar-width: thin;
 }
 .blko-vm-card .blko-vm-card-form [data-card-shade-preview] .blko-vm-chip { flex: 0 0 auto; }
 .blko-vm-card .blko-vm-card-form [data-card-shade-preview] .blko-vm-chip:not(.blko-vm-chip--text) { width: 23px; min-height: 30px; }
@@ -375,8 +380,7 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 @keyframes vm-pulse { 0% { transform: scale(1); opacity: .6; } 75%, 100% { transform: scale(1.9); opacity: 0; } }
 
 /* Rails */
-[data-vm-rail] { position: relative; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
-[data-vm-rail]::-webkit-scrollbar { display: none; }
+[data-vm-rail] { position: relative; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; }
 [data-vm-rail] > * { scroll-snap-align: start; }
 [data-vm-rail-prev], [data-vm-rail-next] { transition: opacity var(--blko-vm-micro) ease-out, visibility var(--blko-vm-micro) ease-out; }
 [data-vm-rail-root][data-at-start] [data-vm-rail-prev],
