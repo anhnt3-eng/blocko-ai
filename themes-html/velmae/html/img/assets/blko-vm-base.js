@@ -78,7 +78,7 @@ define('blko-vm-store', class extends HTMLElement {
       return;
     }
     const trigger = event.target.closest('[data-cart-open], [data-blko-cart-open]');
-    if (!trigger || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (this.#open(trigger)) {
       event.preventDefault();
       this.refresh();

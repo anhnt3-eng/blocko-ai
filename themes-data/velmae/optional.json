@@ -1,0 +1,331 @@
+[
+  {
+    "id": "shade-finder",
+    "name": "Shade finder quiz",
+    "pages": [
+      "shade-finder"
+    ],
+    "blocks": [
+      "vm-shade-finder-quiz",
+      "vm-shade-finder-faq"
+    ],
+    "templates": [
+      "page.shade-finder"
+    ],
+    "locale_prefixes": [
+      "vm.shade_finder_quiz",
+      "blko_schema.vm.shade_finder_quiz",
+      "vm.shade_finder_faq",
+      "blko_schema.vm.shade_finder_faq"
+    ],
+    "assets": [
+      "blko-vm-finder-quiz.css",
+      "blko-vm-finder-quiz.js"
+    ],
+    "reason": "makeup only"
+  },
+  {
+    "id": "shades",
+    "name": "Shades guide",
+    "pages": [
+      "shades"
+    ],
+    "blocks": [
+      "vm-shades-hero",
+      "vm-shades-guide"
+    ],
+    "templates": [
+      "page.shades"
+    ],
+    "locale_prefixes": [
+      "vm.shades_hero",
+      "blko_schema.vm.shades_hero",
+      "vm.shades_guide",
+      "blko_schema.vm.shades_guide"
+    ],
+    "assets": [
+      "blko-vm-shades-guide.css",
+      "blko-vm-shades-hero.css"
+    ],
+    "reason": "makeup only"
+  },
+  {
+    "id": "shoppable-video",
+    "name": "Shoppable video with shade tints",
+    "pages": [
+      "index (home section)"
+    ],
+    "blocks": [
+      "vm-home-shoppable-video"
+    ],
+    "templates": [],
+    "locale_prefixes": [
+      "vm.home_shoppable_video",
+      "blko_schema.vm.home_shoppable_video"
+    ],
+    "assets": [
+      "blko-vm-home-shoppable-video.css",
+      "blko-vm-home-shoppable-video.js"
+    ],
+    "reason": "makeup only"
+  },
+  {
+    "id": "pro",
+    "name": "Pro program application",
+    "pages": [
+      "pro"
+    ],
+    "blocks": [
+      "vm-pro-apply",
+      "vm-pro-benefits",
+      "vm-pro-hero",
+      "vm-pro-range"
+    ],
+    "templates": [
+      "page.pro"
+    ],
+    "locale_prefixes": [
+      "vm.pro_apply",
+      "blko_schema.vm.pro_apply",
+      "vm.pro_benefits",
+      "blko_schema.vm.pro_benefits",
+      "vm.pro_hero",
+      "blko_schema.vm.pro_hero",
+      "vm.pro_range",
+      "blko_schema.vm.pro_range"
+    ],
+    "assets": [
+      "blko-vm-pro.css"
+    ],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "student",
+    "name": "Student discount",
+    "pages": [
+      "student"
+    ],
+    "blocks": [
+      "vm-student-hero",
+      "vm-student-starter",
+      "vm-student-steps",
+      "vm-student-faq"
+    ],
+    "templates": [
+      "page.student"
+    ],
+    "locale_prefixes": [
+      "vm.student_hero",
+      "blko_schema.vm.student_hero",
+      "vm.student_starter",
+      "blko_schema.vm.student_starter",
+      "vm.student_steps",
+      "blko_schema.vm.student_steps",
+      "vm.student_faq",
+      "blko_schema.vm.student_faq"
+    ],
+    "assets": [
+      "blko-vm-student.css"
+    ],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "events",
+    "name": "Events",
+    "pages": [
+      "events"
+    ],
+    "blocks": [
+      "vm-events-hero",
+      "vm-events-list",
+      "vm-events-session",
+      "vm-events-faq"
+    ],
+    "templates": [
+      "page.events"
+    ],
+    "locale_prefixes": [
+      "vm.events_hero",
+      "blko_schema.vm.events_hero",
+      "vm.events_list",
+      "blko_schema.vm.events_list",
+      "vm.events_session",
+      "blko_schema.vm.events_session",
+      "vm.events_faq",
+      "blko_schema.vm.events_faq"
+    ],
+    "assets": [],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "guarantee",
+    "name": "Guarantee claim form",
+    "pages": [
+      "guarantee"
+    ],
+    "blocks": [
+      "vm-guarantee-hero",
+      "vm-guarantee-request",
+      "vm-guarantee-steps",
+      "vm-guarantee-cover",
+      "vm-guarantee-faq",
+      "vm-guarantee-band"
+    ],
+    "templates": [
+      "page.guarantee"
+    ],
+    "locale_prefixes": [
+      "vm.guarantee_hero",
+      "blko_schema.vm.guarantee_hero",
+      "vm.guarantee_request",
+      "blko_schema.vm.guarantee_request",
+      "vm.guarantee_steps",
+      "blko_schema.vm.guarantee_steps",
+      "vm.guarantee_cover",
+      "blko_schema.vm.guarantee_cover",
+      "vm.guarantee_faq",
+      "blko_schema.vm.guarantee_faq",
+      "vm.guarantee_band",
+      "blko_schema.vm.guarantee_band"
+    ],
+    "assets": [],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "planet",
+    "name": "Sustainability ledger",
+    "pages": [
+      "planet"
+    ],
+    "blocks": [
+      "vm-planet-hero",
+      "vm-planet-ledger",
+      "vm-planet-progress",
+      "vm-planet-refill",
+      "vm-planet-faq"
+    ],
+    "templates": [
+      "page.planet"
+    ],
+    "locale_prefixes": [
+      "vm.planet_hero",
+      "blko_schema.vm.planet_hero",
+      "vm.planet_ledger",
+      "blko_schema.vm.planet_ledger",
+      "vm.planet_progress",
+      "blko_schema.vm.planet_progress",
+      "vm.planet_refill",
+      "blko_schema.vm.planet_refill",
+      "vm.planet_faq",
+      "blko_schema.vm.planet_faq"
+    ],
+    "assets": [
+      "blko-vm-planet.css"
+    ],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "recycling",
+    "name": "Recycling mail-back",
+    "pages": [
+      "recycling",
+      "product (recycle section)"
+    ],
+    "blocks": [
+      "vm-recycling-guide",
+      "vm-recycling-mailback",
+      "vm-recycling-steps",
+      "vm-product-recycle"
+    ],
+    "templates": [
+      "page.recycling"
+    ],
+    "locale_prefixes": [
+      "vm.recycling_guide",
+      "blko_schema.vm.recycling_guide",
+      "vm.recycling_mailback",
+      "blko_schema.vm.recycling_mailback",
+      "vm.recycling_steps",
+      "blko_schema.vm.recycling_steps",
+      "vm.product_recycle",
+      "blko_schema.vm.product_recycle"
+    ],
+    "assets": [
+      "blko-vm-recycling.css",
+      "blko-vm-recycling.js"
+    ],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "refill",
+    "name": "Refill program",
+    "pages": [
+      "refill"
+    ],
+    "blocks": [
+      "vm-refill-main"
+    ],
+    "templates": [
+      "page.refill"
+    ],
+    "locale_prefixes": [
+      "vm.refill_main",
+      "blko_schema.vm.refill_main"
+    ],
+    "assets": [],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "order-tracking",
+    "name": "Order tracking page",
+    "pages": [
+      "order-tracking"
+    ],
+    "blocks": [
+      "vm-order-tracking-main"
+    ],
+    "templates": [
+      "page.order-tracking"
+    ],
+    "locale_prefixes": [
+      "vm.order_tracking_main",
+      "blko_schema.vm.order_tracking_main"
+    ],
+    "assets": [],
+    "reason": "no app in Blocko"
+  },
+  {
+    "id": "affiliates",
+    "name": "Affiliate application",
+    "pages": [
+      "affiliates"
+    ],
+    "blocks": [
+      "vm-affiliates-apply",
+      "vm-affiliates-guidelines",
+      "vm-affiliates-hero",
+      "vm-affiliates-how",
+      "vm-affiliates-kit"
+    ],
+    "templates": [
+      "page.affiliates"
+    ],
+    "locale_prefixes": [
+      "vm.affiliates_apply",
+      "blko_schema.vm.affiliates_apply",
+      "vm.affiliates_guidelines",
+      "blko_schema.vm.affiliates_guidelines",
+      "vm.affiliates_hero",
+      "blko_schema.vm.affiliates_hero",
+      "vm.affiliates_how",
+      "blko_schema.vm.affiliates_how",
+      "vm.affiliates_kit",
+      "blko_schema.vm.affiliates_kit"
+    ],
+    "assets": [
+      "blko-vm-affiliates.css",
+      "blko-vm-affiliates.js"
+    ],
+    "reason": "no app in Blocko"
+  }
+]
