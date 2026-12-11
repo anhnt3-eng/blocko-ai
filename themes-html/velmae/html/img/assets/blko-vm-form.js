@@ -11,6 +11,12 @@ document.querySelectorAll('[data-vmf]').forEach((root) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.checkValidity()) { fail(); form.reportValidity(); return; }
+    if (root.dataset.vmfMatch) {
+      const [a, b] = root.dataset.vmfMatch.split(',').map((s) => form.querySelector(s));
+      const min = +root.dataset.vmfMin || 0;
+      if (a.value !== b.value || a.value.length < min) { a.setAttribute('aria-invalid', 'true'); b.setAttribute('aria-invalid', 'true'); fail(); return; }
+    }
+    form.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
     if (status) status.textContent = '';
     set('success');
     done?.querySelector('[tabindex="-1"]')?.focus();

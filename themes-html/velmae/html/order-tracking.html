@@ -55,6 +55,7 @@
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
   <link rel="stylesheet" href="img/assets/blko-vm-page-hero.css"><link rel="stylesheet" href="img/assets/blko-vm-icon-row.css"><link rel="stylesheet" href="img/assets/blko-vm-image-band.css"><link rel="stylesheet" href="img/assets/blko-vm-next-links.css"><link rel="stylesheet" href="img/assets/blko-vm-icon.css">
+<link rel="stylesheet" href="img/assets/blko-vm-order-journey.css"><link rel="stylesheet" href="img/assets/blko-vm-account-flow.css"><script type="module" src="img/assets/blko-vm-account-flow.js"></script>
 </head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="/cart">
@@ -762,7 +763,7 @@
 
     <div data-track-view="account">
       <div class="blko-vm-track-me" data-vm-reveal="up"><h2 class="blko-vm-h3">Hi Maya</h2>
-        <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="account.html">All orders</a><a class="blko-vm-link" href="account.html">Log out</a></p>
+        <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="account.html">All orders</a><a class="blko-vm-link" href="login.html?signedout=1" data-vm-signout>Log out</a></p>
       </div>
       
         <article class="blko-vm-track-latest" data-vm-reveal="up" aria-labelledby="track-main-latest">
@@ -771,12 +772,8 @@
             <h3 class="blko-vm-h2" id="track-main-latest">Order #1064</h3>
             <p class="blko-vm-small">Placed December 3, 2026</p>
             
-              <ol class="blko-vm-track-timeline" aria-label="Delivery progress">
-                <li class="is-done"><span>Ordered</span><span class="blko-vm-small">Dec 3</span></li>
-                <li class="is-done"><span>Shipped</span><span class="blko-vm-small">Dec 4</span></li>
-                <li class="is-done" aria-current="step"><span>Out for delivery</span><span class="blko-vm-small">Today</span></li>
-                <li><span>Delivered</span></li>
-              </ol>
+              <!--vmj-track--><section data-blko-block="vm-order-journey" class="vmj" data-vmj data-blko-mock><div class="vmj__wrap"><div class="vmj__view" data-vmj-view="out"><ol class="vmj__steps" style="--vmj-n:6" aria-label="Order progress"><li class="vmj__step" data-status="done" data-line="on"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-bag"/></svg></span><span class="vmj__label">Order placed</span><span class="vmj__date">29 Nov, 10:42</span></li><li class="vmj__step" data-status="done" data-line="on"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-lock"/></svg></span><span class="vmj__label">Payment confirmed</span><span class="vmj__date">29 Nov, 10:43</span></li><li class="vmj__step" data-status="done" data-line="on"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-box"/></svg></span><span class="vmj__label">Packed</span><span class="vmj__date" data-blko-mock>30 Nov, 16:05</span></li><li class="vmj__step" data-status="done" data-line="accent"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-truck"/></svg></span><span class="vmj__label">Shipped</span><span class="vmj__date" data-blko-mock>1 Dec, 09:15</span></li><li class="vmj__step" data-status="current" data-line="off" aria-current="step"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-pin"/></svg></span><span class="vmj__label">Out for delivery</span><span class="vmj__date" data-blko-mock>3 Dec, 08:30</span><p class="vmj__note" data-blko-mock>Out for delivery today.</p></li><li class="vmj__step" data-status="future" data-line="off"><span class="vmj__dot"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-check"/></svg></span><span class="vmj__label">Delivered</span><span class="vmj__date" data-blko-mock>Not yet</span></li></ol></div></div></section>
+<!--/vmj-track-->
             
             <div class="blko-vm-track-latest__actions">
               

@@ -22,3 +22,4 @@
 .vmr__totals dt{color:var(--blko-body)}.vmr__totals dd{margin:0}
 .vmr__totals .vmr__total{padding-top:10px;border-top:1px solid var(--blko-line);font-weight:600;color:var(--blko-ink)}
 @media (max-width:760px){.vmr__list{grid-template-columns:minmax(0,1fr)}.vmr__item{grid-template-columns:auto minmax(0,1fr)}.vmr__side{grid-column:2;grid-row:auto;justify-items:start}.vmr__totals{margin-left:0}}
+.vmr__acts{display:flex;flex-wrap:wrap;gap:10px}

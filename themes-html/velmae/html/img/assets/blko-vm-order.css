@@ -1,0 +1,2 @@
+/* vm-order: one order detail page that shows the order named in ?order= (mock). Tokens: --blko-* only. */
+[data-vmo-order][hidden]{display:none}

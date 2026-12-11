@@ -79,7 +79,6 @@
         }
       ],
       "collections": [
-        "bestsellers",
         "sets"
       ],
       "pages": [
@@ -92,7 +91,9 @@
       "shop_brand": [],
       "apps": [],
       "customer": [],
-      "dynamic": [],
+      "dynamic": [
+        "collections[shelf_handle]"
+      ],
       "option_names": [
         "shade"
       ]
@@ -420,9 +421,7 @@
         "options": true
       },
       "metafields": [],
-      "collections": [
-        "bestsellers"
-      ],
+      "collections": [],
       "pages": [
         "shade-finder"
       ],
@@ -433,7 +432,9 @@
       "shop_brand": [],
       "apps": [],
       "customer": [],
-      "dynamic": [],
+      "dynamic": [
+        "collections[best_handle]"
+      ],
       "option_names": [
         "shade"
       ]
@@ -459,9 +460,7 @@
         "options": true
       },
       "metafields": [],
-      "collections": [
-        "bestsellers"
-      ],
+      "collections": [],
       "pages": [
         "shade-finder"
       ],
@@ -472,7 +471,9 @@
       "shop_brand": [],
       "apps": [],
       "customer": [],
-      "dynamic": [],
+      "dynamic": [
+        "collections[best_handle]"
+      ],
       "option_names": [
         "shade"
       ]
@@ -3169,6 +3170,7 @@
       "snippets": [
         "blko-vm-rating",
         "vm-asset",
+        "vm-best-handle",
         "vm-url"
       ],
       "product": {
@@ -3197,9 +3199,7 @@
           "fields": []
         }
       ],
-      "collections": [
-        "bestsellers"
-      ],
+      "collections": [],
       "pages": [
         "account",
         "shade-finder"
@@ -3215,7 +3215,10 @@
       "customer": [
         "*"
       ],
-      "dynamic": []
+      "dynamic": [
+        "collections[sp_handle]",
+        "collections[vb_first]"
+      ]
     },
     "vm-sets-builder": {
       "name": "Sets builder",
@@ -3769,6 +3772,77 @@
         "*"
       ],
       "dynamic": []
+    }
+  },
+  "accounts": {
+    "classic_vs_new": "HTML keeps the full classic flows (login, register, recover, reset, activate, addresses manager). The Liquid picks one system with the theme setting customer_accounts_mode (classic | new). Shopify gives Liquid no property that tells new from classic accounts: shop.customer_accounts_enabled only says a login link is shown, shop.customer_accounts_optional only says accounts are optional at checkout (docs: https://shopify.dev/docs/api/liquid/objects/shop). The routes below redirect to the new customer accounts when those are on (docs: https://shopify.dev/docs/api/liquid/objects/routes), so linking through routes is safe in both systems.",
+    "setting": {
+      "id": "customer_accounts_mode",
+      "options": [
+        "new",
+        "classic"
+      ],
+      "default": "new",
+      "note": "blocko-beauty uses new customer accounts"
+    },
+    "note": "Address manager and order journey apply to classic accounts. On new-accounts stores order pages and addresses are Shopify-hosted."
+  },
+  "order_journey": {
+    "block": "vm-order-journey",
+    "applies_to": [
+      "classic accounts: account-order, account order cards",
+      "order-tracking (all store types)"
+    ],
+    "new_accounts": "Order pages are Shopify-hosted on new customer accounts, so the theme timeline applies to classic accounts and to order-tracking only.",
+    "steps": [
+      {
+        "step": "Order placed",
+        "liquid": "order.created_at",
+        "real": true
+      },
+      {
+        "step": "Payment confirmed",
+        "liquid": "order.financial_status (paid, partially_paid, refunded...)",
+        "real": true
+      },
+      {
+        "step": "Packed",
+        "liquid": "fulfillment.created_at (when a fulfillment exists)",
+        "real": true,
+        "note": "Shopify has no separate packed event; shown with the fulfillment date"
+      },
+      {
+        "step": "Shipped",
+        "liquid": "fulfillment.created_at, fulfillment.tracking_company, fulfillment.tracking_number, fulfillment.tracking_url",
+        "real": true
+      },
+      {
+        "step": "Out for delivery",
+        "liquid": null,
+        "real": false,
+        "note": "Liquid does NOT expose carrier events. Not rendered in Liquid."
+      },
+      {
+        "step": "Delivered",
+        "liquid": "fulfillment.status delivered is not exposed on every plan; no delivery date in Liquid",
+        "real": false,
+        "note": "Not rendered in Liquid unless the order is fulfilled; link to the carrier instead."
+      }
+    ],
+    "cancelled": {
+      "liquid": "order.cancelled, order.cancelled_at, order.cancel_reason (customer, declined, fraud, inventory, staff, other)",
+      "render": "stopped journey in the error colour with the mapped reason"
+    },
+    "refunded": {
+      "liquid": "order.financial_status == 'refunded' or 'partially_refunded'",
+      "render": "stopped journey with the refund line"
+    },
+    "liquid_rule": "The journey stops at the last real step. After it the page shows Track with carrier (fulfillment.tracking_url). Never invent dates for in-transit, out for delivery or delivered. In the HTML mock those steps carry data-blko-mock.",
+    "split_shipments": "One journey per order.fulfillments item",
+    "address_book": {
+      "block": "vm-address-book",
+      "classic": "{% form 'customer_address' %}, customer.addresses, customer.default_address",
+      "new": "routes.account_profile_url or routes.account_url"
     }
   }
 }

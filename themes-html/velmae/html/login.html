@@ -55,6 +55,7 @@
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
   <link rel="stylesheet" href="img/assets/blko-vm-page-hero.css"><link rel="stylesheet" href="img/assets/blko-vm-icon-row.css"><link rel="stylesheet" href="img/assets/blko-vm-image-band.css"><link rel="stylesheet" href="img/assets/blko-vm-next-links.css"><link rel="stylesheet" href="img/assets/blko-vm-icon.css">
+<link rel="stylesheet" href="img/assets/blko-vm-account-flow.css"><script type="module" src="img/assets/blko-vm-account-flow.js"></script>
 </head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="/cart">
@@ -759,12 +760,12 @@
 
 <section data-blko-block="vm-login-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container blko-vm-p7-login-layout">
-<div class="blko-vm-p7-login-copy"><form method="post" action="login.html?scheme=porcelain#customer-login" id="customer-login" accept-charset="UTF-8"><input type="hidden" name="form_type" value="customer_login">
+<div class="blko-vm-p7-login-copy"><form method="post" action="login.html?scheme=porcelain#customer-login" id="customer-login" data-vm-flow="login" accept-charset="UTF-8"><input type="hidden" name="form_type" value="customer_login">
 
 <label class="blko-vm-p7-field" for="login-main-customer-email">Email<input class="blko-vm-input" id="login-main-customer-email" name="customer[email]" type="email" autocomplete="email" required></label><label class="blko-vm-p7-field" for="login-main-customer-password">Password<input class="blko-vm-input" id="login-main-customer-password" name="customer[password]" type="password" autocomplete="current-password" required></label>
 <button class="blko-vm-button" type="submit">Sign in</button>
 </form>
-<form method="post" action="login.html?scheme=porcelain#recover" id="recover" accept-charset="UTF-8"><input type="hidden" name="form_type" value="recover_customer_password">
+<form method="post" action="login.html?scheme=porcelain#recover" id="recover" data-vm-flow="recover" accept-charset="UTF-8"><input type="hidden" name="form_type" value="recover_customer_password">
 <details class="blko-vm-p7-recover">
 <summary>Forgot your password?</summary>
 

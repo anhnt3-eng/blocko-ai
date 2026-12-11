@@ -13,9 +13,7 @@
    "alt": "A wide shelf of Velmae products in natural light",
    "pages": [
     "404",
-    "quality",
-    "sitemap",
-    "where-to-buy"
+    "sitemap"
    ],
    "bytes": 88538
   },
@@ -30,14 +28,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Brow gel and a brush in warm light",
    "pages": [
-    "account-reset-password",
-    "education",
-    "list-collections",
     "login",
-    "privacy-request",
-    "product-sold-out",
-    "register",
-    "wholesale"
+    "register"
    ],
    "bytes": 127782
   },
@@ -52,12 +44,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Cheek and lip balm in soft light",
    "pages": [
-    "list-collections",
     "policy-terms-of-service",
-    "privacy-request",
-    "search-empty",
     "store-locator",
-    "wholesale",
     "wishlist"
    ],
    "bytes": 104474
@@ -73,14 +61,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Complexion products arranged in warm window light",
    "pages": [
-    "account-reset-password",
-    "gift-offer",
-    "list-collections",
     "policy-refund-policy",
-    "policy-terms-of-service",
-    "privacy-request",
-    "search-empty",
-    "wholesale"
+    "policy-terms-of-service"
    ],
    "bytes": 107982
   },
@@ -95,13 +77,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Skin prep products on a bathroom shelf in daylight",
    "pages": [
-    "education",
     "gift-card",
-    "landing",
-    "list-collections",
-    "policy-privacy-policy",
-    "regimen",
-    "search-empty"
+    "policy-privacy-policy"
    ],
    "bytes": 94534
   },
@@ -117,12 +94,8 @@
    "alt": "A person blending tint along the jaw",
    "pages": [
     "contact",
-    "giveaway-rules",
-    "ingredient-spotlight",
     "order-tracking",
-    "pages",
-    "policy-privacy-policy",
-    "quality"
+    "policy-privacy-policy"
    ],
    "bytes": 116828
   },
@@ -137,13 +110,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "A person touching up their skin in daylight",
    "pages": [
-    "account-addresses",
-    "account-reset-password",
     "faq",
-    "gift-guide",
-    "list-collections",
-    "quality",
-    "signup"
+    "list-collections"
    ],
    "bytes": 126900
   },
@@ -159,11 +127,7 @@
    "alt": "Two people getting ready side by side",
    "pages": [
     "accessibility",
-    "gift-guide",
-    "policy-privacy-policy",
-    "press",
-    "signup",
-    "subscription"
+    "policy-privacy-policy"
    ],
    "bytes": 119728
   },
@@ -179,11 +143,7 @@
    "alt": "A person holding a glass tint bottle",
    "pages": [
     "faq",
-    "gift-offer",
-    "insiders-waitlist",
-    "policy-terms-of-service",
-    "press",
-    "signup"
+    "policy-terms-of-service"
    ],
    "bytes": 98764
   },
@@ -199,12 +159,8 @@
    "alt": "A person checking their skin in a mirror in the morning",
    "pages": [
     "account",
-    "bundle-builder",
-    "coming-soon",
-    "insiders-waitlist",
     "legal",
-    "policy-shipping-policy",
-    "press"
+    "policy-shipping-policy"
    ],
    "bytes": 191628
   },
@@ -221,11 +177,7 @@
    "pages": [
     "faq",
     "gift-card",
-    "gift-offer",
-    "landing",
     "order-tracking",
-    "product-sold-out",
-    "reviews",
     "store-locator",
     "wishlist"
    ],
@@ -244,7 +196,6 @@
    "pages": [
     "account",
     "page",
-    "product-sold-out",
     "sitemap",
     "store-locator"
    ],
@@ -277,7 +228,6 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "A drop of tint on glass",
    "pages": [
-    "ingredient-spotlight",
     "policy-shipping-policy",
     "store-locator"
    ],
@@ -312,14 +262,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Complexion products on a limestone vanity",
    "pages": [
-    "account-addresses",
-    "coming-soon",
     "legal",
-    "password",
-    "press",
-    "store-locator",
-    "where-to-buy",
-    "why-us"
+    "store-locator"
    ],
    "bytes": 207398
   },
@@ -349,9 +293,6 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light",
    "pages": [
-    "ambassador",
-    "careers",
-    "cart-empty",
     "legal",
     "login",
     "policy-refund-policy",
@@ -370,12 +311,8 @@
    "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
    "alt": "Setting a brow with gel",
    "pages": [
-    "account-order",
-    "insiders-waitlist",
     "policy-terms-of-service",
-    "product-sold-out",
-    "search",
-    "subscription"
+    "search"
    ],
    "bytes": 12686
   },
@@ -391,11 +328,8 @@
    "alt": "Lip balm on the lips",
    "pages": [
     "account",
-    "account-order",
     "contact",
-    "insiders-waitlist",
-    "search",
-    "subscription"
+    "search"
    ],
    "bytes": 11070
   },
@@ -412,8 +346,6 @@
    "pages": [
     "404",
     "account",
-    "account-order",
-    "product-sold-out",
     "search"
    ],
    "bytes": 13500
@@ -431,31 +363,9 @@
    "pages": [
     "account",
     "policy-refund-policy",
-    "product-sold-out",
-    "regimen",
-    "search",
-    "subscription"
+    "search"
    ],
    "bytes": 15912
-  },
-  {
-   "file": "img/assets/blko-vm-_lifestyle--about--natural-light-studio.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 90,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A person smiling by a window beside a tint bottle",
-   "pages": [
-    "account-activate",
-    "account-order",
-    "ambassador",
-    "reviews",
-    "search-empty",
-    "why-us"
-   ]
   },
   {
    "file": "img/assets/blko-vm-_lifestyle--about--small-colour-lab.webp",
@@ -468,51 +378,7 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "Shade swatches and tools on a table in the colour lab",
    "pages": [
-    "education",
-    "press",
-    "where-to-buy"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp",
-   "size": [
-    1536,
-    658
-   ],
-   "kb": 61,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "Cheek and lip balm open on a pale shelf",
-   "pages": [
-    "giveaway-rules"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-_lifestyle--collection-banners--complexion.webp",
-   "size": [
-    1536,
-    658
-   ],
-   "kb": 85,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "Complexion products on a shelf in warm light",
-   "pages": [
-    "ingredient-spotlight"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-_lifestyle--collection-banners--sets-and-kits.webp",
-   "size": [
-    1536,
-    658
-   ],
-   "kb": 141,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The sample kit and bottles on a shelf",
-   "pages": [
-    "gift-guide"
+    "why-us"
    ]
   },
   {
@@ -526,9 +392,8 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A Velmae kit and bottles on a stone terrace",
    "pages": [
-    "careers",
     "list-collections",
-    "pages"
+    "quality"
    ]
   },
   {
@@ -542,8 +407,7 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A Velmae kit and bottles on a stone terrace at golden hour",
    "pages": [
-    "landing",
-    "why-us"
+    "careers"
    ]
   },
   {
@@ -557,12 +421,7 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A person touching their skin in warm light",
    "pages": [
-    "account-activate",
-    "ambassador",
-    "password",
-    "reviews",
-    "search-empty",
-    "why-us"
+    "password"
    ]
   },
   {
@@ -576,13 +435,8 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A person laughing in the sun",
    "pages": [
-    "account-addresses",
-    "bundle-builder",
-    "coming-soon",
-    "insiders-waitlist",
     "list-collections",
-    "password",
-    "press"
+    "password"
    ]
   },
   {
@@ -596,66 +450,7 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A Velmae gift card in a pink envelope",
    "pages": [
-    "gift-guide",
     "gift-offer"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-_lifestyle--textures--serum-dropper.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 83,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A drop of serum falling from a dropper",
-   "pages": [
-    "education",
-    "ingredient-spotlight"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-barrier-serum--30-ml.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 59,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The barrier serum bottle with its dropper",
-   "pages": [
-    "regimen"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-brow-set-gel--on-skin.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 122,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A person brushing a brow with gel",
-   "pages": [
-    "gift-guide"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-brow-set-gel--packshot.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 46,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "Brow set gel",
-   "pages": [
-    "bundle-builder",
-    "reviews"
    ]
   },
   {
@@ -669,45 +464,1618 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A person pressing balm onto the cheek",
    "pages": [
-    "account-activate",
-    "careers",
-    "cart-empty",
-    "gift-guide",
-    "why-us"
+    "password"
    ]
   },
   {
-   "file": "img/assets/blko-vm-cheek-lip-balm--packshot.webp",
+   "file": "img/assets/blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp",
    "size": [
-    1024,
-    1536
+    983,
+    1228
    ],
-   "kb": 45,
-   "source": "own",
+   "kb": 57,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling by a window beside a tint bottle",
+   "pages": [
+    "account-activate",
+    "account-order"
+   ],
+   "crop_of": "_lifestyle--about--natural-light-studio",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 59,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling by a window beside a tint bottle",
+   "pages": [
+    "education",
+    "privacy-request"
+   ],
+   "crop_of": "_lifestyle--about--natural-light-studio",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 53,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling by a window beside a tint bottle",
+   "pages": [
+    "product-sold-out",
+    "wholesale"
+   ],
+   "crop_of": "_lifestyle--about--natural-light-studio",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp",
+   "size": [
+    1000,
+    563
+   ],
+   "kb": 43,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Shade swatches and tools on a table in the colour lab",
+   "pages": [
+    "education",
+    "press"
+   ],
+   "crop_of": "_lifestyle--about--small-colour-lab",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--about--small-colour-lab-1.webp",
+   "size": [
+    1000,
+    562
+   ],
+   "kb": 42,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Shade swatches and tools on a table in the colour lab",
+   "pages": [
+    "where-to-buy"
+   ],
+   "crop_of": "_lifestyle--about--small-colour-lab",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--collection-banners--brow-0.webp",
+   "size": [
+    1000,
+    428
+   ],
+   "kb": 9,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Brow gel and brush on a pale shelf",
+   "pages": [
+    "gift-guide"
+   ],
+   "crop_of": "_lifestyle--collection-banners--brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--collection-banners--complexion-0.webp",
+   "size": [
+    1000,
+    428
+   ],
+   "kb": 9,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Complexion products on a shelf in warm light",
+   "pages": [
+    "where-to-buy"
+   ],
+   "crop_of": "_lifestyle--collection-banners--complexion",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--collection-banners--sets-and-kits-0.webp",
+   "size": [
+    1000,
+    428
+   ],
+   "kb": 21,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The sample kit and bottles on a shelf",
+   "pages": [
+    "pages"
+   ],
+   "crop_of": "_lifestyle--collection-banners--sets-and-kits",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--collection-banners--shop-all-0.webp",
+   "size": [
+    1000,
+    428
+   ],
+   "kb": 12,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A wide shelf of Velmae products in natural light",
+   "pages": [
+    "landing"
+   ],
+   "crop_of": "_lifestyle--collection-banners--shop-all",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--brow-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 89,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A brow being brushed with gel",
+   "pages": [
+    "account-reset-password",
+    "list-collections"
+   ],
+   "crop_of": "_lifestyle--home--brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--brow-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 79,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A brow being brushed with gel",
+   "pages": [
+    "education",
+    "privacy-request"
+   ],
+   "crop_of": "_lifestyle--home--brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--brow-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 91,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A brow being brushed with gel",
+   "pages": [
+    "ingredient-spotlight",
+    "wholesale"
+   ],
+   "crop_of": "_lifestyle--home--brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--campaign-sets-0.webp",
+   "size": [
+    1000,
+    562
+   ],
+   "kb": 36,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A Velmae kit and bottles on a stone terrace at golden hour",
+   "pages": [
+    "ingredient-spotlight"
+   ],
+   "crop_of": "_lifestyle--home--campaign-sets",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--campaign-sets-mobile-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 50,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A Velmae kit and bottles on a stone terrace",
+   "pages": [
+    "giveaway-rules"
+   ],
+   "crop_of": "_lifestyle--home--campaign-sets-mobile",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--cheek-and-lip-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 54,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling with a cheek and lip balm in hand",
+   "pages": [
+    "list-collections",
+    "quality"
+   ],
+   "crop_of": "_lifestyle--home--cheek-and-lip",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 62,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling with a cheek and lip balm in hand",
+   "pages": [
+    "privacy-request",
+    "search-empty"
+   ],
+   "crop_of": "_lifestyle--home--cheek-and-lip",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--cheek-and-lip-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 65,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person smiling with a cheek and lip balm in hand",
+   "pages": [
+    "wholesale"
+   ],
+   "crop_of": "_lifestyle--home--cheek-and-lip",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--complexion-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 68,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person holding a tint bottle by a window",
+   "pages": [
+    "account-reset-password",
+    "list-collections"
+   ],
+   "crop_of": "_lifestyle--home--complexion",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--complexion-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 83,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person holding a tint bottle by a window",
+   "pages": [
+    "gift-offer",
+    "landing"
+   ],
+   "crop_of": "_lifestyle--home--complexion",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--complexion-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 55,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person holding a tint bottle by a window",
+   "pages": [
+    "pages",
+    "search-empty"
+   ],
+   "crop_of": "_lifestyle--home--complexion",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--hero-0.webp",
+   "size": [
+    1000,
+    563
+   ],
+   "kb": 23,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person touching their skin in warm light",
+   "pages": [
+    "account-activate",
+    "why-us"
+   ],
+   "crop_of": "_lifestyle--home--hero",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--hero-1.webp",
+   "size": [
+    1000,
+    562
+   ],
+   "kb": 38,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person touching their skin in warm light",
+   "pages": [
+    "reviews",
+    "search-empty"
+   ],
+   "crop_of": "_lifestyle--home--hero",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--hero-2.webp",
+   "size": [
+    1000,
+    564
+   ],
+   "kb": 21,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person touching their skin in warm light",
+   "pages": [
+    "ambassador"
+   ],
+   "crop_of": "_lifestyle--home--hero",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--skin-prep-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 60,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with skin tint bottles on a table",
+   "pages": [
+    "account-reset-password",
+    "list-collections"
+   ],
+   "crop_of": "_lifestyle--home--skin-prep",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--skin-prep-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 61,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with skin tint bottles on a table",
+   "pages": [
+    "giveaway-rules",
+    "quality"
+   ],
+   "crop_of": "_lifestyle--home--skin-prep",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--home--skin-prep-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 59,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with skin tint bottles on a table",
+   "pages": [
+    "regimen",
+    "search-empty"
+   ],
+   "crop_of": "_lifestyle--home--skin-prep",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--blending-tint-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 84,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person blending tint along the jaw",
+   "pages": [
+    "press",
+    "subscription"
+   ],
+   "crop_of": "_lifestyle--people--blending-tint",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--blending-tint-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 62,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person blending tint along the jaw",
+   "pages": [
+    "gift-guide",
+    "signup"
+   ],
+   "crop_of": "_lifestyle--people--blending-tint",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 86,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person applying balm in a hand mirror",
+   "pages": [
+    "account-addresses",
+    "gift-offer"
+   ],
+   "crop_of": "_lifestyle--people--daylight-touch-up",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 70,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person applying balm in a hand mirror",
+   "pages": [
+    "press",
+    "signup"
+   ],
+   "crop_of": "_lifestyle--people--daylight-touch-up",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--daylight-touch-up-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 87,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person applying balm in a hand mirror",
+   "pages": [
+    "gift-guide"
+   ],
+   "crop_of": "_lifestyle--people--daylight-touch-up",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 73,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Two people getting ready side by side",
+   "pages": [
+    "bundle-builder",
+    "press"
+   ],
+   "crop_of": "_lifestyle--people--getting-ready-side-by-side",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 76,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Two people getting ready side by side",
+   "pages": [
+    "insiders-waitlist",
+    "signup"
+   ],
+   "crop_of": "_lifestyle--people--getting-ready-side-by-side",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 61,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person holding a glass tint bottle",
+   "pages": [
+    "bundle-builder",
+    "press"
+   ],
+   "crop_of": "_lifestyle--people--holding-glass-bottle",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 57,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person holding a glass tint bottle",
+   "pages": [
+    "coming-soon",
+    "insiders-waitlist"
+   ],
+   "crop_of": "_lifestyle--people--holding-glass-bottle",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 114,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person laughing in the sun",
+   "pages": [
+    "why-us"
+   ],
+   "crop_of": "_lifestyle--people--laughing-in-sun",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 90,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person laughing in the sun",
+   "pages": [
+    "coming-soon",
+    "press"
+   ],
+   "crop_of": "_lifestyle--people--laughing-in-sun",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--laughing-in-sun-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 106,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person laughing in the sun",
+   "pages": [
+    "insiders-waitlist"
+   ],
+   "crop_of": "_lifestyle--people--laughing-in-sun",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--morning-mirror-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 46,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person checking their skin in a mirror in the morning",
+   "pages": [
+    "careers",
+    "coming-soon"
+   ],
+   "crop_of": "_lifestyle--people--morning-mirror",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--morning-mirror-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 54,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person checking their skin in a mirror in the morning",
+   "pages": [
+    "where-to-buy"
+   ],
+   "crop_of": "_lifestyle--people--morning-mirror",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--programs--gift-card-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 63,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A Velmae gift card in a pink envelope",
+   "pages": [
+    "gift-guide"
+   ],
+   "crop_of": "_lifestyle--programs--gift-card",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--programs--sample-kit-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 77,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The shade sample kit open on a table",
+   "pages": [
+    "gift-offer",
+    "reviews"
+   ],
+   "crop_of": "_lifestyle--programs--sample-kit",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--programs--sample-kit-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 75,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The shade sample kit open on a table",
+   "pages": [
+    "landing",
+    "product-sold-out"
+   ],
+   "crop_of": "_lifestyle--programs--sample-kit",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--programs--shade-finder-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 69,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A hand holding a card of shade swatches",
+   "pages": [
+    "product-sold-out"
+   ],
+   "crop_of": "_lifestyle--programs--shade-finder",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 28,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A drop of serum falling from a dropper",
+   "pages": [
+    "education",
+    "ingredient-spotlight"
+   ],
+   "crop_of": "_lifestyle--textures--serum-dropper",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--textures--tint-drop-on-glass-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 24,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A drop of tint on glass",
+   "pages": [
+    "ingredient-spotlight"
+   ],
+   "crop_of": "_lifestyle--textures--tint-drop-on-glass",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--vanity--limestone-vanity-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 51,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Serum and tint on a limestone vanity",
+   "pages": [
+    "account-addresses",
+    "why-us"
+   ],
+   "crop_of": "_lifestyle--vanity--limestone-vanity",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 48,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Serum and tint on a limestone vanity",
+   "pages": [
+    "careers",
+    "cart-empty"
+   ],
+   "crop_of": "_lifestyle--vanity--limestone-vanity",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--vanity--limestone-vanity-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 61,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Serum and tint on a limestone vanity",
+   "pages": [
+    "ambassador"
+   ],
+   "crop_of": "_lifestyle--vanity--limestone-vanity",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 75,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A bottle of skin tint and a cheek balm on an oak vanity",
+   "pages": [
+    "ambassador",
+    "cart-empty"
+   ],
+   "crop_of": "_lifestyle--vanity--oak-vanity",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-brow-set-gel--on-skin-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 78,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person brushing a brow with gel",
+   "pages": [
+    "gift-guide"
+   ],
+   "crop_of": "brow-set-gel--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-brow-set-gel--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 26,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Brow set gel",
+   "pages": [
+    "bundle-builder",
+    "reviews"
+   ],
+   "crop_of": "brow-set-gel--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-cheek-lip-balm--on-skin-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 129,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person pressing balm onto the cheek",
+   "pages": [
+    "account-activate",
+    "why-us"
+   ],
+   "crop_of": "cheek-lip-balm--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-cheek-lip-balm--on-skin-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 135,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person pressing balm onto the cheek",
+   "pages": [
+    "reviews",
+    "search-empty"
+   ],
+   "crop_of": "cheek-lip-balm--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-cheek-lip-balm--on-skin-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 105,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person pressing balm onto the cheek",
+   "pages": [
+    "gift-guide"
+   ],
+   "crop_of": "cheek-lip-balm--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-cheek-lip-balm--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 24,
+   "source": "own-crop",
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "Cheek and lip balm",
    "pages": [
     "bundle-builder",
-    "landing",
-    "regimen",
     "reviews"
-   ]
+   ],
+   "crop_of": "cheek-lip-balm--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
   },
   {
-   "file": "img/assets/blko-vm-complexion-brush--packshot.webp",
+   "file": "img/assets/blko-vm-crop-cheek-lip-balm--packshot-1.webp",
    "size": [
-    1024,
-    1536
+    820,
+    1228
    ],
-   "kb": 48,
-   "source": "own",
+   "kb": 23,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Cheek and lip balm",
+   "pages": [
+    "landing",
+    "regimen"
+   ],
+   "crop_of": "cheek-lip-balm--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-complexion-brush--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 26,
+   "source": "own-crop",
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "The complexion brush beside a smear of tint",
    "pages": [
     "bundle-builder",
-    "education",
     "list-collections"
-   ]
+   ],
+   "crop_of": "complexion-brush--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-complexion-brush--packshot-1.webp",
+   "size": [
+    820,
+    1228
+   ],
+   "kb": 24,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The complexion brush beside a smear of tint",
+   "pages": [
+    "education"
+   ],
+   "crop_of": "complexion-brush--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-daily-moisturiser--50-ml-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 17,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The daily moisturiser pump bottle",
+   "pages": [
+    "account-order",
+    "bundle-builder"
+   ],
+   "crop_of": "daily-moisturiser--50-ml",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-daily-moisturiser--50-ml-1.webp",
+   "size": [
+    820,
+    1228
+   ],
+   "kb": 17,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The daily moisturiser pump bottle",
+   "pages": [
+    "regimen"
+   ],
+   "crop_of": "daily-moisturiser--50-ml",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-howto--second-skin-tint-0.webp",
+   "size": [
+    576,
+    720
+   ],
+   "kb": 14,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Tint being applied with a fingertip",
+   "pages": [
+    "product-landing"
+   ],
+   "crop_of": "howto--second-skin-tint",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-lip-treatment-oil--on-skin-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 85,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with lip treatment oil on the lips",
+   "pages": [
+    "insiders-waitlist",
+    "list-collections"
+   ],
+   "crop_of": "lip-treatment-oil--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-lip-treatment-oil--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 34,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Lip treatment oil with its applicator",
+   "pages": [
+    "bundle-builder",
+    "regimen"
+   ],
+   "crop_of": "lip-treatment-oil--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-melting-cleansing-balm--100-ml-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 26,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The melting cleansing balm jar",
+   "pages": [
+    "bundle-builder",
+    "regimen"
+   ],
+   "crop_of": "melting-cleansing-balm--100-ml",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-prep-and-tint-set--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 49,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The prep and tint set in its box",
+   "pages": [
+    "gift-offer",
+    "list-collections"
+   ],
+   "crop_of": "prep-and-tint-set--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-prep-and-tint-set--packshot-1.webp",
+   "size": [
+    820,
+    1228
+   ],
+   "kb": 47,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The prep and tint set in its box",
+   "pages": [
+    "bundle-builder",
+    "gift-guide"
+   ],
+   "crop_of": "prep-and-tint-set--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-brow-0.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 8,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Setting a brow with gel",
+   "pages": [
+    "account-order",
+    "subscription"
+   ],
+   "crop_of": "rail-brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-brow-1.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 6,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Setting a brow with gel",
+   "pages": [
+    "account-order",
+    "insiders-waitlist"
+   ],
+   "crop_of": "rail-brow",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-lip-0.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 8,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Lip balm on the lips",
+   "pages": [
+    "account-order",
+    "product-sold-out"
+   ],
+   "crop_of": "rail-lip",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-lip-1.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 8,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Lip balm on the lips",
+   "pages": [
+    "insiders-waitlist"
+   ],
+   "crop_of": "rail-lip",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-tint-pat-0.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 10,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Patting tint onto the cheek",
+   "pages": [
+    "product-sold-out",
+    "subscription"
+   ],
+   "crop_of": "rail-tint-pat",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-under-eye-0.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 10,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Concealer under the eye",
+   "pages": [
+    "product-sold-out",
+    "subscription"
+   ],
+   "crop_of": "rail-under-eye",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-rail-under-eye-1.webp",
+   "size": [
+    432,
+    576
+   ],
+   "kb": 10,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "Concealer under the eye",
+   "pages": [
+    "regimen"
+   ],
+   "crop_of": "rail-under-eye",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-refill-serum-crop-0.webp",
+   "size": [
+    486,
+    729
+   ],
+   "kb": 11,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The barrier serum bottle",
+   "pages": [
+    "bundle-builder",
+    "subscription"
+   ],
+   "crop_of": "refill-serum-crop",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-refill-serum-crop-1.webp",
+   "size": [
+    487,
+    729
+   ],
+   "kb": 11,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The barrier serum bottle",
+   "pages": [
+    "regimen",
+    "reviews"
+   ],
+   "crop_of": "refill-serum-crop",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-refill-serum-crop-2.webp",
+   "size": [
+    486,
+    730
+   ],
+   "kb": 12,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The barrier serum bottle",
+   "pages": [
+    "regimen"
+   ],
+   "crop_of": "refill-serum-crop",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--jaw-test-deep-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 83,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A jaw test of two tint stripes on deep skin",
+   "pages": [
+    "product-landing"
+   ],
+   "crop_of": "second-skin-tint--jaw-test-deep",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--jaw-test-light-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 62,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A jaw test of two tint stripes on light skin",
+   "pages": [
+    "product-landing",
+    "product-sold-out"
+   ],
+   "crop_of": "second-skin-tint--jaw-test-light",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--on-skin-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 77,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with tint on the cheek",
+   "pages": [
+    "list-collections",
+    "why-us"
+   ],
+   "crop_of": "second-skin-tint--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--on-skin-1.webp",
+   "size": [
+    984,
+    1228
+   ],
+   "kb": 73,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person with tint on the cheek",
+   "pages": [
+    "cart-empty",
+    "product-landing"
+   ],
+   "crop_of": "second-skin-tint--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 19,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The second skin tint bottle",
+   "pages": [
+    "account-order",
+    "bundle-builder"
+   ],
+   "crop_of": "second-skin-tint--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--packshot-1.webp",
+   "size": [
+    820,
+    1228
+   ],
+   "kb": 19,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The second skin tint bottle",
+   "pages": [
+    "landing",
+    "reviews"
+   ],
+   "crop_of": "second-skin-tint--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--packshot-2.webp",
+   "size": [
+    819,
+    1229
+   ],
+   "kb": 23,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The second skin tint bottle",
+   "pages": [
+    "ingredient-spotlight",
+    "reviews"
+   ],
+   "crop_of": "second-skin-tint--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-second-skin-tint--packshot-3.webp",
+   "size": [
+    820,
+    1229
+   ],
+   "kb": 24,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The second skin tint bottle",
+   "pages": [
+    "regimen"
+   ],
+   "crop_of": "second-skin-tint--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-shade-sample-kit--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 52,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The shade sample kit box with three tubes",
+   "pages": [
+    "gift-guide",
+    "product-sold-out"
+   ],
+   "crop_of": "shade-sample-kit--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-soft-cover-concealer--on-skin-0.webp",
+   "size": [
+    983,
+    1228
+   ],
+   "kb": 82,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "A person applying concealer under the eye",
+   "pages": [
+    "cart-empty",
+    "reviews"
+   ],
+   "crop_of": "soft-cover-concealer--on-skin",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-soft-cover-concealer--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 25,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The soft cover concealer bottle",
+   "pages": [
+    "account-order",
+    "bundle-builder"
+   ],
+   "crop_of": "soft-cover-concealer--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-soft-cover-concealer--packshot-1.webp",
+   "size": [
+    820,
+    1228
+   ],
+   "kb": 26,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The soft cover concealer bottle",
+   "pages": [
+    "landing",
+    "reviews"
+   ],
+   "crop_of": "soft-cover-concealer--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-soft-cover-concealer--packshot-2.webp",
+   "size": [
+    819,
+    1229
+   ],
+   "kb": 26,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The soft cover concealer bottle",
+   "pages": [
+    "ingredient-spotlight"
+   ],
+   "crop_of": "soft-cover-concealer--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
+  },
+  {
+   "file": "img/assets/blko-vm-crop-travel-prep-kit--packshot-0.webp",
+   "size": [
+    819,
+    1228
+   ],
+   "kb": 48,
+   "source": "own-crop",
+   "slot": "new pages (list-collections .. wholesale)",
+   "alt": "The travel prep kit in its box",
+   "pages": [
+    "bundle-builder",
+    "gift-guide"
+   ],
+   "crop_of": "travel-prep-kit--packshot",
+   "regenerate": "codex after 2026-01-02",
+   "note": "Crop of an own photo because the original is already on 2 pages (max 2 rule). Replace with a Codex scene after the Codex usage limit resets."
   },
   {
    "file": "img/assets/blko-vm-daily-moisturiser--50-ml.webp",
@@ -718,10 +2086,9 @@
    "kb": 30,
    "source": "own",
    "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The daily moisturiser pump bottle",
+   "alt": "",
    "pages": [
-    "bundle-builder",
-    "regimen"
+    "account-order"
    ]
   },
   {
@@ -764,70 +2131,7 @@
    "alt": "Tint being applied with a fingertip",
    "pages": [
     "education",
-    "product-landing",
     "reviews"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-lip-treatment-oil--on-skin.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 112,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A person with lip treatment oil on the lips",
-   "pages": [
-    "insiders-waitlist",
-    "list-collections"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-lip-treatment-oil--packshot.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 60,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "Lip treatment oil with its applicator",
-   "pages": [
-    "bundle-builder",
-    "regimen"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-melting-cleansing-balm--100-ml.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 40,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The melting cleansing balm jar",
-   "pages": [
-    "bundle-builder",
-    "regimen"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-prep-and-tint-set--packshot.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 146,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The prep and tint set in its box",
-   "pages": [
-    "bundle-builder",
-    "gift-guide",
-    "gift-offer",
-    "list-collections"
    ]
   },
   {
@@ -841,10 +2145,7 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "The barrier serum bottle",
    "pages": [
-    "bundle-builder",
-    "regimen",
-    "reviews",
-    "subscription"
+    "account-order"
    ]
   },
   {
@@ -858,7 +2159,6 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A jaw test of two tint stripes on deep skin",
    "pages": [
-    "product-landing",
     "product-sold-out"
    ]
   },
@@ -873,8 +2173,6 @@
    "slot": "new pages (list-collections .. wholesale)",
    "alt": "A jaw test of two tint stripes on light skin",
    "pages": [
-    "product-landing",
-    "product-sold-out",
     "quality"
    ]
   },
@@ -893,24 +2191,6 @@
    ]
   },
   {
-   "file": "img/assets/blko-vm-second-skin-tint--on-skin.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 106,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A person with tint on the cheek",
-   "pages": [
-    "cart-empty",
-    "list-collections",
-    "product-landing",
-    "reviews",
-    "why-us"
-   ]
-  },
-  {
    "file": "img/assets/blko-vm-second-skin-tint--packshot.webp",
    "size": [
     1024,
@@ -919,44 +2199,9 @@
    "kb": 61,
    "source": "own",
    "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The second skin tint bottle",
+   "alt": "",
    "pages": [
-    "account-order",
-    "bundle-builder",
-    "ingredient-spotlight",
-    "landing",
-    "regimen",
-    "reviews"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-shade-sample-kit--packshot.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 144,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The shade sample kit box with three tubes",
-   "pages": [
-    "gift-guide",
-    "product-sold-out"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-soft-cover-concealer--on-skin.webp",
-   "size": [
-    1229,
-    1536
-   ],
-   "kb": 129,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "A person applying concealer under the eye",
-   "pages": [
-    "cart-empty",
-    "reviews"
+    "account-order"
    ]
   },
   {
@@ -968,28 +2213,9 @@
    "kb": 39,
    "source": "own",
    "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The soft cover concealer bottle",
+   "alt": "",
    "pages": [
-    "account-order",
-    "bundle-builder",
-    "ingredient-spotlight",
-    "landing",
-    "reviews"
-   ]
-  },
-  {
-   "file": "img/assets/blko-vm-travel-prep-kit--packshot.webp",
-   "size": [
-    1024,
-    1536
-   ],
-   "kb": 108,
-   "source": "own",
-   "slot": "new pages (list-collections .. wholesale)",
-   "alt": "The travel prep kit in its box",
-   "pages": [
-    "bundle-builder",
-    "gift-guide"
+    "account-order"
    ]
   }
  ]
