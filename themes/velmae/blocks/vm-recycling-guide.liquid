@@ -47,7 +47,7 @@
 
       {%- if pages['contact'] != blank -%}<div class="blko-vm-recycling-guide__missing" data-vm-reveal="up">
         <p>{{ 'vm.recycling_guide.have_an_older_pack_that' | t }}</p>
-        <a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/contact' }}">{{ 'vm.recycling_guide.ask_us_how_to_sort' | t }}</a>
+        {%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/contact' }}">{{ 'vm.recycling_guide.ask_us_how_to_sort' | t }}</a>{%- endif -%}
       </div>{%- endif -%}
   </div>
 </section>

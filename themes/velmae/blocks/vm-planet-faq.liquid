@@ -5,7 +5,7 @@
       <h2 id="VmPlanetFaq-planet-faq" class="blko-vm-h2">{{ 'vm.planet_faq.questions_about_packs' | t }}</h2>
       <div><p>{{ 'vm.planet_faq.something_we_haven_t_covered_ask' | t }}</p></div>
 
-  <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.planet_faq.ask_a_question' | t }}</a>
+  {%- if pages['contact'] != blank -%}<a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.planet_faq.ask_a_question' | t }}</a>{%- endif -%}
 
     </header>
     <div class="blko-vm-planet-faq__list" data-vm-reveal="stagger">

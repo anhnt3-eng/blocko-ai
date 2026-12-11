@@ -102,7 +102,7 @@
         </nav>
       {%- endif -%}
       {%- if pages['contact'] != blank -%}
-        <p class="blko-vm-pp-faq__more">{{ 'vm.guarantee_faq.need_a_hand' | t }} <a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/contact' }}">{{ 'vm.guarantee_faq.contact_us' | t }}</a></p>
+        {%- if pages['contact'] != blank -%}<p class="blko-vm-pp-faq__more">{{ 'vm.guarantee_faq.need_a_hand' | t }} <a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/contact' }}">{{ 'vm.guarantee_faq.contact_us' | t }}</a></p>{%- endif -%}
       {%- endif -%}
     </div>
   </div>
