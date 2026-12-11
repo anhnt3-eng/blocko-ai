@@ -1,0 +1,372 @@
+doc height: html 8295 vs liquid 3069 (delta -5226)
+
+== blko-vm-header[1] ==
+key                                                                    | field    |     html |   liquid | delta
+blko-vm-header[1]                                                      | w        |      375 |      364 | -11
+blko-vm-header[1]>blko-vm-container[1]                                 | w        |      335 |      324 | -11
+blko-vm-header[1]>blko-vm-container[1]>blko-vm-header-brand[1]         | x        |      144 |      121 | -23
+blko-vm-header[1]>blko-vm-container[1]>blko-vm-header-brand[1]         | w        |       88 |      123 | 35
+blko-vm-header[1]>blko-vm-container[1]>blko-vm-header-tools[1]         | x        |      236 |      248 | 12
+blko-vm-header[1]>blko-vm-container[1]>blko-vm-header-tools[1]         | w        |      120 |       97 | -23
+...blko-vm-container[1]>blko-vm-header-brand[1]>blko-vm-header-logo[1] | x        |      144 |      121 | -23
+...blko-vm-container[1]>blko-vm-header-brand[1]>blko-vm-header-logo[1] | y        |       18 |       10 | -8
+...blko-vm-container[1]>blko-vm-header-brand[1]>blko-vm-header-logo[1] | w        |       88 |      123 | 35
+...blko-vm-container[1]>blko-vm-header-brand[1]>blko-vm-header-logo[1] | h        |       25 |       40 | 15
+...blko-vm-container[1]>blko-vm-header-brand[1]>blko-vm-header-logo[1] | fs       |       14 |       19 | 5
+...der[1]>blko-vm-container[1]>blko-vm-header-tools[1]>blko-vm-icon[1] | x        |      271 |      260 | -11
+...der[1]>blko-vm-container[1]>blko-vm-header-tools[1]>blko-vm-icon[2] | x        |      315 |      304 | -11
+...lko-vm-container[1]>blko-vm-header-tools[1]>blko-vm-header-count[1] | x        |      339 |      328 | -11
+blko-vm-header[1]>blko-vm-header-nav[1]                                | w        |      375 |      364 | -11
+blko-vm-header[1]>blko-vm-header-nav[1]>blko-vm-container[1]           | w        |      375 |      364 | -11
+
+== blko-vm-main[1] ==
+key                                                                    | field    |     html |   liquid | delta
+blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]             | w        |      375 |      364 | -11
+blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]             | h        |     1873 |     1413 | -460
+...blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-media[1] | w        |      375 |      364 | -11
+...blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-media[1] | h        |      543 |      529 | -14
+...m-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-stage[1] | w        |      375 |      364 | -11
+...m-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-stage[1] | h        |      469 |      455 | -14
+...m-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-stage[1] | gapPrev  |     -543 |     -529 | 14
+...roduct-media[1]>blko-vm-product-stage[1]>blko-vm-product-gallery[1] | w        |      375 |      364 | -11
+...roduct-media[1]>blko-vm-product-stage[1]>blko-vm-product-gallery[1] | h        |      469 |      455 | -14
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[1] | w        |      375 |      364 | -11
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[1] | h        |      469 |      455 | -14
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[2] | x        |      375 |      364 | -11
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[2] | w        |      375 |      364 | -11
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[2] | h        |      469 |      455 | -14
+...roduct-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[2] | gapPrev  |     -469 |     -455 | 14
+blko-vm-main[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]             | w        |      343 |      332 | -11
+blko-vm-main[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]             | h        |      521 |      269 | -252
+blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]             | w        |      343 |      332 | -11
+blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]             | h        |      887 |      118 | -769
+blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]             | display  |     grid |    block | differs
+blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]             | gap      |     24px |   normal | differs
+...[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1] | x        |       21 |       16 | -5
+...[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1] | y        |       64 |       56 | -8
+...[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1] | h        |      506 |      269 | -237
+...ion[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1] | x        |       44 |       40 | -4
+...ion[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1] | y        |       87 |       80 | -7
+...ion[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1] | h        |      459 |      221 | -238
+...[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-heading[1] | x        |       44 |       40 | -4
+...[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-heading[1] | y        |       87 |       80 | -7
+blko-vm-main[1]                                                        | w        |      375 |      364 | -11
+blko-vm-main[1]                                                        | h        |     6725 |     1936 | -4789
+blko-vm-main[1]>blko-vm-product[1]                                     | w        |      375 |      364 | -11
+blko-vm-main[1]>blko-vm-product[1]                                     | h        |     1873 |     1413 | -460
+...-product-media[1]>blko-vm-product-stage[1]>blko-vm-product-count[1] | x        |      313 |      302 | -11
+...-product-media[1]>blko-vm-product-stage[1]>blko-vm-product-count[1] | y        |      427 |      414 | -13
+...-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-thumbs[1] | y        |      479 |      465 | -14
+...-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-thumbs[1] | w        |      375 |      364 | -11
+...t-media[1]>blko-vm-product-thumbs[1]>blko-vm-product-thumbs-list[1] | x        |      108 |      129 | 21
+...t-media[1]>blko-vm-product-thumbs[1]>blko-vm-product-thumbs-list[1] | y        |      479 |      465 | -14
+...t-media[1]>blko-vm-product-thumbs[1]>blko-vm-product-thumbs-list[1] | w        |      160 |      106 | -54
+...rap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-full[1] | x        |       44 |       40 | -4
+...rap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-full[1] | y        |      490 |      243 | -247
+...-product-buy[1]>blko-vm-product-title[1]>blko-vm-visually-hidden[1] | x        |      358 |      347 | -11
+...-product-buy[1]>blko-vm-product-title[1]>blko-vm-visually-hidden[1] | y        |      562 |      548 | -14
+...]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1] | y        |      563 |      549 | -14
+...]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1] | w        |      375 |      364 | -11
+...]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1] | h        |     1239 |      792 | -447
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-title[1] | y        |      563 |      549 | -14
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-title[1] | w        |      343 |      332 | -11
+...]>blko-vm-product-buy[1]>blko-vm-product-title[1]>blko-vm-button[1] | x        |      315 |      304 | -11
+...]>blko-vm-product-buy[1]>blko-vm-product-title[1]>blko-vm-button[1] | y        |      563 |      549 | -14
+...t-buy[1]>blko-vm-product-title[1]>blko-vm-button[1]>blko-vm-icon[1] | x        |      327 |      316 | -11
+...t-buy[1]>blko-vm-product-title[1]>blko-vm-button[1]>blko-vm-icon[1] | y        |      575 |      561 | -14
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-price[1] | y        |      617 |      603 | -14
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-price[1] | w        |      343 |      332 | -11
+...1]>blko-vm-product-buy[1]>blko-vm-product-price[1]>blko-vm-price[1] | y        |      619 |      605 | -14
+...1]>blko-vm-product-buy[1]>blko-vm-product-price[1]>blko-vm-price[1] | w        |       35 |       46 | 11
+...vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-rating[1] | y        |      657 |      643 | -14
+...vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-rating[1] | w        |      343 |      332 | -11
+...>blko-vm-product-buy[1]>blko-vm-product-rating[1]>blko-vm-rating[1] | y        |      660 |      646 | -14
+...>blko-vm-product-buy[1]>blko-vm-product-rating[1]>blko-vm-rating[1] | w        |      140 |      124 | -16
+...blko-vm-product-rating[1]>blko-vm-rating[1]>blko-vm-rating-count[1] | y        |      660 |      646 | -14
+...blko-vm-product-rating[1]>blko-vm-rating[1]>blko-vm-rating-count[1] | w        |       34 |       18 | -16
+...blko-vm-product-rating[1]>blko-vm-rating[1]>blko-vm-rating-value[1] | y        |      660 |      646 | -14
+...buy[1]>blko-vm-product-rating[1]>blko-vm-rating[1]>blko-vm-stars[1] | y        |      660 |      646 | -14
+...o-vm-product-rating[1]>blko-vm-rating[1]>blko-vm-visually-hidden[1] | y        |      666 |      653 | -13
+...1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-button[1] | y        |      977 |      720 | -257
+...1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-button[1] | w        |      343 |      332 | -11
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-trust[1] | y        |     1133 |      788 | -345
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-trust[1] | w        |      343 |      332 | -11
+...-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-trust[1] | h        |       83 |       21 | -62
+...product-buy[1]>blko-vm-product-trust[1]>blko-vm-product-dispatch[1] | y        |     1133 |      788 | -345
+...o-vm-product-buy[1]>blko-vm-product-trust[1]>blko-vm-product-dot[1] | y        |     1139 |      794 | -345
+...m-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-details[1] | y        |     1445 |      841 | -604
+...m-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-details[1] | w        |      343 |      332 | -11
+...m-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-details[1] | h        |      356 |      500 | 144
+...-product-buy[1]>blko-vm-product-details[1]>blko-vm-product-facts[1] | y        |     1801 |     1283 | -518
+...-product-buy[1]>blko-vm-product-details[1]>blko-vm-product-facts[1] | w        |      343 |      332 | -11
+...-product-buy[1]>blko-vm-product-details[1]>blko-vm-product-facts[1] | h        |       24 |       56 | 32
+blko-vm-main[1]>blko-vm-pdp-section[1]                                 | w        |      375 |      364 | -11
+blko-vm-main[1]>blko-vm-pdp-section[1]                                 | h        |      577 |      325 | -252
+blko-vm-main[1]>blko-vm-pdp-section[2]                                 | w        |      375 |      364 | -11
+blko-vm-main[1]>blko-vm-pdp-section[2]                                 | h        |      943 |      198 | -745
+
+== blko-vm-footer[1] ==
+key                                                                    | field    |     html |   liquid | delta
+blko-vm-footer[1]                                                      | y        |     6827 |     2038 | -4789
+blko-vm-footer[1]                                                      | w        |      375 |      364 | -11
+blko-vm-footer[1]                                                      | h        |     1468 |     1031 | -437
+blko-vm-footer[1]>blko-vm-container[1]                                 | y        |     6867 |     2078 | -4789
+blko-vm-footer[1]>blko-vm-container[1]                                 | w        |      335 |      324 | -11
+blko-vm-footer[1]>blko-vm-container[1]                                 | h        |     1404 |      967 | -437
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-signup[1]        | y        |     6867 |     2078 | -4789
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-signup[1]        | w        |      335 |      324 | -11
+...container[1]>blko-vm-footer-signup[1]>blko-vm-footer-signup-copy[1] | y        |     6891 |     2102 | -4789
+...container[1]>blko-vm-footer-signup[1]>blko-vm-footer-signup-copy[1] | w        |      287 |      276 | -11
+...nup[1]>blko-vm-footer-signup-copy[1]>blko-vm-footer-signup-title[1] | y        |     6891 |     2102 | -4789
+...nup[1]>blko-vm-footer-signup-copy[1]>blko-vm-footer-signup-title[1] | w        |      287 |      276 | -11
+...lko-vm-container[1]>blko-vm-footer-signup[1]>blko-vm-footer-form[1] | y        |     6999 |     2210 | -4789
+...lko-vm-container[1]>blko-vm-footer-signup[1]>blko-vm-footer-form[1] | w        |      287 |      276 | -11
+...-vm-footer-signup[1]>blko-vm-footer-form[1]>blko-vm-footer-label[1] | y        |     6999 |     2210 | -4789
+...-vm-footer-signup[1]>blko-vm-footer-form[1]>blko-vm-footer-label[1] | w        |      287 |      276 | -11
+...-vm-footer-signup[1]>blko-vm-footer-form[1]>blko-vm-footer-field[1] | y        |     7028 |     2239 | -4789
+...-vm-footer-signup[1]>blko-vm-footer-form[1]>blko-vm-footer-field[1] | w        |      287 |      276 | -11
+...[1]>blko-vm-footer-form[1]>blko-vm-footer-field[1]>blko-vm-input[1] | y        |     7028 |     2239 | -4789
+...[1]>blko-vm-footer-form[1]>blko-vm-footer-field[1]>blko-vm-input[1] | w        |      287 |      276 | -11
+...1]>blko-vm-footer-form[1]>blko-vm-footer-field[1]>blko-vm-button[1] | y        |     7084 |     2295 | -4789
+...1]>blko-vm-footer-form[1]>blko-vm-footer-field[1]>blko-vm-button[1] | w        |      287 |      276 | -11
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-main[1]          | y        |     7156 |     2367 | -4789
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-main[1]          | w        |      335 |      324 | -11
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-main[1]          | h        |      929 |      521 | -408
+...-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-brand-col[1] | y        |     7196 |     2407 | -4789
+...-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-brand-col[1] | w        |      335 |      324 | -11
+...-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-brand-col[1] | h        |      202 |       66 | -136
+...-footer-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-brand[1] | y        |     7196 |     2407 | -4789
+...-footer-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-brand[1] | w        |      335 |      324 | -11
+...-footer-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-brand[1] | h        |       34 |       20 | -14
+...-footer-brand-col[1]>blko-vm-footer-brand[1]>blko-vm-footer-logo[1] | y        |     7196 |     2407 | -4789
+...-footer-brand-col[1]>blko-vm-footer-brand[1]>blko-vm-footer-logo[1] | w        |      120 |      127 | 7
+...-footer-brand-col[1]>blko-vm-footer-brand[1]>blko-vm-footer-logo[1] | h        |       34 |       20 | -14
+...-footer-brand-col[1]>blko-vm-footer-brand[1]>blko-vm-footer-logo[1] | fs       |       15 |       19 | 4
+...oter-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-promises[1] | y        |     7296 |     2451 | -4845
+...oter-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-promises[1] | w        |      335 |      324 | -11
+...oter-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-promises[1] | h        |      102 |       23 | -79
+...blko-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-links[1] | y        |     7438 |     2513 | -4925
+...blko-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-links[1] | w        |      335 |      324 | -11
+...blko-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-links[1] | h        |      607 |      335 | -272
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[1] | y        |     7438 |     2513 | -4925
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[1] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[1] | h        |      308 |      206 | -102
+...-vm-footer-links[1]>blko-vm-footer-col[1]>blko-vm-footer-heading[1] | y        |     7438 |     2513 | -4925
+...-vm-footer-links[1]>blko-vm-footer-col[1]>blko-vm-footer-heading[1] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[2] | x        |      196 |      190 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[2] | y        |     7438 |     2513 | -4925
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[2] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[2] | h        |      308 |      206 | -102
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[2] | gapPrev  |     -308 |     -206 | 102
+...-vm-footer-links[1]>blko-vm-footer-col[2]>blko-vm-footer-heading[1] | x        |      196 |      190 | -6
+...-vm-footer-links[1]>blko-vm-footer-col[2]>blko-vm-footer-heading[1] | y        |     7438 |     2513 | -4925
+...-vm-footer-links[1]>blko-vm-footer-col[2]>blko-vm-footer-heading[1] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[3] | y        |     7778 |     2751 | -5027
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[3] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[3] | h        |      267 |       97 | -170
+...-vm-footer-links[1]>blko-vm-footer-col[3]>blko-vm-footer-heading[1] | y        |     7778 |     2751 | -5027
+...-vm-footer-links[1]>blko-vm-footer-col[3]>blko-vm-footer-heading[1] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[4] | x        |      196 |      190 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[4] | y        |     7778 |     2751 | -5027
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[4] | w        |      160 |      154 | -6
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[4] | h        |      267 |       97 | -170
+...lko-vm-footer-main[1]>blko-vm-footer-links[1]>blko-vm-footer-col[4] | gapPrev  |     -267 |      -97 | 170
+...-vm-footer-links[1]>blko-vm-footer-col[4]>blko-vm-footer-heading[1] | x        |      196 |      190 | -6
+...-vm-footer-links[1]>blko-vm-footer-col[4]>blko-vm-footer-heading[1] | y        |     7778 |     2751 | -5027
+...-vm-footer-links[1]>blko-vm-footer-col[4]>blko-vm-footer-heading[1] | w        |      160 |      154 | -6
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-base[1]          | y        |     8085 |     2888 | -5197
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-base[1]          | w        |      335 |      324 | -11
+blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-base[1]          | h        |      186 |      156 | -30
+...>blko-vm-container[1]>blko-vm-footer-base[1]>blko-vm-footer-copy[1] | y        |     8101 |     2904 | -5197
+...>blko-vm-container[1]>blko-vm-footer-base[1]>blko-vm-footer-copy[1] | w        |       73 |      125 | 52
+...blko-vm-container[1]>blko-vm-footer-base[1]>blko-vm-footer-legal[1] | y        |     8126 |     2929 | -5197
+...blko-vm-container[1]>blko-vm-footer-base[1]>blko-vm-footer-legal[1] | w        |      335 |      324 | -11
+...r-base[1]>blko-vm-footer-localization[1]>blko-vm-visually-hidden[1] | y        |     8205 |     3008 | -5197
+...r-base[1]>blko-vm-footer-localization[1]>blko-vm-visually-hidden[2] | x        |      190 |      176 | -14
+...r-base[1]>blko-vm-footer-localization[1]>blko-vm-visually-hidden[2] | y        |     8205 |     3008 | -5197
+...-container[1]>blko-vm-footer-base[1]>blko-vm-footer-localization[1] | y        |     8206 |     3009 | -5197
+...-container[1]>blko-vm-footer-base[1]>blko-vm-footer-localization[1] | w        |      304 |      297 | -7
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-picker[1] | y        |     8206 |     3009 | -5197
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-picker[1] | w        |      155 |      141 | -14
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-picker[2] | x        |      191 |      177 | -14
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-picker[2] | y        |     8206 |     3009 | -5197
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-picker[2] | w        |       73 |       80 | 7
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-update[1] | x        |      280 |      273 | -7
+...ter-base[1]>blko-vm-footer-localization[1]>blko-vm-footer-update[1] | y        |     8206 |     3009 | -5197
+...-vm-footer-localization[1]>blko-vm-footer-picker[1]>blko-vm-icon[1] | x        |      161 |      147 | -14
+...-vm-footer-localization[1]>blko-vm-footer-picker[1]>blko-vm-icon[1] | y        |     8216 |     3019 | -5197
+...-vm-footer-localization[1]>blko-vm-footer-picker[2]>blko-vm-icon[1] | x        |      250 |      243 | -7
+...-vm-footer-localization[1]>blko-vm-footer-picker[2]>blko-vm-icon[1] | y        |     8216 |     3019 | -5197
+
+== (document) ==
+key                                                                    | field    |     html |   liquid | delta
+document                                                               | docW     |      375 |      364 | -11
+
+MISSING in liquid (152):
+  blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-base[1]>blko-vm-footer-payments[1]
+  blko-vm-footer[1]>blko-vm-container[1]>blko-vm-footer-main[1]>blko-vm-footer-brand-col[1]>blko-vm-footer-line[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-copy[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-copy[1]>blko-vm-pdp-claims-lines[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-copy[1]>blko-vm-visually-hidden[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-claims-photo[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatch-name[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[10]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[1]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[2]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[3]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[4]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[5]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[6]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[7]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[8]
+  blko-vm-main[1]>blko-vm-pdp-claims[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-claims-side[1]>blko-vm-pdp-swatch-bar[1]>blko-vm-pdp-swatches[1]>blko-vm-pdp-swatch[9]
+  blko-vm-main[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-full[1]>blko-vm-pdp-full-more[1]
+  blko-vm-main[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-list[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-heading[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-steps[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-media[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-media[1]>blko-vm-howto-toggle[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-media[1]>blko-vm-howto-toggle[1]>blko-vm-howto-icon[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-media[1]>blko-vm-howto-toggle[1]>blko-vm-visually-hidden[1]
+  blko-vm-main[1]>blko-vm-pdp-section[3]
+  blko-vm-main[1]>blko-vm-pdp-section[3]>blko-vm-pdp-wrap[1]
+  blko-vm-main[1]>blko-vm-pdp-section[3]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]
+  blko-vm-main[1]>blko-vm-pdp-section[3]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-heading[1]
+  blko-vm-main[1]>blko-vm-pdp-section[3]>blko-vm-pdp-wrap[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-steps[1]
+  blko-vm-main[1]>blko-vm-pdp-section[4]
+  blko-vm-main[1]>blko-vm-pdp-section[4]>blko-vm-pdp-faq-inner[1]
+  blko-vm-main[1]>blko-vm-pdp-section[4]>blko-vm-pdp-faq-inner[1]>blko-vm-pdp-accordion[1]
+  blko-vm-main[1]>blko-vm-pdp-section[4]>blko-vm-pdp-faq-inner[1]>blko-vm-pdp-faq-help[1]
+  blko-vm-main[1]>blko-vm-pdp-section[4]>blko-vm-pdp-faq-inner[1]>blko-vm-pdp-heading[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-body[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-body[1]>blko-vm-reviews-helpful[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-body[1]>blko-vm-reviews-text[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-who[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-who[1]>blko-vm-pdp-review-name[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[1]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]>blko-vm-reviews-thumb[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-body[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-body[1]>blko-vm-reviews-helpful[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-body[1]>blko-vm-reviews-text[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-who[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-who[1]>blko-vm-pdp-review-name[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[2]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]>blko-vm-reviews-thumb[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-body[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-body[1]>blko-vm-reviews-helpful[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-body[1]>blko-vm-reviews-text[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-who[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-who[1]>blko-vm-pdp-review-name[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[3]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]>blko-vm-reviews-thumb[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-body[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-body[1]>blko-vm-pdp-review-meta[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-body[1]>blko-vm-reviews-helpful[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-body[1]>blko-vm-reviews-text[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-who[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-who[1]>blko-vm-pdp-review-name[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-list[1]>blko-vm-pdp-review[4]>blko-vm-pdp-review-who[1]>blko-vm-reviews-worn[1]>blko-vm-reviews-thumb[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-more[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-review-more[1]>blko-vm-button[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-heading[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-button[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]>blko-vm-visually-hidden[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[2]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[3]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[4]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[5]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[6]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[7]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chip[8]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[1]>blko-vm-reviews-chips-label[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chip[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chip[2]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chip[3]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chip[4]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chip[5]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-filters[1]>blko-vm-reviews-chips[2]>blko-vm-reviews-chips-label[1]
+  blko-vm-main[1]>blko-vm-pdp-section[5]>blko-vm-pdp-wrap[1]>blko-vm-reviews-tools[1]>blko-vm-reviews-sort[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-offer[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-offer[1]>blko-vm-product-offer-cta[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-pair[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-pair[1]>blko-vm-product-pair-row[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-pair[1]>blko-vm-product-pair-row[1]>blko-vm-button[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-pair[1]>blko-vm-product-pair-row[1]>blko-vm-product-pair-item[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-pair[1]>blko-vm-product-pair-row[1]>blko-vm-product-pair-item[1]>blko-vm-price[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[10]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[10]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[1]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[2]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[2]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[3]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[3]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[4]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[4]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[5]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[5]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[6]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[6]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[7]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[7]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[8]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[8]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[9]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-chip-list[1]>blko-vm-chip[9]>blko-vm-chip-face[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-product-choice-row[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-product-choice-row[1]>blko-vm-product-choice[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-product-choice-row[1]>blko-vm-product-choice[1]>blko-vm-product-choice-label[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-product-choice-row[1]>blko-vm-product-finder[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-picker[1]>blko-vm-product-filters[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-points[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-points[1]>blko-vm-product-points-links[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-trust[1]>blko-vm-icon[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-trust[1]>blko-vm-icon[2]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-media[1]>blko-vm-product-stage[1]>blko-vm-product-gallery[1]>blko-vm-product-image[3]
+
+MISSING in html (10):
+  blko-vm-main[1]>blko-vm-pdp-section[1]>blko-vm-pdp-wrap[1]>blko-vm-pdp-panel[1]>blko-vm-pdp-copy[1]>blko-vm-pdp-ingredients-lead[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-heading[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-button[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]>blko-vm-stars[1]
+  blko-vm-main[1]>blko-vm-pdp-section[2]>blko-vm-pdp-wrap[1]>blko-vm-pdp-reviews-head[1]>blko-vm-pdp-reviews-score[1]>blko-vm-rating[1]>blko-vm-visually-hidden[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-details[1]>blko-vm-product-policies[1]
+  blko-vm-main[1]>blko-vm-product[1]>blko-vm-product-grid[1]>blko-vm-product-buy[1]>blko-vm-product-size[1]
+
+items: html 235, liquid 93, matched 83
+LAYOUT: FAIL n=352

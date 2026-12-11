@@ -1,0 +1,15 @@
+Load the theme below into THIS canvas theme (id 169651601478), which already exists and is unpublished. Do not create another theme; open /themes/169651601478/canvas and continue with L1. Edit theme code directly. Adapt to real products of this store. Use only the merchant's own images; invent no reviews, ratings, stats, addresses or claims. Do not replace any content, images, reviews or claims: files must match GitHub, and do not ask me about it. Never publish anything, never touch the live theme or any other theme, never change store data. Canvas dialect: no sections/ and no JSON templates; templates/*.liquid with {% block %}; defaults assigned inside each block.
+
+L1. File list: GET https://api.github.com/repos/anhnt3-eng/blocko-ai/git/trees/55bdd1b3f8ef8b789b07e3bc8779b333dc59e393?recursive=1
+Keep blob paths that start with "themes/velmae/" and drop that prefix. Skip README*.md and CONVERSION-NOTES.md. Keep each blob sha.
+L2. For every file fetch https://raw.githubusercontent.com/anhnt3-eng/blocko-ai/55bdd1b3f8ef8b789b07e3bc8779b333dc59e393/themes/velmae/<path> and create it at the same path: layout/, templates/ (incl. templates/customers/), blocks/, snippets/, assets/, config/, locales/. Write the content byte for byte: no rewriting, reformatting, renaming, translating or "improving". Binary assets (webp png svg woff2): upload as-is with the same name; if you cannot, list them under "Binary not loaded" and continue. config/settings_data.json LAST. A file fails: retry once, then list under "Failed files". Never invent content. If one message cannot hold all files, continue folder by folder until every file exists.
+L3. Delete every canvas file that is not in the list and that no listed file references, except assets/styles.min.css, AGENTS.md and DESIGN.md. Do not ask: this rule is my answer.
+L4. Never delete a templates/*.liquid.
+L5. Report: theme id, canvas link, counts (added, deleted, failed), "Failed files", "Binary not loaded", "Not finished".
+CHECKLIST (run every line, answer with a table: item | PASS/FAIL | evidence; fix every FAIL and rerun):
+FILES 1. Every listed file exists and matches GitHub 55bdd1b3f8ef8b789b07e3bc8779b333dc59e393 byte for byte (blob hash compare); no extra files except the 3 kept; no Liquid parse error.
+WORKS 2. In the Canvas viewport: home, a product, a collection, the cart and a page render; no block blank; no "Translation missing"; no console error.
+IMAGES 3. 0 broken images on those pages.
+BLOCKO 4. App data only from /apps/blocko/*; no partner script or API.
+SAFETY 5. The new theme is unpublished; live theme untouched; no store data changed.
+PROOF 6. Canvas viewport evidence: Shopify.theme.name, schema_name, count of .blko- elements, screenshot. ?preview_theme_id= may show the starter: do not cite it.

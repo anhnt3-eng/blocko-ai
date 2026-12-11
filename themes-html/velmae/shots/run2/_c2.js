@@ -1,0 +1,1 @@
+() => ({n:window.Shopify&&Shopify.theme&&Shopify.theme.name, s:window.Shopify&&Shopify.theme&&Shopify.theme.schema_name, b:document.querySelectorAll('[class*="blko-"]').length, w:innerWidth, h:document.documentElement.scrollHeight, t:document.title})
