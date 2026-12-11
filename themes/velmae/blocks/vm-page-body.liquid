@@ -11,7 +11,7 @@
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
         <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape_once }}</span>
       </nav>
-      {%- if page.template_suffix == blank -%}<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>{%- else -%}<h2 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h2>{%- endif -%}</header><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
+      {%- if page.template_suffix == blank or page.template_suffix == 'faq' -%}<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>{%- else -%}<h2 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h2>{%- endif -%}</header><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
         <nav class="blko-vm-content__toc" data-reading-nav hidden data-vm-reveal="blur" aria-label="{{ 'vm.policy.on_this_page' | t }}">
           <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
         </nav>
