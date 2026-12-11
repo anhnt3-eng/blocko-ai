@@ -18,7 +18,7 @@
     <div class="blko-vm-guarantee-hero__swap" data-vm-reveal="stagger">
       <figure class="blko-vm-guarantee-hero__bottle blko-vm-guarantee-hero__bottle--from">
         <div class="blko-vm-guarantee-hero__img">
-          <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--04-light-neutral.webp' %}" alt="{{ 'vm.guarantee_hero.second_skin_tint_in_shade' | t }}" width="1024" height="1536" loading="eager" fetchpriority="high">
+          {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--04-light-neutral.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
         </div>
         <figcaption>{{ 'vm.guarantee_hero.you_have_04_light_neutral' | t }}</figcaption>
       </figure>
@@ -26,7 +26,7 @@
 </span>
       <figure class="blko-vm-guarantee-hero__bottle blko-vm-guarantee-hero__bottle--to">
         <div class="blko-vm-guarantee-hero__img">
-          <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--06-medium-warm.webp' %}" alt="{{ 'vm.guarantee_hero.second_skin_tint_in_shade_2' | t }}" width="1024" height="1536" loading="eager" fetchpriority="high">
+          {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--06-medium-warm.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
         </div>
         <figcaption>{{ 'vm.guarantee_hero.we_send_06_medium_warm' | t }}</figcaption>
       </figure>

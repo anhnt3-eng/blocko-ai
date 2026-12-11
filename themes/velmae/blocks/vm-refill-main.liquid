@@ -9,7 +9,7 @@
       <a class="blko-vm-button blko-vm-button--outline" href="#vm-refill-products-refill-main">{{ 'vm.refill_main.browse_skin_prep' | t }}</a>
       </div>
         <figure class="blko-vm-care-photo blko-vm-care-refill-photo" data-vm-reveal="image">
-            <img src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" alt="{{ 'vm.refill_main.barrier_serum_and_daily_moisturiser_alon' | t | escape }}" width="1024" height="1536" fetchpriority="high">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" fetchpriority="high">{%- endif -%}
         </figure>
     </header>
       {%- capture refill_items -%}

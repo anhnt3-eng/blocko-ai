@@ -1,0 +1,47 @@
+{%- doc -%}
+  Store image for a slot that used to show a Velmae demo file. Returns a CDN url from the store's own data, or nothing.
+  Order: merchant image (override) -> collection image / product image that matches the slot -> nothing (the caller drops the image).
+  Demo files in Files are never returned.
+
+  @param {string} name - demo file name of the slot, only used to pick the kind of slot (banner, home, programs, product packshot)
+  @param {image} [override] - image the merchant chose in a block setting
+  @param {number} [width] - CDN width, default 1600
+{%- enddoc -%}
+{%- liquid
+  assign si_w = width | default: 1600
+  assign si_img = override
+  assign si_parts = name | remove: 'blko-vm-' | remove: '.webp' | split: '--'
+  if si_img == blank
+    if si_parts[0] == '_lifestyle'
+      case si_parts[1]
+        when 'collection-banners'
+          assign si_c = collections[si_parts[2]]
+          assign si_img = si_c.image
+          if si_img == blank
+            assign si_img = si_c.products.first.featured_image
+          endif
+        when 'home'
+          if si_parts[2] contains 'campaign-sets'
+            assign si_c = collections['sets']
+            assign si_img = si_c.image
+            if si_img == blank
+              assign si_img = collections.all.products.first.featured_image
+            endif
+          else
+            assign si_img = collections.all.products[1].featured_image
+            if si_img == blank
+              assign si_img = collections.all.products.first.featured_image
+            endif
+          endif
+        when 'programs'
+          assign si_n = name.size | modulo: 4
+          assign si_img = collections.all.products[si_n].featured_image
+      endcase
+    elsif si_parts[1] contains 'packshot' or si_parts[1] contains '-ml'
+      assign si_img = all_products[si_parts[0]].featured_image
+    endif
+  endif
+  if si_img != blank
+    echo si_img | image_url: width: si_w
+  endif
+-%}

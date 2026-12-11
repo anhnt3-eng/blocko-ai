@@ -21,7 +21,7 @@
 <label class="blko-vm-p7-field" for="{{ block_id }}-email">{{ 'vm.login_main.email' | t }}<input class="blko-vm-input" id="{{ block_id }}-email" name="email" type="email" autocomplete="email" required></label>
 <button class="blko-vm-button" type="submit">{{ 'vm.login_main.send_reset' | t }}</button>
 </details>
-{%- endform -%}<a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.login_main.create' | t }}</a></div><figure class="blko-vm-p7-login-photo" data-vm-reveal="image"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}" width="1229" height="1536" alt="" loading="eager" fetchpriority="high"></figure></div>
+{%- endform -%}<a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.login_main.create' | t }}</a></div><figure class="blko-vm-p7-login-photo" data-vm-reveal="image">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1229" height="1536" alt="" loading="eager" fetchpriority="high">{%- endif -%}</figure></div>
 </section>
 </div>
 {% schema %}

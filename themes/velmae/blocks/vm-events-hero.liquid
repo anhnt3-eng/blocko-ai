@@ -33,7 +33,7 @@
     </div>
     <figure class="blko-vm-events-hero__media" data-vm-reveal="image">
       <div class="blko-vm-events-hero__frame" data-vm-parallax>
-        <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}" alt="{{ 'vm.events_hero.ten_tint_shades_swatched_along' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high">
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
       </div>
       <figcaption class="blko-vm-small">{{ 'vm.events_hero.all_ten_tint_shades_light' | t }}</figcaption>
     </figure>

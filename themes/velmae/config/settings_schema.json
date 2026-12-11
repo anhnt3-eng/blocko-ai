@@ -14,7 +14,7 @@
         "type": "image_picker",
         "id": "logo",
         "label": "Logo (wordmark)",
-        "info": "Falls back to the Velmae wordmark in Files."
+        "info": "Falls back to the logo in Settings > Brand, then the store name."
       },
       {
         "type": "image_picker",

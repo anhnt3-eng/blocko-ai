@@ -143,7 +143,7 @@
               {%- if banner_image != blank -%}
                 {{ banner_image | image_url: width: 1536 | image_tag: class: 'blko-vm-collection-banner', widths: '390,600,900,1200,1536', sizes: '(max-width: 989px) 100vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
               {%- else -%}
-                <img src="{% render 'blko-img-url', name: banner_file %}" width="1536" height="658" class="blko-vm-collection-banner" sizes="(max-width: 989px) 100vw, 50vw" loading="eager" fetchpriority="high" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: banner_file, override: shelf.products.first.featured_image %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" class="blko-vm-collection-banner" sizes="(max-width: 989px) 100vw, 50vw" loading="eager" fetchpriority="high" alt="">{%- endif -%}
               {%- endif -%}
             </div>
           </div>

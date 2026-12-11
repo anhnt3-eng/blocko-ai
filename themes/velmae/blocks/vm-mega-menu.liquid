@@ -125,7 +125,7 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-complexion' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--complexion.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--complexion.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
@@ -163,7 +163,7 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
@@ -200,7 +200,7 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-brow' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--brow.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--brow.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
@@ -236,7 +236,7 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-skin-prep' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--skin-prep.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--skin-prep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
@@ -274,7 +274,7 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-sets' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--sets-and-kits.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--sets-and-kits.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">

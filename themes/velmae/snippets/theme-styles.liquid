@@ -3,6 +3,59 @@
 {%- enddoc -%}
 {%- assign font_caslon = 'blko-vm-caslon.woff2' | asset_url -%}
 {%- assign font_rethink = 'blko-vm-rethink.woff2' | asset_url -%}
+{%- comment -%} Brand colours: shop.brand (Settings > Brand) feeds the tokens when the theme setting is blank; the Velmae palette is only the fallback. Text pairs are forced to >= 4.5 contrast. {%- endcomment -%}
+{%- liquid
+  assign br_btn = shop.brand.colors.primary[0].background
+  assign br_btn_text = nil
+  assign br_btn_hover = nil
+  assign br_bg = shop.brand.colors.secondary[0].background
+  assign br_text = nil
+  assign br_alt = nil
+  if br_btn != blank
+    assign br_btn_text = shop.brand.colors.primary[0].foreground
+    assign r_btn = 0
+    if br_btn_text != blank
+      assign r_btn = br_btn | color_contrast: br_btn_text
+    endif
+    if r_btn < 4.5
+      assign c_w = br_btn | color_contrast: '#FFFFFF'
+      assign c_k = br_btn | color_contrast: '#1A1A1A'
+      if c_w >= c_k
+        assign br_btn_text = '#FFFFFF'
+      else
+        assign br_btn_text = '#1A1A1A'
+      endif
+    endif
+    assign l_btn = br_btn | color_brightness
+    if l_btn > 128
+      assign br_btn_hover = br_btn | color_darken: 10
+    else
+      assign br_btn_hover = br_btn | color_lighten: 10
+    endif
+  endif
+  if br_bg != blank
+    assign br_text = shop.brand.colors.secondary[0].foreground
+    assign r_bg = 0
+    if br_text != blank
+      assign r_bg = br_bg | color_contrast: br_text
+    endif
+    if r_bg < 4.5
+      assign c_w = br_bg | color_contrast: '#FFFFFF'
+      assign c_k = br_bg | color_contrast: '#1A1A1A'
+      if c_w >= c_k
+        assign br_text = '#FFFFFF'
+      else
+        assign br_text = '#1A1A1A'
+      endif
+    endif
+    assign l_bg = br_bg | color_brightness
+    if l_bg > 128
+      assign br_alt = br_bg | color_darken: 5
+    else
+      assign br_alt = br_bg | color_lighten: 8
+    endif
+  endif
+-%}
 <style>
       
         @font-face {
@@ -46,18 +99,18 @@
       }
       
         .blko-vm-scheme-porcelain {
-          --color-bg: {{ settings.scheme_porcelain_color_bg | default: '#FDFBF8' }};
-          --color-bg-alt: {{ settings.scheme_porcelain_color_bg_alt | default: '#F1EAE0' }};
-          --color-background: {{ settings.scheme_porcelain_color_background | default: '#FDFBF8' }};
-          --color-text: {{ settings.scheme_porcelain_color_text | default: '#241C17' }};
-          --color-text-muted: {{ settings.scheme_porcelain_color_text_muted | default: '#6B5F56' }};
+          --color-bg: {{ settings.scheme_porcelain_color_bg | default: br_bg | default: '#FDFBF8' }};
+          --color-bg-alt: {{ settings.scheme_porcelain_color_bg_alt | default: br_alt | default: '#F1EAE0' }};
+          --color-background: {{ settings.scheme_porcelain_color_background | default: br_bg | default: '#FDFBF8' }};
+          --color-text: {{ settings.scheme_porcelain_color_text | default: br_text | default: '#241C17' }};
+          --color-text-muted: {{ settings.scheme_porcelain_color_text_muted | default: br_text | default: '#6B5F56' }};
           --color-border: {{ settings.scheme_porcelain_color_border | default: '#EAE3D9' }};
           --color-accent: {{ settings.scheme_porcelain_color_accent | default: '#A0532F' }};
           --color-accent-scheme: {{ settings.scheme_porcelain_color_accent_scheme | default: '#A0532F' }};
-          --color-button: {{ settings.scheme_porcelain_color_button | default: '#241C17' }};
-          --color-button-text: {{ settings.scheme_porcelain_color_button_text | default: '#FBF8F3' }};
-          --color-button-hover: {{ settings.scheme_porcelain_color_button_hover | default: '#3B2F27' }};
-          --color-card: {{ settings.scheme_porcelain_color_card | default: '#F6F1EA' }};
+          --color-button: {{ settings.scheme_porcelain_color_button | default: br_btn | default: '#241C17' }};
+          --color-button-text: {{ settings.scheme_porcelain_color_button_text | default: br_btn_text | default: '#FBF8F3' }};
+          --color-button-hover: {{ settings.scheme_porcelain_color_button_hover | default: br_btn_hover | default: '#3B2F27' }};
+          --color-card: {{ settings.scheme_porcelain_color_card | default: br_bg | default: '#F6F1EA' }};
           --color-control: {{ settings.scheme_porcelain_color_control | default: '#8A7B6E' }};
           --color-sale: {{ settings.scheme_porcelain_color_sale | default: '#9C3B22' }};
           --color-success: {{ settings.scheme_porcelain_color_success | default: '#3E6A47' }};
@@ -73,9 +126,9 @@
           --color-border: {{ settings.scheme_sand_color_border | default: '#D5C9B9' }};
           --color-accent: {{ settings.scheme_sand_color_accent | default: '#93492A' }};
           --color-accent-scheme: {{ settings.scheme_sand_color_accent_scheme | default: '#93492A' }};
-          --color-button: {{ settings.scheme_sand_color_button | default: '#241C17' }};
-          --color-button-text: {{ settings.scheme_sand_color_button_text | default: '#FBF8F3' }};
-          --color-button-hover: {{ settings.scheme_sand_color_button_hover | default: '#3B2F27' }};
+          --color-button: {{ settings.scheme_sand_color_button | default: br_btn | default: '#241C17' }};
+          --color-button-text: {{ settings.scheme_sand_color_button_text | default: br_btn_text | default: '#FBF8F3' }};
+          --color-button-hover: {{ settings.scheme_sand_color_button_hover | default: br_btn_hover | default: '#3B2F27' }};
           --color-card: {{ settings.scheme_sand_color_card | default: '#F4EEE6' }};
           --color-control: {{ settings.scheme_sand_color_control | default: '#7F7064' }};
           --color-sale: {{ settings.scheme_sand_color_sale | default: '#8E3520' }};

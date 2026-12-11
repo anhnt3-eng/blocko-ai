@@ -20,31 +20,31 @@
         <p class="blko-vm-finder-instruction">{{ 'vm.shade_finder_quiz.compare_the_photos_with_your_jaw' | t }}</p>
         <div class="blko-vm-finder-portraits" data-vm-reveal="stagger">
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="0" aria-label="{{ 'vm.shade_finder_quiz.fair' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-1.webp' %}" width="206" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-1.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="206" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="1" aria-label="{{ 'vm.shade_finder_quiz.light' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-2.webp' %}" width="214" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-2.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="214" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="2" aria-label="{{ 'vm.shade_finder_quiz.golden_light' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-3.webp' %}" width="215" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-3.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="215" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="3" aria-label="{{ 'vm.shade_finder_quiz.light_medium' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-4.webp' %}" width="206" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-4.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="206" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="4" aria-label="{{ 'vm.shade_finder_quiz.medium' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-5.webp' %}" width="214" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-5.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="214" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="5" aria-label="{{ 'vm.shade_finder_quiz.rich_medium' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-6.webp' %}" width="215" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-6.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="215" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="6" aria-label="{{ 'vm.shade_finder_quiz.tan' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-7.webp' %}" width="206" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-7.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="206" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="7" aria-label="{{ 'vm.shade_finder_quiz.deep' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-8.webp' %}" width="214" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-8.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="214" height="210" alt="">{%- endif -%}
             </button>
             <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="8" aria-label="{{ 'vm.shade_finder_quiz.very_deep' | t | escape }}">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-9.webp' %}" width="215" height="210" alt="">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-finder-depth-9.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="215" height="210" alt="">{%- endif -%}
             </button>
         </div>
       </fieldset>
@@ -106,7 +106,7 @@
         <p>{{ 'vm.shade_finder_quiz.swipe_a_stripe_of_each_along' | t }}</p>
         <div class="blko-vm-finder-results blko-vm-finder-results--with-kit">
             <article data-finder-card hidden>
-              <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
+              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>{%- endif -%}
               <div class="blko-vm-finder-card-copy">
                 <p class="blko-vm-finder-result-label">
                   <span data-finder-swatch hidden aria-hidden="true"></span>
@@ -123,7 +123,7 @@
               </div>
             </article>
             <article data-finder-card hidden>
-              <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
+              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>{%- endif -%}
               <div class="blko-vm-finder-card-copy">
                 <p class="blko-vm-finder-result-label">
                   <span data-finder-swatch hidden aria-hidden="true"></span>

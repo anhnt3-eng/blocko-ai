@@ -35,7 +35,7 @@
         </ul>
       </div>
       <div class="blko-vm-content__media blko-vm-content__media--portrait" data-vm-reveal="image" data-vm-pan>
-        <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--vanity--oak-vanity.webp' %}" alt="{{ 'vm.404_recovery.image_alt' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high">
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--vanity--oak-vanity.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
       </div>
     </div>
     {%- if shelf.size > 0 -%}

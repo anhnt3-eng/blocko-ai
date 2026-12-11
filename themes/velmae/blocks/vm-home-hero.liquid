@@ -2,12 +2,10 @@
 
 <section class="blko-vm-home-hero blko-vm-scheme-porcelain blko-vm-home-hero--dark" aria-labelledby="Hero-hero">
   <div class="blko-vm-home-hero-frame"><div class="blko-vm-home-hero-media">
-      <picture class="blko-vm-home-hero-drift" data-vm-parallax>
-        
-          <source media="(max-width: 749px)" srcset="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--campaign-sets-mobile.webp' %}">
-          <img class="blko-vm-home-hero-photo" src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--campaign-sets.webp' %}" width="2400" height="1350" alt="{{ 'vm.home_hero.velmae_sets_on_a_stone' | t }}" fetchpriority="high">
-        
-      </picture>
+      {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 2400 %}{%- endcapture -%}
+      {%- if vm_src != blank -%}<picture class="blko-vm-home-hero-drift" data-vm-parallax>
+          <img class="blko-vm-home-hero-photo" src="{{ vm_src }}" width="2400" height="1350" alt="" fetchpriority="high">
+      </picture>{%- endif -%}
     </div><div class="blko-vm-home-hero-copy">
       <h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ 'vm.home_hero.prep_and_tint_together' | t }}</h1>
       <p data-hero-rise>{{ 'vm.home_hero.serum_moisturiser_and_your_tint' | t }}</p>

@@ -32,7 +32,7 @@
               </button>
               <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">2</span>{{ 'vm.affiliates_how.get_your_kit' | t }}</h3>
               <div class="blko-vm-affiliates-step__panel" id="Step-kit" data-step-panel>
-                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.tell_us_your_shade_or' | t }}</p></div><figure class="blko-vm-affiliates-step__media"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--textures--concealer-on-applicator.webp' %}" alt="" width="1229" height="1536" loading="lazy"></figure></div>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.tell_us_your_shade_or' | t }}</p></div><figure class="blko-vm-affiliates-step__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--textures--concealer-on-applicator.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</figure></div>
             </li><li class="blko-vm-affiliates-step" data-step >
               <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-share" hidden>
                 <span class="blko-vm-affiliates-step__num">3</span>
@@ -41,7 +41,7 @@
               </button>
               <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">3</span>{{ 'vm.affiliates_how.share_and_earn' | t }}</h3>
               <div class="blko-vm-affiliates-step__panel" id="Step-share" data-step-panel>
-                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.post_your_link_and_code' | t }}</p></div><figure class="blko-vm-affiliates-step__media"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--textures--cleansing-balm-melting.webp' %}" alt="" width="1229" height="1536" loading="lazy"></figure></div>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.post_your_link_and_code' | t }}</p></div><figure class="blko-vm-affiliates-step__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--textures--cleansing-balm-melting.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</figure></div>
             </li></ol>
       </blko-vm-step-player></div>
 </section></div>

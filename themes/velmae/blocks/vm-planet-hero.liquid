@@ -15,7 +15,7 @@
       
     </div>
       <figure class="blko-vm-planet-hero__media" data-vm-reveal="image">
-        <div class="blko-vm-planet-hero__frame" data-vm-parallax data-vm-pan><img class="blko-vm-planet-hero__img" src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" width="1024" height="1536" alt="{{ 'vm.planet_hero.paper_box_holding_three_glass' | t }}"></div>
+        <div class="blko-vm-planet-hero__frame" data-vm-parallax data-vm-pan>{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-planet-hero__img" src="{{ vm_src }}" width="1024" height="1536" alt="">{%- endif -%}</div>
         <figcaption class="blko-vm-small">{{ 'vm.planet_hero.prep_and_tint_set_paper' | t }}</figcaption>
       </figure>
 

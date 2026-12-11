@@ -6,14 +6,14 @@
           <a href="#Counter-about-editorial">{{ 'vm.about_editorial.at_the_counter' | t }}</a>
           <a href="#Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</a>
         </nav><h1 class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.about_editorial.where_a_shade_begins' | t }}</h1>
-        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.about_editorial.velmae_began_at_a_makeup' | t }}</p>
+        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.about_editorial.velmae_began_at_a_makeup' | t: name: shop.name }}</p>
       </header>
       <div class="blko-vm-content__media blko-vm-content__media--portrait" data-vm-reveal="image">
-        <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}" alt="{{ 'vm.about_editorial.makeup_studio_lit_by_a' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax="0.55">
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax="0.55">{%- endif -%}
       </div>
     </div><div class="blko-vm-content__beats">
       <div class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
-        <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--about--small-colour-lab.webp' %}" alt="{{ 'vm.about_editorial.makeup_shades_arranged_on_a' | t }}" width="1536" height="864" loading="lazy" fetchpriority="auto">
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--small-colour-lab.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1536" height="864" loading="lazy" fetchpriority="auto">{%- endif -%}
       </div>
       <div>
         <h2 class="blko-vm-h2" id="Counter-about-editorial" data-vm-reveal="up">{{ 'vm.about_editorial.at_the_counter' | t }}</h2>

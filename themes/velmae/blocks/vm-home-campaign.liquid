@@ -1,7 +1,7 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-campaign.css' %}<section class="blko-vm-home-campaign blko-vm-scheme-porcelain" aria-labelledby="Campaign-campaign">
   <div class="blko-vm-home-campaign-frame blko-vm-home-campaign-frame--left blko-vm-home-campaign-frame--dark" style="--blko-vm-campaign-focal: 66% 55%; --blko-vm-campaign-focal-mobile: 84% 50%;">
     <div class="blko-vm-home-campaign-media" data-vm-reveal="image">
-      <picture class="blko-vm-home-campaign-photo"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--hero.webp' %}" alt="{{ 'vm.home_campaign.skin_tint_blended_across_the' | t }}" width="1536" height="864" loading="lazy" fetchpriority="auto" data-vm-demo-art>
+      <picture class="blko-vm-home-campaign-photo">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1536" height="864" loading="lazy" fetchpriority="auto" data-vm-demo-art>{%- endif -%}
       </picture>
     </div>
     <div class="blko-vm-home-campaign-copy">

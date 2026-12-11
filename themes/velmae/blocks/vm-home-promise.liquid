@@ -20,11 +20,11 @@
 
         </div>
 
-        <div class="blko-vm-home-promise-media" data-vm-reveal="image"><img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}" alt="" width="1229" height="1536" loading="lazy">
+        <div class="blko-vm-home-promise-media" data-vm-reveal="image">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
 
-              <img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}" alt="" width="1229" height="1536" loading="lazy">
+              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
 
-              <img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}" alt="" width="1229" height="1536" loading="lazy"></div>
+              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</div>
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
 {%- if hpm_days > 0 -%}

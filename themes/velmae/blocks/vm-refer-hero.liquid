@@ -43,10 +43,10 @@
     </div>
     <div class="blko-vm-refer-hero__media">
       <figure class="blko-vm-refer-hero__main" data-vm-reveal="image" data-vm-zoom>
-        <img src="{% render 'blko-img-url', name: 'blko-vm-shade-sample-kit--packshot.webp' %}" alt="{{ 'vm.refer_hero.shade_sample_kit_with_three_tint' | t | escape }}" width="1024" height="1536" loading="eager" fetchpriority="high" data-vm-demo-art>
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-shade-sample-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="eager" fetchpriority="high" data-vm-demo-art>{%- endif -%}
       </figure>
       <figure class="blko-vm-refer-hero__inset" data-vm-parallax>
-        <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" alt="{{ 'vm.refer_hero.second_skin_tint_bottle_with_its' | t | escape }}" width="1024" height="1536" loading="lazy" fetchpriority="auto" data-vm-demo-art>
+        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy" fetchpriority="auto" data-vm-demo-art>{%- endif -%}
         <figcaption class="blko-vm-small">{{ 'vm.refer_hero.second_skin_tint_ten_shades' | t }}</figcaption>
       </figure>
     </div>

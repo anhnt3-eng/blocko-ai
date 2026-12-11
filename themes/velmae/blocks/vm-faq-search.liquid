@@ -17,7 +17,7 @@
           <p role="status" data-faq-status></p>
         </div>
       </header><div class="blko-vm-content__media" data-vm-reveal="image">
-          <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--people--laughing-in-sun.webp' %}" alt="{{ 'vm.faq_search.a_person_laughing_in_warm' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high">
+          {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--laughing-in-sun.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
         </div></div>
 
     <blko-vm-faq class="blko-vm-content__faq">

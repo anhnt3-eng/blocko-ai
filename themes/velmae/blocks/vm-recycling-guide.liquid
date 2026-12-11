@@ -21,51 +21,51 @@
         </div>
         <div class="blko-vm-recycling-picker__rail" data-vm-rail data-recycle-tabs aria-labelledby="VmRecyclePick-recycling-guide" data-vm-reveal="stagger">
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-second-skin-tint" id="VmRecycleTab-pack-second-skin-tint" data-recycle-tab aria-current="true" >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.second_skin_tint' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-soft-cover-concealer" id="VmRecycleTab-pack-soft-cover-concealer" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-soft-cover-concealer--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-soft-cover-concealer--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.soft_cover_concealer' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-barrier-serum" id="VmRecycleTab-pack-barrier-serum" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-barrier-serum--30-ml.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-barrier-serum--30-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.barrier_serum' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-daily-moisturiser" id="VmRecycleTab-pack-daily-moisturiser" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-daily-moisturiser--50-ml.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-daily-moisturiser--50-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.daily_moisturiser' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-melting-cleansing-balm" id="VmRecycleTab-pack-melting-cleansing-balm" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-melting-cleansing-balm--100-ml.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-melting-cleansing-balm--100-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.melting_cleansing_balm' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-cheek-lip-balm" id="VmRecycleTab-pack-cheek-lip-balm" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-cheek-lip-balm--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-cheek-lip-balm--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.cheek_and_lip_balm' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-brow-set-gel" id="VmRecycleTab-pack-brow-set-gel" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-brow-set-gel--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-brow-set-gel--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.brow_set_gel' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-lip-treatment-oil" id="VmRecycleTab-pack-lip-treatment-oil" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.lip_treatment_oil' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-shade-sample-kit" id="VmRecycleTab-pack-shade-sample-kit" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-shade-sample-kit--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-shade-sample-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.shade_sample_kit' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-complexion-brush" id="VmRecycleTab-pack-complexion-brush" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-complexion-brush--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-complexion-brush--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.complexion_brush' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-prep-and-tint-set" id="VmRecycleTab-pack-prep-and-tint-set" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.prep_and_tint_set' | t }}</span>
             </a>
           <a class="blko-vm-recycling-tab" href="#VmRecyclePanel-pack-travel-prep-kit" id="VmRecycleTab-pack-travel-prep-kit" data-recycle-tab >
-              <span class="blko-vm-recycling-tab__media"><img src="{% render 'blko-img-url', name: 'blko-vm-travel-prep-kit--packshot.webp' %}" alt="" width="240" height="360" loading="lazy"></span>
+              <span class="blko-vm-recycling-tab__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-travel-prep-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="240" height="360" loading="lazy">{%- endif -%}</span>
               <span class="blko-vm-recycling-tab__name">{{ 'vm.recycling_guide.travel_prep_kit' | t }}</span>
             </a>
           
@@ -74,7 +74,7 @@
         <div class="blko-vm-recycling-panels">
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-second-skin-tint" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-second-skin-tint">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" alt="{{ 'vm.recycling_guide.second_skin_tint_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-second-skin-tint">{{ 'vm.recycling_guide.second_skin_tint' | t }}</h3>
@@ -124,7 +124,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-soft-cover-concealer" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-soft-cover-concealer">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-soft-cover-concealer--packshot.webp' %}" alt="{{ 'vm.recycling_guide.soft_cover_concealer_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-soft-cover-concealer--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-soft-cover-concealer">{{ 'vm.recycling_guide.soft_cover_concealer' | t }}</h3>
@@ -174,7 +174,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-barrier-serum" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-barrier-serum">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-barrier-serum--30-ml.webp' %}" alt="{{ 'vm.recycling_guide.barrier_serum_with_its_parts' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-barrier-serum--30-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-barrier-serum">{{ 'vm.recycling_guide.barrier_serum' | t }}</h3>
@@ -212,7 +212,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-daily-moisturiser" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-daily-moisturiser">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-daily-moisturiser--50-ml.webp' %}" alt="{{ 'vm.recycling_guide.daily_moisturiser_with_its_parts' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-daily-moisturiser--50-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-daily-moisturiser">{{ 'vm.recycling_guide.daily_moisturiser' | t }}</h3>
@@ -262,7 +262,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-melting-cleansing-balm" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-melting-cleansing-balm">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-melting-cleansing-balm--100-ml.webp' %}" alt="{{ 'vm.recycling_guide.melting_cleansing_balm_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-melting-cleansing-balm--100-ml.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-melting-cleansing-balm">{{ 'vm.recycling_guide.melting_cleansing_balm' | t }}</h3>
@@ -300,7 +300,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-cheek-lip-balm" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-cheek-lip-balm">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-cheek-lip-balm--packshot.webp' %}" alt="{{ 'vm.recycling_guide.cheek_and_lip_balm_with' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-cheek-lip-balm--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-cheek-lip-balm">{{ 'vm.recycling_guide.cheek_and_lip_balm' | t }}</h3>
@@ -326,7 +326,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-brow-set-gel" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-brow-set-gel">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-brow-set-gel--packshot.webp' %}" alt="{{ 'vm.recycling_guide.brow_set_gel_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-brow-set-gel--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-brow-set-gel">{{ 'vm.recycling_guide.brow_set_gel' | t }}</h3>
@@ -352,7 +352,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-lip-treatment-oil" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-lip-treatment-oil">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}" alt="{{ 'vm.recycling_guide.lip_treatment_oil_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-lip-treatment-oil">{{ 'vm.recycling_guide.lip_treatment_oil' | t }}</h3>
@@ -390,7 +390,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-shade-sample-kit" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-shade-sample-kit">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-shade-sample-kit--packshot.webp' %}" alt="{{ 'vm.recycling_guide.shade_sample_kit_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-shade-sample-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-shade-sample-kit">{{ 'vm.recycling_guide.shade_sample_kit' | t }}</h3>
@@ -440,7 +440,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-complexion-brush" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-complexion-brush">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-complexion-brush--packshot.webp' %}" alt="{{ 'vm.recycling_guide.complexion_brush_with_its_parts' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-complexion-brush--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-complexion-brush">{{ 'vm.recycling_guide.complexion_brush' | t }}</h3>
@@ -478,7 +478,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-prep-and-tint-set" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-prep-and-tint-set">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" alt="{{ 'vm.recycling_guide.prep_and_tint_set_with' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-prep-and-tint-set">{{ 'vm.recycling_guide.prep_and_tint_set' | t }}</h3>
@@ -528,7 +528,7 @@
             </article>
           <article class="blko-vm-recycling-panel" id="VmRecyclePanel-pack-travel-prep-kit" data-recycle-panel aria-labelledby="VmRecyclePanelTitle-pack-travel-prep-kit">
               <figure class="blko-vm-recycling-panel__media">
-                <img src="{% render 'blko-img-url', name: 'blko-vm-travel-prep-kit--packshot.webp' %}" alt="{{ 'vm.recycling_guide.travel_prep_kit_with_its' | t }}" width="1024" height="1536" loading="lazy">
+                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-travel-prep-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy">{%- endif -%}
               </figure>
               <div class="blko-vm-recycling-panel__body">
                 <h3 class="blko-vm-h3" id="VmRecyclePanelTitle-pack-travel-prep-kit">{{ 'vm.recycling_guide.travel_prep_kit' | t }}</h3>

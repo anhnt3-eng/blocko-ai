@@ -90,10 +90,10 @@
 <meta property="og:image:alt" content="{{ meta_image.alt | default: meta_title | escape_once }}">
 {%- elsif settings.og_image != blank %}
 <meta property="og:image" content="https:{{ settings.og_image | image_url: width: 1200 }}">
-{%- else %}
-{%- capture og_fallback %}{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--hero.webp' %}{% endcapture -%}
-{%- unless og_fallback contains '://' %}{% assign og_fallback = og_fallback | prepend: 'https:' %}{% endunless -%}
-<meta property="og:image" content="{{ og_fallback }}">
+{%- elsif shop.brand.logo != blank %}
+<meta property="og:image" content="https:{{ shop.brand.logo | image_url: width: 1200 }}">
+{%- elsif collections.all.products.first.featured_image != blank %}
+<meta property="og:image" content="https:{{ collections.all.products.first.featured_image | image_url: width: 1200 }}">
 {%- endif %}
 {%- if og_kind == 'product' %}
 <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}">

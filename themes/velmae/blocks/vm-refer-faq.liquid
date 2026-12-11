@@ -25,7 +25,7 @@
             </div>
             <div>
               <dt>{{ 'vm.refer_faq.who_can_invite' | t }}</dt>
-              <dd>{{ 'vm.refer_faq.anyone_with_a_velmae_account' | t }}</dd>
+              <dd>{{ 'vm.refer_faq.anyone_with_a_velmae_account' | t: name: shop.name }}</dd>
             </div>
         </dl>
           <a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-terms-of-service' %}">{{ 'vm.refer_faq.read_the_full_terms' | t }}</a>

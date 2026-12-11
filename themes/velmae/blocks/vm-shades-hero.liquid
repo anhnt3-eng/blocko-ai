@@ -9,7 +9,7 @@
       <p class="blko-vm-shades-hero__jump">{{ 'vm.shades_hero.jump_to' | t }} <a class="blko-vm-link" href="#shade-comparison">{{ 'vm.shades_hero.tint_and_concealer_by_depth' | t }}</a></p>
     </div>
     <div class="blko-vm-shades-hero__media" data-vm-reveal="image">
-      <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}" width="1200" height="900" fetchpriority="high" data-vm-parallax="0.7" alt="{{ 'vm.shades_hero.tint_swatches_across_three_skin_depths' | t | escape }}">
+      {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1200" height="900" fetchpriority="high" data-vm-parallax="0.7" alt="">{%- endif -%}
     </div>
   </div>
 </section>

@@ -1,7 +1,7 @@
 {%- doc -%}
   Store logo for the header, footer and password page (library block): the section's logo image, else the store name.
   @param {string} class - Class for the image or text wordmark
-  @param {image} [logo] - The section's logo image
+  @param {image} [logo] - The section's logo image, else shop.brand.logo, else the store name
   @param {number} [logo_width] - Logo width in px
 {%- enddoc -%}
 {%- comment -%} A text wordmark sizes to its content: long names step down a size and wrap, never an ellipsis (theme P2B 07/12). {%- endcomment -%}
@@ -14,6 +14,7 @@
     assign text_size = ' blko-vm-logo-text--long'
   endif
 -%}
+{%- assign logo = logo | default: shop.brand.logo -%}
 {%- if logo != blank -%}
   {%- capture logo_style -%}--blko-vm-logo-w: {{ logo_width | default: 140 }}px; height: auto{%- endcapture -%}
   {%- assign logo_class = class | append: ' blko-vm-logo-img' -%}
