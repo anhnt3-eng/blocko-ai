@@ -25,7 +25,7 @@
 .vmf__done[hidden]{display:none}
 .vmf__done-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--blko-accent-soft);color:var(--blko-success)}
 .vmf__done-icon .vm-ic{width:26px;height:26px}
-.vmf__done h3{margin:0;font:400 26px/1.2 var(--blko-heading-font)}
+.vmf__done :is(h2,h3){margin:0;font:400 26px/1.2 var(--blko-heading-font)}
 .vmf__done p{margin:0;color:var(--blko-body);font:400 16px/1.55 var(--blko-font)}
 [data-vmf-state=success] [data-vmf-form]{display:none}
 @media (max-width:900px){.vmf__wrap{grid-template-columns:minmax(0,1fr)}.vmf__media{aspect-ratio:16/10}.vmf__row{grid-template-columns:minmax(0,1fr)}}

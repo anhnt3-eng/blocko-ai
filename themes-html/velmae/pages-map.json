@@ -1,0 +1,12 @@
+{
+  "note": "Standard page name (standards.md) -> the file in html/ that is that page. Files are not renamed because Liquid templates and links depend on them.",
+  "blog": "journal",
+  "article": "article-a-five-minute-base",
+  "account-login": "login",
+  "account-register": "register",
+  "referral": "refer",
+  "track-order": "order-tracking",
+  "policy": "policy-privacy-policy",
+  "sustainability": "planet",
+  "ingredients": "whats-in-it"
+}

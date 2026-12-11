@@ -11,7 +11,7 @@
 .vmo__col-title{margin:0;font:400 28px/1.15 var(--blko-heading-font)}
 .vmo__steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:vmo}
 .vmo__step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;counter-increment:vmo}
-.vmo__step img{display:block;width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--blko-radius);background:var(--blko-bg-alt)}
+.vmo__step img{height:auto;display:block;width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--blko-radius);background:var(--blko-bg-alt)}
 .vmo__step-name{margin:0;font:600 17px/1.3 var(--blko-font)}
 .vmo__step-name::before{content:counter(vmo) ". ";color:var(--blko-accent)}
 .vmo__step-name a{color:var(--blko-ink);text-decoration:none}.vmo__step-name a:hover{text-decoration:underline;text-underline-offset:3px}
