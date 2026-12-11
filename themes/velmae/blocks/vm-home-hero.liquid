@@ -18,10 +18,10 @@
           <img class="blko-vm-home-hero-photo" src="{{ vm_src }}" width="2400" height="1350" alt="" fetchpriority="high">
       </picture>{%- endif -%}
     </div><div class="blko-vm-home-hero-copy">
-      <h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ hh_title | escape }}</h1>
-      {%- if hh_text != blank -%}<p data-hero-rise>{{ hh_text | escape }}</p>{%- endif -%}
+      <h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ hh_title | escape_once }}</h1>
+      {%- if hh_text != blank -%}<p data-hero-rise>{{ hh_text | escape_once }}</p>{%- endif -%}
       {%- if hh_label != blank -%}
-        <div class="blko-vm-home-hero-actions" data-hero-rise><a class="blko-vm-home-hero-button" href="{{ hh_collection.url | default: routes.all_products_collection_url }}">{{ hh_label | escape }}</a></div>
+        <div class="blko-vm-home-hero-actions" data-hero-rise><a class="blko-vm-home-hero-button" href="{{ hh_collection.url | default: routes.all_products_collection_url }}">{{ hh_label | escape_once }}</a></div>
       {%- endif -%}
     </div>
   </div>

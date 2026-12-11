@@ -41,7 +41,7 @@
   .blko-vm-header-logo.blko-vm-logo-text { max-width: max(112px, calc(100vw - 252px)); }
   .blko-vm-header-logo.blko-vm-logo-img { width: min(var(--blko-vm-logo-w, 140px), 112px); max-width: max(112px, calc(100vw - 252px)); }
   .blko-vm-header-tools .blko-vm-header-desktop { display: none; }
-  .blko-vm-header-menu-button { display: inline-flex; }
+  [data-vm-header] .blko-vm-header-menu-button { display: inline-flex; }
   /* The drawer lists the menu, so the scroll row is not needed. */
   .blko-vm-header-nav { display: none; }
 }
