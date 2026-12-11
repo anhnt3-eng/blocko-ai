@@ -1,6 +1,6 @@
 {% render 'vm-asset', file: 'blko-vm-product-story.css' %}
 {%- liquid
-  # Questions. Data: custom.faq (JSON list of {"question","answer"}), custom.undertone and custom.packaging
+  # Questions. Data: custom.faqs (list of metaobject product_faq: question + answer), custom.undertone and custom.packaging
   # (rich text) join written questions. Hidden without questions.
   if product == blank
     assign product = collections.all.products.first
@@ -8,7 +8,36 @@
   assign details = product.metafields.custom
 -%}
 {% capture items -%}
-  {% for item in details.faq.value %}{% if item.question != blank and item.answer != blank %}<details><summary>{{ item.question | escape }}</summary><div><p>{{ item.answer | escape }}</p></div></details>{% endif %}{% endfor -%}
+  {% for item in details.faqs.value -%}
+    {%- liquid
+      assign q_text = ''
+      assign a_text = ''
+      for f in item
+        assign fo = f[1]
+        if f[0] == 'system' or fo == blank
+          continue
+        endif
+        if fo.type != blank
+          assign fv = fo | metafield_text
+        else
+          assign fv = fo | append: ''
+        endif
+        if fv == blank
+          continue
+        endif
+        if f[0] contains 'question'
+          assign q_text = fv
+        elsif f[0] contains 'answer'
+          assign a_text = fv
+        elsif q_text == blank
+          assign q_text = fv
+        elsif a_text == blank
+          assign a_text = fv
+        endif
+      endfor
+    -%}
+    {% if q_text != blank and a_text != blank %}<details><summary>{{ q_text | escape }}</summary><div><p>{{ a_text | escape }}</p></div></details>{% endif %}
+  {%- endfor -%}
 {% endcapture -%}
 {% assign items = items | strip -%}
 {% if items != blank -%}

@@ -61,10 +61,11 @@
                   </li>
                 {%- endfor -%}
             </ul>
-              <div class="blko-vm-track-late">
+              {%- assign late_text = 'vm.order_tracking_main.running_late_text' | t: name: o.name -%}
+              <div class="blko-vm-track-late"{% if late_text == blank %} hidden{% endif %}>
                 <h4 class="blko-vm-track-latest__label">{{ 'vm.order_tracking_main.running_late' | t }}</h4>
-                <p>{{ 'vm.order_tracking_main.running_late_text' | t: name: o.name }}</p>
-                <a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a>
+                <p>{{ late_text }}</p>
+                {%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a>{%- endif -%}
               </div>
           </div>
         </article>
@@ -132,7 +133,7 @@
       <details><summary>{{ 'vm.order_tracking_main.where_is_my_tracking_number' | t }}</summary><p>{{ 'vm.order_tracking_main.look_in_your_shipping_confirmation_if' | t }}</p></details>
       <details><summary>{{ 'vm.order_tracking_main.what_if_the_carrier_hasn_t' | t }}</summary><p>{{ 'vm.order_tracking_main.check_the_tracking_link_again_after' | t }}</p></details>
       <details><summary>{{ 'vm.order_tracking_main.what_if_my_parcel_is_marked' | t }}</summary><p>{{ 'vm.order_tracking_main.check_the_delivery_location_shown_by' | t }}</p></details>
-      <p><a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a></p>
+      <p>{%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a>{%- endif -%}</p>
     </div>
 </div>
 </section>

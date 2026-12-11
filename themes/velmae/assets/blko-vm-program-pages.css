@@ -352,3 +352,8 @@
   .blko-vm-guarantee-cover__table tbody td::before { content: attr(data-label); color: var(--pp-muted); font-size: 14px; }
   .blko-vm-guarantee-request__card { padding: var(--blko-vm-space-5); margin-inline: calc(-1 * var(--blko-vm-space-2)); }
 }
+
+.blko-vm-guarantee-hero__grid--no-media { grid-template-columns: minmax(0, 1fr); }
+/* worker-B start */
+.blko-vm-refer-hero__grid--no-media { grid-template-columns: minmax(0, 1fr); }
+/* worker-B end */

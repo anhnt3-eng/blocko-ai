@@ -61,16 +61,38 @@ class VelmaeQuickView extends HTMLElement {
     this.#request?.abort();
     const controller = new AbortController();
     this.#request = controller;
-    const url = new URL(trigger.href);
-    url.searchParams.set('section_id', this.dataset.section);
     try {
-      const response = await fetch(url, { signal: controller.signal });
+      // No Section Rendering API: read the plain product page and lift image, title, price and the add form.
+      const response = await fetch(trigger.href, { signal: controller.signal });
       if (!response.ok) throw new Error('Product unavailable');
       const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const fragment = html.querySelector('template[data-quick-fragment]');
-      if (!fragment) throw new Error('Missing product response');
+      const form = html.querySelector('form[data-vm-cart-add]');
+      const title = html.querySelector('.blko-vm-product-title h1, h1');
+      if (!form || !title) throw new Error('Missing product response');
       if (controller.signal.aborted) return;
-      this.#body.replaceChildren(document.importNode(fragment.content, true));
+      const card = document.createElement('div');
+      card.className = 'blko-vm-quick-card';
+      const src = html.querySelector('meta[property="og:image"]')?.content;
+      if (src) {
+        const media = document.createElement('div');
+        media.className = 'blko-vm-quick-media';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = title.textContent.trim();
+        media.append(img);
+        card.append(media);
+      }
+      const info = document.createElement('div');
+      info.className = 'blko-vm-quick-info';
+      const name = document.createElement('h3');
+      name.className = 'blko-vm-quick-name';
+      name.textContent = title.textContent.trim();
+      info.append(name);
+      const price = html.querySelector('[data-vm-price]');
+      if (price) info.append(document.importNode(price, true));
+      info.append(document.importNode(form, true));
+      card.append(info);
+      this.#body.replaceChildren(card);
       this.#status.textContent = '';
       // Quick view exists to choose: open the shade swatches straight away (the card's own picker, no extra tap).
       this.#body.querySelector('blko-vm-shades')?.expand?.();

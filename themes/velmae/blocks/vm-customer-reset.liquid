@@ -1,0 +1,20 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- assign block_id = 'reset-password' -%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--reset-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container blko-vm-p7-login-layout blko-vm-p7-login-layout--no-media">
+<div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.customer.reset.title' | t }}</h1><p class="blko-vm-small">{{ 'vm.customer.reset.lede' | t }}</p>
+{%- form 'reset_customer_password' -%}
+{%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<label class="blko-vm-p7-field" for="{{ block_id }}-password">{{ 'vm.customer.reset.password' | t }}<input class="blko-vm-input" id="{{ block_id }}-password" name="customer[password]" type="password" autocomplete="new-password" required></label><label class="blko-vm-p7-field" for="{{ block_id }}-confirm">{{ 'vm.customer.reset.confirm' | t }}<input class="blko-vm-input" id="{{ block_id }}-confirm" name="customer[password_confirmation]" type="password" autocomplete="new-password" required></label>
+<button class="blko-vm-button" type="submit">{{ 'vm.customer.reset.submit' | t }}</button>
+{%- endform -%}</div>
+</div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Customer reset password",
+  "settings": []
+}
+{% endschema %}

@@ -53,7 +53,7 @@
       <nav class="blko-vm-care-panel" aria-label="{{ 'vm.account_main.links_label' | t }}">
         <h2 class="blko-vm-h3">{{ 'vm.account_main.quick_links' | t }}</h2>
         <ul>
-          <li><a class="blko-vm-link" href="{% render 'vm-url', to: 'wishlist' %}">{{ 'vm.account_main.saved' | t }}</a></li>
+          {%- if pages['wishlist'] != blank -%}<li><a class="blko-vm-link" href="{% render 'vm-url', to: 'wishlist' %}">{{ 'vm.account_main.saved' | t }}</a></li>{%- endif -%}
           <li><a class="blko-vm-link" href="{{ routes.account_addresses_url }}">{{ 'vm.account_main.addresses' | t }}</a></li>
           <li><a class="blko-vm-link" href="{{ routes.account_logout_url }}">{{ 'vm.account_main.sign_out' | t }}</a></li>
         </ul>

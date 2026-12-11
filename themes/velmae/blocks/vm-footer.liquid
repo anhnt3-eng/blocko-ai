@@ -1,6 +1,26 @@
 <div id="shopify-section-footer-group__footer" class="shopify-section shopify-section-group-footer-group">
 {% render 'vm-asset', file: 'blko-vm-footer.css' %}
 
+{%- liquid
+  assign ft_menu_handle = settings.footer_menu | default: 'footer'
+  assign ft_menu = linklists[ft_menu_handle]
+  assign ft_urls = ft_menu.links | map: 'url' | join: ' '
+  assign ft_journal = blank
+  if blogs.first != blank
+    unless ft_urls contains blogs.first.url
+      assign ft_journal = blogs.first
+    endunless
+  endif
+  assign ft_flat = 0
+  for link in ft_menu.links
+    if link.links.size == 0
+      assign ft_flat = ft_flat | plus: 1
+    endif
+  endfor
+  if ft_journal != blank
+    assign ft_flat = ft_flat | plus: 1
+  endif
+-%}
 <footer class="blko-vm-footer blko-vm-scheme-sand">
   <div class="blko-vm-container">
     
@@ -30,7 +50,7 @@
 
           <ul class="blko-vm-footer-promises" role="list" aria-label="{{ 'vm.footer.our_promises' | t }}">
 
-              {%- if settings.shade_swap_days > 0 -%}<li ><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.free_shade_swap_within_30' | t: days: settings.shade_swap_days }}</a></li>{%- endif -%}
+              {%- if settings.shade_swap_days > 0 -%}<li >{%- if pages['guarantee'] != blank -%}<a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.free_shade_swap_within_30' | t: days: settings.shade_swap_days }}</a>{%- else -%}{{ 'vm.footer.free_shade_swap_within_30' | t: days: settings.shade_swap_days }}{%- endif -%}</li>{%- endif -%}
 
               {%- if pages['recycling'] != blank -%}<li ><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.send_back_empties' | t }}</a></li>{%- endif -%}
 
@@ -42,70 +62,25 @@
         
       </div>
       <div class="blko-vm-footer-links">
-
-              <nav class="blko-vm-footer-col" aria-label="{{ 'vm.footer.shop' | t }}" >
-                <h3 class="blko-vm-footer-heading">{{ 'vm.footer.shop' | t }}</h3>
+        {%- for link in ft_menu.links -%}
+          {%- if link.links.size > 0 -%}
+              <nav class="blko-vm-footer-col" aria-label="{{ link.title | escape }}">
+                <h3 class="blko-vm-footer-heading">{{ link.title | escape_once }}</h3>
                 <ul role="list">
-
-                <li><a href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.footer.shop_all' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.footer.complexion' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.footer.cheek_and_lip' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'collection-skin-prep' %}">{{ 'vm.footer.skin_prep' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.footer.sets_and_gifts' | t }}</a></li>
-
-                {%- if all_products['gift-card'] != blank -%}<li><a href="{% render 'vm-url', to: 'gift-card' %}">{{ 'vm.footer.gift_card' | t }}</a></li>{%- endif -%}
-            </ul>
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape_once }}</a></li>{%- endfor -%}
+                </ul>
               </nav>
-
-              <nav class="blko-vm-footer-col" aria-label="{{ 'vm.footer.help' | t }}" >
-                <h3 class="blko-vm-footer-heading">{{ 'vm.footer.help' | t }}</h3>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if ft_flat > 0 -%}
+              <nav class="blko-vm-footer-col blko-vm-footer-col--flat{% if ft_flat > 6 %} blko-vm-footer-col--wide{% endif %}" aria-label="{{ 'vm.footer.links' | t }}">
+                <h3 class="blko-vm-footer-heading">{{ 'vm.footer.links' | t }}</h3>
                 <ul role="list">
-
-                {%- if pages['contact'] != blank -%}<li><a href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.footer.contact' | t }}</a></li>{%- endif -%}
-                {%- if pages['order-tracking'] != blank -%}<li><a href="{% render 'vm-url', to: 'order-tracking' %}">{{ 'vm.footer.track_an_order' | t }}</a></li>{%- endif -%}
-                {%- if pages['faq'] != blank -%}<li><a href="{% render 'vm-url', to: 'faq' %}">{{ 'vm.footer.frequently_asked_questions' | t }}</a></li>{%- endif -%}
-                <li><a href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.footer.returns_and_swaps' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.footer.shipping' | t }}</a></li>
-
-                {%- if pages['guarantee'] != blank -%}<li><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.our_guarantee' | t }}</a></li>{%- endif -%}
-                {%- if pages['accessibility'] != blank -%}<li><a href="{% render 'vm-url', to: 'accessibility' %}">{{ 'vm.footer.accessibility' | t }}</a></li>{%- endif -%}
-                {%- if pages['sitemap'] != blank -%}<li><a href="{% render 'vm-url', to: 'sitemap' %}">{{ 'vm.footer.sitemap' | t }}</a></li>{%- endif -%}
-            </ul>
+                  {%- for link in ft_menu.links -%}{%- if link.links.size == 0 -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endif -%}{%- endfor -%}
+                  {%- if ft_journal != blank -%}<li><a href="{{ ft_journal.url }}">{{ 'vm.footer.journal' | t }}</a></li>{%- endif -%}
+                </ul>
               </nav>
-
-              <nav class="blko-vm-footer-col" aria-label="{{ 'vm.footer.about' | t }}" >
-                <h3 class="blko-vm-footer-heading">{{ 'vm.footer.about' | t }}</h3>
-                <ul role="list">
-
-                {%- if pages['about'] != blank -%}<li><a href="{% render 'vm-url', to: 'about' %}">{{ 'vm.footer.about_brand' | t: name: shop.name }}</a></li>{%- endif -%}
-                {%- if pages['whats-in-it'] != blank -%}<li><a href="{% render 'vm-url', to: 'whats-in-it' %}">{{ 'vm.footer.what_s_in_it' | t }}</a></li>{%- endif -%}
-                {%- if pages['planet'] != blank -%}<li><a href="{% render 'vm-url', to: 'planet' %}">{{ 'vm.footer.planet' | t }}</a></li>{%- endif -%}
-                {%- if pages['recycling'] != blank -%}<li><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.recycling' | t }}</a></li>{%- endif -%}
-                <li><a href="{% render 'vm-url', to: 'journal' %}">{{ 'vm.footer.journal' | t }}</a></li>
-
-                {%- if pages['store-locator'] != blank -%}<li><a href="{% render 'vm-url', to: 'store-locator' %}">{{ 'vm.footer.find_a_counter' | t }}</a></li>{%- endif -%}
-            </ul>
-              </nav>
-
-              <nav class="blko-vm-footer-col" aria-label="{{ 'vm.footer.programs' | t }}" >
-                <h3 class="blko-vm-footer-heading">{{ 'vm.footer.programs' | t }}</h3>
-                <ul role="list">
-
-                {%- if pages['shade-finder'] != blank -%}<li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.footer.find_your_shade' | t }}</a></li>{%- endif -%}
-                {%- if all_products['shade-sample-kit'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.footer.shade_sample_kit' | t }}</a></li>{%- endif -%}
-                {%- if pages['refer'] != blank -%}<li><a href="{% render 'vm-url', to: 'refer' %}">{{ 'vm.footer.refer_a_friend' | t }}</a></li>{%- endif -%}
-                {%- if pages['student'] != blank -%}<li><a href="{% render 'vm-url', to: 'student' %}">{{ 'vm.footer.student_pricing' | t }}</a></li>{%- endif -%}
-                {%- if pages['pro'] != blank -%}<li><a href="{% render 'vm-url', to: 'pro' %}">{{ 'vm.footer.velmae_pro' | t: name: shop.name }}</a></li>{%- endif -%}
-                {%- if pages['affiliates'] != blank -%}<li><a href="{% render 'vm-url', to: 'affiliates' %}">{{ 'vm.footer.affiliates' | t }}</a></li>{%- endif -%}
-                {%- if pages['events'] != blank -%}<li><a href="{% render 'vm-url', to: 'events' %}">{{ 'vm.footer.events' | t }}</a></li>{%- endif -%}
-            </ul>
-              </nav>
-
+        {%- endif -%}
       </div>
       
     </div>
@@ -114,10 +89,10 @@
       <small class="blko-vm-footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape_once }}</small>
       <nav class="blko-vm-footer-legal" aria-label="{{ 'vm.footer.store_policies' | t }}">
         <ul role="list">
-          <li><a href="{% render 'vm-url', to: 'policy-privacy-policy' %}">{{ 'vm.footer.privacy_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.footer.refund_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.footer.shipping_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-terms-of-service' %}">{{ 'vm.footer.terms_of_service' | t }}</a></li>
-          
-            <li><a href="{% render 'vm-url', to: 'policy-privacy-policy' %}" data-vm-cookie-trigger>{{ 'vm.footer.cookie_settings' | t }}</a></li>
-          
+          {%- for p in shop.policies -%}<li><a href="{{ p.url }}">{{ p.title | escape_once }}</a></li>{%- endfor -%}
+          {%- if shop.privacy_policy != blank -%}
+            <li><a href="{{ shop.privacy_policy.url }}" data-vm-cookie-trigger>{{ 'vm.footer.cookie_settings' | t }}</a></li>
+          {%- endif -%}
         </ul>
       </nav>
       
@@ -147,7 +122,7 @@
         {% endform %}{% endif %}
 
         <ul class="blko-vm-footer-payments" role="list" aria-label="{{ 'vm.footer.accepted_payment_methods' | t }}">
-          {%- for type in shop.enabled_payment_types -%}<li><svg viewBox="0 0 38 24" aria-hidden="true"><rect width="38" height="24" rx="3" fill="currentColor" opacity=".7"/></svg></li>{%- endfor -%}
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
         </ul>
       
     </div>

@@ -1,3 +1,13 @@
+{%- liquid
+  assign ev_t1 = settings.vmp_events_1_title | default: ''
+  assign ev_t2 = settings.vmp_events_2_title | default: ''
+  assign ev_t3 = settings.vmp_events_3_title | default: ''
+  assign ev_any = false
+  if ev_t1 != blank or ev_t2 != blank or ev_t3 != blank
+    assign ev_any = true
+  endif
+-%}
+{%- if ev_any -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
 {% render 'vm-asset', file: 'blko-vm-program-pages.js' %}<section class="blko-vm-pp blko-vm-events blko-vm-section blko-vm-scheme-porcelain" id="blko-vm-events" aria-labelledby="EventsListTitle-list">
@@ -5,168 +15,64 @@
     <blko-vm-events-filter class="blko-vm-events__wrap" data-form="EventsRsvp-list">
       <header class="blko-vm-events__head">
         <h2 class="blko-vm-h2" id="EventsListTitle-list" data-vm-reveal="up">{{ 'vm.events_list.upcoming_dates' | t }}</h2>
-        
-          <div class="blko-vm-events__chips" role="group" aria-label="{{ 'vm.events_list.filter_by_city' | t }}" data-chips hidden>
-            <button class="blko-vm-pp-chip" type="button" aria-pressed="true" data-city="">{{ 'vm.events_list.all_cities' | t }}</button>
-            
-              <button class="blko-vm-pp-chip" type="button" aria-pressed="false" data-city="portland">{{ 'vm.events_list.portland' | t }}</button>
-            
-              <button class="blko-vm-pp-chip" type="button" aria-pressed="false" data-city="seattle">{{ 'vm.events_list.seattle' | t }}</button>
-            
-              <button class="blko-vm-pp-chip" type="button" aria-pressed="false" data-city="online">{{ 'vm.events_list.online' | t }}</button>
-            
-              <button class="blko-vm-pp-chip" type="button" aria-pressed="false" data-city="san-francisco">{{ 'vm.events_list.san_francisco' | t }}</button>
-            
-          </div>
-        
       </header>
 
         <ol class="blko-vm-events__list" role="list" data-events data-vm-reveal="stagger">
-          <li class="blko-vm-events__row" data-city="portland" >
-              
-                <time class="blko-vm-events__date" datetime="2026-12-12">
-                  <span class="blko-vm-events__day">12</span>
-                  <span class="blko-vm-events__month">{{ 'vm.events_list.dec_2026' | t }}</span>
-                </time>
-              
-              <div class="blko-vm-events__body">
-                <p class="blko-vm-label blko-vm-events__kind">{{ 'vm.events_list.shade_session' | t }}</p>
-                <h3 class="blko-vm-h3">{{ 'vm.events_list.saturday_shade_matching' | t }}</h3>
-                <p class="blko-vm-events__meta">{{ 'vm.events_list.saturday_10_00_to_17_00' | t }}</p>
-                
-                  <p class="blko-vm-events__place">{{ 'vm.events_list.studio_counter_14_mercer_lane' | t }}</p>
-                
-                <p class="blko-vm-pp-muted">{{ 'vm.events_list.drop_in_or_book_a' | t }}</p>
-              </div>
-              
-              <div class="blko-vm-events__action">
-                
-                  <p class="blko-vm-small blko-vm-events__status blko-vm-events__status--few"><span class="blko-vm-events__pulse" aria-hidden="true"></span>{{ 'vm.events_list.a_few_spots_left' | t }}</p>
-                
-                  <a class="blko-vm-button" href="#EventsRsvp-list" data-book="Saturday shade matching, Sat 12 Dec">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">{{ 'vm.events_list.saturday_shade_matching_2' | t }}</span></a>
-                
-              </div>
-            </li>
-          <li class="blko-vm-events__row blko-vm-events__row--full" data-city="portland" >
-              
-                <time class="blko-vm-events__date" datetime="2026-12-18">
-                  <span class="blko-vm-events__day">18</span>
-                  <span class="blko-vm-events__month">{{ 'vm.events_list.dec_2026' | t }}</span>
-                </time>
-              
-              <div class="blko-vm-events__body">
-                <p class="blko-vm-label blko-vm-events__kind">{{ 'vm.events_list.small_class' | t }}</p>
-                <h3 class="blko-vm-h3">{{ 'vm.events_list.prep_under_tint_a_small' | t }}</h3>
-                <p class="blko-vm-events__meta">{{ 'vm.events_list.friday_18_30_to_19_45' | t }}</p>
-                
-                  <p class="blko-vm-events__place">{{ 'vm.events_list.studio_counter_14_mercer_lane' | t }}</p>
-                
-                <p class="blko-vm-pp-muted">{{ 'vm.events_list.eight_people_at_the_sink' | t }}</p>
-              </div>
-              
-              <div class="blko-vm-events__action">
-                
-                  <p class="blko-vm-small blko-vm-events__status">{{ 'vm.events_list.full' | t }}</p>
-                
-                  <a class="blko-vm-button blko-vm-button--outline" href="#EventsRsvp-list" data-book="Prep under tint, a small skin class, Fri 18 Dec (waitlist)">{{ 'vm.events_list.join_the_waitlist' | t }}<span class="blko-vm-visually-hidden">{{ 'vm.events_list.prep_under_tint_a' | t }}</span></a>
-                
-              </div>
-            </li>
-          <li class="blko-vm-events__row" data-city="seattle" >
-              
-                <time class="blko-vm-events__date" datetime="2027-01-09">
-                  <span class="blko-vm-events__day">09</span>
-                  <span class="blko-vm-events__month">{{ 'vm.events_list.jan_2027' | t }}</span>
-                </time>
-              
-              <div class="blko-vm-events__body">
-                <p class="blko-vm-label blko-vm-events__kind">{{ 'vm.events_list.pop_up_counter' | t }}</p>
-                <h3 class="blko-vm-h3">{{ 'vm.events_list.winter_pop_up_counter' | t }}</h3>
-                <p class="blko-vm-events__meta">{{ 'vm.events_list.saturday_11_00_to_18_00' | t }}</p>
-                
-                  <p class="blko-vm-events__place">{{ 'vm.events_list.alder_market_ground_floor_seattl' | t }}</p>
-                
-                <p class="blko-vm-pp-muted">{{ 'vm.events_list.the_full_range_on_a' | t }}</p>
-              </div>
-              
-              <div class="blko-vm-events__action">
-                
-                  <a class="blko-vm-button" href="#EventsRsvp-list" data-book="Winter pop-up counter, Sat 9 Jan">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">{{ 'vm.events_list.winter_pop_up_counter_2' | t }}</span></a>
-                
-              </div>
-            </li>
-          <li class="blko-vm-events__row" data-city="online" >
-              
-                <time class="blko-vm-events__date" datetime="2027-01-16">
-                  <span class="blko-vm-events__day">16</span>
-                  <span class="blko-vm-events__month">{{ 'vm.events_list.jan_2027' | t }}</span>
-                </time>
-              
-              <div class="blko-vm-events__body">
-                <p class="blko-vm-label blko-vm-events__kind">{{ 'vm.events_list.online' | t }}</p>
-                <h3 class="blko-vm-h3">{{ 'vm.events_list.find_your_shade_over_video' | t }}</h3>
-                <p class="blko-vm-events__meta">{{ 'vm.events_list.saturday_every_half_hour_9_00' | t }}</p>
-                
-                  <p class="blko-vm-events__place">{{ 'vm.events_list.video_call_online' | t }}</p>
-                
-                <p class="blko-vm-pp-muted">{{ 'vm.events_list.sit_by_a_window_with' | t }}</p>
-              </div>
-              
-              <div class="blko-vm-events__action">
-                
-                  <a class="blko-vm-button" href="#EventsRsvp-list" data-book="Find your shade over video, Sat 16 Jan">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">{{ 'vm.events_list.find_your_shade_over' | t }}</span></a>
-                
-              </div>
-            </li>
-          <li class="blko-vm-events__row" data-city="san-francisco" >
-              
-                <time class="blko-vm-events__date" datetime="2027-01-30">
-                  <span class="blko-vm-events__day">30</span>
-                  <span class="blko-vm-events__month">{{ 'vm.events_list.jan_2027' | t }}</span>
-                </time>
-              
-              <div class="blko-vm-events__body">
-                <p class="blko-vm-label blko-vm-events__kind">{{ 'vm.events_list.shade_session' | t }}</p>
-                <h3 class="blko-vm-h3">{{ 'vm.events_list.shade_matching_weekend' | t }}</h3>
-                <p class="blko-vm-events__meta">{{ 'vm.events_list.saturday_10_00_to_16_00' | t }}</p>
-                
-                  <p class="blko-vm-events__place">{{ 'vm.events_list.hayes_street_pop_up_space_san' | t }}</p>
-                
-                <p class="blko-vm-pp-muted">{{ 'vm.events_list.two_days_one_counter_all' | t }}</p>
-              </div>
-              
-              <div class="blko-vm-events__action">
-                
-                  <a class="blko-vm-button" href="#EventsRsvp-list" data-book="Shade matching weekend, Sat 30 Jan">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">{{ 'vm.events_list.shade_matching_weekend_2' | t }}</span></a>
-                
-              </div>
-            </li>
-          
+          {%- assign ev_title = ev_t1 -%}
+          {%- if ev_title != blank -%}
+            {%- assign ev_date = settings.vmp_events_1_date | default: '' -%}
+            {%- assign ev_time = settings.vmp_events_1_time | default: '' -%}
+            {%- assign ev_venue = settings.vmp_events_1_venue | default: '' -%}
+            {%- capture ev_meta -%}{{ ev_date }}{% if ev_date != blank and ev_time != blank %}, {% endif %}{{ ev_time }}{%- endcapture -%}
+            {%- capture ev_book -%}{{ ev_title }}{% if ev_date != blank %}, {{ ev_date }}{% endif %}{%- endcapture -%}
+          <li class="blko-vm-events__row blko-vm-events__row--plain">
+            <div class="blko-vm-events__body">
+              <h3 class="blko-vm-h3">{{ ev_title | escape }}</h3>
+              {%- if ev_meta != blank -%}<p class="blko-vm-events__meta">{{ ev_meta | escape }}</p>{%- endif -%}
+              {%- if ev_venue != blank -%}<p class="blko-vm-events__place">{{ ev_venue | escape }}</p>{%- endif -%}
+            </div>
+            <div class="blko-vm-events__action">
+              <a class="blko-vm-button" href="#EventsRsvp-list" data-book="{{ ev_book | escape }}">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">: {{ ev_title | escape }}</span></a>
+            </div>
+          </li>
+          {%- endif -%}
+          {%- assign ev_title = ev_t2 -%}
+          {%- if ev_title != blank -%}
+            {%- assign ev_date = settings.vmp_events_2_date | default: '' -%}
+            {%- assign ev_time = settings.vmp_events_2_time | default: '' -%}
+            {%- assign ev_venue = settings.vmp_events_2_venue | default: '' -%}
+            {%- capture ev_meta -%}{{ ev_date }}{% if ev_date != blank and ev_time != blank %}, {% endif %}{{ ev_time }}{%- endcapture -%}
+            {%- capture ev_book -%}{{ ev_title }}{% if ev_date != blank %}, {{ ev_date }}{% endif %}{%- endcapture -%}
+          <li class="blko-vm-events__row blko-vm-events__row--plain">
+            <div class="blko-vm-events__body">
+              <h3 class="blko-vm-h3">{{ ev_title | escape }}</h3>
+              {%- if ev_meta != blank -%}<p class="blko-vm-events__meta">{{ ev_meta | escape }}</p>{%- endif -%}
+              {%- if ev_venue != blank -%}<p class="blko-vm-events__place">{{ ev_venue | escape }}</p>{%- endif -%}
+            </div>
+            <div class="blko-vm-events__action">
+              <a class="blko-vm-button" href="#EventsRsvp-list" data-book="{{ ev_book | escape }}">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">: {{ ev_title | escape }}</span></a>
+            </div>
+          </li>
+          {%- endif -%}
+          {%- assign ev_title = ev_t3 -%}
+          {%- if ev_title != blank -%}
+            {%- assign ev_date = settings.vmp_events_3_date | default: '' -%}
+            {%- assign ev_time = settings.vmp_events_3_time | default: '' -%}
+            {%- assign ev_venue = settings.vmp_events_3_venue | default: '' -%}
+            {%- capture ev_meta -%}{{ ev_date }}{% if ev_date != blank and ev_time != blank %}, {% endif %}{{ ev_time }}{%- endcapture -%}
+            {%- capture ev_book -%}{{ ev_title }}{% if ev_date != blank %}, {{ ev_date }}{% endif %}{%- endcapture -%}
+          <li class="blko-vm-events__row blko-vm-events__row--plain">
+            <div class="blko-vm-events__body">
+              <h3 class="blko-vm-h3">{{ ev_title | escape }}</h3>
+              {%- if ev_meta != blank -%}<p class="blko-vm-events__meta">{{ ev_meta | escape }}</p>{%- endif -%}
+              {%- if ev_venue != blank -%}<p class="blko-vm-events__place">{{ ev_venue | escape }}</p>{%- endif -%}
+            </div>
+            <div class="blko-vm-events__action">
+              <a class="blko-vm-button" href="#EventsRsvp-list" data-book="{{ ev_book | escape }}">{{ 'vm.events_list.book_a_spot' | t }}<span class="blko-vm-visually-hidden">: {{ ev_title | escape }}</span></a>
+            </div>
+          </li>
+          {%- endif -%}
         </ol>
-        <p class="blko-vm-events__empty" data-empty hidden>
-          {{ 'vm.events_list.nothing_in_this_city_yet' | t }}
-          <a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.events_list.ask_us_to_come_nearby' | t }}</a>
-        </p>
-        <p class="blko-vm-visually-hidden" role="status" data-count></p>
-
-        <details class="blko-vm-events__past">
-          <summary><span>{{ 'vm.events_list.past_events_1' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
-</summary>
-          <ol class="blko-vm-events__list" role="list">
-
-                <li class="blko-vm-events__row blko-vm-events__row--past" >
-                  <time class="blko-vm-events__date" datetime="2026-11-21">
-                    <span class="blko-vm-events__day">21</span>
-                    <span class="blko-vm-events__month">{{ 'vm.events_list.nov_2026' | t }}</span>
-                  </time>
-                  <div class="blko-vm-events__body">
-                    <h3 class="blko-vm-h3">{{ 'vm.events_list.autumn_shade_session' | t }}</h3>
-                    <p class="blko-vm-events__place">{{ 'vm.events_list.studio_counter_14_mercer_lane' | t }}</p>
-                  </div>
-                </li>
-
-          </ol>
-        </details>
 
         <div class="blko-vm-events__booking" data-vm-reveal="up">
           <div class="blko-vm-events__booking-copy">
@@ -179,17 +85,9 @@
               <div class="blko-vm-pp-form__field blko-vm-pp-form__field--wide">
                 <label class="blko-vm-label" for="EventsRsvp-list-event">{{ 'vm.events_list.event' | t }}</label>
                 <select class="blko-vm-input" id="EventsRsvp-list-event" name="contact[Event]" required data-event-select>
-                  
-                    <option value="Saturday shade matching, Sat 12 Dec">{{ 'vm.events_list.saturday_shade_matching_sat_12' | t }}</option>
-
-                    <option value="Prep under tint, a small skin class, Fri 18 Dec (waitlist)">{{ 'vm.events_list.prep_under_tint_a_small_2' | t }}</option>
-
-                    <option value="Winter pop-up counter, Sat 9 Jan">{{ 'vm.events_list.winter_pop_up_counter_sat_9' | t }}</option>
-
-                    <option value="Find your shade over video, Sat 16 Jan">{{ 'vm.events_list.find_your_shade_over_video_2' | t }}</option>
-
-                    <option value="Shade matching weekend, Sat 30 Jan">{{ 'vm.events_list.shade_matching_weekend_sat_30' | t }}</option>
-
+                  {%- if ev_t1 != blank -%}{%- capture ev_opt -%}{{ ev_t1 }}{%- assign ev_d = settings.vmp_events_1_date | default: '' -%}{%- if ev_d != blank -%}, {{ ev_d }}{%- endif -%}{%- endcapture -%}<option value="{{ ev_opt | escape }}">{{ ev_opt | escape }}</option>{%- endif -%}
+                  {%- if ev_t2 != blank -%}{%- capture ev_opt -%}{{ ev_t2 }}{%- assign ev_d = settings.vmp_events_2_date | default: '' -%}{%- if ev_d != blank -%}, {{ ev_d }}{%- endif -%}{%- endcapture -%}<option value="{{ ev_opt | escape }}">{{ ev_opt | escape }}</option>{%- endif -%}
+                  {%- if ev_t3 != blank -%}{%- capture ev_opt -%}{{ ev_t3 }}{%- assign ev_d = settings.vmp_events_3_date | default: '' -%}{%- if ev_d != blank -%}, {{ ev_d }}{%- endif -%}{%- endcapture -%}<option value="{{ ev_opt | escape }}">{{ ev_opt | escape }}</option>{%- endif -%}
                 </select>
               </div>
               <div class="blko-vm-pp-form__field">
@@ -223,6 +121,7 @@
   </div>
 </section>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.events_list.name",

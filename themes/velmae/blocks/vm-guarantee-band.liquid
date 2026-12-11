@@ -1,3 +1,13 @@
+{%- liquid
+  assign gu_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign gu_credit = settings.sample_kit_credit | default: 0 | plus: 0
+  assign gu_credit_money = gu_credit | times: 100 | money_without_trailing_zeros
+  assign gu_finder = false
+  if pages['shade-finder'] != blank
+    assign gu_finder = true
+  endif
+-%}
+{%- if gu_days > 0 and gu_finder -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
 <section class="blko-vm-pp blko-vm-pp-band" aria-labelledby="BandTitle-band">{% render 'vm-asset', file: 'blko-vm-program-pages.js' %}
@@ -8,18 +18,15 @@
     </blko-vm-pp-ribbon><div class="blko-vm-container blko-vm-pp-band__inner">
     <h2 class="blko-vm-h2" id="BandTitle-band" data-vm-reveal="up">{{ 'vm.guarantee_band.still_between_two_shades' | t }}</h2>
     <div class="blko-vm-pp-band__side" data-vm-reveal="up">
-      <p>{{ 'vm.guarantee_band.try_three_at_home_first' | t }}</p>
+      <p>{{ 'vm.guarantee_band.try_three_at_home_first' | t }}{%- if gu_credit > 0 %} {{ 'vm.guarantee_band.kit_credit' | t: amount: gu_credit_money }}{%- endif -%}</p>
       <div class="blko-vm-pp-band__actions">
-        
-          <a class="blko-vm-button blko-vm-pp-band__button" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.guarantee_band.shop_the_sample_kit' | t }}</a>
-
-          <a class="blko-vm-pp-band__link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.guarantee_band.take_the_shade_finder' | t }}</a>
-        
+          <a class="blko-vm-button blko-vm-pp-band__button" href="{{ routes.root_url | append: 'pages/shade-finder' }}">{{ 'vm.guarantee_band.take_the_shade_finder' | t }}</a>
       </div>
     </div>
   </div>
 </section>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.guarantee_band.name",

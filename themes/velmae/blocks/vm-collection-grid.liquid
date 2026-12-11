@@ -6,7 +6,6 @@
     assign shelf = collections.all
   endif
   assign per_page = per_page | default: 12
-  assign banner_handles = banner_handles | default: 'brow,cheek-and-lip,complexion,sets,skin-prep' | split: ','
   assign sort = shelf.sort_by | default: shelf.default_sort_by
   assign default_title = 'vm.collection_grid.shop_all' | t
   assign block_id = 'collection-grid'
@@ -16,19 +15,9 @@
     {%- paginate shelf.products by per_page -%}
       {%- liquid
         assign banner_image = shelf.image
-        assign banner_file = ''
         assign show_banner = false
-        if paginate.current_page == 1
-          if banner_image != blank
-            assign show_banner = true
-          elsif banner_handles contains shelf.handle
-            assign banner_slug = shelf.handle
-            if banner_slug == 'sets'
-              assign banner_slug = 'sets-and-kits'
-            endif
-            assign banner_file = 'blko-vm-_lifestyle--collection-banners--' | append: banner_slug | append: '.webp'
-            assign show_banner = true
-          endif
+        if paginate.current_page == 1 and banner_image != blank
+          assign show_banner = true
         endif
         assign filters_active = false
         for filter in shelf.filters
@@ -140,11 +129,7 @@
         {%- if show_banner -%}
           <div class="blko-vm-collection-banner-frame" data-vm-reveal="image" data-vm-pan>
             <div class="blko-vm-collection-banner-drift" data-vm-parallax>
-              {%- if banner_image != blank -%}
-                {{ banner_image | image_url: width: 1536 | image_tag: class: 'blko-vm-collection-banner', widths: '390,600,900,1200,1536', sizes: '(max-width: 989px) 100vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
-              {%- else -%}
-                {%- capture vm_src -%}{% render 'blko-vm-store-img', name: banner_file, override: shelf.products.first.featured_image %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1536" height="658" class="blko-vm-collection-banner" sizes="(max-width: 989px) 100vw, 50vw" loading="eager" fetchpriority="high" alt="">{%- endif -%}
-              {%- endif -%}
+              {{ banner_image | image_url: width: 1536 | image_tag: class: 'blko-vm-collection-banner', widths: '390,600,900,1200,1536', sizes: '(max-width: 989px) 100vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: shelf.title }}
             </div>
           </div>
         {%- endif -%}
@@ -195,8 +180,7 @@
 {
   "name": "t:blko_schema.vm.collection_grid.name",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 30, "step": 3, "default": 12 },
-    { "type": "text", "id": "banner_handles", "label": "Collection handles with a banner photo", "info": "Used when the collection has no image. Photos are theme files named blko-vm-_lifestyle--collection-banners--handle.webp", "default": "brow,cheek-and-lip,complexion,sets,skin-prep" }
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 30, "step": 3, "default": 12 }
   ]
 }
 {% endschema %}

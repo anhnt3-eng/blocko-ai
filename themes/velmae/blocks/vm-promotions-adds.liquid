@@ -1,9 +1,26 @@
+{%- liquid
+  assign pm_ship = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign pm_fee = settings.shipping_fee | default: 0 | plus: 0
+  assign pm_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign pm_credit = settings.sample_kit_credit | default: 0 | plus: 0
+  assign pm_gift = settings.gift_threshold | default: 0 | plus: 0
+  assign pm_ship_money = pm_ship | times: 100 | money_without_trailing_zeros
+  assign pm_fee_money = pm_fee | times: 100 | money_without_trailing_zeros
+  assign pm_credit_money = pm_credit | times: 100 | money_without_trailing_zeros
+  assign pm_gift_money = pm_gift | times: 100 | money_without_trailing_zeros
+  assign pm_products = collections.all.products
+  assign pm_sets = false
+  if collections['sets'] != blank and collections['sets'].products_count > 0
+    assign pm_sets = true
+  endif
+-%}
+{%- if pm_products.size > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-promotions.css' %}
 {% render 'vm-asset', file: 'blko-vm-promotions.js', module: true %}<section class="blko-vm-promotions-shelf blko-vm-section blko-vm-scheme-porcelain" id="small-adds" aria-labelledby="ShelfHeading-adds">
   <div class="blko-vm-container blko-vm-promotions-shelf__inner" data-vm-rail-root>
     <div class="blko-vm-promotions-shelf__head" data-vm-reveal="up">
       <div>
-        <h2 class="blko-vm-h2" id="ShelfHeading-adds">{{ 'vm.promotions_adds.small_adds_under_30' | t }}</h2><p>{{ 'vm.promotions_adds.handy_when_your_bag_is' | t }}</p></div>
+        <h2 class="blko-vm-h2" id="ShelfHeading-adds">{{ 'vm.promotions_adds.small_adds_under_30' | t }}</h2>{%- if pm_ship > 0 -%}<p>{{ 'vm.promotions_adds.p_lede' | t }}</p>{%- endif -%}</div>
       <div class="blko-vm-promotions-shelf__tools"><a class="blko-vm-link" href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.promotions_adds.shop_everything' | t }}</a><button class="blko-vm-promotions-arrow" type="button" data-vm-rail-prev aria-label="{{ 'vm.promotions_adds.previous_products' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
 </button>
         <button class="blko-vm-promotions-arrow blko-vm-promotions-arrow--next" type="button" data-vm-rail-next aria-label="{{ 'vm.promotions_adds.next_products' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
@@ -11,10 +28,11 @@
       </div>
     </div>
     <ul class="blko-vm-promotions-rail" role="list" tabindex="0" aria-label="{{ 'vm.promotions_adds.small_adds_under_30' | t }}" data-vm-rail data-vm-reveal="stagger">
-      {%- assign card_p = all_products['soft-cover-concealer'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-1', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['cheek-lip-balm'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-2', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['brow-set-gel'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-3', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['lip-treatment-oil'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-4', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['complexion-brush'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-5', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['shade-sample-kit'] -%}{%- if card_p != blank -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: 'promotions-adds-card-6', heading: 'h3' %}</li>{%- endif -%}
+      {%- for card_p in pm_products limit: 6 -%}{%- assign pm_cid = 'promotions-adds-card-' | append: forloop.index -%}<li class="blko-vm-promotions-rail__item">{% render 'blko-vm-product-card', product: card_p, id: pm_cid, heading: 'h3' %}</li>{%- endfor -%}
     </ul>
   </div>
 </section></div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.promotions_adds.name",

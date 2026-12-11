@@ -4,9 +4,6 @@
   assign cfg = block.settings
   assign menu_handle = cfg.menu | default: 'main-menu'
   assign menu = linklists[menu_handle]
-  assign journal = blogs['journal']
-  assign pages_list = 'about,contact,faq,shade-finder,shades,whats-in-it,rewards,refer,refill,planet,recycling,promotions,student,pro,affiliates,events,store-locator,order-tracking,wishlist,legal,accessibility' | split: ','
-  assign pages_keys = 'about,contact,faq,shade_finder,shades,whats_in_it,rewards,refer,refill,planet,recycling,offers,student,pro,affiliates,events,store_locator,order_tracking,wishlist,legal,accessibility' | split: ','
   assign all_products = collections.all.products
 -%}
 <section class="blko-vm-sitemap blko-vm-scheme-porcelain" aria-labelledby="VmSitemap-{{ block_id }}">
@@ -31,7 +28,7 @@
           <li><a href="#VmMapCollections-{{ block_id }}">{{ 'vm.sitemap.collections' | t }}</a></li>
           <li><a href="#VmMapProducts-{{ block_id }}">{{ 'vm.sitemap.products' | t }}</a></li>
           <li><a href="#VmMapPages-{{ block_id }}">{{ 'vm.sitemap.pages' | t }}</a></li>
-          {%- if journal != blank -%}<li><a href="#VmMapBlog-{{ block_id }}">{{ journal.title | escape_once }}</a></li>{%- endif -%}
+          {%- for b in blogs -%}{%- if b.articles_count > 0 -%}<li><a href="#VmMapBlog-{{ b.handle }}">{{ b.title | escape_once }}</a></li>{%- endif -%}{%- endfor -%}
           <li><a href="#VmMapHelp-{{ block_id }}">{{ 'vm.sitemap.help' | t }}</a></li>
         </ul>
       </nav>
@@ -59,6 +56,7 @@
             <h2 class="blko-vm-sitemap__title" id="VmMapCollectionsTitle-{{ block_id }}">{{ 'vm.sitemap.collections' | t }} <span class="blko-vm-small">{{ collections.size }}</span></h2>
             <ul class="blko-vm-sitemap__collections" role="list" data-vm-reveal="stagger">
               {%- for collection in collections -%}
+                {%- if collection.products_count > 0 -%}
                 {%- assign thumb = collection.image | default: collection.products.first.featured_image -%}
                 <li>
                   <a href="{{ collection.url }}">
@@ -69,6 +67,7 @@
                     <span class="blko-vm-small">{{ 'vm.sitemap.products_count' | t: count: collection.products_count }}</span>
                   </a>
                 </li>
+                {%- endif -%}
               {%- endfor -%}
             </ul>
           </section>
@@ -86,18 +85,17 @@
           <h2 class="blko-vm-sitemap__title" id="VmMapPagesTitle-{{ block_id }}">{{ 'vm.sitemap.pages' | t }}</h2>
           <ul class="blko-vm-sitemap__links blko-vm-sitemap__links--columns" role="list" data-vm-reveal="stagger">
             <li><a href="{{ routes.root_url }}">{{ 'vm.sitemap.home' | t }}</a></li>
-            {%- for handle in pages_list -%}
-              {%- assign key = pages_keys[forloop.index0] -%}
-              {%- assign label_key = 'vm.sitemap.page_' | append: key -%}
-              <li><a href="{% render 'vm-url', to: handle %}">{{ label_key | t }}</a></li>
+            {%- for p in pages -%}
+              <li><a href="{{ p.url }}">{{ p.title | escape_once }}</a></li>
             {%- endfor -%}
           </ul>
         </section>
-        {%- if journal != blank -%}
-          <section class="blko-vm-sitemap__group" data-vm-reveal="blur" id="VmMapBlog-{{ block_id }}" aria-labelledby="VmMapBlogTitle-{{ block_id }}">
-            <h2 class="blko-vm-sitemap__title" id="VmMapBlogTitle-{{ block_id }}"><a href="{{ journal.url }}">{{ journal.title | escape_once }}</a></h2>
+        {%- for b in blogs -%}
+          {%- if b.articles_count > 0 -%}
+          <section class="blko-vm-sitemap__group" data-vm-reveal="blur" id="VmMapBlog-{{ b.handle }}" aria-labelledby="VmMapBlogTitle-{{ b.handle }}">
+            <h2 class="blko-vm-sitemap__title" id="VmMapBlogTitle-{{ b.handle }}"><a href="{{ b.url }}">{{ b.title | escape_once }}</a></h2>
             <ul class="blko-vm-sitemap__articles" role="list" data-vm-reveal="stagger">
-              {%- for article in journal.articles limit: 50 -%}
+              {%- for article in b.articles limit: 50 -%}
                 <li>
                   <a href="{{ article.url }}">{{ article.title | escape_once }}</a>
                   {{ article.published_at | time_tag: format: 'date', class: 'blko-vm-small' }}
@@ -105,7 +103,8 @@
               {%- endfor -%}
             </ul>
           </section>
-        {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
         <section class="blko-vm-sitemap__group" data-vm-reveal="blur" id="VmMapHelp-{{ block_id }}" aria-labelledby="VmMapHelpTitle-{{ block_id }}">
           <h2 class="blko-vm-sitemap__title" id="VmMapHelpTitle-{{ block_id }}">{{ 'vm.sitemap.help' | t }}</h2>
           <ul class="blko-vm-sitemap__links blko-vm-sitemap__links--columns" role="list" data-vm-reveal="stagger">
@@ -119,13 +118,15 @@
             {%- endfor -%}
           </ul>
         </section>
+          {%- if pages['shade-finder'] != blank or pages['contact'] != blank -%}
           <aside class="blko-vm-sitemap__help" data-vm-reveal="up">
             <p class="blko-vm-h3">{{ 'vm.sitemap.cant_find' | t }}</p>
             <div class="blko-vm-sitemap__help-actions">
-  <a class="blko-vm-button" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.sitemap.find_shade' | t }}</a>
-  <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.sitemap.contact' | t }}</a>
+              {%- if pages['shade-finder'] != blank -%}<a class="blko-vm-button" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.sitemap.find_shade' | t }}</a>{%- endif -%}
+              {%- if pages['contact'] != blank -%}<a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.sitemap.contact' | t }}</a>{%- endif -%}
             </div>
           </aside>
+          {%- endif -%}
       </div>
     </div>
   </div>

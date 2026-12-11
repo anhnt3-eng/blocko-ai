@@ -12,9 +12,13 @@
   if empty_products == blank or empty_products.size == 0
     assign empty_products = collections.all.products
     assign best_url = routes.all_products_collection_url
+    assign label_browse = 'vm.cart_empty.browse_all' | t
+    assign label_rail = 'vm.cart_empty.products' | t
+  else
+    assign label_browse = 'vm.cart_empty.browse_bestsellers' | t
+    assign label_rail = 'vm.cart_empty.bestsellers' | t
   endif
   assign label_find = 'vm.cart_empty.find_shade' | t
-  assign label_browse = 'vm.cart_empty.browse_bestsellers' | t
 -%}
 <div class="blko-vm-bag-empty">
   <p>{{ 'vm.cart_empty.empty' | t }}</p>
@@ -24,7 +28,7 @@
 {%- if empty_products.size > 0 -%}
   <section class="blko-vm-bag-recommendations blko-vm-bag-bestsellers blko-vm-bag-rail" aria-labelledby="BagBestsellers-{{ section_id }}" data-vm-rail-root>
     <div class="blko-vm-bag-rail-head">
-      <{{ heading_tag }} id="BagBestsellers-{{ section_id }}">{{ 'vm.cart_empty.bestsellers' | t }}</{{ heading_tag }}>
+      <{{ heading_tag }} id="BagBestsellers-{{ section_id }}">{{ label_rail }}</{{ heading_tag }}>
       <div class="blko-vm-bag-rail-arrows">
         <button type="button" data-vm-rail-prev aria-label="{{ 'vm.cart_empty.previous_bestsellers' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>
         <button type="button" data-vm-rail-next aria-label="{{ 'vm.cart_empty.next_bestsellers' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>

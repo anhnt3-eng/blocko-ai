@@ -1,6 +1,6 @@
     <div id="shopify-section-overlay-group__search-overlay" class="shopify-section shopify-section-group-overlay-group">
 {% render 'vm-asset', file: 'blko-vm-search-overlay.css' %}
-{% render 'vm-asset', file: 'blko-vm-search-overlay.js', module: true %}<blko-vm-search-overlay data-section="overlay-group__search-overlay" data-suggest="{{ routes.predictive_search_url }}">
+{% render 'vm-asset', file: 'blko-vm-search-overlay.js', module: true %}<blko-vm-search-overlay data-section="overlay-group__search-overlay" data-suggest="{{ routes.root_url | append: 'search/suggest.json' | replace: '//', '/' }}" data-currency="{{ cart.currency.iso_code }}" data-heading="{{ 'vm.search_overlay.products' | t | escape }}">
   <dialog class="blko-vm-search-sheet blko-vm-scheme-porcelain" aria-labelledby="SearchSheet-overlay-group__search-overlay">
     <div class="blko-vm-search-shell">
       <h2 class="blko-vm-visually-hidden" id="SearchSheet-overlay-group__search-overlay">{{ 'vm.search_overlay.search_the_store' | t }}</h2>
@@ -9,7 +9,7 @@
           <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4.5 4.5"/></svg>
 
           <label class="blko-vm-visually-hidden" for="Predictive-overlay-group__search-overlay">{{ 'vm.search_overlay.search_the_store' | t }}</label>
-          <input autofocus type="search" name="q" id="Predictive-overlay-group__search-overlay" autocomplete="off" spellcheck="false" placeholder="{{ 'vm.search_overlay.search_products_and_shades' | t }}" required
+          <input autofocus type="search" name="q" id="Predictive-overlay-group__search-overlay" autocomplete="off" spellcheck="false" placeholder="{{ 'vm.search_overlay.search_placeholder' | t }}" required
             role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="SearchPopularList-overlay-group__search-overlay SearchPicksList-overlay-group__search-overlay" aria-haspopup="listbox">
           <button class="blko-vm-search-clear" type="button" data-search-clear aria-label="{{ 'vm.search_overlay.clear_search' | t }}" hidden><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
 </button>
@@ -22,19 +22,30 @@
       <div data-search-results></div>
       <div class="blko-vm-search-idle" id="SearchIdle-overlay-group__search-overlay">
 
+          {%- assign sp_terms = popular_searches | default: '' | split: ',' -%}
+          {%- capture sp_list -%}
+            {%- if sp_terms.size > 0 -%}
+              {%- for sp_t in sp_terms -%}{%- assign sp_t = sp_t | strip -%}{%- if sp_t != blank -%}<li role="option" id="SearchTerm-overlay-group__search-overlay-{{ forloop.index }}" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q={{ sp_t | url_encode }}&amp;options%5Bprefix%5D=last">{{ sp_t | escape_once }}</a></li>{%- endif -%}{%- endfor -%}
+            {%- else -%}
+              {%- assign sp_n = 0 -%}
+              {%- for sp in collections -%}{%- if sp.handle == 'all' or sp.handle == 'frontpage' or sp.products_count == 0 or sp_n >= 7 -%}{%- continue -%}{%- endif -%}{%- assign sp_n = sp_n | plus: 1 -%}<li role="option" id="SearchTerm-overlay-group__search-overlay-{{ sp_n }}" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q={{ sp.title | url_encode }}&amp;options%5Bprefix%5D=last">{{ sp.title | escape_once }}</a></li>{%- endfor -%}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if sp_list contains '<li' -%}
           <div class="blko-vm-search-group">
-            
               <h3 id="SearchPopular-overlay-group__search-overlay">{{ 'vm.search_overlay.popular_searches' | t }}</h3>
-              <ul class="blko-vm-search-terms" id="SearchPopularList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPopular-overlay-group__search-overlay">{%- for sp in collections -%}{%- if sp.handle == 'all' or sp.handle == 'frontpage' or sp.products_count == 0 or forloop.index > 7 -%}{%- continue -%}{%- endif -%}<li role="option" id="SearchTerm-overlay-group__search-overlay-{{ forloop.index }}" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q={{ sp.title | url_encode }}&amp;options%5Bprefix%5D=last">{{ sp.title | escape_once }}</a></li>{%- endfor -%}</ul>
-            
+              <ul class="blko-vm-search-terms" id="SearchPopularList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPopular-overlay-group__search-overlay">{{ sp_list }}</ul>
             {%- if pages['shade-finder'] != blank -%}<p class="blko-vm-search-finder">{{ 'vm.search_overlay.looking_for_a_match' | t }} <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.search_overlay.find_your_shade' | t }}</a></p>{%- endif -%}
           </div>
+          {%- endif -%}
 
+          {%- assign sp_shelf = collections['bestsellers'].products -%}
+          {%- assign sp_label = 'vm.search_overlay.bestsellers' | t -%}
+          {%- if sp_shelf == blank or sp_shelf.size == 0 -%}{%- assign sp_shelf = collections.all.products -%}{%- assign sp_label = 'vm.search_overlay.products' | t -%}{%- endif -%}
+          {%- if sp_shelf.size > 0 -%}
           <div class="blko-vm-search-group blko-vm-search-group--products">
-            <h3 id="SearchPicks-overlay-group__search-overlay">{{ 'vm.search_overlay.bestsellers' | t }}</h3>
+            <h3 id="SearchPicks-overlay-group__search-overlay">{{ sp_label }}</h3>
             <ul class="blko-vm-search-cards" id="SearchPicksList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPicks-overlay-group__search-overlay">
-{%- assign sp_shelf = collections['bestsellers'].products -%}
-{%- if sp_shelf == blank or sp_shelf.size == 0 -%}{%- assign sp_shelf = collections.all.products -%}{%- endif -%}
 {%- for sp_item in sp_shelf limit: 4 -%}
                 <li class="blko-vm-search-card" role="option" id="SearchPick-overlay-group__search-overlay-{{ forloop.index }}" aria-selected="false" data-search-option>
   <a href="{{ sp_item.url }}" tabindex="-1">
@@ -49,6 +60,7 @@
 {%- endfor -%}
             </ul>
           </div>
+          {%- endif -%}
         
       </div>
     </div>
@@ -59,6 +71,8 @@
 {% schema %}
 {
   "name": "t:blko_schema.vm.search_overlay.name",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "popular_searches", "label": "Popular searches (comma separated; blank = collection titles)" }
+  ]
 }
 {% endschema %}

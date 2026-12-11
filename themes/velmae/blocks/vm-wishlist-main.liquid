@@ -15,11 +15,13 @@
       </div>
       <noscript><p>{{ 'vm.wishlist_main.enable_javascript_to_view_shades_saved' | t }}</p><a class="blko-vm-link" href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.wishlist_main.shop_all' | t }}</a></noscript>
     </blko-vm-wishlist-page>
+    {%- if pages['shade-finder'] != blank -%}
     <div class="blko-vm-care-band" data-vm-reveal="up">
       <h2 class="blko-vm-h2">{{ 'vm.wishlist_main.still_between_shades' | t }}</h2>
       <p>{{ 'vm.wishlist_main.try_your_shortlist_along_your_jaw' | t }}</p>
       <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.wishlist_main.open_the_shade_finder' | t }}</a>
     </div>
+    {%- endif -%}
 </div>
 </section>
 </div>

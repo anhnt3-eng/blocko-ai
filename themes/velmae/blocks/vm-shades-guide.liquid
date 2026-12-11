@@ -1,15 +1,43 @@
+{%- liquid
+  assign sh_tint = blank
+  assign sh_tint_opt = blank
+  assign sh_conc = blank
+  assign sh_conc_opt = blank
+  for sh_p in collections.all.products limit: 50
+    for sh_o in sh_p.options_with_values
+      assign sh_on = sh_o.name | downcase
+      if sh_on == 'shade'
+        if sh_tint == blank
+          assign sh_tint = sh_p
+          assign sh_tint_opt = sh_o
+        elsif sh_conc == blank
+          assign sh_conc = sh_p
+          assign sh_conc_opt = sh_o
+        endif
+      endif
+    endfor
+  endfor
+-%}
+{%- if sh_tint != blank -%}
 <div class="shopify-section">{%- liquid
-  assign tint = all_products['second-skin-tint']
-  assign conc = all_products['soft-cover-concealer']
-  assign tint_shades = tint.options_with_values.first.values
-  assign conc_shades = conc.options_with_values.first.values
+  assign tint = sh_tint
+  assign conc = sh_conc
+  assign tint_shades = sh_tint_opt.values
+  assign conc_shades = sh_conc_opt.values
+  assign tint_key = 'option' | append: sh_tint_opt.position
+  assign conc_key = 'option' | append: sh_conc_opt.position
+  assign sg_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign sg_thr = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign sg_fee = settings.shipping_fee | default: 0 | plus: 0
+  assign sg_thr_money = sg_thr | times: 100 | money_without_trailing_zeros
+  assign sg_fee_money = sg_fee | times: 100 | money_without_trailing_zeros
   assign depth_list = 'light,medium,deep' | split: ','
 -%}
 {%- capture wall_items -%}
 {%- for sv in tint_shades -%}
 {%- liquid
   assign sname = sv.name | default: sv
-  assign svs = tint.variants | where: 'option1', sname
+  assign svs = tint.variants | where: tint_key, sname
   assign svar = svs | where: 'available' | first | default: svs.first
   assign scode = sname | split: ' ' | first
   assign srest = sname | remove_first: scode | strip
@@ -63,7 +91,7 @@
 {%- assign sname = sv.name | default: sv -%}
 {%- capture sdepth -%}{% render 'blko-vm-shade-depth', name: sname %}{%- endcapture -%}
 {%- if sdepth == d -%}
-{%- assign svs = tint.variants | where: 'option1', sname -%}
+{%- assign svs = tint.variants | where: tint_key, sname -%}
 {%- assign svar = svs | where: 'available' | first | default: svs.first -%}
 {%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
 <li><span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span><a class="blko-vm-link" href="{{ tint.url }}?variant={{ svar.id }}">{{ sname | escape }}</a></li>
@@ -75,7 +103,7 @@
 {%- assign sname = sv.name | default: sv -%}
 {%- capture sdepth -%}{% render 'blko-vm-shade-depth', name: sname %}{%- endcapture -%}
 {%- if sdepth == d -%}
-{%- assign svs = conc.variants | where: 'option1', sname -%}
+{%- assign svs = conc.variants | where: conc_key, sname -%}
 {%- assign svar = svs | where: 'available' | first | default: svs.first -%}
 {%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
 <li><span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span><a class="blko-vm-link" href="{{ conc.url }}?variant={{ svar.id }}">{{ sname | escape }}</a></li>
@@ -95,18 +123,18 @@
 {%- endfor -%}
 </div>
 </div>
-      <div class="blko-vm-shades-services" data-vm-reveal="stagger">
-            <article>
+      {%- if sg_days > 0 or sg_thr > 0 -%}<div class="blko-vm-shades-services" data-vm-reveal="stagger">
+            {%- if sg_days > 0 -%}<article>
               <h3 class="blko-vm-h3">{{ 'vm.shades_guide.shade_swaps' | t }}</h3>
-              <p>{{ 'vm.shades_guide.one_free_tint_or_concealer_shade' | t }}</p>
-              <a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.shades_guide.read_shade_swaps_details' | t }}</a>
-            </article>
-            <article>
+              <p>{{ 'vm.shades_guide.one_free_tint_or_concealer_shade' | t: days: sg_days }}</p>
+              {%- if shop.refund_policy != blank -%}<a class="blko-vm-link" href="{{ routes.root_url | append: 'policies/refund-policy' }}">{{ 'vm.shades_guide.read_shade_swaps_details' | t }}</a>{%- endif -%}
+            </article>{%- endif -%}
+            {%- if sg_thr > 0 -%}<article>
               <h3 class="blko-vm-h3">{{ 'vm.shades_guide.shipping' | t }}</h3>
-              <p>{{ 'vm.shades_guide.free_shipping_over_45_orders_below' | t }}</p>
-              <a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.shades_guide.read_shipping_details' | t }}</a>
-            </article>
-      </div>
+              <p>{{ 'vm.shades_guide.free_shipping_over_45_orders_below' | t: threshold: sg_thr_money }}{%- if sg_fee > 0 %} {{ 'vm.shades_guide.orders_below_ship_for' | t: threshold: sg_thr_money, fee: sg_fee_money }}{%- endif -%}</p>
+              {%- if shop.shipping_policy != blank -%}<a class="blko-vm-link" href="{{ routes.root_url | append: 'policies/shipping-policy' }}">{{ 'vm.shades_guide.read_shipping_details' | t }}</a>{%- endif -%}
+            </article>{%- endif -%}
+      </div>{%- endif -%}
       <div class="blko-vm-p6-faq">
       <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.shades_guide.shade_questions' | t }}</h2>
       <div data-vm-reveal="stagger">
@@ -123,6 +151,8 @@
   </div>
 </section>
 </div>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "t:blko_schema.vm.shades_guide.name",

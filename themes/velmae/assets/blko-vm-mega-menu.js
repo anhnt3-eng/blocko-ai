@@ -86,3 +86,39 @@ class VelmaeMegaMenu extends HTMLElement {
 }
 
 if (!customElements.get('blko-vm-mega')) customElements.define('blko-vm-mega', VelmaeMegaMenu);
+
+// Mobile menu drawer (below 880px). <dialog> traps focus and closes on Esc; this adds aria-expanded, scroll lock and close on link or backdrop.
+(() => {
+  if (window.blkoVmMobileMenu) return;
+  window.blkoVmMobileMenu = true;
+  const openers = () => document.querySelectorAll('[data-vm-mobile-open]');
+  const release = dialog => {
+    document.documentElement.classList.remove('blko-vm-menu-open');
+    openers().forEach(button => button.setAttribute('aria-expanded', 'false'));
+    if (dialog.dataset.vmReturnFocus === '1' && !document.querySelector('dialog[open]')) openers()[0]?.focus();
+    delete dialog.dataset.vmReturnFocus;
+  };
+  document.addEventListener('click', event => {
+    const opener = event.target.closest?.('[data-vm-mobile-open]');
+    if (opener) {
+      const dialog = document.getElementById(opener.getAttribute('aria-controls'));
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+        dialog.dataset.vmReturnFocus = '1';
+        document.documentElement.classList.add('blko-vm-menu-open');
+        openers().forEach(button => button.setAttribute('aria-expanded', 'true'));
+      }
+      return;
+    }
+    const dialog = event.target.closest?.('dialog[data-vm-mobile-menu]') || (event.target.matches?.('dialog[data-vm-mobile-menu]') ? event.target : null);
+    if (!dialog) return;
+    if (event.target === dialog || event.target.closest('[data-vm-mobile-close]')) dialog.close();
+    else if (event.target.closest('a[href]')) { dialog.dataset.vmReturnFocus = '0'; dialog.close(); }
+  });
+  document.addEventListener('close', event => {
+    if (event.target.matches?.('dialog[data-vm-mobile-menu]')) release(event.target);
+  }, true);
+  matchMedia('(min-width: 881px)').addEventListener('change', event => {
+    if (event.matches) document.querySelectorAll('dialog[data-vm-mobile-menu][open]').forEach(dialog => dialog.close());
+  });
+})();

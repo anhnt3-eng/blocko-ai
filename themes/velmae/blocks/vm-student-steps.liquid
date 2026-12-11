@@ -1,3 +1,11 @@
+{%- liquid
+  assign sp_pct = settings.vmp_student_percent | default: 0 | plus: 0
+  assign sp_ship = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign sp_ship_money = sp_ship | times: 100 | money_without_trailing_zeros
+  assign sp_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign sp_products = collections.all.products
+-%}
+{%- if sp_pct > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-student.css' %}<section class="blko-vm-student-steps blko-vm-section blko-vm-scheme-porcelain" id="how-it-works" aria-labelledby="StepsHeading-steps">
   <div class="blko-vm-container blko-vm-student-steps__grid">
     <div class="blko-vm-student-steps__main">
@@ -8,17 +16,18 @@
               </li><li >
                 <span class="blko-vm-student-steps__number" aria-hidden="true">2</span>
                 <div>
-                  <h3 class="blko-vm-h3">{{ 'vm.student_steps.get_your_code' | t }}</h3><div class="blko-vm-student-rte"><p>{{ 'vm.student_steps.we_email_a_personal_code' | t }}</p></div></div>
+                  <h3 class="blko-vm-h3">{{ 'vm.student_steps.get_your_code' | t }}</h3></div>
               </li><li >
                 <span class="blko-vm-student-steps__number" aria-hidden="true">3</span>
                 <div>
-                  <h3 class="blko-vm-h3">{{ 'vm.student_steps.shop_as_usual' | t }}</h3><div class="blko-vm-student-rte"><p>{{ 'vm.student_steps.enter_the_code_at_checkout' | t }}</p></div></div>
-              </li></ol></div><aside class="blko-vm-student-steps__panel" aria-label="{{ 'vm.student_steps.what_the_15_covers' | t }}" data-vm-reveal="up">
-        <h3 class="blko-vm-h3">{{ 'vm.student_steps.what_the_15_covers' | t }}</h3><p class="blko-vm-label">{{ 'vm.student_steps.included' | t }}</p>
-          <ul class="blko-vm-student-check" role="list"><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ 'vm.student_steps.second_skin_tint_and_soft' | t }}</span></li><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ 'vm.student_steps.cheek_and_lip_balm_brow' | t }}</span></li><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ 'vm.student_steps.cleansing_balm_serum_and_moistur' | t }}</span></li></ul><p class="blko-vm-label">{{ 'vm.student_steps.not_included' | t }}</p>
-          <ul class="blko-vm-student-check blko-vm-student-check--no" role="list"><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>{{ 'vm.student_steps.sets_and_kits_that_already' | t }}</span></li><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>{{ 'vm.student_steps.gift_cards' | t }}</span></li></ul><p class="blko-vm-small">{{ 'vm.student_steps.re_verify_every_12_months_to' | t }}</p></aside></div>
+                  <h3 class="blko-vm-h3">{{ 'vm.student_steps.shop_as_usual' | t }}</h3><div class="blko-vm-student-rte"><p>{% if sp_ship > 0 %}{{ 'vm.student_steps.p_enter_ship' | t: amount: sp_ship_money }}{% else %}{{ 'vm.student_steps.enter_the_code_at_checkout' | t }}{% endif %}</p></div></div>
+              </li></ol></div><aside class="blko-vm-student-steps__panel" aria-label="{{ 'vm.student_steps.p_covers' | t: percent: sp_pct }}" data-vm-reveal="up">
+        <h3 class="blko-vm-h3">{{ 'vm.student_steps.p_covers' | t: percent: sp_pct }}</h3><p class="blko-vm-label">{{ 'vm.student_steps.included' | t }}</p>
+          <ul class="blko-vm-student-check" role="list"><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ 'vm.student_steps.p_included' | t }}</span></li></ul><p class="blko-vm-label">{{ 'vm.student_steps.not_included' | t }}</p>
+          <ul class="blko-vm-student-check blko-vm-student-check--no" role="list"><li ><svg class="blko-vm-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>{{ 'vm.student_steps.gift_cards' | t }}</span></li></ul>{%- assign sp_rv = 'vm.student_steps.re_verify_every_12_months_to' | t -%}{%- if sp_rv != blank -%}<p class="blko-vm-small">{{ sp_rv }}</p>{%- endif -%}</aside></div>
 </section>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.student_steps.name",

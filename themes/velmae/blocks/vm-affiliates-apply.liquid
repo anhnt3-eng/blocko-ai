@@ -33,13 +33,13 @@
               </div><div >
                 <dt>{{ 'vm.affiliates_apply.how_do_i_see_what' | t }}</dt>
                 <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.you_get_a_dashboard_with' | t }}</p></dd>
-              </div><div >
+              </div>{%- assign aff_paid = 'vm.affiliates_apply.monthly_once_your_balance_passes' | t -%}{%- if aff_paid != blank -%}<div >
                 <dt>{{ 'vm.affiliates_apply.when_do_i_get_paid' | t }}</dt>
-                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.monthly_once_your_balance_passes' | t }}</p></dd>
-              </div><div >
+                <dd class="blko-vm-affiliates-rte"><p>{{ aff_paid }}</p></dd>
+              </div>{%- endif -%}{%- assign aff_days = settings.shade_swap_days | default: 0 | plus: 0 -%}{%- if aff_days > 0 -%}<div >
                 <dt>{{ 'vm.affiliates_apply.what_if_the_shade_you' | t }}</dt>
-                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.tell_us_and_we_ll_swap' | t }}</p></dd>
-              </div><div >
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.tell_us_and_we_ll_swap' | t: days: aff_days }}</p></dd>
+              </div>{%- endif -%}<div >
                 <dt>{{ 'vm.affiliates_apply.can_i_work_with_other' | t }}</dt>
                 <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.yes_we_only_ask_that' | t }}</p></dd>
               </div><div >

@@ -1,11 +1,13 @@
 {%- liquid
-  assign hpm_tint = all_products['second-skin-tint']
+  assign hpm_claim_title = settings.home_promise_claim_title
+  assign hpm_claim_text = settings.home_promise_claim_text
+  assign hpm_title = settings.home_promise_title | default: 'vm.home_promise.shades_are_chosen_on_skin' | t
   assign hpm_days = settings.shade_swap_days | default: 0 | plus: 0
   assign hpm_credit = settings.sample_kit_credit | default: 0 | plus: 0
   assign hpm_credit_money = hpm_credit | times: 100 | money_without_trailing_zeros
   assign hpm_i = 0
 -%}
-{%- if hpm_tint != blank -%}
+{%- if hpm_days > 0 or hpm_credit > 0 or hpm_claim_title != blank -%}
 <div class="shopify-section">
 
 {% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
@@ -16,15 +18,16 @@
       <div class="blko-vm-home-promise-grid">
         
         <div class="blko-vm-home-promise-intro" data-vm-reveal="up">
-          <h2 class="blko-vm-home-promise-title" id="Promise-promise">{{ 'vm.home_promise.shades_are_chosen_on_skin' | t }}</h2>
+          <h2 class="blko-vm-home-promise-title" id="Promise-promise">{{ hpm_title | escape }}</h2>
 
         </div>
 
-        <div class="blko-vm-home-promise-media" data-vm-reveal="image">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
+        {%- capture hpm_media -%}{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
 
               {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
 
-              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</div>
+              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}{%- endcapture -%}{%- assign hpm_media = hpm_media | strip -%}
+        {%- if hpm_media != blank -%}<div class="blko-vm-home-promise-media" data-vm-reveal="image">{{ hpm_media }}</div>{%- endif -%}
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
 {%- if hpm_days > 0 -%}
@@ -41,10 +44,12 @@
                 </li>
 {%- assign hpm_i = hpm_i | plus: 1 -%}
 {%- endif -%}
+{%- if hpm_claim_title != blank -%}
                 <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{{ 'vm.home_promise.ten_shades_in_daylight' | t }}</h3>
-                  <p>{{ 'vm.home_promise.each_tint_shade_was_checked' | t }}</p>
+                  <h3>{{ hpm_claim_title | escape }}</h3>
+                  {%- if hpm_claim_text != blank -%}<p>{{ hpm_claim_text | escape }}</p>{%- endif -%}
                 </li>
+{%- endif -%}
 
           </ol>
         </div>

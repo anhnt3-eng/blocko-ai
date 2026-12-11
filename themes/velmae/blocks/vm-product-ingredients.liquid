@@ -1,6 +1,6 @@
 {% render 'vm-asset', file: 'blko-vm-product-story.css' %}
 {%- liquid
-  # What's in it. Data: custom.key_ingredients (list of single line text, "Name | what it does"),
+  # What's in it. Data: custom.key_ingredients (list of metaobject ingredient_group; first text field = name, the rest = body),
   # custom.ingredients (rich text, the full list), optional custom.texture photo. Hidden without them.
   if product == blank
     assign product = collections.all.products.first
@@ -28,9 +28,35 @@
             <h2 id="VmIngredients-product-story" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_ingredients.heading' | t }}</h2>
             {% if key_list != blank -%}
               <ul class="blko-vm-pdp-list blko-vm-pdp-list--key" data-vm-reveal="stagger">
-                {% for line in key_list -%}
-                  {% assign pair = line | split: '|' -%}
-                  <li><strong>{{ pair.first | strip | escape }}</strong>{% if pair.size > 1 %}<span>{{ pair.last | strip | escape }}</span>{% endif %}</li>
+                {% for group in key_list -%}
+                  {%- liquid
+                    assign g_name = ''
+                    assign g_body = ''
+                    for f in group
+                      assign fo = f[1]
+                      if f[0] == 'system' or fo == blank
+                        continue
+                      endif
+                      if fo.type contains 'reference' or fo.type contains 'file'
+                        continue
+                      endif
+                      if fo.type != blank
+                        assign fv = fo | metafield_text
+                      else
+                        assign fv = fo | append: ''
+                      endif
+                      if fv == blank
+                        continue
+                      endif
+                      if g_name == blank
+                        assign g_name = fv
+                      else
+                        assign g_body = g_body | append: ' ' | append: fv
+                      endif
+                    endfor
+                    assign g_body = g_body | strip
+                  -%}
+                  {% if g_name != blank %}<li><strong>{{ g_name | strip | escape }}</strong>{% if g_body != blank %}<span>{{ g_body | escape }}</span>{% endif %}</li>{% endif -%}
                 {% endfor -%}
               </ul>
             {% endif -%}

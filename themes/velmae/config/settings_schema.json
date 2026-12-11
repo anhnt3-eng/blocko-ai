@@ -494,5 +494,340 @@
         "default": "#F0A98A"
       }
     ]
+  },
+  {
+    "name": "Velmae home and product",
+    "settings": [
+      {
+        "type": "text",
+        "id": "home_hero_title",
+        "label": "Home hero: title",
+        "info": "Blank = store name"
+      },
+      {
+        "type": "text",
+        "id": "home_hero_text",
+        "label": "Home hero: text"
+      },
+      {
+        "type": "text",
+        "id": "home_hero_cta_label",
+        "label": "Home hero: button label"
+      },
+      {
+        "type": "collection",
+        "id": "home_hero_collection",
+        "label": "Home hero: button collection",
+        "info": "Blank = collection sets, else first collection with products"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_hero_image",
+        "label": "Home hero: image",
+        "info": "Blank = a real product image"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_hero_image_mobile",
+        "label": "Home hero: mobile image"
+      },
+      {
+        "type": "text",
+        "id": "home_bestsellers_handles",
+        "label": "Home shelves: collection handles",
+        "info": "Comma separated, up to 3. Blank = collections that have products"
+      },
+      {
+        "type": "text",
+        "id": "home_campaign_title",
+        "label": "Home campaign: title"
+      },
+      {
+        "type": "text",
+        "id": "home_campaign_text",
+        "label": "Home campaign: text"
+      },
+      {
+        "type": "text",
+        "id": "home_campaign_cta_label",
+        "label": "Home campaign: button label"
+      },
+      {
+        "type": "product",
+        "id": "home_campaign_product",
+        "label": "Home campaign: button product"
+      },
+      {
+        "type": "collection",
+        "id": "home_campaign_collection",
+        "label": "Home campaign: button collection",
+        "info": "Used when no product is chosen"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_campaign_image",
+        "label": "Home campaign: image"
+      },
+      {
+        "type": "product",
+        "id": "home_programs_product",
+        "label": "Home programmes: product row"
+      },
+      {
+        "type": "text",
+        "id": "home_promise_title",
+        "label": "Home promise: heading"
+      },
+      {
+        "type": "text",
+        "id": "home_promise_claim_title",
+        "label": "Home promise: extra claim title",
+        "info": "Blank = hidden. The block shows only when a swap days, sample credit or this claim is set"
+      },
+      {
+        "type": "text",
+        "id": "home_promise_claim_text",
+        "label": "Home promise: extra claim text"
+      },
+      {
+        "type": "product",
+        "id": "bundle_product",
+        "label": "Bundle offer product",
+        "info": "Product page offer and sets builder. Blank = hidden (sets builder uses the first product of collection sets)"
+      },
+      {
+        "type": "text",
+        "id": "dispatch_note",
+        "label": "Product page: dispatch line",
+        "info": "Blank = hidden"
+      },
+      {
+        "type": "product",
+        "id": "home_video_1_product",
+        "label": "Home video 1: product"
+      },
+      {
+        "type": "text",
+        "id": "home_video_1_src",
+        "label": "Home video 1: video file URL",
+        "info": "mp4 URL. Section hides without at least one product and URL"
+      },
+      {
+        "type": "product",
+        "id": "home_video_2_product",
+        "label": "Home video 2: product"
+      },
+      {
+        "type": "text",
+        "id": "home_video_2_src",
+        "label": "Home video 2: video file URL",
+        "info": "mp4 URL. Section hides without at least one product and URL"
+      },
+      {
+        "type": "product",
+        "id": "home_video_3_product",
+        "label": "Home video 3: product"
+      },
+      {
+        "type": "text",
+        "id": "home_video_3_src",
+        "label": "Home video 3: video file URL",
+        "info": "mp4 URL. Section hides without at least one product and URL"
+      },
+      {
+        "type": "product",
+        "id": "home_video_4_product",
+        "label": "Home video 4: product"
+      },
+      {
+        "type": "text",
+        "id": "home_video_4_src",
+        "label": "Home video 4: video file URL",
+        "info": "mp4 URL. Section hides without at least one product and URL"
+      }
+    ]
+  },
+  {
+    "name": "Navigation",
+    "settings": [
+      {
+        "type": "text",
+        "id": "menu",
+        "label": "Header menu handle",
+        "default": "main-menu",
+        "info": "Handle of the menu shown in the header, mega menu and mobile drawer. Blank uses main-menu."
+      },
+      {
+        "type": "text",
+        "id": "footer_menu",
+        "label": "Footer menu handle",
+        "default": "footer",
+        "info": "Handle of the menu shown in the footer. Top links with child links become columns. Blank uses footer."
+      }
+    ]
+  },
+  {
+    "name": "Programs",
+    "settings": [
+      {
+        "type": "text",
+        "id": "vmp_aff_commission",
+        "label": "Affiliates: commission shown on the program page (blank hides)",
+        "info": "Blank hides the fact."
+      },
+      {
+        "type": "text",
+        "id": "vmp_aff_window",
+        "label": "Affiliates: cookie window shown on the program page (blank hides)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_aff_payout",
+        "label": "Affiliates: payout schedule shown on the program page (blank hides)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_aff_discount",
+        "label": "Affiliates: audience discount shown on the program page (blank hides)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m1_value",
+        "label": "Planet progress meter 1 value, Packs you can recycle at home (blank hides the meter)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m1_total",
+        "label": "Planet progress meter 1 total, out of (blank hides the meter)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m2_value",
+        "label": "Planet progress meter 2 value, Products in glass (blank hides the meter)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m2_total",
+        "label": "Planet progress meter 2 total, out of (blank hides the meter)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m3_value",
+        "label": "Planet progress meter 3 value, Products with a scheduled refill (blank hides the meter)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_planet_m3_total",
+        "label": "Planet progress meter 3 total, out of (blank hides the meter)"
+      }
+    ]
+  },
+  {
+    "name": "Programs",
+    "settings": [
+      {
+        "type": "text",
+        "id": "vmp_events_1_title",
+        "label": "Event 1 title (blank hides the event)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_1_date",
+        "label": "Event 1 date (blank hides it)",
+        "info": "Free text, e.g. Sat 12 Dec"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_1_time",
+        "label": "Event 1 time (blank hides it)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_1_venue",
+        "label": "Event 1 venue (blank hides it)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_2_title",
+        "label": "Event 2 title (blank hides the event)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_2_date",
+        "label": "Event 2 date (blank hides it)",
+        "info": "Free text, e.g. Sat 12 Dec"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_2_time",
+        "label": "Event 2 time (blank hides it)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_2_venue",
+        "label": "Event 2 venue (blank hides it)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_3_title",
+        "label": "Event 3 title (blank hides the event)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_3_date",
+        "label": "Event 3 date (blank hides it)",
+        "info": "Free text, e.g. Sat 12 Dec"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_3_time",
+        "label": "Event 3 time (blank hides it)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_events_3_venue",
+        "label": "Event 3 venue (blank hides it)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_refer_credit",
+        "label": "Refer a friend: credit in whole units (blank hides the offer)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_refer_threshold",
+        "label": "Refer a friend: minimum first order in whole units (blank hides the minimum)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_student_percent",
+        "label": "Student discount percent (blank hides the student program blocks)"
+      },
+      {
+        "type": "number",
+        "id": "vmp_pro_percent",
+        "label": "Pro discount percent (blank hides the pro program blocks)"
+      }
+    ]
+  },
+  {
+    "name": "Programs",
+    "settings": [
+      {
+        "type": "text",
+        "id": "vmp_contact_hours",
+        "label": "Contact page hours (blank hides)"
+      },
+      {
+        "type": "text",
+        "id": "vmp_contact_reply",
+        "label": "Contact page reply time (blank hides)"
+      },
+      {
+        "type": "textarea",
+        "id": "vmp_recycle_mailback",
+        "label": "Recycling mail-back intro text (blank hides the mail-back form)"
+      }
+    ]
   }
 ]

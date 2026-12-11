@@ -133,3 +133,7 @@
 @media (prefers-reduced-motion: reduce) {
   .blko-vm-pro-range__frame img, .blko-vm-pro-apply__faq summary .blko-vm-icon { transition: none; }
 }
+/* worker-B start */
+.blko-vm-pro-hero--text .blko-vm-pro-hero__copy { grid-column: 1 / span 9; }
+@media (max-width: 989px) { .blko-vm-pro-hero--text .blko-vm-pro-hero__copy { grid-column: 1; } }
+/* worker-B end */

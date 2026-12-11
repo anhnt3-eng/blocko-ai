@@ -33,9 +33,6 @@
               assign si_img = collections.all.products.first.featured_image
             endif
           endif
-        when 'programs'
-          assign si_n = name.size | modulo: 4
-          assign si_img = collections.all.products[si_n].featured_image
       endcase
     elsif si_parts[1] contains 'packshot' or si_parts[1] contains '-ml'
       assign si_img = all_products[si_parts[0]].featured_image

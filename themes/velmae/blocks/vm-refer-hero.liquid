@@ -1,20 +1,34 @@
+{%- liquid
+  assign rf_credit = settings.vmp_refer_credit | default: 0 | plus: 0
+  assign rf_min = settings.vmp_refer_threshold | default: 0 | plus: 0
+  assign rf_credit_money = rf_credit | times: 100 | money_without_trailing_zeros
+  assign rf_min_money = rf_min | times: 100 | money_without_trailing_zeros
+  assign rf_products = collections.all.products
+-%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}{% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}{% render 'vm-asset', file: 'blko-vm-c-feeds.js' %}
 {% render 'vm-asset', file: 'blko-vm-program-pages.js', module: true %}<section class="blko-vm-pp blko-vm-refer-hero blko-vm-scheme-porcelain" aria-labelledby="ReferTitle-hero">
-  <div class="blko-vm-container blko-vm-refer-hero__grid">
+  {%- liquid
+  assign rf_img1 = block.settings.image_main | default: rf_products[0].featured_image
+  assign rf_img2 = block.settings.image_inset | default: rf_products[1].featured_image
+  assign rf_title2 = rf_products[1].title
+-%}
+  <div class="blko-vm-container blko-vm-refer-hero__grid{% if rf_img1 == blank %} blko-vm-refer-hero__grid--no-media{% endif %}">
     <div class="blko-vm-refer-hero__copy">
       <h1 class="blko-vm-h1 blko-vm-pp-title" id="ReferTitle-hero" data-vm-reveal="lines">
         <span class="blko-vm-pp-line">{{ 'vm.refer_hero.give_a_shade' | t }}</span> <span class="blko-vm-pp-line blko-vm-heading-accent">{{ 'vm.refer_hero.get_one_back' | t }}</span></h1>
         <p class="blko-vm-lead blko-vm-pp-lead" data-vm-reveal="up">{{ 'vm.refer_hero.your_friend_gets_money_off_their' | t }}</p>
+        {%- if rf_credit > 0 -%}
         <dl class="blko-vm-refer-hero__offer" data-vm-reveal="stagger">
             <div class="blko-vm-refer-hero__deal">
               <dt>{{ 'vm.refer_hero.your_friend_gets' | t }}</dt>
-              <dd><span class="blko-vm-refer-hero__value">$10</span>{{ 'vm.refer_hero.off_a_first_order_of_40' | t }}</dd>
+              <dd><span class="blko-vm-refer-hero__value">{{ rf_credit_money }}</span>{% if rf_min > 0 %}{{ 'vm.refer_hero.p_off_min' | t: amount: rf_min_money }}{% else %}{{ 'vm.refer_hero.p_off' | t }}{% endif %}</dd>
             </div>
             <div class="blko-vm-refer-hero__deal">
               <dt>{{ 'vm.refer_hero.you_get' | t }}</dt>
-              <dd><span class="blko-vm-refer-hero__value">$10</span>{{ 'vm.refer_hero.in_credit_when_their_order_ships' | t }}</dd>
+              <dd><span class="blko-vm-refer-hero__value">{{ rf_credit_money }}</span>{{ 'vm.refer_hero.in_credit_when_their_order_ships' | t }}</dd>
             </div>
         </dl>
+        {%- endif -%}
       <div class="blko-vm-refer-hero__panel" id="ReferInvite-hero" data-vm-reveal="up">
         {% if customer %}
 <div data-blko-own data-blko-app="referral" data-endpoint="{{ routes.root_url | append: '/apps/blocko/referral' | replace: '//', '/' }}" data-vm-c-feed="referral" aria-busy="true">
@@ -41,21 +55,28 @@
           <p class="blko-vm-small blko-vm-refer-hero__fine">{{ 'vm.refer_hero.invite_rewards_are_tracked_by_our' | t }}</p>
       </div>
     </div>
+    {%- if rf_img1 != blank -%}
     <div class="blko-vm-refer-hero__media">
       <figure class="blko-vm-refer-hero__main" data-vm-reveal="image" data-vm-zoom>
-        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-shade-sample-kit--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="eager" fetchpriority="high" data-vm-demo-art>{%- endif -%}
+        <img src="{{ rf_img1 | image_url: width: 1024 }}" alt="" width="1024" height="1536" loading="eager" fetchpriority="high">
       </figure>
+      {%- if rf_img2 != blank -%}
       <figure class="blko-vm-refer-hero__inset" data-vm-parallax>
-        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1024" height="1536" loading="lazy" fetchpriority="auto" data-vm-demo-art>{%- endif -%}
-        <figcaption class="blko-vm-small">{{ 'vm.refer_hero.second_skin_tint_ten_shades' | t }}</figcaption>
+        <img src="{{ rf_img2 | image_url: width: 1024 }}" alt="" width="1024" height="1536" loading="lazy" fetchpriority="auto">
+        <figcaption class="blko-vm-small">{{ rf_title2 | escape }}</figcaption>
       </figure>
+      {%- endif -%}
     </div>
+    {%- endif -%}
   </div>
 </section>
 </div>
 {% schema %}
 {
   "name": "t:blko_schema.vm.refer_hero.name",
-  "settings": []
+  "settings": [
+    {"type": "image_picker", "id": "image_main", "label": "Main image (default: first product)"},
+    {"type": "image_picker", "id": "image_inset", "label": "Inset image (default: second product)"}
+  ]
 }
 {% endschema %}

@@ -1,21 +1,35 @@
 <div id="shopify-section-header-group__header" class="shopify-section shopify-section-group-header-group">
 {% render 'vm-asset', file: 'blko-vm-header.css' %}
 
+{%- liquid
+  assign hd_menu_handle = settings.menu | default: 'main-menu'
+  assign hd_menu = linklists[hd_menu_handle]
+  assign hd_wish = false
+  if pages['wishlist'] != blank
+    assign hd_wish = true
+  endif
+  assign hd_bag_other = 'vm.header.bag_items' | t: count: 2 | replace: '2', '#'
+  assign hd_bag_one = 'vm.header.bag_items' | t: count: 1
+  assign hd_wish_other = 'vm.header.saved_items' | t: count: 2 | replace: '2', '#'
+  assign hd_wish_one = 'vm.header.saved_items' | t: count: 1
+-%}
 <header data-vm-header class="blko-vm-header blko-vm-scheme-porcelain">
-  <div class="blko-vm-container blko-vm-header-top"><div class="blko-vm-header-start"></div>
+  <div class="blko-vm-container blko-vm-header-top"><div class="blko-vm-header-start">
+      <button type="button" class="blko-vm-header-menu-button" data-vm-mobile-open aria-expanded="false" aria-controls="blko-vm-mobile-menu" aria-label="{{ 'vm.header.open_menu' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+    </div>
     <a class="blko-vm-header-brand" href="{% render 'vm-url', to: 'index' %}" aria-label="{{ 'vm.header.brand_home' | t: name: shop.name }}">
       {% if settings.logo != blank %}<img src="{{ settings.logo | image_url: width: 814 }}" class="blko-vm-header-logo" width="814" height="229" alt="{{ shop.name | escape_once }}">{% else %}{% render 'blko-vm-logo', class: 'blko-vm-header-logo' %}{% endif %}
     </a>
     <div class="blko-vm-header-tools">
       <a href="{% render 'vm-url', to: 'search' %}" aria-label="{{ 'vm.header.search' | t }}" data-blko-predictive-open data-vm-search-trigger><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4.5 4.5"/></svg>
 </a>
-      
-        <a class="blko-vm-header-desktop" href="{% render 'vm-url', to: 'account' %}" aria-label="{{ 'vm.header.account' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="3"/><path d="M3.75 17c0-3 2.6-5 6.25-5s6.25 2 6.25 5"/></svg>
+      <a class="blko-vm-header-desktop" href="{% render 'vm-url', to: 'account' %}" aria-label="{{ 'vm.header.account' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="3"/><path d="M3.75 17c0-3 2.6-5 6.25-5s6.25 2 6.25 5"/></svg>
 </a>
-      
-      <a class="blko-vm-header-desktop" href="{% render 'vm-url', to: 'wishlist' %}" aria-label="{{ 'vm.header.saved_shades' | t }}" data-wish-count-label="Saved shades, # items"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+      {%- if hd_wish -%}
+      <a class="blko-vm-header-desktop" href="{% render 'vm-url', to: 'wishlist' %}" aria-label="{{ 'vm.header.saved_shades' | t }}" data-wish-count-label="{{ hd_wish_other | escape }}" data-wish-count-label-one="{{ hd_wish_one | escape }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
 <span class="blko-vm-header-count" data-wish-count aria-hidden="true" hidden></span></a>
-      <a href="{% render 'vm-url', to: 'cart' %}" data-cart-open data-cart-count-label="Bag, # items" aria-label="{{ 'vm.header.bag_items' | t: count: cart.item_count }}">
+      {%- endif -%}
+      <a href="{% render 'vm-url', to: 'cart' %}" data-cart-open data-cart-count-label="{{ hd_bag_other | escape }}" data-cart-count-label-one="{{ hd_bag_one | escape }}" aria-label="{{ 'vm.header.bag_items' | t: count: cart.item_count }}">
         <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h12l1 11H3l1-11ZM7.25 7V5a2.75 2.75 0 0 1 5.5 0v2"/></svg>
 <span class="blko-vm-header-count" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
       </a>
@@ -23,27 +37,60 @@
   </div>
   <nav class="blko-vm-header-nav" aria-label="{{ 'vm.header.main_navigation' | t }}">
     <ul class="blko-vm-container" role="list">
-
-          <li><a href="{% render 'vm-url', to: 'collection' %}" data-vm-menu-trigger="all">{{ 'vm.header.shop_all' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}" data-vm-menu-trigger="bestsellers">{{ 'vm.header.bestsellers' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-new' %}" data-vm-menu-trigger="new">{{ 'vm.header.new' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-complexion' %}" data-vm-menu-trigger="complexion">{{ 'vm.header.complexion' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}" data-vm-menu-trigger="cheek-and-lip">{{ 'vm.header.cheek_and_lip' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-brow' %}" data-vm-menu-trigger="brow">{{ 'vm.header.brow' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-skin-prep' %}" data-vm-menu-trigger="skin-prep">{{ 'vm.header.skin_prep' | t }}</a></li>
-
-          <li><a href="{% render 'vm-url', to: 'collection-sets' %}" data-vm-menu-trigger="sets">{{ 'vm.header.sets_and_gifts' | t }}</a></li>
-
-        {%- if pages['shade-finder'] != blank -%}<li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.header.find_your_shade' | t }}</a></li>{%- endif -%}
-      
+      {%- if hd_menu != blank and hd_menu.links.size > 0 -%}
+        {%- for link in hd_menu.links -%}
+          {%- liquid
+            assign hl_col = blank
+            if link.type == 'collection_link'
+              assign hl_col = link.object
+            elsif link.type == 'catalog_link'
+              assign hl_col = collections.all
+            endif
+            assign hl_panel = false
+            if link.links.size > 0 or hl_col.products_count > 0
+              assign hl_panel = true
+            endif
+          -%}
+          <li><a href="{{ link.url }}"{% if hl_panel %} data-vm-menu-trigger="m{{ forloop.index }}"{% endif %}{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape_once }}</a></li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.header.shop_all' | t }}</a></li>
+      {%- endif -%}
     </ul>
   </nav>
+
+  <dialog id="blko-vm-mobile-menu" class="blko-vm-mobile-menu blko-vm-scheme-porcelain" data-vm-mobile-menu aria-label="{{ 'vm.header.menu' | t }}">
+    <div class="blko-vm-mobile-menu-inner">
+      <div class="blko-vm-mobile-menu-head">
+        <span class="blko-vm-mobile-menu-title">{{ 'vm.header.menu' | t }}</span>
+        <button type="button" data-vm-mobile-close aria-label="{{ 'vm.header.close_menu' | t }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      </div>
+      <nav aria-label="{{ 'vm.header.main_navigation' | t }}">
+        <ul class="blko-vm-mobile-menu-links" role="list">
+          {%- if hd_menu != blank and hd_menu.links.size > 0 -%}
+            {%- for link in hd_menu.links -%}
+              <li>
+                <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape_once }}</a>
+                {%- if link.links.size > 0 -%}
+                  <ul role="list">
+                    {%- for child in link.links -%}<li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape_once }}</a></li>{%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.header.shop_all' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+      <ul class="blko-vm-mobile-menu-tools" role="list">
+        <li><a href="{% render 'vm-url', to: 'search' %}" data-blko-predictive-open data-vm-search-trigger>{{ 'vm.header.search' | t }}</a></li>
+        <li><a href="{% render 'vm-url', to: 'account' %}">{{ 'vm.header.account' | t }}</a></li>
+        {%- if hd_wish -%}<li><a href="{% render 'vm-url', to: 'wishlist' %}">{{ 'vm.header.saved_shades' | t }}</a></li>{%- endif -%}
+        <li><a href="{% render 'vm-url', to: 'cart' %}" data-cart-open>{{ 'vm.header.bag' | t }}</a></li>
+      </ul>
+    </div>
+  </dialog>
 </header>
 
 </div>

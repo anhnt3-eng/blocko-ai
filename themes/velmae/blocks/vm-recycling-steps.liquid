@@ -3,7 +3,7 @@
   <div class="blko-vm-container">
     <header class="blko-vm-recycling-steps__head" data-vm-reveal="up">
       <h2 id="VmRecycleSteps-recycling-steps" class="blko-vm-h2">{{ 'vm.recycling_steps.before_it_goes_in_the' | t }}</h2>
-      <div class="blko-vm-recycling-steps__intro"><p>{{ 'vm.recycling_steps.four_minutes_once_a_month' | t }}</p></div>
+      {%- assign rs_intro = 'vm.recycling_steps.four_minutes_once_a_month' | t -%}{%- if rs_intro != blank -%}<div class="blko-vm-recycling-steps__intro"><p>{{ rs_intro }}</p></div>{%- endif -%}
     </header>
     <ol class="blko-vm-recycling-steps__list" role="list">
       
@@ -25,11 +25,13 @@
           <p>{{ 'vm.recycling_steps.warm_water_lifts_tint_balm' | t }}</p>
         </li>
       
+{%- if settings.vmp_recycle_mailback != blank -%}
         <li class="blko-vm-recycling-step" data-vm-reveal="blur" style="--vm-i: 6" >
           <span class="blko-vm-recycling-step__no" aria-hidden="true">4</span>
           <h3 class="blko-vm-recycling-step__title">{{ 'vm.recycling_steps.sort_or_send' | t }}</h3>
           <p>{{ 'vm.recycling_steps.glass_and_paper_go_in' | t }}</p>
         </li>
+{%- endif -%}
       
     </ol>
   </div>

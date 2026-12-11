@@ -1,41 +1,89 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
-{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}<section class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-porcelain">
+{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}{%- liquid
+  assign ae_lede = 'vm.about_editorial.velmae_began_at_a_makeup' | t: name: shop.name
+  assign ae_s1h = 'vm.about_editorial.start_by_the_window' | t
+  assign ae_s1p = 'vm.about_editorial.try_a_thin_stripe_across' | t
+  assign ae_s2h = 'vm.about_editorial.compare_undertones' | t
+  assign ae_s2p = 'vm.about_editorial.two_shades_at_the_same' | t
+  assign ae_s3h = 'vm.about_editorial.see_the_finish' | t
+  assign ae_s3p = 'vm.about_editorial.a_second_layer_belongs_where' | t
+  assign ae_promise = 'vm.about_editorial.take_three_shades_home_with' | t
+  assign ae_steps = false
+  if ae_s1h != blank or ae_s2h != blank or ae_s3h != blank
+    assign ae_steps = true
+  endif
+  assign ae_has_promise = false
+  if ae_promise != blank
+    assign ae_has_promise = true
+  endif
+  assign ae_img1 = block.settings.image_1
+  assign ae_img2 = block.settings.image_2
+  assign ae_title = page.title | default: shop.name
+  assign ae_show = false
+  if ae_lede != blank or ae_steps or ae_has_promise or ae_img1 != blank or ae_img2 != blank
+    assign ae_show = true
+  endif
+-%}
+{%- if ae_show -%}
+<section class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
-    <div class="blko-vm-content__about-open">
-      <header class="blko-vm-content__mast"><nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.about_editorial.on_this_page' | t }}" data-vm-reveal="up">
-          <a href="#Counter-about-editorial">{{ 'vm.about_editorial.at_the_counter' | t }}</a>
-          <a href="#Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</a>
-        </nav><h1 class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.about_editorial.where_a_shade_begins' | t }}</h1>
-        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.about_editorial.velmae_began_at_a_makeup' | t: name: shop.name }}</p>
+    <div class="blko-vm-content__about-open{% if ae_img1 == blank %} blko-vm-content__about-open--no-media{% endif %}">
+      <header class="blko-vm-content__mast">{%- if ae_steps or ae_has_promise -%}<nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.about_editorial.on_this_page' | t }}" data-vm-reveal="up">
+          {%- if ae_steps -%}<a href="#Counter-about-editorial">{{ 'vm.about_editorial.at_the_counter' | t }}</a>{%- endif -%}
+          {%- if ae_has_promise -%}<a href="#Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</a>{%- endif -%}
+        </nav>{%- endif -%}<h1 class="blko-vm-display" data-vm-reveal="lines">{{ ae_title | escape }}</h1>
+        {%- if ae_lede != blank -%}<p class="blko-vm-content__lede" data-vm-reveal="up">{{ ae_lede }}</p>{%- endif -%}
       </header>
+      {%- if ae_img1 != blank -%}
       <div class="blko-vm-content__media blko-vm-content__media--portrait" data-vm-reveal="image">
-        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax="0.55">{%- endif -%}
+        <img src="{{ ae_img1 | image_url: width: 1229 }}" alt="{{ ae_img1.alt | escape }}" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax="0.55">
       </div>
-    </div><div class="blko-vm-content__beats">
+      {%- endif -%}
+    </div>
+    {%- if ae_steps or ae_img2 != blank -%}
+    <div class="blko-vm-content__beats{% if ae_img2 == blank %} blko-vm-content__beats--no-media{% endif %}">
+      {%- if ae_img2 != blank -%}
       <div class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
-        {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--small-colour-lab.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1536" height="864" loading="lazy" fetchpriority="auto">{%- endif -%}
+        <img src="{{ ae_img2 | image_url: width: 1536 }}" alt="{{ ae_img2.alt | escape }}" width="1536" height="864" loading="lazy" fetchpriority="auto">
       </div>
+      {%- endif -%}
+      {%- if ae_steps -%}
       <div>
         <h2 class="blko-vm-h2" id="Counter-about-editorial" data-vm-reveal="up">{{ 'vm.about_editorial.at_the_counter' | t }}</h2>
-        <ol data-vm-reveal="stagger"><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.start_by_the_window' | t }}</h3><p>{{ 'vm.about_editorial.try_a_thin_stripe_across' | t }}</p></li><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.compare_undertones' | t }}</h3><p>{{ 'vm.about_editorial.two_shades_at_the_same' | t }}</p></li><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.see_the_finish' | t }}</h3><p>{{ 'vm.about_editorial.a_second_layer_belongs_where' | t }}</p></li></ol>
+        <ol data-vm-reveal="stagger">
+          {%- if ae_s1h != blank -%}<li><h3 class="blko-vm-h3">{{ ae_s1h }}</h3>{%- if ae_s1p != blank -%}<p>{{ ae_s1p }}</p>{%- endif -%}</li>{%- endif -%}
+          {%- if ae_s2h != blank -%}<li><h3 class="blko-vm-h3">{{ ae_s2h }}</h3>{%- if ae_s2p != blank -%}<p>{{ ae_s2p }}</p>{%- endif -%}</li>{%- endif -%}
+          {%- if ae_s3h != blank -%}<li><h3 class="blko-vm-h3">{{ ae_s3h }}</h3>{%- if ae_s3p != blank -%}<p>{{ ae_s3p }}</p>{%- endif -%}</li>{%- endif -%}
+        </ol>
       </div>
-    </div><div class="blko-vm-content__promise blko-vm-scheme-sand" data-vm-reveal="up">
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    {%- if ae_has_promise -%}
+    <div class="blko-vm-content__promise blko-vm-scheme-sand" data-vm-reveal="up">
       <div>
         <h2 class="blko-vm-h2" id="Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</h2>
-        <div class="blko-vm-content__rte"><p>{{ 'vm.about_editorial.take_three_shades_home_with' | t }}</p></div>
+        <div class="blko-vm-content__rte"><p>{{ ae_promise }}</p></div>
       </div>
+      {%- if shop.refund_policy != blank -%}
       <div class="blko-vm-content__actions">
-        <a class="blko-vm-button" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.about_editorial.see_the_sample_kit' | t }}</a>
-        <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.about_editorial.read_the_return_policy' | t }}</a>
+        <a class="blko-vm-button blko-vm-button--outline" href="{{ routes.root_url | append: 'policies/refund-policy' }}">{{ 'vm.about_editorial.read_the_return_policy' | t }}</a>
       </div>
-    </div></div>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
 </section>
+{%- endif -%}
 </div>
         
       
 {% schema %}
 {
   "name": "t:blko_schema.vm.about_editorial.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image_1", "label": "Image 1 (portrait, opening)" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2 (landscape)" }
+  ]
 }
 {% endschema %}

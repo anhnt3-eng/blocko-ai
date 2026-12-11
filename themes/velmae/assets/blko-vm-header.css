@@ -41,14 +41,37 @@
   .blko-vm-header-logo.blko-vm-logo-text { max-width: max(112px, calc(100vw - 252px)); }
   .blko-vm-header-logo.blko-vm-logo-img { width: min(var(--blko-vm-logo-w, 140px), 112px); max-width: max(112px, calc(100vw - 252px)); }
   .blko-vm-header-tools .blko-vm-header-desktop { display: none; }
-  .blko-vm-header-nav { border-block-start: 1px solid var(--color-border); }
-  .blko-vm-header-nav ul {
-    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
-    width: 100%; padding-inline: max(var(--blko-vm-margin), 16px); padding-block-end: 0; box-sizing: border-box;
-    scroll-padding-inline: 16px;
-  }
-  .blko-vm-header-nav ul::-webkit-scrollbar { display: none; }
+  .blko-vm-header-menu-button { display: inline-flex; }
+  /* The drawer lists the menu, so the scroll row is not needed. */
+  .blko-vm-header-nav { display: none; }
 }
 
 /* Static header like the reference (P2B 04/12): it scrolls away with the page and never covers section tops. */
 [data-vm-header] { position: relative; z-index: 40; background: var(--color-background); }
+
+/* Mobile menu (below 880px): hamburger + drawer. The dialog gives the focus trap and Esc; JS in blko-vm-mega-menu.js. */
+.blko-vm-header-menu-button {
+  display: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0;
+  background: none; border: 0; color: inherit; cursor: pointer;
+}
+.blko-vm-mobile-menu {
+  margin: 0; inset: 0 auto 0 0; width: min(88vw, 380px); max-width: none; height: 100dvh; max-height: none;
+  padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--color-background); color: var(--color-text);
+}
+.blko-vm-mobile-menu::backdrop { background: color-mix(in srgb, var(--color-text) 40%, transparent); }
+.blko-vm-mobile-menu-inner { display: grid; gap: 8px; padding: 8px 20px 32px; }
+.blko-vm-mobile-menu-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.blko-vm-mobile-menu-title { font-weight: 500; }
+.blko-vm-mobile-menu-head button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  background: none; border: 0; color: inherit; cursor: pointer;
+}
+.blko-vm-mobile-menu ul { margin: 0; padding: 0; list-style: none; }
+.blko-vm-mobile-menu a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-size: 16px; }
+.blko-vm-mobile-menu-links > li > a { font-weight: 500; font-size: 18px; }
+.blko-vm-mobile-menu-links ul { padding-inline-start: 16px; }
+.blko-vm-mobile-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.blko-vm-mobile-menu-tools { margin-block-start: 12px !important; padding-block-start: 8px !important; border-block-start: 1px solid var(--color-border); }
+html.blko-vm-menu-open { overflow: hidden; }
+@media (min-width: 881px) { .blko-vm-mobile-menu { display: none !important; } }

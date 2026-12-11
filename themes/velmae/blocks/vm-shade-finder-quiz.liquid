@@ -1,3 +1,24 @@
+{%- liquid
+  assign sh_tint = blank
+  assign sh_tint_opt = blank
+  assign sh_conc = blank
+  assign sh_conc_opt = blank
+  for sh_p in collections.all.products limit: 50
+    for sh_o in sh_p.options_with_values
+      assign sh_on = sh_o.name | downcase
+      if sh_on == 'shade'
+        if sh_tint == blank
+          assign sh_tint = sh_p
+          assign sh_tint_opt = sh_o
+        elsif sh_conc == blank
+          assign sh_conc = sh_p
+          assign sh_conc_opt = sh_o
+        endif
+      endif
+    endfor
+  endfor
+-%}
+{%- if sh_tint != blank -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}
 {% render 'vm-asset', file: 'blko-vm-finder-quiz.js', module: true %}
 <blko-vm-finder-quiz class="blko-vm-finder-quiz blko-vm-scheme-porcelain" aria-labelledby="VmP6-finder-quiz" data-t-question="{{ 'vm.shade_finder_quiz.question_of' | t | escape }}" data-t-results="{{ 'vm.shade_finder_quiz.your_results' | t | escape }}" data-t-sold-out="{{ 'vm.shade_finder_quiz.sold_out' | t | escape }}" data-t-add="{{ 'vm.shade_finder_quiz.add_to_bag' | t | escape }}">
@@ -6,8 +27,7 @@
     </header>
     <div data-finder-fallback class="blko-vm-finder-fallback">
       <p>{{ 'vm.shade_finder_quiz.compare_shades_by_depth_in_the' | t }}</p>
-      <a class="blko-vm-button" href="{% render 'vm-url', to: 'shades' %}#shade-wall">{{ 'vm.shade_finder_quiz.browse_the_shade_guide' | t }}</a>
-      <a class="blko-vm-link" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.shade_finder_quiz.or_try_shade_sample_kit' | t }}</a>
+      {%- if pages['shades'] != blank -%}<a class="blko-vm-button" href="{{ routes.root_url | append: 'pages/shades' }}#shade-wall">{{ 'vm.shade_finder_quiz.browse_the_shade_guide' | t }}</a>{%- endif -%}
     </div>
     <div class="blko-vm-finder-workbench" data-finder-quiz hidden>
       <div class="blko-vm-finder-progress">
@@ -106,7 +126,7 @@
         <p>{{ 'vm.shade_finder_quiz.swipe_a_stripe_of_each_along' | t }}</p>
         <div class="blko-vm-finder-results blko-vm-finder-results--with-kit">
             <article data-finder-card hidden>
-              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>{%- endif -%}
+              <img data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
               <div class="blko-vm-finder-card-copy">
                 <p class="blko-vm-finder-result-label">
                   <span data-finder-swatch hidden aria-hidden="true"></span>
@@ -123,7 +143,7 @@
               </div>
             </article>
             <article data-finder-card hidden>
-              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>{%- endif -%}
+              <img data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
               <div class="blko-vm-finder-card-copy">
                 <p class="blko-vm-finder-result-label">
                   <span data-finder-swatch hidden aria-hidden="true"></span>
@@ -139,18 +159,6 @@
                 </form>
               </div>
             </article>
-            {%- assign kit = all_products['shade-sample-kit'] -%}
-{%- if kit != blank and kit.title != blank -%}
-<article>
-              {%- if kit.featured_image != blank -%}<img src="{{ kit.featured_image | image_url: width: 420 }}" width="420" height="420" alt="" loading="lazy">{%- endif -%}
-              <div class="blko-vm-finder-card-copy">
-                <p>{{ 'vm.shade_finder_quiz.compare_at_home' | t }}</p>
-                <h3 class="blko-vm-h3">{{ kit.title | escape_once }}</h3>
-                {% render 'blko-vm-price', variant: kit.selected_or_first_available_variant %}
-                <a class="blko-vm-button blko-vm-button--outline" href="{{ kit.url }}">{{ 'vm.shade_finder_quiz.try_the_sample_kit' | t }}</a>
-              </div>
-            </article>
-{%- endif -%}
         </div>
         <div class="blko-vm-finder-controls">
           <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-edit>{{ 'vm.shade_finder_quiz.change_answers' | t }}</button>
@@ -159,14 +167,15 @@
       </div>
     </div>
     <template data-finder-variants>
-{%- assign fp_handles = 'second-skin-tint,soft-cover-concealer' | split: ',' -%}
+{%- assign fp_handles = 'tint,concealer' | split: ',' -%}
 {%- for fp_handle in fp_handles -%}
-{%- assign fp = all_products[fp_handle] -%}
+{%- if fp_handle == 'tint' -%}{%- assign fp = sh_tint -%}{%- assign fp_opt = sh_tint_opt -%}{%- else -%}{%- assign fp = sh_conc -%}{%- assign fp_opt = sh_conc_opt -%}{%- endif -%}
+{%- assign fp_key = 'option' | append: fp_opt.position -%}
 {%- if fp == blank or fp.title == blank -%}{%- continue -%}{%- endif -%}
-{%- if fp_handle == 'second-skin-tint' -%}{%- assign fp_formula = 'tint' -%}{%- else -%}{%- assign fp_formula = 'concealer' -%}{%- endif -%}
-{%- for sv in fp.options_with_values.first.values -%}
+{%- assign fp_formula = fp_handle -%}
+{%- for sv in fp_opt.values -%}
 {%- assign sname = sv.name | default: sv -%}
-{%- assign svs = fp.variants | where: 'option1', sname -%}
+{%- assign svs = fp.variants | where: fp_key, sname -%}
 {%- assign svar = svs | where: 'available' | first | default: svs.first -%}
 {%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
 {%- capture simg -%}{% render 'blko-vm-variant-image', product: fp, variant: svar, width: 420 %}{%- endcapture -%}
@@ -177,6 +186,8 @@
   </div>
 </blko-vm-finder-quiz>
 </div>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "t:blko_schema.vm.shade_finder_quiz.name",

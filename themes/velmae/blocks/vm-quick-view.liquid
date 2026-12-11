@@ -9,7 +9,7 @@
     <div class="blko-vm-quick-content">
       <p role="status"></p>
       <div data-quick-content></div>
-      <a class="blko-vm-link blko-vm-quick-pdp" href="{% render 'vm-url', to: 'product' %}" data-quick-pdp>{{ 'vm.quick_view.view_product_details' | t }}</a>
+      <a class="blko-vm-link blko-vm-quick-pdp" href="{{ collections.all.products.first.url | default: routes.all_products_collection_url }}" data-quick-pdp>{{ 'vm.quick_view.view_product_details' | t }}</a>
     </div>
   </dialog>
   

@@ -1,12 +1,13 @@
 {%- liquid
-  assign cat_rows = 'complexion|blko-vm-_lifestyle--textures--tint-drop-on-glass.webp|46% 50%,cheek-and-lip|blko-vm-_lifestyle--textures--balm-finger-swipe.webp|50% 40%,brow|blko-vm-brow-set-gel--packshot.webp|50% 46%,skin-prep|blko-vm-_lifestyle--textures--serum-dropper.webp|50% 40%,sets|blko-vm-second-skin-tint--arm-swatches.webp|50% 50%' | split: ','
+  assign cat_handles = ''
   assign cat_found = 0
-  for cat_probe in cat_rows
-    assign cat_probe_handle = cat_probe | split: '|' | first
-    if collections[cat_probe_handle] != blank
+  for cat_probe in collections limit: 30
+    if cat_probe.products_count > 0 and cat_probe.handle != 'all' and cat_found < 6
       assign cat_found = cat_found | plus: 1
+      assign cat_handles = cat_handles | append: cat_probe.handle | append: ','
     endif
   endfor
+  assign cat_rows = cat_handles | split: ','
 -%}
 {%- if cat_found > 0 -%}
 {% render 'vm-asset', file: 'blko-vm-home-categories.css' %}
@@ -17,14 +18,13 @@
     <ul class="blko-vm-cats-list" role="list" style="--n: {{ cat_rows.size }};">
       {%- for cat_row in cat_rows -%}
         {%- liquid
-          assign cat_parts = cat_row | split: '|'
-          assign cat_collection = collections[cat_parts[0]]
+          assign cat_collection = collections[cat_row]
           assign cat_image = cat_collection.image
         -%}
-        {%- if cat_collection != blank -%}
+        {%- if cat_collection.products_count > 0 -%}
 <li class="blko-vm-cat" data-cat >
   <a class="blko-vm-cat-link" href="{{ cat_collection.url }}">
-    <span class="blko-vm-cat-media">{% if cat_image != blank %}<img src="{{ cat_image | image_url: width: 1229 }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: {{ cat_parts[2] }};">{% else %}{% assign cat_pimg = cat_collection.products.first.featured_image %}{% if cat_pimg != blank %}<img src="{{ cat_pimg | image_url: width: 1229 }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: {{ cat_parts[2] }};">{% endif %}{% endif %}</span>
+    <span class="blko-vm-cat-media">{% if cat_image != blank %}<img src="{{ cat_image | image_url: width: 1229 }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 50%;">{% else %}{% assign cat_pimg = cat_collection.products.first.featured_image %}{% if cat_pimg != blank %}<img src="{{ cat_pimg | image_url: width: 1229 }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 50%;">{% endif %}{% endif %}</span>
     <span class="blko-vm-cat-name">{{ cat_collection.title | escape_once }}</span>
   </a>
 </li>

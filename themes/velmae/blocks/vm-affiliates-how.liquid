@@ -2,19 +2,25 @@
 {% render 'vm-asset', file: 'blko-vm-affiliates.js' %}<section class="blko-vm-affiliates-how blko-vm-section blko-vm-scheme-porcelain" id="how-it-works" aria-labelledby="HowHeading-how">
   <div class="blko-vm-container">
     <div class="blko-vm-affiliates-how__head" data-vm-reveal="up">
-      <h2 class="blko-vm-h2" id="HowHeading-how">{{ 'vm.affiliates_how.how_it_works' | t }}</h2><p>{{ 'vm.affiliates_how.no_follower_minimum_we_look' | t }}</p></div><dl class="blko-vm-affiliates-facts" data-vm-reveal="stagger"><div >
+      <h2 class="blko-vm-h2" id="HowHeading-how">{{ 'vm.affiliates_how.how_it_works' | t }}</h2><p>{{ 'vm.affiliates_how.no_follower_minimum_we_look' | t }}</p></div>{%- liquid
+  assign aff_c = settings.vmp_aff_commission | default: ''
+  assign aff_w = settings.vmp_aff_window | default: ''
+  assign aff_p = settings.vmp_aff_payout | default: ''
+  assign aff_d = settings.vmp_aff_discount | default: ''
+-%}
+{%- if aff_c != blank or aff_w != blank or aff_p != blank or aff_d != blank -%}<dl class="blko-vm-affiliates-facts" data-vm-reveal="stagger">{%- if aff_c != blank -%}<div >
               <dt>{{ 'vm.affiliates_how.on_every_order_from_your' | t }}</dt>
-              <dd>{{ 'vm.affiliates_how.stat_commission' | t }}</dd>
-            </div><div >
+              <dd>{{ aff_c | escape }}</dd>
+            </div>{%- endif -%}{%- if aff_w != blank -%}<div >
               <dt>{{ 'vm.affiliates_how.for_a_visit_to_turn' | t }}</dt>
-              <dd>{{ 'vm.affiliates_how.30_days' | t }}</dd>
-            </div><div >
-              <dt>{{ 'vm.affiliates_how.payouts_once_you_pass_25' | t }}</dt>
-              <dd>{{ 'vm.affiliates_how.monthly' | t }}</dd>
-            </div><div >
+              <dd>{{ aff_w | escape }}</dd>
+            </div>{%- endif -%}{%- if aff_p != blank -%}<div >
+              <dt>{{ 'vm.affiliates_how.payouts_label' | t }}</dt>
+              <dd>{{ aff_p | escape }}</dd>
+            </div>{%- endif -%}{%- if aff_d != blank -%}<div >
               <dt>{{ 'vm.affiliates_how.for_your_audience_with_your' | t }}</dt>
-              <dd>{{ 'vm.affiliates_how.10_off' | t }}</dd>
-            </div></dl><blko-vm-step-player class="blko-vm-affiliates-steps" data-interval="7000">
+              <dd>{{ aff_d | escape }}</dd>
+            </div>{%- endif -%}</dl>{%- endif -%}<blko-vm-step-player class="blko-vm-affiliates-steps" data-interval="7000">
         <ol class="blko-vm-affiliates-steps__list" role="list"><li class="blko-vm-affiliates-step" data-step >
               <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-apply" hidden>
                 <span class="blko-vm-affiliates-step__num">1</span>
@@ -32,7 +38,7 @@
               </button>
               <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">2</span>{{ 'vm.affiliates_how.get_your_kit' | t }}</h3>
               <div class="blko-vm-affiliates-step__panel" id="Step-kit" data-step-panel>
-                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.tell_us_your_shade_or' | t }}</p></div><figure class="blko-vm-affiliates-step__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--textures--concealer-on-applicator.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</figure></div>
+                {%- assign aff_t2 = 'vm.affiliates_how.tell_us_your_shade_or' | t -%}{%- if aff_t2 != blank -%}<div class="blko-vm-affiliates-rte"><p>{{ aff_t2 }}</p></div>{%- endif -%}{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'step', override: block.settings.image_step_2 %}{%- endcapture -%}{%- if vm_src != blank -%}<figure class="blko-vm-affiliates-step__media"><img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy"></figure>{%- endif -%}</div>
             </li><li class="blko-vm-affiliates-step" data-step >
               <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-share" hidden>
                 <span class="blko-vm-affiliates-step__num">3</span>
@@ -41,13 +47,16 @@
               </button>
               <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">3</span>{{ 'vm.affiliates_how.share_and_earn' | t }}</h3>
               <div class="blko-vm-affiliates-step__panel" id="Step-share" data-step-panel>
-                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.post_your_link_and_code' | t }}</p></div><figure class="blko-vm-affiliates-step__media">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--textures--cleansing-balm-melting.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}</figure></div>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.post_your_link_and_code' | t }}</p></div>{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'step', override: block.settings.image_step_3 %}{%- endcapture -%}{%- if vm_src != blank -%}<figure class="blko-vm-affiliates-step__media"><img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy"></figure>{%- endif -%}</div>
             </li></ol>
       </blko-vm-step-player></div>
 </section></div>
 {% schema %}
 {
   "name": "t:blko_schema.vm.affiliates_how.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image_step_2", "label": "Step 2 image (blank hides the image)" },
+    { "type": "image_picker", "id": "image_step_3", "label": "Step 3 image (blank hides the image)" }
+  ]
 }
 {% endschema %}

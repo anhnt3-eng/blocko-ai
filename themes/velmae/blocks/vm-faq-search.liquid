@@ -1,8 +1,41 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
 {% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}
-{% render 'vm-asset', file: 'blko-vm-faq-search.js' %}<section class="blko-vm-content blko-vm-content--faq-search blko-vm-scheme-porcelain">
+{% render 'vm-asset', file: 'blko-vm-faq-search.js' %}
+{%- liquid
+  assign fq_thr = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign fq_fee = settings.shipping_fee | default: 0 | plus: 0
+  assign fq_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign fq_kit = settings.sample_kit_credit | default: 0 | plus: 0
+  assign fq_thr_money = fq_thr | times: 100 | money_without_trailing_zeros
+  assign fq_fee_money = fq_fee | times: 100 | money_without_trailing_zeros
+  assign fq_kit_money = fq_kit | times: 100 | money_without_trailing_zeros
+  assign fq_contact = false
+  if pages['contact'] != blank
+    assign fq_contact = true
+  endif
+  assign fq_contact_url = routes.root_url | append: 'pages/contact'
+  assign fq_img = ''
+  capture fq_img
+    render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--laughing-in-sun.webp'
+  endcapture
+  assign fq_n_shade = 1
+  if fq_kit > 0
+    assign fq_n_shade = 3
+  else
+    assign fq_n_shade = 2
+  endif
+  assign fq_n_swap = 2
+  if fq_days > 0
+    assign fq_n_swap = 3
+  endif
+  assign fq_n_ship = 2
+  if fq_thr > 0 and fq_fee > 0
+    assign fq_n_ship = 3
+  endif
+-%}
+<section class="blko-vm-content blko-vm-content--faq-search blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
-    <div class="blko-vm-content__faq-mast">
+    <div class="blko-vm-content__faq-mast{% if fq_img == blank %} blko-vm-content__faq-mast--no-media{% endif %}">
       <header class="blko-vm-content__mast">
         <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.faq_search.breadcrumb' | t }}">
           <a href="{% render 'vm-url', to: 'index' %}">{{ 'vm.faq_search.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ 'vm.faq_search.how_can_we_help' | t }}</span>
@@ -16,24 +49,24 @@
           </div>
           <p role="status" data-faq-status></p>
         </div>
-      </header><div class="blko-vm-content__media" data-vm-reveal="image">
-          {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--laughing-in-sun.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high">{%- endif -%}
-        </div></div>
+      </header>{%- if fq_img != blank -%}<div class="blko-vm-content__media" data-vm-reveal="image">
+          <img src="{{ fq_img }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high">
+        </div>{%- endif -%}</div>
 
     <blko-vm-faq class="blko-vm-content__faq">
       <nav class="blko-vm-content__faq-topics" aria-label="{{ 'vm.faq_search.help_topics' | t }}" data-faq-topics data-vm-reveal="up">
-        <ol><li><a href="#Faq-faq-search-shade" data-faq-topic="shade">{{ 'vm.faq_search.finding_your_shade' | t }} <small>3</small></a></li><li><a href="#Faq-faq-search-swap" data-faq-topic="swap">{{ 'vm.faq_search.returns_and_exchanges' | t }} <small>3</small></a></li><li><a href="#Faq-faq-search-shipping" data-faq-topic="shipping">{{ 'vm.faq_search.orders_and_shipping' | t }} <small>3</small></a></li><li><a href="#Faq-faq-search-prep" data-faq-topic="prep">{{ 'vm.faq_search.using_the_products' | t }} <small>3</small></a></li></ol>
+        <ol><li><a href="#Faq-faq-search-shade" data-faq-topic="shade">{{ 'vm.faq_search.finding_your_shade' | t }} <small>{{ fq_n_shade }}</small></a></li><li><a href="#Faq-faq-search-swap" data-faq-topic="swap">{{ 'vm.faq_search.returns_and_exchanges' | t }} <small>{{ fq_n_swap }}</small></a></li><li><a href="#Faq-faq-search-shipping" data-faq-topic="shipping">{{ 'vm.faq_search.orders_and_shipping' | t }} <small>{{ fq_n_ship }}</small></a></li><li><a href="#Faq-faq-search-prep" data-faq-topic="prep">{{ 'vm.faq_search.using_the_products' | t }} <small>3</small></a></li></ol>
       </nav>
       <div id="Faq-faq-search"><div class="blko-vm-content__faq-group" id="Faq-faq-search-shade" data-faq-group data-vm-reveal="up">
               <h2>{{ 'vm.faq_search.finding_your_shade' | t }}</h2><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.how_do_i_compare_two' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.blend_a_little_of_each' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                  </details>{%- if fq_kit > 0 -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.what_comes_in_the_shade' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
-                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.pick_three_2_ml_shades' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.pick_three_2_ml_shades' | t: credit: fq_kit_money }}</p></div>
+                  </details>{%- endif -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.what_if_my_neck_is' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.try_the_tint_at_the' | t }}</p></div>
@@ -42,24 +75,24 @@
                     <summary>{{ 'vm.faq_search.where_can_i_check_the' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.see_the_store_s_return_policy' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                  </details>{%- if fq_days > 0 -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.can_i_swap_tint_after' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
-                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.you_can_request_one_free' | t }} <a href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.faq_search.refund_policy' | t }}</a> {{ 'vm.faq_search.for_the_terms' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.you_can_request_one_free' | t: days: fq_days }}{%- if shop.refund_policy != blank %} {{ 'vm.faq_search.see_the' | t }} <a href="{{ routes.root_url | append: 'policies/refund-policy' }}">{{ 'vm.faq_search.refund_policy' | t }}</a> {{ 'vm.faq_search.for_the_terms' | t }}{%- endif -%}</p></div>
+                  </details>{%- endif -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.what_if_something_arrives_damage' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
-                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.keep_the_packing_and_take' | t }} <a href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.faq_search.contact_form' | t }}</a>.</p></div>
+                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.keep_the_packing_and_take' | t }}{%- if fq_contact %} <a href="{{ fq_contact_url }}">{{ 'vm.faq_search.contact_form' | t }}</a>{%- endif -%}.</p></div>
                   </details></div><div class="blko-vm-content__faq-group" id="Faq-faq-search-shipping" data-faq-group data-vm-reveal="up">
               <h2>{{ 'vm.faq_search.orders_and_shipping' | t }}</h2><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.where_can_i_find_my' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.look_for_the_tracking_link' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                  </details>{%- if fq_thr > 0 and fq_fee > 0 -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.how_much_does_standard_shipping' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
-                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.standard_shipping_is_5_and' | t }}</p></div>
-                  </details><details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
+                    <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.standard_shipping_is_5_and' | t: fee: fq_fee_money, threshold: fq_thr_money }}</p></div>
+                  </details>{%- endif -%}<details class="blko-vm-content__qa"  data-faq-item data-vm-accordion>
                     <summary>{{ 'vm.faq_search.what_if_my_delivery_looks' | t }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 </summary>
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.check_the_link_in_your' | t }}</p></div>
@@ -78,14 +111,14 @@
                     <div class="blko-vm-content__qa-body"><p>{{ 'vm.faq_search.let_the_tint_settle_first' | t }}</p></div>
                   </details></div><div class="blko-vm-content__empty" data-faq-empty hidden>
           <h2 class="blko-vm-content__h3">{{ 'vm.faq_search.no_answers_match_that_search' | t }}</h2>
-          <p>{{ 'vm.faq_search.try_a_shorter_word_or' | t }}</p><a class="blko-vm-button" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.faq_search.contact_us' | t }}</a></div></div>
+          <p>{{ 'vm.faq_search.try_a_shorter_word_or' | t }}</p>{%- if fq_contact -%}<a class="blko-vm-button" href="{{ fq_contact_url }}">{{ 'vm.faq_search.contact_us' | t }}</a>{%- endif -%}</div></div>
     </blko-vm-faq>
 
     <div class="blko-vm-content__help blko-vm-scheme-sand" data-vm-reveal="settle">
   <div>
     <h2 class="blko-vm-h2">{{ 'vm.faq_search.still_need_a_hand' | t }}</h2><p>{{ 'vm.faq_search.write_to_us_and_we' | t }}</p></div>
-  <ul class="blko-vm-content__help-links" data-vm-reveal="stagger"><li><a href="{% render 'vm-url', to: 'contact' %}"><strong>{{ 'vm.faq_search.contact_us' | t }}</strong><span>{{ 'vm.faq_search.write_to_the_team_about' | t }}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-</a></li></ul>
+  {%- if fq_contact -%}<ul class="blko-vm-content__help-links" data-vm-reveal="stagger"><li><a href="{{ fq_contact_url }}"><strong>{{ 'vm.faq_search.contact_us' | t }}</strong><span>{{ 'vm.faq_search.write_to_the_team_about' | t }}</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+</a></li></ul>{%- endif -%}
 </div>
   </div>
 </section>

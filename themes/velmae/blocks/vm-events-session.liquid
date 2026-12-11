@@ -1,10 +1,23 @@
+{%- liquid
+  assign ev_t1 = settings.vmp_events_1_title | default: ''
+  assign ev_t2 = settings.vmp_events_2_title | default: ''
+  assign ev_t3 = settings.vmp_events_3_title | default: ''
+  assign ev_any = false
+  if ev_t1 != blank or ev_t2 != blank or ev_t3 != blank
+    assign ev_any = true
+  endif
+-%}
+{%- if ev_any -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-lip-treatment-oil--on-skin.webp', override: block.settings.image %}{%- endcapture -%}
 <section class="blko-vm-pp blko-vm-events-session blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="SessionTitle-session">
-  <div class="blko-vm-container blko-vm-events-session__grid">
+  <div class="blko-vm-container blko-vm-events-session__grid{% if vm_src == blank %} blko-vm-events-session__grid--no-media{% endif %}">
+    {%- if vm_src != blank -%}
     <figure class="blko-vm-events-session__media" data-vm-reveal="image" data-vm-zoom>
-      {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-lip-treatment-oil--on-skin.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy" fetchpriority="auto">{%- endif -%}
+      <img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy" fetchpriority="auto">
     </figure>
+    {%- endif -%}
     <div class="blko-vm-events-session__copy">
       <h2 class="blko-vm-h2" id="SessionTitle-session" data-vm-reveal="up">{{ 'vm.events_session.twenty_minutes_start_to_finish' | t }}</h2>
       <p class="blko-vm-lead blko-vm-pp-muted" data-vm-reveal="up">{{ 'vm.events_session.no_makeover_and_no_sales' | t }}</p>
@@ -12,7 +25,7 @@
         <ol class="blko-vm-events-session__steps" data-vm-reveal="stagger">
           
             <li >
-              <span class="blko-vm-events-session__time">{{ 'vm.events_session.0_to_5_min' | t }}</span>
+              {%- assign ev_when = 'vm.events_session.0_to_5_min' | t -%}{%- if ev_when != blank -%}<span class="blko-vm-events-session__time">{{ ev_when }}</span>{%- endif -%}
               <div>
                 <h3 class="blko-vm-h3">{{ 'vm.events_session.bare_skin_good_light' | t }}</h3>
                 <p class="blko-vm-pp-muted">{{ 'vm.events_session.we_look_at_your_jaw' | t }}</p>
@@ -20,7 +33,7 @@
             </li>
           
             <li >
-              <span class="blko-vm-events-session__time">{{ 'vm.events_session.5_to_12_min' | t }}</span>
+              {%- assign ev_when = 'vm.events_session.5_to_12_min' | t -%}{%- if ev_when != blank -%}<span class="blko-vm-events-session__time">{{ ev_when }}</span>{%- endif -%}
               <div>
                 <h3 class="blko-vm-h3">{{ 'vm.events_session.three_stripes' | t }}</h3>
                 <p class="blko-vm-pp-muted">{{ 'vm.events_session.three_tint_shades_go_on' | t }}</p>
@@ -28,7 +41,7 @@
             </li>
           
             <li >
-              <span class="blko-vm-events-session__time">{{ 'vm.events_session.12_to_18_min' | t }}</span>
+              {%- assign ev_when = 'vm.events_session.12_to_18_min' | t -%}{%- if ev_when != blank -%}<span class="blko-vm-events-session__time">{{ ev_when }}</span>{%- endif -%}
               <div>
                 <h3 class="blko-vm-h3">{{ 'vm.events_session.concealer_if_you_want_it' | t }}</h3>
                 <p class="blko-vm-pp-muted">{{ 'vm.events_session.matched_on_the_same_spot' | t }}</p>
@@ -36,7 +49,7 @@
             </li>
           
             <li >
-              <span class="blko-vm-events-session__time">{{ 'vm.events_session.18_to_20_min' | t }}</span>
+              {%- assign ev_when = 'vm.events_session.18_to_20_min' | t -%}{%- if ev_when != blank -%}<span class="blko-vm-events-session__time">{{ ev_when }}</span>{%- endif -%}
               <div>
                 <h3 class="blko-vm-h3">{{ 'vm.events_session.take_it_home' | t }}</h3>
                 <p class="blko-vm-pp-muted">{{ 'vm.events_session.a_card_with_your_shade' | t }}</p>
@@ -45,14 +58,18 @@
           
         </ol>
       
-      <p class="blko-vm-events-session__note">{{ 'vm.events_session.can_t_make_a_date_the' | t }}</p>
+      {%- assign ev_note = 'vm.events_session.can_t_make_a_date_the' | t -%}
+      {%- if ev_note != blank -%}<p class="blko-vm-events-session__note">{{ ev_note }}</p>{%- endif -%}
     </div>
   </div>
 </section>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.events_session.name",
-  "settings": []
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Image (portrait)"}
+  ]
 }
 {% endschema %}

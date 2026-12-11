@@ -1,0 +1,66 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- if customer != blank -%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--addresses-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container">
+  <a class="blko-vm-link blko-vm-care-back" href="{{ routes.account_url }}">{{ 'vm.customer.addresses.back' | t }}</a>
+  <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.customer.addresses.title' | t }}</h1>
+  {%- paginate customer.addresses by 5 -%}
+    {%- if customer.addresses.size > 0 -%}
+    <div class="blko-vm-p7-addresses" data-vm-reveal="stagger">
+      {%- for address in customer.addresses -%}
+      <article class="blko-vm-care-panel">
+        {%- if address == customer.default_address -%}<p class="blko-vm-small">{{ 'vm.customer.addresses.default' | t }}</p>{%- endif -%}
+        {{ address | format_address }}
+        <div class="blko-vm-p7-address-actions">
+          <details>
+            <summary class="blko-vm-link">{{ 'vm.customer.addresses.edit' | t }}</summary>
+            {% render 'vm-address-form', address: address, uid: address.id %}
+          </details>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-vm-address-delete="{{ address.id }}" data-confirm="{{ 'vm.customer.addresses.delete_confirm' | t | escape }}">{{ 'vm.customer.addresses.delete' | t }}</button>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="blko-vm-results-pages" aria-label="{{ 'vm.account_main.pages' | t }}">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.account_main.previous' | t }}</a>{%- endif -%}
+        <span>{{ 'vm.account_main.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.account_main.next' | t }}</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+    {%- else -%}
+      <p>{{ 'vm.customer.addresses.none' | t }}</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+  <div class="blko-vm-care-panel" data-vm-reveal="up">
+    <h2 class="blko-vm-h3">{{ 'vm.customer.addresses.add_title' | t }}</h2>
+    {% render 'vm-address-form', address: customer.new_address, uid: 'new' %}
+  </div>
+</div>
+</section>
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script src="{{ 'customer_area.js' | shopify_asset_url }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shopify) return;
+    document.querySelectorAll('select[data-vm-country]').forEach(function (country) {
+      var province = document.getElementById(country.dataset.provinceTarget);
+      if (!province || !Shopify.CountryProvinceSelector) return;
+      new Shopify.CountryProvinceSelector(country.id, province.id, { hideElement: province.closest('[data-vm-province-wrap]') && province.closest('[data-vm-province-wrap]').id });
+    });
+    document.querySelectorAll('[data-vm-address-delete]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (Shopify.CustomerAddress && Shopify.CustomerAddress.destroy) Shopify.CustomerAddress.destroy(button.dataset.vmAddressDelete, button.dataset.confirm);
+      });
+    });
+  });
+</script>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Customer addresses",
+  "settings": []
+}
+{% endschema %}

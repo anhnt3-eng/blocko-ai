@@ -1,0 +1,26 @@
+{%- doc -%}
+  One customer address form (add or edit) in the Velmae account style.
+  @param {object} address - customer.new_address for a new address, or one of customer.addresses
+  @param {string} uid - unique id suffix for the field ids
+{%- enddoc -%}
+{%- form 'customer_address', address -%}
+  {%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+  <div class="blko-vm-p7-address-fields">
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-first">{{ 'vm.login_register.first_name' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-first" name="address[first_name]" type="text" autocomplete="given-name" value="{{ form.first_name }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-last">{{ 'vm.login_register.last_name' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-last" name="address[last_name]" type="text" autocomplete="family-name" value="{{ form.last_name }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-company">{{ 'vm.customer.addresses.company' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-company" name="address[company]" type="text" autocomplete="organization" value="{{ form.company }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-phone">{{ 'vm.customer.addresses.phone' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-phone" name="address[phone]" type="tel" autocomplete="tel" value="{{ form.phone }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-address1">{{ 'vm.customer.addresses.address1' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-address1" name="address[address1]" type="text" autocomplete="address-line1" value="{{ form.address1 }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-address2">{{ 'vm.customer.addresses.address2' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-address2" name="address[address2]" type="text" autocomplete="address-line2" value="{{ form.address2 }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-city">{{ 'vm.customer.addresses.city' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-city" name="address[city]" type="text" autocomplete="address-level2" value="{{ form.city }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-zip">{{ 'vm.customer.addresses.zip' | t }}<input class="blko-vm-input" id="Addr-{{ uid }}-zip" name="address[zip]" type="text" autocomplete="postal-code" value="{{ form.zip }}"></label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-country">{{ 'vm.customer.addresses.country' | t }}
+      <select class="blko-vm-input" id="Addr-{{ uid }}-country" name="address[country]" autocomplete="country-name" data-vm-country data-default="{{ form.country }}" data-province-target="Addr-{{ uid }}-province">{{ all_country_option_tags }}</select>
+    </label>
+    <label class="blko-vm-p7-field" for="Addr-{{ uid }}-province" id="Addr-{{ uid }}-province-wrap" data-vm-province-wrap>{{ 'vm.customer.addresses.province' | t }}
+      <select class="blko-vm-input" id="Addr-{{ uid }}-province" name="address[province]" autocomplete="address-level1" data-default="{{ form.province }}"></select>
+    </label>
+    <label class="blko-vm-p7-check"><input type="checkbox" name="address[default]" value="1"{% if form.default %} checked{% endif %}> {{ 'vm.customer.addresses.set_default' | t }}</label>
+  </div>
+  <button class="blko-vm-button" type="submit">{% if address.id %}{{ 'vm.customer.addresses.update' | t }}{% else %}{{ 'vm.customer.addresses.add' | t }}{% endif %}</button>
+{%- endform -%}

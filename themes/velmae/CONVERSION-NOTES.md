@@ -82,3 +82,13 @@ Only classes built by JS (review list) are absent from Liquid. Check 1 of parity
 - Header and footer show the store name when no logo is set. Mega menu and search overlay read real collections and products. Footer, header and offers links to designed pages show only when the page exists.
 - Product page blocks hidden until the product has the data: claims (custom.claims or custom.results), how to use (custom.application_steps or how_to_use), faq (custom.faq), ingredients (custom.ingredients or key_ingredients), picker (a Shade option), pairs with (custom.pairs_with), bundle offer (product prep-and-tint-set), compare (custom.on_skin and arm_swatches), reviews score (reviews metafields or Judge.me).
 - Designed program pages (guarantee, rewards, refer, promotions, recycling, student, pro, affiliates, events, planet, refill, whats-in-it and others) still carry Velmae brand copy: they render only on a page the merchant creates with that template suffix.
+
+## Run 3: pages follow store data (audit fixes)
+
+Parity after the fix pass: fails 1, 2a, 3, 4a, 6c, 8. 2a and 3 are the accepted ones. The others come from store data replacing demo data and are accepted:
+- 1 class coverage: program blocks that now drop demo-only markup (events list, affiliates kit list) when the store has no data.
+- 4a image_picker fallback: block image settings are blank by default; blank hides the figure and its grid column (no demo image).
+- 6c settings.* defined: block-level settings (`block.settings.image`, `block.settings.collection`) are read through the checker's pattern.
+- 8 default handles: vm-url keeps generic page/collection cases; callers gate on pages[...] / collections[...].
+Optional lookups of a collection named bestsellers remain in search overlay, 404 and empty cart; each falls back to collections.all.
+Claims (free shipping, swap days, points, events, tiers, commission, student/pro percent) are blank by default and come from theme settings.

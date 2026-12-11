@@ -1,50 +1,69 @@
+{%- liquid
+  assign ph_lede = 'vm.planet_hero.glass_you_can_recycle_at' | t
+  assign ph_cap = 'vm.planet_hero.prep_and_tint_set_paper' | t
+  assign ph_f1 = 'vm.planet_hero.9_of_12' | t
+  assign ph_f2 = 'vm.planet_hero.3_of_3' | t
+  assign ph_f3 = 'vm.planet_hero.refill_count' | t
+  assign ph_link_rec = false
+  if pages['recycling'] != blank
+    assign ph_link_rec = true
+  endif
+  assign ph_link_refill = false
+  if pages['refill'] != blank
+    assign ph_link_refill = true
+  endif
+  assign ph_facts = false
+  if ph_f1 != blank or ph_f2 != blank or ph_f3 != blank
+    assign ph_facts = true
+  endif
+-%}
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'hero', override: block.settings.image %}{%- endcapture -%}
+{%- if ph_lede != blank or vm_src != blank or ph_link_rec or ph_link_refill or ph_facts -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section class="blko-vm-planet-hero blko-vm-scheme-porcelain" aria-labelledby="VmPlanetHero-planet-hero">
   <div class="blko-vm-container blko-vm-planet-hero__grid">
     <div class="blko-vm-planet-hero__copy">
       <h1 id="VmPlanetHero-planet-hero" class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.planet_hero.less_to' | t }}<br>{{ 'vm.planet_hero.throw_away' | t }}</h1>
-      
-        <div class="blko-vm-lead blko-vm-planet-hero__lead" data-vm-reveal="up"><p>{{ 'vm.planet_hero.glass_you_can_recycle_at' | t }}</p></div>
-
+      {%- if ph_lede != blank -%}
+        <div class="blko-vm-lead blko-vm-planet-hero__lead" data-vm-reveal="up"><p>{{ ph_lede }}</p></div>
+      {%- endif -%}
+      {%- if ph_link_rec or ph_link_refill -%}
         <div class="blko-vm-planet-hero__actions" data-vm-reveal="up">
-
-  <a class="blko-vm-button" href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.planet_hero.see_where_each_part_goes' | t }}</a>
-
-            <a class="blko-vm-link" href="{% render 'vm-url', to: 'refill' %}">{{ 'vm.planet_hero.refill_serum_and_moisturiser' | t }}</a>
-          
+          {%- if ph_link_rec -%}<a class="blko-vm-button" href="{{ routes.root_url | append: 'pages/recycling' }}">{{ 'vm.planet_hero.see_where_each_part_goes' | t }}</a>{%- endif -%}
+          {%- if ph_link_refill -%}<a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/refill' }}">{{ 'vm.planet_hero.refill_serum_and_moisturiser' | t }}</a>{%- endif -%}
         </div>
-      
+      {%- endif -%}
     </div>
+    {%- if vm_src != blank -%}
       <figure class="blko-vm-planet-hero__media" data-vm-reveal="image">
-        <div class="blko-vm-planet-hero__frame" data-vm-parallax data-vm-pan>{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-planet-hero__img" src="{{ vm_src }}" width="1024" height="1536" alt="">{%- endif -%}</div>
-        <figcaption class="blko-vm-small">{{ 'vm.planet_hero.prep_and_tint_set_paper' | t }}</figcaption>
+        <div class="blko-vm-planet-hero__frame" data-vm-parallax data-vm-pan><img class="blko-vm-planet-hero__img" src="{{ vm_src }}" width="1024" height="1536" alt=""></div>
+        {%- if ph_cap != blank -%}<figcaption class="blko-vm-small">{{ ph_cap }}</figcaption>{%- endif -%}
       </figure>
-
+    {%- endif -%}
+    {%- if ph_facts -%}
       <dl class="blko-vm-planet-hero__facts" data-vm-reveal="stagger">
-
-            <div >
-              <dt>{{ 'vm.planet_hero.packs_go_in_your_home' | t }}</dt>
-              <dd>{{ 'vm.planet_hero.9_of_12' | t }}</dd>
-            </div>
-
-            <div >
-              <dt>{{ 'vm.planet_hero.parcel_materials_are_paper' | t }}</dt>
-              <dd>{{ 'vm.planet_hero.3_of_3' | t }}</dd>
-            </div>
-
-            <div >
-              <dt>{{ 'vm.planet_hero.products_you_can_refill_on' | t }}</dt>
-              <dd>2</dd>
-            </div>
-
+        {%- if ph_f1 != blank -%}<div >
+          <dt>{{ 'vm.planet_hero.packs_go_in_your_home' | t }}</dt>
+          <dd>{{ ph_f1 }}</dd>
+        </div>{%- endif -%}
+        {%- if ph_f2 != blank -%}<div >
+          <dt>{{ 'vm.planet_hero.parcel_materials_are_paper' | t }}</dt>
+          <dd>{{ ph_f2 }}</dd>
+        </div>{%- endif -%}
+        {%- if ph_f3 != blank -%}<div >
+          <dt>{{ 'vm.planet_hero.products_you_can_refill_on' | t }}</dt>
+          <dd>{{ ph_f3 }}</dd>
+        </div>{%- endif -%}
       </dl>
-    
+    {%- endif -%}
   </div>
 </section>
-
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.planet_hero.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image (blank hides the image)" }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,25 @@
+{%- doc -%}
+  Handle of a real collection that has products. Echoes nothing-but-the-handle.
+  Order: the preferred handle (merchant setting) -> the collection `sets` -> the first collection with products -> `all`.
+  @param {string} [pick] - preferred collection handle, blank allowed
+{%- enddoc -%}
+{%- liquid
+  assign rc_handle = ''
+  assign rc_pick = pick | strip
+  if rc_pick != blank and collections[rc_pick].products_count > 0
+    assign rc_handle = rc_pick
+  elsif collections['sets'].products_count > 0
+    assign rc_handle = 'sets'
+  else
+    for rc_c in collections limit: 30
+      if rc_c.products_count > 0 and rc_c.handle != 'all'
+        assign rc_handle = rc_c.handle
+        break
+      endif
+    endfor
+  endif
+  if rc_handle == blank
+    assign rc_handle = 'all'
+  endif
+  echo rc_handle
+-%}

@@ -1,6 +1,11 @@
 {%- doc -%}
-  Store url for a page of the HTML theme. Replaces the html file links (index.html, product-barrier-serum.html, ...).
-  @param {string} to - html file stem: index, cart, search, collection, collection-<handle>, product, set, product-<handle>, policy-<slug>, journal, article-<handle>, login, register, account, or any page handle (about, faq, ...)
+  Store url for a page of the HTML theme. Replaces the html file links.
+  Never returns a demo handle. Resolved from real store data:
+  - product: first product of collections.all; set: first product whose type contains "Set", else the first product; gift-card: the store's gift card product, else blank (callers must gate on a non-blank result).
+  - journal / article-<handle>: the first real blog (blogs.first), journal falls back to the home url when the store has no blog.
+  - account: /pages/account only when the customer is signed in and that page exists, else the account url.
+  Other values build a path from the handle (collection-<handle>, product-<handle>, policy-<slug>, any page handle). Those do NOT check that the target exists: the caller must gate on pages['handle'], collections['handle'] or a real object.
+  @param {string} to - index, cart, search, collection, collection-<handle>, product, set, gift-card, product-<handle>, policy-<slug>, journal, article-<handle>, login, register, account, or any page handle
 {%- enddoc -%}
 {%- liquid
   assign vu_root = routes.root_url | append: '/'
@@ -14,7 +19,7 @@
     when 'collection'
       echo routes.all_products_collection_url
     when 'account'
-      if customer
+      if customer and pages['account'] != blank
         echo vu_root | append: 'pages/account' | replace: '//', '/'
       else
         echo routes.account_url
@@ -24,13 +29,41 @@
     when 'register'
       echo routes.account_register_url
     when 'journal'
-      echo vu_root | append: 'blogs/journal' | replace: '//', '/'
+      if blogs.first != blank
+        echo blogs.first.url
+      else
+        echo routes.root_url
+      endif
     when 'product'
-      echo vu_root | append: 'products/second-skin-tint' | replace: '//', '/'
+      assign vu_product = collections.all.products.first
+      if vu_product != blank
+        echo vu_product.url
+      else
+        echo routes.all_products_collection_url
+      endif
     when 'set'
-      echo vu_root | append: 'products/prep-and-tint-set' | replace: '//', '/'
+      assign vu_product = blank
+      for vu_p in collections.all.products limit: 50
+        if vu_product == blank and vu_p.type contains 'Set'
+          assign vu_product = vu_p
+        endif
+      endfor
+      assign vu_product = vu_product | default: collections.all.products.first
+      if vu_product != blank
+        echo vu_product.url
+      else
+        echo routes.all_products_collection_url
+      endif
     when 'gift-card'
-      echo vu_root | append: 'products/gift-card' | replace: '//', '/'
+      assign vu_product = blank
+      for vu_p in collections.all.products limit: 50
+        if vu_product == blank and vu_p.gift_card?
+          assign vu_product = vu_p
+        endif
+      endfor
+      if vu_product != blank
+        echo vu_product.url
+      endif
     else
       assign vu_kind = to | split: '-' | first
       assign vu_rest = to | remove_first: vu_kind | remove_first: '-'
@@ -41,7 +74,11 @@
       elsif vu_kind == 'policy' and vu_rest != blank
         echo vu_root | append: 'policies/' | append: vu_rest | replace: '//', '/'
       elsif vu_kind == 'article' and vu_rest != blank
-        echo vu_root | append: 'blogs/journal/' | append: vu_rest | replace: '//', '/'
+        if blogs.first != blank
+          echo blogs.first.url | append: '/' | append: vu_rest
+        else
+          echo routes.root_url
+        endif
       else
         echo vu_root | append: 'pages/' | append: to | replace: '//', '/'
       endif

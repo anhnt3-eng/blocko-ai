@@ -237,3 +237,4 @@ label.blko-vm-product-option, .blko-vm-product-option--plan > label { display:gr
 .blko-vm-product-policies { display:grid; gap:12px; }
 .blko-vm-product-policies p { margin:0; }
 .blko-vm-product-policies strong { color:var(--color-text); font-weight:500; }
+.blko-vm-product-tagline { margin:6px 0 0; color:var(--color-text-muted); font-size:15px; }

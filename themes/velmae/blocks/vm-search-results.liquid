@@ -10,12 +10,22 @@
   endif
   assign finder = pages['shade-finder'].url
   assign popular = collections.all.products
-  assign suggestions_text = suggestions
+  assign suggestions_text = suggestions | default: ''
   if suggestions_text == blank
-    assign suggestions_text = 'vm.search_results.suggestions' | t
+    capture suggestions_text
+      assign sr_n = 0
+      for sr_c in collections
+        if sr_c.handle == 'all' or sr_c.handle == 'frontpage' or sr_c.products_count == 0 or sr_n >= 6
+          continue
+        endif
+        assign sr_n = sr_n | plus: 1
+        echo sr_c.title | replace: ',', ' '
+        echo ','
+      endfor
+    endcapture
   endif
   assign suggestions = suggestions_text | split: ','
-  assign popular_heading = popular_title
+  assign popular_heading = popular_title | default: ''
   if popular_heading == blank
     assign popular_heading = 'vm.search_results.popular_title' | t
   endif

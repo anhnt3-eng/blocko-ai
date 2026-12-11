@@ -1,24 +1,54 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
-{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}<section class="blko-vm-content blko-vm-content--contact-help blko-vm-scheme-porcelain">
+{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}
+{%- liquid
+  assign ch_track = false
+  if pages['order-tracking'] != blank
+    assign ch_track = true
+  endif
+  assign ch_returns = false
+  if shop.refund_policy != blank
+    assign ch_returns = true
+  endif
+  assign ch_faq = false
+  if pages['faq'] != blank
+    assign ch_faq = true
+  endif
+  assign ch_cards = false
+  if ch_track or ch_returns or ch_faq
+    assign ch_cards = true
+  endif
+  assign ch_hours = settings.vmp_contact_hours | default: ''
+  assign ch_reply = settings.vmp_contact_reply | default: ''
+  assign ch_img = ''
+  capture ch_img
+    render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--vanity--morning-counter.webp'
+  endcapture
+  assign ch_facts = false
+  if ch_hours != blank or ch_reply != blank
+    assign ch_facts = true
+  endif
+  assign ch_aside = false
+  if ch_img != blank or ch_facts
+    assign ch_aside = true
+  endif
+-%}
+<section class="blko-vm-content blko-vm-content--contact-help blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
     <header class="blko-vm-content__mast">
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.contact_help.breadcrumb' | t }}" data-vm-reveal="up">
         <a href="{% render 'vm-url', to: 'index' %}">{{ 'vm.contact_help.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ 'vm.contact_help.talk_to_the_counter' | t }}</span>
       </nav>
       <h1 class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.contact_help.talk_to_the_counter' | t }}</h1><p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.contact_help.bring_us_your_shade_questions' | t }}</p><p data-vm-reveal="up"><a class="blko-vm-link" href="#ContactForm-contact-help">{{ 'vm.contact_help.jump_to_the_message_form' | t }}</a></p>
-    </header><ul class="blko-vm-content__routes" data-vm-reveal="stagger" aria-label="{{ 'vm.contact_help.quick_help' | t }}"><li ><a class="blko-vm-content__card" href="{% render 'vm-url', to: 'order-tracking' %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+    </header>{%- if ch_cards -%}<ul class="blko-vm-content__routes" data-vm-reveal="stagger" aria-label="{{ 'vm.contact_help.quick_help' | t }}">{%- if ch_track -%}<li ><a class="blko-vm-content__card" href="{{ routes.root_url | append: 'pages/order-tracking' }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
 
                 <span class="blko-vm-content__card-title">{{ 'vm.contact_help.track_an_order' | t }}</span><p>{{ 'vm.contact_help.have_your_order_number_and' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.contact_help.find_your_order' | t }} <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-</span></a></li><li ><a class="blko-vm-content__card" href="{% render 'vm-url', to: 'policy-refund-policy' %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg>
+</span></a></li>{%- endif -%}{%- if ch_returns -%}<li ><a class="blko-vm-content__card" href="{{ routes.root_url | append: 'policies/refund-policy' }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg>
 
                 <span class="blko-vm-content__card-title">{{ 'vm.contact_help.returns_and_swaps' | t }}</span><p>{{ 'vm.contact_help.check_which_items_you_can' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.contact_help.read_the_policy' | t }} <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-</span></a></li><li ><a class="blko-vm-content__card" href="{% render 'vm-url', to: 'shade-finder' %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10Z"/></svg>
-
-                <span class="blko-vm-content__card-title">{{ 'vm.contact_help.find_a_shade' | t }}</span><p>{{ 'vm.contact_help.start_with_depth_and_undertone' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.contact_help.open_the_shade_finder' | t }} <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-</span></a></li><li ><a class="blko-vm-content__card" href="{% render 'vm-url', to: 'faq' %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H9l-5 4v-14Z"/></svg>
+</span></a></li>{%- endif -%}{%- if ch_faq -%}<li ><a class="blko-vm-content__card" href="{{ routes.root_url | append: 'pages/faq' }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H9l-5 4v-14Z"/></svg>
 
                 <span class="blko-vm-content__card-title">{{ 'vm.contact_help.common_questions' | t }}</span><p>{{ 'vm.contact_help.get_quick_answers_on_delivery' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.contact_help.browse_answers' | t }} <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-</span></a></li></ul><div class="blko-vm-content__contact">
+</span></a></li>{%- endif -%}</ul>{%- endif -%}<div class="blko-vm-content__contact{% unless ch_aside %} blko-vm-content__contact--no-media{% endunless %}">
       <div class="blko-vm-content__contact-form" id="ContactForm-contact-help" data-vm-reveal="up">
         <h2 class="blko-vm-h2">{{ 'vm.contact_help.write_to_us' | t }}</h2><p>{{ 'vm.contact_help.share_your_order_number_if' | t }}</p>{% form 'contact', id: 'Contact-contact-help', class: 'blko-vm-content__form' %}<div class="blko-vm-content__form-row">
             <label>{{ 'vm.contact_help.name' | t }} <input class="blko-vm-input" name="contact[name]" autocomplete="name" value=""></label>
@@ -38,9 +68,9 @@
           <label>{{ 'vm.contact_help.message' | t }} <textarea class="blko-vm-input" name="contact[body]" rows="6" required></textarea></label>
           <div><button class="blko-vm-button" type="submit">{{ 'vm.contact_help.send_message' | t }}</button></div>{%- if form.posted_successfully? -%}<p class="blko-vm-small" role="status">{{ 'vm.contact_help.form_sent' | t }}</p>{%- endif -%}{%- if form.errors -%}<p class="blko-vm-small" role="alert">{{ 'vm.contact_help.form_error' | t }}</p>{%- endif -%}{% endform %}</div>
 
-      <aside class="blko-vm-content__contact-aside" data-vm-reveal="up"><div class="blko-vm-content__media" data-vm-reveal="image">
-            {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--vanity--morning-counter.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" alt="" width="1536" height="864" loading="lazy" fetchpriority="auto">{%- endif -%}
-          </div><dl class="blko-vm-content__facts"><div><dt>{{ 'vm.contact_help.hours' | t }}</dt><dd><p>{{ 'vm.contact_help.monday_to_friday_9_am' | t }}</p></dd></div><div><dt>{{ 'vm.contact_help.reply_time' | t }}</dt><dd>{{ 'vm.contact_help.within_two_working_days' | t }}</dd></div><div><dt>{{ 'vm.contact_help.shade_help' | t }}</dt><dd>{{ 'vm.contact_help.not_sure_which_shade' | t }} <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.contact_help.try_the_shade_finder' | t }}</a> {{ 'vm.contact_help.first_then_tell_us_what' | t }}</dd></div></dl></aside>
+      {%- if ch_aside -%}<aside class="blko-vm-content__contact-aside" data-vm-reveal="up">{%- if ch_img != blank -%}<div class="blko-vm-content__media" data-vm-reveal="image">
+            <img src="{{ ch_img }}" alt="" width="1536" height="864" loading="lazy" fetchpriority="auto">
+          </div>{%- endif -%}{%- if ch_facts -%}<dl class="blko-vm-content__facts">{%- if ch_hours != blank -%}<div><dt>{{ 'vm.contact_help.hours' | t }}</dt><dd><p>{{ ch_hours }}</p></dd></div>{%- endif -%}{%- if ch_reply != blank -%}<div><dt>{{ 'vm.contact_help.reply_time' | t }}</dt><dd>{{ ch_reply }}</dd></div>{%- endif -%}</dl>{%- endif -%}</aside>{%- endif -%}
     </div>
   </div>
 </section>

@@ -1,51 +1,52 @@
+{%- assign gu_days = settings.shade_swap_days | default: 0 | plus: 0 -%}
+{%- if gu_days > 0 -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+{%- assign gu_lede = 'vm.guarantee_steps.no_need_to_send_the' | t -%}
 <section class="blko-vm-pp blko-vm-pp-steps blko-vm-pp-steps--timeline blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="StepsTitle-steps">
   <div class="blko-vm-container blko-vm-pp-steps__grid">
     <header class="blko-vm-pp-steps__head">
       <h2 class="blko-vm-h2" id="StepsTitle-steps" data-vm-reveal="up">{{ 'vm.guarantee_steps.how_a_swap_works' | t }}</h2>
-      <p class="blko-vm-pp-muted" data-vm-reveal="up">{{ 'vm.guarantee_steps.no_need_to_send_the' | t }}</p>
+      {%- if gu_lede != blank -%}<p class="blko-vm-pp-muted" data-vm-reveal="up">{{ gu_lede }}</p>{%- endif -%}
     </header>
-    
       <ol class="blko-vm-pp-steps__list" data-vm-reveal="stagger">
-        
+        {%- assign gu_w = 'vm.guarantee_steps.day_0' | t -%}{%- assign gu_p = 'vm.guarantee_steps.the_form_below_takes_a' | t -%}
           <li class="blko-vm-pp-steps__item" >
-            <span class="blko-vm-pp-steps__when">{{ 'vm.guarantee_steps.day_0' | t }}</span>
+            {%- if gu_w != blank -%}<span class="blko-vm-pp-steps__when">{{ gu_w }}</span>{%- endif -%}
             <div>
               <h3 class="blko-vm-h3">{{ 'vm.guarantee_steps.tell_us' | t }}</h3>
-              <p class="blko-vm-pp-muted">{{ 'vm.guarantee_steps.the_form_below_takes_a' | t }}</p>
+              {%- if gu_p != blank -%}<p class="blko-vm-pp-muted">{{ gu_p }}</p>{%- endif -%}
             </div>
           </li>
-        
+        {%- assign gu_w = 'vm.guarantee_steps.day_1' | t -%}{%- assign gu_p = 'vm.guarantee_steps.on_the_next_working_day' | t -%}
           <li class="blko-vm-pp-steps__item" >
-            <span class="blko-vm-pp-steps__when">{{ 'vm.guarantee_steps.day_1' | t }}</span>
+            {%- if gu_w != blank -%}<span class="blko-vm-pp-steps__when">{{ gu_w }}</span>{%- endif -%}
             <div>
               <h3 class="blko-vm-h3">{{ 'vm.guarantee_steps.we_pack_your_new_shade' | t }}</h3>
-              <p class="blko-vm-pp-muted">{{ 'vm.guarantee_steps.on_the_next_working_day' | t }}</p>
+              {%- if gu_p != blank -%}<p class="blko-vm-pp-muted">{{ gu_p }}</p>{%- endif -%}
             </div>
           </li>
-        
+        {%- assign gu_w = 'vm.guarantee_steps.days_2_to_4' | t -%}{%- assign gu_p = 'vm.guarantee_steps.delivery_is_on_us_wherever' | t -%}
           <li class="blko-vm-pp-steps__item" >
-            <span class="blko-vm-pp-steps__when">{{ 'vm.guarantee_steps.days_2_to_4' | t }}</span>
+            {%- if gu_w != blank -%}<span class="blko-vm-pp-steps__when">{{ gu_w }}</span>{%- endif -%}
             <div>
               <h3 class="blko-vm-h3">{{ 'vm.guarantee_steps.it_arrives' | t }}</h3>
-              <p class="blko-vm-pp-muted">{{ 'vm.guarantee_steps.delivery_is_on_us_wherever' | t }}</p>
+              {%- if gu_p != blank -%}<p class="blko-vm-pp-muted">{{ gu_p }}</p>{%- endif -%}
             </div>
           </li>
-        
+        {%- assign gu_w = 'vm.guarantee_steps.day_5' | t -%}{%- assign gu_p = 'vm.guarantee_steps.in_daylight_still_unsure_reply' | t -%}
           <li class="blko-vm-pp-steps__item" >
-            <span class="blko-vm-pp-steps__when">{{ 'vm.guarantee_steps.day_5' | t }}</span>
+            {%- if gu_w != blank -%}<span class="blko-vm-pp-steps__when">{{ gu_w }}</span>{%- endif -%}
             <div>
               <h3 class="blko-vm-h3">{{ 'vm.guarantee_steps.check_it_on_your_jaw' | t }}</h3>
-              <p class="blko-vm-pp-muted">{{ 'vm.guarantee_steps.in_daylight_still_unsure_reply' | t }}</p>
+              {%- if gu_p != blank -%}<p class="blko-vm-pp-muted">{{ gu_p }}</p>{%- endif -%}
             </div>
           </li>
-        
       </ol>
-    
   </div>
 </section>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.guarantee_steps.name",

@@ -4,8 +4,9 @@
   assign block_id = 'login-main'
   assign recover_open = false
 -%}
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}{%- endcapture -%}
 <section class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
-<div class="blko-vm-container blko-vm-p7-login-layout">
+<div class="blko-vm-container blko-vm-p7-login-layout{% if vm_src == blank %} blko-vm-p7-login-layout--no-media{% endif %}">
 <div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.login_main.sign_in' | t }}</h1><p class="blko-vm-small">{{ 'vm.login_main.lede' | t }}</p>
 {%- form 'customer_login', id: 'customer-login' -%}
 {%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
@@ -21,7 +22,7 @@
 <label class="blko-vm-p7-field" for="{{ block_id }}-email">{{ 'vm.login_main.email' | t }}<input class="blko-vm-input" id="{{ block_id }}-email" name="email" type="email" autocomplete="email" required></label>
 <button class="blko-vm-button" type="submit">{{ 'vm.login_main.send_reset' | t }}</button>
 </details>
-{%- endform -%}<a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.login_main.create' | t }}</a></div><figure class="blko-vm-p7-login-photo" data-vm-reveal="image">{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img src="{{ vm_src }}" width="1229" height="1536" alt="" loading="eager" fetchpriority="high">{%- endif -%}</figure></div>
+{%- endform -%}<a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.login_main.create' | t }}</a></div>{%- if vm_src != blank -%}<figure class="blko-vm-p7-login-photo" data-vm-reveal="image"><img src="{{ vm_src }}" width="1229" height="1536" alt="" loading="eager" fetchpriority="high"></figure>{%- endif -%}</div>
 </section>
 </div>
 {% schema %}

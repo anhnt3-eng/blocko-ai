@@ -1,0 +1,68 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- if order != blank -%}
+{%- assign vm_placed = order.created_at | date: '%B %-d, %Y' -%}
+{%- assign vm_cancelled = order.cancelled_at | date: '%B %-d, %Y' -%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--order-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container">
+  <a class="blko-vm-link blko-vm-care-back" href="{{ routes.account_url }}">{{ 'vm.customer.order.back' | t }}</a>
+  <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.account_main.order_number' | t: name: order.name }}</h1>
+  <p class="blko-vm-small">{{ 'vm.customer.order.placed' | t: date: vm_placed }}{% if order.cancelled %} / {{ 'vm.account_main.cancelled' | t }}{% else %} / {{ order.fulfillment_status_label }}{% endif %}</p>
+  {%- if order.cancelled -%}<p class="blko-vm-small">{{ 'vm.customer.order.cancelled_on' | t: date: vm_cancelled }}{% if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label | escape }}){% endif %}</p>{%- endif -%}
+  <div class="blko-vm-p7-order" data-vm-reveal="up">
+    <ul class="blko-vm-p7-lines">
+      {%- for item in order.line_items -%}
+      <li>
+        {%- if item.image -%}<img src="{{ item.image | image_url: width: 144 }}" alt="" loading="lazy" width="72" height="80">{%- endif -%}
+        <div>
+          {%- if item.url != blank -%}<a class="blko-vm-link" href="{{ item.url }}">{{ item.product.title | default: item.title | escape_once }}</a>{%- else -%}<span>{{ item.title | escape_once }}</span>{%- endif -%}
+          {%- unless item.product.has_only_default_variant or item.variant.title == blank -%}<span class="blko-vm-small">{{ item.variant.title | escape_once }}</span>{%- endunless -%}
+          {%- if item.sku != blank -%}<span class="blko-vm-small">{{ 'vm.customer.order.sku' | t: sku: item.sku }}</span>{%- endif -%}
+          <span class="blko-vm-small">{{ 'vm.account_main.quantity' | t: count: item.quantity }}</span>
+        </div>
+        <span>{{ item.final_line_price | money }}</span>
+      </li>
+      {%- endfor -%}
+    </ul>
+    <dl class="blko-vm-p7-totals">
+      <div><dt>{{ 'vm.customer.order.subtotal' | t }}</dt><dd>{{ order.line_items_subtotal_price | money }}</dd></div>
+      {%- for discount in order.cart_level_discount_applications -%}<div><dt>{{ discount.title | escape_once }}</dt><dd>-{{ discount.total_allocated_amount | money }}</dd></div>{%- endfor -%}
+      {%- if order.shipping_methods.size > 0 -%}<div><dt>{{ 'vm.customer.order.shipping' | t }}</dt><dd>{{ order.shipping_price | money }}</dd></div>{%- endif -%}
+      {%- for tax_line in order.tax_lines -%}<div><dt>{{ tax_line.title | escape_once }}</dt><dd>{{ tax_line.price | money }}</dd></div>{%- endfor -%}
+      <div><dt><strong>{{ 'vm.customer.order.total' | t }}</strong></dt><dd><strong>{{ order.total_price | money_with_currency }}</strong></dd></div>
+    </dl>
+  </div>
+  <div class="blko-vm-care-dashboard" data-vm-reveal="stagger">
+    {%- if order.shipping_address != blank -%}
+    <section class="blko-vm-care-panel">
+      <h2 class="blko-vm-h3">{{ 'vm.customer.order.shipping_address' | t }}</h2>
+      {{ order.shipping_address | format_address }}
+      {%- if order.shipping_methods.size > 0 -%}<p class="blko-vm-small">{{ order.shipping_methods.first.title | escape_once }}</p>{%- endif -%}
+    </section>
+    {%- endif -%}
+    {%- if order.billing_address != blank -%}
+    <section class="blko-vm-care-panel">
+      <h2 class="blko-vm-h3">{{ 'vm.customer.order.billing_address' | t }}</h2>
+      {{ order.billing_address | format_address }}
+      <p class="blko-vm-small">{{ order.financial_status_label }}</p>
+    </section>
+    {%- endif -%}
+    {%- assign vm_ff = order.fulfillments.first -%}
+    {%- if vm_ff != blank and vm_ff.tracking_url != blank -%}
+    <section class="blko-vm-care-panel">
+      <h2 class="blko-vm-h3">{{ 'vm.customer.order.tracking' | t }}</h2>
+      {%- if vm_ff.tracking_company != blank -%}<p class="blko-vm-small">{{ vm_ff.tracking_company | escape_once }}</p>{%- endif -%}
+      <a class="blko-vm-button blko-vm-button--outline" href="{{ vm_ff.tracking_url }}" rel="noopener">{{ 'vm.customer.order.track' | t }}</a>
+    </section>
+    {%- endif -%}
+  </div>
+</div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Customer order",
+  "settings": []
+}
+{% endschema %}

@@ -1,5 +1,16 @@
 {%- liquid
-  assign bs_handles = handles | default: 'bestsellers,complexion,cheek-and-lip' | split: ','
+  assign bs_list = handles | default: settings.home_bestsellers_handles
+  if bs_list == blank
+    for bs_c in collections limit: 30
+      if bs_c.products_count > 0 and bs_c.handle != 'all'
+        assign bs_list = bs_list | append: bs_c.handle | append: ','
+      endif
+    endfor
+  endif
+  assign bs_handles = bs_list | split: ','
+  if bs_handles.size == 0
+    assign bs_handles = 'all' | split: ','
+  endif
   assign bs_catalog = collections.all.products
   assign bs_tabs = ''
 -%}
@@ -11,11 +22,14 @@
       assign bs_collection = collections[bs_key]
       assign bs_label = bs_collection.title
       assign bs_products = bs_collection.products
-      if bs_products == blank
+      if bs_collection.products_count < 1
         if bs_index > 1
           continue
         endif
         assign bs_products = bs_catalog
+        assign bs_label = 'blko_vm.shop_all' | t
+      endif
+      if bs_key == 'all'
         assign bs_label = 'blko_vm.shop_all' | t
       endif
       assign bs_available = bs_products | where: 'available'

@@ -34,6 +34,8 @@
 .blko-vm-footer-promises li { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); }
 .blko-vm-footer-promises a { color: var(--color-text); }
 .blko-vm-footer-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 2vw, 32px); }
+.blko-vm-footer-col--wide { grid-column: span 2; }
+.blko-vm-footer-col--wide ul { column-count: 2; column-gap: clamp(16px, 2vw, 32px); }
 .blko-vm-footer-heading { margin: 0 0 8px; font: 500 15px/1.4 var(--blko-vm-font-body); }
 .blko-vm-footer-col li a { display: inline-flex; align-items: center; min-height: 34px; font-size: 15px; line-height: 1.3; }
 .blko-vm-footer-apps { grid-column: 1 / -1; }

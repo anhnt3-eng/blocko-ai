@@ -1,3 +1,55 @@
+{%- liquid
+  assign pg_n = 0
+  assign pg_intro = 'vm.planet_progress.counted_across_our_12_products' | t
+-%}
+{%- capture pg_meters -%}
+{%- liquid
+  assign pg_v = settings.vmp_planet_m1_value | default: 0 | plus: 0
+  assign pg_t = settings.vmp_planet_m1_total | default: 0 | plus: 0
+  assign pg_note = 'vm.planet_progress.glass_bottles_glass_jars_and' | t
+-%}
+{%- if pg_v > 0 and pg_t > 0 -%}{%- assign pg_n = pg_n | plus: 1 -%}
+      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 0" >
+          <p class="blko-vm-planet-meter__figure"><span>{{ pg_v }}</span> {{ 'vm.planet_progress.of_total' | t: total: pg_t }}</p>
+          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.packs_you_can_recycle_at' | t }}</h3>
+          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.meter_label' | t: value: pg_v, total: pg_t }}">
+            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: {{ pg_v | times: 1.0 | divided_by: pg_t | at_most: 1 | round: 3 }}; --vm-i: 4"></span>
+          </div>
+          {%- if pg_note != blank -%}<p class="blko-vm-planet-meter__note">{{ pg_note }}</p>{%- endif -%}
+        </li>
+{%- endif -%}
+{%- liquid
+  assign pg_v = settings.vmp_planet_m2_value | default: 0 | plus: 0
+  assign pg_t = settings.vmp_planet_m2_total | default: 0 | plus: 0
+  assign pg_note = 'vm.planet_progress.every_liquid_and_balm_sets' | t
+-%}
+{%- if pg_v > 0 and pg_t > 0 -%}{%- assign pg_n = pg_n | plus: 1 -%}
+      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 2" >
+          <p class="blko-vm-planet-meter__figure"><span>{{ pg_v }}</span> {{ 'vm.planet_progress.of_total' | t: total: pg_t }}</p>
+          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.products_in_glass' | t }}</h3>
+          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.meter_label' | t: value: pg_v, total: pg_t }}">
+            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: {{ pg_v | times: 1.0 | divided_by: pg_t | at_most: 1 | round: 3 }}; --vm-i: 7"></span>
+          </div>
+          {%- if pg_note != blank -%}<p class="blko-vm-planet-meter__note">{{ pg_note }}</p>{%- endif -%}
+        </li>
+{%- endif -%}
+{%- liquid
+  assign pg_v = settings.vmp_planet_m3_value | default: 0 | plus: 0
+  assign pg_t = settings.vmp_planet_m3_total | default: 0 | plus: 0
+  assign pg_note = 'vm.planet_progress.barrier_serum_and_daily_moisturi' | t
+-%}
+{%- if pg_v > 0 and pg_t > 0 -%}{%- assign pg_n = pg_n | plus: 1 -%}
+      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 4" >
+          <p class="blko-vm-planet-meter__figure"><span>{{ pg_v }}</span> {{ 'vm.planet_progress.of_total' | t: total: pg_t }}</p>
+          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.products_with_a_scheduled_refill' | t }}</h3>
+          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.meter_label' | t: value: pg_v, total: pg_t }}">
+            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: {{ pg_v | times: 1.0 | divided_by: pg_t | at_most: 1 | round: 3 }}; --vm-i: 10"></span>
+          </div>
+          {%- if pg_note != blank -%}<p class="blko-vm-planet-meter__note">{{ pg_note }}</p>{%- endif -%}
+        </li>
+{%- endif -%}
+{%- endcapture -%}
+{%- if pg_n > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}
 <section class="blko-vm-planet-progress blko-vm-scheme-espresso" aria-labelledby="VmPlanetProgress-planet-progress"><div class="blko-vm-planet-marquee" data-vm-marquee data-vm-speed="22" aria-hidden="true">
       <div data-vm-marquee-track>
@@ -6,42 +58,18 @@
     </div><div class="blko-vm-container">
     <header class="blko-vm-planet-progress__head" data-vm-reveal="up">
       <h2 id="VmPlanetProgress-planet-progress" class="blko-vm-h2">{{ 'vm.planet_progress.where_we_are_today' | t }}</h2>
-      <div class="blko-vm-planet-progress__intro"><p>{{ 'vm.planet_progress.counted_across_our_12_products' | t }}</p></div>
+      {%- if pg_intro != blank -%}<div class="blko-vm-planet-progress__intro"><p>{{ pg_intro }}</p></div>{%- endif -%}
     </header>
     <ul class="blko-vm-planet-progress__list" role="list">
-      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 0" >
-          <p class="blko-vm-planet-meter__figure"><span>9</span> {{ 'vm.planet_progress.of_12' | t }}</p>
-          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.packs_you_can_recycle_at' | t }}</h3>
-          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.9_of_12' | t }}">
-            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: 0.75; --vm-i: 4"></span>
-          </div>
-          <p class="blko-vm-planet-meter__note">{{ 'vm.planet_progress.glass_bottles_glass_jars_and' | t }}</p>
-        </li>
-      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 2" >
-          <p class="blko-vm-planet-meter__figure"><span>6</span> {{ 'vm.planet_progress.of_12' | t }}</p>
-          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.products_in_glass' | t }}</h3>
-          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.6_of_12' | t }}">
-            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: 0.5; --vm-i: 7"></span>
-          </div>
-          <p class="blko-vm-planet-meter__note">{{ 'vm.planet_progress.every_liquid_and_balm_sets' | t }}</p>
-        </li>
-      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 4" >
-          <p class="blko-vm-planet-meter__figure"><span>2</span> {{ 'vm.planet_progress.of_12' | t }}</p>
-          <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.products_with_a_scheduled_refill' | t }}</h3>
-          <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.2_of_12' | t }}">
-            <span class="blko-vm-planet-meter__fill" data-vm-reveal="draw" style="--fill: 0.16666666666666666; --vm-i: 10"></span>
-          </div>
-          <p class="blko-vm-planet-meter__note">{{ 'vm.planet_progress.barrier_serum_and_daily_moisturi' | t }}</p>
-        </li>
-      
+      {{ pg_meters }}
     </ul>
-    
-      <p class="blko-vm-planet-progress__more"><a class="blko-vm-link" href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.planet_progress.how_to_sort_each_pack' | t }}</a></p>
-    
+    {%- if pages['recycling'] != blank -%}
+      <p class="blko-vm-planet-progress__more"><a class="blko-vm-link" href="{{ routes.root_url | append: 'pages/recycling' }}">{{ 'vm.planet_progress.how_to_sort_each_pack' | t }}</a></p>
+    {%- endif -%}
   </div>
 </section>
-
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.planet_progress.name",

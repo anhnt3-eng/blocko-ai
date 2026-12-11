@@ -1,17 +1,28 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-hero.css' %}
 
+{%- liquid
+  assign hh_title = settings.home_hero_title | default: shop.name
+  assign hh_text = settings.home_hero_text | default: 'vm.home_hero.serum_moisturiser_and_your_tint' | t
+  assign hh_label = settings.home_hero_cta_label | default: 'vm.home_hero.shop_the_set' | t
+  assign hh_pick = settings.home_hero_collection.handle
+-%}
+{%- capture hh_handle -%}{% render 'blko-vm-real-collection', pick: hh_pick %}{%- endcapture -%}
+{%- assign hh_collection = collections[hh_handle] -%}
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 2400, override: settings.home_hero_image %}{%- endcapture -%}
+{%- assign vm_ov_m = settings.home_hero_image_mobile | default: settings.home_hero_image -%}
+{%- capture vm_src_m -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 900, override: vm_ov_m %}{%- endcapture -%}
 <section class="blko-vm-home-hero blko-vm-scheme-porcelain blko-vm-home-hero--dark" aria-labelledby="Hero-hero">
   <div class="blko-vm-home-hero-frame"><div class="blko-vm-home-hero-media">
-      {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 2400 %}{%- endcapture -%}
       {%- if vm_src != blank -%}<picture class="blko-vm-home-hero-drift" data-vm-parallax>
+          {%- if vm_src_m != blank -%}<source media="(max-width: 749px)" srcset="{{ vm_src_m }}">{%- endif -%}
           <img class="blko-vm-home-hero-photo" src="{{ vm_src }}" width="2400" height="1350" alt="" fetchpriority="high">
       </picture>{%- endif -%}
     </div><div class="blko-vm-home-hero-copy">
-      <h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ 'vm.home_hero.prep_and_tint_together' | t }}</h1>
-      <p data-hero-rise>{{ 'vm.home_hero.serum_moisturiser_and_your_tint' | t }}</p>
-      
-        <div class="blko-vm-home-hero-actions" data-hero-rise><a class="blko-vm-home-hero-button" href="{% render 'vm-url', to: 'set' %}">{{ 'vm.home_hero.shop_the_set' | t }}</a></div>
-      
+      <h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ hh_title | escape }}</h1>
+      {%- if hh_text != blank -%}<p data-hero-rise>{{ hh_text | escape }}</p>{%- endif -%}
+      {%- if hh_label != blank -%}
+        <div class="blko-vm-home-hero-actions" data-hero-rise><a class="blko-vm-home-hero-button" href="{{ hh_collection.url | default: routes.all_products_collection_url }}">{{ hh_label | escape }}</a></div>
+      {%- endif -%}
     </div>
   </div>
 </section>

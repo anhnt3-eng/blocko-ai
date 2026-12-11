@@ -13,7 +13,8 @@
     <div class="blko-vm-content__blog-top">
       <header class="blko-vm-content__mast">
         <h1 class="blko-vm-display" data-vm-reveal="lines">{{ blog.title | escape_once }}</h1>
-        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.journal_index.lede' | t }}</p>
+        {%- assign ji_lede = 'vm.journal_index.lede' | t -%}
+        {%- if ji_lede != blank -%}<p class="blko-vm-content__lede" data-vm-reveal="up">{{ ji_lede }}</p>{%- endif -%}
       </header>
       {%- if blog.all_tags.size > 0 -%}
         <nav class="blko-vm-content__chips" aria-label="{{ 'vm.journal_index.filter' | t }}" data-vm-reveal="up">
@@ -28,8 +29,9 @@
       {%- if lead != blank -%}
         <a class="blko-vm-content__lead" href="{{ lead.url }}">
           {%- if lead.image -%}
+            {%- assign lead_alt = lead.image.alt | default: lead.title -%}
             <span class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
-              {{ lead.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 760px) 57vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: lead.image.alt | default: lead.title }}
+              {{ lead.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 760px) 57vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: lead_alt }}
             </span>
           {%- endif -%}
           <div data-vm-reveal="up">
@@ -45,8 +47,9 @@
             <li>
               <a class="blko-vm-content__article-card" href="{{ article.url }}">
                 {%- if article.image -%}
+                  {%- assign card_alt = article.image.alt | default: article.title -%}
                   <span class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
-                    {{ article.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 1050px) 32vw, (min-width: 760px) 48vw, 100vw', loading: 'lazy', alt: article.image.alt | default: article.title }}
+                    {{ article.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 1050px) 32vw, (min-width: 760px) 48vw, 100vw', loading: 'lazy', alt: card_alt }}
                   </span>
                 {%- endif -%}
                 {%- if article.tags.size > 0 -%}<span class="blko-vm-content__label">{{ article.tags.first | escape }}</span>{%- endif -%}

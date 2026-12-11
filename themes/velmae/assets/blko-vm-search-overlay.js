@@ -153,6 +153,68 @@ class VelmaeSearchOverlay extends HTMLElement {
     this.#timer = setTimeout(() => this.#suggest(query), 200);
   };
 
+  // Plain predictive-search JSON (no Section Rendering API): build the product cards in the page.
+  #render(products) {
+    const money = value => {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return '';
+      try {
+        return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: this.dataset.currency || 'USD' }).format(amount);
+      } catch {
+        return amount.toFixed(2);
+      }
+    };
+    const group = document.createElement('div');
+    group.className = 'blko-vm-search-results';
+    const inner = document.createElement('div');
+    inner.className = 'blko-vm-search-group blko-vm-search-group--products';
+    const heading = document.createElement('h3');
+    heading.textContent = this.dataset.heading || '';
+    heading.hidden = !heading.textContent;
+    const list = document.createElement('ul');
+    list.className = 'blko-vm-search-cards';
+    list.id = 'SearchSuggestList-' + (this.dataset.section || 'search');
+    list.setAttribute('role', 'listbox');
+    products.forEach((product, index) => {
+      const item = document.createElement('li');
+      item.className = 'blko-vm-search-card';
+      item.setAttribute('role', 'option');
+      item.setAttribute('aria-selected', 'false');
+      item.id = `${list.id}-${index + 1}`;
+      item.setAttribute('data-search-option', '');
+      const link = document.createElement('a');
+      link.href = product.url;
+      link.tabIndex = -1;
+      const thumb = document.createElement('span');
+      thumb.className = 'blko-vm-search-thumb';
+      const src = product.featured_image?.url || product.image;
+      if (src) {
+        const img = document.createElement('img');
+        img.src = src + (src.includes('?') ? '&' : '?') + 'width=240';
+        img.width = 240;
+        img.height = 240;
+        img.alt = '';
+        img.loading = 'lazy';
+        thumb.append(img);
+      }
+      const text = document.createElement('span');
+      text.className = 'blko-vm-search-card-text';
+      const title = document.createElement('span');
+      title.className = 'blko-vm-search-card-title';
+      title.textContent = product.title;
+      const price = document.createElement('span');
+      price.className = 'blko-vm-price';
+      price.textContent = money(product.price);
+      text.append(title, price);
+      link.append(thumb, text);
+      item.append(link);
+      list.append(item);
+    });
+    inner.append(heading, list);
+    group.append(inner);
+    return group;
+  }
+
   async #suggest(query) {
     const controller = new AbortController();
     this.#request = controller;
@@ -161,27 +223,27 @@ class VelmaeSearchOverlay extends HTMLElement {
     const url = new URL(this.dataset.suggest, location.origin);
     url.search = new URLSearchParams({
       q: query,
-      section_id: this.dataset.section,
-      'resources[type]': 'product,collection,page,query',
+      'resources[type]': 'product',
       'resources[limit]': '4',
       'resources[options][unavailable_products]': 'last'
     });
     try {
-      const response = await fetch(url, { signal: controller.signal });
+      const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error('Suggestions unavailable');
-      const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const fragment = html.querySelector('template[data-search-fragment]');
-      if (!fragment) throw new Error('Missing predictive search response');
+      const data = await response.json();
       if (controller.signal.aborted) return;
-      this.#results.replaceChildren(document.importNode(fragment.content, true));
-      const products = this.#results.querySelectorAll('.blko-vm-search-results .blko-vm-search-card').length;
-      const empty = Boolean(this.#results.querySelector('[data-search-none]'));
-      this.#status.textContent = empty ? 'No suggestions' : `${products} ${products === 1 ? 'product' : 'products'} suggested`;
-      if (!empty) this.#idle?.setAttribute('hidden', '');
-      else {
-        this.#results.replaceChildren(...this.#results.querySelector('.blko-vm-search-results').childNodes);
+      const products = data?.resources?.results?.products ?? [];
+      this.#sync();
+      if (!products.length) {
+        this.#status.textContent = 'No suggestions';
+        this.#results.replaceChildren();
         this.#idle?.removeAttribute('hidden');
+        this.#sync();
+        return;
       }
+      this.#results.replaceChildren(this.#render(products));
+      this.#status.textContent = `${products.length} ${products.length === 1 ? 'product' : 'products'} suggested`;
+      this.#idle?.setAttribute('hidden', '');
       this.#sync();
     } catch {
       if (!controller.signal.aborted) {

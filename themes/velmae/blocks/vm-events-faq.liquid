@@ -1,3 +1,13 @@
+{%- liquid
+  assign ev_t1 = settings.vmp_events_1_title | default: ''
+  assign ev_t2 = settings.vmp_events_2_title | default: ''
+  assign ev_t3 = settings.vmp_events_3_title | default: ''
+  assign ev_any = false
+  if ev_t1 != blank or ev_t2 != blank or ev_t3 != blank
+    assign ev_any = true
+  endif
+-%}
+{%- if ev_any -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}<section class="blko-vm-pp blko-vm-pp-terms blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="TermsTitle-faq">
   <div class="blko-vm-container blko-vm-pp-terms__grid blko-vm-pp-terms__grid--faq">
@@ -13,11 +23,14 @@
               <div class="blko-vm-pp-faq__answer"><p>{{ 'vm.events_faq.for_shade_sessions_and_classes' | t }}</p></div>
             </details>
           
+{%- assign ev_a = 'vm.events_faq.no_if_you_do_buy' | t -%}
+{%- if ev_a != blank -%}
             <details class="blko-vm-pp-faq__item" >
               <summary><span>{{ 'vm.events_faq.do_i_have_to_buy' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
 </summary>
               <div class="blko-vm-pp-faq__answer"><p>{{ 'vm.events_faq.no_if_you_do_buy' | t }}</p></div>
             </details>
+{%- endif -%}
           
             <details class="blko-vm-pp-faq__item" >
               <summary><span>{{ 'vm.events_faq.can_i_come_with_makeup' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
@@ -39,41 +52,35 @@
           
         </div>
 
+        {%- assign ev_sf = pages['shade-finder'] -%}
+        {%- assign ev_loc = pages['store-locator'] -%}
+        {%- if ev_sf != blank or ev_loc != blank -%}
         <nav class="blko-vm-pp-related" aria-label="{{ 'vm.events_faq.other_ways_to_find_it' | t }}">
           <h3 class="blko-vm-h3">{{ 'vm.events_faq.other_ways_to_find_it' | t }}</h3>
           <ul role="list" data-vm-reveal="stagger">
-
-              <li >
-                <a href="{% render 'vm-url', to: 'shade-finder' %}">
+            {%- if ev_sf != blank -%}
+              <li>
+                <a href="{{ ev_sf.url }}">
                   <span class="blko-vm-pp-related__title">{{ 'vm.events_faq.shade_finder' | t }}</span>
                   <span class="blko-vm-pp-muted">{{ 'vm.events_faq.five_questions_about_two_minutes' | t }}</span>
                   <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
-
                 </a>
               </li>
-
-              <li >
-                <a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">
-                  <span class="blko-vm-pp-related__title">{{ 'vm.events_faq.shade_sample_kit' | t }}</span>
-                  <span class="blko-vm-pp-muted">{{ 'vm.events_faq.three_shades_to_try_at' | t }}</span>
-                  <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
-
-                </a>
-              </li>
-
-              <li >
-                <a href="{% render 'vm-url', to: 'store-locator' %}">
+            {%- endif -%}
+            {%- if ev_loc != blank -%}
+              <li>
+                <a href="{{ ev_loc.url }}">
                   <span class="blko-vm-pp-related__title">{{ 'vm.events_faq.counters_near_you' | t }}</span>
                   <span class="blko-vm-pp-muted">{{ 'vm.events_faq.where_the_range_is_on' | t }}</span>
                   <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
-
                 </a>
               </li>
-            
+            {%- endif -%}
           </ul>
         </nav>
+        {%- endif -%}
 
-        <p class="blko-vm-pp-faq__more">{{ 'vm.events_faq.planning_a_group_or_a' | t }} <a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.events_faq.write_to_us' | t }}</a></p>
+        <p class="blko-vm-pp-faq__more">{{ 'vm.events_faq.planning_a_group_or_a' | t }} {%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{{ pages['contact'].url }}">{{ 'vm.events_faq.write_to_us' | t }}</a>{%- endif -%}</p>
       
     </div>
   </div>
@@ -81,6 +88,7 @@
 </div>
         
       
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.events_faq.name",

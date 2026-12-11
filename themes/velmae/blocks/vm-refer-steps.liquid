@@ -1,3 +1,10 @@
+{%- liquid
+  assign rf_credit = settings.vmp_refer_credit | default: 0 | plus: 0
+  assign rf_min = settings.vmp_refer_threshold | default: 0 | plus: 0
+  assign rf_credit_money = rf_credit | times: 100 | money_without_trailing_zeros
+  assign rf_min_money = rf_min | times: 100 | money_without_trailing_zeros
+  assign rf_products = collections.all.products
+-%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
 <section class="blko-vm-pp blko-vm-pp-steps blko-vm-pp-steps--list blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="StepsTitle-steps">
   <div class="blko-vm-container blko-vm-pp-steps__grid">
@@ -17,13 +24,13 @@
             <span class="blko-vm-pp-steps__when">2</span>
             <div>
               <h3 class="blko-vm-h3">{{ 'vm.refer_steps.they_find_their_shade' | t }}</h3>
-              <p class="blko-vm-pp-muted">{{ 'vm.refer_steps.your_friend_takes_10_off_a' | t }}</p>
+              {%- if rf_credit > 0 -%}<p class="blko-vm-pp-muted">{% if rf_min > 0 %}{{ 'vm.refer_steps.p_s2_min' | t: credit: rf_credit_money, amount: rf_min_money }}{% else %}{{ 'vm.refer_steps.p_s2' | t: credit: rf_credit_money }}{% endif %}</p>{%- endif -%}
             </div>
           </li>
           <li class="blko-vm-pp-steps__item">
             <span class="blko-vm-pp-steps__when">3</span>
             <div>
-              <h3 class="blko-vm-h3">{{ 'vm.refer_steps.you_get_10_in_credit' | t }}</h3>
+              <h3 class="blko-vm-h3">{% if rf_credit > 0 %}{{ 'vm.refer_steps.p_s3_title' | t: credit: rf_credit_money }}{% else %}{{ 'vm.refer_steps.p_s3_title_plain' | t }}{% endif %}</h3>
               <p class="blko-vm-pp-muted">{{ 'vm.refer_steps.it_lands_in_your_account_the' | t }}</p>
             </div>
           </li>

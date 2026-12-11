@@ -1,3 +1,8 @@
+{%- liquid
+  assign pr_pct = settings.vmp_pro_percent | default: 0 | plus: 0
+  assign pr_products = collections.all.products
+-%}
+{%- if pr_pct > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section class="blko-vm-pro-apply blko-vm-section blko-vm-scheme-espresso" id="apply" aria-labelledby="ApplyHeading-apply">
   <div class="blko-vm-container blko-vm-pro-apply__grid">
     <div class="blko-vm-pro-apply__info">
@@ -11,11 +16,11 @@
                 <summary><span>{{ 'vm.pro_apply.i_m_still_training' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
 </summary>
                 <div class="blko-vm-pro-rte"><p>{{ 'vm.pro_apply.beauty_school_students_can_apply' | t }}</p></div>
-              </details><details >
+              </details>{%- assign pr_mem = 'vm.pro_apply.12_months_we_check_in' | t -%}{%- if pr_mem != blank -%}<details >
                 <summary><span>{{ 'vm.pro_apply.how_long_does_membership_last' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
 </summary>
                 <div class="blko-vm-pro-rte"><p>{{ 'vm.pro_apply.12_months_we_check_in' | t }}</p></div>
-              </details></div></div>
+              </details>{%- endif -%}</div></div>
 
     <div class="blko-vm-pro-apply__panel" data-vm-reveal="up">{% form 'contact', id: 'ProApply-apply', class: 'blko-vm-pro-form' %}
           <h3 class="blko-vm-h3">{{ 'vm.pro_apply.your_details' | t }}</h3><input type="hidden" name="contact[Form]" value="Pro application">
@@ -54,6 +59,7 @@
 </div>
         
       
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.pro_apply.name",

@@ -3,8 +3,10 @@
   @param {string} heading_key - locale key of the band heading
   @param {string} text_key - locale key of the line under the heading
 {%- enddoc -%}
+{%- if pages['contact'] != blank or pages['faq'] != blank -%}
 <div class="blko-vm-content__help blko-vm-scheme-sand" data-vm-reveal="settle">
   <div>
     <h2 class="blko-vm-h2">{{ heading_key | t }}</h2><p>{{ text_key | t }}</p></div>
-  <ul class="blko-vm-content__help-links" data-vm-reveal="stagger"><li><a href="{% render 'vm-url', to: 'contact' %}"><strong>{{ 'blko_vm.lib.help_contact' | t }}</strong><span>{{ 'blko_vm.lib.help_contact_text' | t }}</span>{% render 'vm-arrow' %}</a></li><li><a href="{% render 'vm-url', to: 'faq' %}"><strong>{{ 'blko_vm.lib.help_faq' | t }}</strong><span>{{ 'blko_vm.lib.help_faq_text' | t }}</span>{% render 'vm-arrow' %}</a></li></ul>
+  <ul class="blko-vm-content__help-links" data-vm-reveal="stagger">{%- if pages['contact'] != blank -%}<li><a href="{% render 'vm-url', to: 'contact' %}"><strong>{{ 'blko_vm.lib.help_contact' | t }}</strong><span>{{ 'blko_vm.lib.help_contact_text' | t }}</span>{% render 'vm-arrow' %}</a></li>{%- endif -%}{%- if pages['faq'] != blank -%}<li><a href="{% render 'vm-url', to: 'faq' %}"><strong>{{ 'blko_vm.lib.help_faq' | t }}</strong><span>{{ 'blko_vm.lib.help_faq_text' | t }}</span>{% render 'vm-arrow' %}</a></li>{%- endif -%}</ul>
 </div>
+{%- endif -%}

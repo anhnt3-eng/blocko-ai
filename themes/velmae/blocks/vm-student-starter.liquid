@@ -1,14 +1,19 @@
+{%- liquid
+  assign sp_pct = settings.vmp_student_percent | default: 0 | plus: 0
+  assign sp_ship = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign sp_ship_money = sp_ship | times: 100 | money_without_trailing_zeros
+  assign sp_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign sp_products = collections.all.products
+-%}
+{%- if sp_pct > 0 and sp_products.size > 0 -%}
 <div class="shopify-section">
 {%- liquid
   assign st_total = 0
-  assign st_handles = 'second-skin-tint,soft-cover-concealer,cheek-lip-balm' | split: ','
-  for st_h in st_handles
-    assign st_p = all_products[st_h]
-    if st_p != blank
-      assign st_total = st_total | plus: st_p.price
-    endif
+  for st_p in sp_products limit: 3
+    assign st_total = st_total | plus: st_p.price
   endfor
-  assign st_reduced = st_total | times: 85 | divided_by: 100.0
+  assign st_keep = 100 | minus: sp_pct
+  assign st_reduced = st_total | times: st_keep | divided_by: 100.0
 -%}
 {% render 'vm-asset', file: 'blko-vm-student.css' %}<section class="blko-vm-student-starter blko-vm-section blko-vm-scheme-porcelain" id="starter" aria-labelledby="StarterHeading-starter">
   <div class="blko-vm-container blko-vm-student-starter__grid">
@@ -20,10 +25,11 @@
         </div><div class="blko-vm-student-total__reduced">
             <dt>{{ 'vm.student_starter.with_student_pricing' | t }}</dt>
             <dd class="blko-vm-price">{{ st_reduced | round | money }}</dd>
-          </div></dl><p class="blko-vm-small">{{ 'vm.student_starter.prices_before_shipping_orders_ov' | t }}</p></div>
-    <ul class="blko-vm-student-starter__cards blko-vm-student-starter__cards--3" role="list" data-vm-reveal="stagger">{%- assign card_p = all_products['second-skin-tint'] -%}{%- if card_p != blank -%}<li>{% render 'blko-vm-product-card', product: card_p, id: 'student-starter-card-1', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['soft-cover-concealer'] -%}{%- if card_p != blank -%}<li>{% render 'blko-vm-product-card', product: card_p, id: 'student-starter-card-2', heading: 'h3' %}</li>{%- endif -%}{%- assign card_p = all_products['cheek-lip-balm'] -%}{%- if card_p != blank -%}<li>{% render 'blko-vm-product-card', product: card_p, id: 'student-starter-card-3', heading: 'h3' %}</li>{%- endif -%}</ul>
+          </div></dl><p class="blko-vm-small">{% if sp_ship > 0 %}{{ 'vm.student_starter.p_ship_note' | t: amount: sp_ship_money }}{% else %}{{ 'vm.student_starter.prices_before_shipping_orders_ov' | t }}{% endif %}</p></div>
+    <ul class="blko-vm-student-starter__cards blko-vm-student-starter__cards--{{ sp_products.size | at_most: 3 }}" role="list" data-vm-reveal="stagger">{%- for card_p in sp_products limit: 3 -%}{%- assign st_cid = 'student-starter-card-' | append: forloop.index -%}<li>{% render 'blko-vm-product-card', product: card_p, id: st_cid, heading: 'h3' %}</li>{%- endfor -%}</ul>
   </div>
 </section></div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.student_starter.name",

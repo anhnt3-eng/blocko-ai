@@ -1,95 +1,120 @@
+{%- liquid
+  assign pl_done_n = 0
+  assign pl_work_n = 0
+  assign pl_updated = 'vm.planet_ledger.last_updated_november_2026' | t
+-%}
+{%- capture pl_done -%}
+{%- assign pl_t = 'vm.planet_ledger.glass_bottles_and_jars_for' | t -%}{%- assign pl_d = 'vm.planet_ledger.tint_serum_moisturiser_cleansing' | t -%}{%- assign pl_w = 'vm.planet_ledger.since_launch' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_done_n = pl_done_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- assign pl_t = 'vm.planet_ledger.paper_boxes_with_no_plastic' | t -%}{%- assign pl_d = 'vm.planet_ledger.sets_and_the_sample_kit' | t -%}{%- assign pl_w = 'vm.planet_ledger.since_spring_2026' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_done_n = pl_done_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- assign pl_t = 'vm.planet_ledger.parcels_packed_with_paper_only' | t -%}{%- assign pl_d = 'vm.planet_ledger.paper_tape_a_paper_mailer' | t -%}{%- assign pl_w = 'vm.planet_ledger.since_spring_2026' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_done_n = pl_done_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- assign pl_t = 'vm.planet_ledger.free_return_labels_for_empties' | t -%}{%- assign pl_d = 'vm.planet_ledger.pumps_and_droppers_mix_plastic' | t -%}{%- assign pl_w = 'vm.planet_ledger.since_autumn_2026' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_done_n = pl_done_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture pl_work -%}
+{%- assign pl_t = 'vm.planet_ledger.a_pump_made_of_one' | t -%}{%- assign pl_d = 'vm.planet_ledger.today_s_pump_has_a_small' | t -%}{%- assign pl_w = 'vm.planet_ledger.target_end_of_2027' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_work_n = pl_work_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- assign pl_t = 'vm.planet_ledger.wands_the_brow_tube_and' | t -%}{%- assign pl_d = 'vm.planet_ledger.concealer_and_brow_wands_the' | t -%}{%- assign pl_w = 'vm.planet_ledger.target_mid_2028' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_work_n = pl_work_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- assign pl_t = 'vm.planet_ledger.a_refill_for_tint' | t -%}{%- assign pl_d = 'vm.planet_ledger.shades_shift_with_the_seasons' | t -%}{%- assign pl_w = 'vm.planet_ledger.no_date_yet' | t -%}
+{%- if pl_t != blank -%}{%- assign pl_work_n = pl_work_n | plus: 1 -%}
+                <li class="blko-vm-planet-ledger__item" >
+                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
+                  <div>
+                    <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>
+                    {%- if pl_d != blank -%}<p>{{ pl_d }}</p>{%- endif -%}
+                  </div>
+                  {%- if pl_w != blank -%}<p class="blko-vm-planet-ledger__when">{{ pl_w }}</p>{%- endif -%}
+                </li>
+{%- endif -%}
+{%- endcapture -%}
+{%- if pl_done_n > 0 or pl_work_n > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}
 <section class="blko-vm-planet-ledger blko-vm-scheme-porcelain" aria-labelledby="VmPlanetLedger-planet-ledger">
   <div class="blko-vm-container blko-vm-planet-ledger__grid">
     <header class="blko-vm-planet-ledger__head" data-vm-reveal="up">
       <h2 id="VmPlanetLedger-planet-ledger" class="blko-vm-h2">{{ 'vm.planet_ledger.what_has_changed_and_what' | t }}</h2>
       <div class="blko-vm-planet-ledger__intro"><p>{{ 'vm.planet_ledger.a_short_list_we_keep' | t }}</p></div>
-      <p class="blko-vm-small">{{ 'vm.planet_ledger.last_updated_november_2026' | t }}</p>
+      {%- if pl_updated != blank -%}<p class="blko-vm-small">{{ pl_updated }}</p>{%- endif -%}
     </header>
     <div class="blko-vm-planet-ledger__lists">
-      
+      {%- if pl_done_n > 0 -%}
           <div class="blko-vm-planet-ledger__group blko-vm-planet-ledger__group--done">
-            <h3 class="blko-vm-planet-ledger__group-title">{{ 'vm.planet_ledger.done' | t }} <span class="blko-vm-small">4</span></h3>
+            <h3 class="blko-vm-planet-ledger__group-title">{{ 'vm.planet_ledger.done' | t }} <span class="blko-vm-small">{{ pl_done_n }}</span></h3>
             <ol class="blko-vm-planet-ledger__list" role="list" data-vm-reveal="stagger">
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.glass_bottles_and_jars_for' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.tint_serum_moisturiser_cleansing' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.since_launch' | t }}</p>
-                </li>
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.paper_boxes_with_no_plastic' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.sets_and_the_sample_kit' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.since_spring_2026' | t }}</p>
-                </li>
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.parcels_packed_with_paper_only' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.paper_tape_a_paper_mailer' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.since_spring_2026' | t }}</p>
-                </li>
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.free_return_labels_for_empties' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.pumps_and_droppers_mix_plastic' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.since_autumn_2026' | t }}</p>
-                </li>
-              
+              {{ pl_done }}
             </ol>
           </div>
-
+      {%- endif -%}
+      {%- if pl_work_n > 0 -%}
           <div class="blko-vm-planet-ledger__group blko-vm-planet-ledger__group--working">
-            <h3 class="blko-vm-planet-ledger__group-title">{{ 'vm.planet_ledger.still_working_on' | t }} <span class="blko-vm-small">3</span></h3>
+            <h3 class="blko-vm-planet-ledger__group-title">{{ 'vm.planet_ledger.still_working_on' | t }} <span class="blko-vm-small">{{ pl_work_n }}</span></h3>
             <ol class="blko-vm-planet-ledger__list" role="list" data-vm-reveal="stagger">
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.a_pump_made_of_one' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.today_s_pump_has_a_small' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.target_end_of_2027' | t }}</p>
-                </li>
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.wands_the_brow_tube_and' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.concealer_and_brow_wands_the' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.target_mid_2028' | t }}</p>
-                </li>
-              
-                <li class="blko-vm-planet-ledger__item" >
-                  <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
-                  <div>
-                    <h4 class="blko-vm-planet-ledger__title">{{ 'vm.planet_ledger.a_refill_for_tint' | t }}</h4>
-                    <p>{{ 'vm.planet_ledger.shades_shift_with_the_seasons' | t }}</p>
-                  </div>
-                  <p class="blko-vm-planet-ledger__when">{{ 'vm.planet_ledger.no_date_yet' | t }}</p>
-                </li>
-              
+              {{ pl_work }}
             </ol>
           </div>
-
+      {%- endif -%}
     </div>
   </div>
 </section>
-
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.planet_ledger.name",

@@ -1,5 +1,8 @@
+{%- assign gu_days = settings.shade_swap_days | default: 0 | plus: 0 -%}
+{%- if gu_days > 0 -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+{%- assign gu_foot = 'vm.guarantee_cover.sets_swap_the_tint_shade' | t -%}
 
   <section class="blko-vm-pp blko-vm-guarantee-cover blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="CoverTitle-cover">
     <div class="blko-vm-container">
@@ -17,86 +20,98 @@
           </tr>
         </thead>
         <tbody data-vm-reveal="stagger">
-          
+          {%- assign gu_a0 = 'vm.guarantee_cover.we_send_a_different_shade' | t -%}
+          {%- if gu_a0 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.the_shade_isn_t_right' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.the_shade_isn_t_right' | t: days: gu_days }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_a_different_shade' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a0 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.days_from_delivery' | t: days: gu_days }}</td>
             </tr>
-          
+          {%- endif -%}
+          {%- assign gu_c1 = 'vm.guarantee_cover.it_irritated_your_skin' | t -%}{%- assign gu_a1 = 'vm.guarantee_cover.stop_using_it_and_write' | t -%}{%- assign gu_t1 = 'vm.guarantee_cover.30_days_from_delivery' | t -%}
+          {%- if gu_c1 != blank and gu_a1 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_irritated_your_skin' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ gu_c1 }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.stop_using_it_and_write' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a1 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ gu_t1 }}</td>
             </tr>
-          
+          {%- endif -%}
+          {%- assign gu_c2 = 'vm.guarantee_cover.it_arrived_damaged_or_leaking' | t -%}{%- assign gu_a2 = 'vm.guarantee_cover.we_send_a_replacement_a' | t -%}{%- assign gu_t2 = 'vm.guarantee_cover.7_days_from_delivery' | t -%}
+          {%- if gu_c2 != blank and gu_a2 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_arrived_damaged_or_leaking' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ gu_c2 }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_a_replacement_a' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.7_days_from_delivery' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a2 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ gu_t2 }}</td>
             </tr>
-          
+          {%- endif -%}
+          {%- assign gu_c3 = 'vm.guarantee_cover.you_changed_your_mind' | t -%}{%- assign gu_a3 = 'vm.guarantee_cover.refund_to_your_original_payment' | t -%}{%- assign gu_t3 = 'vm.guarantee_cover.30_days_from_delivery' | t -%}
+          {%- if gu_c3 != blank and gu_a3 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--partial" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.you_changed_your_mind' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ gu_c3 }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered_with_conditions' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.refund_to_your_original_payment' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a3 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ gu_t3 }}</td>
             </tr>
-          
+          {%- endif -%}
+          {%- assign gu_c4 = 'vm.guarantee_cover.the_second_shade_isn_t_right' | t -%}{%- assign gu_a4 = 'vm.guarantee_cover.we_send_the_sample_kit' | t -%}{%- assign gu_t4 = 'vm.guarantee_cover.30_days_from_delivery' | t -%}
+          {%- if gu_c4 != blank and gu_a4 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--partial" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.the_second_shade_isn_t_right' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ gu_c4 }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered_with_conditions' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_the_sample_kit' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a4 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ gu_t4 }}</td>
             </tr>
-          
+          {%- endif -%}
+          {%- assign gu_a5 = 'vm.guarantee_cover.we_can_t_swap_or_refund' | t -%}
+          {%- if gu_a5 != blank -%}
             <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--not" >
               <th scope="row">
                 <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
                 <span>
-                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_s_been_more_than_30' | t }}</span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_s_been_more_than_30' | t: days: gu_days }}</span>
                   <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.not_covered' | t }}</span>
                 </span>
               </th>
-              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_can_t_swap_or_refund' | t }}</td>
-              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.after_30_days' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ gu_a5 }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.after_days' | t: days: gu_days }}</td>
             </tr>
-          
+          {%- endif -%}
         </tbody>
       </table>
-      <p class="blko-vm-small blko-vm-guarantee-cover__foot">{{ 'vm.guarantee_cover.sets_swap_the_tint_shade' | t }}</p>
+      {%- if gu_foot != blank -%}<p class="blko-vm-small blko-vm-guarantee-cover__foot">{{ gu_foot }}</p>{%- endif -%}
     </div>
   </section>
 
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.guarantee_cover.name",

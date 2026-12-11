@@ -1,8 +1,7 @@
 {%- doc -%}
-  Prints the page body written in the Shopify admin (page.content). Plain pages (no template suffix) always show it; designed page templates carry their own copy like the HTML, so it renders there only when the block setting "show" is on and the body is not empty.
+  Prints the page body written in the Shopify admin (page.content). Always renders when the page has content: plain pages and designed page templates alike. On designed templates the program blocks come first and this body follows with an h2.
 {%- enddoc -%}
-{%- assign vm_pb_set = block.settings -%}{%- assign vm_pb_show = vm_pb_set.show | default: false -%}
-{%- if page.content != blank and vm_pb_show or page.content != blank and page.template_suffix == blank -%}
+{%- if page.content != blank -%}
 <div class="shopify-section" {{ block.shopify_attributes }}>{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
 {% render 'vm-asset', file: 'blko-vm-faq-search.js', module: true %}
 {%- assign block_id = 'page-body' -%}
@@ -12,7 +11,7 @@
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
         <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape_once }}</span>
       </nav>
-      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1></header><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
+      {%- if page.template_suffix == blank -%}<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>{%- else -%}<h2 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h2>{%- endif -%}</header><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
         <nav class="blko-vm-content__toc" data-reading-nav hidden data-vm-reveal="blur" aria-label="{{ 'vm.policy.on_this_page' | t }}">
           <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
         </nav>
@@ -26,13 +25,6 @@
 {% schema %}
 {
   "name": "t:blko_schema.vm.page_body.name",
-  "settings": [
-    {
-      "type": "checkbox",
-      "id": "show",
-      "default": false,
-      "label": "Show the page body from the admin"
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

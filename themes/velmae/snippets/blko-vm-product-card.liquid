@@ -32,7 +32,7 @@
       assign shades = false
     endif
     assign skin_image_url = ''
-    assign skin_image = skin_image | default: item.metafields.custom.on_skin.value | default: item.media[2].preview_image
+    assign skin_image = skin_image | default: item.metafields.custom.on_skin.value
     if skin_image != blank
       assign skin_width = 240
       if compact

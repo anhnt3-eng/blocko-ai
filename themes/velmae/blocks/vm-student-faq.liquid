@@ -1,8 +1,16 @@
+{%- liquid
+  assign sp_pct = settings.vmp_student_percent | default: 0 | plus: 0
+  assign sp_ship = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign sp_ship_money = sp_ship | times: 100 | money_without_trailing_zeros
+  assign sp_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign sp_products = collections.all.products
+-%}
+{%- if sp_pct > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-student.css' %}<section class="blko-vm-student-faq blko-vm-section blko-vm-scheme-porcelain" id="questions" aria-labelledby="StudentFaq-faq">
   <div class="blko-vm-container blko-vm-student-faq__grid">
     <div class="blko-vm-student-faq__intro" data-vm-reveal="up">
       <h2 class="blko-vm-h2" id="StudentFaq-faq">{{ 'vm.student_faq.student_questions' | t }}</h2><p>{{ 'vm.student_faq.anything_not_here_write_to' | t }}</p>
-  <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.student_faq.contact_us' | t }}</a>
+  {%- if pages['contact'] != blank -%}<a class="blko-vm-button blko-vm-button--outline" href="{{ pages['contact'].url }}">{{ 'vm.student_faq.contact_us' | t }}</a>{%- endif -%}
 
 </div>
     <div class="blko-vm-student-faq__list" data-vm-reveal="stagger"><details class="blko-vm-student-faq__item" >
@@ -14,17 +22,18 @@
           </details><details class="blko-vm-student-faq__item" >
             <summary><span>{{ 'vm.student_faq.can_i_use_it_with' | t }}</span><span class="blko-vm-student-faq__sign" aria-hidden="true"></span></summary>
             <div class="blko-vm-student-rte"><p>{{ 'vm.student_faq.one_code_fits_each_order' | t }}</p></div>
-          </details><details class="blko-vm-student-faq__item" >
+          </details>{%- if sp_days > 0 -%}<details class="blko-vm-student-faq__item" >
             <summary><span>{{ 'vm.student_faq.what_if_i_pick_the' | t }}</span><span class="blko-vm-student-faq__sign" aria-hidden="true"></span></summary>
-            <div class="blko-vm-student-rte"><p>{{ 'vm.student_faq.swap_your_tint_or_concealer' | t }}</p></div>
-          </details><details class="blko-vm-student-faq__item" >
+            <div class="blko-vm-student-rte"><p>{{ 'vm.student_faq.p_swap' | t: days: sp_days }}</p></div>
+          </details>{%- endif -%}{%- assign sp_hl = 'vm.student_faq.12_months_from_the_day' | t -%}{%- if sp_hl != blank -%}<details class="blko-vm-student-faq__item" >
             <summary><span>{{ 'vm.student_faq.how_long_does_it_last' | t }}</span><span class="blko-vm-student-faq__sign" aria-hidden="true"></span></summary>
             <div class="blko-vm-student-rte"><p>{{ 'vm.student_faq.12_months_from_the_day' | t }}</p></div>
-          </details></div>
+          </details>{%- endif -%}</div>
   </div>
 </section></div>
         
       
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.student_faq.name",

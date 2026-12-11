@@ -13,7 +13,7 @@
     assign selected = product.selected_or_first_available_variant
     assign option = product.options_with_values.first.name | downcase
     assign is_set = false
-    if product.type == 'Set' or option == 'shades'
+    if product.type contains 'Set' or option == 'shades'
       assign is_set = true
     endif
     assign single_size = false
@@ -27,7 +27,7 @@
     assign terms_id = 'VmTerms-product-main'
     assign form_id = 'VmProductForm-product-main'
     assign notify_id = 'VmNotify-product-main'
-    assign bundle_product = bundle | default: all_products['prep-and-tint-set']
+    assign bundle_product = bundle | default: settings.bundle_product
     assign handle = product.handle
     assign details = product.metafields.custom
     assign skin = details.on_skin.value | default: selected.metafields.custom.on_skin.value
@@ -135,6 +135,7 @@
           <h1 data-vm-reveal="lines">{{ product.title | escape_once }}</h1>
           {% render 'blko-vm-wish-heart', product: product, variant: selected -%}
         </div>
+        {% if details.tagline.value != blank %}<p class="blko-vm-product-tagline">{{ details.tagline.value | escape }}</p>{% endif -%}
         <div class="blko-vm-product-price" data-vm-price>{% render 'blko-vm-price', variant: selected, large: true %}</div>
         {% capture rating_line %}{% render 'blko-vm-rating', product: product, url: '#VmProductReviews' %}{% endcapture -%}
         {% assign rating_line = rating_line | strip -%}
@@ -174,7 +175,7 @@
               {% assign match_page = 'shade-finder' -%}
               <div class="blko-vm-product-choice-row">
                 <p class="blko-vm-product-choice"><span class="blko-vm-product-choice-label">{{ 'vm.product_main.choice_label' | t }}</span> <span data-vm-choice aria-live="polite">{{ shade_label | escape }}</span></p>
-                <a class="blko-vm-product-finder" href="{% render 'vm-url', to: match_page %}">{{ 'vm.product_main.finder' | t }}</a>
+                {% if pages[match_page] != blank %}<a class="blko-vm-product-finder" href="{{ pages[match_page].url }}">{{ 'vm.product_main.finder' | t }}</a>{% endif %}
               </div>
               <div class="blko-vm-product-filters" role="group" aria-label="{{ 'vm.product_main.shade_depth' | t }}" hidden data-vm-filters>
                 {% assign depths = 'all,light,medium,deep' | split: ',' -%}
@@ -229,7 +230,7 @@
             {% assign bundle_image = bundle_image | strip -%}
             <a class="blko-vm-product-offer" href="{{ bundle_product.url }}">
               {% if bundle_image != blank %}<img src="{{ bundle_image }}" alt="" width="64" height="80" loading="lazy">{% endif -%}
-              <span><strong>{{ bundle_product.title | escape_once }}</strong><small>{{ 'vm.product_main.bundle_note' | t }}</small><span class="blko-vm-product-offer-cta">{% if bundle_product.options.first == 'Shade' %}{{ 'vm.product_main.select_shades' | t }}{% else %}{{ 'vm.product_main.view_set' | t }}{% endif %}, {% render 'blko-vm-price', amount: bundle_product.price, plain: true %} &rarr;</span></span>
+              <span><strong>{{ bundle_product.title | escape_once }}</strong>{% assign bundle_note = 'vm.product_main.bundle_note' | t %}{% if bundle_note != blank %}<small>{{ bundle_note }}</small>{% endif %}<span class="blko-vm-product-offer-cta">{% if bundle_product.options.first == 'Shade' %}{{ 'vm.product_main.select_shades' | t }}{% else %}{{ 'vm.product_main.view_set' | t }}{% endif %}, {% render 'blko-vm-price', amount: bundle_product.price, plain: true %} &rarr;</span></span>
             </a>
           {% endif -%}
           <button type="submit" class="blko-vm-button blko-vm-product-add" data-vm-add data-added="{{ 'vm.product_main.added' | t }}"{% unless selected.available %} disabled{% endunless %}>{{ add_label }}</button>
@@ -261,7 +262,7 @@
           {% endform -%}
         </div>
         <ul class="blko-vm-product-trust">
-          <li><span class="blko-vm-product-dot" data-available="{{ selected.available }}" aria-hidden="true"></span><span data-vm-stock aria-live="polite">{% if selected.available %}{{ 'vm.product_main.in_stock' | t }}{% else %}{{ 'vm.product_main.sold_out' | t }}{% endif %}</span><span class="blko-vm-product-dispatch" data-vm-dispatch>{{ 'vm.product_main.dispatch' | t }}</span></li>
+          <li><span class="blko-vm-product-dot" data-available="{{ selected.available }}" aria-hidden="true"></span><span data-vm-stock aria-live="polite">{% if selected.available %}{{ 'vm.product_main.in_stock' | t }}{% else %}{{ 'vm.product_main.sold_out' | t }}{% endif %}</span>{% if settings.dispatch_note != blank %}<span class="blko-vm-product-dispatch" data-vm-dispatch>{{ settings.dispatch_note | escape }}</span>{% endif %}</li>
           {%- assign trust_ship = settings.free_shipping_threshold | default: 0 | plus: 0 -%}
           {%- assign trust_amount = trust_ship | times: 100 | money_without_trailing_zeros -%}
           {%- assign trust_days = settings.shade_swap_days | default: 0 | plus: 0 -%}
@@ -392,7 +393,7 @@
 {
   "name": "t:blko_schema.vm.product_main.name",
   "settings": [
-    { "type": "product", "id": "bundle", "label": "Bundle offer product (default: prep-and-tint-set)" },
+    { "type": "product", "id": "bundle", "label": "Bundle offer product (default: theme setting, else hidden)" },
     { "type": "number", "id": "points_per_dollar", "label": "Reward points per dollar" }
   ]
 }
