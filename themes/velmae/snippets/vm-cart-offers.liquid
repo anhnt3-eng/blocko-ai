@@ -96,9 +96,9 @@
             {%- if gift_left > 0 -%}<svg class="blko-vm-bag-gift-lock" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>{%- endif -%}
           </div>
           <div>
-            <p class="blko-vm-bag-gift-name">{{ gift_product.title | escape }}</p>
+            <p class="blko-vm-bag-gift-name">{{ gift_product.title | escape_once }}</p>
             {%- if gift_line -%}
-              <p>{{ 'blko_vm.lib.bag_in_bag' | t }}{% unless gift_line.product.has_only_default_variant %}: {{ gift_line.variant.title | escape }}{% endunless %}</p>
+              <p>{{ 'blko_vm.lib.bag_in_bag' | t }}{% unless gift_line.product.has_only_default_variant %}: {{ gift_line.variant.title | escape_once }}{% endunless %}</p>
             {%- elsif gift_left > 0 -%}
               {%- assign gift_left_money = gift_left | money_without_trailing_zeros -%}<p>{{ 'blko_vm.lib.bag_spend_more' | t: amount: gift_left_money }}</p>
             {%- else -%}
@@ -116,7 +116,7 @@
                 <select required id="BagGift-{{ section_id }}" name="variant">
                   <option value="">{{ 'blko_vm.lib.bag_choose_shade' | t }}</option>
                   {%- for variant in gift_product.variants -%}
-                    {%- if variant.available -%}<option value="{{ variant.id }}">{{ variant.title | escape }}</option>{%- endif -%}
+                    {%- if variant.available -%}<option value="{{ variant.id }}">{{ variant.title | escape_once }}</option>{%- endif -%}
                   {%- endfor -%}
                 </select>
               {%- endif -%}

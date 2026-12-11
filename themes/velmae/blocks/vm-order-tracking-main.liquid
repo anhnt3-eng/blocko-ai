@@ -56,7 +56,7 @@
                 {%- for item in o.line_items limit: 3 -%}
                 <li>
                     <span class="blko-vm-track-lines__photo">{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 128 }}" alt="" loading="lazy" width="64" height="76">{%- endif -%}</span>
-                    <span><a class="blko-vm-track-lines__title" href="{{ item.url }}">{{ item.product.title | default: item.title | escape }}</a>{%- unless item.product.has_only_default_variant -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape }}</span>{%- endunless -%}</span>
+                    <span><a class="blko-vm-track-lines__title" href="{{ item.url }}">{{ item.product.title | default: item.title | escape_once }}</a>{%- unless item.product.has_only_default_variant -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape_once }}</span>{%- endunless -%}</span>
                     <span class="blko-vm-small">{{ 'vm.order_tracking_main.qty' | t: count: item.quantity }}</span>
                   </li>
                 {%- endfor -%}
@@ -95,7 +95,7 @@
                   </div>
                   <ul class="blko-vm-track-order__items" aria-label="{{ 'vm.order_tracking_main.items' | t | escape }}">
                       {%- for item in e.line_items limit: 4 -%}
-                      <li>{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 112 }}" alt="{{ item.title | escape }}" loading="lazy" width="56" height="64">{%- endif -%}</li>
+                      <li>{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 112 }}" alt="{{ item.title | escape_once }}" loading="lazy" width="56" height="64">{%- endif -%}</li>
                       {%- endfor -%}
                     {%- if e.line_items.size > 4 -%}<li class="blko-vm-track-order__more">+{{ e.line_items.size | minus: 4 }}</li>{%- endif -%}
                   </ul>

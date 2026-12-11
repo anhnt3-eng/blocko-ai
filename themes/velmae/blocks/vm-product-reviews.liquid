@@ -41,7 +41,7 @@
         {% endif -%}
       </div>
       {% if rv_has -%}
-        <div data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ product.id }}" data-thumb="{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 96 }}{% endif %}" data-product-title="{{ product.title | escape }}" data-helpful="{{ 'vm.product_reviews.helpful' | t | escape }}" data-vm-reviews-feed>
+        <div data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ product.id }}" data-thumb="{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 96 }}{% endif %}" data-product-title="{{ product.title | escape_once }}" data-helpful="{{ 'vm.product_reviews.helpful' | t | escape_once }}" data-vm-reviews-feed>
           <i hidden data-blko-block="reviews" data-blko-data='[{"k":"reviews:{{ product.id }}","v":"{{ rv_value }}/{{ rv_count }}"}]'></i>
           <p class="blko-vm-small" role="status" data-vm-reviews-loading>{{ 'vm.product_reviews.loading' | t }}</p>
           <script type="application/json" data-vm-reviews-strings>

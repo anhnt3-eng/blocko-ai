@@ -10,7 +10,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ gc_title }} - {{ shop.name | escape }}</title>
+    <title>{{ gc_title }} - {{ shop.name | escape_once }}</title>
     {{ 'blko-vm-base.css' | asset_url | stylesheet_tag }}
     {%- assign css_files = page_css | split: ',' -%}
     {%- for css_file in css_files -%}{{ css_file | asset_url | stylesheet_tag }}{%- endfor -%}

@@ -145,7 +145,7 @@
               {%- if kit.featured_image != blank -%}<img src="{{ kit.featured_image | image_url: width: 420 }}" width="420" height="420" alt="" loading="lazy">{%- endif -%}
               <div class="blko-vm-finder-card-copy">
                 <p>{{ 'vm.shade_finder_quiz.compare_at_home' | t }}</p>
-                <h3 class="blko-vm-h3">{{ kit.title | escape }}</h3>
+                <h3 class="blko-vm-h3">{{ kit.title | escape_once }}</h3>
                 {% render 'blko-vm-price', variant: kit.selected_or_first_available_variant %}
                 <a class="blko-vm-button blko-vm-button--outline" href="{{ kit.url }}">{{ 'vm.shade_finder_quiz.try_the_sample_kit' | t }}</a>
               </div>
@@ -170,7 +170,7 @@
 {%- assign svar = svs | where: 'available' | first | default: svs.first -%}
 {%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
 {%- capture simg -%}{% render 'blko-vm-variant-image', product: fp, variant: svar, width: 420 %}{%- endcapture -%}
-<span data-id="{{ svar.id }}" data-swatch="{{ scolour }}" data-name="{{ sname | escape }}" data-product="{{ fp.title | escape }}" data-formula="{{ fp_formula }}" data-available="{{ svar.available }}" data-requires-plan="{{ fp.requires_selling_plan }}" data-price="{% render 'blko-vm-price', variant: svar, plain: true %}" data-image="{{ simg }}" data-url="{{ fp.url }}?variant={{ svar.id }}"></span>
+<span data-id="{{ svar.id }}" data-swatch="{{ scolour }}" data-name="{{ sname | escape_once }}" data-product="{{ fp.title | escape_once }}" data-formula="{{ fp_formula }}" data-available="{{ svar.available }}" data-requires-plan="{{ fp.requires_selling_plan }}" data-price="{% render 'blko-vm-price', variant: svar, plain: true %}" data-image="{{ simg }}" data-url="{{ fp.url }}?variant={{ svar.id }}"></span>
 {%- endfor -%}
 {%- endfor -%}
     </template>

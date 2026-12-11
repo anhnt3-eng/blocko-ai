@@ -47,7 +47,7 @@
             </ul>
           {%- endif -%}
           {%- for discount in cart.cart_level_discount_applications -%}
-            <p class="blko-vm-bag-total"><span>{{ discount.title | escape }}</span><span>&minus;{{ discount.total_allocated_amount | money_with_currency }}</span></p>
+            <p class="blko-vm-bag-total"><span>{{ discount.title | escape_once }}</span><span>&minus;{{ discount.total_allocated_amount | money_with_currency }}</span></p>
           {%- endfor -%}
           <p class="blko-vm-bag-total"><strong>{{ 'vm.cart_page.subtotal' | t }}</strong><strong>{{ cart.total_price | money_with_currency }}</strong></p>
           <p>{{ 'vm.cart_page.shipping_and_taxes_calculated_at' | t }}</p>

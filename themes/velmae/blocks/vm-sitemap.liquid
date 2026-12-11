@@ -12,7 +12,7 @@
 <section class="blko-vm-sitemap blko-vm-scheme-porcelain" aria-labelledby="VmSitemap-{{ block_id }}">
   <div class="blko-vm-container">
     <header class="blko-vm-sitemap__head">
-      <h1 id="VmSitemap-{{ block_id }}" class="blko-vm-display" data-vm-reveal="lines">{{ page.title | escape }}</h1>
+      <h1 id="VmSitemap-{{ block_id }}" class="blko-vm-display" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>
       <div class="blko-vm-sitemap__intro" data-vm-reveal="up">
         <div class="blko-vm-lead"><p>{{ 'vm.sitemap.lede' | t }}</p></div>
         <form class="blko-vm-sitemap__search" action="{{ routes.search_url }}" method="get" role="search">
@@ -31,7 +31,7 @@
           <li><a href="#VmMapCollections-{{ block_id }}">{{ 'vm.sitemap.collections' | t }}</a></li>
           <li><a href="#VmMapProducts-{{ block_id }}">{{ 'vm.sitemap.products' | t }}</a></li>
           <li><a href="#VmMapPages-{{ block_id }}">{{ 'vm.sitemap.pages' | t }}</a></li>
-          {%- if journal != blank -%}<li><a href="#VmMapBlog-{{ block_id }}">{{ journal.title | escape }}</a></li>{%- endif -%}
+          {%- if journal != blank -%}<li><a href="#VmMapBlog-{{ block_id }}">{{ journal.title | escape_once }}</a></li>{%- endif -%}
           <li><a href="#VmMapHelp-{{ block_id }}">{{ 'vm.sitemap.help' | t }}</a></li>
         </ul>
       </nav>
@@ -41,11 +41,11 @@
               <h2 class="blko-vm-sitemap__title" id="VmMapTitle-menu-main">{{ 'vm.sitemap.shop' | t }}</h2><ul class="blko-vm-sitemap__links blko-vm-sitemap__links--tree" role="list" data-vm-reveal="stagger">
                 {%- for link in menu.links -%}
                   <li>
-                    <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                    <a href="{{ link.url }}">{{ link.title | escape_once }}</a>
                     {%- if link.links.size > 0 -%}
                       <ul role="list">
                         {%- for child in link.links -%}
-                          <li><a href="{{ child.url }}">{{ child.title | escape }}</a>
+                          <li><a href="{{ child.url }}">{{ child.title | escape_once }}</a>
                           </li>
                         {%- endfor -%}
                       </ul>
@@ -65,7 +65,7 @@
                     <span class="blko-vm-sitemap__thumb">
                       {%- if thumb != blank -%}<img src="{{ thumb | image_url: width: 160, height: 160, crop: 'center' }}" width="80" height="80" loading="lazy" alt="">{%- endif -%}
                     </span>
-                    <span class="blko-vm-sitemap__collection-name">{{ collection.title | escape }}</span>
+                    <span class="blko-vm-sitemap__collection-name">{{ collection.title | escape_once }}</span>
                     <span class="blko-vm-small">{{ 'vm.sitemap.products_count' | t: count: collection.products_count }}</span>
                   </a>
                 </li>
@@ -77,7 +77,7 @@
             <ul class="blko-vm-sitemap__links blko-vm-sitemap__links--columns" role="list" data-vm-reveal="stagger">
               {%- for product in all_products limit: 100 -%}
                 <li>
-                  <a href="{{ product.url }}">{{ product.title | escape }}</a>
+                  <a href="{{ product.url }}">{{ product.title | escape_once }}</a>
                 </li>
               {%- endfor -%}
             </ul>
@@ -95,11 +95,11 @@
         </section>
         {%- if journal != blank -%}
           <section class="blko-vm-sitemap__group" data-vm-reveal="blur" id="VmMapBlog-{{ block_id }}" aria-labelledby="VmMapBlogTitle-{{ block_id }}">
-            <h2 class="blko-vm-sitemap__title" id="VmMapBlogTitle-{{ block_id }}"><a href="{{ journal.url }}">{{ journal.title | escape }}</a></h2>
+            <h2 class="blko-vm-sitemap__title" id="VmMapBlogTitle-{{ block_id }}"><a href="{{ journal.url }}">{{ journal.title | escape_once }}</a></h2>
             <ul class="blko-vm-sitemap__articles" role="list" data-vm-reveal="stagger">
               {%- for article in journal.articles limit: 50 -%}
                 <li>
-                  <a href="{{ article.url }}">{{ article.title | escape }}</a>
+                  <a href="{{ article.url }}">{{ article.title | escape_once }}</a>
                   {{ article.published_at | time_tag: format: 'date', class: 'blko-vm-small' }}
                 </li>
               {%- endfor -%}
@@ -115,7 +115,7 @@
             <li><a href="{{ routes.account_login_url }}">{{ 'vm.sitemap.sign_in' | t }}</a></li>
             <li><a href="{{ routes.account_register_url }}">{{ 'vm.sitemap.register' | t }}</a></li>
             {%- for p in shop.policies -%}
-              <li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+              <li><a href="{{ p.url }}">{{ p.title | escape_once }}</a></li>
             {%- endfor -%}
           </ul>
         </section>

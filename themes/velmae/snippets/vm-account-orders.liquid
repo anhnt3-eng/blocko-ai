@@ -16,15 +16,15 @@
       <li>
         {%- if item.image -%}<img src="{{ item.image | image_url: width: 144 }}" alt="" loading="lazy" width="72" height="80">{%- endif -%}
         <div>
-          <a class="blko-vm-link" href="{{ item.url }}">{{ item.product.title | default: item.title | escape }}</a>
-          {%- if is_shade -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape }}</span>{%- endif -%}
+          <a class="blko-vm-link" href="{{ item.url }}">{{ item.product.title | default: item.title | escape_once }}</a>
+          {%- if is_shade -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape_once }}</span>{%- endif -%}
           <span class="blko-vm-small">{{ 'vm.account_main.quantity' | t: count: item.quantity }}</span>
         </div>
         {%- if item.variant.available -%}
           <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
             <input type="hidden" name="id" value="{{ item.variant_id }}">
             <input type="hidden" name="quantity" value="1">
-            <button type="submit" data-added="{{ 'blko_vm.added' | t | escape }}" class="blko-vm-button blko-vm-button--outline">{% if is_shade %}{{ 'vm.account_main.reorder_shade' | t: shade: item.variant.title }}{% else %}{{ 'vm.account_main.reorder' | t }}{% endif %}</button>
+            <button type="submit" data-added="{{ 'blko_vm.added' | t | escape_once }}" class="blko-vm-button blko-vm-button--outline">{% if is_shade %}{{ 'vm.account_main.reorder_shade' | t: shade: item.variant.title }}{% else %}{{ 'vm.account_main.reorder' | t }}{% endif %}</button>
             <span role="status" data-cart-status data-error="{{ 'vm.account_main.add_error' | t | escape }}"></span>
           </form>
         {%- endif -%}

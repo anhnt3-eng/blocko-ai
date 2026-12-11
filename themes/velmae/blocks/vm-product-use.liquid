@@ -36,7 +36,7 @@
             </button>
           </blko-vm-howto-video>
         {% elsif photo_use != blank -%}
-          <div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_use }}" alt="{{ product.title | escape }}" width="960" height="1080" loading="lazy"></div>
+          <div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_use }}" alt="{{ product.title | escape_once }}" width="960" height="1080" loading="lazy"></div>
         {% endif -%}
         <div class="blko-vm-pdp-copy">
           <h2 id="VmUse-product-story" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_use.heading' | t }}</h2>

@@ -87,8 +87,8 @@
 <section>
 <h3 class="blko-vm-h3">{{ depth_key | t }}</h3>
 <div class="blko-vm-shades-pair">
-{%- if tint_items != blank -%}<div><p>{{ tint.title | escape }}</p><ul role="list">{{ tint_items }}</ul></div>{%- endif -%}
-{%- if conc_items != blank -%}<div><p>{{ conc.title | escape }}</p><ul role="list">{{ conc_items }}</ul></div>{%- endif -%}
+{%- if tint_items != blank -%}<div><p>{{ tint.title | escape_once }}</p><ul role="list">{{ tint_items }}</ul></div>{%- endif -%}
+{%- if conc_items != blank -%}<div><p>{{ conc.title | escape_once }}</p><ul role="list">{{ conc_items }}</ul></div>{%- endif -%}
 </div>
 </section>
 {%- endif -%}

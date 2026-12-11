@@ -19,12 +19,12 @@
 {%- if p == blank or p.title == blank -%}{%- continue -%}{%- endif -%}
 {%- assign pi = p.featured_image -%}
 <li class="blko-vm-care-product">
-<a href="{{ p.url }}" aria-label="{{ p.title | escape }}" data-vm-reveal="image">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 608 }}" alt="" width="608" height="{{ 608 | divided_by: pi.aspect_ratio | round }}" loading="lazy">{%- endif -%}</a>
+<a href="{{ p.url }}" aria-label="{{ p.title | escape_once }}" data-vm-reveal="image">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 608 }}" alt="" width="608" height="{{ 608 | divided_by: pi.aspect_ratio | round }}" loading="lazy">{%- endif -%}</a>
 <div>
-<h3 class="blko-vm-h3">{{ p.title | escape }}</h3>
+<h3 class="blko-vm-h3">{{ p.title | escape_once }}</h3>
 {%- if p.metafields.custom.tagline.value != blank -%}<p>{{ p.metafields.custom.tagline.value | escape }}</p>{%- endif -%}
 <p>{% render 'blko-vm-price', variant: p.selected_or_first_available_variant, plain: true %}</p>
-<a class="blko-vm-link" href="{{ p.url }}">{{ 'vm.refill_main.view_product' | t: title: p.title | escape }}</a>
+<a class="blko-vm-link" href="{{ p.url }}">{{ 'vm.refill_main.view_product' | t: title: p.title | escape_once }}</a>
 </div>
 </li>
 {%- endfor -%}

@@ -23,7 +23,7 @@
         {%- endif -%}
       </div>
       <div class="blko-vm-p7-gift-copy">
-        <h1 class="blko-vm-h1">{{ card.title | escape }}</h1>
+        <h1 class="blko-vm-h1">{{ card.title | escape_once }}</h1>
         <p>{{ 'vm.gift_product.intro' | t }}</p>
         {%- if card.description != blank -%}<div>{{ card.description }}</div>{%- endif -%}
         <blko-vm-gift-recipient>

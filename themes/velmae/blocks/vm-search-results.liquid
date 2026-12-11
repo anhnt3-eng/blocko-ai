@@ -133,7 +133,7 @@
                   {%- when 'article', 'page' -%}
                     <article class="blko-vm-results-entry">
                       <span class="blko-vm-small">{% if item.object_type == 'article' %}{{ 'vm.search_results.article' | t }}{% else %}{{ 'vm.search_results.page' | t }}{% endif %}</span>
-                      <h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                      <h2><a href="{{ item.url }}">{{ item.title | escape_once }}</a></h2>
                       <p>{{ item.excerpt_or_content | default: item.content | strip_html | truncatewords: 26 | escape }}</p>
                     </article>
                 {%- endcase -%}

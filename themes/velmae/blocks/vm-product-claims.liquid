@@ -45,7 +45,7 @@
     <section class="blko-vm-pdp-claims" aria-labelledby="VmClaims-product-claims">
       <div class="blko-vm-pdp-wrap blko-vm-pdp-claims-grid{% if photo == blank and show_shades == false %} blko-vm-pdp-claims-grid--text{% endif %}">
         <div class="blko-vm-pdp-claims-copy">
-          <h2 id="VmClaims-product-claims" class="blko-vm-visually-hidden">{{ product.title | escape }}</h2>
+          <h2 id="VmClaims-product-claims" class="blko-vm-visually-hidden">{{ product.title | escape_once }}</h2>
           {% if claim_items != blank %}<ul class="blko-vm-pdp-claims-lines" role="list" data-vm-reveal="stagger">{{ claim_items }}</ul>{% endif -%}
           {% if result_items != blank -%}
             <ul class="blko-vm-pdp-claims-results" role="list">{{ result_items }}</ul>

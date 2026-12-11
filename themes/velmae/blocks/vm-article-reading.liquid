@@ -12,10 +12,10 @@
   <div class="blko-vm-content__wrap">
     <header class="blko-vm-content__mast blko-vm-content__article-head">
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
-        <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+        <a href="{{ blog.url }}">{{ blog.title | escape_once }}</a>
         {%- if art_tag != blank -%}<a href="{{ blog.url }}/tagged/{{ art_tag | handleize }}">{{ art_tag | escape }}</a>{%- endif -%}
       </nav>
-      <h1 class="blko-vm-display" data-vm-reveal="lines">{{ article.title | escape }}</h1>
+      <h1 class="blko-vm-display" data-vm-reveal="lines">{{ article.title | escape_once }}</h1>
       {%- if lede != blank -%}<p class="blko-vm-content__lede" data-vm-reveal="up">{{ lede }}</p>{%- endif -%}
       <div class="blko-vm-content__meta" data-vm-reveal="up">
         <span>{{ author | escape }}</span>

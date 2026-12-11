@@ -19,15 +19,15 @@
   <div class="blko-vm-content__wrap blko-vm-content__wrap--doc">
     <header class="blko-vm-content__mast blko-vm-content__policy-mast">
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
-        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><a href="{% render 'vm-url', to: 'legal' %}">{{ 'vm.policy.legal' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ pol.title | escape }}</span>
+        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><a href="{% render 'vm-url', to: 'legal' %}">{{ 'vm.policy.legal' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ pol.title | escape_once }}</span>
       </nav>
-      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ pol.title | escape }}</h1>
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ pol.title | escape_once }}</h1>
     </header>
     <blko-vm-contents class="blko-vm-content__doc" data-prefix="Policy">
       <nav class="blko-vm-content__toc" data-reading-nav hidden aria-label="{{ 'vm.policy.on_this_page' | t }}">
         <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
       </nav>
-      <div class="blko-vm-content__prose blko-vm-content__policy" data-reading-body data-vm-reveal="blur" data-vm-delay="1"><div class="shopify-policy__container"><div class="shopify-policy__title"><h2>{{ pol.title | escape }}</h2></div><div class="shopify-policy__body"><div class="rte">{{ pol.body }}</div></div></div></div>
+      <div class="blko-vm-content__prose blko-vm-content__policy" data-reading-body data-vm-reveal="blur" data-vm-delay="1"><div class="shopify-policy__container"><div class="shopify-policy__title"><h2>{{ pol.title | escape_once }}</h2></div><div class="shopify-policy__body"><div class="rte">{{ pol.body }}</div></div></div></div>
     </blko-vm-contents>
     {%- assign others = 0 -%}
     {%- for p in shop.policies -%}{%- if p.url != pol.url -%}{%- assign others = others | plus: 1 -%}{%- endif -%}{%- endfor -%}
@@ -38,7 +38,7 @@
           {%- for p in shop.policies -%}
             {%- if p.url != pol.url -%}
               <li><a class="blko-vm-content__card" href="{{ p.url }}">
-                <span class="blko-vm-content__card-title">{{ p.title | escape }}</span>
+                <span class="blko-vm-content__card-title">{{ p.title | escape_once }}</span>
                 <span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span>
               </a></li>
             {%- endif -%}

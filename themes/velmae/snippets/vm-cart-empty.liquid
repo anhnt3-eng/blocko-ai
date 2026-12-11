@@ -35,7 +35,7 @@
         <li>
           <a href="{{ product.url }}" data-vm-zoom>
             {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 280 | image_tag: widths: '120,180,280', sizes: '140px', loading: 'lazy', alt: '' }}{%- endif -%}
-            <strong>{{ product.title | escape }}</strong>
+            <strong>{{ product.title | escape_once }}</strong>
           </a>
           {% render 'blko-vm-price', variant: product.selected_or_first_available_variant %}
         </li>

@@ -20,7 +20,7 @@
     {%- if item.image -%}{{ item.image | image_url: width: 320 | image_tag: widths: '100,160,240,320', sizes: '(min-width: 900px) 120px, 84px', loading: 'lazy', alt: '' }}{%- endif -%}
   </a>
   <div class="blko-vm-bag-line-info">
-    <{{ heading_tag }}><a href="{{ item.url }}">{{ item.product.title | escape }}</a></{{ heading_tag }}>
+    <{{ heading_tag }}><a href="{{ item.url }}">{{ item.product.title | escape_once }}</a></{{ heading_tag }}>
     {%- if option_name == 'shade' -%}
       <p class="blko-vm-bag-shade">
         {%- liquid
@@ -67,7 +67,7 @@
         <a class="blko-vm-bag-shade-fallback" href="{{ item.url }}">{{ 'vm.cart_line.view_shades' | t }}</a>
       {%- endunless -%}
     {%- elsif item.product.has_only_default_variant == false -%}
-      <p>{{ item.variant.title | escape }}</p>
+      <p>{{ item.variant.title | escape_once }}</p>
     {%- endif -%}
     {%- if item.selling_plan_allocation -%}<p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
     {%- for property in item.properties -%}

@@ -27,8 +27,8 @@
         </form>
         <p class="blko-vm-content__quick-title" data-vm-reveal="up" data-vm-delay="2">{{ 'vm.404_recovery.or_go_straight_to' | t }}</p>
         <ul class="blko-vm-content__chips" data-vm-reveal="stagger">
-          {%- if tint != blank -%}<li><a class="blko-vm-content__chip" href="{{ tint.url }}">{{ tint.title | escape }}</a></li>{%- endif -%}
-          {%- if concealer != blank -%}<li><a class="blko-vm-content__chip" href="{{ concealer.url }}">{{ concealer.title | escape }}</a></li>{%- endif -%}
+          {%- if tint != blank -%}<li><a class="blko-vm-content__chip" href="{{ tint.url }}">{{ tint.title | escape_once }}</a></li>{%- endif -%}
+          {%- if concealer != blank -%}<li><a class="blko-vm-content__chip" href="{{ concealer.url }}">{{ concealer.title | escape_once }}</a></li>{%- endif -%}
           {%- if finder != blank -%}<li><a class="blko-vm-content__chip" href="{{ finder }}">{{ 'vm.404_recovery.find_your_shade' | t }}</a></li>{%- endif -%}
           <li><a class="blko-vm-content__chip" href="{{ routes.all_products_collection_url }}">{{ 'vm.404_recovery.shop_everything' | t }}</a></li>
           <li><a class="blko-vm-content__chip" href="{{ routes.root_url }}">{{ 'vm.404_recovery.home_page' | t }}</a></li>

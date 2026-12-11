@@ -33,7 +33,7 @@
 <li><a class="blko-vm-home-programs-row" href="{{ hp_kit.url }}" data-row="kit">
               <span class="blko-vm-home-programs-media" aria-hidden="true"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--programs--sample-kit.webp' %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 62%;"></span>
               <span class="blko-vm-home-programs-text">
-                <span class="blko-vm-home-programs-name">{{ hp_kit.title | escape }}<span class="blko-vm-home-programs-price">{{ hp_kit.price | money_without_trailing_zeros }}</span></span>{% if hp_kit.description != blank %}<span class="blko-vm-home-programs-note">{{ hp_kit.description | strip_html | truncate: 90 }}</span>{% endif %}</span>
+                <span class="blko-vm-home-programs-name">{{ hp_kit.title | escape_once }}<span class="blko-vm-home-programs-price">{{ hp_kit.price | money_without_trailing_zeros }}</span></span>{% if hp_kit.description != blank %}<span class="blko-vm-home-programs-note">{{ hp_kit.description | strip_html | truncate: 90 }}</span>{% endif %}</span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
             </a></li>
 {%- endif -%}

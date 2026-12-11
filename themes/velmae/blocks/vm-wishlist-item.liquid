@@ -13,7 +13,7 @@
     {% render 'blko-vm-wish-heart', product: product, variant: wi_variant %}
   </div>
   <div class="blko-vm-saved-card__body">
-    <h2 class="blko-vm-card-name"><a class="blko-vm-saved-card__link" href="{{ wi_url }}">{{ product.title | escape }}</a></h2><p class="blko-vm-saved-card__shade">{% unless product.has_only_default_variant %}{{ wi_variant.title | escape }}{% endunless %}</p>{% render 'blko-vm-price', variant: wi_variant %}
+    <h2 class="blko-vm-card-name"><a class="blko-vm-saved-card__link" href="{{ wi_url }}">{{ product.title | escape_once }}</a></h2><p class="blko-vm-saved-card__shade">{% unless product.has_only_default_variant %}{{ wi_variant.title | escape_once }}{% endunless %}</p>{% render 'blko-vm-price', variant: wi_variant %}
   </div>
   {%- if wi_variant.available -%}
     <form class="blko-vm-saved-card__buy" method="post" action="{{ routes.cart_add_url }}" data-vm-cart-add>

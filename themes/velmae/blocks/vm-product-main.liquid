@@ -53,7 +53,7 @@
     {% for component in component_products -%}
       {% capture component_photo %}{% render 'blko-vm-variant-image', product: component %}{% endcapture -%}
       {% if component_photo != blank -%}
-        <figure class="blko-vm-product-image"><img src="{{ component_photo }}" alt="{{ component.title | escape }}" width="720" height="900" loading="lazy"><figcaption>{{ component.title | escape }}</figcaption></figure>
+        <figure class="blko-vm-product-image"><img src="{{ component_photo }}" alt="{{ component.title | escape_once }}" width="720" height="900" loading="lazy"><figcaption>{{ component.title | escape_once }}</figcaption></figure>
       {% endif -%}
     {% endfor -%}
   {% endcapture -%}
@@ -76,7 +76,7 @@
       assign show_bundle = true
     endif
   -%}
-  <blko-vm-product class="blko-vm-product blko-vm-scheme-porcelain" data-handle="{{ handle | escape }}" data-id="{{ product.id }}" data-url="{{ product.url }}" data-title="{{ product.title | escape }}" data-image="{{ pack_url | escape }}" data-t-in-stock="{{ 'vm.product_main.in_stock' | t | escape }}" data-t-sold-out="{{ 'vm.product_main.sold_out' | t | escape }}" data-t-unavailable="{{ 'vm.product_main.unavailable' | t | escape }}" data-t-restock="{{ 'vm.product_main.restock_prefix' | t | escape }}" data-t-show-image="{{ 'vm.product_main.show_image' | t | escape }}" data-t-pair-added="{{ 'vm.product_main.pair_added' | t | escape }}" data-t-pair-error="{{ 'vm.product_main.pair_error' | t | escape }}">
+  <blko-vm-product class="blko-vm-product blko-vm-scheme-porcelain" data-handle="{{ handle | escape_once }}" data-id="{{ product.id }}" data-url="{{ product.url }}" data-title="{{ product.title | escape_once }}" data-image="{{ pack_url | escape_once }}" data-t-in-stock="{{ 'vm.product_main.in_stock' | t | escape_once }}" data-t-sold-out="{{ 'vm.product_main.sold_out' | t | escape_once }}" data-t-unavailable="{{ 'vm.product_main.unavailable' | t | escape_once }}" data-t-restock="{{ 'vm.product_main.restock_prefix' | t | escape_once }}" data-t-show-image="{{ 'vm.product_main.show_image' | t | escape_once }}" data-t-pair-added="{{ 'vm.product_main.pair_added' | t | escape_once }}" data-t-pair-error="{{ 'vm.product_main.pair_error' | t | escape_once }}">
     <div class="blko-vm-product-grid">
       <div class="blko-vm-product-media" data-vm-reveal="image">
         <div class="blko-vm-product-thumbs" data-vm-thumbs-wrap hidden>
@@ -88,7 +88,7 @@
           <div class="blko-vm-product-gallery" role="region" tabindex="0" aria-label="{{ 'vm.product_main.gallery' | t }}" data-vm-gallery>
             {% if primary != blank -%}
               <figure class="blko-vm-product-image blko-vm-product-image--hero">
-                <img src="{{ primary }}" alt="{{ product.title | escape }}{% unless product.has_only_default_variant %}, {{ selected.title | escape }}{% endunless %}" width="900" height="1125" loading="eager" fetchpriority="high" data-vm-main-image>
+                <img src="{{ primary }}" alt="{{ product.title | escape_once }}{% unless product.has_only_default_variant %}, {{ selected.title | escape_once }}{% endunless %}" width="900" height="1125" loading="eager" fetchpriority="high" data-vm-main-image>
               </figure>
             {% endif -%}
             {{ set_photos -}}
@@ -114,7 +114,7 @@
               -%}
               {% if url != blank -%}
                 <figure class="blko-vm-product-image">
-                  <img src="{{ url }}" alt="{{ product.title | escape }}: {{ caption | downcase }}"{% if mode == 1 %} data-vm-skin-image{% elsif mode == 2 %} data-vm-swatch-image{% endif %} width="900" height="1125" loading="lazy">
+                  <img src="{{ url }}" alt="{{ product.title | escape_once }}: {{ caption | downcase }}"{% if mode == 1 %} data-vm-skin-image{% elsif mode == 2 %} data-vm-swatch-image{% endif %} width="900" height="1125" loading="lazy">
                 </figure>
               {% endif -%}
             {% endfor -%}
@@ -132,7 +132,7 @@
 
       <div class="blko-vm-product-buy" id="VmBuy-product-main">
         <div class="blko-vm-product-title">
-          <h1 data-vm-reveal="lines">{{ product.title | escape }}</h1>
+          <h1 data-vm-reveal="lines">{{ product.title | escape_once }}</h1>
           {% render 'blko-vm-wish-heart', product: product, variant: selected -%}
         </div>
         <div class="blko-vm-product-price" data-vm-price>{% render 'blko-vm-price', variant: selected, large: true %}</div>
@@ -149,11 +149,11 @@
               <label for="VmVariant-product-main">{% if option == 'shades' %}{{ 'vm.product_main.shade_range' | t }}{% elsif option == 'shade' and product.options.size == 1 %}{{ 'vm.product_main.shade' | t }}{% else %}{{ product.options | join: ' / ' | escape }}{% endif %}</label>
               <select name="id" id="VmVariant-product-main">
                 {% for variant in product.variants -%}
-                  <option value="{{ variant.id }}" data-options="{{ variant.options | json | escape }}" {% if variant.id == selected.id %}selected{% endif %}>{{ variant.title | escape }} &mdash; {{ variant.price | money_without_trailing_zeros }}{% unless variant.available %} ({{ 'vm.product_main.sold_out' | t }}){% endunless %}</option>
+                  <option value="{{ variant.id }}" data-options="{{ variant.options | json | escape_once }}" {% if variant.id == selected.id %}selected{% endif %}>{{ variant.title | escape_once }} &mdash; {{ variant.price | money_without_trailing_zeros }}{% unless variant.available %} ({{ 'vm.product_main.sold_out' | t }}){% endunless %}</option>
                 {% endfor -%}
               </select>
               <noscript><p>{{ 'vm.product_main.variant_links' | t }}</p><ul>
-                {% for variant in product.variants %}<li><a href="{{ product.url }}?variant={{ variant.id }}">{{ variant.title | escape }}</a></li>{% endfor -%}
+                {% for variant in product.variants %}<li><a href="{{ product.url }}?variant={{ variant.id }}">{{ variant.title | escape_once }}</a></li>{% endfor -%}
               </ul></noscript>
             </div>
             {% if product.options.size > 1 -%}
@@ -189,7 +189,7 @@
               {% for variant in product.variants -%}
                 <label class="blko-vm-product-range">
                   <input type="radio" name="vm_range_product_main" value="{{ variant.id }}"{% if selected.id == variant.id %} checked{% endif %}>
-                  <span>{{ variant.title | escape }}{% unless variant.available %} ({{ 'vm.product_main.sold_out' | t }}){% endunless %}</span>
+                  <span>{{ variant.title | escape_once }}{% unless variant.available %} ({{ 'vm.product_main.sold_out' | t }}){% endunless %}</span>
                 </label>
               {% endfor -%}
             </fieldset>
@@ -229,7 +229,7 @@
             {% assign bundle_image = bundle_image | strip -%}
             <a class="blko-vm-product-offer" href="{{ bundle_product.url }}">
               {% if bundle_image != blank %}<img src="{{ bundle_image }}" alt="" width="64" height="80" loading="lazy">{% endif -%}
-              <span><strong>{{ bundle_product.title | escape }}</strong><small>{{ 'vm.product_main.bundle_note' | t }}</small><span class="blko-vm-product-offer-cta">{% if bundle_product.options.first == 'Shade' %}{{ 'vm.product_main.select_shades' | t }}{% else %}{{ 'vm.product_main.view_set' | t }}{% endif %}, {% render 'blko-vm-price', amount: bundle_product.price, plain: true %} &rarr;</span></span>
+              <span><strong>{{ bundle_product.title | escape_once }}</strong><small>{{ 'vm.product_main.bundle_note' | t }}</small><span class="blko-vm-product-offer-cta">{% if bundle_product.options.first == 'Shade' %}{{ 'vm.product_main.select_shades' | t }}{% else %}{{ 'vm.product_main.view_set' | t }}{% endif %}, {% render 'blko-vm-price', amount: bundle_product.price, plain: true %} &rarr;</span></span>
             </a>
           {% endif -%}
           <button type="submit" class="blko-vm-button blko-vm-product-add" data-vm-add data-added="{{ 'vm.product_main.added' | t }}"{% unless selected.available %} disabled{% endunless %}>{{ add_label }}</button>
@@ -275,7 +275,7 @@
             <div class="blko-vm-product-pair-row">
               <a class="blko-vm-product-pair-item" href="{{ companion.url }}?variant={{ companion_variant.id }}">
                 {% if companion_image != blank %}<img src="{{ companion_image }}" alt="" width="80" height="100" loading="lazy">{% endif -%}
-                <span>{{ companion.title | escape }}{% unless companion.has_only_default_variant %}<small>{{ companion_variant.title | escape }}</small>{% endunless %}</span>
+                <span>{{ companion.title | escape_once }}{% unless companion.has_only_default_variant %}<small>{{ companion_variant.title | escape_once }}</small>{% endunless %}</span>
                 {% render 'blko-vm-price', variant: companion_variant -%}
               </a>
               <button type="button" class="blko-vm-button blko-vm-button--outline" data-vm-pair-add data-companion="{{ companion_variant.id }}">{{ 'vm.product_main.add_both' | t }}</button>
@@ -369,7 +369,7 @@
       <div class="blko-vm-product-sticky-inner">
         <span class="blko-vm-product-sticky-item">
           {% if pack_url != blank %}<img src="{{ pack_url }}" alt="" width="48" height="60" loading="lazy">{% endif -%}
-          <span class="blko-vm-product-sticky-name">{{ product.title | escape }}</span>
+          <span class="blko-vm-product-sticky-name">{{ product.title | escape_once }}</span>
         </span>
         <span class="blko-vm-product-sticky-shade">
           <span class="blko-vm-product-sticky-chip" data-vm-sticky-chip hidden></span>

@@ -26,7 +26,7 @@
           endif
         -%}
         {%- if sv_product != blank -%}
-      <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape }}"{% if forloop.first %} data-active{% endif %} >
+      <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape_once }}"{% if forloop.first %} data-active{% endif %} >
         <div class="blko-vm-home-shoppable-video-media">
             <video poster="{% render 'blko-img-url', name: sv_parts[1] %}" muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>
             <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
@@ -37,8 +37,8 @@
           <div class="blko-vm-home-shoppable-video-product">
             <a class="blko-vm-home-shoppable-video-product-link" href="{{ sv_product.url }}">
                 {%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 1024 | image_tag: width: 1024, height: 1536, alt: '', loading: 'lazy' }}{%- endif -%}
-              <span><strong>{{ sv_product.title | escape }}</strong>
-                <span class="blko-vm-home-shoppable-video-shade" data-video-shade-name>{{ sv_variant.title | escape }}</span>
+              <span><strong>{{ sv_product.title | escape_once }}</strong>
+                <span class="blko-vm-home-shoppable-video-shade" data-video-shade-name>{{ sv_variant.title | escape_once }}</span>
                 <span data-video-price>{% render 'blko-vm-price', variant: sv_variant, plain: true %}</span>
               </span>
             </a>

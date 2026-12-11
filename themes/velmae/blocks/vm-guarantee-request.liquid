@@ -34,13 +34,13 @@
                 <div class="blko-vm-pp-form__field blko-vm-pp-form__field--wide">
                   <label class="blko-vm-label" for="SwapRequest-request-product">{{ 'vm.guarantee_request.product' | t }}</label>
                   <select class="blko-vm-input" id="SwapRequest-request-product" name="contact[Product]" data-swap-product>
-                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<option value="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{{ swap_p.title | escape }}</option>{%- endif -%}{%- endfor -%}
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<option value="{{ swap_p.title | escape_once }}" data-handle="{{ swap_p.handle }}">{{ swap_p.title | escape_once }}</option>{%- endif -%}{%- endfor -%}
 
                   </select>
                 </div><div class="blko-vm-pp-form__field">
                   <label class="blko-vm-label" for="SwapRequest-request-have">{{ 'vm.guarantee_request.shade_you_have' | t }}</label>
                   <select class="blko-vm-input" id="SwapRequest-request-have" name="contact[Shade I have]" required data-swap-shade>
-                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape }}: {{ swap_v | escape }}">{{ swap_v | escape }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape_once }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape_once }}: {{ swap_v | escape_once }}">{{ swap_v | escape_once }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
 
                   </select>
                 </div>
@@ -48,7 +48,7 @@
                   <label class="blko-vm-label" for="SwapRequest-request-want">{{ 'vm.guarantee_request.shade_you_d_like' | t }}</label>
                   <select class="blko-vm-input" id="SwapRequest-request-want" name="contact[Shade I want]" data-swap-shade>
                     <option value="Not sure, please suggest">{{ 'vm.guarantee_request.not_sure_suggest_one' | t }}</option>
-                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape }}: {{ swap_v | escape }}">{{ swap_v | escape }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape_once }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape_once }}: {{ swap_v | escape_once }}">{{ swap_v | escape_once }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
 
                   </select>
                 </div>

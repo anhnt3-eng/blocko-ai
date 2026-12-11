@@ -23,8 +23,8 @@
 {%- assign skin = p.metafields.custom.on_skin.value | default: p.media[2].preview_image -%}
 <li class="blko-vm-pp-tile">
 <a class="blko-vm-pp-tile__link" href="{{ p.url }}">
-<span class="blko-vm-pp-tile__media">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: pi.aspect_ratio | round }}" loading="lazy" sizes="(min-width: 990px) 24vw, 70vw" alt="{{ p.title | escape }}">{%- endif -%}{%- if skin != blank -%}<img src="{{ skin | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: skin.aspect_ratio | round }}" loading="lazy" class="blko-vm-pp-tile__alt" sizes="(min-width: 990px) 24vw, 70vw" alt="">{%- endif -%}</span>
-<span class="blko-vm-pp-tile__name">{{ p.title | escape }}</span>{%- if p.metafields.custom.tagline.value != blank -%}<span class="blko-vm-pp-muted blko-vm-pp-tile__line">{{ p.metafields.custom.tagline.value | escape }}</span>{%- endif -%}<span class="blko-vm-pp-tile__meta">
+<span class="blko-vm-pp-tile__media">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: pi.aspect_ratio | round }}" loading="lazy" sizes="(min-width: 990px) 24vw, 70vw" alt="{{ p.title | escape_once }}">{%- endif -%}{%- if skin != blank -%}<img src="{{ skin | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: skin.aspect_ratio | round }}" loading="lazy" class="blko-vm-pp-tile__alt" sizes="(min-width: 990px) 24vw, 70vw" alt="">{%- endif -%}</span>
+<span class="blko-vm-pp-tile__name">{{ p.title | escape_once }}</span>{%- if p.metafields.custom.tagline.value != blank -%}<span class="blko-vm-pp-muted blko-vm-pp-tile__line">{{ p.metafields.custom.tagline.value | escape_once }}</span>{%- endif -%}<span class="blko-vm-pp-tile__meta">
 {% render 'blko-vm-price', variant: p.selected_or_first_available_variant %}
 {%- if p.variants.size > 1 -%}<span class="blko-vm-pp-muted">{{ 'vm.refer_rail.shades' | t: count: p.variants.size }}</span>{%- endif -%}
 </span>

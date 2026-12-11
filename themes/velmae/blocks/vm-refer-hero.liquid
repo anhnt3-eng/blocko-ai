@@ -22,7 +22,7 @@
 <h2 class="blko-vm-h3">{{ 'vm.refer_hero.your_invite_link' | t }}</h2>
 <p class="blko-vm-pp-muted">{{ 'vm.refer_hero.share_it_with_a' | t }}</p>
 <span class="blko-vm-c-skel" data-vm-skel aria-hidden="true"></span>
-<blko-vm-refer-share hidden data-title="{{ shop.name | escape }}">
+<blko-vm-refer-share hidden data-title="{{ shop.name | escape_once }}">
 <div class="blko-vm-refer-hero__link"><input class="blko-vm-input" type="text" readonly value="" aria-label="{{ 'vm.refer_hero.your_invite_link' | t | escape }}"><button class="blko-vm-button" type="button" data-copy>{{ 'vm.refer_hero.copy_link' | t }}</button></div>
 <button class="blko-vm-button blko-vm-button--outline" type="button" data-share hidden>{{ 'vm.refer_hero.share' | t }}</button>
 <p class="blko-vm-refer-hero__status" data-status role="status"></p>

@@ -25,7 +25,7 @@
           <div class="blko-vm-search-group">
             
               <h3 id="SearchPopular-overlay-group__search-overlay">{{ 'vm.search_overlay.popular_searches' | t }}</h3>
-              <ul class="blko-vm-search-terms" id="SearchPopularList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPopular-overlay-group__search-overlay">{%- for sp in collections -%}{%- if sp.handle == 'all' or sp.handle == 'frontpage' or sp.products_count == 0 or forloop.index > 7 -%}{%- continue -%}{%- endif -%}<li role="option" id="SearchTerm-overlay-group__search-overlay-{{ forloop.index }}" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q={{ sp.title | url_encode }}&amp;options%5Bprefix%5D=last">{{ sp.title | escape }}</a></li>{%- endfor -%}</ul>
+              <ul class="blko-vm-search-terms" id="SearchPopularList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPopular-overlay-group__search-overlay">{%- for sp in collections -%}{%- if sp.handle == 'all' or sp.handle == 'frontpage' or sp.products_count == 0 or forloop.index > 7 -%}{%- continue -%}{%- endif -%}<li role="option" id="SearchTerm-overlay-group__search-overlay-{{ forloop.index }}" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q={{ sp.title | url_encode }}&amp;options%5Bprefix%5D=last">{{ sp.title | escape_once }}</a></li>{%- endfor -%}</ul>
             
             {%- if pages['shade-finder'] != blank -%}<p class="blko-vm-search-finder">{{ 'vm.search_overlay.looking_for_a_match' | t }} <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.search_overlay.find_your_shade' | t }}</a></p>{%- endif -%}
           </div>
@@ -40,7 +40,7 @@
   <a href="{{ sp_item.url }}" tabindex="-1">
     <span class="blko-vm-search-thumb">{%- if sp_item.featured_image != blank -%}<img src="{{ sp_item.featured_image | image_url: width: 240 }}" width="240" height="{{ 240 | divided_by: sp_item.featured_image.aspect_ratio | round }}" sizes="120px" loading="lazy" alt="">{%- endif -%}</span>
     <span class="blko-vm-search-card-text">
-      <span class="blko-vm-search-card-title">{{ sp_item.title | escape }}</span>
+      <span class="blko-vm-search-card-title">{{ sp_item.title | escape_once }}</span>
       <span class="blko-vm-price">{{ sp_item.price | money_without_trailing_zeros }}</span>
       {%- render 'blko-vm-rating', product: sp_item -%}
     </span>

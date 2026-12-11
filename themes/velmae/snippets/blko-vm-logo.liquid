@@ -19,5 +19,5 @@
   {%- assign logo_class = class | append: ' blko-vm-logo-img' -%}
   {{ logo | image_url: width: 640 | image_tag: class: logo_class, alt: shop.name, width: logo_width | default: 140, style: logo_style }}
 {%- else -%}
-  <span class="{{ class }} blko-vm-logo-text{{ text_size }}">{{ shop.name | escape }}</span>
+  <span class="{{ class }} blko-vm-logo-text{{ text_size }}">{{ shop.name | escape_once }}</span>
 {%- endif -%}

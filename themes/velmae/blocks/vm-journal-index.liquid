@@ -12,7 +12,7 @@
     -%}
     <div class="blko-vm-content__blog-top">
       <header class="blko-vm-content__mast">
-        <h1 class="blko-vm-display" data-vm-reveal="lines">{{ blog.title | escape }}</h1>
+        <h1 class="blko-vm-display" data-vm-reveal="lines">{{ blog.title | escape_once }}</h1>
         <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.journal_index.lede' | t }}</p>
       </header>
       {%- if blog.all_tags.size > 0 -%}
@@ -33,7 +33,7 @@
             </span>
           {%- endif -%}
           <div data-vm-reveal="up">
-            <h2 class="blko-vm-h2">{{ lead.title | escape }}</h2>
+            <h2 class="blko-vm-h2">{{ lead.title | escape_once }}</h2>
             <p>{{ lead.excerpt_or_content | strip_html | truncate: 140 }}</p>
             <span class="blko-vm-content__more">{{ 'vm.journal_index.read_the_guide' | t }} <span aria-hidden="true">→</span></span>
           </div>
@@ -50,7 +50,7 @@
                   </span>
                 {%- endif -%}
                 {%- if article.tags.size > 0 -%}<span class="blko-vm-content__label">{{ article.tags.first | escape }}</span>{%- endif -%}
-                <h2 class="blko-vm-content__h3">{{ article.title | escape }}</h2>
+                <h2 class="blko-vm-content__h3">{{ article.title | escape_once }}</h2>
                 <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
               </a>
             </li>

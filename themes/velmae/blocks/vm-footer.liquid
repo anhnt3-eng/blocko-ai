@@ -25,7 +25,7 @@
 
     <div class="blko-vm-footer-main">
       <div class="blko-vm-footer-brand-col">
-        <a class="blko-vm-footer-brand" href="{% render 'vm-url', to: 'index' %}">{% if settings.logo != blank %}<img src="{{ settings.logo | image_url: width: 814 }}" class="blko-vm-footer-logo" width="814" height="229" alt="{{ shop.name | escape }}">{% else %}{% render 'blko-vm-logo', class: 'blko-vm-footer-logo' %}{% endif %}</a>
+        <a class="blko-vm-footer-brand" href="{% render 'vm-url', to: 'index' %}">{% if settings.logo != blank %}<img src="{{ settings.logo | image_url: width: 814 }}" class="blko-vm-footer-logo" width="814" height="229" alt="{{ shop.name | escape_once }}">{% else %}{% render 'blko-vm-logo', class: 'blko-vm-footer-logo' %}{% endif %}</a>
         {%- if shop.description != blank -%}<p class="blko-vm-footer-line">{{ shop.description | strip_html | truncate: 90 | escape }}</p>{%- endif -%}
 
           <ul class="blko-vm-footer-promises" role="list" aria-label="{{ 'vm.footer.our_promises' | t }}">
@@ -111,7 +111,7 @@
     </div>
 
     <div class="blko-vm-footer-base">
-      <small class="blko-vm-footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+      <small class="blko-vm-footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape_once }}</small>
       <nav class="blko-vm-footer-legal" aria-label="{{ 'vm.footer.store_policies' | t }}">
         <ul role="list">
           <li><a href="{% render 'vm-url', to: 'policy-privacy-policy' %}">{{ 'vm.footer.privacy_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.footer.refund_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.footer.shipping_policy' | t }}</a></li><li><a href="{% render 'vm-url', to: 'policy-terms-of-service' %}">{{ 'vm.footer.terms_of_service' | t }}</a></li>

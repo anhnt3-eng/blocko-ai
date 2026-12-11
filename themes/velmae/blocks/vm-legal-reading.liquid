@@ -14,12 +14,12 @@
   <div class="blko-vm-content__wrap blko-vm-content__wrap--doc">
     <header class="blko-vm-content__mast">
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
-        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span>
+        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape_once }}</span>
       </nav>
-      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape }}</h1><p class="blko-vm-content__lede" data-vm-reveal="blur" data-vm-delay="2">{{ 'vm.legal_reading.lede' | t }}</p></header><ul class="blko-vm-content__cards" data-vm-reveal="stagger" aria-label="{{ 'vm.legal_reading.cards_label' | t }}">
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1><p class="blko-vm-content__lede" data-vm-reveal="blur" data-vm-delay="2">{{ 'vm.legal_reading.lede' | t }}</p></header><ul class="blko-vm-content__cards" data-vm-reveal="stagger" aria-label="{{ 'vm.legal_reading.cards_label' | t }}">
       {%- for p in shop.policies -%}
         <li><a class="blko-vm-content__card" href="{{ p.url }}">
-                <span class="blko-vm-content__card-title">{{ p.title | escape }}</span>
+                <span class="blko-vm-content__card-title">{{ p.title | escape_once }}</span>
                 <p>{{ p.body | strip_html | truncate: 100 }}</p>
                 <span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span>
               </a></li>

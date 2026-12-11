@@ -53,7 +53,7 @@
       -%}
       <div class="blko-vm-collection-bar" data-vm-reveal="draw">
         <nav class="blko-vm-collection-crumbs" aria-label="{{ 'vm.collection_grid.breadcrumb' | t }}">
-          <a href="{{ routes.root_url }}">{{ 'vm.collection_grid.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ shelf.title | default: default_title | escape }}</span>
+          <a href="{{ routes.root_url }}">{{ 'vm.collection_grid.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ shelf.title | default: default_title | escape_once }}</span>
         </nav>
         <div class="blko-vm-collection-summary">
           <p class="blko-vm-collection-count">{{ 'vm.collection_grid.count' | t: count: paginate.items }}</p>
@@ -132,7 +132,7 @@
       </div>
       <div class="blko-vm-collection-board{% if show_banner %} blko-vm-collection-board--banner{% endif %}">
         <header class="blko-vm-collection-intro">
-          <h1 id="Browse-{{ block_id }}" class="blko-vm-collection-title" data-vm-reveal="lines">{{ shelf.title | default: default_title | escape }}</h1>
+          <h1 id="Browse-{{ block_id }}" class="blko-vm-collection-title" data-vm-reveal="lines">{{ shelf.title | default: default_title | escape_once }}</h1>
           {%- if shelf.description != blank -%}
             <p class="blko-vm-collection-line" data-vm-reveal="up">{{ shelf.description | strip_html | truncatewords: 30 | escape }}</p>
           {%- endif -%}

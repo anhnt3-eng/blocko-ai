@@ -37,9 +37,9 @@
             {%- assign swatch = '' -%}
             {%- if last_value != blank -%}{%- capture swatch %}{% render 'blko-vm-shade-colour', value: last_value %}{% endcapture -%}{%- endif -%}
             {%- if swatch != blank -%}<span class="blko-vm-care-swatch" style="--blko-vm-swatch: {{ swatch | strip }}" aria-hidden="true"></span>{%- endif %}
-            <span>{{ last_item.variant.title | escape }}</span>
+            <span>{{ last_item.variant.title | escape_once }}</span>
           </p>
-          <p class="blko-vm-small">{{ last_item.product.title | escape }}</p>
+          <p class="blko-vm-small">{{ last_item.product.title | escape_once }}</p>
           {%- if last_item.variant.available -%}
             <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
               <input type="hidden" name="id" value="{{ last_item.variant_id }}">

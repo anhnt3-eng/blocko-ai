@@ -25,7 +25,7 @@
 <li class="blko-vm-cat" data-cat >
   <a class="blko-vm-cat-link" href="{{ cat_collection.url }}">
     <span class="blko-vm-cat-media">{% if cat_image != blank %}<img src="{{ cat_image | image_url: width: 1229 }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: {{ cat_parts[2] }};">{% else %}<img src="{% render 'blko-img-url', name: cat_parts[1] %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: {{ cat_parts[2] }};">{% endif %}</span>
-    <span class="blko-vm-cat-name">{{ cat_collection.title | escape }}</span>
+    <span class="blko-vm-cat-name">{{ cat_collection.title | escape_once }}</span>
   </a>
 </li>
         {%- endif -%}

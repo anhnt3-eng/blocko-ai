@@ -42,7 +42,7 @@
               <details class="blko-vm-pdp-full"><summary>{{ 'vm.product_ingredients.full_list' | t }}</summary><div>{{ details.ingredients | metafield_tag }}{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div></details>
             {% endif -%}
           </div>
-          {% if photo_texture != blank %}<div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_texture }}" alt="{{ product.title | escape }}" width="960" height="1080" loading="lazy"></div>{% endif -%}
+          {% if photo_texture != blank %}<div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_texture }}" alt="{{ product.title | escape_once }}" width="960" height="1080" loading="lazy"></div>{% endif -%}
         </div>
       </div>
     </section>

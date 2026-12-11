@@ -14,7 +14,7 @@
   </div>
   {%- if product != blank -%}
   <p class="blko-vm-home-reviews-foot">
-    <a href="{{ product.url }}">{{ product.title | escape }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
+    <a href="{{ product.url }}">{{ product.title | escape_once }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
   </p>
   {%- endif -%}
 </li>

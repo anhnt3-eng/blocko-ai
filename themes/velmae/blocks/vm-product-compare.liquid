@@ -23,8 +23,8 @@
         </div>
         <figure class="blko-vm-pdp-compare-figure" data-vm-reveal="image">
           <blko-vm-compare class="blko-vm-pdp-compare-stage" style="--vm-pos: 50%;">
-            <img src="{{ after_image | image_url: width: 1120 }}" alt="{{ lbl_after | escape }}: {{ product.title | escape }}" width="1120" height="1400" loading="lazy">
-            <img class="blko-vm-pdp-compare-before" src="{{ before_image | image_url: width: 1120 }}" alt="{{ lbl_before | escape }}: {{ product.title | escape }}" width="1120" height="1400" loading="lazy">
+            <img src="{{ after_image | image_url: width: 1120 }}" alt="{{ lbl_after | escape_once }}: {{ product.title | escape_once }}" width="1120" height="1400" loading="lazy">
+            <img class="blko-vm-pdp-compare-before" src="{{ before_image | image_url: width: 1120 }}" alt="{{ lbl_before | escape_once }}: {{ product.title | escape_once }}" width="1120" height="1400" loading="lazy">
             <span class="blko-vm-pdp-compare-label blko-vm-pdp-compare-label--before" aria-hidden="true">{{ lbl_before }}</span>
             <span class="blko-vm-pdp-compare-label blko-vm-pdp-compare-label--after" aria-hidden="true">{{ lbl_after }}</span>
             <span class="blko-vm-pdp-compare-handle" aria-hidden="true"><span></span></span>
