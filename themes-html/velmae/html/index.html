@@ -881,13 +881,13 @@
     <div class="blko-vm-home-bestsellers-head">
       <h2 class="blko-vm-home-bestsellers-title" data-vm-reveal="up">Our favourites</h2>
       <div class="blko-vm-home-bestsellers-nav">
-        <div class="blko-vm-home-bestsellers-tabs" data-tabs aria-label="Product collections" hidden><button type="button" id="Tab-bestsellers-1" data-tab aria-controls="Shelf-bestsellers-1">Bestsellers</button><button type="button" id="Tab-bestsellers-2" data-tab aria-controls="Shelf-bestsellers-2">Complexion</button><button type="button" id="Tab-bestsellers-3" data-tab aria-controls="Shelf-bestsellers-3">Cheek and lip</button></div>
+        <div class="blko-vm-home-bestsellers-tabs" data-tabs role="tablist" aria-label="Product collections"><button type="button" id="Tab-bestsellers-1" data-tab role="tab" aria-selected="true" tabindex="0" aria-controls="Shelf-bestsellers-1">Bestsellers</button><button type="button" id="Tab-bestsellers-2" data-tab role="tab" aria-selected="false" tabindex="-1" aria-controls="Shelf-bestsellers-2">Complexion</button><button type="button" id="Tab-bestsellers-3" data-tab role="tab" aria-selected="false" tabindex="-1" aria-controls="Shelf-bestsellers-3">Cheek and lip</button></div>
         <a class="blko-vm-home-bestsellers-all" href="collection.html">Shop all <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="blko-vm-home-bestsellers-layout">
       
-      <div class="blko-vm-home-bestsellers-panels"><div data-blko-block="vm-home-bestsellers" id="Shelf-bestsellers-1" class="blko-vm-home-bestsellers-panel" data-panel >
+      <div class="blko-vm-home-bestsellers-panels"><div data-blko-block="vm-home-bestsellers" id="Shelf-bestsellers-1" class="blko-vm-home-bestsellers-panel" data-panel role="tabpanel" aria-labelledby="Tab-bestsellers-1">
       <h3 class="blko-vm-visually-hidden" data-shelf-heading>Bestsellers</h3>
       <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="Bestsellers products" data-vm-reveal="stagger">
         
@@ -1797,7 +1797,7 @@
     </div>
   
     
-    <div id="Shelf-bestsellers-2" class="blko-vm-home-bestsellers-panel" data-panel >
+    <div id="Shelf-bestsellers-2" class="blko-vm-home-bestsellers-panel" data-panel role="tabpanel" aria-labelledby="Tab-bestsellers-2" hidden>
       <h3 class="blko-vm-visually-hidden" data-shelf-heading>Complexion</h3>
       <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="Complexion products">
         
@@ -2251,7 +2251,7 @@
     </div>
   
     
-    <div id="Shelf-bestsellers-3" class="blko-vm-home-bestsellers-panel" data-panel >
+    <div id="Shelf-bestsellers-3" class="blko-vm-home-bestsellers-panel" data-panel role="tabpanel" aria-labelledby="Tab-bestsellers-3" hidden>
       <h3 class="blko-vm-visually-hidden" data-shelf-heading>Cheek and lip</h3>
       <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="Cheek and lip products">
         
