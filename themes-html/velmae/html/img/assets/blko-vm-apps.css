@@ -45,7 +45,9 @@ h3.vma__title{font-size:clamp(20px,2vw,26px)}
 .vma__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}.vma__stats div{padding:12px;border:1px solid var(--blko-line);border-radius:var(--blko-radius)}
 .vma__stats dt{color:var(--blko-body);font:400 14px/1.3 var(--blko-font)}.vma__stats dd{margin:4px 0 0;font:400 28px/1 var(--blko-heading-font)}
 .vma__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.vma-offers{padding:clamp(32px,4vw,56px) 0;background:var(--blko-bg-alt)}
+.vma-offers{padding:var(--blko-vm-section-gap,56px) 0;background:var(--blko-bg-alt)}
+.vma-offers>.vma__wrap>.vma__head{margin-bottom:var(--blko-vm-space-6,32px)}
+.vma-offers .vma--sub>.vma__head{margin:0 0 var(--blko-vm-space-4,16px)}
 .vma-offers .vma__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.vma__cols,.vma-offers .vma__cols{grid-template-columns:minmax(0,1fr)}.vma__stats{grid-template-columns:minmax(0,1fr)}}
 /* preview-only state picker (shown with ?states) */
@@ -73,3 +75,20 @@ html[data-vm-nopop] .vma-dock{display:none}
 
 .vma__card img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--blko-radius)}
 .vma__grid>*{min-width:0}
+
+/* native controls in the same family as the choice cards */
+.vma input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--blko-accent);cursor:pointer}
+.vma input[type=checkbox]:focus-visible,.vma input[type=radio]:focus-visible{outline:2px solid var(--blko-ink);outline-offset:2px}
+.vma select{min-height:40px;padding:0 12px;border:1px solid var(--blko-line);border-radius:var(--blko-radius);background:var(--blko-bg);color:var(--blko-ink);font:400 15px/1 var(--blko-font)}
+.vma select:focus-visible{outline:2px solid var(--blko-ink);outline-offset:2px}
+.vma__prod{grid-template-columns:20px 72px minmax(0,1fr) auto}
+.vma__prod b{display:block}
+.vma-offers .vma__total{margin-top:var(--blko-vm-space-4,16px)}
+
+.vma__gap{margin-top:var(--blko-vm-section-gap,56px)}
+.vma__empty--on{display:block}
+
+.vma__choice{flex-wrap:wrap;min-width:0;box-sizing:border-box}
+.vma__pill{white-space:nowrap}
+.vma__cols>*{min-width:0}
+.vma__choice small{white-space:nowrap}

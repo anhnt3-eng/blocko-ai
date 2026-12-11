@@ -3775,5 +3775,30 @@
       "classic": "{% form 'customer_address' %}, customer.addresses, customer.default_address",
       "new": "routes.account_profile_url or routes.account_url"
     }
+  },
+  "app_blocks": {
+    "subscribe": {
+      "block": "vm-app-subscribe",
+      "liquid": "product.selling_plan_groups, selling_plan.name, selling_plan.price_adjustments[0].value and value_type (percentage or fixed_amount), selling_plan_allocation.price",
+      "note": "The saving shown on the plan is the real price adjustment of the selling plan. No adjustment means no saving label. The HTML mock uses 10 percent, marked data-blko-mock."
+    },
+    "bundle-fbt": {
+      "endpoint": "/apps/blocko/bundles/together"
+    },
+    "bundle-qty": {
+      "endpoint": "/apps/blocko/bundles/quantity"
+    },
+    "cart-upsell": {
+      "endpoint": "/apps/blocko/recommendations"
+    },
+    "referral": {
+      "endpoint": "/apps/blocko/referral"
+    },
+    "blog": {
+      "endpoint": "/apps/blocko/blog"
+    },
+    "chat": {
+      "endpoint": "/apps/blocko/chat"
+    }
   }
 }

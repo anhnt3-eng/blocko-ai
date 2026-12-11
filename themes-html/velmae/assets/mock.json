@@ -125,10 +125,19 @@
   ]
  },
  "subscribe": {
-  "weeks": [
-   4,
-   8,
-   12
+  "plans": [
+   {
+    "weeks": 4,
+    "percent": 10
+   },
+   {
+    "weeks": 8,
+    "percent": 10
+   },
+   {
+    "weeks": 12,
+    "percent": 10
+   }
   ],
   "note": "Skip, pause or cancel before the next one ships."
  },
