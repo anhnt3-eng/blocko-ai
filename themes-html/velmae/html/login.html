@@ -49,7 +49,8 @@
       })(document.documentElement);
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
-  </head>
+  <link rel="stylesheet" href="img/assets/blko-vm-page-hero.css"><link rel="stylesheet" href="img/assets/blko-vm-icon-row.css"><link rel="stylesheet" href="img/assets/blko-vm-image-band.css"><link rel="stylesheet" href="img/assets/blko-vm-next-links.css"><link rel="stylesheet" href="img/assets/blko-vm-icon.css">
+</head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="/cart">
       <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">Skip to content</a>
@@ -736,6 +737,15 @@
 
 </div>
       <main id="blko-vm-main" class="blko-vm-main" tabindex="-1">
+<section data-blko-block="vm-page-hero" class="vm-ph vm-ph--compact" style="--vm-ph-pos:50% 55%">
+  <img class="vm-ph__img" src="img/assets/blko-vm-_lifestyle--vanity--oak-vanity.webp" alt="A bottle of skin tint and a cheek balm on an oak vanity in morning light" width="1229" height="1536" loading="eager" fetchpriority="high">
+  <div class="vm-ph__wrap"><div class="vm-ph__panel">
+    <nav class="vm-ph__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Sign in</span></nav>
+    <h1 class="vm-ph__title" data-vm-reveal="lines">Sign in</h1>
+    <p class="vm-ph__lede" data-vm-reveal="up">See the shades you ordered and find your order status.</p>
+    
+  </div></div>
+</section>
         
           <!-- part: login-main -->
 <div id="shopify-section-login-main" class="shopify-section">
@@ -744,7 +754,7 @@
 
 <section data-blko-block="vm-login-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container blko-vm-p7-login-layout">
-<div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">Sign in</h1><p class="blko-vm-small">See the shades you ordered and find your order status.</p><form method="post" action="login.html?scheme=porcelain#customer-login" id="customer-login" accept-charset="UTF-8"><input type="hidden" name="form_type" value="customer_login">
+<div class="blko-vm-p7-login-copy"><form method="post" action="login.html?scheme=porcelain#customer-login" id="customer-login" accept-charset="UTF-8"><input type="hidden" name="form_type" value="customer_login">
 
 <label class="blko-vm-p7-field" for="login-main-customer-email">Email<input class="blko-vm-input" id="login-main-customer-email" name="customer[email]" type="email" autocomplete="email" required></label><label class="blko-vm-p7-field" for="login-main-customer-password">Password<input class="blko-vm-input" id="login-main-customer-password" name="customer[password]" type="password" autocomplete="current-password" required></label>
 <button class="blko-vm-button" type="submit">Sign in</button>
@@ -760,7 +770,13 @@
 </section>
 </div>
         
-      </main>
+      <section data-blko-block="vm-icon-row" class="vm-ir vm-ir--alt vm-ir--media" style="--vm-ir-cols:2">
+  <div class="vm-ir__wrap"><figure class="vm-ir__media"><img src="img/assets/blko-vm-_lifestyle--home--brow.webp" alt="Brow gel and a brush in warm light" width="1229" height="1536" loading="lazy"></figure><div class="vm-ir__body">
+    <header class="vm-ir__head"><h2 class="vm-ir__title" data-vm-reveal="up">What your account keeps</h2><p class="vm-ir__lede">Everything you need after the first order.</p></header>
+    <ul class="vm-ir__list" data-vm-reveal="stagger"><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-swatch"/></svg></span><h3 class="vm-ir__name">Your shade</h3><p class="vm-ir__text">The last shade you ordered, ready to reorder.</p></li><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-package"/></svg></span><h3 class="vm-ir__name">Order status</h3><p class="vm-ir__text">Follow every parcel from the shipping email.</p><a class="vm-ir__link" href="order-tracking.html">Track an order<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a></li><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-heart"/></svg></span><h3 class="vm-ir__name">Saved shades</h3><p class="vm-ir__text">Products you are still considering.</p><a class="vm-ir__link" href="wishlist.html">Saved shades<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a></li></ul>
+  </div></div>
+</section>
+</main>
       <div id="shopify-section-footer-group__footer" class="shopify-section shopify-section-group-footer-group">
 <link rel="stylesheet" href="img/assets/blko-vm-footer.css">
 

@@ -1,0 +1,34 @@
+{
+  "note": "Data contract for the page-kit blocks added 2026-12-11 (HTML only, not yet ported to Liquid). Fallback chain D6: setting, then store data, then hide the whole section. Icons: one sprite (assets/blko-vm-icons.svg) that ports to snippets/vm-icon.liquid.",
+  "blocks": {
+    "vm-page-hero": {
+      "reads": {
+        "title": "page.title | article.title | collection.title | section setting",
+        "lede": "section setting, then page.metafields.custom.intro, then first sentence of page.content",
+        "image": "section setting image, then page.metafields.custom.hero_image, then article.image, then theme brand-kit hero image setting",
+        "facts": "section blocks (icon + text), claims only from shop policies or settings"
+      },
+      "fallback": ["image missing: token band (--blko-band) with a small icon, no grey box", "title missing: hide section"]
+    },
+    "vm-icon-row": {
+      "reads": {"items": "section blocks: icon (select from sprite), name, text, optional link", "photo": "section setting image (optional)"},
+      "fallback": ["no blocks: hide section", "no photo: list only"]
+    },
+    "vm-image-band": {
+      "reads": {"image": "section setting", "title": "section setting", "text": "section setting", "link": "section setting url + label"},
+      "fallback": ["no image: hide section", "no link: show text only"]
+    },
+    "vm-next-links": {
+      "reads": {"items": "section blocks: link (page, collection or article), image from the linked resource, title, text", "image": "linked resource featured image"},
+      "fallback": ["linked resource has no image: image from collection.image, then brand-kit image setting", "fewer than 2 links: hide section"]
+    },
+    "vm-page-rich": {
+      "reads": {"body": "page.content (merchant rich text, h2 and below)", "related": "linked list setting (menu) of related pages", "help": "section setting: title, text, contact page url"},
+      "fallback": ["no menu: hide the related card", "no contact page: hide the help card", "no page.content: hide whole section"]
+    },
+    "vm-page-rail": {
+      "reads": {"products": "section setting collection, first 4 products", "title": "section setting"},
+      "fallback": ["no collection setting: best-selling collection", "empty collection: hide section"]
+    }
+  }
+}

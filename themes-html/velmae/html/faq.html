@@ -49,7 +49,8 @@
       })(document.documentElement);
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
-  </head>
+  <link rel="stylesheet" href="img/assets/blko-vm-page-hero.css"><link rel="stylesheet" href="img/assets/blko-vm-icon-row.css"><link rel="stylesheet" href="img/assets/blko-vm-image-band.css"><link rel="stylesheet" href="img/assets/blko-vm-next-links.css"><link rel="stylesheet" href="img/assets/blko-vm-icon.css">
+</head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="/cart">
       <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">Skip to content</a>
@@ -736,18 +737,22 @@
 
 </div>
       <main id="blko-vm-main" class="blko-vm-main" tabindex="-1">
+<section data-blko-block="vm-page-hero" class="vm-ph" style="--vm-ph-pos:50% 35%">
+  <img class="vm-ph__img" src="img/assets/blko-vm-_lifestyle--people--daylight-touch-up.webp" alt="A person touching up their skin in daylight" width="1229" height="1536" loading="eager" fetchpriority="high">
+  <div class="vm-ph__wrap"><div class="vm-ph__panel">
+    <nav class="vm-ph__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">How can we help?</span></nav>
+    <h1 class="vm-ph__title" data-vm-reveal="lines">How can we help?</h1>
+    <p class="vm-ph__lede" data-vm-reveal="up">Find an answer about your shade, swap, delivery or prep.</p>
+    <ul class="vm-ph__facts" aria-label="At a glance"><li><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-swap"/></svg><span>Free shade swap within 30 days</span></li><li><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-truck"/></svg><span>Same-day dispatch before 2 pm</span></li><li><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-mail"/></svg><span>Replies within two working days</span></li></ul>
+  </div></div>
+</section>
         
           <!-- part: faq-search -->
 <div id="shopify-section-faq-search" class="shopify-section"><link rel="stylesheet" href="img/assets/blko-vm-about-editorial.css">
 <link rel="stylesheet" href="img/assets/blko-vm-c2-editorial.css">
 <script src="img/assets/blko-vm-faq-search.js" type="module"></script><section data-blko-block="vm-faq-search" class="blko-vm-content blko-vm-content--faq-search blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
-    <div class="blko-vm-content__faq-mast">
-      <header class="blko-vm-content__mast">
-        <nav class="blko-vm-content__crumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">How can we help?</span>
-        </nav>
-        <h1 class="blko-vm-display" data-vm-reveal="lines">How can we help?</h1><p class="blko-vm-content__lede" data-vm-reveal="up">Find an answer about your shade, swap, delivery or prep.</p><div class="blko-vm-content__faq-search" data-faq-control hidden>
+    <div class="blko-vm-content__faq-mast"><div class="blko-vm-content__faq-search" data-faq-control hidden>
           <label class="blko-vm-visually-hidden" for="HelpSearch-faq-search">Search help</label>
           <div>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
@@ -755,11 +760,7 @@
             <input class="blko-vm-input" id="HelpSearch-faq-search" type="search" placeholder="Search, for example: shipping" autocomplete="off" data-faq-input aria-controls="Faq-faq-search">
           </div>
           <p role="status" data-faq-status></p>
-        </div>
-      </header><div class="blko-vm-content__media" data-vm-reveal="image">
-          <img src="img/assets/blko-vm-_lifestyle--people--laughing-in-sun.webp" alt="A person laughing in warm afternoon light" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-demo-art>
         </div></div>
-
     <blko-vm-faq class="blko-vm-content__faq">
       <nav class="blko-vm-content__faq-topics" aria-label="Help topics" data-faq-topics data-vm-reveal="up">
         <ol><li><a href="#Faq-faq-search-shade" data-faq-topic="shade">Finding your shade <small>3</small></a></li><li><a href="#Faq-faq-search-swap" data-faq-topic="swap">Returns and exchanges <small>3</small></a></li><li><a href="#Faq-faq-search-shipping" data-faq-topic="shipping">Orders and shipping <small>3</small></a></li><li><a href="#Faq-faq-search-prep" data-faq-topic="prep">Using the products <small>3</small></a></li></ol>
@@ -831,7 +832,20 @@
 </section>
 </div>
         
-      </main>
+      <section data-blko-block="vm-icon-row" class="vm-ir vm-ir--alt vm-ir--media" style="--vm-ir-cols:2">
+  <div class="vm-ir__wrap"><figure class="vm-ir__media"><img src="img/assets/blko-vm-_lifestyle--people--holding-glass-bottle.webp" alt="A person holding a glass tint bottle" width="1229" height="1536" loading="lazy"></figure><div class="vm-ir__body">
+    <header class="vm-ir__head"><h2 class="vm-ir__title" data-vm-reveal="up">Other ways to reach us</h2><p class="vm-ir__lede">The counter team reads every message.</p></header>
+    <ul class="vm-ir__list" data-vm-reveal="stagger"><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-mail"/></svg></span><h3 class="vm-ir__name">Write to us</h3><p class="vm-ir__text">Reply within two working days.</p><a class="vm-ir__link" href="contact.html">Send a message<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a></li><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-clock"/></svg></span><h3 class="vm-ir__name">Our hours</h3><p class="vm-ir__text">Monday to Friday, 9 am to 5 pm Eastern.</p></li><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-package"/></svg></span><h3 class="vm-ir__name">Where is my order?</h3><p class="vm-ir__text">Check the latest update from the carrier.</p><a class="vm-ir__link" href="order-tracking.html">Track an order<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a></li><li class="vm-ir__item"><span class="vm-ir__icon"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-swatch"/></svg></span><h3 class="vm-ir__name">Find your shade</h3><p class="vm-ir__text">Start with depth and undertone.</p><a class="vm-ir__link" href="shade-finder.html">Open the shade finder<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a></li></ul>
+  </div></div>
+</section><section data-blko-block="vm-image-band" class="vm-ib vm-ib--left" style="--vm-ib-pos:50% 50%">
+  <img class="vm-ib__img" src="img/assets/blko-vm-_lifestyle--programs--sample-kit.webp" alt="The shade sample kit open on a table" width="1229" height="1536" loading="lazy">
+  <div class="vm-ib__wrap"><div class="vm-ib__panel">
+    <h2 class="vm-ib__title" data-vm-reveal="up">Try the shade along your jaw</h2>
+    <p class="vm-ib__text">Blend a little of each shade and look at the edges in daylight. The sample kit lets you try three before you commit.</p>
+    <a class="vm-ib__link" href="product-shade-sample-kit.html">Get the sample kit<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-arrow"/></svg></a>
+  </div></div>
+</section>
+</main>
       <div id="shopify-section-footer-group__footer" class="shopify-section shopify-section-group-footer-group">
 <link rel="stylesheet" href="img/assets/blko-vm-footer.css">
 

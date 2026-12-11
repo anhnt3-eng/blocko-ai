@@ -1,0 +1,348 @@
+{
+ "note": "Images used by the page-kit blocks. All are the store's own photos from assets. Codex generation was attempted for six scenes (ingredients macro, flat lay, hands blending, packaging, desk, linen) and failed: Codex usage limit reached. No generated image is in the theme.",
+ "images": [
+  {
+   "file": "img/assets/blko-vm-_lifestyle--collection-banners--shop-all.webp",
+   "size": [
+    1536,
+    658
+   ],
+   "kb": 86,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A wide shelf of Velmae products in natural light",
+   "pages": [
+    "404",
+    "sitemap"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--home--brow.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 432,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Brow gel and a brush in warm light",
+   "pages": [
+    "login",
+    "register"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--home--cheek-and-lip.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 319,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Cheek and lip balm in soft light",
+   "pages": [
+    "policy-terms-of-service",
+    "store-locator",
+    "wishlist"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--home--complexion.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 308,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Complexion products arranged in warm window light",
+   "pages": [
+    "policy-refund-policy",
+    "policy-terms-of-service"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--home--skin-prep.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 282,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Skin prep products on a bathroom shelf in daylight",
+   "pages": [
+    "gift-card",
+    "policy-privacy-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--people--blending-tint.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 359,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A person blending tint along the jaw",
+   "pages": [
+    "contact",
+    "order-tracking",
+    "policy-privacy-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--people--daylight-touch-up.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 352,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A person touching up their skin in daylight",
+   "pages": [
+    "faq"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--people--getting-ready-side-by-side.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 342,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Two people getting ready side by side",
+   "pages": [
+    "accessibility",
+    "policy-privacy-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--people--holding-glass-bottle.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 299,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A person holding a glass tint bottle",
+   "pages": [
+    "faq",
+    "policy-terms-of-service"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--people--morning-mirror.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 187,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A person checking their skin in a mirror in the morning",
+   "pages": [
+    "account",
+    "legal",
+    "policy-shipping-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--programs--sample-kit.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 383,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "The shade sample kit open on a table",
+   "pages": [
+    "faq",
+    "gift-card",
+    "order-tracking",
+    "store-locator",
+    "wishlist"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--programs--shade-finder.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 360,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Shade finder swatches on a table",
+   "pages": [
+    "account",
+    "page",
+    "sitemap",
+    "store-locator"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--textures--balm-finger-swipe.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 288,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A swipe of balm on a fingertip",
+   "pages": [
+    "policy-privacy-policy",
+    "policy-shipping-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--textures--tint-drop-on-glass.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 133,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A drop of tint on glass",
+   "pages": [
+    "policy-shipping-policy",
+    "store-locator"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "kb": 257,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Limestone windowsill in soft morning light with a few makeup pieces",
+   "pages": [
+    "contact",
+    "order-tracking",
+    "page",
+    "policy-shipping-policy"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--vanity--limestone-vanity.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 202,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Complexion products on a limestone vanity",
+   "pages": [
+    "legal",
+    "store-locator"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--vanity--morning-counter.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "kb": 225,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Tint, mascara and a balm on a sunlit counter with a mirror",
+   "pages": [
+    "accessibility"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-_lifestyle--vanity--oak-vanity.webp",
+   "size": [
+    1229,
+    1536
+   ],
+   "kb": 345,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light",
+   "pages": [
+    "legal",
+    "login",
+    "policy-refund-policy",
+    "register"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-rail-brow.webp",
+   "size": [
+    540,
+    720
+   ],
+   "kb": 12,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Setting a brow with gel",
+   "pages": [
+    "policy-terms-of-service",
+    "search"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-rail-lip.webp",
+   "size": [
+    540,
+    720
+   ],
+   "kb": 10,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Lip balm on the lips",
+   "pages": [
+    "account",
+    "contact",
+    "search"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-rail-tint-pat.webp",
+   "size": [
+    540,
+    720
+   ],
+   "kb": 13,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Patting tint onto the cheek",
+   "pages": [
+    "404",
+    "account",
+    "search"
+   ]
+  },
+  {
+   "file": "img/assets/blko-vm-rail-under-eye.webp",
+   "size": [
+    540,
+    720
+   ],
+   "kb": 15,
+   "source": "own",
+   "slot": "vm-page-hero / vm-icon-row / vm-image-band / vm-next-links",
+   "alt": "Concealer under the eye",
+   "pages": [
+    "account",
+    "policy-refund-policy",
+    "search"
+   ]
+  }
+ ]
+}
