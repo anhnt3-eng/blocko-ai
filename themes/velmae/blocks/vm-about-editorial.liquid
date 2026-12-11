@@ -20,7 +20,7 @@
   assign ae_img2 = block.settings.image_2
   assign ae_title = page.title | default: shop.name
   assign ae_show = false
-  if ae_lede != blank or ae_steps or ae_has_promise or ae_img1 != blank or ae_img2 != blank
+  if ae_title != blank or ae_lede != blank or ae_steps or ae_has_promise or ae_img1 != blank or ae_img2 != blank
     assign ae_show = true
   endif
 -%}

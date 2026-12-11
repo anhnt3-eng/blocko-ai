@@ -1,5 +1,5 @@
 {%- doc -%}
-  Theme tokens: font_picker fonts (font_face loads from the Shopify font CDN, so Canvas drafts show them) and the Velmae variables, every value from theme settings with a Liquid fallback (Canvas does not apply schema defaults).
+  Theme tokens: Rethink Sans from font_picker + font_face (Shopify font CDN), Libre Caslon Display from Content > Files via blko-img-url (not in the font library). Neither uses asset_url, which fails in Canvas drafts and the Velmae variables, every value from theme settings with a Liquid fallback (Canvas does not apply schema defaults).
 {%- enddoc -%}
 {%- comment -%} Brand colours: shop.brand (Settings > Brand) feeds the tokens when the theme setting is blank; the Velmae palette is only the fallback. Text pairs are forced to >= 4.5 contrast. {%- endcomment -%}
 {%- liquid
@@ -56,7 +56,13 @@
 -%}
 <style>
       
-        {%- if settings.font_heading != blank -%}{{ settings.font_heading | font_face: font_display: 'swap' }}{%- endif -%}
+        {%- capture font_caslon -%}{%- render 'blko-img-url', name: 'blko-vm-caslon.woff2' -%}{%- endcapture -%}
+        @font-face {
+          font-family: "Libre Caslon Display";
+          src: url({{ font_caslon | strip }}) format("woff2");
+          font-weight: 400;
+          font-display: swap;
+        }
         {%- if settings.font_body != blank -%}
           {{ settings.font_body | font_face: font_display: 'swap' }}
           {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}

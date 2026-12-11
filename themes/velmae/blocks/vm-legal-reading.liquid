@@ -25,7 +25,7 @@
         <nav class="blko-vm-content__toc" data-reading-nav hidden data-vm-reveal="blur" aria-label="{{ 'vm.policy.on_this_page' | t }}">
           <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
         </nav>
-        <div class="blko-vm-content__prose" data-reading-body data-vm-reveal="blur" data-vm-delay="1">{% if page.content != blank %}{{ page.content }}{% else %}{{ 'vm.legal_reading.body_html' | t: name: shop.name }}{% endif %}
+        <div class="blko-vm-content__prose" data-reading-body data-vm-reveal="blur" data-vm-delay="1">{% if page.content != blank %}{{ page.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}{% else %}{{ 'vm.legal_reading.body_html' | t: name: shop.name }}{% endif %}
         </div>
       </blko-vm-contents>{% render 'vm-help-band', heading_key: 'vm.legal_reading.help_title', text_key: 'vm.legal_reading.help_text' %}
   </div>
