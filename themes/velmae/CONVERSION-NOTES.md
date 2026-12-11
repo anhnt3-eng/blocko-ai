@@ -16,7 +16,7 @@ Source: `themes-html/velmae/html` (63 pages). Dialect: Canvas (no sections/, no 
 | journal, article-* (6) | blog, article | 2 |
 | login, register, account | customers/login, customers/register, customers/account | 2 |
 | policy-* (4) | policy wrapper in layout | 2 |
-| about, faq, contact, rewards, refer, refill, shade-finder, shades, store-locator, order-tracking, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, accessibility, legal, wishlist, sitemap | page.<name> (or page) | 2 |
+| about, faq, contact, refer, refill, shade-finder, shades, store-locator, order-tracking, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, accessibility, legal, wishlist, sitemap | page.<name> (or page) | 2 |
 
 ## Shared pieces phase 2 must reuse
 - Layout chrome blocks: vm-announcement, vm-header, vm-mega-menu, vm-footer, vm-offers, vm-cookie, vm-popup, vm-search-overlay, vm-quick-view, vm-cart-drawer, vm-notify (all called from layout/theme.liquid).
@@ -47,7 +47,7 @@ Source: `themes-html/velmae/html` (63 pages). Dialect: Canvas (no sections/, no 
 | blko-vm-base.css | `.blko-vm-rating-value` rule added in the HTML copy too (check 16), kept byte-identical |
 | blko-vm-reviews-feed.js | new file, feed from `/apps/blocko/*` (phase 1; builds the `blko-vm-pdp-review-*` markup, so parity check 1 lists those classes) |
 | blko-vm-c-wishlist.js | replaces blko-vm-wishlist-main.js: reads saved handles, fetches product cards from the store, strings from `data-t-*` |
-| blko-vm-c-feeds.js | new file, phase 2 feeds from `/apps/blocko/*` (account, rewards, refer, store locator, order tracking) |
+| blko-vm-c-feeds.js | new file, phase 2 feeds from `/apps/blocko/*` (account, refer, store locator, order tracking) |
 | blko-vm-finder-quiz.js | strings (`Question n of m`, results, sold out, add to bag) read from `data-t-*`, English fallback; edited in the HTML source and re-copied |
 
 ## Phase 2: page to template map
@@ -58,7 +58,7 @@ Source: `themes-html/velmae/html` (63 pages). Dialect: Canvas (no sections/, no 
 | login, register | customers/login, customers/register | vm-login-main, vm-login-register |
 | account | page.account (+ customers/account); header icon goes to /pages/account when `customer` is set | vm-account-main |
 | policy-* (4) | `/policies/*` through layout (`request.page_type == 'policy'` renders snippet vm-policy) | vm-policy |
-| about, faq, contact, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, refer, refill, rewards, shade-finder, shades, store-locator, order-tracking, wishlist, sitemap, accessibility, legal | page.<handle> | vm-<handle>-* blocks |
+| about, faq, contact, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, refer, refill, shade-finder, shades, store-locator, order-tracking, wishlist, sitemap, accessibility, legal | page.<handle> | vm-<handle>-* blocks |
 | plain page | page | vm-page-body (admin body; on designed templates only when its `show` setting is on) |
 | collection-sets | collection (handle `sets` adds vm-sets-builder) | vm-sets-builder |
 | soft-cover-concealer compare slider | product | vm-product-compare (needs custom.on_skin and custom.arm_swatches) |
@@ -77,11 +77,11 @@ Product media (packshots, on-skin, swatches, shade images) come from the store's
 Only classes built by JS (review list) are absent from Liquid. Check 1 of parity lists them.
 
 ## Store claims and demo content (2026-12-11)
-- Claims come from Store rules settings, blank by default, blank hides: free_shipping_threshold, shipping_fee, shade_swap_days, points_per_dollar, sample_kit_credit, gift_threshold, gift_product. Used by announcement (home only), offers panel, cart bar, footer promise, product trust list and points, home promise.
+- Claims come from Store rules settings, blank by default, blank hides: free_shipping_threshold, shipping_fee, shade_swap_days, sample_kit_credit, gift_threshold, gift_product. Used by announcement (home only), offers panel, cart bar, footer promise, product trust list, home promise.
 - Home reviews read Judge.me metafields (`judgeme.reviews_grid` on the shop, else `judgeme.review_widget_data` per product); no review text lives in the theme. Rating stars fall back to Judge.me when `reviews.rating` is empty.
 - Header and footer show the store name when no logo is set. Mega menu and search overlay read real collections and products. Footer, header and offers links to designed pages show only when the page exists.
 - Product page blocks hidden until the product has the data: claims (custom.claims or custom.results), how to use (custom.application_steps or how_to_use), faq (custom.faq), ingredients (custom.ingredients or key_ingredients), picker (a Shade option), pairs with (custom.pairs_with), bundle offer (product prep-and-tint-set), compare (custom.on_skin and arm_swatches), reviews score (reviews metafields or Judge.me).
-- Designed program pages (guarantee, rewards, refer, promotions, recycling, student, pro, affiliates, events, planet, refill, whats-in-it and others) still carry Velmae brand copy: they render only on a page the merchant creates with that template suffix.
+- Designed program pages (guarantee, refer, promotions, recycling, student, pro, affiliates, events, planet, refill, whats-in-it and others) still carry Velmae brand copy: they render only on a page the merchant creates with that template suffix.
 
 ## Run 3: pages follow store data (audit fixes)
 
@@ -91,10 +91,14 @@ Parity after the fix pass: fails 1, 2a, 3, 4a, 6c, 8. 2a and 3 are the accepted 
 - 6c settings.* defined: block-level settings (`block.settings.image`, `block.settings.collection`) are read through the checker's pattern.
 - 8 default handles: vm-url keeps generic page/collection cases; callers gate on pages[...] / collections[...].
 Optional lookups of a collection named bestsellers remain in search overlay, 404 and empty cart; each falls back to collections.all.
-Claims (free shipping, swap days, points, events, tiers, commission, student/pro percent) are blank by default and come from theme settings.
+Claims (free shipping, swap days, events, tiers, commission, student/pro percent) are blank by default and come from theme settings.
 
 Footer payments: the HTML now shows labelled outline icons (Visa, Mastercard, Amex, PayPal, Apple Pay, Shop Pay) instead of grey rects. The Liquid footer renders the store's real payment types with `payment_type_svg_tag`; any difference in the payment list is accepted (store data replaces demo data). Parity result unchanged.
 
 ## Optional features (not installed on this store)
 
 Listed in themes-data/velmae/optional.json. The HTML and the Liquid blocks/templates stay in the repo (1:1 map). The install and sync for a store without the app/product fit leave these files out: shade finder, shades guide, shoppable video (makeup only); pro, student, events, guarantee, planet, recycling, refill, order tracking, affiliates (no app in Blocko). Links to them in kept blocks render only when the page exists (`pages['handle'] != blank`). Locale keys stay in en/vi (unused keys, no render effect). Canvas 169655369798: 326 files before, 263 after (63 optional files removed).
+
+## Removed 2026-12-11
+
+Loyalty (rewards page, points, redeem, launcher) and accessibility (page and widget) are removed from Velmae by the user. They will load through an external script, so the theme keeps no Liquid, CSS or mount point for them. Alt text, focus and contrast stay part of every block.

@@ -2,7 +2,6 @@
 {% render 'vm-asset', file: 'blko-vm-faq-search.js', module: true %}
 {%- liquid
   assign block_id = 'legal-reading'
-  assign access_url = pages['accessibility'].url
   capture cookie_url
     render 'vm-url', to: 'policy-privacy-policy'
   endcapture
@@ -21,7 +20,7 @@
                 <span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span>
               </a></li>
       {%- endfor -%}
-      {%- if access_url != blank -%}<li><a class="blko-vm-content__card" href="{{ access_url }}"><span class="blko-vm-content__card-title">{{ 'vm.legal_reading.accessibility' | t }}</span><p>{{ 'vm.legal_reading.accessibility_text' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span></a></li>{%- endif -%}<li><a class="blko-vm-content__card" href="{{ cookie_url }}"><span class="blko-vm-content__card-title">{{ 'vm.legal_reading.cookies' | t }}</span><p>{{ 'vm.legal_reading.cookies_text' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span></a></li></ul><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
+      <li><a class="blko-vm-content__card" href="{{ cookie_url }}"><span class="blko-vm-content__card-title">{{ 'vm.legal_reading.cookies' | t }}</span><p>{{ 'vm.legal_reading.cookies_text' | t }}</p><span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span></a></li></ul><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
         <nav class="blko-vm-content__toc" data-reading-nav hidden data-vm-reveal="blur" aria-label="{{ 'vm.policy.on_this_page' | t }}">
           <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
         </nav>

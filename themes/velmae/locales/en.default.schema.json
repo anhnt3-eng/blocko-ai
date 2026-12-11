@@ -118,9 +118,6 @@
       "page_body": {
         "name": "Page body"
       },
-      "a11y_statement": {
-        "name": "Accessibility statement"
-      },
       "sitemap": {
         "name": "Sitemap",
         "menu": {
@@ -276,9 +273,6 @@
       },
       "order_tracking_main": {
         "name": "Order tracking"
-      },
-      "rewards_main": {
-        "name": "Rewards"
       },
       "shades_guide": {
         "name": "Shades guide"

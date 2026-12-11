@@ -70,11 +70,6 @@
       },
       {
         "type": "number",
-        "id": "points_per_dollar",
-        "label": "Reward points per dollar (blank hides the points)"
-      },
-      {
-        "type": "number",
         "id": "sample_kit_credit",
         "label": "Sample kit credit in whole units (blank hides the claim)"
       }

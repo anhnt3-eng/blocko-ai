@@ -2,14 +2,14 @@
 
 Makeup storefront theme. Canvas dialect: no `sections/`, no JSON templates; every template is `templates/*.liquid` composed from `{% block %}`; defaults are assigned inside each block (schema `default` is not applied in Canvas).
 
-- Blocko-connected: reviews, loyalty, wishlist, store locator and the rest go through `/apps/blocko/*` (loaded by `/apps/blocko/beacon.js` in `layout/theme.liquid`). No partner app script or API call.
-- Brand name is `shop.name`. Claims about the store (free shipping amount, shade swap days, reward points, sample kit credit) come from theme settings (Store rules) and are blank by default: a blank claim hides. Home reviews come from Judge.me metafields, hidden when absent.
+- Blocko-connected: reviews, wishlist, store locator and the rest go through `/apps/blocko/*` (loaded by `/apps/blocko/beacon.js` in `layout/theme.liquid`). No partner app script or API call.
+- Brand name is `shop.name`. Claims about the store (free shipping amount, shade swap days, sample kit credit) come from theme settings (Store rules) and are blank by default: a blank claim hides. Home reviews come from Judge.me metafields, hidden when absent.
 - Folder: `assets/` (flat), `blocks/`, `config/`, `layout/`, `locales/`, `snippets/`, `templates/`, `templates/customers/`. Design notes: `CONVERSION-NOTES.md`.
 - Source of store data: `themes-html/velmae/store-setup/store-data.json`. Images: `themes-data/velmae/files-manifest.json` (66 files, URLs pinned to a sha).
 
 ## Templates
 
-Page templates are chosen by template suffix (`page.<suffix>.liquid`): about, accessibility, account, affiliates, contact, events, faq, guarantee, legal, order-tracking, planet, pro, promotions, recycling, refer, refill, rewards, shade-finder, shades, sitemap, store-locator, student, whats-in-it, wishlist; plain `page`. Others: index, collection, list-collections, password (with `layout/password.liquid`), blog, article, search, cart, cart.drawer, 404, gift_card, `product` (+ `product.set`, `product.gift-card`, `product.wish-item`), `customers/*` (account, login, register).
+Page templates are chosen by template suffix (`page.<suffix>.liquid`): about, account, affiliates, contact, events, faq, guarantee, legal, order-tracking, planet, pro, promotions, recycling, refer, refill, shade-finder, shades, sitemap, store-locator, student, whats-in-it, wishlist; plain `page`. Others: index, collection, list-collections, password (with `layout/password.liquid`), blog, article, search, cart, cart.drawer, 404, gift_card, `product` (+ `product.set`, `product.gift-card`, `product.wish-item`), `customers/*` (account, login, register).
 
 ## Required store data and known gaps
 

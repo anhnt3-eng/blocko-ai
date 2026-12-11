@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="img/assets/blko-vm-base.css">
     <link rel="stylesheet" href="img/assets/blko-vm-tokens.css">
     <link rel="stylesheet" href="img/assets/blko-vm-components-index.css">
-  </head>
+  <!--vma:head--><link rel="stylesheet" href="img/assets/blko-vm-apps.css"><script src="img/assets/blko-vm-apps.js" defer></script><!--/vma:head-->
+</head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <main id="blko-vm-main" class="blko-vm-main blko-vm-components-index">
       <h1 class="blko-vm-h2">Components</h1>
@@ -24,7 +25,7 @@
       <table>
         <thead><tr><th scope="col">Component id</th><th scope="col">Pages</th><th scope="col">See it</th></tr></thead>
         <tbody>
-<tr><th scope="row"><code>vm-a11y-statement</code></th><td>1</td><td><a href="accessibility.html">accessibility.html</a></td></tr>
+
 <tr><th scope="row"><code>vm-about-editorial</code></th><td>1</td><td><a href="about.html">about.html</a></td></tr>
 <tr><th scope="row"><code>vm-account-main</code></th><td>1</td><td><a href="account.html">account.html</a></td></tr>
 <tr><th scope="row"><code>vm-affiliates-apply</code></th><td>1</td><td><a href="affiliates.html">affiliates.html</a></td></tr>
@@ -68,7 +69,7 @@
 <tr><th scope="row"><code>vm-notify</code></th><td>1</td><td><a href="cart.html">cart.html</a></td></tr>
 <tr><th scope="row"><code>vm-offers</code></th><td>64</td><td><a href="404.html">404.html</a></td></tr>
 <tr><th scope="row"><code>vm-order-tracking-main</code></th><td>1</td><td><a href="order-tracking.html">order-tracking.html</a></td></tr>
-<tr><th scope="row"><code>vm-page-hero</code></th><td>16</td><td><a href="accessibility.html">accessibility.html</a></td></tr>
+
 <tr><th scope="row"><code>vm-page-rail</code></th><td>1</td><td><a href="page.html">page.html</a></td></tr>
 <tr><th scope="row"><code>vm-page-rich</code></th><td>1</td><td><a href="page.html">page.html</a></td></tr>
 <tr><th scope="row"><code>vm-planet-faq</code></th><td>1</td><td><a href="planet.html">planet.html</a></td></tr>
@@ -116,5 +117,8 @@
         </tbody>
       </table>
     </main>
-  </body>
+  <!--vma:dock--><div class="vma-dock" data-blko-block="vm-apps-dock">
+<button class="vma-launch vma-launch--chat" type="button" aria-expanded="false" aria-controls="vma-chat"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-chat"/></svg><span>Chat</span></button>
+<section class="vma vma-panel vma-panel--chat" data-blko-block="vm-app-chat" data-blko-app="chat" data-endpoint="/apps/blocko/chat" data-vma data-state="loading" aria-busy="true" data-vma-default="faq" id="vma-chat" hidden role="dialog" aria-label="Chat"><header class="vma-panel__head"><h2>Chat with us</h2><button class="vma-panel__close" type="button" aria-label="Close">&times;</button></header><div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div><div class="vma__body" data-blko-mock><div data-vma-view="faq"></div><div data-vma-view="conversation"></div></div><p class="vma__empty">Nothing to show yet.</p><p class="vma__error" role="alert">We could not load this. Try again. <button class="vma__retry" type="button">Try again</button></p><noscript><p class="vma__empty vma__empty--on">This needs JavaScript.</p></noscript></section>
+</div><!--/vma:dock--></body>
 </html>

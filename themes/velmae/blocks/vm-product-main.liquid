@@ -37,7 +37,6 @@
     assign companion_variant = companion.first_available_variant | default: companion.selected_or_first_available_variant
     assign component_products = details.components.value
     assign pack = product.featured_image
-    assign points_rate = points_per_dollar | default: settings.points_per_dollar | default: 0 | plus: 0
   -%}
   {% capture primary %}{% render 'blko-vm-variant-image', product: product, variant: selected, width: 1440 %}{% endcapture -%}
   {% capture pack_url %}{% render 'blko-vm-variant-image', product: product, width: 1200 %}{% endcapture -%}
@@ -70,7 +69,6 @@
   -%}
   {% capture add_label %}{% if selected.available %}{% capture add_price %}{% render 'blko-vm-price', variant: selected, plain: true %}{% endcapture %}{{ 'vm.product_main.add' | t: price: add_price }}{% else %}{{ 'vm.product_main.sold_out' | t }}{% endif %}{% endcapture -%}
   {%- liquid
-    assign points = selected.price | times: points_rate | divided_by: 100 | floor
     assign show_bundle = false
     if bundle_product != blank and bundle_product.id != product.id and is_set == false
       assign show_bundle = true
@@ -249,12 +247,6 @@
             {% endif -%}
           {% endform -%}
         </div>
-        {% if points > 0 -%}
-          <div class="blko-vm-product-points" data-vm-points data-rate="{{ points_rate }}">
-            {% capture points_value %}<span data-vm-points-value>{{ points }}</span>{% endcapture %}<p><strong>{{ 'vm.product_main.earn_html' | t: points: points_value }}</strong> {{ 'vm.product_main.points_note' | t }}</p>
-            {% unless customer %}<p class="blko-vm-product-points-links"><a href="{{ routes.account_register_url }}">{{ 'vm.product_main.join' | t }}</a><a href="{{ routes.account_login_url }}">{{ 'vm.product_main.sign_in' | t }}</a></p>{% endunless -%}
-          </div>
-        {% endif -%}
         <div class="blko-vm-product-terms">
           {% form 'product', product, id: terms_id -%}
             <input type="hidden" name="id" value="{{ selected.id }}" data-vm-terms-variant><button type="submit" hidden></button>
@@ -392,8 +384,7 @@
 {
   "name": "t:blko_schema.vm.product_main.name",
   "settings": [
-    { "type": "product", "id": "bundle", "label": "Bundle offer product (default: theme setting, else hidden)" },
-    { "type": "number", "id": "points_per_dollar", "label": "Reward points per dollar" }
+    { "type": "product", "id": "bundle", "label": "Bundle offer product (default: theme setting, else hidden)" }
   ]
 }
 {% endschema %}

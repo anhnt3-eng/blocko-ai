@@ -174,8 +174,6 @@ if (!customElements.get('blko-vm-product')) {
         undertone.hidden = !tone;
         undertone.textContent = tone ? tone[0].toUpperCase() + tone.slice(1) + ' undertone' : '';
       }
-      const points = this.querySelector('[data-vm-points]');
-      if (points) points.querySelector('[data-vm-points-value]').textContent = Math.floor(variant.cents * Number(points.dataset.rate) / 100);
       const heart = this.querySelector('blko-vm-wish-heart');
       if (heart && heart.dataset.variant !== id) heart.dataset.variant = id;
 

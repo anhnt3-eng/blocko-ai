@@ -55,6 +55,7 @@
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
   <link rel="stylesheet" href="img/assets/blko-vm-page-states.css">
+<!--vma:head--><link rel="stylesheet" href="img/assets/blko-vm-apps.css"><script src="img/assets/blko-vm-apps.js" defer></script><!--/vma:head-->
 </head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
 <main id="blko-vm-main" class="blko-vm-main states-page">
@@ -993,5 +994,8 @@
 </main>
 <script type="module" src="img/assets/blko-vm-base.js"></script>
 <script type="module" src="img/assets/blko-vm-product-story.js"></script>
-</body>
+<!--vma:dock--><div class="vma-dock" data-blko-block="vm-apps-dock">
+<button class="vma-launch vma-launch--chat" type="button" aria-expanded="false" aria-controls="vma-chat"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-chat"/></svg><span>Chat</span></button>
+<section class="vma vma-panel vma-panel--chat" data-blko-block="vm-app-chat" data-blko-app="chat" data-endpoint="/apps/blocko/chat" data-vma data-state="loading" aria-busy="true" data-vma-default="faq" id="vma-chat" hidden role="dialog" aria-label="Chat"><header class="vma-panel__head"><h2>Chat with us</h2><button class="vma-panel__close" type="button" aria-label="Close">&times;</button></header><div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div><div class="vma__body" data-blko-mock><div data-vma-view="faq"></div><div data-vma-view="conversation"></div></div><p class="vma__empty">Nothing to show yet.</p><p class="vma__error" role="alert">We could not load this. Try again. <button class="vma__retry" type="button">Try again</button></p><noscript><p class="vma__empty vma__empty--on">This needs JavaScript.</p></noscript></section>
+</div><!--/vma:dock--></body>
 </html>

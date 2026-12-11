@@ -103,12 +103,7 @@ label.blko-vm-product-option, .blko-vm-product-option--plan > label { display:gr
 .blko-vm-product [data-vm-notify] form { display:grid; gap:8px; margin-block:8px; }
 .blko-vm-product [data-vm-notify] input[type="email"] { min-height:48px; padding:0 12px; border:1px solid var(--color-control); border-radius:var(--blko-vm-radius-button, 3px); background:var(--color-input-bg); color:var(--color-input-text); font:inherit; }
 
-/* Points, pay later, trust */
-.blko-vm-product-points { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px; margin-top:14px; padding:14px 16px; border-radius:var(--blko-vm-radius-card, 8px); background:var(--color-card); font-size:14px; }
-.blko-vm-product-points p { margin:0; }
-.blko-vm-product-points strong { font-weight:500; }
-.blko-vm-product-points-links { display:flex; gap:16px; }
-.blko-vm-product-points-links a { color:inherit; text-decoration:none; text-underline-offset:4px; }
+/* Pay later, trust */
 .blko-vm-product-terms { margin-top:12px; font-size:14px; }
 .blko-vm-product-terms:not(:has(shopify-payment-terms)) { display:none; }
 .blko-vm-product-trust { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; font-size:14px; }
@@ -221,7 +216,6 @@ label.blko-vm-product-option, .blko-vm-product-option--plan > label { display:gr
    focus outline stays). Links inside sentences keep their underline. */
 .blko-vm-product-rating a.blko-vm-rating .blko-vm-rating-count { text-decoration:none; }
 .blko-vm-product-finder:hover, .blko-vm-product-finder:focus-visible,
-.blko-vm-product-points-links a:hover, .blko-vm-product-points-links a:focus-visible,
 .blko-vm-product-trust a:hover, .blko-vm-product-trust a:focus-visible,
 .blko-vm-product-sticky-shade a:hover, .blko-vm-product-sticky-shade a:focus-visible,
 .blko-vm-product-offer:hover .blko-vm-product-offer-cta, .blko-vm-product-offer:focus-visible .blko-vm-product-offer-cta,

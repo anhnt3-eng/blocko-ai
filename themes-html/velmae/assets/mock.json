@@ -1,0 +1,233 @@
+{
+ "_note": "HTML-stage mock for the Blocko app blocks. Every value here is made up for review. In Liquid each block reads its data-endpoint through the Blocko proxy and this file is dropped.",
+ "products": [
+  {
+   "slug": "product",
+   "name": "Second skin tint",
+   "price": 38,
+   "url": "product.html",
+   "image": {
+    "src": "img/assets/blko-vm-second-skin-tint--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Second skin tint bottle"
+   }
+  },
+  {
+   "slug": "product-barrier-serum",
+   "name": "Barrier serum",
+   "price": 42,
+   "url": "product-barrier-serum.html",
+   "image": {
+    "src": "img/assets/blko-vm-barrier-serum--30-ml.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Barrier serum, 30 ml"
+   }
+  },
+  {
+   "slug": "product-complexion-brush",
+   "name": "Complexion brush",
+   "price": 28,
+   "url": "product-complexion-brush.html",
+   "image": {
+    "src": "img/assets/blko-vm-complexion-brush--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Complexion brush"
+   }
+  },
+  {
+   "slug": "product-soft-cover-concealer",
+   "name": "Soft cover concealer",
+   "price": 26,
+   "url": "product-soft-cover-concealer.html",
+   "image": {
+    "src": "img/assets/blko-vm-soft-cover-concealer--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Soft cover concealer"
+   }
+  },
+  {
+   "slug": "product-daily-moisturiser",
+   "name": "Daily moisturiser",
+   "price": 36,
+   "url": "product-daily-moisturiser.html",
+   "image": {
+    "src": "img/assets/blko-vm-daily-moisturiser--50-ml.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Daily moisturiser, 50 ml"
+   }
+  },
+  {
+   "slug": "product-lip-treatment-oil",
+   "name": "Lip treatment oil",
+   "price": 22,
+   "url": "product-lip-treatment-oil.html",
+   "image": {
+    "src": "img/assets/blko-vm-lip-treatment-oil--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Lip treatment oil"
+   }
+  },
+  {
+   "slug": "product-travel-prep-kit",
+   "name": "Travel prep kit",
+   "price": 34,
+   "url": "product-travel-prep-kit.html",
+   "image": {
+    "src": "img/assets/blko-vm-travel-prep-kit--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Travel prep kit"
+   }
+  },
+  {
+   "slug": "product-brow-set-gel",
+   "name": "Brow set gel",
+   "price": 20,
+   "url": "product-brow-set-gel.html",
+   "image": {
+    "src": "img/assets/blko-vm-brow-set-gel--packshot.webp",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Brow set gel"
+   }
+  }
+ ],
+ "qty": {
+  "tiers": [
+   {
+    "qty": 1,
+    "percent": 0,
+    "label": "Buy 1"
+   },
+   {
+    "qty": 2,
+    "percent": 5,
+    "label": "Buy 2"
+   },
+   {
+    "qty": 3,
+    "percent": 10,
+    "label": "Buy 3"
+   }
+  ]
+ },
+ "fbt": {
+  "slugs": [
+   "product-barrier-serum",
+   "product-complexion-brush",
+   "product-daily-moisturiser"
+  ]
+ },
+ "subscribe": {
+  "weeks": [
+   4,
+   8,
+   12
+  ],
+  "note": "Skip, pause or cancel before the next one ships."
+ },
+ "upsell": {
+  "slugs": [
+   "product-lip-treatment-oil",
+   "product-brow-set-gel",
+   "product-travel-prep-kit"
+  ]
+ },
+ "referral": {
+  "link": "velmae.example/r/ava-k",
+  "friend": "$10 off a first order of $40 or more",
+  "you": "$10 credit when their order ships",
+  "stats": {
+   "invited": 4,
+   "ordered": 2,
+   "credit": "$20"
+  }
+ },
+ "blog": {
+  "posts": [
+   {
+    "title": "How to layer tint over skincare",
+    "url": "article-how-to-layer-tint.html",
+    "image": {
+     "src": "img/assets/blko-vm-second-skin-tint--arm-swatches.webp",
+     "w": 1229,
+     "h": 1536,
+     "alt": "Tint swatches on an arm"
+    },
+    "date": "2 December"
+   },
+   {
+    "title": "Compare shades in daylight",
+    "url": "article-compare-shades-in-daylight.html",
+    "image": {
+     "src": "img/assets/blko-vm-cheek-lip-balm--clay.webp",
+     "w": 1024,
+     "h": 1536,
+     "alt": "Cheek and lip balm in clay"
+    },
+    "date": "24 November"
+   },
+   {
+    "title": "Caring for your brush",
+    "url": "article-caring-for-your-brush.html",
+    "image": {
+     "src": "img/assets/blko-vm-complexion-brush--packshot.webp",
+     "w": 1024,
+     "h": 1536,
+     "alt": "Complexion brush"
+    },
+    "date": "12 November"
+   }
+  ]
+ },
+ "chat": {
+  "greeting": "Hi, ask us about shades, delivery or swaps.",
+  "faq": [
+   {
+    "q": "How do I compare two shades?",
+    "a": "Blend a little of each along your jaw and look at the edges in daylight."
+   },
+   {
+    "q": "Where is my order?",
+    "a": "Open Track an order and enter your order number and email."
+   },
+   {
+    "q": "How does a shade swap work?",
+    "a": "Read the refund policy for the swap window and steps."
+   }
+  ],
+  "conversation": [
+   {
+    "from": "you",
+    "text": "My neck is lighter than my face. Which tint should I pick?"
+   },
+   {
+    "from": "team",
+    "text": "Match the jaw, then blend down. The shade finder shows two close options."
+   }
+  ]
+ },
+ "cookie": {
+  "categories": [
+   "Necessary",
+   "Analytics",
+   "Marketing"
+  ]
+ },
+ "locations": [
+  {
+   "name": "West End counter",
+   "city": "Portland, Oregon"
+  },
+  {
+   "name": "Capitol Hill counter",
+   "city": "Seattle, Washington"
+  }
+ ]
+}

@@ -361,7 +361,7 @@ a:hover .blko-vm-content__more svg { translate: 4px 0; }
 }
 
 /* ---------- P6 motion (Lather v3 approach, calmer): slower, softer reveals on reading pages, 404 and password ---------- */
-.blko-vm-content:is(.blko-vm-content--legal-reading, .blko-vm-content--a11y-statement, .blko-vm-content--policy, .blko-vm-content--404-recovery, .blko-vm-content--password-opening) {
+.blko-vm-content:is(.blko-vm-content--legal-reading, .blko-vm-content--policy, .blko-vm-content--404-recovery, .blko-vm-content--password-opening) {
   --vm-dur: 900ms; --vm-dur-image: 1500ms; --vm-rise: 12px; --vm-step: 90ms;
 }
 .blko-vm-content--404-recovery .blko-vm-content__media, .blko-vm-content__gate-art > div, .blko-vm-content__gate-art--photo { overflow: hidden; }

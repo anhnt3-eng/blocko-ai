@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="img/assets/blko-vm-page-hero.css"><link rel="stylesheet" href="img/assets/blko-vm-icon-row.css"><link rel="stylesheet" href="img/assets/blko-vm-image-band.css"><link rel="stylesheet" href="img/assets/blko-vm-next-links.css"><link rel="stylesheet" href="img/assets/blko-vm-icon.css">
 <link rel="stylesheet" href="img/assets/blko-vm-account-flow.css"><script type="module" src="img/assets/blko-vm-account-flow.js"></script>
 <link rel="stylesheet" href="img/assets/blko-vm-empty.css">
+<!--vma:head--><link rel="stylesheet" href="img/assets/blko-vm-apps.css"><script src="img/assets/blko-vm-apps.js" defer></script><!--/vma:head-->
 </head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="/cart">
@@ -808,9 +809,6 @@
               
               <li ><a href="planet.html">How we pack</a></li>
             
-              
-              <li ><a href="accessibility.html">Accessibility</a></li>
-            
           </ul>
         
       </div>
@@ -887,10 +885,6 @@
                 
                 
                 <li><a href="guarantee.html">Our guarantee</a></li>
-              
-                
-                
-                <li><a href="accessibility.html">Accessibility</a></li>
               
                 
                 
@@ -1234,7 +1228,7 @@
         <progress class="blko-vm-visually-hidden" aria-labelledby="BagGoal-overlay-group__cart-drawer" value="6000" max="6000"></progress>
       </div>
       <ol class="blko-vm-bag-milestones" aria-label="Bag rewards"><li style="--blko-vm-at: 75%;" data-reached="true"><span>Free shipping</span> <small>$45</small></li><li style="--blko-vm-at: 100%;" data-reached="true"><span>Gift</span> <small>$60</small></li></ol>
-    </div><section class="blko-vm-bag-gift" data-bag-gift data-gift-key="" data-gift-remove="false" data-unlocked="true" aria-labelledby="BagGiftTitle-overlay-group__cart-drawer">
+    </div><section class="blko-vm-bag-gift" data-bag-gift data-gift-key="" data-gift-remove="false" data-unlocked="true" aria-labelledby="BagGiftTitle-overlay-group__cart-drawer" data-blko-app="free-gift" data-endpoint="/apps/blocko/gifts" data-blko-mock>
         <header>
           <h3 id="BagGiftTitle-overlay-group__cart-drawer">Choose your gift</h3>
           <span class="blko-vm-bag-gift-count">0/1<span class="blko-vm-visually-hidden"> chosen</span></span>
@@ -1457,7 +1451,7 @@
 
   <link rel="stylesheet" href="img/assets/blko-vm-cookie.css">
   <script type="module" src="img/assets/blko-vm-cookie.js"></script>
-  <blko-vm-cookie data-blko-block="vm-cookie" data-privacy-app="">
+  <blko-vm-cookie data-blko-block="vm-cookie" data-privacy-app="" data-blko-app="cookie" data-endpoint="/apps/blocko/cookie" data-blko-mock>
     <aside class="blko-vm-cookie blko-vm-scheme-porcelain" aria-labelledby="blko-vm-cookie-title" hidden>
       <h2 id="blko-vm-cookie-title" class="blko-vm-h3" tabindex="-1">Your privacy choices</h2>
       <p>Essential cookies keep the shop working. You can choose whether to allow optional cookies.</p>
@@ -1485,5 +1479,8 @@
 
 </div>
     </blko-vm-store>
-  </body>
+  <!--vma:dock--><div class="vma-dock" data-blko-block="vm-apps-dock">
+<button class="vma-launch vma-launch--chat" type="button" aria-expanded="false" aria-controls="vma-chat"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-chat"/></svg><span>Chat</span></button>
+<section class="vma vma-panel vma-panel--chat" data-blko-block="vm-app-chat" data-blko-app="chat" data-endpoint="/apps/blocko/chat" data-vma data-state="loading" aria-busy="true" data-vma-default="faq" id="vma-chat" hidden role="dialog" aria-label="Chat"><header class="vma-panel__head"><h2>Chat with us</h2><button class="vma-panel__close" type="button" aria-label="Close">&times;</button></header><div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div><div class="vma__body" data-blko-mock><div data-vma-view="faq"></div><div data-vma-view="conversation"></div></div><p class="vma__empty">Nothing to show yet.</p><p class="vma__error" role="alert">We could not load this. Try again. <button class="vma__retry" type="button">Try again</button></p><noscript><p class="vma__empty vma__empty--on">This needs JavaScript.</p></noscript></section>
+</div><!--/vma:dock--></body>
 </html>

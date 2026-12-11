@@ -55,7 +55,8 @@
       })(document.documentElement);
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
-  </head>
+  <!--vma:head--><link rel="stylesheet" href="img/assets/blko-vm-apps.css"><script src="img/assets/blko-vm-apps.js" defer></script><!--/vma:head-->
+</head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="/" data-cart-url="">
       <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">Skip to content</a>
@@ -990,7 +991,7 @@
         <progress class="blko-vm-visually-hidden" aria-labelledby="BagGoal-overlay-group__cart-drawer" value="6000" max="6000"></progress>
       </div>
       <ol class="blko-vm-bag-milestones" aria-label="Bag rewards"><li style="--blko-vm-at: 75%;" data-reached="true"><span>Free shipping</span> <small>$45</small></li><li style="--blko-vm-at: 100%;" data-reached="true"><span>Gift</span> <small>$60</small></li></ol>
-    </div><section class="blko-vm-bag-gift" data-bag-gift data-gift-key="" data-gift-remove="false" data-unlocked="true" aria-labelledby="BagGiftTitle-overlay-group__cart-drawer">
+    </div><section class="blko-vm-bag-gift" data-bag-gift data-gift-key="" data-gift-remove="false" data-unlocked="true" aria-labelledby="BagGiftTitle-overlay-group__cart-drawer" data-blko-app="free-gift" data-endpoint="/apps/blocko/gifts" data-blko-mock>
         <header>
           <h2 id="BagGiftTitle-overlay-group__cart-drawer">Choose your gift</h2>
           <span class="blko-vm-bag-gift-count">0/1<span class="blko-vm-visually-hidden"> chosen</span></span>
@@ -1015,7 +1016,7 @@
                 
                 <li class="blko-vm-bag-line" data-bag-line data-key="1000:preview" data-index="1" data-variant="1000" data-selling-plan="">
                   <a class="blko-vm-bag-image" href="product.html?variant=1000" tabindex="-1" aria-hidden="true">
-                    <img src="img/assets/blko-vm-second-skin-tint--01-fair-cool.webp" width="1024" height="1536" sizes="(min-width: 900px) 120px, 84px" loading="lazy" alt="">
+                    <img src="img/assets/blko-vm-crop-second-skin-tint--01-fair-cool-d0.webp" width="1024" height="1536" sizes="(min-width: 900px) 120px, 84px" loading="lazy" alt="">
                   </a>
                   <div class="blko-vm-bag-line-info">
                     <h2><a href="product.html?variant=1000">Second skin tint</a></h2>
@@ -1104,7 +1105,7 @@
                 
                 <li class="blko-vm-bag-line" data-bag-line data-key="3000:preview" data-index="2" data-variant="3000" data-selling-plan="">
                   <a class="blko-vm-bag-image" href="product-cheek-lip-balm.html?variant=3000" tabindex="-1" aria-hidden="true">
-                    <img src="img/assets/blko-vm-cheek-lip-balm--rosewood.webp" width="1024" height="1536" sizes="(min-width: 900px) 120px, 84px" loading="lazy" alt="">
+                    <img src="img/assets/blko-vm-crop-cheek-lip-balm--rosewood-d0.webp" width="1024" height="1536" sizes="(min-width: 900px) 120px, 84px" loading="lazy" alt="">
                   </a>
                   <div class="blko-vm-bag-line-info">
                     <h2><a href="product-cheek-lip-balm.html?variant=3000">Cheek and lip balm</a></h2>
@@ -1236,7 +1237,7 @@
 
 <script>document.querySelector("#notify-trigger")?.addEventListener("click", (event) => { document.dispatchEvent(new CustomEvent("blko:notify:open", { cancelable: true, detail: { variantId: "103", available: false, name: "10 Deep neutral", title: "Second skin tint", trigger: event.currentTarget } })); });document.addEventListener("blko:notify:subscribe", event => event.detail.respond(event.detail.email.startsWith("fail") ? Promise.reject() : Promise.resolve()));</script>
         
-      </main>
+      <!--vma:cart--><div data-blko-block="vm-cart-apps"><section class="vma " data-blko-block="vm-app-cart-upsell" data-blko-app="cart-upsell" data-endpoint="/apps/blocko/recommendations" data-vma data-state="loading" aria-busy="true"><div class="vma__wrap"><header class="vma__head"><h2 class="vma__title">You may also like</h2></header><div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div><div class="vma__body" data-blko-mock><div data-vma-view="main"></div></div><p class="vma__empty">Nothing to show yet.</p><p class="vma__error" role="alert">We could not load this. Try again. <button class="vma__retry" type="button">Try again</button></p></div><noscript><p class="vma__empty vma__empty--on">This needs JavaScript.</p></noscript></section></div><!--/vma:cart--></main>
       
       
     <div id="shopify-section-footer-group__footer" class="shopify-section shopify-section-group-footer-group">
@@ -1284,9 +1285,6 @@
             
               
               <li ><a href="planet.html">How we pack</a></li>
-            
-              
-              <li ><a href="accessibility.html">Accessibility</a></li>
             
           </ul>
         
@@ -1364,10 +1362,6 @@
                 
                 
                 <li><a href="guarantee.html">Our guarantee</a></li>
-              
-                
-                
-                <li><a href="accessibility.html">Accessibility</a></li>
               
                 
                 
@@ -1687,7 +1681,7 @@
 
   <link rel="stylesheet" href="img/assets/blko-vm-cookie.css">
   <script type="module" src="img/assets/blko-vm-cookie.js"></script>
-  <blko-vm-cookie data-blko-block="vm-cookie" data-privacy-app="">
+  <blko-vm-cookie data-blko-block="vm-cookie" data-privacy-app="" data-blko-app="cookie" data-endpoint="/apps/blocko/cookie" data-blko-mock>
     <aside class="blko-vm-cookie blko-vm-scheme-porcelain" aria-labelledby="blko-vm-cookie-title" hidden>
       <h2 id="blko-vm-cookie-title" class="blko-vm-h3" tabindex="-1">Your privacy choices</h2>
       <p>Essential cookies keep the shop working. You can choose whether to allow optional cookies.</p>
@@ -1713,5 +1707,8 @@
 
 
 </div></blko-vm-store>
-  </body>
+  <!--vma:dock--><div class="vma-dock" data-blko-block="vm-apps-dock">
+<button class="vma-launch vma-launch--chat" type="button" aria-expanded="false" aria-controls="vma-chat"><svg class="vm-ic" aria-hidden="true" focusable="false"><use href="img/assets/blko-vm-icons.svg#i-chat"/></svg><span>Chat</span></button>
+<section class="vma vma-panel vma-panel--chat" data-blko-block="vm-app-chat" data-blko-app="chat" data-endpoint="/apps/blocko/chat" data-vma data-state="loading" aria-busy="true" data-vma-default="faq" id="vma-chat" hidden role="dialog" aria-label="Chat"><header class="vma-panel__head"><h2>Chat with us</h2><button class="vma-panel__close" type="button" aria-label="Close">&times;</button></header><div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div><div class="vma__body" data-blko-mock><div data-vma-view="faq"></div><div data-vma-view="conversation"></div></div><p class="vma__empty">Nothing to show yet.</p><p class="vma__error" role="alert">We could not load this. Try again. <button class="vma__retry" type="button">Try again</button></p><noscript><p class="vma__empty vma__empty--on">This needs JavaScript.</p></noscript></section>
+</div><!--/vma:dock--></body>
 </html>

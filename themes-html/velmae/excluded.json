@@ -1,0 +1,6 @@
+{
+  "pages": ["rewards", "accessibility"],
+  "app_features": ["loyalty-launcher", "loyalty-points", "loyalty-redeem", "loyalty-tiers", "accessibility"],
+  "no_loyalty_states": true,
+  "reason": "removed by user 2026-12-11; loyalty and accessibility will load through an external script, not theme code"
+}

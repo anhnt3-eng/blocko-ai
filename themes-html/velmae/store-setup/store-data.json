@@ -37,7 +37,6 @@
   "page.about": "about",
   "page.faq": "faq",
   "page.guarantee": "guarantee",
-  "page.accessibility": "accessibility",
   "page.planet": "planet",
   "page.recycling": "recycling",
   "page.store-locator": "store-locator",
@@ -53,7 +52,6 @@
   "page.legal": "legal",
   "page.wishlist": "wishlist",
   "page.sitemap": "sitemap",
-  "page.rewards": "rewards",
   "page.account": "account",
   "page.login": "login",
   "page.register": "register"
@@ -116,7 +114,6 @@
  "pages": [
   "account",
   "legal",
-  "accessibility",
   "sitemap",
   "about",
   "faq",
@@ -134,7 +131,6 @@
   "shade-finder",
   "shades",
   "refill",
-  "rewards",
   "refer",
   "store-locator",
   "wishlist",

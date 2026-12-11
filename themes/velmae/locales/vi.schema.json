@@ -118,9 +118,6 @@
       "page_body": {
         "name": "Nội dung trang"
       },
-      "a11y_statement": {
-        "name": "Tuyên bố tiếp cận"
-      },
       "sitemap": {
         "name": "Sơ đồ trang",
         "menu": {
@@ -276,9 +273,6 @@
       },
       "order_tracking_main": {
         "name": "Theo dõi đơn hàng"
-      },
-      "rewards_main": {
-        "name": "Ưu đãi"
       },
       "shades_guide": {
         "name": "Hướng dẫn tông màu"

@@ -89,14 +89,14 @@
    containers opt out. Header, footer, PDP, search and home campaign/categories links belong to their own owners. */
 :is(.blko-vm-home-bestsellers-nav, .blko-vm-student-hero__actions, .blko-vm-pro-hero__actions, .blko-vm-affiliates-hero__actions,
   .blko-vm-planet-hero__actions, .blko-vm-planet-refill__copy, .blko-vm-planet-progress__more, .blko-vm-pp-actions, .blko-vm-pp-band__actions,
-  .blko-vm-pp-terms__card, .blko-vm-guarantee-request__side, .blko-vm-p7-actions, .blko-vm-p7-order, .blko-vm-rewards-jumps, .blko-vm-care-band,
+  .blko-vm-pp-terms__card, .blko-vm-guarantee-request__side, .blko-vm-p7-actions, .blko-vm-p7-order, .blko-vm-care-band,
   .blko-vm-care-band > p, .blko-vm-care-panel, .blko-vm-care-panel li, .blko-vm-promotions-tile, .blko-vm-promotions-shelf__tools,
   .blko-vm-promotions-terms__links, .blko-vm-recycling-panel__body, .blko-vm-recycling-guide__missing, .blko-vm-content__crumbs,
   .blko-vm-content__mast > p, .blko-vm-bag-overview, .blko-vm-whats-in-it h3, .blko-vm-shades-guide li, .blko-vm-shades-guide article,
   .blko-vm-shades-guide div, .blko-vm-shades-hero__copy, .blko-vm-shades-hero div) > a:not(.blko-vm-button) , a.blko-vm-care-back { text-decoration-line: none; }
 :is(.blko-vm-home-bestsellers-nav, .blko-vm-student-hero__actions, .blko-vm-pro-hero__actions, .blko-vm-affiliates-hero__actions,
   .blko-vm-planet-hero__actions, .blko-vm-planet-refill__copy, .blko-vm-planet-progress__more, .blko-vm-pp-actions, .blko-vm-pp-band__actions,
-  .blko-vm-pp-terms__card, .blko-vm-guarantee-request__side, .blko-vm-p7-actions, .blko-vm-p7-order, .blko-vm-rewards-jumps, .blko-vm-care-band,
+  .blko-vm-pp-terms__card, .blko-vm-guarantee-request__side, .blko-vm-p7-actions, .blko-vm-p7-order, .blko-vm-care-band,
   .blko-vm-care-band > p, .blko-vm-care-panel, .blko-vm-care-panel li, .blko-vm-promotions-tile, .blko-vm-promotions-shelf__tools,
   .blko-vm-promotions-terms__links, .blko-vm-recycling-panel__body, .blko-vm-recycling-guide__missing, .blko-vm-content__crumbs,
   .blko-vm-content__mast > p, .blko-vm-bag-overview, .blko-vm-whats-in-it h3, .blko-vm-shades-guide li, .blko-vm-shades-guide article,

@@ -4,7 +4,6 @@
   "required": [
     "404",
     "about",
-    "accessibility",
     "account",
     "account-activate",
     "account-addresses",
@@ -74,7 +73,6 @@
     "regimen",
     "register",
     "reviews",
-    "rewards",
     "search",
     "search-empty",
     "set",
@@ -163,5 +161,12 @@
     "account_url": "Account / fallback for addresses on new accounts",
     "account_profile_url": "Shopify-hosted profile (new accounts)",
     "docs": "https://shopify.dev/docs/api/liquid/objects/routes"
+  },
+  "removed": {
+    "pages": [
+      "accessibility",
+      "rewards"
+    ],
+    "reason": "removed by user 2026-12-11; loyalty and accessibility will load through an external script, not theme code"
   }
 }

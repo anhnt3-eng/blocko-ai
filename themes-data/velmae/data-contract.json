@@ -98,29 +98,6 @@
         "shade"
       ]
     },
-    "vm-a11y-statement": {
-      "name": "Accessibility statement",
-      "templates": [
-        "templates/page.accessibility"
-      ],
-      "snippets": [
-        "vm-asset"
-      ],
-      "product": {},
-      "metafields": [],
-      "collections": [],
-      "pages": [
-        "contact"
-      ],
-      "pages_unguarded": [],
-      "blogs": [],
-      "blog_articles": false,
-      "linklists": [],
-      "shop_brand": [],
-      "apps": [],
-      "customer": [],
-      "dynamic": []
-    },
     "vm-about-editorial": {
       "name": "About editorial",
       "templates": [
@@ -863,7 +840,6 @@
       "metafields": [],
       "collections": [],
       "pages": [
-        "accessibility",
         "account",
         "guarantee",
         "planet",
@@ -1259,7 +1235,6 @@
         "sets"
       ],
       "pages": [
-        "rewards",
         "shade-finder"
       ],
       "pages_unguarded": [],
@@ -1408,7 +1383,6 @@
       "metafields": [],
       "collections": [],
       "pages": [
-        "accessibility",
         "account",
         "contact",
         "faq"
@@ -1623,7 +1597,6 @@
         "templates/page.recycling",
         "templates/page.refer",
         "templates/page.refill",
-        "templates/page.rewards",
         "templates/page.shade-finder",
         "templates/page.shades",
         "templates/page.store-locator",
@@ -3038,48 +3011,6 @@
         "*"
       ],
       "dynamic": []
-    },
-    "vm-rewards-main": {
-      "name": "Rewards",
-      "templates": [
-        "templates/page.rewards"
-      ],
-      "snippets": [
-        "blko-vm-store-img",
-        "vm-asset",
-        "vm-url"
-      ],
-      "product": {
-        "images": 1,
-        "type": true
-      },
-      "metafields": [],
-      "collections": [
-        "sets"
-      ],
-      "pages": [
-        "account",
-        "refer"
-      ],
-      "pages_unguarded": [
-        "refer"
-      ],
-      "blogs": [
-        "*"
-      ],
-      "blog_articles": false,
-      "linklists": [],
-      "shop_brand": [],
-      "apps": [
-        "loyalty"
-      ],
-      "customer": [
-        "*"
-      ],
-      "dynamic": [],
-      "app_ids": [
-        "loyalty"
-      ]
     },
     "vm-search-results": {
       "name": "Search results",

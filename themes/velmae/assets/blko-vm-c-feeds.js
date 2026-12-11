@@ -1,5 +1,4 @@
 /* Velmae phase 2 (group c): fills program blocks from the Blocko proxy.
-   [data-vm-c-feed="loyalty"]  GET /apps/blocko/loyalty  -> {connected, program:{earn,redeem,tiers}, customer:{points,tier}|null}
    [data-vm-c-feed="referral"] GET /apps/blocko/referral -> {connected, programs, link, invited, ordered, earned}
    [data-vm-c-feed="locator"]  GET /apps/blocko/locator  -> {connected, stores:[{name,address,city,state,zip,hours,phone}]}
    Each root keeps skeletons (aria-busy) until data and hides its data parts on error or empty.
@@ -24,36 +23,6 @@
       .catch(function () { if (preview) return; done(root); ok({ connected: false }); });
   };
   var fmt = function (s, o) { return String(s || '').replace(/__(\w+)__/g, function (m, k) { return o[k] != null ? o[k] : m; }); };
-
-  all(document, '[data-vm-c-feed="loyalty"]').forEach(function (root) {
-    load(root, function (d) {
-      var list = root.querySelector('[data-vm-feed-rewards]');
-      var rewards = d.connected !== false && d.program && Array.isArray(d.program.redeem) ? d.program.redeem : [];
-      if (list) {
-        if (!rewards.length) {
-          all(root, '[data-vm-feed-group]').forEach(hide);
-          all(root, '[data-vm-feed-jump]').forEach(hide);
-        } else {
-          var label = list.getAttribute('data-points-label') || '__n__';
-          rewards.forEach(function (r) {
-            var li = el('li', 'blko-vm-p7-reward');
-            li.appendChild(el('h3', 'blko-vm-h3', r.title));
-            li.appendChild(el('p', 'blko-vm-small', fmt(label, { n: r.cost })));
-            list.appendChild(li);
-          });
-        }
-      }
-      var bal = root.querySelector('[data-vm-feed-balance]');
-      if (bal) {
-        if (d.connected === false || !d.customer) { hide(bal); }
-        else {
-          var p = bal.querySelector('[data-vm-feed-points]'), t = bal.querySelector('[data-vm-feed-tier]');
-          if (p) p.textContent = d.customer.points;
-          if (t) { if (d.customer.tier) t.textContent = d.customer.tier; else if (t.parentNode) hide(t.parentNode); }
-        }
-      }
-    });
-  });
 
   all(document, '[data-vm-c-feed="referral"]').forEach(function (root) {
     load(root, function (d) {
