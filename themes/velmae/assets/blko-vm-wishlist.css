@@ -12,7 +12,7 @@
 .blko-vm-saved-card .blko-vm-card-media > a { display: block; }
 .blko-vm-saved-card__body { display: grid; gap: 4px; align-content: start; }
 .blko-vm-saved-card__body > * { margin: 0; }
-.blko-vm-saved-card__shade:empty::before { content: "\00a0"; }
+.blko-vm-saved-card__shade:empty { display: none; }
 .blko-vm-saved-card .blko-vm-card-name { font-size: calc(18px * var(--blko-vm-type-scale, 1)); }
 .blko-vm-saved-card__link { color: inherit; text-decoration: none; }
 .blko-vm-saved-card__link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -33,13 +33,6 @@ blko-vm-wishlist-page [data-list-status]:empty { display: none; }
   .blko-vm-saved-card .blko-vm-card-name { font-size: calc(16px * var(--blko-vm-type-scale, 1)); }
 }
 .blko-vm-saved-grid:empty { display: none; }
-/* Media, name, shade, price and button each get one row track shared by the whole grid row (subgrid),
-   so names that wrap or a missing shade never push one card's price lower than its neighbours'. */
-@supports (grid-template-rows: subgrid) {
-  .blko-vm-saved-grid > .blko-vm-saved-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-  .blko-vm-saved-card__body { display: contents; }
-  .blko-vm-saved-card .blko-vm-card-media { margin-block-end: 12px; }
-  .blko-vm-saved-card__shade { margin-block-start: 4px; }
-  .blko-vm-saved-card .blko-vm-price { margin-block-start: 4px; }
-  .blko-vm-saved-grid .blko-vm-saved-card__buy { margin-block-start: 12px; align-self: end; }
-}
+/* Card = media, body (name, shade, price), button. Rows that have no content are not rendered, so no gap is reserved. */
+.blko-vm-saved-grid > .blko-vm-saved-card { grid-template-rows: auto auto 1fr; }
+.blko-vm-saved-card .blko-vm-card-media { margin-block-end: 0; }
