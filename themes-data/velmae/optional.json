@@ -193,7 +193,7 @@
   },
   {
     "id": "planet",
-    "name": "Sustainability ledger",
+    "name": "Sustainability (planet page)",
     "pages": [
       "planet"
     ],
@@ -222,7 +222,7 @@
     "assets": [
       "blko-vm-planet.css"
     ],
-    "reason": "no app in Blocko"
+    "reason": "Needs the store's own sustainability facts (packaging, refill, progress). No app needed. Install when the store has a sustainability page or the merchant fills the settings; sections without facts stay hidden."
   },
   {
     "id": "recycling",
