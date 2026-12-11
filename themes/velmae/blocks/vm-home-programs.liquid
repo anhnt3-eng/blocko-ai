@@ -1,28 +1,57 @@
+{%- liquid
+  assign hp_tint = all_products['second-skin-tint']
+  assign hp_kit = all_products['shade-sample-kit']
+  assign hp_finder = pages['shade-finder']
+  assign hp_rewards = pages['rewards']
+  assign hp_points = settings.points_per_dollar | default: 0 | plus: 0
+  assign hp_rows = 0
+  if hp_finder != blank and hp_tint != blank
+    assign hp_rows = hp_rows | plus: 1
+  endif
+  if hp_kit != blank
+    assign hp_rows = hp_rows | plus: 1
+  endif
+  if hp_rewards != blank and hp_points > 0
+    assign hp_rows = hp_rows | plus: 1
+  endif
+-%}
+{%- if hp_rows > 0 -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-home-programs.css' %}<section class="blko-vm-home-programs blko-vm-scheme-porcelain" aria-label="{{ 'vm.home_programs.shade_programmes' | t }}">
     <div class="blko-vm-container blko-vm-home-programs-layout"><div class="blko-vm-home-programs-frame" data-vm-reveal="up">
           <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--programs--shade-finder.webp' %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 58%;">
-        </div><div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" data-vm-reveal="stagger" style="--vm-rows: 3;"><li><a class="blko-vm-home-programs-row" href="{% render 'vm-url', to: 'shade-finder' %}" data-row="finder">
+        </div><div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" data-vm-reveal="stagger" style="--vm-rows: {{ hp_rows }};">
+{%- if hp_finder != blank and hp_tint != blank -%}
+<li><a class="blko-vm-home-programs-row" href="{% render 'vm-url', to: 'shade-finder' %}" data-row="finder">
               <span class="blko-vm-home-programs-media" aria-hidden="true"><img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 42%;"></span>
               <span class="blko-vm-home-programs-text">
                 <span class="blko-vm-home-programs-name">{{ 'vm.home_programs.find_your_shade' | t }}</span><span class="blko-vm-home-programs-note">{{ 'vm.home_programs.answer_five_quick_questions_and' | t }}</span></span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-            </a></li><li><a class="blko-vm-home-programs-row" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}" data-row="kit">
+            </a></li>
+{%- endif -%}
+{%- if hp_kit != blank -%}
+<li><a class="blko-vm-home-programs-row" href="{{ hp_kit.url }}" data-row="kit">
               <span class="blko-vm-home-programs-media" aria-hidden="true"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--programs--sample-kit.webp' %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 62%;"></span>
               <span class="blko-vm-home-programs-text">
-                <span class="blko-vm-home-programs-name">{{ 'vm.home_programs.shade_sample_kit' | t }}<span class="blko-vm-home-programs-price">$8</span></span><span class="blko-vm-home-programs-note">{{ 'vm.home_programs.the_kit_goes_toward_your' | t }}</span></span>
+                <span class="blko-vm-home-programs-name">{{ hp_kit.title | escape }}<span class="blko-vm-home-programs-price">{{ hp_kit.price | money_without_trailing_zeros }}</span></span>{% if hp_kit.description != blank %}<span class="blko-vm-home-programs-note">{{ hp_kit.description | strip_html | truncate: 90 }}</span>{% endif %}</span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-            </a></li><li><a class="blko-vm-home-programs-row" href="{% render 'vm-url', to: 'rewards' %}" data-row="rewards">
+            </a></li>
+{%- endif -%}
+{%- if hp_rewards != blank and hp_points > 0 -%}
+<li><a class="blko-vm-home-programs-row" href="{% render 'vm-url', to: 'rewards' %}" data-row="rewards">
               <span class="blko-vm-home-programs-media" aria-hidden="true"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--textures--concealer-on-applicator.webp' %}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 45%;"></span>
               <span class="blko-vm-home-programs-text">
                 <span class="blko-vm-home-programs-name">{{ 'vm.home_programs.rewards' | t }}</span><span class="blko-vm-home-programs-note">{{ 'vm.home_programs.points_on_every_order_spent' | t }}</span></span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-            </a></li></ul>
+            </a></li>
+{%- endif -%}
+</ul>
       </div>
     </div>
   </section>
 
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.home_programs.name",

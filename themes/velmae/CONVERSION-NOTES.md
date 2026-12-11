@@ -75,3 +75,10 @@ Product media (packshots, on-skin, swatches, shade images) come from the store's
 
 ## Classes not in Liquid
 Only classes built by JS (review list) are absent from Liquid. Check 1 of parity lists them.
+
+## Store claims and demo content (2026-12-11)
+- Claims come from Store rules settings, blank by default, blank hides: free_shipping_threshold, shipping_fee, shade_swap_days, points_per_dollar, sample_kit_credit, gift_threshold, gift_product. Used by announcement (home only), offers panel, cart bar, footer promise, product trust list and points, home promise.
+- Home reviews read Judge.me metafields (`judgeme.reviews_grid` on the shop, else `judgeme.review_widget_data` per product); no review text lives in the theme. Rating stars fall back to Judge.me when `reviews.rating` is empty.
+- Header and footer show the store name when no logo is set. Mega menu and search overlay read real collections and products. Footer, header and offers links to designed pages show only when the page exists.
+- Product page blocks hidden until the product has the data: claims (custom.claims or custom.results), how to use (custom.application_steps or how_to_use), faq (custom.faq), ingredients (custom.ingredients or key_ingredients), picker (a Shade option), pairs with (custom.pairs_with), bundle offer (product prep-and-tint-set), compare (custom.on_skin and arm_swatches), reviews score (reviews metafields or Judge.me).
+- Designed program pages (guarantee, rewards, refer, promotions, recycling, student, pro, affiliates, events, planet, refill, whats-in-it and others) still carry Velmae brand copy: they render only on a page the merchant creates with that template suffix.

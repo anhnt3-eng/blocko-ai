@@ -3,13 +3,13 @@
 Makeup storefront theme. Canvas dialect: no `sections/`, no JSON templates; every template is `templates/*.liquid` composed from `{% block %}`; defaults are assigned inside each block (schema `default` is not applied in Canvas).
 
 - Blocko-connected: reviews, loyalty, wishlist, store locator and the rest go through `/apps/blocko/*` (loaded by `/apps/blocko/beacon.js` in `layout/theme.liquid`). No partner app script or API call.
-- Brand name is `shop.name`. Free shipping amount comes from theme settings (45). Nothing hardcoded.
+- Brand name is `shop.name`. Claims about the store (free shipping amount, shade swap days, reward points, sample kit credit) come from theme settings (Store rules) and are blank by default: a blank claim hides. Home reviews come from Judge.me metafields, hidden when absent.
 - Folder: `assets/` (flat), `blocks/`, `config/`, `layout/`, `locales/`, `snippets/`, `templates/`, `templates/customers/`. Design notes: `CONVERSION-NOTES.md`.
 - Source of store data: `themes-html/velmae/store-setup/store-data.json`. Images: `themes-data/velmae/files-manifest.json` (66 files, URLs pinned to a sha).
 
 ## Templates
 
-Page templates are chosen by template suffix (`page.<suffix>.liquid`): about, accessibility, account, affiliates, contact, events, faq, guarantee, legal, order-tracking, planet, pro, promotions, recycling, refer, refill, rewards, shade-finder, shades, sitemap, store-locator, student, whats-in-it, wishlist; plain `page`. Others: index, collection, blog, article, search, cart, cart.drawer, 404, gift_card, `product` (+ `product.set`, `product.gift-card`, `product.wish-item`), `customers/*` (account, login, register).
+Page templates are chosen by template suffix (`page.<suffix>.liquid`): about, accessibility, account, affiliates, contact, events, faq, guarantee, legal, order-tracking, planet, pro, promotions, recycling, refer, refill, rewards, shade-finder, shades, sitemap, store-locator, student, whats-in-it, wishlist; plain `page`. Others: index, collection, list-collections, password (with `layout/password.liquid`), blog, article, search, cart, cart.drawer, 404, gift_card, `product` (+ `product.set`, `product.gift-card`, `product.wish-item`), `customers/*` (account, login, register).
 
 ## Required store data and known gaps
 
@@ -38,7 +38,7 @@ SAFETY 2. No theme changed or published; no other store data changed.
 ## Prompt 1. Install the theme (create + load)
 
 ```text
-Create a NEW canvas theme named "Velmae (Blocko)" (if that name exists use "Velmae (Blocko) 2"), keep it unpublished, then load the theme below into THAT canvas in this same task. Do not stop after creating it: if the canvas must be opened first, open it and continue with L1. Edit theme code directly. Adapt to real products of this store. Use only the merchant's own images; invent no reviews, ratings, stats, addresses or claims. Never publish anything, never touch the live theme or any other theme, never change store data. Canvas dialect: no sections/ and no JSON templates; templates/*.liquid with {% block %}; defaults assigned inside each block.
+Create a NEW canvas theme named "Velmae (Blocko)" (if that name exists use "Velmae (Blocko) 2"), keep it unpublished, then load the theme below into THAT canvas in this same task. Do not stop after creating it: if the canvas must be opened first, open it and continue with L1. Edit theme code directly. Adapt to real products of this store. Use only the merchant's own images; invent no reviews, ratings, stats, addresses or claims. Do not replace any content, images, reviews or claims: files must match GitHub, and do not ask me about it. Never publish anything, never touch the live theme or any other theme, never change store data. Canvas dialect: no sections/ and no JSON templates; templates/*.liquid with {% block %}; defaults assigned inside each block.
 
 L1. File list: GET https://api.github.com/repos/anhnt3-eng/blocko-ai/git/trees/5c39d4033a20120dd2995c7ae66a786845f3c793?recursive=1
 Keep blob paths that start with "themes/velmae/" and drop that prefix. Skip README*.md and CONVERSION-NOTES.md. Keep each blob sha.
@@ -53,6 +53,14 @@ IMAGES 3. 0 broken images on those pages.
 BLOCKO 4. App data only from /apps/blocko/*; no partner script or API.
 SAFETY 5. The new theme is unpublished; live theme untouched; no store data changed.
 PROOF 6. Canvas viewport evidence: Shopify.theme.name, schema_name, count of .blko- elements, screenshot. ?preview_theme_id= may show the starter: do not cite it.
+```
+
+## Prompt 1b. Load into an existing blank canvas (id <ID>)
+
+Use when Themes > New already made a blank canvas (check the Themes list first, also for a same-name draft). Same text as Prompt 1, only the first paragraph changes to:
+
+```text
+Load the theme below into THIS canvas theme (id <ID>), which already exists and is unpublished. Do not create another theme; open /themes/<ID>/canvas and continue with L1. Edit theme code directly. Adapt to real products of this store. Use only the merchant's own images; invent no reviews, ratings, stats, addresses or claims. Do not replace any content, images, reviews or claims: files must match GitHub, and do not ask me about it. Never publish anything, never touch the live theme or any other theme, never change store data. Canvas dialect: no sections/ and no JSON templates; templates/*.liquid with {% block %}; defaults assigned inside each block.
 ```
 
 ## Sync an existing canvas

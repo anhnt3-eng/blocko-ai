@@ -1,15 +1,27 @@
 <div id="shopify-section-header-group__announcement" class="shopify-section shopify-section-group-header-group">
 
 {%- liquid
-  assign ann_amount = settings.free_shipping_threshold | default: 45 | times: 100 | money_without_trailing_zeros
+  assign ann_ship = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign ann_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign ann_amount = ann_ship | times: 100 | money_without_trailing_zeros
+  assign ann_text = ''
+  if ann_ship > 0 and ann_days > 0
+    assign ann_text = 'vm.announcement.message' | t: amount: ann_amount, days: ann_days
+  elsif ann_ship > 0
+    assign ann_text = 'vm.announcement.message_ship' | t: amount: ann_amount
+  elsif ann_days > 0
+    assign ann_text = 'vm.announcement.message_swap' | t: days: ann_days
+  endif
 -%}
+{%- if ann_text != blank -%}
 {% render 'vm-asset', file: 'blko-vm-announcement.css' %}
   <aside class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent" aria-label="{{ 'vm.announcement.store_announcement' | t }}">
     <div class="blko-vm-container blko-vm-announcement-inner">
-      <p>{{ 'vm.announcement.message' | t: amount: ann_amount }}</p>
+      <p>{{ ann_text }}</p>
       <button type="button" popovertarget="blko-vm-offers-panel" class="blko-vm-announcement-link">{{ 'vm.announcement.view_offers' | t }} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></button>
     </div>
   </aside>
+{%- endif -%}
 
 </div>
 {% schema %}

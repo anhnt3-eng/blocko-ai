@@ -1,3 +1,41 @@
+{%- liquid
+  # Real reviews only: Judge.me metafields (shop.judgeme.reviews_grid, else each product's judgeme.review_widget_data).
+  # Nothing to show = the whole block is hidden. No review text lives in the theme.
+  assign hr_max = 3
+  assign hr_grid = shop.metafields.judgeme.reviews_grid.value
+  assign hr_rows = hr_grid.featured_reviews.reviews
+  if hr_rows == blank
+    assign hr_rows = hr_grid.all_reviews.reviews
+  endif
+  assign hr_star = 'vm.home_reviews.text' | t
+-%}
+{%- capture hr_items -%}
+  {%- assign hr_shown = 0 -%}
+  {%- for hr in hr_rows -%}
+    {%- if hr_shown < hr_max and hr.rating >= 4 and hr.body != blank -%}
+      {%- assign hr_shown = hr_shown | plus: 1 -%}
+      {%- assign hr_handle = hr.product_handle -%}
+      {%- assign hr_product = all_products[hr_handle] -%}
+      {%- render 'vm-home-review-item', review: hr, product: hr_product, star: hr_star -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if hr_shown == 0 -%}
+    {%- for hp in collections.all.products limit: 24 -%}
+      {%- if hr_shown < hr_max -%}
+        {%- assign hp_rows = hp.metafields.judgeme.review_widget_data.value.reviews -%}
+        {%- for hr in hp_rows -%}
+          {%- if hr_shown < hr_max and hr.rating >= 4 and hr.body != blank -%}
+            {%- assign hr_shown = hr_shown | plus: 1 -%}
+            {%- render 'vm-home-review-item', review: hr, product: hp, star: hr_star -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign hr_items = hr_items | strip -%}
+{%- if hr_items != blank -%}
 <div class="shopify-section">
 
 {% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
@@ -6,65 +44,7 @@
       <div class="blko-vm-home-reviews-body">
         <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title" data-vm-reveal="up">{{ 'vm.home_reviews.worn_in_daylight' | t }}</h2>
         
-        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reveal="stagger"><li class="blko-vm-home-reviews-item" >
-      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.two_pumps_and_it_just' | t }}</p></blockquote>
-      <div class="blko-vm-home-reviews-meta">
-        
-          <span class="blko-vm-home-reviews-shade">
-            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #c29170" aria-hidden="true"></span>
-            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.05_medium_cool' | t }}</span>
-          </span>
-        
-        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.medium_skin_cool_undertone' | t }}</span>
-        
-          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
-        
-      </div>
-      <p class="blko-vm-home-reviews-foot">
-        
-        <a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.home_reviews.second_skin_tint' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
-      </p>
-    </li>
-
-    <li class="blko-vm-home-reviews-item" >
-      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.covers_the_redness_around_my' | t }}</p></blockquote>
-      <div class="blko-vm-home-reviews-meta">
-        
-          <span class="blko-vm-home-reviews-shade">
-            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #f1d9c9" aria-hidden="true"></span>
-            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.c1_fair' | t }}</span>
-          </span>
-        
-        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.fair_skin_some_redness' | t }}</span>
-        
-          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
-        
-      </div>
-      <p class="blko-vm-home-reviews-foot">
-        
-        <a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.home_reviews.soft_cover_concealer' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
-      </p>
-    </li>
-
-    <li class="blko-vm-home-reviews-item" >
-      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.one_shade_works_on_my' | t }}</p></blockquote>
-      <div class="blko-vm-home-reviews-meta">
-        
-          <span class="blko-vm-home-reviews-shade">
-            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #a8615c" aria-hidden="true"></span>
-            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.rosewood' | t }}</span>
-          </span>
-        
-        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.deep_skin_warm_undertone' | t }}</span>
-        
-          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
-        
-      </div>
-      <p class="blko-vm-home-reviews-foot">
-        
-        <a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.home_reviews.cheek_and_lip_balm' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
-      </p>
-    </li></ul>
+        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reveal="stagger">{{ hr_items }}</ul>
         
       </div>
       
@@ -74,6 +54,7 @@
   </section>
 
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.home_reviews.name",

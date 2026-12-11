@@ -86,6 +86,8 @@
   "custom.packaging": "rich_text_field: extra FAQ answer How is it packaged",
   "reviews.rating": "rating (Shopify standard, filled by the reviews app)",
   "reviews.rating_count": "number_integer (Shopify standard)",
+  "judgeme.review_widget_data": "json (written by Judge.me on each product: average_rating, number_of_reviews, reviews[])",
+  "judgeme.reviews_grid": "json (shop metafield written by Judge.me: featured_reviews, all_reviews)",
   "custom.tagline": "single_line_text_field: one-line product promise on cards and the product page",
   "custom.merchandising_label": "single_line_text_field: optional badge on home shelves (New, Limited...). Empty = On sale badge when compare-at price is set"
  },

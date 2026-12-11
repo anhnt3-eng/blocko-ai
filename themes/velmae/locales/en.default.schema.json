@@ -294,6 +294,12 @@
       },
       "product_compare": {
         "name": "Product compare"
+      },
+      "list_collections": {
+        "name": "List collections"
+      },
+      "password": {
+        "name": "Password page"
       }
     }
   }

@@ -72,8 +72,8 @@
     "seo": {
       "home": "Trang chủ",
       "page_n": "Trang {{ n }}",
-      "home_description": "{{ name }} tạo ra kem nền mỏng như da thứ hai, kem che khuyết điểm lớp phủ mềm và sản phẩm dưỡng da với tông màu hòa hợp cùng bạn. Đổi tông miễn phí trong 30 ngày.",
-      "collection_description": "Mua {{ title }} tại {{ name }}: tông màu được thử dưới ánh sáng ban ngày, đổi tông miễn phí trong 30 ngày."
+      "home_description": "Mua sắm tại {{ name }}.",
+      "collection_description": "Mua {{ title }} tại {{ name }}."
     },
     "404_recovery": {
       "page_not_found": "Không tìm thấy trang",
@@ -92,10 +92,11 @@
     },
     "announcement": {
       "store_announcement": "Thông báo cửa hàng",
-      "free_shipping_over_45_and": "Miễn phí vận chuyển cho đơn từ $45 và đổi tông miễn phí trong 30 ngày",
       "view_offers": "Xem ưu đãi",
       "text": "→",
-      "message": "Miễn phí vận chuyển cho đơn từ {{ amount }} và đổi tông miễn phí trong 30 ngày"
+      "message": "Miễn phí vận chuyển từ {{ amount }} và đổi tông miễn phí trong {{ days }} ngày",
+      "message_ship": "Miễn phí vận chuyển từ {{ amount }}",
+      "message_swap": "Đổi tông miễn phí trong {{ days }} ngày"
     },
     "cart_drawer": {
       "shopping_bag": "Giỏ hàng",
@@ -227,7 +228,7 @@
       "velmae": "Velmae",
       "a_shade_that_wears_like": "Một tông màu hòa hợp cùng bạn.",
       "our_promises": "Cam kết của chúng tôi",
-      "free_shade_swap_within_30": "Đổi tông miễn phí trong 30 ngày",
+      "free_shade_swap_within_30": "Đổi tông miễn phí trong {{ days }} ngày",
       "send_back_empties": "Gửi lại vỏ rỗng",
       "how_we_pack": "Cách chúng tôi đóng gói",
       "accessibility": "Khả năng truy cập",
@@ -258,7 +259,7 @@
       "shade_sample_kit": "Bộ tông màu dùng thử",
       "refer_a_friend": "Giới thiệu bạn bè",
       "student_pricing": "Giá cho sinh viên",
-      "velmae_pro": "Velmae Pro",
+      "velmae_pro": "{{ name }} Pro",
       "affiliates": "Đối tác liên kết",
       "events": "Sự kiện",
       "2026_velmae": "© 2026 Velmae",
@@ -345,39 +346,26 @@
       "shade_programmes": "Chương trình tông màu",
       "find_your_shade": "Tìm tông màu của bạn",
       "answer_five_quick_questions_and": "Trả lời năm câu hỏi nhanh để tìm tông màu của bạn.",
-      "shade_sample_kit": "Bộ tông màu dùng thử",
-      "the_kit_goes_toward_your": "Giá bộ dùng thử được trừ vào lần mua kem nền full-size đầu tiên.",
       "rewards": "Điểm thưởng",
       "points_on_every_order_spent": "Tích điểm mỗi đơn hàng, dùng cho lần mua kem nền tiếp theo."
     },
     "home_promise": {
       "shades_are_chosen_on_skin": "Tông màu được chọn trên da thật, dưới ánh sáng ban ngày",
       "one_free_shade_swap": "Một lần đổi tông miễn phí",
-      "swap_your_tint_or_concealer": "Đổi tông kem nền hoặc kem che khuyết điểm trong 30 ngày, kể cả khi đã mở.",
-      "8_toward_your_tint": "Giảm $8 cho kem nền",
-      "use_the_code_in_your": "Dùng mã trong bộ dùng thử để giảm $8 cho lần mua kem nền full-size đầu tiên.",
+      "swap_your_tint_or_concealer": "Đổi tông kem nền hoặc che khuyết điểm trong {{ days }} ngày, kể cả khi đã mở.",
+      "8_toward_your_tint": "{{ amount }} cho kem nền của bạn",
+      "use_the_code_in_your": "Dùng mã trong bộ mẫu để giảm {{ amount }} cho kem nền full-size đầu tiên.",
       "ten_shades_in_daylight": "Mười tông màu dưới ánh sáng ban ngày",
       "each_tint_shade_was_checked": "Mỗi tông kem nền được kiểm tra trên ba độ sâu da dưới ánh sáng ban ngày."
     },
     "home_reviews": {
       "worn_in_daylight": "Dùng dưới ánh sáng ban ngày",
-      "two_pumps_and_it_just": "“Hai lần bơm là trông như làn da của mình vào ngày đẹp nhất.”",
       "wears_shade": "Tông đang dùng",
-      "05_medium_cool": "05 Medium cool",
-      "medium_skin_cool_undertone": "Da trung bình, undertone lạnh",
-      "5_out_of_5_stars": "5 trên 5 sao",
       "text": "★",
-      "second_skin_tint": "Second skin tint",
       "text_2": "→",
-      "covers_the_redness_around_my": "“Che được vùng đỏ quanh mũi và không đọng vào nếp nhăn.”",
-      "c1_fair": "C1 Fair",
-      "fair_skin_some_redness": "Da sáng, hơi đỏ",
-      "soft_cover_concealer": "Soft cover concealer",
-      "one_shade_works_on_my": "“Một tông dùng được cho cả má và môi. Mình chỉ cần dặm bằng ngón tay.”",
-      "rosewood": "Rosewood",
-      "deep_skin_warm_undertone": "Da sâu, undertone ấm",
-      "cheek_and_lip_balm": "Cheek and lip balm",
-      "woman_by_a_sunny_window": "Người phụ nữ bên cửa sổ đầy nắng cầm một chai kem nền"
+      "woman_by_a_sunny_window": "Người phụ nữ bên cửa sổ đầy nắng",
+      "stars_label": "{{ rating }} trên 5 sao",
+      "verified": "Người mua đã xác minh"
     },
     "home_shoppable_video": {
       "see_it_on_skin": "Xem trên da thật",
@@ -485,18 +473,16 @@
     "offers": {
       "current_offers": "Ưu đãi hiện tại",
       "close_offers": "Đóng ưu đãi",
-      "free_shipping_over_45": "Miễn phí vận chuyển cho đơn từ $45",
-      "orders_under_45_ship_for": "Đơn dưới $45 phí vận chuyển $5.",
       "one_free_shade_swap": "Một lần đổi tông miễn phí",
-      "swap_your_tint_or_concealer": "Đổi tông kem nền hoặc kem che khuyết điểm trong 30 ngày.",
+      "swap_your_tint_or_concealer": "Đổi tông trong {{ days }} ngày.",
       "find_your_shade": "Tìm tông màu của bạn",
       "free_shipping_over": "Miễn phí vận chuyển cho đơn từ {{ amount }}",
       "orders_under_ship_for": "Đơn dưới {{ amount }} phí vận chuyển {{ fee }}."
     },
     "popup": {
       "close_signup": "Đóng đăng ký",
-      "8_back_on_your_first": "Giảm $8 cho lần mua kem nền đầu tiên",
-      "get_an_email_with_the": "Nhận email kèm điều kiện ưu đãi.",
+      "8_back_on_your_first": "Tham gia danh sách của chúng tôi",
+      "get_an_email_with_the": "Nhận tin mới qua email.",
       "email_address": "Địa chỉ email",
       "sign_up": "Đăng ký"
     },
@@ -550,7 +536,7 @@
       "restock_prefix": "Yêu cầu báo hàng về cho",
       "restock_submit": "Yêu cầu email báo hàng về",
       "earn_html": "Nhận {{ points }} điểm",
-      "points_note": "với điểm thưởng Velmae",
+      "points_note": "với chương trình thưởng",
       "join": "Tham gia",
       "sign_in": "Đăng nhập",
       "in_stock": "Còn hàng",
@@ -577,8 +563,8 @@
       "returns": "Đổi trả.",
       "return_policy": "Chính sách đổi trả",
       "bundle_note": "Sữa rửa mặt, serum và kem nền đúng tông của bạn",
-      "shipping_note": "Miễn phí vận chuyển cho đơn từ $45",
-      "swap_note": "Đổi tông miễn phí trong 30 ngày",
+      "shipping_note": "Miễn phí vận chuyển từ {{ amount }}",
+      "swap_note": "Đổi tông miễn phí trong {{ days }} ngày",
       "dispatch": "Đóng gói trong một ngày làm việc."
     },
     "product_recycle": {
@@ -636,21 +622,9 @@
       "close": "Đóng",
       "search_2": "tìm kiếm",
       "popular_searches": "Tìm kiếm phổ biến",
-      "tint": "Kem nền",
-      "concealer": "Kem che khuyết điểm",
-      "barrier_serum": "Barrier serum",
-      "shade_sample_kit": "Bộ tông màu dùng thử",
-      "cheek_and_lip_balm": "Cheek and lip balm",
-      "sets": "Bộ sản phẩm",
       "looking_for_a_match": "Bạn đang tìm tông phù hợp?",
       "find_your_shade": "Tìm tông màu của bạn",
-      "bestsellers": "Bán chạy",
-      "second_skin_tint": "Second skin tint",
-      "4_7_out_of_5_stars": "4,7 trên 5 sao, 214 đánh giá",
-      "soft_cover_concealer": "Soft cover concealer",
-      "4_6_out_of_5_stars": "4,6 trên 5 sao, 138 đánh giá",
-      "4_5_out_of_5_stars": "4,5 trên 5 sao, 77 đánh giá",
-      "4_8_out_of_5_stars": "4,8 trên 5 sao, 96 đánh giá"
+      "bestsellers": "Bán chạy"
     },
     "search_results": {
       "popular_searches": "Tìm kiếm phổ biến",
@@ -2109,6 +2083,17 @@
       "before": "Thử màu",
       "after": "Đã tán",
       "aria": "So sánh {{ before }} và {{ after }}"
+    },
+    "list_collections": {
+      "heading": "Bộ sưu tập"
+    },
+    "password": {
+      "title": "Sắp mở cửa",
+      "lead": "Cửa hàng chưa mở. Nhập mật khẩu để xem trước.",
+      "label": "Mật khẩu",
+      "submit": "Vào",
+      "error": "Sai mật khẩu. Thử lại.",
+      "owner": "Chủ cửa hàng? Đăng nhập tại đây"
     }
   }
 }

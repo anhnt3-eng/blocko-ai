@@ -1,6 +1,6 @@
 {%- doc -%}
   Draws stars, the average and the review count from the standard Shopify review metafields
-  (product.metafields.reviews.rating and rating_count), which any reviews app fills.
+  (product.metafields.reviews.rating and rating_count), else from Judge.me (judgeme.review_widget_data).
   Renders nothing at all when there is no rating, so callers can test the captured output.
   @param {product} product - Product to read
   @param {boolean} [reviews_app] - Pass false to hide ratings (merchant setting); anything else shows them when present
@@ -9,16 +9,26 @@
 {%- enddoc -%}
 {%- liquid
   assign rating = product.metafields.reviews.rating.value
+  assign rating_avg = rating.rating
   assign count = product.metafields.reviews.rating_count.value | plus: 0
   assign max = rating.scale_max | default: 5 | plus: 0
   if max <= 0
     assign max = 5
   endif
+  if rating_avg == blank or count == 0
+    assign jm = product.metafields.judgeme.review_widget_data.value
+    assign jm_count = jm.number_of_reviews | plus: 0
+    if jm_count > 0
+      assign rating_avg = jm.average_rating
+      assign count = jm_count
+      assign max = 5
+    endif
+  endif
 -%}
-{%- if reviews_app != false and rating.rating != blank and count > 0 -%}
+{%- if reviews_app != false and rating_avg != blank and count > 0 -%}
   {%- liquid
-    assign value = rating.rating | plus: 0 | round: 1
-    assign fill = rating.rating | times: 100.0 | divided_by: max | round: 1
+    assign value = rating_avg | plus: 0 | round: 1
+    assign fill = rating_avg | times: 100.0 | divided_by: max | round: 1
     assign label = 'blko_vm.rating' | t: value: value, max: max, count: count
     if url != blank
       assign tag = 'a'

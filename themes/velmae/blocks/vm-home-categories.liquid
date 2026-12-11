@@ -1,6 +1,14 @@
 {%- liquid
   assign cat_rows = 'complexion|blko-vm-_lifestyle--textures--tint-drop-on-glass.webp|46% 50%,cheek-and-lip|blko-vm-_lifestyle--textures--balm-finger-swipe.webp|50% 40%,brow|blko-vm-brow-set-gel--packshot.webp|50% 46%,skin-prep|blko-vm-_lifestyle--textures--serum-dropper.webp|50% 40%,sets|blko-vm-second-skin-tint--arm-swatches.webp|50% 50%' | split: ','
+  assign cat_found = 0
+  for cat_probe in cat_rows
+    assign cat_probe_handle = cat_probe | split: '|' | first
+    if collections[cat_probe_handle] != blank
+      assign cat_found = cat_found | plus: 1
+    endif
+  endfor
 -%}
+{%- if cat_found > 0 -%}
 {% render 'vm-asset', file: 'blko-vm-home-categories.css' %}
 <div class="shopify-section"><section class="blko-vm-home-categories blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="Categories-categories">
   <div class="blko-vm-container">
@@ -25,6 +33,7 @@
     </ul>
   </div>
 </section></div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.home_categories.name",

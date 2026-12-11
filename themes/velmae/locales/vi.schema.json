@@ -294,6 +294,12 @@
       },
       "product_compare": {
         "name": "So sánh sản phẩm"
+      },
+      "list_collections": {
+        "name": "Danh sách bộ sưu tập"
+      },
+      "password": {
+        "name": "Trang mật khẩu"
       }
     }
   }

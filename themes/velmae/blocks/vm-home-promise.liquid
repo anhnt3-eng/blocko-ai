@@ -1,3 +1,11 @@
+{%- liquid
+  assign hpm_tint = all_products['second-skin-tint']
+  assign hpm_days = settings.shade_swap_days | default: 0 | plus: 0
+  assign hpm_credit = settings.sample_kit_credit | default: 0 | plus: 0
+  assign hpm_credit_money = hpm_credit | times: 100 | money_without_trailing_zeros
+  assign hpm_i = 0
+-%}
+{%- if hpm_tint != blank -%}
 <div class="shopify-section">
 
 {% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
@@ -19,18 +27,21 @@
               <img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}" alt="" width="1229" height="1536" loading="lazy"></div>
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
-
-                <li data-promise-item="0" >
+{%- if hpm_days > 0 -%}
+                <li data-promise-item="{{ hpm_i }}" >
                   <h3>{{ 'vm.home_promise.one_free_shade_swap' | t }}</h3>
-                  <p>{{ 'vm.home_promise.swap_your_tint_or_concealer' | t }}</p>
+                  <p>{{ 'vm.home_promise.swap_your_tint_or_concealer' | t: days: hpm_days }}</p>
                 </li>
-
-                <li data-promise-item="1" >
-                  <h3>{{ 'vm.home_promise.8_toward_your_tint' | t }}</h3>
-                  <p>{{ 'vm.home_promise.use_the_code_in_your' | t }}</p>
+{%- assign hpm_i = hpm_i | plus: 1 -%}
+{%- endif -%}
+{%- if hpm_credit > 0 -%}
+                <li data-promise-item="{{ hpm_i }}" >
+                  <h3>{{ 'vm.home_promise.8_toward_your_tint' | t: amount: hpm_credit_money }}</h3>
+                  <p>{{ 'vm.home_promise.use_the_code_in_your' | t: amount: hpm_credit_money }}</p>
                 </li>
-
-                <li data-promise-item="2" >
+{%- assign hpm_i = hpm_i | plus: 1 -%}
+{%- endif -%}
+                <li data-promise-item="{{ hpm_i }}" >
                   <h3>{{ 'vm.home_promise.ten_shades_in_daylight' | t }}</h3>
                   <p>{{ 'vm.home_promise.each_tint_shade_was_checked' | t }}</p>
                 </li>
@@ -42,6 +53,7 @@
   </blko-vm-home-promise>
 
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.home_promise.name",

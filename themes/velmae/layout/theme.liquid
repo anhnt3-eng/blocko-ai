@@ -59,7 +59,7 @@
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
     <blko-vm-store data-root="{{ routes.root_url }}" data-cart-url="{{ routes.cart_url }}">
       <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">{{ 'blko_vm.skip' | t }}</a>
-      {%- block 'vm-announcement' -%}{%- endblock -%}
+      {%- if template.name == 'index' -%}{%- block 'vm-announcement' -%}{%- endblock -%}{%- endif -%}
       {%- block 'vm-header' -%}{%- endblock -%}
       {%- block 'vm-mega-menu' -%}{%- endblock -%}
       <main id="blko-vm-main" class="blko-vm-main" tabindex="-1">

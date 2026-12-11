@@ -37,7 +37,7 @@
     assign companion_variant = companion.first_available_variant | default: companion.selected_or_first_available_variant
     assign component_products = details.components.value
     assign pack = product.featured_image
-    assign points_rate = points_per_dollar | default: 1
+    assign points_rate = points_per_dollar | default: settings.points_per_dollar | default: 0 | plus: 0
   -%}
   {% capture primary %}{% render 'blko-vm-variant-image', product: product, variant: selected, width: 1440 %}{% endcapture -%}
   {% capture pack_url %}{% render 'blko-vm-variant-image', product: product, width: 1200 %}{% endcapture -%}
@@ -262,8 +262,11 @@
         </div>
         <ul class="blko-vm-product-trust">
           <li><span class="blko-vm-product-dot" data-available="{{ selected.available }}" aria-hidden="true"></span><span data-vm-stock aria-live="polite">{% if selected.available %}{{ 'vm.product_main.in_stock' | t }}{% else %}{{ 'vm.product_main.sold_out' | t }}{% endif %}</span><span class="blko-vm-product-dispatch" data-vm-dispatch>{{ 'vm.product_main.dispatch' | t }}</span></li>
-          <li>{% render 'blko-vm-icon', name: 'truck' %}<a href="{{ shop.shipping_policy.url | default: routes.root_url }}">{{ 'vm.product_main.shipping_note' | t }}</a></li>
-          <li>{% render 'blko-vm-icon', name: 'swap' %}<a href="{{ shop.refund_policy.url | default: routes.root_url }}">{{ 'vm.product_main.swap_note' | t }}</a></li>
+          {%- assign trust_ship = settings.free_shipping_threshold | default: 0 | plus: 0 -%}
+          {%- assign trust_amount = trust_ship | times: 100 | money_without_trailing_zeros -%}
+          {%- assign trust_days = settings.shade_swap_days | default: 0 | plus: 0 -%}
+          {%- if trust_ship > 0 -%}<li>{% render 'blko-vm-icon', name: 'truck' %}<a href="{{ shop.shipping_policy.url | default: routes.root_url }}">{{ 'vm.product_main.shipping_note' | t: amount: trust_amount }}</a></li>{%- endif -%}
+          {%- if trust_days > 0 -%}<li>{% render 'blko-vm-icon', name: 'swap' %}<a href="{{ shop.refund_policy.url | default: routes.root_url }}">{{ 'vm.product_main.swap_note' | t: days: trust_days }}</a></li>{%- endif -%}
         </ul>
         {% if companion != blank and companion_variant.available and companion.id != product.id and companion.requires_selling_plan != true and product.requires_selling_plan != true -%}
           <div class="blko-vm-product-pair" data-vm-pair hidden>

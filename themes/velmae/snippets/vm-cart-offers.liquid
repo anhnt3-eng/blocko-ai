@@ -1,13 +1,13 @@
 {%- doc -%}
   Bag milestones (free shipping, gift) and the gift panel, shared by the cart drawer and the cart page.
-  Thresholds come from theme settings in whole currency units: settings.free_shipping_threshold (default 45), settings.gift_threshold (default 60); the gift product handle is settings.gift_product (default shade-sample-kit).
+  Thresholds come from theme settings in whole currency units: settings.free_shipping_threshold, settings.gift_threshold (blank = off); the gift product handle is settings.gift_product (blank = no gift).
   @param {string} section_id - Bag id, for unique element ids
   @param {string} [heading] - Heading tag of the gift title: h3 (default) or h2 when no h2 comes before it
 {%- enddoc -%}
 {%- liquid
-  assign shipping_goal = settings.free_shipping_threshold | default: 45 | times: 100
-  assign gift_goal = settings.gift_threshold | default: 60 | times: 100
-  assign gift_handle = settings.gift_product | default: 'shade-sample-kit'
+  assign shipping_goal = settings.free_shipping_threshold | default: 0 | times: 100
+  assign gift_goal = settings.gift_threshold | default: 0 | times: 100
+  assign gift_handle = settings.gift_product | default: ''
   assign gift_product = all_products[gift_handle]
   assign eligible_total = cart.items_subtotal_price
   assign gift_line = nil

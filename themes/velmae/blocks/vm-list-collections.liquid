@@ -1,0 +1,34 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-categories.css' %}
+{% render 'vm-asset', file: 'blko-vm-collection-grid.css' %}
+{%- liquid
+  assign lc_per_page = per_page | default: 24
+-%}
+<section class="blko-vm-home-categories blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="ListCollections-title">
+  <div class="blko-vm-container">
+    <div class="blko-vm-home-categories-head"><h1 class="blko-vm-home-categories-title" id="ListCollections-title">{{ 'vm.list_collections.heading' | t }}</h1><a class="blko-vm-home-categories-all" href="{{ routes.all_products_collection_url }}">{{ 'blko_vm.shop_all' | t }}<span aria-hidden="true"> →</span></a>
+    </div>
+    {%- paginate collections by lc_per_page -%}
+      <ul class="blko-vm-cats-list" role="list" style="--n: 4;">
+        {%- for lc in collections -%}
+          {%- if lc.handle != 'all' and lc.handle != 'frontpage' and lc.products_count > 0 -%}
+            {%- assign lc_photo = lc.image | default: lc.products.first.featured_image -%}
+            {%- render 'blko-vm-home-category-tile', collection: lc, photo: lc_photo, show_count: true -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="blko-vm-collection-pages" aria-label="{{ 'vm.collection_grid.pages' | t }}">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.collection_grid.previous' | t }}</a>{%- endif -%}
+          <span>{{ 'vm.collection_grid.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.collection_grid.next' | t }}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section></div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.list_collections.name",
+  "settings": []
+}
+{% endschema %}

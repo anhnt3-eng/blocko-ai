@@ -8,23 +8,18 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+            {%- assign mm_img = all_products['second-skin-tint'].featured_image | default: collections.all.products.first.featured_image -%}{%- if mm_img != blank -%}<img src="{{ mm_img | image_url: width: 440 }}" width="440" height="{{ 440 | divided_by: mm_img.aspect_ratio | round }}" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
-            
+              {%- if all_products['second-skin-tint'] != blank -%}<li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>{%- endif -%}
+              {%- if all_products['soft-cover-concealer'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>{%- endif -%}
+              {%- if all_products['cheek-lip-balm'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>{%- endif -%}
+              {%- if all_products['barrier-serum'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>{%- endif -%}
+              {%- if all_products['brow-set-gel'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.shop_all_collections' | t }}">
@@ -52,23 +47,18 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-bestsellers' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+            {%- assign mm_img = all_products['second-skin-tint'].featured_image | default: collections.all.products.first.featured_image -%}{%- if mm_img != blank -%}<img src="{{ mm_img | image_url: width: 440 }}" width="440" height="{{ 440 | divided_by: mm_img.aspect_ratio | round }}" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
-            
+              {%- if all_products['second-skin-tint'] != blank -%}<li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>{%- endif -%}
+              {%- if all_products['soft-cover-concealer'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>{%- endif -%}
+              {%- if all_products['cheek-lip-balm'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>{%- endif -%}
+              {%- if all_products['barrier-serum'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>{%- endif -%}
+              {%- if all_products['brow-set-gel'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.bestsellers_collections' | t }}">
@@ -97,19 +87,16 @@
       <div class="blko-vm-container blko-vm-mega-grid">
         <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-new' %}" tabindex="-1" aria-hidden="true">
           
-            <img src="{% render 'blko-img-url', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+            {%- assign mm_img = all_products['lip-treatment-oil'].featured_image | default: collections.all.products.first.featured_image -%}{%- if mm_img != blank -%}<img src="{{ mm_img | image_url: width: 440 }}" width="440" height="{{ 440 | divided_by: mm_img.aspect_ratio | round }}" sizes="220px" loading="lazy" alt="">{%- endif -%}
           
         </a>
         <div class="blko-vm-mega-col">
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>
-            
+              {%- if all_products['lip-treatment-oil'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>{%- endif -%}
+              {%- if all_products['brow-set-gel'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>{%- endif -%}
+              {%- if all_products['travel-prep-kit'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.new_collections' | t }}">
@@ -145,12 +132,9 @@
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-complexion-brush' %}">{{ 'vm.mega_menu.complexion_brush' | t }}</a></li>
-            
+              {%- if all_products['second-skin-tint'] != blank -%}<li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>{%- endif -%}
+              {%- if all_products['soft-cover-concealer'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>{%- endif -%}
+              {%- if all_products['complexion-brush'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-complexion-brush' %}">{{ 'vm.mega_menu.complexion_brush' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.complexion_collections' | t }}">
@@ -186,10 +170,8 @@
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>
-            
+              {%- if all_products['cheek-lip-balm'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>{%- endif -%}
+              {%- if all_products['lip-treatment-oil'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.cheek_and_lip_collections' | t }}">
@@ -225,8 +207,7 @@
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
-            
+              {%- if all_products['brow-set-gel'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.brow_collections' | t }}">
@@ -262,12 +243,9 @@
           <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
           <ul role="list">
             
-              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-daily-moisturiser' %}">{{ 'vm.mega_menu.daily_moisturiser' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-melting-cleansing-balm' %}">{{ 'vm.mega_menu.melting_cleansing_balm' | t }}</a></li>
-            
+              {%- if all_products['barrier-serum'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>{%- endif -%}
+              {%- if all_products['daily-moisturiser'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-daily-moisturiser' %}">{{ 'vm.mega_menu.daily_moisturiser' | t }}</a></li>{%- endif -%}
+              {%- if all_products['melting-cleansing-balm'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-melting-cleansing-balm' %}">{{ 'vm.mega_menu.melting_cleansing_balm' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.skin_prep_collections' | t }}">
@@ -305,10 +283,8 @@
             
               <li><a href="{% render 'vm-url', to: 'set' %}">{{ 'vm.mega_menu.prep_and_tint_set' | t }}</a></li>
             
-              <li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>
-            
-              <li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.mega_menu.shade_sample_kit' | t }}</a></li>
-            
+              {%- if all_products['travel-prep-kit'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>{%- endif -%}
+              {%- if all_products['shade-sample-kit'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.mega_menu.shade_sample_kit' | t }}</a></li>{%- endif -%}
           </ul>
         </div>
         <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.sets_and_gifts_collections' | t }}">

@@ -72,8 +72,8 @@
     "seo": {
       "home": "Home",
       "page_n": "Page {{ n }}",
-      "home_description": "{{ name }} makes second skin tint, soft cover concealer and skin prep in shades that wear like you. Free shade swap within 30 days.",
-      "collection_description": "Shop {{ title }} at {{ name }}: shades tested in daylight, with a free shade swap within 30 days."
+      "home_description": "Shop {{ name }} online.",
+      "collection_description": "Shop {{ title }} at {{ name }}."
     },
     "404_recovery": {
       "page_not_found": "Page not found",
@@ -92,10 +92,11 @@
     },
     "announcement": {
       "store_announcement": "Store announcement",
-      "free_shipping_over_45_and": "Free shipping over $45 and a free shade swap within 30 days",
       "view_offers": "View offers",
       "text": "→",
-      "message": "Free shipping over {{ amount }} and a free shade swap within 30 days"
+      "message": "Free shipping over {{ amount }} and a free shade swap within {{ days }} days",
+      "message_ship": "Free shipping over {{ amount }}",
+      "message_swap": "Free shade swap within {{ days }} days"
     },
     "cart_drawer": {
       "shopping_bag": "Shopping bag",
@@ -227,7 +228,7 @@
       "velmae": "Velmae",
       "a_shade_that_wears_like": "A shade that wears like you.",
       "our_promises": "Our promises",
-      "free_shade_swap_within_30": "Free shade swap within 30 days",
+      "free_shade_swap_within_30": "Free shade swap within {{ days }} days",
       "send_back_empties": "Send back empties",
       "how_we_pack": "How we pack",
       "accessibility": "Accessibility",
@@ -258,7 +259,7 @@
       "shade_sample_kit": "Shade sample kit",
       "refer_a_friend": "Refer a friend",
       "student_pricing": "Student pricing",
-      "velmae_pro": "Velmae Pro",
+      "velmae_pro": "{{ name }} Pro",
       "affiliates": "Affiliates",
       "events": "Events",
       "2026_velmae": "© 2026 Velmae",
@@ -345,39 +346,26 @@
       "shade_programmes": "Shade programmes",
       "find_your_shade": "Find your shade",
       "answer_five_quick_questions_and": "Answer five quick questions and get your shade.",
-      "shade_sample_kit": "Shade sample kit",
-      "the_kit_goes_toward_your": "The kit goes toward your first full-size tint.",
       "rewards": "Rewards",
       "points_on_every_order_spent": "Points on every order, spent on your next tint."
     },
     "home_promise": {
       "shades_are_chosen_on_skin": "Shades are chosen on skin, in daylight",
       "one_free_shade_swap": "One free shade swap",
-      "swap_your_tint_or_concealer": "Swap your tint or concealer shade within 30 days, even if you’ve opened it.",
-      "8_toward_your_tint": "$8 toward your tint",
-      "use_the_code_in_your": "Use the code in your sample kit for $8 off your first full-size tint.",
+      "swap_your_tint_or_concealer": "Swap your tint or concealer shade within {{ days }} days, even if you’ve opened it.",
+      "8_toward_your_tint": "{{ amount }} toward your tint",
+      "use_the_code_in_your": "Use the code in your sample kit for {{ amount }} off your first full-size tint.",
       "ten_shades_in_daylight": "Ten shades in daylight",
       "each_tint_shade_was_checked": "Each tint shade was checked on three skin depths in daylight."
     },
     "home_reviews": {
       "worn_in_daylight": "Worn in daylight",
-      "two_pumps_and_it_just": "“Two pumps and it just looks like my skin on a good day.”",
       "wears_shade": "Wears shade",
-      "05_medium_cool": "05 Medium cool",
-      "medium_skin_cool_undertone": "Medium skin, cool undertone",
-      "5_out_of_5_stars": "5 out of 5 stars",
       "text": "★",
-      "second_skin_tint": "Second skin tint",
       "text_2": "→",
-      "covers_the_redness_around_my": "“Covers the redness around my nose and doesn’t settle into lines.”",
-      "c1_fair": "C1 Fair",
-      "fair_skin_some_redness": "Fair skin, some redness",
-      "soft_cover_concealer": "Soft cover concealer",
-      "one_shade_works_on_my": "“One shade works on my cheeks and lips. I just tap it in with a finger.”",
-      "rosewood": "Rosewood",
-      "deep_skin_warm_undertone": "Deep skin, warm undertone",
-      "cheek_and_lip_balm": "Cheek and lip balm",
-      "woman_by_a_sunny_window": "Woman by a sunny window with a bottle of tint"
+      "woman_by_a_sunny_window": "Woman by a sunny window",
+      "stars_label": "{{ rating }} out of 5 stars",
+      "verified": "Verified buyer"
     },
     "home_shoppable_video": {
       "see_it_on_skin": "See it on skin",
@@ -485,18 +473,16 @@
     "offers": {
       "current_offers": "Current offers",
       "close_offers": "Close offers",
-      "free_shipping_over_45": "Free shipping over $45",
-      "orders_under_45_ship_for": "Orders under $45 ship for $5.",
       "one_free_shade_swap": "One free shade swap",
-      "swap_your_tint_or_concealer": "Swap your tint or concealer shade within 30 days.",
+      "swap_your_tint_or_concealer": "Swap your shade within {{ days }} days.",
       "find_your_shade": "Find your shade",
       "free_shipping_over": "Free shipping over {{ amount }}",
       "orders_under_ship_for": "Orders under {{ amount }} ship for {{ fee }}."
     },
     "popup": {
       "close_signup": "Close signup",
-      "8_back_on_your_first": "$8 back on your first tint",
-      "get_an_email_with_the": "Get an email with the offer terms.",
+      "8_back_on_your_first": "Join our list",
+      "get_an_email_with_the": "Get our news by email.",
       "email_address": "Email address",
       "sign_up": "Sign up"
     },
@@ -550,7 +536,7 @@
       "restock_prefix": "Restock request for",
       "restock_submit": "Request a restock email",
       "earn_html": "Earn {{ points }} points",
-      "points_note": "with Velmae rewards",
+      "points_note": "with rewards",
       "join": "Join",
       "sign_in": "Sign in",
       "in_stock": "In stock",
@@ -577,8 +563,8 @@
       "returns": "Returns.",
       "return_policy": "Return policy",
       "bundle_note": "Cleanser, serum and tint in your shade",
-      "shipping_note": "Free shipping over $45",
-      "swap_note": "Free shade swap within 30 days",
+      "shipping_note": "Free shipping over {{ amount }}",
+      "swap_note": "Free shade swap within {{ days }} days",
       "dispatch": "Packed in one working day."
     },
     "product_recycle": {
@@ -636,21 +622,9 @@
       "close": "Close",
       "search_2": "search",
       "popular_searches": "Popular searches",
-      "tint": "Tint",
-      "concealer": "Concealer",
-      "barrier_serum": "Barrier serum",
-      "shade_sample_kit": "Shade sample kit",
-      "cheek_and_lip_balm": "Cheek and lip balm",
-      "sets": "Sets",
       "looking_for_a_match": "Looking for a match?",
       "find_your_shade": "Find your shade",
-      "bestsellers": "Bestsellers",
-      "second_skin_tint": "Second skin tint",
-      "4_7_out_of_5_stars": "4.7 out of 5 stars, 214 reviews",
-      "soft_cover_concealer": "Soft cover concealer",
-      "4_6_out_of_5_stars": "4.6 out of 5 stars, 138 reviews",
-      "4_5_out_of_5_stars": "4.5 out of 5 stars, 77 reviews",
-      "4_8_out_of_5_stars": "4.8 out of 5 stars, 96 reviews"
+      "bestsellers": "Bestsellers"
     },
     "search_results": {
       "popular_searches": "Popular searches",
@@ -2109,6 +2083,17 @@
       "before": "Swatched",
       "after": "Blended",
       "aria": "Compare {{ before }} and {{ after }}"
+    },
+    "list_collections": {
+      "heading": "Collections"
+    },
+    "password": {
+      "title": "Opening soon",
+      "lead": "This store is not open yet. Enter the password to look around.",
+      "label": "Password",
+      "submit": "Enter",
+      "error": "Wrong password. Try again.",
+      "owner": "Store owner? Log in here"
     }
   }
 }

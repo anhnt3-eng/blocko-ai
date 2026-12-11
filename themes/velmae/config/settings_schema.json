@@ -46,26 +46,37 @@
       {
         "type": "number",
         "id": "free_shipping_threshold",
-        "label": "Free shipping from (whole units)",
-        "default": 45
+        "label": "Free shipping from (whole units, blank hides the claim)"
       },
       {
         "type": "number",
         "id": "shipping_fee",
-        "label": "Shipping fee under the threshold (whole units)",
-        "default": 5
+        "label": "Shipping fee under the threshold (whole units)"
       },
       {
         "type": "number",
         "id": "gift_threshold",
-        "label": "Free gift from (whole units)",
-        "default": 60
+        "label": "Free gift from (whole units, blank hides the gift)"
       },
       {
         "type": "text",
         "id": "gift_product",
-        "label": "Gift product handle",
-        "default": "shade-sample-kit"
+        "label": "Gift product handle"
+      },
+      {
+        "type": "number",
+        "id": "shade_swap_days",
+        "label": "Free shade swap window in days (blank hides the claim)"
+      },
+      {
+        "type": "number",
+        "id": "points_per_dollar",
+        "label": "Reward points per dollar (blank hides the points)"
+      },
+      {
+        "type": "number",
+        "id": "sample_kit_credit",
+        "label": "Sample kit credit in whole units (blank hides the claim)"
       }
     ]
   },

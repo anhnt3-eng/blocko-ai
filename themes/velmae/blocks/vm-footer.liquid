@@ -25,18 +25,18 @@
 
     <div class="blko-vm-footer-main">
       <div class="blko-vm-footer-brand-col">
-        <a class="blko-vm-footer-brand" href="{% render 'vm-url', to: 'index' %}"><img src="{% if settings.logo != blank %}{{ settings.logo | image_url: width: 814 }}{% else %}{% render 'blko-img-url', name: 'blko-vm-logo-wordmark.png' %}{% endif %}" class="blko-vm-footer-logo" width="814" height="229" alt="{{ shop.name | escape }}"></a>
-        <p class="blko-vm-footer-line">{{ 'vm.footer.a_shade_that_wears_like' | t }}</p>
+        <a class="blko-vm-footer-brand" href="{% render 'vm-url', to: 'index' %}">{% if settings.logo != blank %}<img src="{{ settings.logo | image_url: width: 814 }}" class="blko-vm-footer-logo" width="814" height="229" alt="{{ shop.name | escape }}">{% else %}{% render 'blko-vm-logo', class: 'blko-vm-footer-logo' %}{% endif %}</a>
+        {%- if shop.description != blank -%}<p class="blko-vm-footer-line">{{ shop.description | strip_html | truncate: 90 | escape }}</p>{%- endif -%}
 
           <ul class="blko-vm-footer-promises" role="list" aria-label="{{ 'vm.footer.our_promises' | t }}">
 
-              <li ><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.free_shade_swap_within_30' | t }}</a></li>
+              {%- if settings.shade_swap_days > 0 -%}<li ><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.free_shade_swap_within_30' | t: days: settings.shade_swap_days }}</a></li>{%- endif -%}
 
-              <li ><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.send_back_empties' | t }}</a></li>
+              {%- if pages['recycling'] != blank -%}<li ><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.send_back_empties' | t }}</a></li>{%- endif -%}
 
-              <li ><a href="{% render 'vm-url', to: 'planet' %}">{{ 'vm.footer.how_we_pack' | t }}</a></li>
+              {%- if pages['planet'] != blank -%}<li ><a href="{% render 'vm-url', to: 'planet' %}">{{ 'vm.footer.how_we_pack' | t }}</a></li>{%- endif -%}
 
-              <li ><a href="{% render 'vm-url', to: 'accessibility' %}">{{ 'vm.footer.accessibility' | t }}</a></li>
+              {%- if pages['accessibility'] != blank -%}<li ><a href="{% render 'vm-url', to: 'accessibility' %}">{{ 'vm.footer.accessibility' | t }}</a></li>{%- endif -%}
             
           </ul>
         
@@ -57,8 +57,7 @@
 
                 <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.footer.sets_and_gifts' | t }}</a></li>
 
-                <li><a href="{% render 'vm-url', to: 'gift-card' %}">{{ 'vm.footer.gift_card' | t }}</a></li>
-              
+                {%- if all_products['gift-card'] != blank -%}<li><a href="{% render 'vm-url', to: 'gift-card' %}">{{ 'vm.footer.gift_card' | t }}</a></li>{%- endif -%}
             </ul>
               </nav>
 
@@ -66,22 +65,16 @@
                 <h3 class="blko-vm-footer-heading">{{ 'vm.footer.help' | t }}</h3>
                 <ul role="list">
 
-                <li><a href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.footer.contact' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'order-tracking' %}">{{ 'vm.footer.track_an_order' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'faq' %}">{{ 'vm.footer.frequently_asked_questions' | t }}</a></li>
-
+                {%- if pages['contact'] != blank -%}<li><a href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.footer.contact' | t }}</a></li>{%- endif -%}
+                {%- if pages['order-tracking'] != blank -%}<li><a href="{% render 'vm-url', to: 'order-tracking' %}">{{ 'vm.footer.track_an_order' | t }}</a></li>{%- endif -%}
+                {%- if pages['faq'] != blank -%}<li><a href="{% render 'vm-url', to: 'faq' %}">{{ 'vm.footer.frequently_asked_questions' | t }}</a></li>{%- endif -%}
                 <li><a href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.footer.returns_and_swaps' | t }}</a></li>
 
                 <li><a href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.footer.shipping' | t }}</a></li>
 
-                <li><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.our_guarantee' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'accessibility' %}">{{ 'vm.footer.accessibility' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'sitemap' %}">{{ 'vm.footer.sitemap' | t }}</a></li>
-              
+                {%- if pages['guarantee'] != blank -%}<li><a href="{% render 'vm-url', to: 'guarantee' %}">{{ 'vm.footer.our_guarantee' | t }}</a></li>{%- endif -%}
+                {%- if pages['accessibility'] != blank -%}<li><a href="{% render 'vm-url', to: 'accessibility' %}">{{ 'vm.footer.accessibility' | t }}</a></li>{%- endif -%}
+                {%- if pages['sitemap'] != blank -%}<li><a href="{% render 'vm-url', to: 'sitemap' %}">{{ 'vm.footer.sitemap' | t }}</a></li>{%- endif -%}
             </ul>
               </nav>
 
@@ -89,18 +82,13 @@
                 <h3 class="blko-vm-footer-heading">{{ 'vm.footer.about' | t }}</h3>
                 <ul role="list">
 
-                <li><a href="{% render 'vm-url', to: 'about' %}">{{ 'vm.footer.about_brand' | t: name: shop.name }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'whats-in-it' %}">{{ 'vm.footer.what_s_in_it' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'planet' %}">{{ 'vm.footer.planet' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.recycling' | t }}</a></li>
-
+                {%- if pages['about'] != blank -%}<li><a href="{% render 'vm-url', to: 'about' %}">{{ 'vm.footer.about_brand' | t: name: shop.name }}</a></li>{%- endif -%}
+                {%- if pages['whats-in-it'] != blank -%}<li><a href="{% render 'vm-url', to: 'whats-in-it' %}">{{ 'vm.footer.what_s_in_it' | t }}</a></li>{%- endif -%}
+                {%- if pages['planet'] != blank -%}<li><a href="{% render 'vm-url', to: 'planet' %}">{{ 'vm.footer.planet' | t }}</a></li>{%- endif -%}
+                {%- if pages['recycling'] != blank -%}<li><a href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.footer.recycling' | t }}</a></li>{%- endif -%}
                 <li><a href="{% render 'vm-url', to: 'journal' %}">{{ 'vm.footer.journal' | t }}</a></li>
 
-                <li><a href="{% render 'vm-url', to: 'store-locator' %}">{{ 'vm.footer.find_a_counter' | t }}</a></li>
-              
+                {%- if pages['store-locator'] != blank -%}<li><a href="{% render 'vm-url', to: 'store-locator' %}">{{ 'vm.footer.find_a_counter' | t }}</a></li>{%- endif -%}
             </ul>
               </nav>
 
@@ -108,20 +96,13 @@
                 <h3 class="blko-vm-footer-heading">{{ 'vm.footer.programs' | t }}</h3>
                 <ul role="list">
 
-                <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.footer.find_your_shade' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.footer.shade_sample_kit' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'refer' %}">{{ 'vm.footer.refer_a_friend' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'student' %}">{{ 'vm.footer.student_pricing' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'pro' %}">{{ 'vm.footer.velmae_pro' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'affiliates' %}">{{ 'vm.footer.affiliates' | t }}</a></li>
-
-                <li><a href="{% render 'vm-url', to: 'events' %}">{{ 'vm.footer.events' | t }}</a></li>
-              
+                {%- if pages['shade-finder'] != blank -%}<li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.footer.find_your_shade' | t }}</a></li>{%- endif -%}
+                {%- if all_products['shade-sample-kit'] != blank -%}<li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.footer.shade_sample_kit' | t }}</a></li>{%- endif -%}
+                {%- if pages['refer'] != blank -%}<li><a href="{% render 'vm-url', to: 'refer' %}">{{ 'vm.footer.refer_a_friend' | t }}</a></li>{%- endif -%}
+                {%- if pages['student'] != blank -%}<li><a href="{% render 'vm-url', to: 'student' %}">{{ 'vm.footer.student_pricing' | t }}</a></li>{%- endif -%}
+                {%- if pages['pro'] != blank -%}<li><a href="{% render 'vm-url', to: 'pro' %}">{{ 'vm.footer.velmae_pro' | t: name: shop.name }}</a></li>{%- endif -%}
+                {%- if pages['affiliates'] != blank -%}<li><a href="{% render 'vm-url', to: 'affiliates' %}">{{ 'vm.footer.affiliates' | t }}</a></li>{%- endif -%}
+                {%- if pages['events'] != blank -%}<li><a href="{% render 'vm-url', to: 'events' %}">{{ 'vm.footer.events' | t }}</a></li>{%- endif -%}
             </ul>
               </nav>
 
