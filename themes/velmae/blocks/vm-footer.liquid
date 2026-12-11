@@ -121,9 +121,11 @@
           <button type="submit" class="blko-vm-footer-update">{{ 'vm.footer.update' | t }}</button>
         {% endform %}{% endif %}
 
+        {%- if shop.enabled_payment_types.size > 0 -%}
         <ul class="blko-vm-footer-payments" role="list" aria-label="{{ 'vm.footer.accepted_payment_methods' | t }}">
           {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'blko-vm-payment-icon' }}</li>{%- endfor -%}
         </ul>
+        {%- endif -%}
       
     </div>
   </div>

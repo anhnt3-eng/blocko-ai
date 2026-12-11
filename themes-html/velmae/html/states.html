@@ -143,7 +143,8 @@
 <h1 class="blko-vm-h2">Card states</h1>
 <p class="blko-vm-small">Every state of the product card in one grid. Buttons share one bottom line per row; price sits directly under the title.</p>
 <link rel="stylesheet" href="img/assets/blko-vm-collection-grid.css">
-<ul class="blko-vm-collection-grid" role="list">
+<style>.states-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;list-style:none;margin:0;padding:0}.states-grid .blko-vm-collection-item{display:grid;grid-template-rows:auto 1fr}@media (max-width:749px){.states-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<ul class="states-grid" role="list">
 <li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Rating, one variant (Add to bag)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
     <div class="blko-vm-card-media">
       <a href="product-barrier-serum.html" aria-label="Barrier serum" data-card-media>
