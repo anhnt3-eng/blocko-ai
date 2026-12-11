@@ -83,7 +83,9 @@ class VelmaeCollectionFilters extends HTMLElement {
   }
 
   #label(button, total) {
-    if (button) button.textContent = button.textContent.replace(/\d[\d,.]*/, total);
+    if (!button || total === '' || total === undefined) return;
+    const template = Number(String(total).replace(/\D/g, '')) === 1 ? button.dataset.one : button.dataset.other;
+    button.textContent = template ? template.replace('{count}', total) : button.textContent.replace(/\d[\d,.]*/, total);
   }
 
   async #count() {

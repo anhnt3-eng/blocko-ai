@@ -116,7 +116,7 @@
               {%- endfor -%}
               <button class="blko-vm-button blko-vm-button--outline" type="submit">{{ 'vm.collection_grid.apply' | t }}</button>
               {%- if filters_active -%}<a class="blko-vm-link blko-vm-collection-sheet-clear" href="{{ clear_url }}">{{ 'vm.collection_grid.clear_all' | t }}</a>{%- endif -%}
-              <button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-apply hidden>{{ 'vm.collection_grid.show_count' | t: count: paginate.items }}</button>
+              <div class="blko-vm-collection-sheet-bar"><button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-apply data-one="{{ 'vm.collection_grid.show_count' | t: count: 1 | replace: '1', '{count}' | escape }}" data-other="{{ 'vm.collection_grid.show_count' | t: count: 2 | replace: '2', '{count}' | escape }}" hidden>{{ 'vm.collection_grid.show_count' | t: count: paginate.items }}</button></div>
             </form>
           </details>
         </blko-vm-collection-filters>

@@ -41,13 +41,15 @@
 .blko-vm-collection-facets > details > summary { min-height: 44px; }
 .blko-vm-collection-bar:has(.blko-vm-collection-facets > details[open]) { z-index: 70; }
 .blko-vm-collection-facets > details[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--color-text) 40%, transparent); }
-.blko-vm-collection-facets > details[open] > form { align-content: start; position: fixed; inset: 0 0 0 auto; z-index: 61; width: min(92vw, 400px); max-width: 100vw; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 24px 24px; background: var(--color-background); box-shadow: var(--blko-vm-overlay-shadow); }
+.blko-vm-collection-facets > details[open] > form { align-content: start; position: fixed; inset: 0 0 0 auto; z-index: 61; width: min(92vw, 400px); max-width: 100vw; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 24px 0; background: var(--color-background); box-shadow: var(--blko-vm-overlay-shadow); }
 .vm-motion .blko-vm-collection-facets > details[open] > form { animation: vm-drawer-right var(--vm-overlay, 300ms) var(--vm-ease-ui, ease-out); }
 .blko-vm-collection-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-inline: -24px; padding-inline: 24px 8px; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
 .blko-vm-collection-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
 .blko-vm-collection-sheet-close { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
 .blko-vm-collection-sheet-clear { display: inline-flex; align-items: center; justify-self: center; min-height: 44px; margin-block-start: 12px; }
-.blko-vm-collection-sheet-done { display: inline-flex; justify-content: center; position: sticky; bottom: 16px; margin-block-start: 20px; width: 100%; }
+.blko-vm-collection-sheet-bar { position: sticky; bottom: 0; z-index: 1; box-sizing: border-box; width: calc(100% + 48px); margin: 24px -24px 0; padding: 16px 24px calc(16px + env(safe-area-inset-bottom)); background: var(--blko-bg); box-shadow: 0 -1px 0 var(--color-border), 0 -8px 16px -8px color-mix(in srgb, var(--blko-ink) 14%, transparent); }
+.blko-vm-collection-sheet-bar:not(:has(> :not([hidden]))) { display: none; }
+.blko-vm-collection-sheet-done { display: flex; justify-content: center; width: 100%; }
 .blko-vm-collection-sheet-done[hidden], .blko-vm-collection-sheet-close[hidden] { display: none; }
 .blko-vm-collection-prices { grid-column: 1 / -1; }
 .blko-vm-collection-sort { padding-block: 16px 12px; }
@@ -55,6 +57,7 @@
   .blko-vm-collection-facets > details[open] > form { inset: 0 auto 0 0; padding-inline: 20px; }
   .vm-motion .blko-vm-collection-facets > details[open] > form { animation-name: vm-drawer-left; }
   .blko-vm-collection-sheet-head { margin-inline: -20px; padding-inline: 20px 8px; }
+  .blko-vm-collection-sheet-bar { width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px; }
   .blko-vm-collection-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
