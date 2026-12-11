@@ -94,3 +94,7 @@ Optional lookups of a collection named bestsellers remain in search overlay, 404
 Claims (free shipping, swap days, points, events, tiers, commission, student/pro percent) are blank by default and come from theme settings.
 
 Footer payments: the HTML now shows labelled outline icons (Visa, Mastercard, Amex, PayPal, Apple Pay, Shop Pay) instead of grey rects. The Liquid footer renders the store's real payment types with `payment_type_svg_tag`; any difference in the payment list is accepted (store data replaces demo data). Parity result unchanged.
+
+## Optional features (not installed on this store)
+
+Listed in themes-data/velmae/optional.json. The HTML and the Liquid blocks/templates stay in the repo (1:1 map). The install and sync for a store without the app/product fit leave these files out: shade finder, shades guide, shoppable video (makeup only); pro, student, events, guarantee, planet, recycling, refill, order tracking, affiliates (no app in Blocko). Links to them in kept blocks render only when the page exists (`pages['handle'] != blank`). Locale keys stay in en/vi (unused keys, no render effect). Canvas 169655369798: 326 files before, 263 after (63 optional files removed).
