@@ -1,6 +1,6 @@
 {% render 'vm-asset', file: 'blko-vm-product-story.css' %}
 {%- liquid
-  # What's in it. Data: custom.key_ingredients (list of metaobject ingredient_group; first text field = name, the rest = body),
+  # What's in it. Data: custom.key_ingredients (list of metaobject ingredient_group; fields title = name, description = what it does),
   # custom.ingredients (rich text, the full list), optional custom.texture photo. Hidden without them.
   if product == blank
     assign product = collections.all.products.first
@@ -30,42 +30,15 @@
               <ul class="blko-vm-pdp-list blko-vm-pdp-list--key" data-vm-reveal="stagger">
                 {% for group in key_list -%}
                   {%- liquid
-                    assign g_name = ''
-                    assign g_body = ''
-                    for f in group
-                      assign fo = f[1]
-                      if f[0] == 'system' or fo == blank
-                        continue
-                      endif
-                      if fo.type contains 'reference' or fo.type contains 'file'
-                        continue
-                      endif
-                      if fo.type != blank
-                        assign fv = fo | metafield_text
-                      else
-                        assign fv = fo | append: ''
-                      endif
-                      if fv == blank
-                        continue
-                      endif
-                      if g_name == blank
-                        assign g_name = fv
-                      else
-                        assign g_body = g_body | append: ' ' | append: fv
-                      endif
-                    endfor
-                    assign g_body = g_body | strip
+                    assign g_name = group.title | strip
+                    assign g_body = group.description | strip
                   -%}
-                  {% if g_name != blank %}<li><strong>{{ g_name | strip | escape }}</strong>{% if g_body != blank %}<span>{{ g_body | escape }}</span>{% endif %}</li>{% endif -%}
+                  {% if g_name != blank %}<li><strong>{{ g_name | escape }}</strong>{% if g_body != blank %}<span>{{ g_body | truncate: 140 | escape }}</span>{% endif %}</li>{% endif -%}
                 {% endfor -%}
               </ul>
             {% endif -%}
-            {% if key_list == blank and details.ingredients.value != blank -%}
-              {%- assign lead_items = details.ingredients | metafield_text | split: '.' | first | split: ',' -%}
-              <p class="blko-vm-pdp-ingredients-lead">{% for item in lead_items limit: 3 %}{{ item | strip | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-            {% endif -%}
             {% if details.ingredients.value != blank -%}
-              <details class="blko-vm-pdp-full"><summary>{{ 'vm.product_ingredients.full_list' | t }}</summary><div>{{ details.ingredients | metafield_tag }}{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div></details>
+              <div class="blko-vm-pdp-full" data-vm-inci><p class="blko-vm-pdp-full-title">{{ 'vm.product_ingredients.full_list' | t }}</p><div class="blko-vm-pdp-inci" id="VmInci-product-story" data-vm-inci-text>{{ details.ingredients | metafield_text | escape }}</div><button type="button" class="blko-vm-pdp-full-toggle" aria-expanded="false" aria-controls="VmInci-product-story" data-vm-inci-toggle data-show="{{ 'vm.product_ingredients.show_full' | t | escape }}" data-hide="{{ 'vm.product_ingredients.hide_full' | t | escape }}">{{ 'vm.product_ingredients.show_full' | t }}</button>{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div>
             {% endif -%}
           </div>
           {% if photo_texture != blank %}<div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_texture }}" alt="{{ product.title | escape_once }}" width="960" height="1080" loading="lazy"></div>{% endif -%}

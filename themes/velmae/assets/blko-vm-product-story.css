@@ -55,15 +55,14 @@
 .blko-vm-pdp-list--key strong { font-weight:500; }
 .blko-vm-pdp-list--key span { color:var(--color-text-muted); }
 .blko-vm-pdp-ingredients-lead { margin:0; font-size:19px; line-height:1.5; max-width:40ch; }
-.blko-vm-pdp-full { margin-top:24px; border-block:1px solid var(--color-border); }
-.blko-vm-pdp-full summary { position:relative; padding:16px 32px 16px 0; list-style:none; cursor:pointer; font-weight:500; }
-.blko-vm-pdp-full summary::-webkit-details-marker { display:none; }
-.blko-vm-pdp-full summary::after { content:'+'; position:absolute; right:4px; top:14px; font-weight:400; font-size:20px; transition:transform var(--blko-vm-micro, 160ms) ease-out; }
-.blko-vm-pdp-full[open] summary::after { transform:rotate(45deg); }
-.blko-vm-pdp-full summary:focus-visible { outline:2px solid var(--color-text); outline-offset:2px; }
-.blko-vm-pdp-full > div { padding:0 32px 18px 0; font-size:14px; line-height:1.6; color:var(--color-text-muted); }
-.blko-vm-pdp-full > div p { margin:0 0 10px; }
-.blko-vm-pdp-full > div a { color:var(--color-text); text-underline-offset:4px; }
+.blko-vm-pdp-full { margin-top:24px; padding-block:16px; border-block:1px solid var(--color-border); }
+.blko-vm-pdp-full-title { margin:0 0 8px; font-weight:500; }
+.blko-vm-pdp-inci { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; font-size:14px; line-height:1.6; color:var(--color-text-muted); overflow-wrap:anywhere; }
+.blko-vm-pdp-inci[data-open] { display:block; -webkit-line-clamp:unset; line-clamp:unset; }
+.blko-vm-pdp-full-toggle { margin-top:8px; padding:0; border:0; background:none; color:var(--color-text); font:500 13px/1.4 var(--blko-vm-font-body); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.blko-vm-pdp-full-toggle:focus-visible { outline:2px solid var(--color-text); outline-offset:2px; }
+.blko-vm-pdp-full p { margin:12px 0 0; font-size:14px; line-height:1.6; }
+.blko-vm-pdp-full a { color:var(--color-text); text-underline-offset:4px; }
 .blko-vm-pdp-full-more { text-decoration:none; }
 .blko-vm-pdp-full-more:hover, .blko-vm-pdp-full-more:focus-visible { text-decoration:underline; }
 

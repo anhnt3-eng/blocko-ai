@@ -697,3 +697,15 @@ window.blkoVmMotion = vmMotion;
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
   mark();
 }
+
+// Footer country and language: choosing an option submits the form. The Update button stays only as the no-JS fallback.
+{
+  const wire = scope => scope.querySelectorAll('.blko-vm-footer-localization:not([data-ready])').forEach(form => {
+    form.setAttribute('data-ready', '');
+    form.querySelector('.blko-vm-footer-update')?.setAttribute('hidden', '');
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => form.requestSubmit()));
+  });
+  const run = () => wire(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  document.addEventListener('shopify:section:load', event => wire(event.target));
+}

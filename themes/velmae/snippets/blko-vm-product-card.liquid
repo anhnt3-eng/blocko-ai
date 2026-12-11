@@ -6,7 +6,7 @@
   @param {boolean} [compact] - Use the on-skin image as an alternate exposed by the home shelf
   @param {boolean} [reviews_app] - Indicates a configured reviews integration
   @param {boolean} [shelf] - Use home shelf image controls and visible shade previews
-  @param {boolean} [price_line] - The card always shows its price line, so action labels leave the price out
+  @param {boolean} [price_line] - Kept for callers; action labels never repeat the price
   @param {string} [heading] - Heading tag of the card name: h3 (default) or h2 on pages whose h1 is followed directly by the grid
 {%- enddoc -%}
 {%- liquid
@@ -40,11 +40,7 @@
       endif
       assign skin_image_url = skin_image | image_url: width: skin_width
     endif
-    assign price = variant.price | money_without_trailing_zeros
-    assign label = 'blko_vm.add' | t: price: price
-    if price_line
-      assign label = 'blko_vm.add_plain' | t
-    endif
+    assign label = 'blko_vm.add_plain' | t
     if variant.available == false
       assign label = 'blko_vm.sold_out' | t
     endif
@@ -91,7 +87,7 @@
         {% endif %}
       </a>
       {% if has_skin_alt and shelf %}
-        <button class="blko-vm-home-bestsellers-skin" type="button" data-card-skin-toggle aria-pressed="false" hidden>See on skin</button>
+        <button class="blko-vm-home-bestsellers-skin" type="button" data-card-skin-toggle aria-pressed="false" hidden>{{ 'blko_vm.see_on_skin' | t }}</button>
       {% endif %}
       {% if option_name == 'shade' %}
         {% render 'blko-vm-wish-heart', product: item %}
@@ -117,7 +113,7 @@
       endif
     -%}
     {% if is_set and shades == false %}
-      {% if price_line %}{% assign set_label = 'blko_vm.customise_plain' | t %}{% else %}{% assign set_label = 'blko_vm.customise' | t: price: price %}{% endif %}
+      {% assign set_label = 'blko_vm.customise_plain' | t %}
       {% render 'blko-vm-button', label: set_label, url: item.url, outline: true %}
     {% elsif shades == false and direct_add == false %}
       {% assign options_label = 'blko_vm.choose_options' | t %}
@@ -129,7 +125,7 @@
       <input type="hidden" name="id" value="{{ variant.id }}">
       {% if shades %}
         {% render 'blko-vm-shade-chips', product: item, id: shade_id, preview_limit: 5, preview_only: true %}
-        <a class="blko-vm-button blko-vm-button--outline" href="{{ item.url }}" data-select-shade>{{ 'blko_vm.select_shade' | t }}{% unless price_line %} {{ price }}{% endunless %}</a>
+        <a class="blko-vm-button blko-vm-button--outline" href="{{ item.url }}" data-select-shade>{{ 'blko_vm.select_shade' | t }}</a>
       {% endif %}
       <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="{{ 'blko_vm.added' | t | escape }}"{% if shades %} hidden{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ label | escape }}</button>
       <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="{{ 'blko_vm.cart_error' | t | escape }}"></p>

@@ -51,7 +51,8 @@ define('blko-vm-store', class extends HTMLElement {
       if (node.hasAttribute('data-hide-empty')) node.hidden = count === 0;
     });
     this.querySelectorAll('[data-cart-count-label]').forEach(node => {
-      node.setAttribute('aria-label', node.dataset.cartCountLabel.replace('#', count));
+      const label = count === 1 && node.dataset.cartCountLabelOne ? node.dataset.cartCountLabelOne : node.dataset.cartCountLabel.replace('#', count);
+      node.setAttribute('aria-label', label);
     });
   }
 
@@ -386,7 +387,8 @@ function paintWishCount() {
     badge.hidden = count === 0;
     const link = badge.closest('a');
     const label = link?.dataset.wishCountLabel;
-    if (label) link.setAttribute('aria-label', count ? label.replace('#', count) : label.replace(/,.*$/, ''));
+    const one = link?.dataset.wishCountLabelOne;
+    if (label) link.setAttribute('aria-label', count === 1 && one ? one : count ? label.replace('#', count) : label.replace(/,.*$/, ''));
   }
 }
 document.addEventListener('blko:wishlist', paintWishCount);
@@ -694,4 +696,16 @@ window.blkoVmMotion = vmMotion;
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
   mark();
+}
+
+// Footer country and language: choosing an option submits the form. The Update button stays only as the no-JS fallback.
+{
+  const wire = scope => scope.querySelectorAll('.blko-vm-footer-localization:not([data-ready])').forEach(form => {
+    form.setAttribute('data-ready', '');
+    form.querySelector('.blko-vm-footer-update')?.setAttribute('hidden', '');
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => form.requestSubmit()));
+  });
+  const run = () => wire(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  document.addEventListener('shopify:section:load', event => wire(event.target));
 }

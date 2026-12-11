@@ -296,7 +296,6 @@
               {% if details.finish.value != blank %}<p>{{ 'vm.product_main.finish' | t: finish: details.finish.value }}</p>{% endif -%}
             </details>
           {% endif -%}
-          {% if details.ingredients.value != blank %}<details><summary>{{ 'vm.product_main.ingredients' | t }}</summary>{{ details.ingredients | metafield_tag }}</details>{% endif -%}
           {% if details.how_to_use.value != blank %}<details><summary>{{ 'vm.product_main.how_to_use' | t }}</summary>{{ details.how_to_use | metafield_tag }}</details>{% endif -%}
           {%- liquid
             assign show_vendor = false

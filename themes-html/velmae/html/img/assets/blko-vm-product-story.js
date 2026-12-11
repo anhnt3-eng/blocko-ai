@@ -165,3 +165,23 @@ if (!customElements.get('blko-vm-shade-photo')) {
     }
   });
 }
+
+// Full ingredient list (INCI): clamped to 3 lines; the button opens it. No JS or short text keeps the full text visible.
+{
+  const setup = scope => scope.querySelectorAll('[data-vm-inci]:not([data-ready])').forEach(box => {
+    const text = box.querySelector('[data-vm-inci-text]');
+    const button = box.querySelector('[data-vm-inci-toggle]');
+    if (!text || !button) return;
+    box.setAttribute('data-ready', '');
+    button.hidden = text.scrollHeight <= text.clientHeight + 1;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      text.toggleAttribute('data-open', open);
+      button.textContent = open ? button.dataset.hide : button.dataset.show;
+    });
+  });
+  const run = () => setup(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+  document.addEventListener('shopify:section:load', event => setup(event.target));
+}

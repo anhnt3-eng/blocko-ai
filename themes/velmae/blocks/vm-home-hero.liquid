@@ -1,13 +1,25 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-hero.css' %}
 
 {%- liquid
-  assign hh_title = settings.home_hero_title | default: shop.name
-  assign hh_text = settings.home_hero_text | default: 'vm.home_hero.serum_moisturiser_and_your_tint' | t
-  assign hh_label = settings.home_hero_cta_label | default: 'vm.home_hero.shop_the_set' | t
   assign hh_pick = settings.home_hero_collection.handle
 -%}
 {%- capture hh_handle -%}{% render 'blko-vm-real-collection', pick: hh_pick %}{%- endcapture -%}
 {%- assign hh_collection = collections[hh_handle] -%}
+{%- liquid
+  assign hh_title = settings.home_hero_title | default: shop.brand.slogan | default: shop.name
+  assign hh_text = settings.home_hero_text | default: shop.brand.short_description | default: shop.description
+  if hh_text == blank
+    assign hh_text = hh_collection.description | strip_html | strip | truncate: 160
+  endif
+  assign hh_label = settings.home_hero_cta_label
+  if hh_label == blank
+    if hh_collection.title != blank
+      assign hh_label = 'vm.home_hero.shop_collection' | t: title: hh_collection.title
+    else
+      assign hh_label = 'vm.home_hero.shop_the_set' | t
+    endif
+  endif
+-%}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 2400, override: settings.home_hero_image %}{%- endcapture -%}
 {%- assign vm_ov_m = settings.home_hero_image_mobile | default: settings.home_hero_image -%}
 {%- capture vm_src_m -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 900, override: vm_ov_m %}{%- endcapture -%}
