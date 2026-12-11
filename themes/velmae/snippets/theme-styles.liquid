@@ -1,0 +1,121 @@
+{%- doc -%}
+  Theme tokens: local fonts and the Velmae variables, every value from theme settings with a Liquid fallback (Canvas does not apply schema defaults).
+{%- enddoc -%}
+{%- assign font_caslon = 'blko-vm-caslon.woff2' | asset_url -%}
+{%- assign font_rethink = 'blko-vm-rethink.woff2' | asset_url -%}
+<style>
+      
+        @font-face {
+          font-family: "Libre Caslon Display";
+          src: url({{ font_caslon }}) format("woff2");
+          font-weight: 400;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "Rethink Sans";
+          src: url({{ font_rethink }}) format("woff2");
+          font-weight: 400 600;
+          font-display: swap;
+        }
+      
+      .blko-vm-theme {
+        --blko-vm-font-heading: "Libre Caslon Display", Georgia, serif;
+        --blko-vm-font-body: "Rethink Sans", system-ui, sans-serif;
+        --blko-vm-heading-case: none;
+        --blko-vm-heading-accent-style: normal;
+        --blko-vm-heading-tracking: -0.03em;
+        --blko-vm-type-scale: {{ settings.type_scale | default: 1 }};
+        --blko-vm-page-width: {{ settings.page_width | default: 1400 }}px;
+        --blko-vm-section-spacing: {{ settings.section_spacing | default: 0 }}px;
+        --blko-vm-button-case: none;
+        --blko-vm-button-tracking: 0em;
+        --blko-vm-button-weight: 500;
+        --blko-vm-radius-button: {{ settings.radius_button | default: 0 }}px;
+        --blko-vm-radius-card: {{ settings.radius_card | default: 8 }}px;
+        --blko-vm-radius-image: {{ settings.radius_image | default: 8 }}px;
+        --blko-vm-radius-input: {{ settings.radius_input | default: 0 }}px;
+        --blko-vm-card-ratio: 3/4;
+        --color-input-bg: {{ settings.color_input_bg | default: '#FFFFFF' }};
+        --color-input-text: {{ settings.color_input_text | default: '#241C17' }};
+        --color-pop-1: {{ settings.color_pop_1 | default: '#2B221C' }};
+        --color-pop-2: {{ settings.color_pop_2 | default: '#A0532F' }};
+        --color-pop-3: {{ settings.color_pop_3 | default: '#E7DCCD' }};
+        --color-pop-1-text: {{ settings.color_pop_1_text | default: '#F4EEE6' }};
+        --color-pop-2-text: {{ settings.color_pop_2_text | default: '#FBF8F3' }};
+        --color-pop-3-text: {{ settings.color_pop_3_text | default: '#241C17' }};
+      }
+      
+        .blko-vm-scheme-porcelain {
+          --color-bg: {{ settings.scheme_porcelain_color_bg | default: '#FDFBF8' }};
+          --color-bg-alt: {{ settings.scheme_porcelain_color_bg_alt | default: '#F1EAE0' }};
+          --color-background: {{ settings.scheme_porcelain_color_background | default: '#FDFBF8' }};
+          --color-text: {{ settings.scheme_porcelain_color_text | default: '#241C17' }};
+          --color-text-muted: {{ settings.scheme_porcelain_color_text_muted | default: '#6B5F56' }};
+          --color-border: {{ settings.scheme_porcelain_color_border | default: '#EAE3D9' }};
+          --color-accent: {{ settings.scheme_porcelain_color_accent | default: '#A0532F' }};
+          --color-accent-scheme: {{ settings.scheme_porcelain_color_accent_scheme | default: '#A0532F' }};
+          --color-button: {{ settings.scheme_porcelain_color_button | default: '#241C17' }};
+          --color-button-text: {{ settings.scheme_porcelain_color_button_text | default: '#FBF8F3' }};
+          --color-button-hover: {{ settings.scheme_porcelain_color_button_hover | default: '#3B2F27' }};
+          --color-card: {{ settings.scheme_porcelain_color_card | default: '#F6F1EA' }};
+          --color-control: {{ settings.scheme_porcelain_color_control | default: '#8A7B6E' }};
+          --color-sale: {{ settings.scheme_porcelain_color_sale | default: '#9C3B22' }};
+          --color-success: {{ settings.scheme_porcelain_color_success | default: '#3E6A47' }};
+          --color-error: {{ settings.scheme_porcelain_color_error | default: '#9C3B22' }};
+        }
+      
+        .blko-vm-scheme-sand {
+          --color-bg: {{ settings.scheme_sand_color_bg | default: '#E7DCCD' }};
+          --color-bg-alt: {{ settings.scheme_sand_color_bg_alt | default: '#DCCDBA' }};
+          --color-background: {{ settings.scheme_sand_color_background | default: '#E7DCCD' }};
+          --color-text: {{ settings.scheme_sand_color_text | default: '#241C17' }};
+          --color-text-muted: {{ settings.scheme_sand_color_text_muted | default: '#5E5249' }};
+          --color-border: {{ settings.scheme_sand_color_border | default: '#D5C9B9' }};
+          --color-accent: {{ settings.scheme_sand_color_accent | default: '#93492A' }};
+          --color-accent-scheme: {{ settings.scheme_sand_color_accent_scheme | default: '#93492A' }};
+          --color-button: {{ settings.scheme_sand_color_button | default: '#241C17' }};
+          --color-button-text: {{ settings.scheme_sand_color_button_text | default: '#FBF8F3' }};
+          --color-button-hover: {{ settings.scheme_sand_color_button_hover | default: '#3B2F27' }};
+          --color-card: {{ settings.scheme_sand_color_card | default: '#F4EEE6' }};
+          --color-control: {{ settings.scheme_sand_color_control | default: '#7F7064' }};
+          --color-sale: {{ settings.scheme_sand_color_sale | default: '#8E3520' }};
+          --color-success: {{ settings.scheme_sand_color_success | default: '#3A6343' }};
+          --color-error: {{ settings.scheme_sand_color_error | default: '#8E3520' }};
+        }
+      
+        .blko-vm-scheme-espresso {
+          --color-bg: {{ settings.scheme_espresso_color_bg | default: '#2B221C' }};
+          --color-bg-alt: {{ settings.scheme_espresso_color_bg_alt | default: '#382D26' }};
+          --color-background: {{ settings.scheme_espresso_color_background | default: '#2B221C' }};
+          --color-text: {{ settings.scheme_espresso_color_text | default: '#F4EEE6' }};
+          --color-text-muted: {{ settings.scheme_espresso_color_text_muted | default: '#CDBFB0' }};
+          --color-border: {{ settings.scheme_espresso_color_border | default: '#40362F' }};
+          --color-accent: {{ settings.scheme_espresso_color_accent | default: '#E09A74' }};
+          --color-accent-scheme: {{ settings.scheme_espresso_color_accent_scheme | default: '#E09A74' }};
+          --color-button: {{ settings.scheme_espresso_color_button | default: '#F4EEE6' }};
+          --color-button-text: {{ settings.scheme_espresso_color_button_text | default: '#241C17' }};
+          --color-button-hover: {{ settings.scheme_espresso_color_button_hover | default: '#E7DCCD' }};
+          --color-card: {{ settings.scheme_espresso_color_card | default: '#382D26' }};
+          --color-control: {{ settings.scheme_espresso_color_control | default: '#A39282' }};
+          --color-sale: {{ settings.scheme_espresso_color_sale | default: '#F0A98A' }};
+          --color-success: {{ settings.scheme_espresso_color_success | default: '#A9CDA8' }};
+          --color-error: {{ settings.scheme_espresso_color_error | default: '#F0A98A' }};
+        }
+      .blko-vm-scheme-plum {
+          --color-bg: {{ settings.scheme_espresso_color_bg | default: '#2B221C' }};
+          --color-bg-alt: {{ settings.scheme_espresso_color_bg_alt | default: '#382D26' }};
+          --color-background: {{ settings.scheme_espresso_color_background | default: '#2B221C' }};
+          --color-text: {{ settings.scheme_espresso_color_text | default: '#F4EEE6' }};
+          --color-text-muted: {{ settings.scheme_espresso_color_text_muted | default: '#CDBFB0' }};
+          --color-border: {{ settings.scheme_espresso_color_border | default: '#40362F' }};
+          --color-accent: {{ settings.scheme_espresso_color_accent | default: '#E09A74' }};
+          --color-accent-scheme: {{ settings.scheme_espresso_color_accent_scheme | default: '#E09A74' }};
+          --color-button: {{ settings.scheme_espresso_color_button | default: '#F4EEE6' }};
+          --color-button-text: {{ settings.scheme_espresso_color_button_text | default: '#241C17' }};
+          --color-button-hover: {{ settings.scheme_espresso_color_button_hover | default: '#E7DCCD' }};
+          --color-card: {{ settings.scheme_espresso_color_card | default: '#382D26' }};
+          --color-control: {{ settings.scheme_espresso_color_control | default: '#A39282' }};
+          --color-sale: {{ settings.scheme_espresso_color_sale | default: '#F0A98A' }};
+          --color-success: {{ settings.scheme_espresso_color_success | default: '#A9CDA8' }};
+          --color-error: {{ settings.scheme_espresso_color_error | default: '#F0A98A' }};
+        }</style>

@@ -1,0 +1,300 @@
+{
+  "blko_schema": {
+    "vm": {
+      "404_recovery": {
+        "name": "404 recovery"
+      },
+      "announcement": {
+        "name": "Announcement"
+      },
+      "cart_drawer": {
+        "name": "Cart drawer"
+      },
+      "cart_page": {
+        "name": "Cart page"
+      },
+      "collection_grid": {
+        "name": "Collection grid"
+      },
+      "cookie": {
+        "name": "Cookie"
+      },
+      "footer": {
+        "name": "Footer"
+      },
+      "gift_product": {
+        "name": "Gift product"
+      },
+      "header": {
+        "name": "Header"
+      },
+      "home_bestsellers": {
+        "name": "Home bestsellers"
+      },
+      "home_campaign": {
+        "name": "Home campaign"
+      },
+      "home_categories": {
+        "name": "Home categories"
+      },
+      "home_hero": {
+        "name": "Home hero"
+      },
+      "home_programs": {
+        "name": "Home programs"
+      },
+      "home_promise": {
+        "name": "Home promise"
+      },
+      "home_reviews": {
+        "name": "Home reviews"
+      },
+      "home_shoppable_video": {
+        "name": "Home shoppable video"
+      },
+      "mega_menu": {
+        "name": "Mega menu"
+      },
+      "notify": {
+        "name": "Notify"
+      },
+      "offers": {
+        "name": "Offers"
+      },
+      "popup": {
+        "name": "Popup"
+      },
+      "product_claims": {
+        "name": "Product claims"
+      },
+      "product_faq": {
+        "name": "Product faq"
+      },
+      "product_ingredients": {
+        "name": "Product ingredients"
+      },
+      "product_main": {
+        "name": "Product main"
+      },
+      "product_recycle": {
+        "name": "Product recycle"
+      },
+      "product_reviews": {
+        "name": "Product reviews"
+      },
+      "product_shelf": {
+        "name": "Product shelf"
+      },
+      "product_use": {
+        "name": "Product use"
+      },
+      "quick_view": {
+        "name": "Quick view"
+      },
+      "search_overlay": {
+        "name": "Search overlay"
+      },
+      "search_results": {
+        "name": "Search results"
+      },
+      "journal_index": {
+        "name": "Journal index"
+      },
+      "article_reading": {
+        "name": "Article reading"
+      },
+      "login_main": {
+        "name": "Login"
+      },
+      "login_register": {
+        "name": "Register"
+      },
+      "account_main": {
+        "name": "Account"
+      },
+      "legal_reading": {
+        "name": "Legal reading"
+      },
+      "page_body": {
+        "name": "Page body"
+      },
+      "a11y_statement": {
+        "name": "Accessibility statement"
+      },
+      "sitemap": {
+        "name": "Sitemap",
+        "menu": {
+          "label": "Menu handle"
+        }
+      },
+      "about_editorial": {
+        "name": "About editorial"
+      },
+      "faq_search": {
+        "name": "FAQ search"
+      },
+      "contact_help": {
+        "name": "Contact help"
+      },
+      "whats_in_it": {
+        "name": "What's in it"
+      },
+      "guarantee_hero": {
+        "name": "Guarantee hero"
+      },
+      "guarantee_cover": {
+        "name": "Guarantee cover"
+      },
+      "guarantee_steps": {
+        "name": "Guarantee steps"
+      },
+      "guarantee_request": {
+        "name": "Guarantee request"
+      },
+      "guarantee_band": {
+        "name": "Guarantee band"
+      },
+      "guarantee_faq": {
+        "name": "Guarantee FAQ"
+      },
+      "planet_hero": {
+        "name": "Planet hero"
+      },
+      "planet_ledger": {
+        "name": "Planet ledger"
+      },
+      "planet_progress": {
+        "name": "Planet progress"
+      },
+      "planet_refill": {
+        "name": "Planet refill"
+      },
+      "planet_faq": {
+        "name": "Planet FAQ"
+      },
+      "pro_hero": {
+        "name": "Pro hero"
+      },
+      "pro_range": {
+        "name": "Pro range"
+      },
+      "pro_benefits": {
+        "name": "Pro benefits"
+      },
+      "pro_apply": {
+        "name": "Pro apply"
+      },
+      "recycling_guide": {
+        "name": "Recycling guide"
+      },
+      "recycling_steps": {
+        "name": "Recycling steps"
+      },
+      "recycling_mailback": {
+        "name": "Recycling mail-back"
+      },
+      "student_hero": {
+        "name": "Student hero"
+      },
+      "student_steps": {
+        "name": "Student steps"
+      },
+      "student_starter": {
+        "name": "Student starter"
+      },
+      "student_faq": {
+        "name": "Student FAQ"
+      },
+      "events_hero": {
+        "name": "Events hero"
+      },
+      "events_list": {
+        "name": "Events list"
+      },
+      "events_session": {
+        "name": "Events session"
+      },
+      "events_faq": {
+        "name": "Events FAQ"
+      },
+      "affiliates_hero": {
+        "name": "Affiliates hero"
+      },
+      "affiliates_how": {
+        "name": "Affiliates how"
+      },
+      "affiliates_kit": {
+        "name": "Affiliates kit"
+      },
+      "affiliates_guidelines": {
+        "name": "Affiliates guidelines"
+      },
+      "affiliates_apply": {
+        "name": "Affiliates apply"
+      },
+      "promotions_hero": {
+        "name": "Promotions hero"
+      },
+      "promotions_offers": {
+        "name": "Promotions offers"
+      },
+      "promotions_adds": {
+        "name": "Promotions adds"
+      },
+      "promotions_terms": {
+        "name": "Promotions terms"
+      },
+      "refer_hero": {
+        "name": "Refer hero"
+      },
+      "refer_steps": {
+        "name": "Refer steps"
+      },
+      "refer_band": {
+        "name": "Refer band"
+      },
+      "refer_faq": {
+        "name": "Refer FAQ"
+      },
+      "refer_rail": {
+        "name": "Refer rail"
+      },
+      "store_locator_main": {
+        "name": "Store locator"
+      },
+      "wishlist_main": {
+        "name": "Wishlist page"
+      },
+      "wishlist_item": {
+        "name": "Wishlist item"
+      },
+      "refill_main": {
+        "name": "Refill"
+      },
+      "sets_builder": {
+        "name": "Sets builder"
+      },
+      "order_tracking_main": {
+        "name": "Order tracking"
+      },
+      "rewards_main": {
+        "name": "Rewards"
+      },
+      "shades_guide": {
+        "name": "Shades guide"
+      },
+      "shades_hero": {
+        "name": "Shades hero"
+      },
+      "shade_finder_quiz": {
+        "name": "Shade finder quiz"
+      },
+      "shade_finder_faq": {
+        "name": "Shade finder FAQ"
+      },
+      "product_compare": {
+        "name": "Product compare"
+      }
+    }
+  }
+}

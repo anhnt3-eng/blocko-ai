@@ -1,0 +1,27 @@
+{% render 'vm-asset', file: 'blko-vm-cookie.js', module: true %}
+  <blko-vm-cookie data-privacy-app="">
+    <aside class="blko-vm-cookie blko-vm-scheme-porcelain" aria-labelledby="blko-vm-cookie-title" hidden>
+      <h2 id="blko-vm-cookie-title" class="blko-vm-h3" tabindex="-1">{{ 'vm.cookie.your_privacy_choices' | t }}</h2>
+      <p>{{ 'vm.cookie.essential_cookies_keep_the_shop' | t }}</p>
+      <a href="{% render 'vm-url', to: 'policy-privacy-policy' %}">{{ 'vm.cookie.privacy_policy' | t }}</a>
+      <details>
+        <summary>{{ 'vm.cookie.choose_optional_cookies' | t }}</summary>
+        <label><input type="checkbox" name="preferences"> {{ 'vm.cookie.preferences' | t }}</label>
+        <label><input type="checkbox" name="analytics"> {{ 'vm.cookie.analytics' | t }}</label>
+        <label><input type="checkbox" name="marketing"> {{ 'vm.cookie.marketing' | t }}</label>
+        <label><input type="checkbox" name="sale_of_data"> {{ 'vm.cookie.sale_or_sharing_of_data' | t }}</label>
+        <button type="button" class="blko-vm-button blko-vm-button--outline" data-vm-cookie-choice="custom">{{ 'vm.cookie.save_choices' | t }}</button>
+      </details>
+      <div class="blko-vm-cookie-actions">
+        <button type="button" class="blko-vm-button blko-vm-button--outline" data-vm-cookie-choice="essential">{{ 'vm.cookie.essential_only' | t }}</button>
+        <button type="button" class="blko-vm-button" data-vm-cookie-choice="all">{{ 'vm.cookie.accept_all' | t }}</button>
+      </div>
+      <p data-vm-cookie-error role="alert" hidden>{{ 'vm.cookie.we_couldn_t_save_your_choices' | t }}</p>
+    </aside>
+  </blko-vm-cookie>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.cookie.name",
+  "settings": []
+}
+{% endschema %}

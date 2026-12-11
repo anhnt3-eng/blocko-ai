@@ -1,0 +1,52 @@
+{%- doc -%}
+  Policy page (/policies/*) in the Velmae reading layout, wrapped around Shopify's `.shopify-policy__container`.
+  layout/theme.liquid renders it in place of content_for_layout when request.page_type == 'policy'.
+{%- enddoc -%}
+{%- liquid
+  assign pol = policy
+  if pol == blank
+    for p in shop.policies
+      if p.url == request.path
+        assign pol = p
+      endif
+    endfor
+  endif
+-%}
+{%- if pol != blank -%}
+{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-faq-search.js', module: true %}
+<div class="blko-vm-content blko-vm-content--policy">
+  <div class="blko-vm-content__wrap blko-vm-content__wrap--doc">
+    <header class="blko-vm-content__mast blko-vm-content__policy-mast">
+      <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
+        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><a href="{% render 'vm-url', to: 'legal' %}">{{ 'vm.policy.legal' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ pol.title | escape }}</span>
+      </nav>
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ pol.title | escape }}</h1>
+    </header>
+    <blko-vm-contents class="blko-vm-content__doc" data-prefix="Policy">
+      <nav class="blko-vm-content__toc" data-reading-nav hidden aria-label="{{ 'vm.policy.on_this_page' | t }}">
+        <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
+      </nav>
+      <div class="blko-vm-content__prose blko-vm-content__policy" data-reading-body data-vm-reveal="blur" data-vm-delay="1"><div class="shopify-policy__container"><div class="shopify-policy__title"><h2>{{ pol.title | escape }}</h2></div><div class="shopify-policy__body"><div class="rte">{{ pol.body }}</div></div></div></div>
+    </blko-vm-contents>
+    {%- assign others = 0 -%}
+    {%- for p in shop.policies -%}{%- if p.url != pol.url -%}{%- assign others = others | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if others > 0 -%}
+      <div class="blko-vm-content__shelf">
+        <h2 class="blko-vm-content__section-title">{{ 'vm.policy.other' | t }}</h2>
+        <ul class="blko-vm-content__cards" data-vm-reveal="stagger">
+          {%- for p in shop.policies -%}
+            {%- if p.url != pol.url -%}
+              <li><a class="blko-vm-content__card" href="{{ p.url }}">
+                <span class="blko-vm-content__card-title">{{ p.title | escape }}</span>
+                <span class="blko-vm-content__card-go">{{ 'vm.policy.read' | t }} {% render 'vm-arrow' %}</span>
+              </a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {% render 'vm-help-band', heading_key: 'vm.policy.help_title', text_key: 'vm.policy.help_text' %}
+  </div>
+</div>
+{%- endif -%}

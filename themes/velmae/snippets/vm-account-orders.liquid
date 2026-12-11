@@ -1,0 +1,36 @@
+{%- doc -%}
+  Order history list of the account page (the HTML .blko-vm-p7-orders markup).
+  @param {object} orders - customer.orders (or a paginated slice of it)
+  @param {number} [limit] - show at most this many orders
+{%- enddoc -%}
+<div class="blko-vm-p7-orders" data-vm-reveal="stagger">
+{%- for order in orders limit: limit -%}
+  <article class="blko-vm-p7-order">
+    <div class="blko-vm-p7-order-top"><h3>{{ 'vm.account_main.order_number' | t: name: order.name }}</h3><span>{{ order.created_at | time_tag: format: 'date' }}</span></div>
+    <p>{% if order.cancelled %}{{ 'vm.account_main.cancelled' | t }}{% else %}{{ order.fulfillment_status_label }}{% endif %} / {{ order.total_price | money_without_trailing_zeros }}</p>
+    <a class="blko-vm-link" href="{{ order.customer_url }}">{{ 'vm.account_main.order_details' | t }}</a><ul class="blko-vm-p7-lines">
+    {%- for item in order.line_items -%}
+      {%- assign is_shade = false -%}
+      {%- assign first_option = item.product.options.first | downcase -%}
+      {%- if first_option == 'shade' and item.variant.title != blank -%}{%- assign is_shade = true -%}{%- endif -%}
+      <li>
+        {%- if item.image -%}<img src="{{ item.image | image_url: width: 144 }}" alt="" loading="lazy" width="72" height="80">{%- endif -%}
+        <div>
+          <a class="blko-vm-link" href="{{ item.url }}">{{ item.product.title | default: item.title | escape }}</a>
+          {%- if is_shade -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape }}</span>{%- endif -%}
+          <span class="blko-vm-small">{{ 'vm.account_main.quantity' | t: count: item.quantity }}</span>
+        </div>
+        {%- if item.variant.available -%}
+          <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
+            <input type="hidden" name="id" value="{{ item.variant_id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" data-added="{{ 'blko_vm.added' | t | escape }}" class="blko-vm-button blko-vm-button--outline">{% if is_shade %}{{ 'vm.account_main.reorder_shade' | t: shade: item.variant.title }}{% else %}{{ 'vm.account_main.reorder' | t }}{% endif %}</button>
+            <span role="status" data-cart-status data-error="{{ 'vm.account_main.add_error' | t | escape }}"></span>
+          </form>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+    </ul>
+  </article>
+{%- endfor -%}
+</div>

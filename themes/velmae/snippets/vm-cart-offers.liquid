@@ -1,0 +1,134 @@
+{%- doc -%}
+  Bag milestones (free shipping, gift) and the gift panel, shared by the cart drawer and the cart page.
+  Thresholds come from theme settings in whole currency units: settings.free_shipping_threshold (default 45), settings.gift_threshold (default 60); the gift product handle is settings.gift_product (default shade-sample-kit).
+  @param {string} section_id - Bag id, for unique element ids
+  @param {string} [heading] - Heading tag of the gift title: h3 (default) or h2 when no h2 comes before it
+{%- enddoc -%}
+{%- liquid
+  assign shipping_goal = settings.free_shipping_threshold | default: 45 | times: 100
+  assign gift_goal = settings.gift_threshold | default: 60 | times: 100
+  assign gift_handle = settings.gift_product | default: 'shade-sample-kit'
+  assign gift_product = all_products[gift_handle]
+  assign eligible_total = cart.items_subtotal_price
+  assign gift_line = nil
+  for item in cart.items
+    if item.properties._blko_vm_sample == '1'
+      assign gift_line = item
+      assign eligible_total = eligible_total | minus: item.final_line_price
+    endif
+  endfor
+  assign gift_on = false
+  if gift_product.available and gift_goal > 0
+    assign gift_on = true
+  endif
+  assign invalid_gift = false
+  if gift_line
+    if gift_on == false or eligible_total < gift_goal or gift_line.final_line_price > 0 or gift_line.quantity > 1
+      assign invalid_gift = true
+    endif
+  endif
+  assign top = shipping_goal
+  if gift_on and gift_goal > top
+    assign top = gift_goal
+  endif
+  assign ship_left = 0
+  if shipping_goal > 0
+    assign ship_left = shipping_goal | minus: eligible_total | at_least: 0
+  endif
+  assign gift_left = 0
+  if gift_on
+    assign gift_left = gift_goal | minus: eligible_total | at_least: 0
+  endif
+  assign percent = 0
+  if top > 0
+    assign percent = eligible_total | times: 100.0 | divided_by: top | at_most: 100
+  endif
+  assign same_goal = false
+  if gift_on and shipping_goal > 0 and shipping_goal == gift_goal
+    assign same_goal = true
+  endif
+-%}
+{%- if shipping_goal > 0 or gift_on -%}
+  <div class="blko-vm-bag-offers">
+    <div class="blko-vm-bag-progress">
+      <p id="BagGoal-{{ section_id }}" class="blko-vm-bag-goal">
+        {%- if ship_left > 0 -%}
+          {%- assign left_money = ship_left | money_without_trailing_zeros -%}
+          {{ 'vm.cart_offers.away_shipping_html' | t: amount: left_money }}
+        {%- elsif gift_left > 0 -%}
+          {%- assign left_money = gift_left | money_without_trailing_zeros -%}
+          {{ 'vm.cart_offers.away_gift_html' | t: amount: left_money }}
+        {%- elsif shipping_goal > 0 and gift_on -%}
+          {{ 'vm.cart_offers.both_unlocked' | t }}
+        {%- elsif shipping_goal > 0 -%}
+          {{ 'vm.cart_offers.ships_free' | t }}
+        {%- else -%}
+          {{ 'vm.cart_offers.gift_unlocked' | t }}
+        {%- endif -%}
+      </p>
+      <div class="blko-vm-bag-meter" style="--blko-vm-bag-progress: {{ percent }}%;">
+        <progress class="blko-vm-visually-hidden" aria-labelledby="BagGoal-{{ section_id }}" value="{{ eligible_total | at_most: top }}" max="{{ top }}"></progress>
+      </div>
+      <ol class="blko-vm-bag-milestones" aria-label="{{ 'vm.cart_offers.rewards' | t }}">
+        {%- if same_goal -%}
+          <li style="--blko-vm-at: 100%;" data-reached="{% if ship_left == 0 %}true{% else %}false{% endif %}"><span>{{ 'blko_vm.lib.bag_ship_gift' | t }}</span> <small>{{ shipping_goal | money_without_trailing_zeros }}</small></li>
+        {%- else -%}
+          {%- if shipping_goal > 0 -%}
+            {%- assign at = shipping_goal | times: 100.0 | divided_by: top -%}
+            <li style="--blko-vm-at: {{ at }}%;" data-reached="{% if ship_left == 0 %}true{% else %}false{% endif %}"><span>{{ 'blko_vm.lib.bag_ship' | t }}</span> <small>{{ shipping_goal | money_without_trailing_zeros }}</small></li>
+          {%- endif -%}
+          {%- if gift_on -%}
+            {%- assign at = gift_goal | times: 100.0 | divided_by: top -%}
+            <li style="--blko-vm-at: {{ at }}%;" data-reached="{% if gift_left == 0 %}true{% else %}false{% endif %}"><span>{{ 'blko_vm.lib.bag_gift' | t }}</span> <small>{{ gift_goal | money_without_trailing_zeros }}</small></li>
+          {%- endif -%}
+        {%- endif -%}
+      </ol>
+    </div>
+    {%- if gift_on -%}
+      <section class="blko-vm-bag-gift" data-bag-gift data-gift-key="{{ gift_line.key | escape }}" data-gift-remove="{{ invalid_gift }}" data-unlocked="{% if gift_left == 0 %}true{% else %}false{% endif %}" aria-labelledby="BagGiftTitle-{{ section_id }}">
+        <header>
+          <{{ heading | default: 'h3' }} id="BagGiftTitle-{{ section_id }}">{% if gift_line %}{{ 'blko_vm.lib.bag_your_gift' | t }}{% elsif gift_left == 0 %}{{ 'blko_vm.lib.bag_choose_gift' | t }}{% else %}{{ 'blko_vm.lib.bag_unlock_gift' | t }}{% endif %}</{{ heading | default: 'h3' }}>
+          <span class="blko-vm-bag-gift-count">{% if gift_line %}1{% else %}0{% endif %}/1<span class="blko-vm-visually-hidden">{{ 'blko_vm.lib.bag_chosen' | t }}</span></span>
+        </header>
+        <div class="blko-vm-bag-gift-item">
+          <div class="blko-vm-bag-gift-media">
+            {%- if gift_product.featured_image -%}{{ gift_product.featured_image | image_url: width: 200 | image_tag: widths: '96,144,200', sizes: '64px', loading: 'lazy', alt: '' }}{%- endif -%}
+            {%- if gift_left > 0 -%}<svg class="blko-vm-bag-gift-lock" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>{%- endif -%}
+          </div>
+          <div>
+            <p class="blko-vm-bag-gift-name">{{ gift_product.title | escape }}</p>
+            {%- if gift_line -%}
+              <p>{{ 'blko_vm.lib.bag_in_bag' | t }}{% unless gift_line.product.has_only_default_variant %}: {{ gift_line.variant.title | escape }}{% endunless %}</p>
+            {%- elsif gift_left > 0 -%}
+              {%- assign gift_left_money = gift_left | money_without_trailing_zeros -%}<p>{{ 'blko_vm.lib.bag_spend_more' | t: amount: gift_left_money }}</p>
+            {%- else -%}
+              <p>{{ 'blko_vm.lib.bag_free' | t }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if gift_left == 0 and gift_line == nil -%}
+          <form data-bag-action="gift" data-gift-minimum="{{ gift_goal }}" hidden>
+            {%- unless gift_product.has_only_default_variant -%}<label for="BagGift-{{ section_id }}">{{ 'blko_vm.lib.bag_sample_shade' | t }}</label>{%- endunless -%}
+            <div class="blko-vm-bag-control-row">
+              {%- if gift_product.has_only_default_variant -%}
+                <input type="hidden" id="BagGift-{{ section_id }}" name="variant" value="{{ gift_product.selected_or_first_available_variant.id }}">
+              {%- else -%}
+                <select required id="BagGift-{{ section_id }}" name="variant">
+                  <option value="">{{ 'blko_vm.lib.bag_choose_shade' | t }}</option>
+                  {%- for variant in gift_product.variants -%}
+                    {%- if variant.available -%}<option value="{{ variant.id }}">{{ variant.title | escape }}</option>{%- endif -%}
+                  {%- endfor -%}
+                </select>
+              {%- endif -%}
+              {%- assign add_gift_label = 'blko_vm.lib.bag_add_gift' | t -%}{% render 'blko-vm-button', label: add_gift_label, type: 'submit', outline: true %}
+            </div>
+          </form>
+        {%- endif -%}
+      </section>
+    {%- elsif gift_line -%}
+      <div hidden data-bag-gift data-gift-key="{{ gift_line.key | escape }}" data-gift-remove="true"></div>
+    {%- endif -%}
+  </div>
+{%- elsif gift_line -%}
+  <div hidden data-bag-gift data-gift-key="{{ gift_line.key | escape }}" data-gift-remove="true"></div>
+{%- endif -%}

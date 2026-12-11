@@ -1,0 +1,269 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}{% render 'vm-asset', file: 'blko-vm-c-feeds.js' %}{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-rewards-main.css' %}
+<section class="blko-vm-p7 blko-vm-p7--rewards-main blko-vm-scheme-porcelain" data-blko-app="loyalty" data-endpoint="{{ routes.root_url | append: '/apps/blocko/loyalty' | replace: '//', '/' }}" data-vm-c-feed="loyalty" aria-busy="true">
+<i hidden data-blko-block="loyalty"></i>
+  <div class="blko-vm-p7-rewards-hero">
+      <div class="blko-vm-p7-rewards-photo" data-vm-reveal="stagger">
+            <div data-vm-zoom>
+                <img src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" alt="" width="540" height="540">
+            </div>
+            <div data-vm-zoom>
+                <img src="{% render 'blko-img-url', name: 'blko-vm-lip-treatment-oil--on-skin.webp' %}" alt="" width="540" height="540">
+            </div>
+            <div data-vm-zoom>
+                <img src="{% render 'blko-img-url', name: 'blko-vm-brow-set-gel--on-skin.webp' %}" alt="" width="540" height="540">
+            </div>
+            <div data-vm-zoom>
+                <img src="{% render 'blko-img-url', name: 'blko-vm-travel-prep-kit--packshot.webp' %}" alt="" width="540" height="540">
+            </div>
+      </div>
+    <div class="blko-vm-p7-intro">
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.rewards_main.beauty_rewards' | t }}</h1>
+      <p class="blko-vm-p7-lede" data-vm-reveal="up">{{ 'vm.rewards_main.earn_points_as_you_shop_then' | t }}</p>
+        <p class="blko-vm-p7-rate" data-vm-reveal="up">{{ 'vm.rewards_main.earn_1_point_for_every_1' | t }}</p>
+      {%- if customer -%}
+<dl class="blko-vm-p7-balance" data-vm-reveal="up" data-vm-feed-balance aria-busy="true"><div><dt>{{ 'vm.rewards_main.points' | t }}</dt><dd data-vm-feed-points><span class="blko-vm-c-skel blko-vm-c-skel--line" data-vm-skel aria-hidden="true"></span></dd></div><div><dt>{{ 'vm.rewards_main.tier' | t }}</dt><dd data-vm-feed-tier><span class="blko-vm-c-skel blko-vm-c-skel--line" data-vm-skel aria-hidden="true"></span></dd></div></dl>
+{%- else -%}
+<div class="blko-vm-p7-actions" data-vm-reveal="up">
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.rewards_main.join_for_free' | t }}</a>
+<a class="blko-vm-link" href="{% render 'vm-url', to: 'login' %}">{{ 'vm.rewards_main.already_a_member_sign_in' | t }}</a></div>
+{%- endif -%}
+    </div>
+  </div>
+  <div class="blko-vm-container">
+      <nav class="blko-vm-rewards-jumps" aria-label="{{ 'vm.rewards_main.on_this_page' | t | escape }}" data-vm-reveal="up">
+        <a href="#RewardsSteps-rewards-main">{{ 'vm.rewards_main.how_it_works' | t }}</a>
+        <a href="#RewardsTiers-rewards-main">{{ 'vm.rewards_main.member_tiers' | t }}</a>
+        <a href="#RewardsCatalogue-rewards-main" data-vm-feed-jump>{{ 'vm.rewards_main.reward_catalogue' | t }}</a>
+        <a href="#RewardsQuestions-rewards-main">{{ 'vm.rewards_main.questions' | t }}</a>
+      </nav>
+      <div id="RewardsSteps-rewards-main" class="blko-vm-p7-rewards-group blko-vm-p7-steps">
+        <div class="blko-vm-p7-steps-panel">
+          <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.rewards_main.how_it_works' | t }}</h2>
+          <ol data-vm-reveal="stagger">
+                <li>
+                  <h3>{{ 'vm.rewards_main.join' | t }}</h3>
+                  <div><p>{{ 'vm.rewards_main.create_a_free_account_you_get' | t }}</p></div>
+                </li>
+                <li>
+                  <h3>{{ 'vm.rewards_main.earn' | t }}</h3>
+                  <div><p>{{ 'vm.rewards_main.collect_points_on_every_order_review' | t }}</p></div>
+                </li>
+                <li>
+                  <h3>{{ 'vm.rewards_main.redeem' | t }}</h3>
+                  <div><p>{{ 'vm.rewards_main.swap_points_for_full_sizes_minis' | t }}</p></div>
+                </li>
+          </ol>
+{%- unless customer -%}
+  <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.rewards_main.join_rewards' | t }}</a>
+{%- endunless -%}
+        </div>
+          <div class="blko-vm-p7-steps-image" data-vm-reveal="image">
+              <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--programs--rewards.webp' %}" alt="" loading="lazy" width="800" height="800" data-vm-parallax="0.5">
+          </div>
+      </div>
+      <div class="blko-vm-p7-rewards-group blko-vm-p7-earn">
+        <div class="blko-vm-p7-group-head" data-vm-reveal="up">
+          <h2 class="blko-vm-h2">{{ 'vm.rewards_main.ways_to_earn' | t }}</h2>
+          <p>{{ 'vm.rewards_main.points_show_in_your_account_within' | t }}</p>
+        </div>
+        <ul data-vm-reveal="stagger">
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h12l1 11H3l1-11ZM7.25 7V5a2.75 2.75 0 0 1 5.5 0v2"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.shop' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.1_point_per_1' | t }}</p>
+                  <p>{{ 'vm.rewards_main.on_every_order_before_shipping_and' | t }}</p>
+                </div>
+              </li>
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="3"/><path d="M3.75 17c0-3 2.6-5 6.25-5s6.25 2 6.25 5"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.create_an_account' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.100_points' | t }}</p>
+                  <p>{{ 'vm.rewards_main.added_once_your_account_is_confirmed' | t }}</p>
+                </div>
+              </li>
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.review_a_shade' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.50_points' | t }}</p>
+                  <p>{{ 'vm.rewards_main.tell_others_which_shade_you_matched' | t }}</p>
+                </div>
+              </li>
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.add_your_birthday' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.200_points' | t }}</p>
+                  <p>{{ 'vm.rewards_main.added_in_your_birthday_month' | t }}</p>
+                </div>
+              </li>
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.refer_a_friend' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.500_points' | t }}</p>
+                  <p>{{ 'vm.rewards_main.when_their_first_order_ships' | t }}</p>
+                  <a class="blko-vm-link" href="{% render 'vm-url', to: 'refer' %}">{{ 'vm.rewards_main.see_details' | t }}</a>
+                </div>
+              </li>
+              <li>
+                <span class="blko-vm-p7-earn-icon"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4h10v10H2zm10 4h3l3 3v3h-6"/><circle cx="5.5" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/></svg>
+</span>
+                <div>
+                  <h3>{{ 'vm.rewards_main.reorder_a_favourite' | t }}</h3>
+                  <p class="blko-vm-p7-points">{{ 'vm.rewards_main.1_point_per_1' | t }}</p>
+                  <p>{{ 'vm.rewards_main.eligible_repeat_purchases_earn_at_your' | t }}</p>
+                </div>
+              </li>
+        </ul>
+      </div>
+  </div>
+    <div id="RewardsTiers-rewards-main" class="blko-vm-p7-rewards-group blko-vm-p7-perks">
+      <div class="blko-vm-container">
+        <div class="blko-vm-p7-group-head" data-vm-reveal="up">
+          <h2 class="blko-vm-h2">{{ 'vm.rewards_main.member_tiers' | t }}</h2>
+        </div>
+          <p class="blko-vm-p7-tier-hint" id="RewardTierHint-rewards-main">{{ 'vm.rewards_main.scroll_to_compare_all_tiers' | t }}</p>
+          <div class="blko-vm-p7-tier-scroll" role="region" aria-label="{{ 'vm.rewards_main.compare_member_tiers' | t | escape }}" aria-describedby="RewardTierHint-rewards-main" tabindex="0" data-vm-reveal="up">
+            <table class="blko-vm-p7-tier-table">
+              <caption class="blko-vm-visually-hidden">{{ 'vm.rewards_main.member_tiers_and_benefits' | t }}</caption>
+              <thead>
+                <tr><th scope="col">{{ 'vm.rewards_main.tier' | t }}</th>
+                    <th scope="col">
+                      {{ 'vm.rewards_main.bare' | t }}
+                    </th>
+                    <th scope="col" class="is-featured">
+                      {{ 'vm.rewards_main.glow' | t }}
+                    </th>
+                    <th scope="col">
+                      {{ 'vm.rewards_main.radiant' | t }}
+                    </th>
+                    <th scope="col">
+                      {{ 'vm.rewards_main.afterglow' | t }}
+                    </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">{{ 'vm.rewards_main.qualifying_spend' | t }}</th><td>{{ 'vm.rewards_main.under_150_a_year' | t }}</td><td>{{ 'vm.rewards_main.150_to_349_a_year' | t }}</td><td>{{ 'vm.rewards_main.350_to_649_a_year' | t }}</td><td>{{ 'vm.rewards_main.650_or_more_a_year' | t }}</td></tr>
+                <tr><th scope="row">{{ 'vm.rewards_main.points_per_dollar' | t }}</th><td>1</td><td>1.25</td><td>1.5</td><td>2</td></tr>
+                    <tr><th scope="row">{{ 'vm.rewards_main.birthday_points' | t }}</th>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                    </tr>
+                    <tr><th scope="row">{{ 'vm.rewards_main.standard_shipping_perk' | t }}</th>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                    </tr>
+                    <tr><th scope="row">{{ 'vm.rewards_main.early_shade_access' | t }}</th>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                    </tr>
+                    <tr><th scope="row">{{ 'vm.rewards_main.full_size_gift' | t }}</th>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span aria-hidden="true">—</span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.unavailable' | t }}</span></td>
+                        <td><span class="blko-vm-p7-tier-dot" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.rewards_main.included' | t }}</span></td>
+                    </tr>
+                  <tr><th scope="row">{{ 'vm.rewards_main.other_benefits' | t }}</th><td><p>{{ 'vm.rewards_main.member_offers' | t }}</p></td><td><p>{{ 'vm.rewards_main.shade_sample_with_each_order' | t }}</p></td><td><p>{{ 'vm.rewards_main.first_look_at_new_shades' | t }}</p></td><td><p>{{ 'vm.rewards_main.full_size_birthday_gift' | t }}</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+  <div class="blko-vm-container">
+      <div id="RewardsCatalogue-rewards-main" class="blko-vm-p7-rewards-group blko-vm-p7-catalogue" data-vm-rail-root data-vm-feed-group>
+        <div class="blko-vm-p7-group-head" data-vm-reveal="up">
+          <h2 class="blko-vm-h2">{{ 'vm.rewards_main.redeem_and_save' | t }}</h2>
+          <p>{{ 'vm.rewards_main.use_points_for_a_shade_sample' | t }}</p>
+          <div class="blko-vm-p7-rail-arrows">
+            <button class="blko-vm-p7-arrow" type="button" data-vm-rail-prev aria-label="{{ 'vm.rewards_main.previous_rewards' | t | escape }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</button>
+            <button class="blko-vm-p7-arrow" type="button" data-vm-rail-next aria-label="{{ 'vm.rewards_main.next_rewards' | t | escape }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</button>
+          </div>
+        </div>
+        <ul class="blko-vm-p7-reward-list" data-vm-rail data-vm-reveal="stagger" data-vm-feed-rewards aria-busy="true" data-points-label="{{ 'vm.rewards_main.points_cost' | t: points: '__n__' | escape }}"><li class="blko-vm-p7-reward blko-vm-c-skel" data-vm-skel aria-hidden="true"></li><li class="blko-vm-p7-reward blko-vm-c-skel" data-vm-skel aria-hidden="true"></li><li class="blko-vm-p7-reward blko-vm-c-skel" data-vm-skel aria-hidden="true"></li></ul>
+      </div>
+      <div class="blko-vm-p7-rewards-group blko-vm-p7-referral">
+        <div class="blko-vm-p7-referral-copy" data-vm-reveal="up">
+          <h2 class="blko-vm-h2">{{ 'vm.rewards_main.give_10_get_10' | t }}</h2>
+          <p>{{ 'vm.rewards_main.send_your_link_to_a_friend' | t }}</p>
+          <div class="blko-vm-p7-actions">
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'refer' %}">{{ 'vm.rewards_main.see_referral_details' | t }}</a>
+          </div>
+        </div>
+          <dl class="blko-vm-p7-referral-deal" data-vm-reveal="stagger">
+            <div><dt>{{ 'vm.rewards_main.they_get' | t }}</dt><dd>{{ 'vm.rewards_main.10_off_their_first_40_order' | t }}</dd></div>
+            <div><dt>{{ 'vm.rewards_main.you_get' | t }}</dt><dd>{{ 'vm.rewards_main.500_points_worth_10' | t }}</dd></div>
+          </dl>
+      </div>
+      <div id="RewardsQuestions-rewards-main" class="blko-vm-p7-rewards-group blko-vm-p7-rewards-faq">
+        <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.rewards_main.rewards_questions' | t }}</h2>
+        <div>
+              <div class="blko-vm-p7-faq-topic" data-vm-reveal="up">
+                <h3>{{ 'vm.rewards_main.membership' | t }}</h3>
+                  <details data-vm-accordion>
+                    <summary>{{ 'vm.rewards_main.where_can_i_see_my_points' | t }}</summary>
+                    <div><p>{{ 'vm.rewards_main.sign_in_to_see_your_latest' | t }}</p></div>
+                  </details>
+              </div>
+              <div class="blko-vm-p7-faq-topic" data-vm-reveal="up">
+                <h3>{{ 'vm.rewards_main.points' | t }}</h3>
+                  <details data-vm-accordion>
+                    <summary>{{ 'vm.rewards_main.how_much_is_a_point_worth' | t }}</summary>
+                    <div><p>{{ 'vm.rewards_main.100_points_take_2_off_you' | t }}</p></div>
+                  </details>
+                  <details data-vm-accordion>
+                    <summary>{{ 'vm.rewards_main.do_my_points_expire' | t }}</summary>
+                    <div><p>{{ 'vm.rewards_main.points_stay_active_as_long_as' | t }}</p></div>
+                  </details>
+                  <details data-vm-accordion>
+                    <summary>{{ 'vm.rewards_main.do_i_earn_on_gift_cards' | t }}</summary>
+                    <div><p>{{ 'vm.rewards_main.gift_cards_don_t_earn_points' | t }}</p></div>
+                  </details>
+              </div>
+              <div class="blko-vm-p7-faq-topic" data-vm-reveal="up">
+                <h3>{{ 'vm.rewards_main.redemption' | t }}</h3>
+                  <details data-vm-accordion>
+                    <summary>{{ 'vm.rewards_main.how_do_i_use_a_reward' | t }}</summary>
+                    <div><p>{{ 'vm.rewards_main.sign_in_open_the_bag_and' | t }}</p></div>
+                  </details>
+              </div>
+        </div>
+      </div>
+  </div>
+    <div class="blko-vm-p7-rewards-final">
+      <div class="blko-vm-container" data-vm-reveal="up">
+        <div>
+          <h2 class="blko-vm-h2">{{ 'vm.rewards_main.start_with_100_points' | t }}</h2>
+          <p>{{ 'vm.rewards_main.join_for_free_and_your_first' | t }}</p>
+        </div>
+        {%- unless customer -%}
+<div class="blko-vm-p7-actions">
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.rewards_main.join_for_free' | t }}</a>
+<a class="blko-vm-link" href="{% render 'vm-url', to: 'login' %}">{{ 'vm.rewards_main.already_a_member_sign_in' | t }}</a></div>
+{%- endunless -%}
+      </div>
+    </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.rewards_main.name",
+  "settings": []
+}
+{% endschema %}

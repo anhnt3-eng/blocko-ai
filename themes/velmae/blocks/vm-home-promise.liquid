@@ -1,0 +1,50 @@
+<div class="shopify-section">
+
+{% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
+{% render 'vm-asset', file: 'blko-vm-home-promise.js', module: true %}
+  
+  <blko-vm-home-promise class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain">
+    <section class="blko-vm-home-promise-inner" aria-labelledby="Promise-promise">
+      <div class="blko-vm-home-promise-grid">
+        
+        <div class="blko-vm-home-promise-intro" data-vm-reveal="up">
+          <h2 class="blko-vm-home-promise-title" id="Promise-promise">{{ 'vm.home_promise.shades_are_chosen_on_skin' | t }}</h2>
+
+        </div>
+
+        <div class="blko-vm-home-promise-media" data-vm-reveal="image"><img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}" alt="" width="1229" height="1536" loading="lazy">
+
+              <img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}" alt="" width="1229" height="1536" loading="lazy">
+
+              <img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}" alt="" width="1229" height="1536" loading="lazy"></div>
+        <div class="blko-vm-home-promise-side">
+          <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
+
+                <li data-promise-item="0" >
+                  <h3>{{ 'vm.home_promise.one_free_shade_swap' | t }}</h3>
+                  <p>{{ 'vm.home_promise.swap_your_tint_or_concealer' | t }}</p>
+                </li>
+
+                <li data-promise-item="1" >
+                  <h3>{{ 'vm.home_promise.8_toward_your_tint' | t }}</h3>
+                  <p>{{ 'vm.home_promise.use_the_code_in_your' | t }}</p>
+                </li>
+
+                <li data-promise-item="2" >
+                  <h3>{{ 'vm.home_promise.ten_shades_in_daylight' | t }}</h3>
+                  <p>{{ 'vm.home_promise.each_tint_shade_was_checked' | t }}</p>
+                </li>
+
+          </ol>
+        </div>
+      </div>
+    </section>
+  </blko-vm-home-promise>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.home_promise.name",
+  "settings": []
+}
+{% endschema %}

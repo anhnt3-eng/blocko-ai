@@ -1,0 +1,48 @@
+<div class="shopify-section">
+{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+<section class="blko-vm-pp blko-vm-events-hero blko-vm-scheme-porcelain" aria-labelledby="EventsTitle-hero">
+  <div class="blko-vm-container blko-vm-events-hero__grid">
+    <div class="blko-vm-events-hero__copy">
+      <h1 class="blko-vm-h1 blko-vm-pp-title" id="EventsTitle-hero" data-vm-reveal="lines">
+        <span class="blko-vm-pp-line">{{ 'vm.events_hero.try_it_on' | t }}</span> <span class="blko-vm-pp-line blko-vm-heading-accent">{{ 'vm.events_hero.before_you_buy' | t }}</span></h1>
+      <p class="blko-vm-lead blko-vm-pp-lead" data-vm-reveal="up">{{ 'vm.events_hero.twenty_minutes_with_one_of' | t }}</p>
+      
+        <div class="blko-vm-pp-actions" data-vm-reveal="up">
+          <a class="blko-vm-button" href="#blko-vm-events">{{ 'vm.events_hero.see_the_dates' | t }}</a>
+        </div>
+
+        <dl class="blko-vm-events-hero__facts" data-vm-reveal="stagger">
+          
+            <div >
+              <dt>{{ 'vm.events_hero.20_minutes' | t }}</dt>
+              <dd>{{ 'vm.events_hero.one_to_one_booked_or' | t }}</dd>
+            </div>
+          
+            <div >
+              <dt>{{ 'vm.events_hero.free' | t }}</dt>
+              <dd>{{ 'vm.events_hero.no_purchase_needed' | t }}</dd>
+            </div>
+          
+            <div >
+              <dt>{{ 'vm.events_hero.bring_nothing' | t }}</dt>
+              <dd>{{ 'vm.events_hero.bare_skin_or_your_usual' | t }}</dd>
+            </div>
+          
+        </dl>
+      
+    </div>
+    <figure class="blko-vm-events-hero__media" data-vm-reveal="image">
+      <div class="blko-vm-events-hero__frame" data-vm-parallax>
+        <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}" alt="{{ 'vm.events_hero.ten_tint_shades_swatched_along' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high">
+      </div>
+      <figcaption class="blko-vm-small">{{ 'vm.events_hero.all_ten_tint_shades_light' | t }}</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.events_hero.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{%- liquid
+  # When it's empty. Data: custom.recycle_steps (list of single line text, "Title | text"). Hidden without steps.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+  assign recycle_steps = product.metafields.custom.recycle_steps.value
+-%}
+{% if recycle_steps != blank -%}
+  <section class="blko-vm-pdp-section blko-vm-pdp-recycle" aria-labelledby="VmRecycle-product-recycle">
+    <div class="blko-vm-pdp-wrap blko-vm-pdp-split blko-vm-pdp-split--text">
+      <div class="blko-vm-pdp-copy">
+        <h2 id="VmRecycle-product-recycle" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_recycle.heading' | t }}</h2>
+        <ol class="blko-vm-pdp-steps" data-vm-reveal="stagger">
+          {% for step in recycle_steps -%}
+            {% assign pair = step | split: '|' -%}
+            {% if pair.size > 1 %}<li><strong>{{ pair.first | strip | escape }}</strong><span>{{ pair.last | strip | escape }}</span></li>{% else %}<li><span>{{ step | escape }}</span></li>{% endif -%}
+          {% endfor -%}
+        </ol>
+      </div>
+    </div>
+  </section>
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_recycle.name",
+  "settings": []
+}
+{% endschema %}

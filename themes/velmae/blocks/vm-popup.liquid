@@ -1,0 +1,28 @@
+{% render 'vm-asset', file: 'blko-vm-popup.css' %}
+{% render 'vm-asset', file: 'blko-vm-popup.js', module: true %}
+  <blko-vm-popup data-delay="30" data-campaign="popup:-8-back-on-your-first-tint">
+    <dialog class="blko-vm-popup blko-vm-popup--text blko-vm-scheme-porcelain" aria-labelledby="blko-vm-popup-title">
+      <form method="dialog" class="blko-vm-popup-close"><button type="submit" aria-label="{{ 'vm.popup.close_signup' | t }}" autofocus><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
+</button></form>
+      
+      <div class="blko-vm-popup-copy">
+        <h2 class="blko-vm-h2" id="blko-vm-popup-title">{{ 'vm.popup.8_back_on_your_first' | t }}</h2>
+        <p>{{ 'vm.popup.get_an_email_with_the' | t }}</p>
+        {% form 'customer', id: 'blko-vm-popup-form' %}
+          
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label for="blko-vm-popup-email">{{ 'vm.popup.email_address' | t }}</label>
+            <input class="blko-vm-input" id="blko-vm-popup-email" name="contact[email]" type="email" value="" autocomplete="email" required >
+
+  <button class="blko-vm-button" type="submit">{{ 'vm.popup.sign_up' | t }}</button>
+
+        {% endform %}
+      </div>
+    </dialog>
+  </blko-vm-popup>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.popup.name",
+  "settings": []
+}
+{% endschema %}

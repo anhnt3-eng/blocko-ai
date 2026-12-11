@@ -1,0 +1,43 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+{% render 'vm-asset', file: 'blko-vm-program-pages.js', module: true %}
+  <section class="blko-vm-pp blko-vm-pp-picks blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="PicksTitle-rail">
+    <div class="blko-vm-container" data-vm-rail-root>
+      <header class="blko-vm-pp-picks__head">
+        <div>
+          <h2 class="blko-vm-h2" id="PicksTitle-rail" data-vm-reveal="up">{{ 'vm.refer_rail.good_first_orders' | t }}</h2>
+          <p class="blko-vm-pp-muted" data-vm-reveal="up">{{ 'vm.refer_rail.where_most_friends_start_one_shade' | t }}</p>
+        </div>
+        <div class="blko-vm-pp-rail__arrows">
+          <button class="blko-vm-pp-rail__arrow" type="button" data-vm-rail-prev aria-label="{{ 'vm.refer_rail.previous_products' | t | escape }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</button>
+          <button class="blko-vm-pp-rail__arrow" type="button" data-vm-rail-next aria-label="{{ 'vm.refer_rail.next_products' | t | escape }}"><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</button>
+        </div>
+      </header>
+      <ul class="blko-vm-pp-rail__track" data-vm-rail data-vm-reveal="stagger" role="list">
+{%- assign rail_handles = 'second-skin-tint,shade-sample-kit,soft-cover-concealer,cheek-lip-balm,prep-and-tint-set,barrier-serum' | split: ',' -%}
+{%- for h in rail_handles -%}
+{%- assign p = all_products[h] -%}
+{%- if p == blank or p.title == blank -%}{%- continue -%}{%- endif -%}
+{%- assign pi = p.featured_image -%}
+{%- assign skin = p.metafields.custom.on_skin.value | default: p.media[2].preview_image -%}
+<li class="blko-vm-pp-tile">
+<a class="blko-vm-pp-tile__link" href="{{ p.url }}">
+<span class="blko-vm-pp-tile__media">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: pi.aspect_ratio | round }}" loading="lazy" sizes="(min-width: 990px) 24vw, 70vw" alt="{{ p.title | escape }}">{%- endif -%}{%- if skin != blank -%}<img src="{{ skin | image_url: width: 800 }}" width="800" height="{{ 800 | divided_by: skin.aspect_ratio | round }}" loading="lazy" class="blko-vm-pp-tile__alt" sizes="(min-width: 990px) 24vw, 70vw" alt="">{%- endif -%}</span>
+<span class="blko-vm-pp-tile__name">{{ p.title | escape }}</span>{%- if p.metafields.custom.tagline.value != blank -%}<span class="blko-vm-pp-muted blko-vm-pp-tile__line">{{ p.metafields.custom.tagline.value | escape }}</span>{%- endif -%}<span class="blko-vm-pp-tile__meta">
+{% render 'blko-vm-price', variant: p.selected_or_first_available_variant %}
+{%- if p.variants.size > 1 -%}<span class="blko-vm-pp-muted">{{ 'vm.refer_rail.shades' | t: count: p.variants.size }}</span>{%- endif -%}
+</span>
+</a>
+</li>
+{%- endfor -%}
+</ul>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.refer_rail.name",
+  "settings": []
+}
+{% endschema %}

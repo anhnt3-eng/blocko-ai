@@ -1,0 +1,49 @@
+{% layout none %}
+{%- liquid
+  assign page_css = 'blko-vm-account-programs.css,blko-vm-customer-care.css'
+  assign gc_code = gift_card.code | format_code
+  assign gc_title = 'vm.gift_card.title' | t
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ gc_title }} - {{ shop.name | escape }}</title>
+    {{ 'blko-vm-base.css' | asset_url | stylesheet_tag }}
+    {%- assign css_files = page_css | split: ',' -%}
+    {%- for css_file in css_files -%}{{ css_file | asset_url | stylesheet_tag }}{%- endfor -%}
+    {%- render 'theme-styles' -%}
+    {{ content_for_header }}
+  </head>
+  <body class="blko-vm-theme blko-vm-scheme-porcelain">
+    <main class="blko-vm-p7 blko-vm-p7--gift-product blko-vm-scheme-porcelain">
+      <div class="blko-vm-container blko-vm-p7-gift-layout">
+        <div class="blko-vm-p7-gift-copy">
+          <h1 class="blko-vm-h1">{{ gc_title }}</h1>
+          {%- if gift_card.enabled == false -%}
+            <p role="alert">{{ 'vm.gift_card.disabled' | t }}</p>
+          {%- elsif gift_card.expired -%}
+            <p role="alert">{{ 'vm.gift_card.expired' | t }}</p>
+          {%- endif -%}
+          <p><strong>{{ 'vm.gift_card.balance' | t }}</strong> {{ gift_card.balance | money_with_currency }}</p>
+          {%- if gift_card.balance != gift_card.initial_value -%}
+            <p>{{ 'vm.gift_card.initial' | t }} {{ gift_card.initial_value | money_with_currency }}</p>
+          {%- endif -%}
+          {%- if gift_card.expires_on -%}
+            <p>{{ 'vm.gift_card.expires' | t }} {{ gift_card.expires_on | date: '%b %-d, %Y' }}</p>
+          {%- endif -%}
+          <p>{{ 'vm.gift_card.how' | t }}</p>
+          <label class="blko-vm-p7-field" for="GiftCardCode">{{ 'vm.gift_card.code' | t }}
+            <input class="blko-vm-input" id="GiftCardCode" type="text" readonly value="{{ gc_code }}">
+          </label>
+          <p>
+            <a class="blko-vm-button" href="{{ shop.url }}">{{ 'vm.gift_card.shop' | t }}</a>
+            {%- if gift_card.pass_url %} <a class="blko-vm-button blko-vm-button--outline" href="{{ gift_card.pass_url }}">{{ 'vm.gift_card.wallet' | t }}</a>{% endif -%}
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

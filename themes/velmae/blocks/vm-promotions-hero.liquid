@@ -1,0 +1,18 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-promotions.css' %}<section class="blko-vm-promotions-hero blko-vm-scheme-porcelain" aria-labelledby="PromotionsHeading-hero">
+  <div class="blko-vm-container">
+    <div class="blko-vm-promotions-hero__top">
+      <h1 class="blko-vm-h1 blko-vm-promotions-lines" id="PromotionsHeading-hero" data-vm-reveal="lines">
+        <span class="blko-vm-promotions-line">{{ 'vm.promotions_hero.offers_on_now' | t }}</span><span class="blko-vm-promotions-line blko-vm-heading-accent">{{ 'vm.promotions_hero.and_the_ones_that_stay' | t }}</span></h1>
+      <div class="blko-vm-promotions-hero__aside" data-vm-reveal="up"><p class="blko-vm-lead">{{ 'vm.promotions_hero.two_set_prices_8_back' | t }}</p><p class="blko-vm-small">{{ 'vm.promotions_hero.each_offer_lists_its_own' | t }}</p></div>
+    </div><nav class="blko-vm-promotions-hero__jumps" aria-label="{{ 'vm.promotions_hero.offer_types' | t }}" data-vm-reveal="stagger"><a href="#offers" >{{ 'vm.promotions_hero.sets_and_kits' | t }}</a><a href="#first-tint" >{{ 'vm.promotions_hero.codes' | t }}</a><a href="#free-shipping" >{{ 'vm.promotions_hero.free_shipping' | t }}</a><a href="#small-adds" >{{ 'vm.promotions_hero.small_adds_under_30' | t }}</a><a href="#terms" >{{ 'vm.promotions_hero.terms' | t }}</a></nav><figure class="blko-vm-promotions-hero__media" data-vm-reveal="image"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp' %}" alt="{{ 'vm.promotions_hero.cheek_and_lip_balm_open' | t }}" width="1536" height="658" loading="eager" fetchpriority="high" data-vm-parallax></figure></div><div class="blko-vm-promotions-marquee" data-vm-marquee data-vm-speed="26">
+      <div data-vm-marquee-track>
+        <ul class="blko-vm-promotions-marquee__set" role="list"><li>{{ 'vm.promotions_hero.free_shipping_on_orders_over' | t }}</li><li>{{ 'vm.promotions_hero.swap_your_shade_free_within' | t }}</li><li>{{ 'vm.promotions_hero.8_back_on_your_first' | t }}</li><li>{{ 'vm.promotions_hero.a_free_shade_sample_with' | t }}</li></ul>
+      </div>
+    </div></section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.promotions_hero.name",
+  "settings": []
+}
+{% endschema %}

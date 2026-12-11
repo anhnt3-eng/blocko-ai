@@ -1,0 +1,21 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-campaign.css' %}<section class="blko-vm-home-campaign blko-vm-scheme-porcelain" aria-labelledby="Campaign-campaign">
+  <div class="blko-vm-home-campaign-frame blko-vm-home-campaign-frame--left blko-vm-home-campaign-frame--dark" style="--blko-vm-campaign-focal: 66% 55%; --blko-vm-campaign-focal-mobile: 84% 50%;">
+    <div class="blko-vm-home-campaign-media" data-vm-reveal="image">
+      <picture class="blko-vm-home-campaign-photo"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--hero.webp' %}" alt="{{ 'vm.home_campaign.skin_tint_blended_across_the' | t }}" width="1536" height="864" loading="lazy" fetchpriority="auto" data-vm-demo-art>
+      </picture>
+    </div>
+    <div class="blko-vm-home-campaign-copy">
+      <h2 id="Campaign-campaign" data-vm-reveal="lines">{{ 'vm.home_campaign.the_one_that_disappears' | t }}</h2>
+      <p data-vm-reveal="up" data-vm-delay="1">{{ 'vm.home_campaign.sheer_tint_with_a_soft' | t }}</p>
+      
+        <a class="blko-vm-home-campaign-link" href="{% render 'vm-url', to: 'product' %}" data-vm-reveal="fade" data-vm-delay="2">{{ 'vm.home_campaign.shop_the_tint' | t }}<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      
+    </div>
+  </div>
+</section></div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.home_campaign.name",
+  "settings": []
+}
+{% endschema %}

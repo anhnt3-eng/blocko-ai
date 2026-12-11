@@ -1,0 +1,32 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- liquid
+  assign block_id = 'login-main'
+  assign recover_open = false
+-%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container blko-vm-p7-login-layout">
+<div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.login_main.sign_in' | t }}</h1><p class="blko-vm-small">{{ 'vm.login_main.lede' | t }}</p>
+{%- form 'customer_login', id: 'customer-login' -%}
+{%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<label class="blko-vm-p7-field" for="{{ block_id }}-customer-email">{{ 'vm.login_main.email' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-email" name="customer[email]" type="email" autocomplete="email" value="{{ form.email }}" required></label><label class="blko-vm-p7-field" for="{{ block_id }}-customer-password">{{ 'vm.login_main.password' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-password" name="customer[password]" type="password" autocomplete="current-password" required></label>
+<button class="blko-vm-button" type="submit">{{ 'vm.login_main.sign_in' | t }}</button>
+{%- endform -%}
+{%- form 'recover_customer_password', id: 'recover' -%}
+{%- if form.errors or form.posted_successfully? -%}{%- assign recover_open = true -%}{%- endif -%}
+<details class="blko-vm-p7-recover"{% if recover_open %} open{% endif %}>
+<summary>{{ 'vm.login_main.forgot' | t }}</summary>
+{%- if form.posted_successfully? -%}<p class="blko-vm-status blko-vm-small" role="status">{{ 'vm.login_main.reset_sent' | t }}</p>{%- endif -%}
+{%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<label class="blko-vm-p7-field" for="{{ block_id }}-email">{{ 'vm.login_main.email' | t }}<input class="blko-vm-input" id="{{ block_id }}-email" name="email" type="email" autocomplete="email" required></label>
+<button class="blko-vm-button" type="submit">{{ 'vm.login_main.send_reset' | t }}</button>
+</details>
+{%- endform -%}<a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.login_main.create' | t }}</a></div><figure class="blko-vm-p7-login-photo" data-vm-reveal="image"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}" width="1229" height="1536" alt="" loading="eager" fetchpriority="high"></figure></div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.login_main.name",
+  "settings": []
+}
+{% endschema %}

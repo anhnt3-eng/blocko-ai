@@ -1,0 +1,45 @@
+{%- doc -%}
+  Empty bag: message, shade finder + bestsellers links and a rail of bestsellers. Shared by the cart page and drawer.
+  @param {string} section_id - Bag id, for unique element ids
+  @param {string} [heading] - Heading tag of the rail title: h3 (default, drawer) or h2 (cart page)
+{%- enddoc -%}
+{%- liquid
+  assign heading_tag = heading | default: 'h3'
+  assign finder = pages['shade-finder'].url
+  assign best = collections['bestsellers']
+  assign empty_products = best.products
+  assign best_url = best.url
+  if empty_products == blank or empty_products.size == 0
+    assign empty_products = collections.all.products
+    assign best_url = routes.all_products_collection_url
+  endif
+  assign label_find = 'vm.cart_empty.find_shade' | t
+  assign label_browse = 'vm.cart_empty.browse_bestsellers' | t
+-%}
+<div class="blko-vm-bag-empty">
+  <p>{{ 'vm.cart_empty.empty' | t }}</p>
+  {%- if finder != blank -%}{% render 'blko-vm-button', label: label_find, url: finder %}{%- endif -%}
+  {% render 'blko-vm-button', label: label_browse, url: best_url, outline: true %}
+</div>
+{%- if empty_products.size > 0 -%}
+  <section class="blko-vm-bag-recommendations blko-vm-bag-bestsellers blko-vm-bag-rail" aria-labelledby="BagBestsellers-{{ section_id }}" data-vm-rail-root>
+    <div class="blko-vm-bag-rail-head">
+      <{{ heading_tag }} id="BagBestsellers-{{ section_id }}">{{ 'vm.cart_empty.bestsellers' | t }}</{{ heading_tag }}>
+      <div class="blko-vm-bag-rail-arrows">
+        <button type="button" data-vm-rail-prev aria-label="{{ 'vm.cart_empty.previous_bestsellers' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+        <button type="button" data-vm-rail-next aria-label="{{ 'vm.cart_empty.next_bestsellers' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+      </div>
+    </div>
+    <ul data-vm-rail>
+      {%- for product in empty_products limit: 8 -%}
+        <li>
+          <a href="{{ product.url }}" data-vm-zoom>
+            {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 280 | image_tag: widths: '120,180,280', sizes: '140px', loading: 'lazy', alt: '' }}{%- endif -%}
+            <strong>{{ product.title | escape }}</strong>
+          </a>
+          {% render 'blko-vm-price', variant: product.selected_or_first_available_variant %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}

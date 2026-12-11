@@ -1,0 +1,49 @@
+{%- doc -%}
+  Store url for a page of the HTML theme. Replaces the html file links (index.html, product-barrier-serum.html, ...).
+  @param {string} to - html file stem: index, cart, search, collection, collection-<handle>, product, set, product-<handle>, policy-<slug>, journal, article-<handle>, login, register, account, or any page handle (about, faq, ...)
+{%- enddoc -%}
+{%- liquid
+  assign vu_root = routes.root_url | append: '/'
+  case to
+    when 'index'
+      echo routes.root_url
+    when 'cart'
+      echo routes.cart_url
+    when 'search'
+      echo routes.search_url
+    when 'collection'
+      echo routes.all_products_collection_url
+    when 'account'
+      if customer
+        echo vu_root | append: 'pages/account' | replace: '//', '/'
+      else
+        echo routes.account_url
+      endif
+    when 'login'
+      echo routes.account_login_url
+    when 'register'
+      echo routes.account_register_url
+    when 'journal'
+      echo vu_root | append: 'blogs/journal' | replace: '//', '/'
+    when 'product'
+      echo vu_root | append: 'products/second-skin-tint' | replace: '//', '/'
+    when 'set'
+      echo vu_root | append: 'products/prep-and-tint-set' | replace: '//', '/'
+    when 'gift-card'
+      echo vu_root | append: 'products/gift-card' | replace: '//', '/'
+    else
+      assign vu_kind = to | split: '-' | first
+      assign vu_rest = to | remove_first: vu_kind | remove_first: '-'
+      if vu_kind == 'collection' and vu_rest != blank
+        echo vu_root | append: 'collections/' | append: vu_rest | replace: '//', '/'
+      elsif vu_kind == 'product' and vu_rest != blank
+        echo vu_root | append: 'products/' | append: vu_rest | replace: '//', '/'
+      elsif vu_kind == 'policy' and vu_rest != blank
+        echo vu_root | append: 'policies/' | append: vu_rest | replace: '//', '/'
+      elsif vu_kind == 'article' and vu_rest != blank
+        echo vu_root | append: 'blogs/journal/' | append: vu_rest | replace: '//', '/'
+      else
+        echo vu_root | append: 'pages/' | append: to | replace: '//', '/'
+      endif
+  endcase
+-%}

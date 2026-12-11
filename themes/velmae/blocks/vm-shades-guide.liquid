@@ -1,0 +1,131 @@
+<div class="shopify-section">{%- liquid
+  assign tint = all_products['second-skin-tint']
+  assign conc = all_products['soft-cover-concealer']
+  assign tint_shades = tint.options_with_values.first.values
+  assign conc_shades = conc.options_with_values.first.values
+  assign depth_list = 'light,medium,deep' | split: ','
+-%}
+{%- capture wall_items -%}
+{%- for sv in tint_shades -%}
+{%- liquid
+  assign sname = sv.name | default: sv
+  assign svs = tint.variants | where: 'option1', sname
+  assign svar = svs | where: 'available' | first | default: svs.first
+  assign scode = sname | split: ' ' | first
+  assign srest = sname | remove_first: scode | strip
+-%}
+{%- capture sdepth -%}{% render 'blko-vm-shade-depth', name: sname %}{%- endcapture -%}
+{%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
+{%- capture simg -%}{% render 'blko-vm-variant-image', product: tint, variant: svar, width: 480 %}{%- endcapture -%}
+<li data-depth="{{ sdepth }}">
+<a href="{{ tint.url }}?variant={{ svar.id }}" class="blko-vm-shades-bottle{% unless svar.available %} is-sold-out{% endunless %}">
+<span class="blko-vm-shades-bottle__media">{%- if simg != blank -%}<img src="{{ simg }}" alt="" width="480" height="480" loading="lazy">{%- endif -%}</span>
+<span class="blko-vm-shades-bottle__name">
+<span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span>
+<span><strong>{{ scode | escape }}</strong> {{ srest | escape }}</span>
+</span>
+{%- unless svar.available -%}<span class="blko-vm-shades-bottle__note">{{ 'blko_vm.sold_out' | t }}</span>{%- endunless -%}
+</a>
+</li>
+{%- endfor -%}
+{%- endcapture -%}
+{% render 'vm-asset', file: 'blko-vm-shades-guide.css' %}
+<section class="blko-vm-shades-guide blko-vm-scheme-porcelain" aria-label="{{ 'vm.shades_guide.shade_guide' | t | escape }}">
+  <div class="blko-vm-container">
+    {%- if wall_items != blank -%}
+<div class="blko-vm-shades-wall" id="shade-wall">
+        <div class="blko-vm-shades-wall__head" data-vm-reveal="up">
+          <h2 class="blko-vm-h2">{{ 'vm.shades_guide.every_second_skin_tint_shade' | t }}</h2>
+          <p>{{ 'vm.shades_guide.named_by_depth_then_undertone_open' | t }}</p>
+        </div>
+        <fieldset class="blko-vm-shades-filter">
+          <legend class="blko-vm-visually-hidden">{{ 'vm.shades_guide.filter_shades_by_depth' | t }}</legend>
+            <label><input type="radio" name="depth-shades-guide" value="all" checked><span>{{ 'vm.shades_guide.all_shades' | t }}</span></label>
+            <label><input type="radio" name="depth-shades-guide" value="light"><span>{{ 'vm.shades_guide.depth_light' | t }}</span></label>
+            <label><input type="radio" name="depth-shades-guide" value="medium"><span>{{ 'vm.shades_guide.depth_medium' | t }}</span></label>
+            <label><input type="radio" name="depth-shades-guide" value="deep"><span>{{ 'vm.shades_guide.depth_deep' | t }}</span></label>
+        </fieldset>
+        <ul class="blko-vm-shades-bottles" role="list" data-vm-reveal="stagger">{{ wall_items }}</ul>
+    </div>
+{%- endif -%}
+    <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.shades_guide.choose_your_formula' | t }}</h2>
+    <div class="blko-vm-shades-formulas" data-vm-reveal="stagger">
+{%- if tint != blank -%}{% render 'blko-vm-product-card', product: tint, id: 'shades-guide-formula-1' %}{%- endif -%}
+{%- if conc != blank -%}{% render 'blko-vm-product-card', product: conc, id: 'shades-guide-formula-2' %}{%- endif -%}
+    </div>
+    <div id="shade-comparison" class="blko-vm-shades-comparison">
+      <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.shades_guide.tint_and_concealer_depth_by_depth' | t }}</h2>
+      <p class="blko-vm-shades-lede">{{ 'vm.shades_guide.same_depth_group_two_formulas_start' | t }}</p>
+        <div class="blko-vm-shades-depths" data-vm-reveal="stagger">
+{%- for d in depth_list -%}
+{%- capture tint_items -%}
+{%- for sv in tint_shades -%}
+{%- assign sname = sv.name | default: sv -%}
+{%- capture sdepth -%}{% render 'blko-vm-shade-depth', name: sname %}{%- endcapture -%}
+{%- if sdepth == d -%}
+{%- assign svs = tint.variants | where: 'option1', sname -%}
+{%- assign svar = svs | where: 'available' | first | default: svs.first -%}
+{%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
+<li><span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span><a class="blko-vm-link" href="{{ tint.url }}?variant={{ svar.id }}">{{ sname | escape }}</a></li>
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- capture conc_items -%}
+{%- for sv in conc_shades -%}
+{%- assign sname = sv.name | default: sv -%}
+{%- capture sdepth -%}{% render 'blko-vm-shade-depth', name: sname %}{%- endcapture -%}
+{%- if sdepth == d -%}
+{%- assign svs = conc.variants | where: 'option1', sname -%}
+{%- assign svar = svs | where: 'available' | first | default: svs.first -%}
+{%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
+<li><span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span><a class="blko-vm-link" href="{{ conc.url }}?variant={{ svar.id }}">{{ sname | escape }}</a></li>
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign depth_key = 'vm.shades_guide.depth_' | append: d -%}
+{%- if tint_items != blank or conc_items != blank -%}
+<section>
+<h3 class="blko-vm-h3">{{ depth_key | t }}</h3>
+<div class="blko-vm-shades-pair">
+{%- if tint_items != blank -%}<div><p>{{ tint.title | escape }}</p><ul role="list">{{ tint_items }}</ul></div>{%- endif -%}
+{%- if conc_items != blank -%}<div><p>{{ conc.title | escape }}</p><ul role="list">{{ conc_items }}</ul></div>{%- endif -%}
+</div>
+</section>
+{%- endif -%}
+{%- endfor -%}
+</div>
+</div>
+      <div class="blko-vm-shades-services" data-vm-reveal="stagger">
+            <article>
+              <h3 class="blko-vm-h3">{{ 'vm.shades_guide.shade_swaps' | t }}</h3>
+              <p>{{ 'vm.shades_guide.one_free_tint_or_concealer_shade' | t }}</p>
+              <a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.shades_guide.read_shade_swaps_details' | t }}</a>
+            </article>
+            <article>
+              <h3 class="blko-vm-h3">{{ 'vm.shades_guide.shipping' | t }}</h3>
+              <p>{{ 'vm.shades_guide.free_shipping_over_45_orders_below' | t }}</p>
+              <a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-shipping-policy' %}">{{ 'vm.shades_guide.read_shipping_details' | t }}</a>
+            </article>
+      </div>
+      <div class="blko-vm-p6-faq">
+      <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.shades_guide.shade_questions' | t }}</h2>
+      <div data-vm-reveal="stagger">
+            <details data-vm-accordion>
+              <summary>{{ 'vm.shades_guide.can_i_compare_tint_and_concealer' | t }}</summary>
+              <div><p>{{ 'vm.shades_guide.start_in_the_same_depth_group' | t }}</p></div>
+            </details>
+            <details data-vm-accordion>
+              <summary>{{ 'vm.shades_guide.where_can_i_see_which_shades' | t }}</summary>
+              <div><p>{{ 'vm.shades_guide.open_the_shade_picker_on_a' | t }}</p></div>
+            </details>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.shades_guide.name",
+  "settings": []
+}
+{% endschema %}

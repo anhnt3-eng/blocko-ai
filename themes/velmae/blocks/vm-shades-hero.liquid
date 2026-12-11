@@ -1,0 +1,22 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-shades-hero.css' %}<section class="blko-vm-shades-hero blko-vm-scheme-porcelain" aria-labelledby="VmP6-shades-hero">
+  <div class="blko-vm-container blko-vm-shades-scene">
+    <div>
+      <h1 id="VmP6-shades-hero" class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.shades_hero.the_shade_guide' | t }}</h1>
+      <p class="blko-vm-lead" data-vm-reveal="up">{{ 'vm.shades_hero.chosen_on_skin_not_on_a' | t }}</p>
+      <p>{{ 'vm.shades_hero.one_free_tint_or_concealer_shade' | t }}</p>
+      <a class="blko-vm-button" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.shades_hero.find_your_shade' | t }}</a>
+      <a class="blko-vm-link" href="#shade-wall">{{ 'vm.shades_hero.see_every_shade' | t }}</a>
+      <p class="blko-vm-shades-hero__jump">{{ 'vm.shades_hero.jump_to' | t }} <a class="blko-vm-link" href="#shade-comparison">{{ 'vm.shades_hero.tint_and_concealer_by_depth' | t }}</a></p>
+    </div>
+    <div class="blko-vm-shades-hero__media" data-vm-reveal="image">
+      <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--arm-swatches.webp' %}" width="1200" height="900" fetchpriority="high" data-vm-parallax="0.7" alt="{{ 'vm.shades_hero.tint_swatches_across_three_skin_depths' | t | escape }}">
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.shades_hero.name",
+  "settings": []
+}
+{% endschema %}

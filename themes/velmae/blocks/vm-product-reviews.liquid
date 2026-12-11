@@ -1,0 +1,107 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-reviews.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-reviews.js', module: true %}
+{%- liquid
+  # Reviews. Summary = metafields reviews.rating + reviews.rating_count. The list comes from the Blocko proxy
+  # (/apps/blocko/reviews?product_id=) and is built by blko-vm-reviews-feed.js; hidden when it does not answer.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+  assign rv_raw = product.metafields.reviews.rating.value
+  assign rv_count = product.metafields.reviews.rating_count.value | plus: 0
+  assign rv_has = false
+  if rv_raw.rating != blank and rv_count > 0
+    assign rv_has = true
+    assign rv_value = rv_raw.rating | plus: 0 | round: 1
+  endif
+  assign contact_url = pages.contact.url | default: routes.root_url
+-%}
+{% if product != blank -%}
+  <section id="VmProductReviews" class="blko-vm-pdp-section blko-vm-pdp-reviews blko-vm-scheme-porcelain" aria-labelledby="VmReviewsTitle-product-reviews">
+    <div class="blko-vm-pdp-wrap">
+      <div class="blko-vm-pdp-reviews-head">
+        <div>
+          <h2 id="VmReviewsTitle-product-reviews" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_reviews.heading' | t }}</h2>
+        </div>
+        {% if rv_has -%}
+          <div class="blko-vm-pdp-reviews-score">
+            <strong aria-hidden="true">{{ rv_value }}</strong>
+            <span>{% render 'blko-vm-rating', product: product, hide_count: true %}<span aria-hidden="true">{% if rv_count == 1 %}{{ 'vm.product_reviews.count_one' | t }}{% else %}{{ 'vm.product_reviews.count_other' | t: count: rv_count }}{% endif %}</span></span>
+            <a class="blko-vm-button blko-vm-button--outline" href="{{ contact_url }}">{{ 'vm.product_reviews.write' | t }}</a>
+          </div>
+        {% endif -%}
+      </div>
+      {% if rv_has -%}
+        <div data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ product.id }}" data-thumb="{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 96 }}{% endif %}" data-product-title="{{ product.title | escape }}" data-helpful="{{ 'vm.product_reviews.helpful' | t | escape }}" data-vm-reviews-feed>
+          <i hidden data-blko-block="reviews" data-blko-data='[{"k":"reviews:{{ product.id }}","v":"{{ rv_value }}/{{ rv_count }}"}]'></i>
+          <p class="blko-vm-small" role="status" data-vm-reviews-loading>{{ 'vm.product_reviews.loading' | t }}</p>
+          <script type="application/json" data-vm-reviews-strings>
+            {
+              "reviewing": {{ 'vm.product_reviews.reviewing' | t | json }},
+              "shade": {{ 'vm.product_reviews.shade' | t | json }},
+              "skin": {{ 'vm.product_reviews.skin_type' | t | json }},
+              "showing": {{ 'vm.product_reviews.showing' | t | json }},
+              "none": {{ 'vm.product_reviews.none' | t | json }},
+              "rated": {{ 'vm.product_reviews.rated' | t | json }},
+              "position": {{ 'vm.product_reviews.position' | t | json }},
+              "photoFrom": {{ 'vm.product_reviews.photo_from' | t | json }},
+              "openPhoto": {{ 'vm.product_reviews.open_photo' | t | json }}
+            }
+          </script>
+          <template data-vm-reviews-tpl>
+            <blko-vm-reviews data-page-size="4">
+              <div class="blko-vm-reviews-tools">
+                <div class="blko-vm-reviews-filters" data-vm-filters></div>
+                <label class="blko-vm-reviews-sort">
+                  <span>{{ 'vm.product_reviews.sort' | t }}</span>
+                  <select data-review-sort>
+                    <option value="recent">{{ 'vm.product_reviews.recent' | t }}</option>
+                    <option value="highest">{{ 'vm.product_reviews.highest' | t }}</option>
+                    <option value="lowest">{{ 'vm.product_reviews.lowest' | t }}</option>
+                    <option value="photos">{{ 'vm.product_reviews.with_photos' | t }}</option>
+                  </select>
+                </label>
+              </div>
+              <ol class="blko-vm-pdp-review-list" role="list" data-vm-reveal="settle"></ol>
+              <div class="blko-vm-reviews-none" data-review-none hidden>
+                <p>{{ 'vm.product_reviews.none' | t }}</p>
+                <button type="button" class="blko-vm-button blko-vm-button--outline" data-review-clear>{{ 'vm.product_reviews.clear' | t }}</button>
+              </div>
+              <p class="blko-vm-pdp-review-more" data-review-more-row>
+                <span role="status" data-review-status></span>
+                <button class="blko-vm-button blko-vm-button--outline" type="button" data-review-more>{{ 'vm.product_reviews.more' | t }}</button>
+              </p>
+              <dialog class="blko-vm-reviews-lightbox" aria-label="{{ 'vm.product_reviews.customer_photo' | t }}" data-review-lightbox>
+                <figure>
+                  <img alt="" width="800" height="1000" loading="lazy" data-lightbox-img>
+                  <figcaption><strong data-lightbox-name></strong><span class="blko-vm-stars" aria-hidden="true" data-lightbox-stars></span><span data-lightbox-title></span></figcaption>
+                </figure>
+                <div class="blko-vm-reviews-lightbox-nav">
+                  <button type="button" data-lightbox-prev aria-label="{{ 'vm.product_reviews.previous_photo' | t }}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>
+                  <span data-lightbox-pos></span>
+                  <button type="button" data-lightbox-next aria-label="{{ 'vm.product_reviews.next_photo' | t }}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+                </div>
+                <button type="button" class="blko-vm-reviews-lightbox-close" data-lightbox-close aria-label="{{ 'vm.product_reviews.close' | t }}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+              </dialog>
+            </blko-vm-reviews>
+          </template>
+        </div>
+        {% render 'vm-asset', file: 'blko-vm-reviews-feed.js', module: true %}
+      {% else -%}
+        <div class="blko-vm-pdp-reviews-empty" data-vm-reveal="settle">
+          <div>
+            <h3>{{ 'vm.product_reviews.empty_heading' | t }}</h3>
+            <p>{{ 'vm.product_reviews.empty_text' | t }}</p>
+          </div>
+          <a class="blko-vm-button blko-vm-button--outline" href="{{ contact_url }}">{{ 'vm.product_reviews.write' | t }}</a>
+        </div>
+      {% endif -%}
+    </div>
+  </section>
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_reviews.name",
+  "settings": []
+}
+{% endschema %}

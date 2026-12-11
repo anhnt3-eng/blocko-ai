@@ -1,0 +1,56 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{%- liquid
+  # What's in it. Data: custom.key_ingredients (list of single line text, "Name | what it does"),
+  # custom.ingredients (rich text, the full list), optional custom.texture photo. Hidden without them.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+-%}
+{% if product != blank -%}
+  {%- liquid
+    assign details = product.metafields.custom
+    assign key_list = details.key_ingredients.value
+    assign texture_image = details.texture.value
+    assign photo_texture = ''
+    if texture_image != blank
+      assign photo_texture = texture_image | image_url: width: 1200
+    endif
+    assign has_ingredients = false
+    if details.ingredients.value != blank or key_list != blank
+      assign has_ingredients = true
+    endif
+  -%}
+  {% if has_ingredients -%}
+    <section class="blko-vm-pdp-section blko-vm-pdp-ingredients" aria-labelledby="VmIngredients-product-story">
+      <div class="blko-vm-pdp-wrap">
+        <div class="blko-vm-pdp-panel{% if photo_texture == blank %} blko-vm-pdp-panel--text{% endif %}" data-vm-reveal="settle">
+          <div class="blko-vm-pdp-copy">
+            <h2 id="VmIngredients-product-story" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_ingredients.heading' | t }}</h2>
+            {% if key_list != blank -%}
+              <ul class="blko-vm-pdp-list blko-vm-pdp-list--key" data-vm-reveal="stagger">
+                {% for line in key_list -%}
+                  {% assign pair = line | split: '|' -%}
+                  <li><strong>{{ pair.first | strip | escape }}</strong>{% if pair.size > 1 %}<span>{{ pair.last | strip | escape }}</span>{% endif %}</li>
+                {% endfor -%}
+              </ul>
+            {% endif -%}
+            {% if key_list == blank and details.ingredients.value != blank -%}
+              {%- assign lead_items = details.ingredients | metafield_text | split: '.' | first | split: ',' -%}
+              <p class="blko-vm-pdp-ingredients-lead">{% for item in lead_items limit: 3 %}{{ item | strip | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+            {% endif -%}
+            {% if details.ingredients.value != blank -%}
+              <details class="blko-vm-pdp-full"><summary>{{ 'vm.product_ingredients.full_list' | t }}</summary><div>{{ details.ingredients | metafield_tag }}{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div></details>
+            {% endif -%}
+          </div>
+          {% if photo_texture != blank %}<div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_texture }}" alt="{{ product.title | escape }}" width="960" height="1080" loading="lazy"></div>{% endif -%}
+        </div>
+      </div>
+    </section>
+  {% endif -%}
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_ingredients.name",
+  "settings": []
+}
+{% endschema %}

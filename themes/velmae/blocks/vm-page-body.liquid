@@ -1,0 +1,38 @@
+{%- doc -%}
+  Prints the page body written in the Shopify admin (page.content). Plain pages (no template suffix) always show it; designed page templates carry their own copy like the HTML, so it renders there only when the block setting "show" is on and the body is not empty.
+{%- enddoc -%}
+{%- assign vm_pb_set = block.settings -%}{%- assign vm_pb_show = vm_pb_set.show | default: false -%}
+{%- if page.content != blank and vm_pb_show or page.content != blank and page.template_suffix == blank -%}
+<div class="shopify-section" {{ block.shopify_attributes }}>{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-faq-search.js', module: true %}
+{%- assign block_id = 'page-body' -%}
+<section class="blko-vm-content blko-vm-content--page-body blko-vm-scheme-porcelain">
+  <div class="blko-vm-content__wrap blko-vm-content__wrap--doc">
+    <header class="blko-vm-content__mast">
+      <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
+        <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span>
+      </nav>
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape }}</h1></header><blko-vm-contents class="blko-vm-content__doc" data-prefix="Reading-{{ block_id }}">
+        <nav class="blko-vm-content__toc" data-reading-nav hidden data-vm-reveal="blur" aria-label="{{ 'vm.policy.on_this_page' | t }}">
+          <details open><summary>{{ 'vm.policy.on_this_page' | t }}</summary><ol></ol></details>
+        </nav>
+        <div class="blko-vm-content__prose" data-reading-body data-vm-reveal="blur" data-vm-delay="1">{{ page.content }}
+        </div>
+      </blko-vm-contents>{% render 'vm-help-band', heading_key: 'vm.page_body.help_title', text_key: 'vm.page_body.help_text' %}
+  </div>
+</section>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.page_body.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "default": false,
+      "label": "Show the page body from the admin"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section class="blko-vm-pro-range blko-vm-section blko-vm-scheme-porcelain" id="range" aria-labelledby="RangeHeading-range">
+  <div class="blko-vm-container">
+    <div class="blko-vm-pro-range__head" data-vm-reveal="up">
+      <h2 class="blko-vm-h2" id="RangeHeading-range">{{ 'vm.pro_range.every_shade_side_by_side' | t }}</h2><p>{{ 'vm.pro_range.each_swatch_is_the_same' | t }}</p></div>
+    {%- assign pr_tint = all_products['second-skin-tint'] -%}{%- if pr_tint != blank -%}<article class="blko-vm-pro-range__row" aria-labelledby="Range-tint" >
+      <span class="blko-vm-pro-rule" data-vm-reveal="draw" aria-hidden="true"></span>
+      <div class="blko-vm-pro-range__label" data-vm-reveal="up">
+        <h3 class="blko-vm-h3" id="Range-tint"><a href="{{ pr_tint.url }}">{{ 'vm.pro_range.second_skin_tint' | t }}</a></h3>
+        <p class="blko-vm-pro-range__count">{{ 'vm.pro_range.shade_count' | t: count: pr_tint.variants.size }}</p><p class="blko-vm-small">{{ 'vm.pro_range.sheer_to_medium_builds_without' | t }}</p></div>
+      <ul class="blko-vm-pro-range__strip" role="list" data-vm-reveal="stagger">{%- for pr_v in pr_tint.variants -%}<li>
+            <a href="{{ pr_tint.url }}?variant={{ pr_v.id }}" class="blko-vm-pro-range__swatch"{% unless pr_v.available %} data-sold-out{% endunless %}>
+              <span class="blko-vm-pro-range__frame"><img src="{% render 'blko-vm-variant-image', product: pr_tint, variant: pr_v, width: 360 %}" alt="" width="360" height="540" loading="lazy"></span>
+              <span class="blko-vm-pro-range__name">{{ pr_v.title | escape }}</span>{% unless pr_v.available %}<span class="blko-vm-pro-range__out">{{ 'vm.pro_range.sold_out' | t }}</span>{% endunless %}</a>
+          </li>{%- endfor -%}</ul>
+    </article>{%- endif -%}{%- assign pr_concealer = all_products['soft-cover-concealer'] -%}{%- if pr_concealer != blank -%}<article class="blko-vm-pro-range__row" aria-labelledby="Range-concealer" >
+      <span class="blko-vm-pro-rule" data-vm-reveal="draw" aria-hidden="true"></span>
+      <div class="blko-vm-pro-range__label" data-vm-reveal="up">
+        <h3 class="blko-vm-h3" id="Range-concealer"><a href="{{ pr_concealer.url }}">{{ 'vm.pro_range.soft_cover_concealer' | t }}</a></h3>
+        <p class="blko-vm-pro-range__count">{{ 'vm.pro_range.shade_count' | t: count: pr_concealer.variants.size }}</p><p class="blko-vm-small">{{ 'vm.pro_range.same_depth_names_as_the' | t }}</p></div>
+      <ul class="blko-vm-pro-range__strip" role="list" data-vm-reveal="stagger">{%- for pr_v in pr_concealer.variants -%}<li>
+            <a href="{{ pr_concealer.url }}?variant={{ pr_v.id }}" class="blko-vm-pro-range__swatch"{% unless pr_v.available %} data-sold-out{% endunless %}>
+              <span class="blko-vm-pro-range__frame"><img src="{% render 'blko-vm-variant-image', product: pr_concealer, variant: pr_v, width: 360 %}" alt="" width="360" height="540" loading="lazy"></span>
+              <span class="blko-vm-pro-range__name">{{ pr_v.title | escape }}</span>{% unless pr_v.available %}<span class="blko-vm-pro-range__out">{{ 'vm.pro_range.sold_out' | t }}</span>{% endunless %}</a>
+          </li>{%- endfor -%}</ul>
+    </article>{%- endif -%}{%- assign pr_balm = all_products['cheek-lip-balm'] -%}{%- if pr_balm != blank -%}<article class="blko-vm-pro-range__row" aria-labelledby="Range-balm" >
+      <span class="blko-vm-pro-rule" data-vm-reveal="draw" aria-hidden="true"></span>
+      <div class="blko-vm-pro-range__label" data-vm-reveal="up">
+        <h3 class="blko-vm-h3" id="Range-balm"><a href="{{ pr_balm.url }}">{{ 'vm.pro_range.cheek_and_lip_balm' | t }}</a></h3>
+        <p class="blko-vm-pro-range__count">{{ 'vm.pro_range.shade_count' | t: count: pr_balm.variants.size }}</p><p class="blko-vm-small">{{ 'vm.pro_range.one_pot_for_cheeks_and' | t }}</p></div>
+      <ul class="blko-vm-pro-range__strip" role="list" data-vm-reveal="stagger">{%- for pr_v in pr_balm.variants -%}<li>
+            <a href="{{ pr_balm.url }}?variant={{ pr_v.id }}" class="blko-vm-pro-range__swatch"{% unless pr_v.available %} data-sold-out{% endunless %}>
+              <span class="blko-vm-pro-range__frame"><img src="{% render 'blko-vm-variant-image', product: pr_balm, variant: pr_v, width: 360 %}" alt="" width="360" height="540" loading="lazy"></span>
+              <span class="blko-vm-pro-range__name">{{ pr_v.title | escape }}</span>{% unless pr_v.available %}<span class="blko-vm-pro-range__out">{{ 'vm.pro_range.sold_out' | t }}</span>{% endunless %}</a>
+          </li>{%- endfor -%}</ul>
+    </article>{%- endif -%}
+  </div>
+</section></div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.pro_range.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{%- doc -%}
+  BreadcrumbList JSON-LD from the real trail. Home is added automatically.
+  @param {string} [trail_1_title] - first crumb after Home
+  @param {string} [trail_1_url] - its url
+  @param {string} current - current page title (last crumb)
+{%- enddoc -%}
+{%- liquid
+  assign bc_home = shop.url | append: routes.root_url
+  assign bc_pos = 2
+-%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":{{ 'vm.seo.home' | t | json }},"item":{{ bc_home | json }}}
+{%- if trail_1_title != blank -%}
+,{"@type":"ListItem","position":{{ bc_pos }},"name":{{ trail_1_title | json }}{% if trail_1_url != blank %},"item":{{ trail_1_url | prepend: shop.url | json }}{% endif %}}
+{%- assign bc_pos = bc_pos | plus: 1 -%}
+{%- endif -%}
+,{"@type":"ListItem","position":{{ bc_pos }},"name":{{ current | json }},"item":{{ canonical_url | json }}}
+]}
+</script>

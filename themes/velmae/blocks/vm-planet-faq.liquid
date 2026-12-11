@@ -1,0 +1,55 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}
+<section class="blko-vm-planet-faq blko-vm-scheme-porcelain" aria-labelledby="VmPlanetFaq-planet-faq">
+  <div class="blko-vm-container blko-vm-planet-faq__grid">
+    <header class="blko-vm-planet-faq__head" data-vm-reveal="up">
+      <h2 id="VmPlanetFaq-planet-faq" class="blko-vm-h2">{{ 'vm.planet_faq.questions_about_packs' | t }}</h2>
+      <div><p>{{ 'vm.planet_faq.something_we_haven_t_covered_ask' | t }}</p></div>
+
+  <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.planet_faq.ask_a_question' | t }}</a>
+
+    </header>
+    <div class="blko-vm-planet-faq__list" data-vm-reveal="stagger">
+      
+        <details class="blko-vm-planet-faq__item"  open>
+          <summary><span>{{ 'vm.planet_faq.can_the_pump_go_in' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+          <div class="blko-vm-planet-faq__answer"><p>{{ 'vm.planet_faq.usually_not_it_has_a' | t }}</p></div>
+        </details>
+      
+        <details class="blko-vm-planet-faq__item" >
+          <summary><span>{{ 'vm.planet_faq.why_glass_when_it_s_heavier' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+          <div class="blko-vm-planet-faq__answer"><p>{{ 'vm.planet_faq.glass_doesn_t_stain_with_tint' | t }}</p></div>
+        </details>
+      
+        <details class="blko-vm-planet-faq__item" >
+          <summary><span>{{ 'vm.planet_faq.does_the_return_label_cost' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+          <div class="blko-vm-planet-faq__answer"><p>{{ 'vm.planet_faq.no_ask_for_one_on' | t }}</p></div>
+        </details>
+      
+        <details class="blko-vm-planet-faq__item" >
+          <summary><span>{{ 'vm.planet_faq.what_happens_to_the_empties' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+          <div class="blko-vm-planet-faq__answer"><p>{{ 'vm.planet_faq.we_sort_them_by_material' | t }}</p></div>
+        </details>
+      
+        <details class="blko-vm-planet-faq__item" >
+          <summary><span>{{ 'vm.planet_faq.what_about_the_sample_kit' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+          <div class="blko-vm-planet-faq__answer"><p>{{ 'vm.planet_faq.they_are_small_glass_bottles' | t }}</p></div>
+        </details>
+      
+    </div>
+  </div>
+</section>
+
+</div>
+        
+      
+{% schema %}
+{
+  "name": "t:blko_schema.vm.planet_faq.name",
+  "settings": []
+}
+{% endschema %}

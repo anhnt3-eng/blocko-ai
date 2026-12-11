@@ -1,0 +1,300 @@
+{
+  "blko_schema": {
+    "vm": {
+      "404_recovery": {
+        "name": "Khôi phục trang 404"
+      },
+      "announcement": {
+        "name": "Thông báo"
+      },
+      "cart_drawer": {
+        "name": "Giỏ hàng trượt"
+      },
+      "cart_page": {
+        "name": "Trang giỏ hàng"
+      },
+      "collection_grid": {
+        "name": "Lưới bộ sưu tập"
+      },
+      "cookie": {
+        "name": "Cookie"
+      },
+      "footer": {
+        "name": "Chân trang"
+      },
+      "gift_product": {
+        "name": "Sản phẩm quà tặng"
+      },
+      "header": {
+        "name": "Đầu trang"
+      },
+      "home_bestsellers": {
+        "name": "Trang chủ: bán chạy"
+      },
+      "home_campaign": {
+        "name": "Trang chủ: chiến dịch"
+      },
+      "home_categories": {
+        "name": "Trang chủ: danh mục"
+      },
+      "home_hero": {
+        "name": "Trang chủ: banner chính"
+      },
+      "home_programs": {
+        "name": "Trang chủ: chương trình"
+      },
+      "home_promise": {
+        "name": "Trang chủ: cam kết"
+      },
+      "home_reviews": {
+        "name": "Trang chủ: đánh giá"
+      },
+      "home_shoppable_video": {
+        "name": "Trang chủ: video mua hàng"
+      },
+      "mega_menu": {
+        "name": "Menu lớn"
+      },
+      "notify": {
+        "name": "Thông báo hàng về"
+      },
+      "offers": {
+        "name": "Ưu đãi"
+      },
+      "popup": {
+        "name": "Cửa sổ bật lên"
+      },
+      "product_claims": {
+        "name": "Cam kết sản phẩm"
+      },
+      "product_faq": {
+        "name": "Câu hỏi sản phẩm"
+      },
+      "product_ingredients": {
+        "name": "Thành phần sản phẩm"
+      },
+      "product_main": {
+        "name": "Sản phẩm chính"
+      },
+      "product_recycle": {
+        "name": "Tái chế sản phẩm"
+      },
+      "product_reviews": {
+        "name": "Đánh giá sản phẩm"
+      },
+      "product_shelf": {
+        "name": "Kệ sản phẩm"
+      },
+      "product_use": {
+        "name": "Cách dùng sản phẩm"
+      },
+      "quick_view": {
+        "name": "Xem nhanh"
+      },
+      "search_overlay": {
+        "name": "Lớp tìm kiếm"
+      },
+      "search_results": {
+        "name": "Kết quả tìm kiếm"
+      },
+      "journal_index": {
+        "name": "Danh sách tạp chí"
+      },
+      "article_reading": {
+        "name": "Đọc bài viết"
+      },
+      "login_main": {
+        "name": "Đăng nhập"
+      },
+      "login_register": {
+        "name": "Đăng ký"
+      },
+      "account_main": {
+        "name": "Tài khoản"
+      },
+      "legal_reading": {
+        "name": "Đọc pháp lý"
+      },
+      "page_body": {
+        "name": "Nội dung trang"
+      },
+      "a11y_statement": {
+        "name": "Tuyên bố tiếp cận"
+      },
+      "sitemap": {
+        "name": "Sơ đồ trang",
+        "menu": {
+          "label": "Tên menu"
+        }
+      },
+      "about_editorial": {
+        "name": "Giới thiệu"
+      },
+      "faq_search": {
+        "name": "Tìm câu hỏi"
+      },
+      "contact_help": {
+        "name": "Liên hệ"
+      },
+      "whats_in_it": {
+        "name": "Thành phần"
+      },
+      "guarantee_hero": {
+        "name": "Bảo đảm: đầu trang"
+      },
+      "guarantee_cover": {
+        "name": "Bảo đảm: phạm vi"
+      },
+      "guarantee_steps": {
+        "name": "Bảo đảm: các bước"
+      },
+      "guarantee_request": {
+        "name": "Bảo đảm: yêu cầu"
+      },
+      "guarantee_band": {
+        "name": "Bảo đảm: dải tin"
+      },
+      "guarantee_faq": {
+        "name": "Bảo đảm: hỏi đáp"
+      },
+      "planet_hero": {
+        "name": "Hành tinh: đầu trang"
+      },
+      "planet_ledger": {
+        "name": "Hành tinh: số liệu"
+      },
+      "planet_progress": {
+        "name": "Hành tinh: tiến độ"
+      },
+      "planet_refill": {
+        "name": "Hành tinh: nạp lại"
+      },
+      "planet_faq": {
+        "name": "Hành tinh: hỏi đáp"
+      },
+      "pro_hero": {
+        "name": "Pro: đầu trang"
+      },
+      "pro_range": {
+        "name": "Pro: dải sản phẩm"
+      },
+      "pro_benefits": {
+        "name": "Pro: quyền lợi"
+      },
+      "pro_apply": {
+        "name": "Pro: đăng ký"
+      },
+      "recycling_guide": {
+        "name": "Tái chế: hướng dẫn"
+      },
+      "recycling_steps": {
+        "name": "Tái chế: các bước"
+      },
+      "recycling_mailback": {
+        "name": "Tái chế: gửi lại"
+      },
+      "student_hero": {
+        "name": "Sinh viên: đầu trang"
+      },
+      "student_steps": {
+        "name": "Sinh viên: các bước"
+      },
+      "student_starter": {
+        "name": "Sinh viên: bộ đầu"
+      },
+      "student_faq": {
+        "name": "Sinh viên: hỏi đáp"
+      },
+      "events_hero": {
+        "name": "Sự kiện: đầu trang"
+      },
+      "events_list": {
+        "name": "Sự kiện: danh sách"
+      },
+      "events_session": {
+        "name": "Sự kiện: buổi hẹn"
+      },
+      "events_faq": {
+        "name": "Sự kiện: hỏi đáp"
+      },
+      "affiliates_hero": {
+        "name": "Đối tác: đầu trang"
+      },
+      "affiliates_how": {
+        "name": "Đối tác: cách làm"
+      },
+      "affiliates_kit": {
+        "name": "Đối tác: bộ công cụ"
+      },
+      "affiliates_guidelines": {
+        "name": "Đối tác: quy định"
+      },
+      "affiliates_apply": {
+        "name": "Đối tác: đăng ký"
+      },
+      "promotions_hero": {
+        "name": "Ưu đãi: đầu trang"
+      },
+      "promotions_offers": {
+        "name": "Ưu đãi: đang áp dụng"
+      },
+      "promotions_adds": {
+        "name": "Ưu đãi: mua thêm"
+      },
+      "promotions_terms": {
+        "name": "Ưu đãi: điều khoản"
+      },
+      "refer_hero": {
+        "name": "Đầu trang giới thiệu"
+      },
+      "refer_steps": {
+        "name": "Các bước giới thiệu"
+      },
+      "refer_band": {
+        "name": "Dải giới thiệu"
+      },
+      "refer_faq": {
+        "name": "Hỏi đáp giới thiệu"
+      },
+      "refer_rail": {
+        "name": "Gợi ý giới thiệu"
+      },
+      "store_locator_main": {
+        "name": "Tìm cửa hàng"
+      },
+      "wishlist_main": {
+        "name": "Trang yêu thích"
+      },
+      "wishlist_item": {
+        "name": "Mục yêu thích"
+      },
+      "refill_main": {
+        "name": "Bổ sung sản phẩm"
+      },
+      "sets_builder": {
+        "name": "Tạo bộ sản phẩm"
+      },
+      "order_tracking_main": {
+        "name": "Theo dõi đơn hàng"
+      },
+      "rewards_main": {
+        "name": "Ưu đãi"
+      },
+      "shades_guide": {
+        "name": "Hướng dẫn tông màu"
+      },
+      "shades_hero": {
+        "name": "Đầu trang tông màu"
+      },
+      "shade_finder_quiz": {
+        "name": "Tìm tông màu"
+      },
+      "shade_finder_faq": {
+        "name": "Hỏi đáp tìm tông"
+      },
+      "product_compare": {
+        "name": "So sánh sản phẩm"
+      }
+    }
+  }
+}

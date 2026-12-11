@@ -1,0 +1,127 @@
+    <div id="shopify-section-overlay-group__search-overlay" class="shopify-section shopify-section-group-overlay-group">
+{% render 'vm-asset', file: 'blko-vm-search-overlay.css' %}
+{% render 'vm-asset', file: 'blko-vm-search-overlay.js', module: true %}<blko-vm-search-overlay data-section="overlay-group__search-overlay" data-suggest="{{ routes.predictive_search_url }}">
+  <dialog class="blko-vm-search-sheet blko-vm-scheme-porcelain" aria-labelledby="SearchSheet-overlay-group__search-overlay">
+    <div class="blko-vm-search-shell">
+      <h2 class="blko-vm-visually-hidden" id="SearchSheet-overlay-group__search-overlay">{{ 'vm.search_overlay.search_the_store' | t }}</h2>
+      <form class="blko-vm-search-form" action="{% render 'vm-url', to: 'search' %}" method="get" role="search">
+        <div class="blko-vm-search-field">
+          <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4.5 4.5"/></svg>
+
+          <label class="blko-vm-visually-hidden" for="Predictive-overlay-group__search-overlay">{{ 'vm.search_overlay.search_the_store' | t }}</label>
+          <input autofocus type="search" name="q" id="Predictive-overlay-group__search-overlay" autocomplete="off" spellcheck="false" placeholder="{{ 'vm.search_overlay.search_products_and_shades' | t }}" required
+            role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="SearchPopularList-overlay-group__search-overlay SearchPicksList-overlay-group__search-overlay" aria-haspopup="listbox">
+          <button class="blko-vm-search-clear" type="button" data-search-clear aria-label="{{ 'vm.search_overlay.clear_search' | t }}" hidden><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
+</button>
+        </div>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="blko-vm-button" type="submit">{{ 'vm.search_overlay.search' | t }}</button>
+        <button class="blko-vm-search-close" type="button" data-search-close>{{ 'vm.search_overlay.close' | t }}<span class="blko-vm-visually-hidden"> {{ 'vm.search_overlay.search_2' | t }}</span></button>
+      </form>
+      <p class="blko-vm-search-status blko-vm-visually-hidden" role="status"></p>
+      <div data-search-results></div>
+      <div class="blko-vm-search-idle" id="SearchIdle-overlay-group__search-overlay">
+
+          <div class="blko-vm-search-group">
+            
+              <h3 id="SearchPopular-overlay-group__search-overlay">{{ 'vm.search_overlay.popular_searches' | t }}</h3>
+              <ul class="blko-vm-search-terms" id="SearchPopularList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPopular-overlay-group__search-overlay"><li role="option" id="SearchTerm-overlay-group__search-overlay-1" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Tint&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.tint' | t }}</a></li><li role="option" id="SearchTerm-overlay-group__search-overlay-2" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Concealer&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.concealer' | t }}</a></li><li role="option" id="SearchTerm-overlay-group__search-overlay-3" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Barrier+serum&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.barrier_serum' | t }}</a></li><li role="option" id="SearchTerm-overlay-group__search-overlay-4" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Shade+sample+kit&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.shade_sample_kit' | t }}</a></li><li role="option" id="SearchTerm-overlay-group__search-overlay-5" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Cheek+and+lip+balm&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.cheek_and_lip_balm' | t }}</a></li><li role="option" id="SearchTerm-overlay-group__search-overlay-6" aria-selected="false" data-search-option ><a tabindex="-1" href="{% render 'vm-url', to: 'search' %}?q=Sets&amp;options%5Bprefix%5D=last">{{ 'vm.search_overlay.sets' | t }}</a></li></ul>
+            
+            <p class="blko-vm-search-finder">{{ 'vm.search_overlay.looking_for_a_match' | t }} <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.search_overlay.find_your_shade' | t }}</a></p>
+          </div>
+
+          <div class="blko-vm-search-group blko-vm-search-group--products">
+            <h3 id="SearchPicks-overlay-group__search-overlay">{{ 'vm.search_overlay.bestsellers' | t }}</h3>
+            <ul class="blko-vm-search-cards" id="SearchPicksList-overlay-group__search-overlay" role="listbox" aria-labelledby="SearchPicks-overlay-group__search-overlay">
+
+                <li class="blko-vm-search-card" role="option" id="SearchPick-overlay-group__search-overlay-1" aria-selected="false" data-search-option>
+  <a href="{% render 'vm-url', to: 'product' %}" tabindex="-1">
+    <span class="blko-vm-search-thumb"><img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" width="1024" height="1536" sizes="120px" loading="lazy" alt=""></span>
+    <span class="blko-vm-search-card-text">
+      <span class="blko-vm-search-card-title">{{ 'vm.search_overlay.second_skin_tint' | t }}</span>
+      <span class="blko-vm-price">
+      
+      $38
+      
+    </span>
+      <span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 94%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.7</span><span class="blko-vm-rating-count" aria-hidden="true">(214)</span>
+    <span class="blko-vm-visually-hidden">{{ 'vm.search_overlay.4_7_out_of_5_stars' | t }}</span>
+  </span>
+    </span>
+  </a>
+</li>
+
+                <li class="blko-vm-search-card" role="option" id="SearchPick-overlay-group__search-overlay-2" aria-selected="false" data-search-option>
+  <a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}" tabindex="-1">
+    <span class="blko-vm-search-thumb"><img src="{% render 'blko-img-url', name: 'blko-vm-soft-cover-concealer--packshot.webp' %}" width="1024" height="1536" sizes="120px" loading="lazy" alt=""></span>
+    <span class="blko-vm-search-card-text">
+      <span class="blko-vm-search-card-title">{{ 'vm.search_overlay.soft_cover_concealer' | t }}</span>
+      <span class="blko-vm-price">
+      
+      $28
+      
+    </span>
+      <span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 92%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.6</span><span class="blko-vm-rating-count" aria-hidden="true">(138)</span>
+    <span class="blko-vm-visually-hidden">{{ 'vm.search_overlay.4_6_out_of_5_stars' | t }}</span>
+  </span>
+    </span>
+  </a>
+</li>
+
+                <li class="blko-vm-search-card" role="option" id="SearchPick-overlay-group__search-overlay-3" aria-selected="false" data-search-option>
+  <a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}" tabindex="-1">
+    <span class="blko-vm-search-thumb"><img src="{% render 'blko-img-url', name: 'blko-vm-cheek-lip-balm--packshot.webp' %}" width="1024" height="1536" sizes="120px" loading="lazy" alt=""></span>
+    <span class="blko-vm-search-card-text">
+      <span class="blko-vm-search-card-title">{{ 'vm.search_overlay.cheek_and_lip_balm' | t }}</span>
+      <span class="blko-vm-price">
+      
+      $26
+      
+    </span>
+      <span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 90%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.5</span><span class="blko-vm-rating-count" aria-hidden="true">(77)</span>
+    <span class="blko-vm-visually-hidden">{{ 'vm.search_overlay.4_5_out_of_5_stars' | t }}</span>
+  </span>
+    </span>
+  </a>
+</li>
+
+                <li class="blko-vm-search-card" role="option" id="SearchPick-overlay-group__search-overlay-4" aria-selected="false" data-search-option>
+  <a href="{% render 'vm-url', to: 'product-barrier-serum' %}" tabindex="-1">
+    <span class="blko-vm-search-thumb"><img src="{% render 'blko-img-url', name: 'blko-vm-barrier-serum--30-ml.webp' %}" width="1024" height="1536" sizes="120px" loading="lazy" alt=""></span>
+    <span class="blko-vm-search-card-text">
+      <span class="blko-vm-search-card-title">{{ 'vm.search_overlay.barrier_serum' | t }}</span>
+      <span class="blko-vm-price">
+      
+      $42
+      
+    </span>
+      <span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 96%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.8</span><span class="blko-vm-rating-count" aria-hidden="true">(96)</span>
+    <span class="blko-vm-visually-hidden">{{ 'vm.search_overlay.4_8_out_of_5_stars' | t }}</span>
+  </span>
+    </span>
+  </a>
+</li>
+
+            </ul>
+          </div>
+        
+      </div>
+    </div>
+  </dialog>
+  
+</blko-vm-search-overlay>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.search_overlay.name",
+  "settings": []
+}
+{% endschema %}

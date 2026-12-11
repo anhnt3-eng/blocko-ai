@@ -1,0 +1,32 @@
+{% render 'vm-asset', file: 'blko-vm-product-pairings.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-pairings.js', module: true %}
+{% render 'vm-asset', file: 'blko-vm-product-recent.js', module: true %}
+{%- liquid
+  # Recently viewed. blko-vm-product-recent.js reads the visitor's history and loads this card template
+  # from each product page, so the template always renders the page's own product.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+-%}
+{% if product != blank -%}
+  <template data-vm-recent-card>
+    {% render 'blko-vm-product-card', product: product, id: 'recent-product-recent-1' %}
+  </template>
+  <blko-vm-product-recent class="blko-vm-product-shelf blko-vm-scheme-porcelain" data-current="{{ product.handle | escape }}" hidden>
+    <div class="blko-vm-product-shelf-inner">
+      <h2 data-vm-reveal="lines">{{ 'vm.product_shelf.heading' | t }}</h2>
+      <div class="blko-vm-product-rail" data-vm-rail-root>
+        <div class="blko-vm-product-shelf-grid" data-vm-rail></div>
+        <button type="button" class="blko-vm-product-rail-arrow" data-vm-rail-prev aria-label="{{ 'vm.product_shelf.previous' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+        <button type="button" class="blko-vm-product-rail-arrow" data-vm-rail-next aria-label="{{ 'vm.product_shelf.next' | t }}">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+      </div>
+    </div>
+  </blko-vm-product-recent>
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_shelf.name",
+  "settings": []
+}
+{% endschema %}

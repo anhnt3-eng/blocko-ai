@@ -1,0 +1,43 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-story.js', module: true %}
+{%- liquid
+  # Swatched and blended slider. Data: product photos custom.on_skin (blended) and custom.arm_swatches (swatched). Hidden without both.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+-%}
+{% if product != blank -%}
+  {%- liquid
+    assign details = product.metafields.custom
+    assign after_image = details.on_skin.value
+    assign before_image = details.arm_swatches.value
+  -%}
+  {% if after_image != blank and before_image != blank -%}
+    {%- assign lbl_before = 'vm.product_compare.before' | t -%}
+    {%- assign lbl_after = 'vm.product_compare.after' | t -%}
+    <section class="blko-vm-pdp-section blko-vm-pdp-compare" aria-labelledby="VmCompare-product-compare">
+      <div class="blko-vm-pdp-wrap blko-vm-pdp-split blko-vm-pdp-compare--split">
+        <div class="blko-vm-pdp-copy">
+          <h2 id="VmCompare-product-compare" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_compare.heading' | t }}</h2>
+          <a class="blko-vm-pdp-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.product_compare.link' | t }}</a>
+        </div>
+        <figure class="blko-vm-pdp-compare-figure" data-vm-reveal="image">
+          <blko-vm-compare class="blko-vm-pdp-compare-stage" style="--vm-pos: 50%;">
+            <img src="{{ after_image | image_url: width: 1120 }}" alt="{{ lbl_after | escape }}: {{ product.title | escape }}" width="1120" height="1400" loading="lazy">
+            <img class="blko-vm-pdp-compare-before" src="{{ before_image | image_url: width: 1120 }}" alt="{{ lbl_before | escape }}: {{ product.title | escape }}" width="1120" height="1400" loading="lazy">
+            <span class="blko-vm-pdp-compare-label blko-vm-pdp-compare-label--before" aria-hidden="true">{{ lbl_before }}</span>
+            <span class="blko-vm-pdp-compare-label blko-vm-pdp-compare-label--after" aria-hidden="true">{{ lbl_after }}</span>
+            <span class="blko-vm-pdp-compare-handle" aria-hidden="true"><span></span></span>
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="{{ 'vm.product_compare.aria' | t: before: lbl_before, after: lbl_after }}" aria-valuetext="50% {{ lbl_before | escape }}" data-vm-compare-input>
+          </blko-vm-compare>
+        </figure>
+      </div>
+    </section>
+  {% endif -%}
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_compare.name",
+  "settings": []
+}
+{% endschema %}

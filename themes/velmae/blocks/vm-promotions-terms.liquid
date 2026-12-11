@@ -1,0 +1,35 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-promotions.css' %}<section class="blko-vm-promotions-terms blko-vm-section blko-vm-scheme-porcelain" id="terms" aria-labelledby="TermsHeading-terms">
+  <div class="blko-vm-container blko-vm-promotions-terms__grid">
+    <div class="blko-vm-promotions-terms__intro" data-vm-reveal="up">
+      <h2 class="blko-vm-h2" id="TermsHeading-terms">{{ 'vm.promotions_terms.offer_terms' | t }}</h2><div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.the_short_version_of_how' | t }}</p></div><p class="blko-vm-promotions-terms__links"><a class="blko-vm-link" href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.promotions_terms.refund_policy' | t }}</a><a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.promotions_terms.ask_about_an_offer' | t }}</a></p>
+    </div><div class="blko-vm-promotions-terms__list" data-vm-reveal="stagger"><details class="blko-vm-promotions-details"  open>
+              <summary><span>{{ 'vm.promotions_terms.how_codes_work' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+              <div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.enter_one_code_at_checkout' | t }}</p></div>
+            </details><details class="blko-vm-promotions-details" >
+              <summary><span>{{ 'vm.promotions_terms.set_prices' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+              <div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.a_set_s_saving_is_against' | t }}</p></div>
+            </details><details class="blko-vm-promotions-details" >
+              <summary><span>{{ 'vm.promotions_terms.the_shade_swap' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+              <div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.one_free_swap_per_tint' | t }}</p></div>
+            </details><details class="blko-vm-promotions-details" >
+              <summary><span>{{ 'vm.promotions_terms.free_shipping_and_the_free' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+              <div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.free_standard_shipping_and_the' | t }}</p></div>
+            </details><details class="blko-vm-promotions-details" >
+              <summary><span>{{ 'vm.promotions_terms.can_i_combine_offers' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+              <div class="blko-vm-promotions-rte"><p>{{ 'vm.promotions_terms.set_prices_free_shipping_and' | t }}</p></div>
+            </details></div></div>
+</section>
+</div>
+        
+      
+{% schema %}
+{
+  "name": "t:blko_schema.vm.promotions_terms.name",
+  "settings": []
+}
+{% endschema %}

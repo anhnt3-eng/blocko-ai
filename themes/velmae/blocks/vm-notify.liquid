@@ -1,0 +1,43 @@
+{%- assign contact_url = routes.root_url | append: '/contact' | replace: '//', '/' -%}
+{% render 'vm-asset', file: 'blko-vm-notify.css' %}
+{% render 'vm-asset', file: 'blko-vm-notify.js', module: true %}
+<blko-vm-notify class="blko-vm-notify blko-vm-scheme-porcelain" data-bridge="true" data-contact-url="{{ contact_url }}">
+  <dialog aria-labelledby="NotifyTitle-notify">
+    <div class="blko-vm-notify-head">
+      <h2 id="NotifyTitle-notify">{{ 'vm.notify.back_in_stock_alerts' | t }}</h2>
+      <button type="button" data-notify-close aria-label="{{ 'vm.notify.close_stock_alerts' | t }}" autofocus>{% render 'blko-vm-icon', name: 'close' %}</button>
+    </div>
+    <p data-notify-shade></p>
+    <form data-notify-form method="post" action="{{ contact_url }}" accept-charset="UTF-8">
+      <input type="hidden" name="form_type" value="contact">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="contact[tags]" value="back-in-stock">
+      <p>{{ 'vm.notify.leave_your_email_for_an' | t }}</p>
+      <label for="NotifyEmail-notify">{{ 'vm.notify.email_address' | t }}</label>
+      <input id="NotifyEmail-notify" name="email" type="email" autocomplete="email" required>
+      <button class="blko-vm-button" type="submit">{{ 'vm.notify.notify_me' | t }}</button>
+    </form>
+    <p data-notify-status role="status"></p>
+  </dialog>
+</blko-vm-notify>
+<script>
+  document.addEventListener('blko:notify:subscribe', function (event) {
+    var host = event.target.closest ? event.target.closest('blko-vm-notify') : null;
+    if (!host) return;
+    var body = new FormData();
+    body.append('form_type', 'contact');
+    body.append('utf8', '✓');
+    body.append('contact[tags]', 'back-in-stock');
+    body.append('contact[email]', event.detail.email);
+    body.append('contact[body]', [event.detail.title, event.detail.name, 'variant ' + event.detail.variantId].filter(Boolean).join(' / '));
+    event.detail.respond(fetch(host.dataset.contactUrl, { method: 'POST', body: body, headers: { Accept: 'text/html' } }).then(function (response) {
+      if (!response.ok) throw new Error('notify');
+    }));
+  });
+</script>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.notify.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,77 @@
+# Velmae conversion notes (phase 1 and 2)
+
+Source: `themes-html/velmae/html` (63 pages). Dialect: Canvas (no sections/, no JSON templates).
+
+## Page to template map
+| HTML page | Template | Phase |
+|---|---|---|
+| index | index | 1 |
+| collection, collection-* (7) | collection | 1 |
+| product, product-* (10) | product | 1 |
+| set | product.set | 1 |
+| cart | cart (+ cart.drawer for the drawer) | 1 |
+| search | search | 1 |
+| 404 | 404 | 1 |
+| gift-card | product.gift-card (+ gift_card for the recipient page) | 1 |
+| journal, article-* (6) | blog, article | 2 |
+| login, register, account | customers/login, customers/register, customers/account | 2 |
+| policy-* (4) | policy wrapper in layout | 2 |
+| about, faq, contact, rewards, refer, refill, shade-finder, shades, store-locator, order-tracking, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, accessibility, legal, wishlist, sitemap | page.<name> (or page) | 2 |
+
+## Shared pieces phase 2 must reuse
+- Layout chrome blocks: vm-announcement, vm-header, vm-mega-menu, vm-footer, vm-offers, vm-cookie, vm-popup, vm-search-overlay, vm-quick-view, vm-cart-drawer, vm-notify (all called from layout/theme.liquid).
+- Snippets: blko-vm-product-card (the one card), blko-vm-price, blko-vm-rating, blko-vm-shade-chips, blko-vm-icon, blko-vm-button, blko-img-url (images via Shopify Files), vm-asset (CSS/JS loader, browser dedupe), vm-url (html stem to route), seo-meta, json-ld-*.
+- Port new page parts with the same method: copy the HTML part, slot data, keep classes.
+
+## Deviations
+- Header, mega menu and footer links are static (vm-url maps stems to routes); menus are not read yet.
+- No Section Rendering API in Canvas: cart refresh fetches `cart` or `cart?view=drawer`.
+- Webp are not in assets/: all images come from Shopify Files through blko-img-url and files-manifest.json. Only lifestyle images are shipped.
+- Quick view and search suggest degrade: no section fetch, markup is present, data JS not adapted.
+- Review list is built by assets/blko-vm-reviews-feed.js from the Blocko proxy; shade and skin filter fields are guesses (r.shade, r.skin_type).
+- Cart page shows the offers bar (not in the HTML page). collection-sets has no separate sets-builder part. Gift card recipient page has no QR.
+- vi translated by an agent, review once.
+- Settings defaults are not applied by Canvas: every setting has `| default:`.
+
+## JS mapping
+| HTML | Liquid theme |
+|---|---|
+| blko-vm-demo.js (mock data) | not shipped; replaced by `blko-vm-base.js` + live Liquid data |
+| blko-vm-demo-data.json | not shipped |
+| all other CSS/JS | byte-identical flat copy in assets/ (except below) |
+
+## JS diverged (allowed by M2)
+| File | Change |
+|---|---|
+| blko-vm-cart.js | bag refresh fetches `<root>cart` (page) or `<root>cart?view=drawer` (drawer) and picks `[data-bag-content]`, no `?sections=` |
+| blko-vm-base.css | `.blko-vm-rating-value` rule added in the HTML copy too (check 16), kept byte-identical |
+| blko-vm-reviews-feed.js | new file, feed from `/apps/blocko/*` (phase 1; builds the `blko-vm-pdp-review-*` markup, so parity check 1 lists those classes) |
+| blko-vm-c-wishlist.js | replaces blko-vm-wishlist-main.js: reads saved handles, fetches product cards from the store, strings from `data-t-*` |
+| blko-vm-c-feeds.js | new file, phase 2 feeds from `/apps/blocko/*` (account, rewards, refer, store locator, order tracking) |
+| blko-vm-finder-quiz.js | strings (`Question n of m`, results, sold out, add to bag) read from `data-t-*`, English fallback; edited in the HTML source and re-copied |
+
+## Phase 2: page to template map
+| HTML page | Template | Block(s) |
+|---|---|---|
+| journal | blog | vm-journal-index |
+| article-* (6) | article | vm-article-reading (custom.products = featured products) |
+| login, register | customers/login, customers/register | vm-login-main, vm-login-register |
+| account | page.account (+ customers/account); header icon goes to /pages/account when `customer` is set | vm-account-main |
+| policy-* (4) | `/policies/*` through layout (`request.page_type == 'policy'` renders snippet vm-policy) | vm-policy |
+| about, faq, contact, whats-in-it, guarantee, planet, pro, recycling, student, events, affiliates, promotions, refer, refill, rewards, shade-finder, shades, store-locator, order-tracking, wishlist, sitemap, accessibility, legal | page.<handle> | vm-<handle>-* blocks |
+| plain page | page | vm-page-body (admin body; on designed templates only when its `show` setting is on) |
+| collection-sets | collection (handle `sets` adds vm-sets-builder) | vm-sets-builder |
+| soft-cover-concealer compare slider | product | vm-product-compare (needs custom.on_skin and custom.arm_swatches) |
+
+## Known gaps (phase 2)
+- Order tracking shows only Ordered and Shipped steps.
+- Referral link is null until the proxy returns one: the invite block hides.
+- vi locale was written by agents: needs human review.
+- Product handle missing in a hardcoded card list: its `<li>` is skipped.
+- Parity script limits accepted: check 3 maps login/register/journal/article-* stems to page.* (not customers/*, blog, article); blko-vm-cookie.css (loaded only when the cookie block is on) and blko-vm-demo.js (mock, not shipped) flagged on every page; 2a product webp come from store media; check 1 lists `blko-vm-pdp-review-*` (built by blko-vm-reviews-feed.js).
+
+## Unused HTML images
+Product media (packshots, on-skin, swatches, shade images) come from the store's product data, not from the theme. List: see `themes-data/velmae/files-manifest.json` for shipped files; the rest are store product images (41 files, all `blko-vm-<product>--*.webp`).
+
+## Classes not in Liquid
+Only classes built by JS (review list) are absent from Liquid. Check 1 of parity lists them.

@@ -1,0 +1,6 @@
+{%- doc -%}
+  Depth group of a shade name: light, medium or deep (same rule as the HTML shade guide: fair/light = light, medium = medium, the rest deep).
+  @param {string} name - Shade name or variant title, e.g. '04 Light neutral'
+{%- enddoc -%}
+{%- assign sd_name = name | downcase -%}
+{%- if sd_name contains 'fair' or sd_name contains 'light' -%}light{%- elsif sd_name contains 'medium' -%}medium{%- else -%}deep{%- endif -%}

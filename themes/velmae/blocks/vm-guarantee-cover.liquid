@@ -1,0 +1,105 @@
+<div class="shopify-section">
+{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+
+  <section class="blko-vm-pp blko-vm-guarantee-cover blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="CoverTitle-cover">
+    <div class="blko-vm-container">
+      <header class="blko-vm-guarantee-cover__head">
+        <h2 class="blko-vm-h2" id="CoverTitle-cover" data-vm-reveal="up">{{ 'vm.guarantee_cover.what_s_covered' | t }}</h2>
+        <p class="blko-vm-pp-muted" data-vm-reveal="up">{{ 'vm.guarantee_cover.in_plain_words_the_full' | t }}</p>
+      </header>
+      <table class="blko-vm-guarantee-cover__table">
+        <caption class="blko-vm-visually-hidden">{{ 'vm.guarantee_cover.what_s_covered' | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'vm.guarantee_cover.if' | t }}</th>
+            <th scope="col">{{ 'vm.guarantee_cover.what_we_do' | t }}</th>
+            <th scope="col">{{ 'vm.guarantee_cover.time_limit' | t }}</th>
+          </tr>
+        </thead>
+        <tbody data-vm-reveal="stagger">
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.the_shade_isn_t_right' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_a_different_shade' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+            </tr>
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_irritated_your_skin' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.stop_using_it_and_write' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+            </tr>
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--covered" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_arrived_damaged_or_leaking' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_a_replacement_a' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.7_days_from_delivery' | t }}</td>
+            </tr>
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--partial" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.you_changed_your_mind' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered_with_conditions' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.refund_to_your_original_payment' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+            </tr>
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--partial" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.the_second_shade_isn_t_right' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.covered_with_conditions' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_send_the_sample_kit' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.30_days_from_delivery' | t }}</td>
+            </tr>
+          
+            <tr class="blko-vm-guarantee-cover__row blko-vm-guarantee-cover__row--not" >
+              <th scope="row">
+                <span class="blko-vm-guarantee-cover__mark" aria-hidden="true"></span>
+                <span>
+                  <span class="blko-vm-guarantee-cover__case">{{ 'vm.guarantee_cover.it_s_been_more_than_30' | t }}</span>
+                  <span class="blko-vm-small blko-vm-guarantee-cover__status">{{ 'vm.guarantee_cover.not_covered' | t }}</span>
+                </span>
+              </th>
+              <td data-label="{{ 'vm.guarantee_cover.what_we_do_label' | t }}">{{ 'vm.guarantee_cover.we_can_t_swap_or_refund' | t }}</td>
+              <td data-label="{{ 'vm.guarantee_cover.time_limit_label' | t }}">{{ 'vm.guarantee_cover.after_30_days' | t }}</td>
+            </tr>
+          
+        </tbody>
+      </table>
+      <p class="blko-vm-small blko-vm-guarantee-cover__foot">{{ 'vm.guarantee_cover.sets_swap_the_tint_shade' | t }}</p>
+    </div>
+  </section>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.guarantee_cover.name",
+  "settings": []
+}
+{% endschema %}

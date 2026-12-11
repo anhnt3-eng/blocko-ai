@@ -1,0 +1,66 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-cart.css' %}
+{% render 'vm-asset', file: 'blko-vm-cart.js', module: true %}
+{%- liquid
+  assign bag_id = 'cart-page'
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+<blko-vm-bag class="blko-vm-bag blko-vm-bag--page blko-vm-scheme-porcelain" data-section="{{ bag_id }}" data-root="{{ root }}" data-bag-mode="page">
+  <header class="blko-vm-bag-head">
+    <h1 id="BagTitle-{{ bag_id }}" data-vm-reveal="lines">{{ 'vm.cart_page.your_bag' | t }}</h1>
+  </header>
+  <p class="blko-vm-bag-status" role="status" data-bag-status></p>
+  <div data-bag-content>
+    {%- if cart.item_count == 0 -%}
+      {% render 'vm-cart-empty', section_id: bag_id, heading: 'h2' %}
+    {%- else -%}
+      <nav class="blko-vm-bag-overview" aria-label="{{ 'vm.cart_page.bag_sections' | t }}">
+        <span>{{ cart.item_count }} {% if cart.item_count == 1 %}{{ 'vm.cart_page.item' | t }}{% else %}{{ 'vm.cart_page.items' | t }}{% endif %}</span>
+        <a href="#BagSummary-{{ bag_id }}">{{ 'vm.cart_page.go_to_checkout_summary' | t }}</a>
+      </nav>
+      {% render 'vm-cart-offers', section_id: bag_id, heading: 'h2' %}
+      <div class="blko-vm-bag-layout">
+        <div class="blko-vm-bag-items">
+          <form action="{{ routes.cart_url }}" method="post" id="BagForm-{{ bag_id }}" data-bag-action="quantities">
+            <ul class="blko-vm-bag-lines" aria-label="{{ 'vm.cart_page.items_in_your_bag' | t }}" data-vm-reveal="stagger">
+              {%- for item in cart.items -%}
+                {% render 'vm-cart-line', item: item, line_number: forloop.index, section_id: bag_id, heading: 'h2' %}
+              {%- endfor -%}
+            </ul>
+            <button class="blko-vm-button blko-vm-button--outline" type="submit" name="update">{{ 'vm.cart_page.update_bag' | t }}</button>
+          </form>
+        </div>
+        <aside class="blko-vm-bag-summary" id="BagSummary-{{ bag_id }}" aria-label="{{ 'vm.cart_page.order_summary' | t }}" tabindex="-1" data-vm-reveal="up">
+          <h2>{{ 'vm.cart_page.order_summary' | t }}</h2>
+          <form data-bag-action="code" hidden>
+            <label for="BagCode-{{ bag_id }}">{{ 'vm.cart_page.discount_code' | t }}</label>
+            <div class="blko-vm-bag-control-row">
+              <input id="BagCode-{{ bag_id }}" name="code" type="text" autocomplete="off" required>
+              {% assign apply_label = 'vm.cart_page.apply' | t %}{% render 'blko-vm-button', label: apply_label, type: 'submit', outline: true %}
+            </div>
+          </form>
+          {%- assign applied_codes = cart.discount_applications | where: 'type', 'discount_code' | map: 'title' | uniq -%}
+          {%- if applied_codes.size > 0 -%}
+            <ul data-bag-codes aria-label="{{ 'vm.cart_page.applied_codes' | t }}">
+              {%- for code in applied_codes -%}
+                <li><button type="button" data-bag-code-remove="{{ code | escape }}">{{ 'vm.cart_page.remove_code' | t: code: code }}</button></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="blko-vm-bag-total"><span>{{ discount.title | escape }}</span><span>&minus;{{ discount.total_allocated_amount | money_with_currency }}</span></p>
+          {%- endfor -%}
+          <p class="blko-vm-bag-total"><strong>{{ 'vm.cart_page.subtotal' | t }}</strong><strong>{{ cart.total_price | money_with_currency }}</strong></p>
+          <p>{{ 'vm.cart_page.shipping_and_taxes_calculated_at' | t }}</p>
+          <button class="blko-vm-button blko-vm-bag-checkout" type="submit" name="checkout" form="BagForm-{{ bag_id }}">{{ 'vm.cart_page.checkout' | t }}</button>
+        </aside>
+      </div>
+    {%- endif -%}
+  </div>
+</blko-vm-bag>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.cart_page.name",
+  "settings": []
+}
+{% endschema %}

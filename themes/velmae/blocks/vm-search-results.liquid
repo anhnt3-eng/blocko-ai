@@ -1,0 +1,176 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-collection-grid.css' %}
+{% render 'vm-asset', file: 'blko-vm-search-results.css' %}
+{%- liquid
+  assign block_id = 'search-results'
+  assign query = search.terms | url_encode
+  assign kinds = 'all,product,article,page' | split: ','
+  assign current = 'all'
+  if search.types.size == 1
+    assign current = search.types.first
+  endif
+  assign finder = pages['shade-finder'].url
+  assign popular = collections.all.products
+  assign suggestions_text = suggestions
+  if suggestions_text == blank
+    assign suggestions_text = 'vm.search_results.suggestions' | t
+  endif
+  assign suggestions = suggestions_text | split: ','
+  assign popular_heading = popular_title
+  if popular_heading == blank
+    assign popular_heading = 'vm.search_results.popular_title' | t
+  endif
+  capture labels_list
+    echo 'vm.search_results.type_all' | t
+    echo '|'
+    echo 'vm.search_results.type_product' | t
+    echo '|'
+    echo 'vm.search_results.type_article' | t
+    echo '|'
+    echo 'vm.search_results.type_page' | t
+  endcapture
+  assign labels = labels_list | split: '|'
+-%}
+{%- capture discover -%}
+  {%- if suggestions.size > 0 -%}
+    <nav class="blko-vm-results-suggest" aria-labelledby="Suggest-{{ block_id }}">
+      <h2 id="Suggest-{{ block_id }}" class="blko-vm-results-subhead">{{ 'vm.search_results.popular_searches' | t }}</h2>
+      <ul role="list" data-vm-reveal="stagger">
+        {%- for term in suggestions -%}
+          {%- assign term_clean = term | strip -%}
+          {%- if term_clean != blank -%}
+            <li><a href="{{ routes.search_url }}?q={{ term_clean | url_encode }}&amp;options%5Bprefix%5D=last">{{ term_clean | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+  {%- if popular.size > 0 -%}
+    <section class="blko-vm-results-popular" aria-labelledby="Popular-{{ block_id }}">
+      <h2 id="Popular-{{ block_id }}" class="blko-vm-h2" data-vm-reveal="lines">{{ popular_heading | escape }}</h2>
+      <ul class="blko-vm-results-grid" role="list">
+        {%- for item in popular limit: 4 -%}
+          {%- assign card_id = block_id | append: '-popular-' | append: forloop.index -%}
+          <li class="blko-vm-collection-item" data-vm-reveal="up">
+            <div class="blko-vm-collection-card">
+              {% render 'blko-vm-product-card', product: item, id: card_id, heading: 'h3', price_line: true %}
+              <a class="blko-vm-collection-quick" href="{{ item.url }}" data-vm-quick-trigger aria-label="{{ 'vm.search_results.quick_view_named' | t: title: item.title }}">{{ 'vm.search_results.quick_view' | t }}</a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+{%- endcapture -%}
+<section class="blko-vm-results blko-vm-scheme-porcelain" aria-labelledby="Results-{{ block_id }}">
+  <div class="blko-vm-container">
+    <header class="blko-vm-results-head">
+      <h1 class="blko-vm-h1" id="Results-{{ block_id }}" data-vm-reveal="lines">{% if search.performed %}{{ 'vm.search_results.results_for' | t: terms: search.terms }}{% else %}{{ 'vm.search_results.search_title' | t }}{% endif %}</h1>
+      <form class="blko-vm-results-form" action="{{ routes.search_url }}" method="get" role="search" data-vm-reveal="up">
+        <label for="Query-{{ block_id }}">{{ 'vm.search_results.search_label' | t }}</label>
+        <div>
+          <input class="blko-vm-input" type="search" id="Query-{{ block_id }}" name="q" value="{{ search.terms | escape }}" required>
+          <input type="hidden" name="options[prefix]" value="last">
+          <button class="blko-vm-button" type="submit">{{ 'vm.search_results.search' | t }}</button>
+        </div>
+      </form>
+    </header>
+    {%- if search.performed -%}
+      <div class="blko-vm-results-summary">
+        <p>{{ 'vm.search_results.count' | t: count: search.results_count, terms: search.terms }}</p>
+        <nav aria-label="{{ 'vm.search_results.types' | t }}" data-vm-reveal="stagger">
+          {%- for kind in kinds -%}
+            <a href="{{ routes.search_url }}?q={{ query }}&amp;options%5Bprefix%5D=last&amp;type={% if kind == 'all' %}product,article,page{% else %}{{ kind }}{% endif %}"{% if current == kind %} aria-current="page"{% endif %}>{{ labels[forloop.index0] | strip }}</a>
+          {%- endfor -%}
+        </nav>
+      </div>
+      {%- if search.filters.size > 0 or search.sort_options.size > 0 -%}
+        <details class="blko-vm-results-filters">
+          <summary>{{ 'vm.search_results.filter_sort' | t }}</summary>
+          <form action="{{ routes.search_url }}" method="get">
+            <input type="hidden" name="q" value="{{ search.terms | escape }}">
+            <input type="hidden" name="type" value="{{ search.types | join: ',' | escape }}">
+            <input type="hidden" name="options[prefix]" value="last">
+            {%- for filter in search.filters -%}
+              <fieldset>
+                <legend>{{ filter.label | escape }}</legend>
+                {%- if filter.type == 'price_range' -%}
+                  <label>{{ 'vm.search_results.from' | t }} <input class="blko-vm-input" name="{{ filter.min_value.param_name }}" type="number" min="0" step="0.01" inputmode="decimal" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}"></label>
+                  <label>{{ 'vm.search_results.to' | t }} <input class="blko-vm-input" name="{{ filter.max_value.param_name }}" type="number" min="0" step="0.01" inputmode="decimal" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}"></label>
+                {%- else -%}
+                  {%- for value in filter.values -%}
+                    <label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}> {{ value.label | escape }} ({{ value.count }})</label>
+                  {%- endfor -%}
+                {%- endif -%}
+              </fieldset>
+            {%- endfor -%}
+            {%- if search.sort_options.size > 0 -%}
+              {%- assign selected_sort = search.sort_by | default: search.default_sort_by -%}
+              <label>{{ 'vm.search_results.sort_by' | t }}
+                <select class="blko-vm-input" name="sort_by">
+                  {%- for option in search.sort_options -%}
+                    <option value="{{ option.value | escape }}"{% if option.value == selected_sort %} selected{% endif %}>{{ option.name | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+            <button class="blko-vm-button blko-vm-button--outline" type="submit">{{ 'vm.search_results.apply' | t }}</button>
+            <a class="blko-vm-link" href="{{ routes.search_url }}?q={{ query }}&amp;type={{ search.types | join: ',' | escape }}&amp;options%5Bprefix%5D=last">{{ 'vm.search_results.reset' | t }}</a>
+          </form>
+        </details>
+      {%- endif -%}
+      {%- if search.results_count > 0 -%}
+        {%- paginate search.results by 12 -%}
+          <ul class="blko-vm-results-grid" role="list">
+            {%- for item in search.results -%}
+              {%- assign card_id = block_id | append: '-result-' | append: forloop.index -%}
+              <li data-vm-reveal="up" class="blko-vm-results-item--{{ item.object_type }}{% if item.object_type == 'product' %} blko-vm-collection-item{% endif %}">
+                {%- case item.object_type -%}
+                  {%- when 'product' -%}
+                    <div class="blko-vm-collection-card">
+                      {% render 'blko-vm-product-card', product: item, id: card_id, heading: 'h2', price_line: true %}
+                      <a class="blko-vm-collection-quick" href="{{ item.url }}" data-vm-quick-trigger aria-label="{{ 'vm.search_results.quick_view_named' | t: title: item.title }}">{{ 'vm.search_results.quick_view' | t }}</a>
+                    </div>
+                  {%- when 'article', 'page' -%}
+                    <article class="blko-vm-results-entry">
+                      <span class="blko-vm-small">{% if item.object_type == 'article' %}{{ 'vm.search_results.article' | t }}{% else %}{{ 'vm.search_results.page' | t }}{% endif %}</span>
+                      <h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                      <p>{{ item.excerpt_or_content | default: item.content | strip_html | truncatewords: 26 | escape }}</p>
+                    </article>
+                {%- endcase -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav class="blko-vm-results-pages" aria-label="{{ 'vm.search_results.pages' | t }}">
+              {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.search_results.previous' | t }}</a>{%- endif -%}
+              <span>{{ 'vm.search_results.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+              {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.search_results.next' | t }}</a>{%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="blko-vm-results-empty" data-vm-reveal="up">
+          <h2 class="blko-vm-h3">{{ 'vm.search_results.none_title' | t: terms: search.terms }}</h2>
+          <p>{{ 'vm.search_results.none_text' | t }}</p>
+          <div class="blko-vm-results-empty-actions">
+            {%- if finder != blank -%}<a class="blko-vm-button" href="{{ finder }}">{{ 'vm.search_results.finder' | t }}</a>{%- endif -%}
+            <a class="blko-vm-link" href="{{ routes.all_products_collection_url }}">{{ 'vm.search_results.browse_all' | t }}</a>
+          </div>
+        </div>
+        {{ discover }}
+      {%- endif -%}
+    {%- else -%}
+      {{ discover }}
+    {%- endif -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.search_results.name",
+  "settings": [
+    { "type": "text", "id": "suggestions", "label": "Popular searches (comma separated)" },
+    { "type": "text", "id": "popular_title", "label": "Popular products heading" }
+  ]
+}
+{% endschema %}

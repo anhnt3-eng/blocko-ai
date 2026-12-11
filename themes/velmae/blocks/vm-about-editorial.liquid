@@ -1,0 +1,41 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}<section class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-porcelain">
+  <div class="blko-vm-content__wrap">
+    <div class="blko-vm-content__about-open">
+      <header class="blko-vm-content__mast"><nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.about_editorial.on_this_page' | t }}" data-vm-reveal="up">
+          <a href="#Counter-about-editorial">{{ 'vm.about_editorial.at_the_counter' | t }}</a>
+          <a href="#Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</a>
+        </nav><h1 class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.about_editorial.where_a_shade_begins' | t }}</h1>
+        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.about_editorial.velmae_began_at_a_makeup' | t }}</p>
+      </header>
+      <div class="blko-vm-content__media blko-vm-content__media--portrait" data-vm-reveal="image">
+        <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}" alt="{{ 'vm.about_editorial.makeup_studio_lit_by_a' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax="0.55">
+      </div>
+    </div><div class="blko-vm-content__beats">
+      <div class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
+        <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--about--small-colour-lab.webp' %}" alt="{{ 'vm.about_editorial.makeup_shades_arranged_on_a' | t }}" width="1536" height="864" loading="lazy" fetchpriority="auto">
+      </div>
+      <div>
+        <h2 class="blko-vm-h2" id="Counter-about-editorial" data-vm-reveal="up">{{ 'vm.about_editorial.at_the_counter' | t }}</h2>
+        <ol data-vm-reveal="stagger"><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.start_by_the_window' | t }}</h3><p>{{ 'vm.about_editorial.try_a_thin_stripe_across' | t }}</p></li><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.compare_undertones' | t }}</h3><p>{{ 'vm.about_editorial.two_shades_at_the_same' | t }}</p></li><li><h3 class="blko-vm-h3">{{ 'vm.about_editorial.see_the_finish' | t }}</h3><p>{{ 'vm.about_editorial.a_second_layer_belongs_where' | t }}</p></li></ol>
+      </div>
+    </div><div class="blko-vm-content__promise blko-vm-scheme-sand" data-vm-reveal="up">
+      <div>
+        <h2 class="blko-vm-h2" id="Try-about-editorial">{{ 'vm.about_editorial.make_room_to_try' | t }}</h2>
+        <div class="blko-vm-content__rte"><p>{{ 'vm.about_editorial.take_three_shades_home_with' | t }}</p></div>
+      </div>
+      <div class="blko-vm-content__actions">
+        <a class="blko-vm-button" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.about_editorial.see_the_sample_kit' | t }}</a>
+        <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'policy-refund-policy' %}">{{ 'vm.about_editorial.read_the_return_policy' | t }}</a>
+      </div>
+    </div></div>
+</section>
+</div>
+        
+      
+{% schema %}
+{
+  "name": "t:blko_schema.vm.about_editorial.name",
+  "settings": []
+}
+{% endschema %}

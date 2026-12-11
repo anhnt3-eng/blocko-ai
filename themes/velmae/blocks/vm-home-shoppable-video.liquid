@@ -1,0 +1,73 @@
+<div class="shopify-section">
+
+{%- liquid
+  assign sv_rows = 'second-skin-tint|blko-vm-rail-tint-pat.webp,soft-cover-concealer|blko-vm-rail-under-eye.webp,cheek-lip-balm|blko-vm-rail-lip.webp,brow-set-gel|blko-vm-rail-brow.webp' | split: ','
+-%}
+{% render 'vm-asset', file: 'blko-vm-home-shoppable-video.css' %}
+{% render 'vm-asset', file: 'blko-vm-home-shoppable-video.js', module: true %}
+  <blko-vm-home-shoppable-video class="blko-vm-home-shoppable-video blko-vm-scheme-porcelain" data-flow data-flow-still data-label-play="{{ 'blko_vm.play_video' | t }}" data-label-pause="{{ 'blko_vm.pause_video' | t }}" data-label-mute="{{ 'blko_vm.mute_video' | t }}" data-label-unmute="{{ 'blko_vm.unmute_video' | t }}" data-label-showing="{{ 'vm.home_shoppable_video.showing' | t }}">
+    <div class="blko-vm-home-shoppable-video-inner">
+      <div class="blko-vm-home-shoppable-video-head" data-vm-reveal="up">
+        
+          <div class="blko-vm-home-shoppable-video-intro">
+            <h2>{{ 'vm.home_shoppable_video.see_it_on_skin' | t }}</h2>
+            <p>{{ 'vm.home_shoppable_video.each_clip_shows_the_shade' | t }}</p>
+          </div>
+        
+      </div>
+      <div class="blko-vm-home-shoppable-video-track" data-video-track role="region" aria-label="{{ 'vm.home_shoppable_video.see_it_on_skin' | t }}" tabindex="-1">{%- for sv_row in sv_rows -%}
+        {%- liquid
+          assign sv_parts = sv_row | split: '|'
+          assign sv_product = all_products[sv_parts[0]]
+          assign sv_variant = sv_product.selected_or_first_available_variant
+          assign sv_pos = forloop.index0
+          if sv_pos > 2
+            assign sv_pos = -1
+          endif
+        -%}
+        {%- if sv_product != blank -%}
+      <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape }}"{% if forloop.first %} data-active{% endif %} >
+        <div class="blko-vm-home-shoppable-video-media">
+            <video poster="{% render 'blko-img-url', name: sv_parts[1] %}" muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>
+            <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
+              <button type="button" data-play aria-label="{{ 'blko_vm.play_video' | t }}"><span aria-hidden="true">▶</span></button>
+            </div>
+          <button type="button" class="blko-vm-home-shoppable-video-select" data-clip-select aria-label="{{ 'blko_vm.show_clip' | t: title: sv_product.title }}" hidden><span aria-hidden="true">▶</span></button>
+        </div>
+          <div class="blko-vm-home-shoppable-video-product">
+            <a class="blko-vm-home-shoppable-video-product-link" href="{{ sv_product.url }}">
+                {%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 1024 | image_tag: width: 1024, height: 1536, alt: '', loading: 'lazy' }}{%- endif -%}
+              <span><strong>{{ sv_product.title | escape }}</strong>
+                <span class="blko-vm-home-shoppable-video-shade" data-video-shade-name>{{ sv_variant.title | escape }}</span>
+                <span data-video-price>{% render 'blko-vm-price', variant: sv_variant, plain: true %}</span>
+              </span>
+            </a>
+              <button type="button" class="blko-vm-home-shoppable-video-add" data-video-add aria-label="{{ 'vm.home_shoppable_video.add' | t: title: sv_product.title }}" data-variant="{{ sv_variant.id }}" aria-expanded="false" aria-controls="shoppable-video-clip-{{ forloop.index }}-picker" hidden>+</button>
+              <div class="blko-vm-home-shoppable-video-picker" id="shoppable-video-clip-{{ forloop.index }}-picker" data-video-picker hidden>
+  {%- assign sv_chip_id = forloop.index | prepend: 'shoppable-video-clip-' | append: '-shades' -%}
+  {% render 'blko-vm-shade-chips', product: sv_product, id: sv_chip_id, variant: sv_variant %}
+                <button type="button" class="blko-vm-button" data-video-confirm>{{ 'vm.home_shoppable_video.add_selected_shade' | t }}</button>
+              </div>
+            <p role="status" data-video-status></p>
+          </div>
+      </article>
+        {%- endif -%}
+      {%- endfor -%}</div>
+      
+        <div class="blko-vm-home-shoppable-video-nav" data-clip-nav hidden>
+          <button type="button" data-clip-prev aria-label="{{ 'vm.home_shoppable_video.previous_clip' | t }}"><span aria-hidden="true">{{ 'vm.home_shoppable_video.text_2' | t }}</span></button>
+          <button type="button" data-clip-next aria-label="{{ 'vm.home_shoppable_video.next_clip' | t }}"><span aria-hidden="true">{{ 'vm.home_shoppable_video.text_3' | t }}</span></button>
+        </div>
+        <p class="blko-vm-visually-hidden" aria-live="polite" data-clip-live></p>
+
+    </div>
+  </blko-vm-home-shoppable-video>
+  <noscript><style>#shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-track { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; } #shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-card { grid-area: auto; width: auto; transform: none; opacity: 1; pointer-events: auto; } #shopify-section-shoppable-video [data-flow] .blko-vm-home-shoppable-video-product { opacity: 1; }</style></noscript>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.home_shoppable_video.name",
+  "settings": []
+}
+{% endschema %}

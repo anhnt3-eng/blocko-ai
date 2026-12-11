@@ -1,0 +1,35 @@
+{%- doc -%}
+  One saved item of the Saved shades page. Fetched by blko-vm-c-wishlist.js as /products/<handle>?view=wish-item (templates/product.wish-item.liquid), never shown on a normal page.
+{%- enddoc -%}
+{%- liquid
+  assign wi_variant = product.selected_or_first_available_variant
+  assign wi_image = wi_variant.featured_image | default: product.featured_image
+  assign wi_url = product.url | append: '?variant=' | append: wi_variant.id
+-%}
+{%- if product != blank -%}
+<li class="blko-vm-saved-card" data-wish-item data-handle="{{ product.handle | escape }}" data-variant="{{ wi_variant.id }}">
+  <div class="blko-vm-card-media">
+    <a href="{{ wi_url }}" tabindex="-1" aria-hidden="true">{%- if wi_image != blank -%}<img class="blko-vm-card-image" src="{{ wi_image | image_url: width: 720 }}" alt="" width="720" height="{{ 720 | divided_by: wi_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}</a>
+    {% render 'blko-vm-wish-heart', product: product, variant: wi_variant %}
+  </div>
+  <div class="blko-vm-saved-card__body">
+    <h2 class="blko-vm-card-name"><a class="blko-vm-saved-card__link" href="{{ wi_url }}">{{ product.title | escape }}</a></h2><p class="blko-vm-saved-card__shade">{% unless product.has_only_default_variant %}{{ wi_variant.title | escape }}{% endunless %}</p>{% render 'blko-vm-price', variant: wi_variant %}
+  </div>
+  {%- if wi_variant.available -%}
+    <form class="blko-vm-saved-card__buy" method="post" action="{{ routes.cart_add_url }}" data-vm-cart-add>
+      <input type="hidden" name="id" value="{{ wi_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="blko-vm-button" data-added="{{ 'blko_vm.added' | t | escape }}">{{ 'blko_vm.add_plain' | t }}</button>
+      <span class="blko-vm-small" role="status" data-cart-status data-error="{{ 'blko_vm.cart_error' | t | escape }}"></span>
+    </form>
+  {%- else -%}
+    <span class="blko-vm-button blko-vm-saved-card__buy" aria-disabled="true">{{ 'blko_vm.sold_out' | t }}</span>
+  {%- endif -%}
+</li>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.wishlist_item.name",
+  "settings": []
+}
+{% endschema %}

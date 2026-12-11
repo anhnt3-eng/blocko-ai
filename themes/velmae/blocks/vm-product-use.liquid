@@ -1,0 +1,65 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-story.js', module: true %}
+{%- liquid
+  # How to use. Data: custom.application_steps (list of single line text, "Title | text" or just text),
+  # else custom.how_to_use sentences. Video custom.application_video, photo custom.application_image,
+  # tip custom.counter_tip. Hidden without steps.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+-%}
+{% if product != blank -%}
+  {%- liquid
+    assign details = product.metafields.custom
+    assign use_video = details.application_video.value
+    assign use_image = details.application_image.value
+    assign instructions = details.how_to_use.value
+    assign use_steps = details.application_steps.value
+    assign photo_use = ''
+    if use_image != blank
+      assign photo_use = use_image | image_url: width: 1200
+    endif
+    assign has_use = false
+    if use_steps != blank or instructions != blank
+      assign has_use = true
+    endif
+  -%}
+  {% if has_use -%}
+    <section class="blko-vm-pdp-section blko-vm-pdp-use" aria-labelledby="VmUse-product-story">
+      <div class="blko-vm-pdp-wrap blko-vm-pdp-split{% if use_video == blank and photo_use == blank %} blko-vm-pdp-split--text{% endif %}">
+        {% if use_video != blank -%}
+          <blko-vm-howto-video class="blko-vm-pdp-media blko-vm-pdp-video" data-vm-reveal="image">{{ use_video | video_tag: muted: true, loop: true, playsinline: true, controls: true, preload: 'none', image_size: '1200x' -}}
+            <button type="button" class="blko-vm-howto-toggle" data-howto-toggle data-play="{{ 'blko_vm.play_video' | t | escape }}" data-pause="{{ 'blko_vm.pause_video' | t | escape }}" aria-pressed="false" hidden>
+              <svg class="blko-vm-howto-icon blko-vm-howto-icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>
+              <svg class="blko-vm-howto-icon blko-vm-howto-icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>
+              <span class="blko-vm-visually-hidden" data-howto-label>{{ 'blko_vm.play_video' | t }}</span>
+            </button>
+          </blko-vm-howto-video>
+        {% elsif photo_use != blank -%}
+          <div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_use }}" alt="{{ product.title | escape }}" width="960" height="1080" loading="lazy"></div>
+        {% endif -%}
+        <div class="blko-vm-pdp-copy">
+          <h2 id="VmUse-product-story" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_use.heading' | t }}</h2>
+          <ol class="blko-vm-pdp-steps" data-vm-reveal="stagger">
+            {% if use_steps != blank -%}
+              {% for step in use_steps -%}
+                {% assign pair = step | split: '|' -%}
+                {% if pair.size > 1 %}<li><strong>{{ pair.first | strip | escape }}</strong><span>{{ pair.last | strip | escape }}</span></li>{% else %}<li><span>{{ step | escape }}</span></li>{% endif -%}
+              {% endfor -%}
+            {% else -%}
+              {% assign sentences = instructions | split: '. ' -%}
+              {% for sentence in sentences %}<li><span>{{ sentence | escape }}{% unless forloop.last %}.{% endunless %}</span></li>{% endfor -%}
+            {% endif -%}
+          </ol>
+          {% if details.counter_tip.value != blank %}<div class="blko-vm-pdp-tip"><h3>{{ 'vm.product_use.counter_tip' | t }}</h3>{{ details.counter_tip | metafield_tag }}</div>{% endif -%}
+        </div>
+      </div>
+    </section>
+  {% endif -%}
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_use.name",
+  "settings": []
+}
+{% endschema %}

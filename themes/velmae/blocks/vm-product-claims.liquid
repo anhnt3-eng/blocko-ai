@@ -1,0 +1,97 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{% render 'vm-asset', file: 'blko-vm-product-story.js', module: true %}
+{%- liquid
+  # Plain claims. Data: product metafields custom.claims (list of single line text), custom.results
+  # (JSON {"items":[{"value","text"}],"source"}), photo custom.claims_image / arm_swatches / texture,
+  # per-shade photo variant custom.on_skin. Renders nothing without claims or results.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+-%}
+{% if product != blank -%}
+  {%- liquid
+    assign details = product.metafields.custom
+    assign claim_list = details.claims.value
+    assign result_data = details.results.value
+    assign result_source = result_data.source
+  -%}
+  {% capture claim_items -%}
+    {%- for line in claim_list limit: 4 -%}<li>{{ line | escape }}</li>{%- endfor -%}
+  {% endcapture -%}
+  {% capture result_items -%}
+    {%- for item in result_data.items limit: 4 -%}{% if item.text != blank %}<li>{% if item.value != blank %}<strong>{{ item.value | escape }}</strong> {% endif %}{{ item.text | escape }}</li>{% endif %}{%- endfor -%}
+  {% endcapture -%}
+  {% assign claim_items = claim_items | strip -%}
+  {% assign result_items = result_items | strip -%}
+  {% if claim_items != blank or result_items != blank -%}
+    {%- liquid
+      assign shade_option = product.options_with_values.first
+      assign option_name = shade_option.name | downcase
+      assign show_shades = false
+      if option_name == 'shade' and product.options.size == 1 and shade_option.values.size > 1
+        assign show_shades = true
+      endif
+      assign photo_image = details.claims_image.value | default: details.arm_swatches.value | default: details.texture.value
+      assign photo = ''
+      assign photo_alt = product.title
+      if photo_image != blank
+        assign photo = photo_image | image_url: width: 1400
+        assign photo_alt = photo_image.alt | default: product.title
+      elsif product.featured_image != blank
+        assign photo = product.featured_image | image_url: width: 1400
+      endif
+      assign selected = product.selected_or_first_available_variant
+    -%}
+    <section class="blko-vm-pdp-claims" aria-labelledby="VmClaims-product-claims">
+      <div class="blko-vm-pdp-wrap blko-vm-pdp-claims-grid{% if photo == blank and show_shades == false %} blko-vm-pdp-claims-grid--text{% endif %}">
+        <div class="blko-vm-pdp-claims-copy">
+          <h2 id="VmClaims-product-claims" class="blko-vm-visually-hidden">{{ product.title | escape }}</h2>
+          {% if claim_items != blank %}<ul class="blko-vm-pdp-claims-lines" role="list" data-vm-reveal="stagger">{{ claim_items }}</ul>{% endif -%}
+          {% if result_items != blank -%}
+            <ul class="blko-vm-pdp-claims-results" role="list">{{ result_items }}</ul>
+            {% if result_source != blank %}<p class="blko-vm-pdp-claims-source">{{ result_source | escape }}</p>{% endif -%}
+          {% endif -%}
+        </div>
+        {% if photo != blank or show_shades -%}
+          <blko-vm-shade-photo class="blko-vm-pdp-claims-side" data-vm-reveal="image">
+            {% if photo != blank %}<div class="blko-vm-pdp-claims-photo"><img src="{{ photo }}" alt="{{ photo_alt | escape }}" width="1120" height="1120" loading="lazy" data-shade-photo data-default-src="{{ photo }}" data-default-alt="{{ photo_alt | escape }}"></div>{% endif -%}
+            {% if show_shades -%}
+              <div class="blko-vm-pdp-swatch-bar">
+                <div class="blko-vm-pdp-swatches" role="radiogroup" aria-label="{{ 'blko_vm.shade_picker' | t }}">
+                  {% for value in shade_option.values -%}
+                    {%- liquid
+                      assign shade = value.name | default: value
+                      assign shade_variant = product.variants | where: 'option1', shade | first
+                      capture colour
+                        render 'blko-vm-shade-colour', value: value
+                      endcapture
+                      assign colour = colour | strip
+                      assign shade_photo = ''
+                      assign on_skin = shade_variant.metafields.custom.on_skin.value
+                      if on_skin != blank
+                        assign shade_photo = on_skin | image_url: width: 1400
+                      endif
+                    -%}
+                    {% if shade_variant != blank -%}
+                      <button type="button" class="blko-vm-pdp-swatch{% if colour == blank %} blko-vm-pdp-swatch--text{% endif %}" role="radio" data-shade-pick="{{ shade_variant.id }}" data-name="{{ shade | escape }}"{% if shade_photo != blank %} data-photo="{{ shade_photo }}"{% endif %}
+                        aria-checked="{% if shade_variant.id == selected.id %}true{% else %}false{% endif %}" aria-label="{{ shade | escape }}{% unless shade_variant.available %}, {{ 'blko_vm.sold_out' | t | downcase }}{% endunless %}" tabindex="{% if shade_variant.id == selected.id %}0{% else %}-1{% endif %}"{% unless shade_variant.available %} data-sold-out{% endunless %}>
+                        <span aria-hidden="true"{% if colour != blank %} style="--blko-vm-swatch: {{ colour | escape }};"{% endif %}>{% if colour == blank %}{{ shade | escape }}{% endif %}</span>
+                      </button>
+                    {% endif -%}
+                  {% endfor -%}
+                </div>
+                <p class="blko-vm-pdp-swatch-name" aria-live="polite" data-shade-name>{{ selected.option1 | escape }}</p>
+              </div>
+            {% endif -%}
+          </blko-vm-shade-photo>
+        {% endif -%}
+      </div>
+    </section>
+  {% endif -%}
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_claims.name",
+  "settings": []
+}
+{% endschema %}

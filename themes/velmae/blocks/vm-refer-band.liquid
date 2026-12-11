@@ -1,0 +1,27 @@
+<div class="shopify-section">
+{%- assign ribbon_shades = all_products['second-skin-tint'].options_with_values.first.values -%}{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+<section class="blko-vm-pp blko-vm-pp-band" aria-labelledby="BandTitle-band">{% render 'vm-asset', file: 'blko-vm-program-pages.js', module: true %}
+    {%- if ribbon_shades.size > 0 -%}
+<blko-vm-pp-ribbon class="blko-vm-pp-ribbon" aria-hidden="true">
+      <div class="blko-vm-pp-ribbon__track" data-ribbon-track>
+        <p class="blko-vm-pp-ribbon__set" data-ribbon-set>{%- for sv in ribbon_shades -%}{%- assign sname = sv.name | default: sv -%}{%- assign scode = sname | split: ' ' | first -%}<span>{{ sname | remove_first: scode | strip | escape }}</span>{%- endfor -%}</p>
+      </div>
+    </blko-vm-pp-ribbon>
+{%- endif -%}<div class="blko-vm-container blko-vm-pp-band__inner">
+    <h2 class="blko-vm-h2" id="BandTitle-band" data-vm-reveal="up">{{ 'vm.refer_band.between_two_shades_so_is_someone' | t }}</h2>
+    <div class="blko-vm-pp-band__side" data-vm-reveal="up">
+      <p>{{ 'vm.refer_band.send_them_the_finder_first_five' | t }}</p>
+      <div class="blko-vm-pp-band__actions">
+          <a class="blko-vm-button blko-vm-pp-band__button" href="{% if customer %}#ReferInvite-hero{% else %}{% render 'vm-url', to: 'register' %}{% endif %}">{{ 'vm.refer_band.get_your_invite_link' | t }}</a>
+          <a class="blko-vm-pp-band__link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.refer_band.open_the_shade_finder' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.refer_band.name",
+  "settings": []
+}
+{% endschema %}

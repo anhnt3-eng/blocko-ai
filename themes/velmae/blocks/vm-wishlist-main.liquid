@@ -1,0 +1,31 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{% render 'vm-asset', file: 'blko-vm-wishlist.css' %}
+{% render 'vm-asset', file: 'blko-vm-c-wishlist.js', module: true %}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--wishlist-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container">
+<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.wishlist_main.saved_shades' | t }}</h1>
+<p>{{ 'vm.wishlist_main.come_back_to_the_products_and' | t }}</p>
+    <blko-vm-wishlist-page data-root="{{ routes.root_url }}" data-t-loading="{{ 'vm.wishlist_main.loading' | t | escape }}" data-t-retry="{{ 'vm.wishlist_main.retry' | t | escape }}" data-t-failed="{{ 'vm.wishlist_main.load_failed' | t | escape }}">
+      <p data-list-status role="status"></p>
+      <ul class="blko-vm-saved-grid" role="list" data-list></ul>
+      <div class="blko-vm-saved-empty" data-empty hidden>
+        <p>{{ 'vm.wishlist_main.nothing_saved_yet_tap_the_heart' | t }}</p>
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.wishlist_main.shop_all' | t }}</a>
+      </div>
+      <noscript><p>{{ 'vm.wishlist_main.enable_javascript_to_view_shades_saved' | t }}</p><a class="blko-vm-link" href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.wishlist_main.shop_all' | t }}</a></noscript>
+    </blko-vm-wishlist-page>
+    <div class="blko-vm-care-band" data-vm-reveal="up">
+      <h2 class="blko-vm-h2">{{ 'vm.wishlist_main.still_between_shades' | t }}</h2>
+      <p>{{ 'vm.wishlist_main.try_your_shortlist_along_your_jaw' | t }}</p>
+      <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.wishlist_main.open_the_shade_finder' | t }}</a>
+    </div>
+</div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.wishlist_main.name",
+  "settings": []
+}
+{% endschema %}

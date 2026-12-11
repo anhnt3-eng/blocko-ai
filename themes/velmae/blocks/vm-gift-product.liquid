@@ -1,0 +1,75 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-gift-recipient.js', module: true %}
+{%- liquid
+  assign card = product
+  if card == blank or card.gift_card? == false
+    assign card = nil
+    for p in collections.all.products
+      if p.gift_card?
+        assign card = p
+        break
+      endif
+    endfor
+  endif
+-%}
+<section class="blko-vm-p7 blko-vm-p7--gift-product blko-vm-scheme-porcelain">
+  <div class="blko-vm-container blko-vm-p7-gift-layout">
+    {%- if card != blank and card.gift_card? -%}
+      <div class="blko-vm-p7-gift-face">
+        {%- if card.featured_image != blank -%}
+          {{ card.featured_image | image_url: width: 1229 | image_tag: alt: '', loading: 'eager', fetchpriority: 'high', widths: '600,900,1229', sizes: '(min-width: 990px) 45vw, 100vw' }}
+        {%- else -%}
+          <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--programs--gift-card.webp' %}" alt="" loading="eager" fetchpriority="high" width="1229" height="1536">
+        {%- endif -%}
+      </div>
+      <div class="blko-vm-p7-gift-copy">
+        <h1 class="blko-vm-h1">{{ card.title | escape }}</h1>
+        <p>{{ 'vm.gift_product.intro' | t }}</p>
+        {%- if card.description != blank -%}<div>{{ card.description }}</div>{%- endif -%}
+        <blko-vm-gift-recipient>
+          <form method="post" action="{{ routes.cart_add_url }}" data-vm-cart-add accept-charset="UTF-8">
+            <input type="hidden" name="form_type" value="product">
+            <fieldset class="blko-vm-p7-gift-amount">
+              <legend>{{ 'vm.gift_product.amount' | t }}</legend>
+              <div class="blko-vm-p7-gift-chips">
+                {%- for variant in card.variants -%}
+                  <label>
+                    <input type="radio" name="id" value="{{ variant.id }}"{% if variant == card.selected_or_first_available_variant %} checked{% endif %}{% unless variant.available %} disabled{% endunless %} required>
+                    <span>{{ variant.price | money }}{% unless variant.available %} ({{ 'blko_vm.sold_out' | t | downcase }}){% endunless %}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+            {%- if card.available -%}
+              <div hidden data-gift-recipient>
+                <label class="blko-vm-p7-check"><input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true"> {{ 'vm.gift_product.email_this_gift_card' | t }}</label>
+                <fieldset data-gift-fields disabled hidden>
+                  <legend>{{ 'vm.gift_product.recipient_details' | t }}</legend>
+                  <label class="blko-vm-p7-field">{{ 'vm.gift_product.recipient_name' | t }}<input class="blko-vm-input" name="properties[Recipient name]"></label>
+                  <label class="blko-vm-p7-field">{{ 'vm.gift_product.recipient_email' | t }}<input class="blko-vm-input" type="email" name="properties[Recipient email]" required></label>
+                  <label class="blko-vm-p7-field">{{ 'vm.gift_product.message' | t }}<textarea class="blko-vm-input" name="properties[Message]" maxlength="200" rows="3"></textarea></label>
+                  <label class="blko-vm-p7-field">{{ 'vm.gift_product.send_on' | t }}<input class="blko-vm-input" type="date" name="properties[Send on]"></label>
+                  <input type="hidden" name="properties[__shopify_offset]">
+                </fieldset>
+              </div>
+            {%- endif -%}
+            <button class="blko-vm-button" type="submit" data-added="{{ 'blko_vm.added' | t | escape }}"{% unless card.available %} disabled{% endunless %}>
+              {% if card.available %}{{ 'vm.gift_product.add_gift_card_to_bag' | t }}{% else %}{{ 'blko_vm.sold_out' | t }}{% endif %}
+            </button>
+            <span role="status" data-cart-status data-error="{{ 'blko_vm.cart_error' | t | escape }}"></span>
+          </form>
+        </blko-vm-gift-recipient>
+      </div>
+    {%- else -%}
+      <h1 class="blko-vm-h1">{{ 'blko_vm.gift_card' | t }}</h1>
+      <p>{{ 'vm.gift_product.unavailable' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.gift_product.name",
+  "settings": []
+}
+{% endschema %}

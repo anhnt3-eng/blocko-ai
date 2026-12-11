@@ -1,0 +1,23 @@
+<div id="shopify-section-overlay-group__quick-view" class="shopify-section shopify-section-group-overlay-group">
+{% render 'vm-asset', file: 'blko-vm-quick-view.css' %}
+{% render 'vm-asset', file: 'blko-vm-quick-view.js', module: true %}<blko-vm-quick-view class="blko-vm-scheme-porcelain" data-section="overlay-group__quick-view">
+  <dialog class="blko-vm-quick blko-vm-scheme-porcelain" aria-labelledby="QuickView-overlay-group__quick-view">
+    <header class="blko-vm-quick-header">
+      <h2 id="QuickView-overlay-group__quick-view">{{ 'vm.quick_view.quick_view' | t }}</h2>
+      <button type="button" class="blko-vm-quick-close" data-quick-close aria-label="{{ 'vm.quick_view.close_quick_view' | t }}" autofocus><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </header>
+    <div class="blko-vm-quick-content">
+      <p role="status"></p>
+      <div data-quick-content></div>
+      <a class="blko-vm-link blko-vm-quick-pdp" href="{% render 'vm-url', to: 'product' %}" data-quick-pdp>{{ 'vm.quick_view.view_product_details' | t }}</a>
+    </div>
+  </dialog>
+  
+</blko-vm-quick-view>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.quick_view.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "../blocks/**/*.liquid";
+@source "../snippets/**/*.liquid";
+@source "../templates/**/*.liquid";
+@source "../layout/**/*.liquid";
+/* velmae styles live in the plain css assets (blko-vm-*.css). Canvas compiles this file into assets/styles.min.css. */

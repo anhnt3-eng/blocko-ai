@@ -1,0 +1,345 @@
+<div id="shopify-section-header-group__mega-menu" class="shopify-section shopify-section-group-header-group">
+{% render 'vm-asset', file: 'blko-vm-mega-menu.css' %}
+{% render 'vm-asset', file: 'blko-vm-mega-menu.js', module: true %}
+
+<blko-vm-mega class="blko-vm-mega blko-vm-scheme-porcelain">
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-all" data-vm-mega-panel="all" role="region" aria-label="{{ 'vm.mega_menu.shop_all' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.shop_all_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-bestsellers" data-vm-mega-panel="bestsellers" role="region" aria-label="{{ 'vm.mega_menu.bestsellers' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-bestsellers' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.bestsellers_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.all_bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.brow' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-new" data-vm-mega-panel="new" role="region" aria-label="{{ 'vm.mega_menu.new' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-new' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-lip-treatment-oil--packshot.webp' %}" width="1024" height="1536" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.new_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.all_new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.brow' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-complexion" data-vm-mega-panel="complexion" role="region" aria-label="{{ 'vm.mega_menu.complexion' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-complexion' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--complexion.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.mega_menu.second_skin_tint' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.mega_menu.soft_cover_concealer' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-complexion-brush' %}">{{ 'vm.mega_menu.complexion_brush' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.complexion_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.all_complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.brow' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-cheek-and-lip" data-vm-mega-panel="cheek-and-lip" role="region" aria-label="{{ 'vm.mega_menu.cheek_and_lip' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.mega_menu.cheek_and_lip_balm' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-lip-treatment-oil' %}">{{ 'vm.mega_menu.lip_treatment_oil' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.cheek_and_lip_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.all_cheek_and_lip' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.brow' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-brow" data-vm-mega-panel="brow" role="region" aria-label="{{ 'vm.mega_menu.brow' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-brow' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--brow.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product-brow-set-gel' %}">{{ 'vm.mega_menu.brow_set_gel' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.brow_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.all_brow' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-skin-prep" data-vm-mega-panel="skin-prep" role="region" aria-label="{{ 'vm.mega_menu.skin_prep' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-skin-prep' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--skin-prep.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'product-barrier-serum' %}">{{ 'vm.mega_menu.barrier_serum' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-daily-moisturiser' %}">{{ 'vm.mega_menu.daily_moisturiser' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-melting-cleansing-balm' %}">{{ 'vm.mega_menu.melting_cleansing_balm' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.skin_prep_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-skin-prep' %}">{{ 'vm.mega_menu.all_skin_prep' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="blko-vm-mega-panel" id="blko-vm-mega-sets" data-vm-mega-panel="sets" role="region" aria-label="{{ 'vm.mega_menu.sets_and_gifts' | t }}" hidden>
+      <div class="blko-vm-container blko-vm-mega-grid">
+        <a class="blko-vm-mega-image" href="{% render 'vm-url', to: 'collection-sets' %}" tabindex="-1" aria-hidden="true">
+          
+            <img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--collection-banners--sets-and-kits.webp' %}" width="1536" height="658" sizes="220px" loading="lazy" alt="">
+          
+        </a>
+        <div class="blko-vm-mega-col">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.favourites' | t }}</h2>
+          <ul role="list">
+            
+              <li><a href="{% render 'vm-url', to: 'set' %}">{{ 'vm.mega_menu.prep_and_tint_set' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-travel-prep-kit' %}">{{ 'vm.mega_menu.travel_prep_kit' | t }}</a></li>
+            
+              <li><a href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.mega_menu.shade_sample_kit' | t }}</a></li>
+            
+          </ul>
+        </div>
+        <nav class="blko-vm-mega-col" aria-label="{{ 'vm.mega_menu.sets_and_gifts_collections' | t }}">
+          <h2 class="blko-vm-mega-heading">{{ 'vm.mega_menu.collections' | t }}</h2>
+          <ul role="list">
+            <li><a href="{% render 'vm-url', to: 'collection-sets' %}">{{ 'vm.mega_menu.all_sets_and_gifts' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-bestsellers' %}">{{ 'vm.mega_menu.bestsellers' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-new' %}">{{ 'vm.mega_menu.new' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-complexion' %}">{{ 'vm.mega_menu.complexion' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-cheek-and-lip' %}">{{ 'vm.mega_menu.cheek_and_lip' | t }}</a></li>
+
+                  <li><a href="{% render 'vm-url', to: 'collection-brow' %}">{{ 'vm.mega_menu.brow' | t }}</a></li>
+
+              <li><a href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.mega_menu.find_your_shade' | t }}</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+  
+</blko-vm-mega>
+
+</div>{% render 'vm-asset', file: 'blko-vm-mega-menu.css' %}
+{% render 'vm-asset', file: 'blko-vm-mega-menu.js', module: true %}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.mega_menu.name",
+  "settings": []
+}
+{% endschema %}

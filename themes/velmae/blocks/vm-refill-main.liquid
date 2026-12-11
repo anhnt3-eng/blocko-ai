@@ -1,0 +1,54 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+<section class="blko-vm-p7 blko-vm-care blko-vm-refill-main blko-vm-scheme-porcelain">
+  <div class="blko-vm-container">
+    <header class="blko-vm-care-refill-hero blko-vm-care-split">
+      <div>
+      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.refill_main.restock_your_skin_prep' | t }}</h1>
+      <p>{{ 'vm.refill_main.replace_the_serum_or_moisturiser_you' | t }}</p>
+      <a class="blko-vm-button blko-vm-button--outline" href="#vm-refill-products-refill-main">{{ 'vm.refill_main.browse_skin_prep' | t }}</a>
+      </div>
+        <figure class="blko-vm-care-photo blko-vm-care-refill-photo" data-vm-reveal="image">
+            <img src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" alt="{{ 'vm.refill_main.barrier_serum_and_daily_moisturiser_alon' | t | escape }}" width="1024" height="1536" fetchpriority="high">
+        </figure>
+    </header>
+      {%- capture refill_items -%}
+{%- assign refill_handles = 'barrier-serum,daily-moisturiser' | split: ',' -%}
+{%- for h in refill_handles -%}
+{%- assign p = all_products[h] -%}
+{%- if p == blank or p.title == blank -%}{%- continue -%}{%- endif -%}
+{%- assign pi = p.featured_image -%}
+<li class="blko-vm-care-product">
+<a href="{{ p.url }}" aria-label="{{ p.title | escape }}" data-vm-reveal="image">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 608 }}" alt="" width="608" height="{{ 608 | divided_by: pi.aspect_ratio | round }}" loading="lazy">{%- endif -%}</a>
+<div>
+<h3 class="blko-vm-h3">{{ p.title | escape }}</h3>
+{%- if p.metafields.custom.tagline.value != blank -%}<p>{{ p.metafields.custom.tagline.value | escape }}</p>{%- endif -%}
+<p>{% render 'blko-vm-price', variant: p.selected_or_first_available_variant, plain: true %}</p>
+<a class="blko-vm-link" href="{{ p.url }}">{{ 'vm.refill_main.view_product' | t: title: p.title | escape }}</a>
+</div>
+</li>
+{%- endfor -%}
+{%- endcapture -%}
+{%- if refill_items != blank -%}
+<div class="blko-vm-care-band" id="vm-refill-products-refill-main">
+        <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.refill_main.choose_what_to_replenish' | t }}</h2>
+        <ul class="blko-vm-care-grid" data-vm-reveal="stagger">{{ refill_items }}</ul>
+        <p><a class="blko-vm-link" href="{% render 'vm-url', to: 'collection' %}">{{ 'vm.refill_main.browse_all_products' | t }}</a></p>
+      </div>
+    {%- endif -%}
+<div class="blko-vm-care-band" data-vm-reveal="up">
+      <h2 class="blko-vm-h2">{{ 'vm.refill_main.plan_your_next_restock' | t }}</h2>
+      <details><summary>{{ 'vm.refill_main.how_do_i_find_the_product' | t }}</summary><p>{{ 'vm.refill_main.open_your_order_history_to_see' | t }}</p></details>
+      <details><summary>{{ 'vm.refill_main.can_i_buy_just_one' | t }}</summary><p>{{ 'vm.refill_main.check_the_product_page_for_current' | t }}</p></details>
+          <details><summary>{{ 'vm.refill_main.when_should_i_order_another_bottle' | t }}</summary><p>{{ 'vm.refill_main.check_the_bottle_before_it_runs' | t }}</p></details>
+      <p><a class="blko-vm-link" href="{% render 'vm-url', to: 'account' %}">{{ 'vm.refill_main.open_order_history' | t }}</a></p>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.refill_main.name",
+  "settings": []
+}
+{% endschema %}

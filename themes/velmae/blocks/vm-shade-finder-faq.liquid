@@ -1,0 +1,47 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}<section class="blko-vm-finder-faq blko-vm-scheme-porcelain">
+  <div class="blko-vm-container">
+      <div class="blko-vm-finder-routes" data-vm-reveal="stagger">
+        <h2 class="blko-vm-h2">{{ 'vm.shade_finder_faq.other_ways_to_choose' | t }}</h2>
+          <a class="blko-vm-finder-route" href="{% render 'vm-url', to: 'shades' %}#shade-wall">
+            <strong>{{ 'vm.shade_finder_faq.see_every_shade_side_by_side' | t }}</strong>
+            <span>{{ 'vm.shade_finder_faq.all_tint_and_concealer_shades_sorted' | t }}</span>
+            <span class="blko-vm-link" aria-hidden="true">{{ 'vm.shade_finder_faq.open_the_shade_guide' | t }}</span>
+          </a>
+          <a class="blko-vm-finder-route" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">
+            <strong>{{ 'vm.shade_finder_faq.shade_sample_kit' | t }}</strong>
+            <span>{{ 'vm.shade_finder_faq.try_shades_at_home_before_a' | t }} <span class="blko-vm-price">
+      $8
+    </span></span>
+            <span class="blko-vm-link" aria-hidden="true">{{ 'vm.shade_finder_faq.shop_the_kit' | t }}</span>
+          </a>
+      </div>
+    <div class="blko-vm-finder-test" data-vm-reveal="up">
+      <h2 class="blko-vm-h2">{{ 'vm.shade_finder_faq.try_it_in_daylight' | t }}</h2>
+      <ol data-vm-reveal="stagger">
+        <li><strong>{{ 'vm.shade_finder_faq.start_at_your_jaw' | t }}</strong> {{ 'vm.shade_finder_faq.place_a_small_stripe_of_each' | t }}</li>
+        <li><strong>{{ 'vm.shade_finder_faq.blend_the_edges' | t }}</strong> {{ 'vm.shade_finder_faq.leave_a_little_colour_in_the' | t }}</li>
+        <li><strong>{{ 'vm.shade_finder_faq.check_near_a_window' | t }}</strong> {{ 'vm.shade_finder_faq.start_with_the_shade_whose_edge' | t }}</li>
+      </ol>
+    </div>
+    <div class="blko-vm-p6-faq">
+      <h2 class="blko-vm-h2" data-vm-reveal="up">{{ 'vm.shade_finder_faq.before_you_pick' | t }}</h2>
+      <div data-vm-reveal="stagger">
+            <details data-vm-accordion>
+              <summary>{{ 'vm.shade_finder_faq.what_if_i_m_between_shades' | t }}</summary>
+              <div><p>{{ 'vm.shade_finder_faq.compare_both_along_your_jaw_in' | t }}</p></div>
+            </details>
+            <details data-vm-accordion>
+              <summary>{{ 'vm.shade_finder_faq.where_should_i_test_my_shade' | t }}</summary>
+              <div><p>{{ 'vm.shade_finder_faq.blend_a_small_amount_along_your' | t }}</p></div>
+            </details>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.shade_finder_faq.name",
+  "settings": []
+}
+{% endschema %}

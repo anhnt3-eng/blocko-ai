@@ -1,0 +1,202 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-collection-grid.css' %}
+{% render 'vm-asset', file: 'blko-vm-collection-grid.js', module: true %}
+{%- liquid
+  assign shelf = collection
+  if shelf == blank
+    assign shelf = collections.all
+  endif
+  assign per_page = per_page | default: 12
+  assign banner_handles = banner_handles | default: 'brow,cheek-and-lip,complexion,sets,skin-prep' | split: ','
+  assign sort = shelf.sort_by | default: shelf.default_sort_by
+  assign default_title = 'vm.collection_grid.shop_all' | t
+  assign block_id = 'collection-grid'
+-%}
+<section class="blko-vm-collection blko-vm-scheme-porcelain" aria-labelledby="Browse-{{ block_id }}">
+  <div class="blko-vm-collection-wrap">
+    {%- paginate shelf.products by per_page -%}
+      {%- liquid
+        assign banner_image = shelf.image
+        assign banner_file = ''
+        assign show_banner = false
+        if paginate.current_page == 1
+          if banner_image != blank
+            assign show_banner = true
+          elsif banner_handles contains shelf.handle
+            assign banner_slug = shelf.handle
+            if banner_slug == 'sets'
+              assign banner_slug = 'sets-and-kits'
+            endif
+            assign banner_file = 'blko-vm-_lifestyle--collection-banners--' | append: banner_slug | append: '.webp'
+            assign show_banner = true
+          endif
+        endif
+        assign filters_active = false
+        for filter in shelf.filters
+          if filter.active_values.size > 0
+            assign filters_active = true
+          endif
+          if filter.type == 'price_range'
+            if filter.min_value.value or filter.max_value.value
+              assign filters_active = true
+            endif
+          endif
+        endfor
+        assign clear_url = shelf.url | default: routes.all_products_collection_url
+        if sort != blank and sort != shelf.default_sort_by
+          assign clear_url = clear_url | append: '?sort_by=' | append: sort
+        endif
+        assign form_url = shelf.url | default: routes.all_products_collection_url
+        assign sheet_title = 'vm.collection_grid.sort' | t
+        if shelf.filters.size > 0
+          assign sheet_title = 'vm.collection_grid.filter_sort' | t
+        endif
+      -%}
+      <div class="blko-vm-collection-bar" data-vm-reveal="draw">
+        <nav class="blko-vm-collection-crumbs" aria-label="{{ 'vm.collection_grid.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'vm.collection_grid.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ shelf.title | default: default_title | escape }}</span>
+        </nav>
+        <div class="blko-vm-collection-summary">
+          <p class="blko-vm-collection-count">{{ 'vm.collection_grid.count' | t: count: paginate.items }}</p>
+          {%- for filter in shelf.filters -%}
+            {%- for value in filter.active_values -%}
+              <a class="blko-vm-collection-pill" href="{{ value.url_to_remove | escape }}" aria-label="{{ 'vm.collection_grid.remove' | t: label: value.label }}">{{ value.label | escape }} <span aria-hidden="true">&times;</span></a>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value or filter.max_value.value -%}
+                <a class="blko-vm-collection-pill" href="{{ filter.url_to_remove | escape }}">{{ 'vm.collection_grid.price' | t }} <span aria-hidden="true">&times;</span><span class="blko-vm-visually-hidden">{{ 'vm.collection_grid.remove_price' | t }}</span></a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if filters_active -%}
+            <a class="blko-vm-link blko-vm-collection-clear" href="{{ clear_url }}">{{ 'vm.collection_grid.clear_all' | t }}</a>
+          {%- endif -%}
+        </div>
+        <blko-vm-collection-filters class="blko-vm-collection-facets{% if shelf.filters.size == 0 %} blko-vm-collection-facets--sort{% endif %}">
+          <details>
+            <summary>{{ sheet_title }}</summary>
+            <form id="BrowseFilters-{{ block_id }}" action="{{ form_url }}" method="get">
+              <div class="blko-vm-collection-sheet-head">
+                <h2>{{ sheet_title }}</h2>
+                <button class="blko-vm-collection-sheet-close" type="button" data-filters-close aria-label="{{ 'vm.collection_grid.close_filters' | t }}" hidden>{% render 'blko-vm-icon', name: 'close' %}</button>
+              </div>
+              <label class="blko-vm-collection-sort">{{ 'vm.collection_grid.sort_by' | t }}
+                <select class="blko-vm-input" name="sort_by">
+                  {%- if shelf.sort_options.size > 0 -%}
+                    {%- for option in shelf.sort_options -%}
+                      <option value="{{ option.value | escape }}"{% if option.value == sort %} selected{% endif %}>{{ option.name | escape }}</option>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- assign sort_list = 'manual:featured|best-selling:best_selling|price-ascending:price_ascending|price-descending:price_descending|created-descending:newest|title-ascending:title_ascending' | split: '|' -%}
+                    {%- for pair in sort_list -%}
+                      {%- assign sort_pair = pair | split: ':' -%}
+                      {%- assign sort_key = 'vm.collection_grid.sorts.' | append: sort_pair[1] -%}
+                      <option value="{{ sort_pair[0] }}"{% if sort_pair[0] == sort %} selected{% endif %}>{{ sort_key | t }}</option>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </select>
+              </label>
+              {%- for filter in shelf.filters -%}
+                {%- assign active_count = filter.active_values.size | default: 0 -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.min_value.value or filter.max_value.value -%}
+                    {%- assign active_count = 1 -%}
+                  {%- endif -%}
+                {%- endif -%}
+                <details class="blko-vm-collection-group"{% if active_count > 0 %} open{% endif %}>
+                  <summary>{{ filter.label | escape }}{% if active_count > 0 %} <span class="blko-vm-small">({{ active_count }})</span>{% endif %}</summary>
+                  <div class="blko-vm-collection-options" role="group" aria-label="{{ filter.label | escape }}">
+                  {%- if filter.type == 'price_range' -%}
+                    {%- assign max = filter.range_max | divided_by: 100.0 -%}
+                    <div class="blko-vm-collection-prices">
+                      <label>{{ 'vm.collection_grid.from' | t }}<input class="blko-vm-input" type="number" inputmode="decimal" min="0" max="{{ max }}" step="0.01" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}"></label>
+                      <label>{{ 'vm.collection_grid.to' | t }}<input class="blko-vm-input" type="number" inputmode="decimal" min="0" max="{{ max }}" step="0.01" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}"></label>
+                    </div>
+                  {%- else -%}
+                    {%- for value in filter.values -%}
+                      <label class="blko-vm-collection-option">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
+                        <span>{{ value.label | escape }}</span>
+                        <span class="blko-vm-small">({{ value.count }})</span>
+                      </label>
+                    {%- endfor -%}
+                  {%- endif -%}
+                  </div>
+                </details>
+              {%- endfor -%}
+              <button class="blko-vm-button blko-vm-button--outline" type="submit">{{ 'vm.collection_grid.apply' | t }}</button>
+              {%- if filters_active -%}<a class="blko-vm-link blko-vm-collection-sheet-clear" href="{{ clear_url }}">{{ 'vm.collection_grid.clear_all' | t }}</a>{%- endif -%}
+              <button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-close hidden>{{ 'vm.collection_grid.show_count' | t: count: paginate.items }}</button>
+            </form>
+          </details>
+        </blko-vm-collection-filters>
+      </div>
+      <div class="blko-vm-collection-board{% if show_banner %} blko-vm-collection-board--banner{% endif %}">
+        <header class="blko-vm-collection-intro">
+          <h1 id="Browse-{{ block_id }}" class="blko-vm-collection-title" data-vm-reveal="lines">{{ shelf.title | default: default_title | escape }}</h1>
+          {%- if shelf.description != blank -%}
+            <p class="blko-vm-collection-line" data-vm-reveal="up">{{ shelf.description | strip_html | truncatewords: 30 | escape }}</p>
+          {%- endif -%}
+        </header>
+        {%- if show_banner -%}
+          <div class="blko-vm-collection-banner-frame" data-vm-reveal="image" data-vm-pan>
+            <div class="blko-vm-collection-banner-drift" data-vm-parallax>
+              {%- if banner_image != blank -%}
+                {{ banner_image | image_url: width: 1536 | image_tag: class: 'blko-vm-collection-banner', widths: '390,600,900,1200,1536', sizes: '(max-width: 989px) 100vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+              {%- else -%}
+                <img src="{% render 'blko-img-url', name: banner_file %}" width="1536" height="658" class="blko-vm-collection-banner" sizes="(max-width: 989px) 100vw, 50vw" loading="eager" fetchpriority="high" alt="">
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if shelf.products.size == 0 -%}
+          <div class="blko-vm-collection-empty" data-vm-reveal="up">
+            <h2 class="blko-vm-h3">{{ 'vm.collection_grid.empty_title' | t }}</h2>
+            {%- if filters_active -%}
+              <p>{{ 'vm.collection_grid.empty_filtered' | t }}</p>
+              <div class="blko-vm-collection-empty-actions">
+                <a class="blko-vm-button" href="{{ form_url }}">{{ 'vm.collection_grid.reset' | t }}</a>
+              </div>
+            {%- else -%}
+              <p>{{ 'vm.collection_grid.empty_collection' | t }}</p>
+              <div class="blko-vm-collection-empty-actions">
+                <a class="blko-vm-button" href="{{ routes.all_products_collection_url }}">{{ 'vm.collection_grid.browse_all' | t }}</a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <ul class="blko-vm-collection-grid" role="list">
+            {%- for item in shelf.products -%}
+              {%- assign card_id = block_id | append: '-collection-' | append: item.id -%}
+              <li class="blko-vm-collection-item" data-vm-reveal="up">
+                <div class="blko-vm-collection-card">
+                  {% render 'blko-vm-product-card', product: item, id: card_id, heading: 'h2', price_line: true %}
+                  {%- if item.metafields.custom.browse_badge.value != blank -%}
+                    <span class="blko-vm-collection-badge">{{ item.metafields.custom.browse_badge.value | escape }}</span>
+                  {%- endif -%}
+                  <a class="blko-vm-collection-quick" href="{{ item.url }}" data-vm-quick-trigger aria-label="{{ 'vm.collection_grid.quick_view_named' | t: title: item.title }}">{{ 'vm.collection_grid.quick_view' | t }}</a>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="blko-vm-collection-pages" aria-label="{{ 'vm.collection_grid.pages' | t }}">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.collection_grid.previous' | t }}</a>{%- endif -%}
+          <span>{{ 'vm.collection_grid.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.collection_grid.next' | t }}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.collection_grid.name",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 30, "step": 3, "default": 12 },
+    { "type": "text", "id": "banner_handles", "label": "Collection handles with a banner photo", "info": "Used when the collection has no image. Photos are theme files named blko-vm-_lifestyle--collection-banners--handle.webp", "default": "brow,cheek-and-lip,complexion,sets,skin-prep" }
+  ]
+}
+{% endschema %}

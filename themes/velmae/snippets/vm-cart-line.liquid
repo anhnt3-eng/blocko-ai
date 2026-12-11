@@ -1,0 +1,93 @@
+{%- doc -%}
+  One bag line, shared by the cart page and the cart drawer.
+  @param {object} item - Cart line item
+  @param {number} line_number - 1-based line position
+  @param {string} section_id - Bag id, for unique element ids
+  @param {string} [heading] - Heading tag of the product name: h2 (default, cart page) or h3 (drawer)
+{%- enddoc -%}
+{%- liquid
+  assign heading_tag = heading | default: 'h2'
+  assign shade_option = item.product.options_with_values.first
+  assign option_name = shade_option.name | downcase
+  assign is_gift = false
+  if item.properties._blko_vm_sample == '1'
+    assign is_gift = true
+  endif
+  assign swatch_lines = '01 Fair Cool = #F1D9C9<br />02 Fair Neutral = #E9CBB3<br />03 Light Warm = #DDB898<br />04 Light Neutral = #D2A784<br />05 Medium Cool = #C29170<br />06 Medium Warm = #AE7A5A<br />07 Tan Neutral = #96634A<br />08 Tan Warm = #7C4F3A<br />09 Deep Warm = #613C2D<br />10 Deep Neutral = #472B21<br />C1 Fair = #F1D9C9<br />C2 Light = #E9CBB3<br />C3 Light Medium = #DDB898<br />C4 Medium = #C9A07F<br />C5 Tan = #AE7A5A<br />C6 Tan Deep = #8E5F45<br />C7 Deep = #6B442F<br />C8 Very Deep = #4A2E22<br />Clay = #C88E7B<br />Rosewood = #A8615C<br />Berry = #7E3442<br />Sienna = #B5653F<br />Taupe = #8A7565<br />Espresso = #3E2A22<br />Sheer Rose = #D9928F' | split: '<br />'
+-%}
+<li class="blko-vm-bag-line" data-bag-line data-key="{{ item.key | escape }}" data-index="{{ line_number }}" data-variant="{{ item.variant_id }}" data-selling-plan="{{ item.selling_plan_allocation.selling_plan.id }}">
+  <a class="blko-vm-bag-image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}{{ item.image | image_url: width: 320 | image_tag: widths: '100,160,240,320', sizes: '(min-width: 900px) 120px, 84px', loading: 'lazy', alt: '' }}{%- endif -%}
+  </a>
+  <div class="blko-vm-bag-line-info">
+    <{{ heading_tag }}><a href="{{ item.url }}">{{ item.product.title | escape }}</a></{{ heading_tag }}>
+    {%- if option_name == 'shade' -%}
+      <p class="blko-vm-bag-shade">
+        {%- liquid
+          assign swatch = nil
+          assign shade_key = item.variant.option1 | strip | downcase
+          for value in shade_option.values
+            assign value_name = value.name | default: value
+            if value_name == item.variant.option1
+              assign swatch = value.swatch.color
+              break
+            endif
+          endfor
+          if swatch == blank
+            for line in swatch_lines
+              assign pair = line | split: '='
+              assign label_key = pair.first | strip | downcase
+              if label_key == shade_key and pair.size == 2
+                assign candidate = pair.last | strip | downcase
+                assign marker = candidate | slice: 0
+                assign residue = candidate | remove_first: '#' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f'
+                if marker == '#' and candidate.size == 7 and residue == blank
+                  assign swatch = candidate
+                endif
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {% if swatch != blank %}<span aria-hidden="true" style="--blko-vm-bag-swatch: {{ swatch | escape }};"></span>{% endif %}
+        {{ item.variant.option1 | escape }}</p>
+      {%- unless is_gift -%}
+        <details class="blko-vm-bag-shade-edit">
+          <summary>{{ 'vm.cart_line.change_shade' | t }}</summary>
+          <label for="BagShade-{{ section_id }}-{{ line_number }}" class="blko-vm-visually-hidden">{{ 'vm.cart_line.new_shade' | t: title: item.product.title }}</label>
+          <select id="BagShade-{{ section_id }}-{{ line_number }}" data-bag-shade>
+            {%- for variant in item.product.variants -%}
+              {%- if variant.option2 == item.variant.option2 and variant.option3 == item.variant.option3 -%}
+                <option value="{{ variant.id }}"{% if variant.id == item.variant_id %} selected{% elsif variant.available == false %} disabled{% endif %}>{{ variant.option1 | escape }}{% unless variant.available %} ({{ 'vm.cart_line.sold_out' | t }}){% endunless %}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+          <button class="blko-vm-button blko-vm-button--outline" type="button" data-bag-swap>{{ 'vm.cart_line.save_shade' | t }}</button>
+        </details>
+        <a class="blko-vm-bag-shade-fallback" href="{{ item.url }}">{{ 'vm.cart_line.view_shades' | t }}</a>
+      {%- endunless -%}
+    {%- elsif item.product.has_only_default_variant == false -%}
+      <p>{{ item.variant.title | escape }}</p>
+    {%- endif -%}
+    {%- if item.selling_plan_allocation -%}<p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
+    {%- for property in item.properties -%}
+      {%- assign prefix = property.first | slice: 0 -%}
+      {%- if property.last != blank and prefix != '_' -%}<p>{{ property.first | escape }}: {{ property.last | escape }}</p>{%- endif -%}
+    {%- endfor -%}
+    <div class="blko-vm-bag-line-controls">
+      {%- if is_gift -%}
+        <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+        <span>{{ 'vm.cart_line.sample_gift' | t }}</span>
+      {%- else -%}
+        <button type="button" data-bag-step="-1" aria-label="{{ 'vm.cart_line.decrease' | t: title: item.title }}">&minus;</button>
+        <label class="blko-vm-visually-hidden" for="BagQty-{{ section_id }}-{{ line_number }}">{{ 'vm.cart_line.quantity' | t: title: item.title }}</label>
+        <input id="BagQty-{{ section_id }}-{{ line_number }}" type="number" inputmode="numeric" min="0" step="1" name="updates[]" value="{{ item.quantity }}">
+        <button type="button" data-bag-step="1" aria-label="{{ 'vm.cart_line.increase' | t: title: item.title }}">+</button>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="blko-vm-bag-line-price">
+    {%- if is_gift and item.final_line_price == 0 -%}<strong class="blko-vm-bag-free">{{ 'vm.cart_line.free' | t }}</strong>{%- else -%}{% render 'blko-vm-price', amount: item.final_line_price, compare_at: item.original_line_price %}{%- endif -%}
+    <a href="{{ item.url_to_remove }}" data-bag-remove aria-label="{{ 'vm.cart_line.remove_item' | t: title: item.title }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 7h15M9 7V4.5h6V7m3 0-.8 12.5H6.8L6 7m4 3.5v6m4-6v6"/></svg></a>
+  </div>
+</li>

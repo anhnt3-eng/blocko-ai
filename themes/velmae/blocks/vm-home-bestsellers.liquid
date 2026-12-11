@@ -1,0 +1,74 @@
+{%- liquid
+  assign bs_handles = handles | default: 'bestsellers,complexion,cheek-and-lip' | split: ','
+  assign bs_catalog = collections.all.products
+  assign bs_tabs = ''
+-%}
+{%- capture bs_shelves -%}
+  {%- for bs_handle in bs_handles limit: 3 -%}
+    {%- liquid
+      assign bs_index = forloop.index
+      assign bs_key = bs_handle | strip
+      assign bs_collection = collections[bs_key]
+      assign bs_label = bs_collection.title
+      assign bs_products = bs_collection.products
+      if bs_products == blank
+        if bs_index > 1
+          continue
+        endif
+        assign bs_products = bs_catalog
+        assign bs_label = 'blko_vm.shop_all' | t
+      endif
+      assign bs_available = bs_products | where: 'available'
+      assign bs_sold = bs_products | where: 'available', false
+      assign bs_sorted = bs_available | concat: bs_sold
+    -%}
+    {%- capture bs_tab -%}<button type="button" id="Tab-bestsellers-{{ bs_index }}" data-tab aria-controls="Shelf-bestsellers-{{ bs_index }}">{{ bs_label | escape }}</button>{%- endcapture -%}
+    {%- assign bs_tabs = bs_tabs | append: bs_tab -%}
+    <div id="Shelf-bestsellers-{{ bs_index }}" class="blko-vm-home-bestsellers-panel" data-panel >
+      <h3 class="blko-vm-visually-hidden" data-shelf-heading>{{ bs_label | escape }}</h3>
+      <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="{{ 'blko_vm.shelf_products' | t: label: bs_label }}"{% if bs_index == 1 %} data-vm-reveal="stagger"{% endif %}>
+        {%- for bs_product in bs_sorted limit: 8 -%}
+          {%- liquid
+            assign bs_badge = bs_product.metafields.custom.merchandising_label.value
+            assign bs_variant = bs_product.selected_or_first_available_variant
+            if bs_badge == blank and bs_variant.compare_at_price > bs_variant.price
+              assign bs_badge = 'blko_vm.on_sale' | t
+            endif
+          -%}
+          <div class="blko-vm-home-bestsellers-item">
+            {%- if bs_badge != blank -%}<span class="blko-vm-home-bestsellers-label">{{ bs_badge | escape }}</span>{%- endif -%}
+            {%- assign bs_card_id = bs_index | append: '-' | append: forloop.index | prepend: 'bestsellers-shelf-' -%}
+            {% render 'blko-vm-product-card', product: bs_product, id: bs_card_id, compact: true, shelf: true %}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign bs_shelves = bs_shelves | strip -%}
+{% render 'vm-asset', file: 'blko-vm-home-bestsellers.css' %}
+{% render 'vm-asset', file: 'blko-vm-home-bestsellers.js', module: true %}
+{%- if bs_shelves != blank -%}
+<div class="shopify-section">
+<blko-vm-home-bestsellers class="blko-vm-home-bestsellers blko-vm-scheme-porcelain">
+  <div class="blko-vm-home-bestsellers-inner">
+    <div class="blko-vm-home-bestsellers-head">
+      <h2 class="blko-vm-home-bestsellers-title" data-vm-reveal="up">{{ 'vm.home_bestsellers.heading' | t }}</h2>
+      <div class="blko-vm-home-bestsellers-nav">
+        <div class="blko-vm-home-bestsellers-tabs" data-tabs aria-label="{{ 'blko_vm.product_collections' | t }}" hidden>{{ bs_tabs }}</div>
+        <a class="blko-vm-home-bestsellers-all" href="{{ routes.all_products_collection_url }}">{{ 'blko_vm.shop_all' | t }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="blko-vm-home-bestsellers-layout">
+      <div class="blko-vm-home-bestsellers-panels">{{ bs_shelves }}</div>
+    </div>
+  </div>
+</blko-vm-home-bestsellers>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.home_bestsellers.name",
+  "settings": []
+}
+{% endschema %}

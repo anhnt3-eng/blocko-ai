@@ -1,0 +1,13 @@
+{%- doc -%}
+  Loads one theme CSS or JS file from a block. Blocks call it for their own files, so a block works on any template.
+  Duplicates are harmless: the browser fetches one URL once, and a module script with the same URL runs once.
+  @param {string} file - exact asset file name, e.g. 'blko-vm-home-hero.css'
+  @param {boolean} [module] - true = <script type="module">
+{%- enddoc -%}
+{%- if file contains '.css' -%}
+  {{ file | asset_url | stylesheet_tag }}
+{%- elsif module -%}
+  <script type="module" src="{{ file | asset_url }}"></script>
+{%- else -%}
+  <script src="{{ file | asset_url }}" defer></script>
+{%- endif -%}

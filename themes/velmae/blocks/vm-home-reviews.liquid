@@ -1,0 +1,82 @@
+<div class="shopify-section">
+
+{% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
+  <section class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
+    <div class="blko-vm-home-reviews-inner">
+      <div class="blko-vm-home-reviews-body">
+        <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title" data-vm-reveal="up">{{ 'vm.home_reviews.worn_in_daylight' | t }}</h2>
+        
+        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reveal="stagger"><li class="blko-vm-home-reviews-item" >
+      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.two_pumps_and_it_just' | t }}</p></blockquote>
+      <div class="blko-vm-home-reviews-meta">
+        
+          <span class="blko-vm-home-reviews-shade">
+            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #c29170" aria-hidden="true"></span>
+            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.05_medium_cool' | t }}</span>
+          </span>
+        
+        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.medium_skin_cool_undertone' | t }}</span>
+        
+          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
+        
+      </div>
+      <p class="blko-vm-home-reviews-foot">
+        
+        <a href="{% render 'vm-url', to: 'product' %}">{{ 'vm.home_reviews.second_skin_tint' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
+      </p>
+    </li>
+
+    <li class="blko-vm-home-reviews-item" >
+      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.covers_the_redness_around_my' | t }}</p></blockquote>
+      <div class="blko-vm-home-reviews-meta">
+        
+          <span class="blko-vm-home-reviews-shade">
+            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #f1d9c9" aria-hidden="true"></span>
+            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.c1_fair' | t }}</span>
+          </span>
+        
+        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.fair_skin_some_redness' | t }}</span>
+        
+          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
+        
+      </div>
+      <p class="blko-vm-home-reviews-foot">
+        
+        <a href="{% render 'vm-url', to: 'product-soft-cover-concealer' %}">{{ 'vm.home_reviews.soft_cover_concealer' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
+      </p>
+    </li>
+
+    <li class="blko-vm-home-reviews-item" >
+      <blockquote class="blko-vm-home-reviews-quote"><p>{{ 'vm.home_reviews.one_shade_works_on_my' | t }}</p></blockquote>
+      <div class="blko-vm-home-reviews-meta">
+        
+          <span class="blko-vm-home-reviews-shade">
+            <span class="blko-vm-care-swatch" style="--blko-vm-swatch: #a8615c" aria-hidden="true"></span>
+            <span><span class="blko-vm-visually-hidden">{{ 'vm.home_reviews.wears_shade' | t }} </span>{{ 'vm.home_reviews.rosewood' | t }}</span>
+          </span>
+        
+        <span class="blko-vm-home-reviews-skin">{{ 'vm.home_reviews.deep_skin_warm_undertone' | t }}</span>
+        
+          <span class="blko-vm-home-reviews-stars" role="img" aria-label="{{ 'vm.home_reviews.5_out_of_5_stars' | t }}"><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span><span aria-hidden="true">{{ 'vm.home_reviews.text' | t }}</span></span>
+        
+      </div>
+      <p class="blko-vm-home-reviews-foot">
+        
+        <a href="{% render 'vm-url', to: 'product-cheek-lip-balm' %}">{{ 'vm.home_reviews.cheek_and_lip_balm' | t }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a>
+      </p>
+    </li></ul>
+        
+      </div>
+      
+        <figure class="blko-vm-home-reviews-photo" data-vm-reveal="image"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}" alt="{{ 'vm.home_reviews.woman_by_a_sunny_window' | t }}" width="1229" height="1536" loading="lazy"></figure>
+      
+    </div>
+  </section>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.home_reviews.name",
+  "settings": []
+}
+{% endschema %}

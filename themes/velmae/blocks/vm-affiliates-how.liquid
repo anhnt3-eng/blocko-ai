@@ -1,0 +1,53 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-affiliates.css' %}
+{% render 'vm-asset', file: 'blko-vm-affiliates.js' %}<section class="blko-vm-affiliates-how blko-vm-section blko-vm-scheme-porcelain" id="how-it-works" aria-labelledby="HowHeading-how">
+  <div class="blko-vm-container">
+    <div class="blko-vm-affiliates-how__head" data-vm-reveal="up">
+      <h2 class="blko-vm-h2" id="HowHeading-how">{{ 'vm.affiliates_how.how_it_works' | t }}</h2><p>{{ 'vm.affiliates_how.no_follower_minimum_we_look' | t }}</p></div><dl class="blko-vm-affiliates-facts" data-vm-reveal="stagger"><div >
+              <dt>{{ 'vm.affiliates_how.on_every_order_from_your' | t }}</dt>
+              <dd>{{ 'vm.affiliates_how.stat_commission' | t }}</dd>
+            </div><div >
+              <dt>{{ 'vm.affiliates_how.for_a_visit_to_turn' | t }}</dt>
+              <dd>{{ 'vm.affiliates_how.30_days' | t }}</dd>
+            </div><div >
+              <dt>{{ 'vm.affiliates_how.payouts_once_you_pass_25' | t }}</dt>
+              <dd>{{ 'vm.affiliates_how.monthly' | t }}</dd>
+            </div><div >
+              <dt>{{ 'vm.affiliates_how.for_your_audience_with_your' | t }}</dt>
+              <dd>{{ 'vm.affiliates_how.10_off' | t }}</dd>
+            </div></dl><blko-vm-step-player class="blko-vm-affiliates-steps" data-interval="7000">
+        <ol class="blko-vm-affiliates-steps__list" role="list"><li class="blko-vm-affiliates-step" data-step >
+              <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-apply" hidden>
+                <span class="blko-vm-affiliates-step__num">1</span>
+                <span>{{ 'vm.affiliates_how.apply_in_a_few_minutes' | t }}</span>
+                <span class="blko-vm-affiliates-step__bar" aria-hidden="true" data-vm-progress style="--vm-progress-time: 7s"><span></span></span>
+              </button>
+              <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">1</span>{{ 'vm.affiliates_how.apply_in_a_few_minutes' | t }}</h3>
+              <div class="blko-vm-affiliates-step__panel" id="Step-apply" data-step-panel>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.send_a_link_to_where' | t }}</p></div></div>
+            </li><li class="blko-vm-affiliates-step" data-step >
+              <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-kit" hidden>
+                <span class="blko-vm-affiliates-step__num">2</span>
+                <span>{{ 'vm.affiliates_how.get_your_kit' | t }}</span>
+                <span class="blko-vm-affiliates-step__bar" aria-hidden="true" data-vm-progress style="--vm-progress-time: 7s"><span></span></span>
+              </button>
+              <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">2</span>{{ 'vm.affiliates_how.get_your_kit' | t }}</h3>
+              <div class="blko-vm-affiliates-step__panel" id="Step-kit" data-step-panel>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.tell_us_your_shade_or' | t }}</p></div><figure class="blko-vm-affiliates-step__media"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--textures--concealer-on-applicator.webp' %}" alt="" width="1229" height="1536" loading="lazy"></figure></div>
+            </li><li class="blko-vm-affiliates-step" data-step >
+              <button class="blko-vm-affiliates-step__tab" type="button" data-step-tab aria-controls="Step-share" hidden>
+                <span class="blko-vm-affiliates-step__num">3</span>
+                <span>{{ 'vm.affiliates_how.share_and_earn' | t }}</span>
+                <span class="blko-vm-affiliates-step__bar" aria-hidden="true" data-vm-progress style="--vm-progress-time: 7s"><span></span></span>
+              </button>
+              <h3 class="blko-vm-h3 blko-vm-affiliates-step__title" data-step-title><span class="blko-vm-affiliates-step__num">3</span>{{ 'vm.affiliates_how.share_and_earn' | t }}</h3>
+              <div class="blko-vm-affiliates-step__panel" id="Step-share" data-step-panel>
+                <div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_how.post_your_link_and_code' | t }}</p></div><figure class="blko-vm-affiliates-step__media"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--textures--cleansing-balm-melting.webp' %}" alt="" width="1229" height="1536" loading="lazy"></figure></div>
+            </li></ol>
+      </blko-vm-step-player></div>
+</section></div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.affiliates_how.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,487 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "velmae",
+    "theme_version": "1.0.0",
+    "theme_author": "Blocko",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (wordmark)",
+        "info": "Falls back to the Velmae wordmark in Files."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "og_image",
+        "label": "Social sharing image"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cookie",
+        "label": "Show cookie bar",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_popup",
+        "label": "Show sign-up popup",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Store rules",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping from (whole units)",
+        "default": 45
+      },
+      {
+        "type": "number",
+        "id": "shipping_fee",
+        "label": "Shipping fee under the threshold (whole units)",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "gift_threshold",
+        "label": "Free gift from (whole units)",
+        "default": 60
+      },
+      {
+        "type": "text",
+        "id": "gift_product",
+        "label": "Gift product handle",
+        "default": "shade-sample-kit"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "type_scale",
+        "label": "Type scale",
+        "default": 1,
+        "min": 0.8,
+        "max": 1.4,
+        "step": 0.1
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "default": 1400,
+        "min": 1000,
+        "max": 1800,
+        "step": 20,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Section spacing",
+        "default": 0,
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "radius_button",
+        "label": "Button corners",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "radius_card",
+        "label": "Card corners",
+        "default": 8,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "radius_image",
+        "label": "Image corners",
+        "default": 8,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "radius_input",
+        "label": "Input corners",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_input_bg",
+        "label": "Color Input Bg",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_input_text",
+        "label": "Color Input Text",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_1",
+        "label": "Color Accent set 1",
+        "default": "#2B221C"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_2",
+        "label": "Color Accent set 2",
+        "default": "#A0532F"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_3",
+        "label": "Color Accent set 3",
+        "default": "#E7DCCD"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_1_text",
+        "label": "Color Accent set 1 Text",
+        "default": "#F4EEE6"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_2_text",
+        "label": "Color Accent set 2 Text",
+        "default": "#FBF8F3"
+      },
+      {
+        "type": "color",
+        "id": "color_pop_3_text",
+        "label": "Color Accent set 3 Text",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_bg",
+        "label": "Porcelain color bg",
+        "default": "#FDFBF8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_bg_alt",
+        "label": "Porcelain color bg alt",
+        "default": "#F1EAE0"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_background",
+        "label": "Porcelain color background",
+        "default": "#FDFBF8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_text",
+        "label": "Porcelain color text",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_text_muted",
+        "label": "Porcelain color text muted",
+        "default": "#6B5F56"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_border",
+        "label": "Porcelain color border",
+        "default": "#EAE3D9"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_accent",
+        "label": "Porcelain color accent",
+        "default": "#A0532F"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_accent_scheme",
+        "label": "Porcelain color accent scheme",
+        "default": "#A0532F"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_button",
+        "label": "Porcelain color button",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_button_text",
+        "label": "Porcelain color button text",
+        "default": "#FBF8F3"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_button_hover",
+        "label": "Porcelain color button hover",
+        "default": "#3B2F27"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_card",
+        "label": "Porcelain color card",
+        "default": "#F6F1EA"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_control",
+        "label": "Porcelain color control",
+        "default": "#8A7B6E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_sale",
+        "label": "Porcelain color sale",
+        "default": "#9C3B22"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_success",
+        "label": "Porcelain color success",
+        "default": "#3E6A47"
+      },
+      {
+        "type": "color",
+        "id": "scheme_porcelain_color_error",
+        "label": "Porcelain color error",
+        "default": "#9C3B22"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_bg",
+        "label": "Sand color bg",
+        "default": "#E7DCCD"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_bg_alt",
+        "label": "Sand color bg alt",
+        "default": "#DCCDBA"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_background",
+        "label": "Sand color background",
+        "default": "#E7DCCD"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_text",
+        "label": "Sand color text",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_text_muted",
+        "label": "Sand color text muted",
+        "default": "#5E5249"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_border",
+        "label": "Sand color border",
+        "default": "#D5C9B9"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_accent",
+        "label": "Sand color accent",
+        "default": "#93492A"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_accent_scheme",
+        "label": "Sand color accent scheme",
+        "default": "#93492A"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_button",
+        "label": "Sand color button",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_button_text",
+        "label": "Sand color button text",
+        "default": "#FBF8F3"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_button_hover",
+        "label": "Sand color button hover",
+        "default": "#3B2F27"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_card",
+        "label": "Sand color card",
+        "default": "#F4EEE6"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_control",
+        "label": "Sand color control",
+        "default": "#7F7064"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_sale",
+        "label": "Sand color sale",
+        "default": "#8E3520"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_success",
+        "label": "Sand color success",
+        "default": "#3A6343"
+      },
+      {
+        "type": "color",
+        "id": "scheme_sand_color_error",
+        "label": "Sand color error",
+        "default": "#8E3520"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_bg",
+        "label": "Espresso color bg",
+        "default": "#2B221C"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_bg_alt",
+        "label": "Espresso color bg alt",
+        "default": "#382D26"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_background",
+        "label": "Espresso color background",
+        "default": "#2B221C"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_text",
+        "label": "Espresso color text",
+        "default": "#F4EEE6"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_text_muted",
+        "label": "Espresso color text muted",
+        "default": "#CDBFB0"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_border",
+        "label": "Espresso color border",
+        "default": "#40362F"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_accent",
+        "label": "Espresso color accent",
+        "default": "#E09A74"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_accent_scheme",
+        "label": "Espresso color accent scheme",
+        "default": "#E09A74"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_button",
+        "label": "Espresso color button",
+        "default": "#F4EEE6"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_button_text",
+        "label": "Espresso color button text",
+        "default": "#241C17"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_button_hover",
+        "label": "Espresso color button hover",
+        "default": "#E7DCCD"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_card",
+        "label": "Espresso color card",
+        "default": "#382D26"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_control",
+        "label": "Espresso color control",
+        "default": "#A39282"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_sale",
+        "label": "Espresso color sale",
+        "default": "#F0A98A"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_success",
+        "label": "Espresso color success",
+        "default": "#A9CDA8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_espresso_color_error",
+        "label": "Espresso color error",
+        "default": "#F0A98A"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- assign block_id = 'login-register' -%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--login-register blko-vm-scheme-porcelain">
+<div class="blko-vm-container blko-vm-p7-login-layout">
+<div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.login_register.title' | t }}</h1><p class="blko-vm-small">{{ 'vm.login_register.lede' | t }}</p>
+{%- form 'create_customer' -%}
+{%- if form.errors -%}<div class="blko-vm-status blko-vm-small" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<label class="blko-vm-p7-field" for="{{ block_id }}-customer-first-name">{{ 'vm.login_register.first_name' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-first-name" name="customer[first_name]" type="text" autocomplete="given-name" value="{{ form.first_name }}"></label><label class="blko-vm-p7-field" for="{{ block_id }}-customer-last-name">{{ 'vm.login_register.last_name' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-last-name" name="customer[last_name]" type="text" autocomplete="family-name" value="{{ form.last_name }}"></label><label class="blko-vm-p7-field" for="{{ block_id }}-customer-email">{{ 'vm.login_register.email' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-email" name="customer[email]" type="email" autocomplete="email" value="{{ form.email }}" required></label><label class="blko-vm-p7-field" for="{{ block_id }}-customer-password">{{ 'vm.login_register.password' | t }}<input class="blko-vm-input" id="{{ block_id }}-customer-password" name="customer[password]" type="password" autocomplete="new-password" required></label>
+<button class="blko-vm-button" type="submit">{{ 'vm.login_register.submit' | t }}</button>
+{%- endform -%}</div>
+<aside class="blko-vm-care-aside" data-vm-reveal="up"><h2 class="blko-vm-h2">{{ 'vm.login_register.aside_title' | t }}</h2><p>{{ 'vm.login_register.aside_text' | t }}</p><p>{{ 'vm.login_register.have_account' | t }} <a class="blko-vm-link" href="{{ routes.account_login_url }}">{{ 'vm.login_register.sign_in' | t }}</a></p></aside>
+</div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.login_register.name",
+  "settings": []
+}
+{% endschema %}

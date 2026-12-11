@@ -1,0 +1,70 @@
+{% render 'vm-asset', file: 'blko-vm-cart.css' %}
+{% render 'vm-asset', file: 'blko-vm-cart.js', module: true %}
+{%- liquid
+  assign bag_id = 'cart-drawer'
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+-%}
+<blko-vm-bag class="blko-vm-bag blko-vm-bag--drawer blko-vm-scheme-porcelain" data-section="{{ bag_id }}" data-root="{{ root }}" data-bag-mode="drawer">
+  <dialog data-blko-vm-cart-drawer aria-labelledby="BagTitle-{{ bag_id }}">
+    <header class="blko-vm-bag-head">
+      <h2 id="BagTitle-{{ bag_id }}">{{ 'vm.cart_drawer.shopping_bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
+      <button class="blko-vm-bag-close" type="button" data-blko-vm-cart-close aria-label="{{ 'vm.cart_drawer.close_bag' | t }}" autofocus>{% render 'blko-vm-icon', name: 'close' %}</button>
+    </header>
+    <p class="blko-vm-bag-status" role="status" data-bag-status></p>
+    <div data-bag-content>
+      {%- if cart.item_count == 0 -%}
+        {% render 'vm-cart-empty', section_id: bag_id %}
+      {%- else -%}
+        <div class="blko-vm-bag-layout">
+          <div class="blko-vm-bag-items">
+            {% render 'vm-cart-offers', section_id: bag_id %}
+            <form action="{{ routes.cart_url }}" method="post" id="BagForm-{{ bag_id }}" data-bag-action="quantities">
+              <ul class="blko-vm-bag-lines" aria-label="{{ 'vm.cart_drawer.items_in_your_bag' | t }}">
+                {%- for item in cart.items -%}
+                  {% render 'vm-cart-line', item: item, line_number: forloop.index, section_id: bag_id, heading: 'h3' %}
+                {%- endfor -%}
+              </ul>
+            </form>
+            <details class="blko-vm-bag-promo" data-bag-js hidden>
+              <summary>{{ 'vm.cart_drawer.have_a_promo_code' | t }}</summary>
+              <form data-bag-action="code" hidden>
+                <label for="BagCode-{{ bag_id }}">{{ 'vm.cart_drawer.discount_code' | t }}</label>
+                <div class="blko-vm-bag-control-row">
+                  <input id="BagCode-{{ bag_id }}" name="code" type="text" autocomplete="off" required>
+                  {% assign apply_label = 'vm.cart_drawer.apply' | t %}{% render 'blko-vm-button', label: apply_label, type: 'submit', outline: true %}
+                </div>
+              </form>
+            </details>
+            {%- assign applied_codes = cart.discount_applications | where: 'type', 'discount_code' | map: 'title' | uniq -%}
+            {%- if applied_codes.size > 0 -%}
+              <ul data-bag-codes aria-label="{{ 'vm.cart_drawer.applied_codes' | t }}">
+                {%- for code in applied_codes -%}
+                  <li><button type="button" data-bag-code-remove="{{ code | escape }}">{{ 'vm.cart_drawer.remove_code' | t: code: code }}</button></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            <dl class="blko-vm-bag-rows">
+              <div><dt>{{ 'vm.cart_drawer.subtotal' | t }}</dt><dd>{{ cart.items_subtotal_price | money_with_currency }}</dd></div>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div><dt>{{ discount.title | escape }}</dt><dd>&minus;{{ discount.total_allocated_amount | money_with_currency }}</dd></div>
+              {%- endfor -%}
+              <div><dt>{{ 'vm.cart_drawer.shipping' | t }}</dt><dd>{{ 'vm.cart_drawer.calculated_at_checkout' | t }}</dd></div>
+              <div><dt>{{ 'vm.cart_drawer.taxes' | t }}</dt><dd>{{ 'vm.cart_drawer.calculated_at_checkout' | t }}</dd></div>
+            </dl>
+          </div>
+          <aside class="blko-vm-bag-summary" id="BagSummary-{{ bag_id }}" aria-label="{{ 'vm.cart_drawer.order_summary' | t }}" tabindex="-1">
+            <p class="blko-vm-bag-total"><strong>{{ 'vm.cart_drawer.estimated_total' | t }}</strong><strong>{{ cart.total_price | money_with_currency }}</strong></p>
+            <button class="blko-vm-button blko-vm-bag-checkout" type="submit" name="checkout" form="BagForm-{{ bag_id }}">{{ 'vm.cart_drawer.checkout' | t }}</button>
+            <a class="blko-vm-button blko-vm-button--outline blko-vm-bag-view" href="{{ routes.cart_url }}">{{ 'vm.cart_drawer.view_bag' | t }}</a>
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </dialog>
+</blko-vm-bag>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

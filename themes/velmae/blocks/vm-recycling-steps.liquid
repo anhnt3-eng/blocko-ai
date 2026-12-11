@@ -1,0 +1,44 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-recycling.css' %}
+<section class="blko-vm-recycling-steps blko-vm-scheme-espresso" aria-labelledby="VmRecycleSteps-recycling-steps">
+  <div class="blko-vm-container">
+    <header class="blko-vm-recycling-steps__head" data-vm-reveal="up">
+      <h2 id="VmRecycleSteps-recycling-steps" class="blko-vm-h2">{{ 'vm.recycling_steps.before_it_goes_in_the' | t }}</h2>
+      <div class="blko-vm-recycling-steps__intro"><p>{{ 'vm.recycling_steps.four_minutes_once_a_month' | t }}</p></div>
+    </header>
+    <ol class="blko-vm-recycling-steps__list" role="list">
+      
+        <li class="blko-vm-recycling-step" data-vm-reveal="blur" style="--vm-i: 0" >
+          <span class="blko-vm-recycling-step__no" aria-hidden="true">1</span>
+          <h3 class="blko-vm-recycling-step__title">{{ 'vm.recycling_steps.use_it_up' | t }}</h3>
+          <p>{{ 'vm.recycling_steps.stand_the_bottle_upside_down' | t }}</p>
+        </li>
+      
+        <li class="blko-vm-recycling-step" data-vm-reveal="blur" style="--vm-i: 2" >
+          <span class="blko-vm-recycling-step__no" aria-hidden="true">2</span>
+          <h3 class="blko-vm-recycling-step__title">{{ 'vm.recycling_steps.take_it_apart' | t }}</h3>
+          <p>{{ 'vm.recycling_steps.twist_off_pumps_and_droppers' | t }}</p>
+        </li>
+      
+        <li class="blko-vm-recycling-step" data-vm-reveal="blur" style="--vm-i: 4" >
+          <span class="blko-vm-recycling-step__no" aria-hidden="true">3</span>
+          <h3 class="blko-vm-recycling-step__title">{{ 'vm.recycling_steps.rinse_the_glass' | t }}</h3>
+          <p>{{ 'vm.recycling_steps.warm_water_lifts_tint_balm' | t }}</p>
+        </li>
+      
+        <li class="blko-vm-recycling-step" data-vm-reveal="blur" style="--vm-i: 6" >
+          <span class="blko-vm-recycling-step__no" aria-hidden="true">4</span>
+          <h3 class="blko-vm-recycling-step__title">{{ 'vm.recycling_steps.sort_or_send' | t }}</h3>
+          <p>{{ 'vm.recycling_steps.glass_and_paper_go_in' | t }}</p>
+        </li>
+      
+    </ol>
+  </div>
+</section>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.recycling_steps.name",
+  "settings": []
+}
+{% endschema %}

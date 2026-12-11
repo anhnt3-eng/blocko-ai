@@ -1,0 +1,107 @@
+{%- doc -%}
+  Head SEO block: title, description, canonical, robots (noindex on search, cart, account, password), Open Graph, Twitter. Rendered once from layout/theme.liquid.
+  A template may assign seo_title, seo_description or seo_image at its top level; the layout renders after the template so they are visible here.
+{%- enddoc -%}
+{%- liquid
+  assign meta_title = seo_title | default: page_title
+  assign meta_desc = seo_description | default: page_description | default: shop.description
+  if template.name == 'index' and seo_description == blank and page_description == blank
+    assign meta_desc = 'vm.seo.home_description' | t: name: shop.name
+  elsif template.name == 'collection' and meta_desc == blank
+    assign meta_desc = collection.description | strip_html
+    if meta_desc == blank
+      assign meta_desc = 'vm.seo.collection_description' | t: title: collection.title, name: shop.name
+    endif
+  elsif template.name == 'product' and meta_desc == blank
+    assign meta_desc = product.description | strip_html | truncate: 155
+  endif
+  assign og_kind = 'website'
+  if template.name == 'product'
+    assign og_kind = 'product'
+  elsif template.name == 'article'
+    assign og_kind = 'article'
+  endif
+  assign meta_image = seo_image | default: page_image
+  if meta_image == blank and template.name == 'product'
+    assign meta_image = product.featured_image
+  endif
+  if meta_image == blank and template.name == 'article'
+    assign meta_image = article.image
+  endif
+  if meta_image == blank and template.name == 'collection'
+    assign meta_image = collection.image
+  endif
+  assign noindex = false
+  if template.name == 'search' or template.name == 'cart' or template.name == 'password' or template.name contains 'customers/' or template.name == 'gift_card'
+    assign noindex = true
+  endif
+  if request.page_type contains 'customers'
+    assign noindex = true
+  endif
+  if template.name == 'page' and template.suffix == 'subscriptions-manage'
+    assign noindex = true
+  endif
+  assign rel_total = 0
+  if seo_page_size != blank
+    if template.name == 'collection'
+      assign rel_total = collection.products_count
+    elsif template.name == 'search'
+      assign rel_total = search.results_count
+    elsif template.name == 'blog'
+      assign rel_total = blog.articles_count
+    endif
+  endif
+  assign rel_pages = 1
+  if rel_total > 0
+    assign rel_pages = rel_total | divided_by: seo_page_size | plus: 1
+    assign rel_rest = rel_total | modulo: seo_page_size
+    if rel_rest == 0
+      assign rel_pages = rel_pages | minus: 1
+    endif
+  endif
+-%}
+<title>{{ meta_title | strip | escape }}{% unless meta_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}{% if current_page > 1 %} | {{ 'vm.seo.page_n' | t: n: current_page }}{% endif %}</title>
+{%- if meta_desc != blank %}
+<meta name="description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape }}">
+{%- endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if rel_pages > 1 and template.name != 'search' %}
+  {%- if current_page > 1 %}
+    {%- assign rel_prev = current_page | minus: 1 %}
+<link rel="prev" href="{% if rel_prev == 1 %}{{ canonical_url }}{% else %}{{ canonical_url }}?page={{ rel_prev }}{% endif %}">
+  {%- endif %}
+  {%- if current_page < rel_pages %}
+    {%- assign rel_next = current_page | plus: 1 %}
+<link rel="next" href="{{ canonical_url }}?page={{ rel_next }}">
+  {%- endif %}
+{%- endif %}
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:type" content="{{ og_kind }}">
+<meta property="og:title" content="{{ meta_title | strip | escape }}">
+<meta property="og:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if meta_image != blank %}
+<meta property="og:image" content="https:{{ meta_image | image_url: width: 1200 }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="{{ 1200 | divided_by: meta_image.aspect_ratio | round }}">
+<meta property="og:image:alt" content="{{ meta_image.alt | default: meta_title | escape }}">
+{%- elsif settings.og_image != blank %}
+<meta property="og:image" content="https:{{ settings.og_image | image_url: width: 1200 }}">
+{%- else %}
+{%- capture og_fallback %}{% render 'blko-img-url', name: 'blko-vm-_lifestyle--home--hero.webp' %}{% endcapture -%}
+{%- unless og_fallback contains '://' %}{% assign og_fallback = og_fallback | prepend: 'https:' %}{% endunless -%}
+<meta property="og:image" content="{{ og_fallback }}">
+{%- endif %}
+{%- if og_kind == 'product' %}
+<meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}">
+<meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title | strip | escape }}">
+<meta name="twitter:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+{%- if meta_image != blank %}
+<meta name="twitter:image" content="https:{{ meta_image | image_url: width: 1200 }}">
+{%- endif %}

@@ -1,0 +1,79 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-search-results.css' %}
+<section class="blko-vm-content blko-vm-content--blog-index blko-vm-scheme-porcelain">
+  <div class="blko-vm-content__wrap">
+    {%- paginate blog.articles by 12 -%}
+    {%- liquid
+      assign lead = blank
+      if paginate.current_page == 1 and current_tags.size == 0 and blog.articles.size > 0
+        assign lead = blog.articles.first
+      endif
+    -%}
+    <div class="blko-vm-content__blog-top">
+      <header class="blko-vm-content__mast">
+        <h1 class="blko-vm-display" data-vm-reveal="lines">{{ blog.title | escape }}</h1>
+        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ 'vm.journal_index.lede' | t }}</p>
+      </header>
+      {%- if blog.all_tags.size > 0 -%}
+        <nav class="blko-vm-content__chips" aria-label="{{ 'vm.journal_index.filter' | t }}" data-vm-reveal="up">
+          <a class="blko-vm-content__chip" href="{{ blog.url }}"{% if current_tags.size == 0 %} aria-current="page"{% endif %}>{{ 'vm.journal_index.all' | t }}</a>
+          {%- for tag in blog.all_tags -%}
+            <a class="blko-vm-content__chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+    {%- if blog.articles.size > 0 -%}
+      {%- if lead != blank -%}
+        <a class="blko-vm-content__lead" href="{{ lead.url }}">
+          {%- if lead.image -%}
+            <span class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
+              {{ lead.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 760px) 57vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: lead.image.alt | default: lead.title }}
+            </span>
+          {%- endif -%}
+          <div data-vm-reveal="up">
+            <h2 class="blko-vm-h2">{{ lead.title | escape }}</h2>
+            <p>{{ lead.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            <span class="blko-vm-content__more">{{ 'vm.journal_index.read_the_guide' | t }} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      {%- endif -%}
+      <ul class="blko-vm-content__articles" data-vm-reveal="stagger">
+        {%- for article in blog.articles -%}
+          {%- if lead == blank or article.id != lead.id -%}
+            <li>
+              <a class="blko-vm-content__article-card" href="{{ article.url }}">
+                {%- if article.image -%}
+                  <span class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
+                    {{ article.image | image_url: width: 1024 | image_tag: widths: '480, 768, 1024', sizes: '(min-width: 1050px) 32vw, (min-width: 760px) 48vw, 100vw', loading: 'lazy', alt: article.image.alt | default: article.title }}
+                  </span>
+                {%- endif -%}
+                {%- if article.tags.size > 0 -%}<span class="blko-vm-content__label">{{ article.tags.first | escape }}</span>{%- endif -%}
+                <h2 class="blko-vm-content__h3">{{ article.title | escape }}</h2>
+                <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="blko-vm-results-pages" aria-label="{{ 'vm.journal_index.pages' | t }}">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.journal_index.previous' | t }}</a>{%- endif -%}
+          <span>{{ 'vm.journal_index.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.journal_index.next' | t }}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="blko-vm-content__lede">{{ 'vm.journal_index.empty' | t }}</p>
+    {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.journal_index.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section class="blko-vm-planet-hero blko-vm-scheme-porcelain" aria-labelledby="VmPlanetHero-planet-hero">
+  <div class="blko-vm-container blko-vm-planet-hero__grid">
+    <div class="blko-vm-planet-hero__copy">
+      <h1 id="VmPlanetHero-planet-hero" class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.planet_hero.less_to' | t }}<br>{{ 'vm.planet_hero.throw_away' | t }}</h1>
+      
+        <div class="blko-vm-lead blko-vm-planet-hero__lead" data-vm-reveal="up"><p>{{ 'vm.planet_hero.glass_you_can_recycle_at' | t }}</p></div>
+
+        <div class="blko-vm-planet-hero__actions" data-vm-reveal="up">
+
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'recycling' %}">{{ 'vm.planet_hero.see_where_each_part_goes' | t }}</a>
+
+            <a class="blko-vm-link" href="{% render 'vm-url', to: 'refill' %}">{{ 'vm.planet_hero.refill_serum_and_moisturiser' | t }}</a>
+          
+        </div>
+      
+    </div>
+      <figure class="blko-vm-planet-hero__media" data-vm-reveal="image">
+        <div class="blko-vm-planet-hero__frame" data-vm-parallax data-vm-pan><img class="blko-vm-planet-hero__img" src="{% render 'blko-img-url', name: 'blko-vm-prep-and-tint-set--packshot.webp' %}" width="1024" height="1536" alt="{{ 'vm.planet_hero.paper_box_holding_three_glass' | t }}"></div>
+        <figcaption class="blko-vm-small">{{ 'vm.planet_hero.prep_and_tint_set_paper' | t }}</figcaption>
+      </figure>
+
+      <dl class="blko-vm-planet-hero__facts" data-vm-reveal="stagger">
+
+            <div >
+              <dt>{{ 'vm.planet_hero.packs_go_in_your_home' | t }}</dt>
+              <dd>{{ 'vm.planet_hero.9_of_12' | t }}</dd>
+            </div>
+
+            <div >
+              <dt>{{ 'vm.planet_hero.parcel_materials_are_paper' | t }}</dt>
+              <dd>{{ 'vm.planet_hero.3_of_3' | t }}</dd>
+            </div>
+
+            <div >
+              <dt>{{ 'vm.planet_hero.products_you_can_refill_on' | t }}</dt>
+              <dd>2</dd>
+            </div>
+
+      </dl>
+    
+  </div>
+</section>
+
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.planet_hero.name",
+  "settings": []
+}
+{% endschema %}

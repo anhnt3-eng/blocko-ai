@@ -1,0 +1,62 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section class="blko-vm-pro-apply blko-vm-section blko-vm-scheme-espresso" id="apply" aria-labelledby="ApplyHeading-apply">
+  <div class="blko-vm-container blko-vm-pro-apply__grid">
+    <div class="blko-vm-pro-apply__info">
+      <h2 class="blko-vm-h2" id="ApplyHeading-apply" data-vm-reveal="up">{{ 'vm.pro_apply.apply' | t }}</h2><div class="blko-vm-pro-rte" data-vm-reveal="up"><p>{{ 'vm.pro_apply.tell_us_a_little_about' | t }}</p></div><h3 class="blko-vm-label blko-vm-pro-apply__sub">{{ 'vm.pro_apply.what_we_ask_for' | t }}</h3>
+        <ul class="blko-vm-pro-apply__needs" role="list" data-vm-reveal="stagger"><li >{{ 'vm.pro_apply.paid_work_in_makeup_skin' | t }}</li><li >{{ 'vm.pro_apply.a_portfolio_salon_page_or' | t }}</li><li >{{ 'vm.pro_apply.a_trade_card_license_or' | t }}</li></ul><h3 class="blko-vm-label blko-vm-pro-apply__sub">{{ 'vm.pro_apply.questions' | t }}</h3>
+        <div class="blko-vm-pro-apply__faq"><details >
+                <summary><span>{{ 'vm.pro_apply.can_i_resell_products' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+                <div class="blko-vm-pro-rte"><p>{{ 'vm.pro_apply.pro_pricing_is_for_your' | t }}</p></div>
+              </details><details >
+                <summary><span>{{ 'vm.pro_apply.i_m_still_training' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+                <div class="blko-vm-pro-rte"><p>{{ 'vm.pro_apply.beauty_school_students_can_apply' | t }}</p></div>
+              </details><details >
+                <summary><span>{{ 'vm.pro_apply.how_long_does_membership_last' | t }}</span><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5"/></svg>
+</summary>
+                <div class="blko-vm-pro-rte"><p>{{ 'vm.pro_apply.12_months_we_check_in' | t }}</p></div>
+              </details></div></div>
+
+    <div class="blko-vm-pro-apply__panel" data-vm-reveal="up">{% form 'contact', id: 'ProApply-apply', class: 'blko-vm-pro-form' %}
+          <h3 class="blko-vm-h3">{{ 'vm.pro_apply.your_details' | t }}</h3><input type="hidden" name="contact[Form]" value="Pro application">
+            <div class="blko-vm-pro-form__row">
+              <label>
+                <span>{{ 'vm.pro_apply.full_name' | t }}</span>
+                <input class="blko-vm-input" type="text" name="contact[name]" autocomplete="name" required value="">
+              </label>
+              <label>
+                <span>{{ 'vm.pro_apply.email' | t }}</span>
+                <input class="blko-vm-input" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" value="">
+              </label>
+            </div>
+            <div class="blko-vm-pro-form__row"><label>
+                  <span>{{ 'vm.pro_apply.your_work' | t }}</span>
+                  <select class="blko-vm-input" name="contact[Your work]" required>
+                    <option value="">{{ 'vm.pro_apply.choose_one' | t }}</option><option>{{ 'vm.pro_apply.makeup_artist' | t }}</option><option>{{ 'vm.pro_apply.esthetician' | t }}</option><option>{{ 'vm.pro_apply.salon_or_spa' | t }}</option><option>{{ 'vm.pro_apply.beauty_school_educator' | t }}</option><option>{{ 'vm.pro_apply.other' | t }}</option></select>
+                </label><label>
+                <span>{{ 'vm.pro_apply.city' | t }}</span>
+                <input class="blko-vm-input" type="text" name="contact[City]" autocomplete="address-level2">
+              </label>
+            </div>
+            <label>
+              <span>{{ 'vm.pro_apply.portfolio_or_social_link' | t }}</span>
+              <input class="blko-vm-input" type="url" name="contact[Portfolio]" inputmode="url" placeholder="{{ 'vm.pro_apply.https' | t }}">
+            </label>
+            <label>
+              <span>{{ 'vm.pro_apply.tell_us_about_your_work' | t }}</span>
+              <textarea class="blko-vm-input" name="contact[body]" rows="4"></textarea>
+            </label><label class="blko-vm-pro-form__check">
+                <input type="checkbox" name="contact[Consent]" value="Yes" required>
+                <span>{{ 'vm.pro_apply.i_buy_for_my_own' | t }}</span>
+              </label><button class="blko-vm-button" type="submit">{{ 'vm.pro_apply.send_application' | t }}</button><p class="blko-vm-small">{{ 'vm.pro_apply.we_only_use_these_details' | t }}</p>{%- if form.posted_successfully? -%}<p class="blko-vm-small" role="status">{{ 'vm.pro_apply.form_sent' | t }}</p>{%- endif -%}{%- if form.errors -%}<p class="blko-vm-small" role="alert">{{ 'vm.pro_apply.form_error' | t }}</p>{%- endif -%}{% endform %}</div>
+  </div>
+</section>
+</div>
+        
+      
+{% schema %}
+{
+  "name": "t:blko_schema.vm.pro_apply.name",
+  "settings": []
+}
+{% endschema %}

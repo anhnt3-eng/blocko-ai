@@ -1,0 +1,59 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-affiliates.css' %}<section class="blko-vm-affiliates-apply blko-vm-section blko-vm-scheme-porcelain" id="apply" aria-labelledby="AffApplyHeading-apply">
+  <div class="blko-vm-container">
+    <div class="blko-vm-affiliates-apply__card" data-vm-reveal="settle">
+      <div class="blko-vm-affiliates-apply__intro">
+        <h2 class="blko-vm-h2" id="AffApplyHeading-apply">{{ 'vm.affiliates_apply.apply' | t }}</h2><div class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.tell_us_where_you_post' | t }}</p></div></div>{% form 'contact', id: 'AffiliateApply-apply', class: 'blko-vm-affiliates-form' %}<input type="hidden" name="contact[Form]" value="Affiliate application">
+            <label>
+              <span>{{ 'vm.affiliates_apply.full_name' | t }}</span>
+              <input class="blko-vm-input" type="text" name="contact[name]" autocomplete="name" required value="">
+            </label>
+            <label>
+              <span>{{ 'vm.affiliates_apply.email' | t }}</span>
+              <input class="blko-vm-input" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" value="">
+            </label><label>
+                <span>{{ 'vm.affiliates_apply.where_you_post' | t }}</span>
+                <select class="blko-vm-input" name="contact[Where you post]" required>
+                  <option value="">{{ 'vm.affiliates_apply.choose_one' | t }}</option><option>{{ 'vm.affiliates_apply.short_video' | t }}</option><option>{{ 'vm.affiliates_apply.photos' | t }}</option><option>{{ 'vm.affiliates_apply.blog_or_newsletter' | t }}</option><option>{{ 'vm.affiliates_apply.other' | t }}</option></select>
+              </label><label>
+              <span>{{ 'vm.affiliates_apply.link_to_your_channel' | t }}</span>
+              <input class="blko-vm-input" type="url" name="contact[Channel link]" inputmode="url" placeholder="{{ 'vm.affiliates_apply.https' | t }}" required>
+            </label>
+            <label class="blko-vm-affiliates-form__wide">
+              <span>{{ 'vm.affiliates_apply.anything_we_should_know' | t }}</span>
+              <textarea class="blko-vm-input" name="contact[body]" rows="3"></textarea>
+            </label><label class="blko-vm-affiliates-form__check blko-vm-affiliates-form__wide">
+                <input type="checkbox" name="contact[Guidelines]" value="Agreed" required>
+                <span>{{ 'vm.affiliates_apply.i_ve_read_the_posting_guidelines' | t }}</span>
+              </label><div class="blko-vm-affiliates-form__wide blko-vm-affiliates-form__submit">
+              <button class="blko-vm-button" type="submit">{{ 'vm.affiliates_apply.send_application' | t }}</button><p class="blko-vm-small">{{ 'vm.affiliates_apply.we_reply_either_way' | t }}</p></div>{%- if form.posted_successfully? -%}<p class="blko-vm-small" role="status">{{ 'vm.affiliates_apply.form_sent' | t }}</p>{%- endif -%}{%- if form.errors -%}<p class="blko-vm-small" role="alert">{{ 'vm.affiliates_apply.form_error' | t }}</p>{%- endif -%}{% endform %}</div><div class="blko-vm-affiliates-faq">
+        <h3 class="blko-vm-h3" data-vm-reveal="up">{{ 'vm.affiliates_apply.questions' | t }}</h3>
+        <dl class="blko-vm-affiliates-faq__grid" data-vm-reveal="stagger"><div >
+                <dt>{{ 'vm.affiliates_apply.is_there_a_follower_minimum' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.no_we_look_at_how' | t }}</p></dd>
+              </div><div >
+                <dt>{{ 'vm.affiliates_apply.how_do_i_see_what' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.you_get_a_dashboard_with' | t }}</p></dd>
+              </div><div >
+                <dt>{{ 'vm.affiliates_apply.when_do_i_get_paid' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.monthly_once_your_balance_passes' | t }}</p></dd>
+              </div><div >
+                <dt>{{ 'vm.affiliates_apply.what_if_the_shade_you' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.tell_us_and_we_ll_swap' | t }}</p></dd>
+              </div><div >
+                <dt>{{ 'vm.affiliates_apply.can_i_work_with_other' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.yes_we_only_ask_that' | t }}</p></dd>
+              </div><div >
+                <dt>{{ 'vm.affiliates_apply.how_do_i_leave' | t }}</dt>
+                <dd class="blko-vm-affiliates-rte"><p>{{ 'vm.affiliates_apply.write_to_us_any_time' | t }}</p></dd>
+              </div></dl>
+      </div></div>
+</section>
+</div>
+        
+      
+{% schema %}
+{
+  "name": "t:blko_schema.vm.affiliates_apply.name",
+  "settings": []
+}
+{% endschema %}

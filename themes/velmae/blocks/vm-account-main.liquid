@@ -1,0 +1,98 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
+{% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{%- if customer != blank -%}
+{%- liquid
+  assign last_item = blank
+  assign last_value = blank
+  for order in customer.orders limit: 10
+    for item in order.line_items
+      assign opt_name = item.product.options.first | downcase
+      if last_item == blank and opt_name == 'shade'
+        assign last_item = item
+      endif
+    endfor
+  endfor
+  if last_item != blank
+    for value in last_item.product.options_with_values.first.values
+      if value == last_item.variant.option1
+        assign last_value = value
+      endif
+    endfor
+  endif
+-%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--account-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container">
+<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.account_main.title' | t }}</h1>
+<p>{{ 'vm.account_main.lede' | t }}</p>
+    <div class="blko-vm-care-dashboard" data-vm-reveal="stagger">
+      <section class="blko-vm-care-panel">
+        <h2 class="blko-vm-h3">{{ 'vm.account_main.profile' | t }}</h2>
+        <p class="blko-vm-care-account-name">{{ customer.name | default: customer.email | escape }}</p>
+        <p class="blko-vm-small">{{ customer.email | escape }}</p>
+      </section>
+      {%- if last_item != blank -%}
+      <section class="blko-vm-care-panel">
+        <h2 class="blko-vm-h3">{{ 'vm.account_main.last_shade' | t }}</h2>
+          <p class="blko-vm-care-shade-label">
+            {%- assign swatch = '' -%}
+            {%- if last_value != blank -%}{%- capture swatch %}{% render 'blko-vm-shade-colour', value: last_value %}{% endcapture -%}{%- endif -%}
+            {%- if swatch != blank -%}<span class="blko-vm-care-swatch" style="--blko-vm-swatch: {{ swatch | strip }}" aria-hidden="true"></span>{%- endif %}
+            <span>{{ last_item.variant.title | escape }}</span>
+          </p>
+          <p class="blko-vm-small">{{ last_item.product.title | escape }}</p>
+          {%- if last_item.variant.available -%}
+            <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
+              <input type="hidden" name="id" value="{{ last_item.variant_id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button class="blko-vm-button blko-vm-button--outline" type="submit" data-added="{{ 'blko_vm.added' | t | escape }}">{{ 'vm.account_main.reorder_shade_plain' | t }}</button>
+              <span role="status" data-cart-status data-error="{{ 'vm.account_main.add_error' | t | escape }}"></span>
+            </form>
+          {%- endif -%}
+      </section>
+      {%- endif -%}
+      <nav class="blko-vm-care-panel" aria-label="{{ 'vm.account_main.links_label' | t }}">
+        <h2 class="blko-vm-h3">{{ 'vm.account_main.quick_links' | t }}</h2>
+        <ul>
+          <li><a class="blko-vm-link" href="{% render 'vm-url', to: 'wishlist' %}">{{ 'vm.account_main.saved' | t }}</a></li>
+          <li><a class="blko-vm-link" href="{{ routes.account_addresses_url }}">{{ 'vm.account_main.addresses' | t }}</a></li>
+          <li><a class="blko-vm-link" href="{{ routes.account_logout_url }}">{{ 'vm.account_main.sign_out' | t }}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <h2 class="blko-vm-h2">{{ 'vm.account_main.order_history' | t }}</h2>
+    {%- if customer.orders.size > 0 -%}
+      {%- if template.name == 'customers/account' -%}
+        {%- paginate customer.orders by 10 -%}
+          {% render 'vm-account-orders', orders: customer.orders %}
+          {%- if paginate.pages > 1 -%}
+            <nav class="blko-vm-results-pages" aria-label="{{ 'vm.account_main.pages' | t }}">
+              {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.account_main.previous' | t }}</a>{%- endif -%}
+              <span>{{ 'vm.account_main.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+              {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.account_main.next' | t }}</a>{%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        {% render 'vm-account-orders', orders: customer.orders, limit: 10 %}
+      {%- endif -%}
+    {%- else -%}
+      <p>{{ 'vm.account_main.no_orders' | t }} <a class="blko-vm-link" href="{{ routes.all_products_collection_url }}">{{ 'vm.account_main.shop' | t }}</a></p>
+    {%- endif -%}
+</div>
+</section>
+{%- else -%}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--account-main blko-vm-scheme-porcelain">
+<div class="blko-vm-container">
+<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.account_main.title' | t }}</h1>
+<p>{{ 'vm.account_main.sign_in_text' | t }}</p>
+<a class="blko-vm-button" href="{{ routes.account_login_url }}">{{ 'vm.account_main.sign_in' | t }}</a>
+</div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.account_main.name",
+  "settings": []
+}
+{% endschema %}

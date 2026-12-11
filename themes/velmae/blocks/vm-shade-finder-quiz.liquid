@@ -1,0 +1,185 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}
+{% render 'vm-asset', file: 'blko-vm-finder-quiz.js', module: true %}
+<blko-vm-finder-quiz class="blko-vm-finder-quiz blko-vm-scheme-porcelain" aria-labelledby="VmP6-finder-quiz" data-t-question="{{ 'vm.shade_finder_quiz.question_of' | t | escape }}" data-t-results="{{ 'vm.shade_finder_quiz.your_results' | t | escape }}" data-t-sold-out="{{ 'vm.shade_finder_quiz.sold_out' | t | escape }}" data-t-add="{{ 'vm.shade_finder_quiz.add_to_bag' | t | escape }}">
+  <div class="blko-vm-container blko-vm-finder-shell"><header class="blko-vm-finder-header">
+      <h1 id="VmP6-finder-quiz" class="blko-vm-visually-hidden">{{ 'vm.shade_finder_quiz.find_your_shade' | t }}</h1>
+    </header>
+    <div data-finder-fallback class="blko-vm-finder-fallback">
+      <p>{{ 'vm.shade_finder_quiz.compare_shades_by_depth_in_the' | t }}</p>
+      <a class="blko-vm-button" href="{% render 'vm-url', to: 'shades' %}#shade-wall">{{ 'vm.shade_finder_quiz.browse_the_shade_guide' | t }}</a>
+      <a class="blko-vm-link" href="{% render 'vm-url', to: 'product-shade-sample-kit' %}">{{ 'vm.shade_finder_quiz.or_try_shade_sample_kit' | t }}</a>
+    </div>
+    <div class="blko-vm-finder-workbench" data-finder-quiz hidden>
+      <div class="blko-vm-finder-progress">
+        <button type="button" class="blko-vm-finder-back blko-vm-link" data-finder-back hidden>{{ 'vm.shade_finder_quiz.back' | t }}</button>
+        <span data-finder-step aria-live="polite"></span>
+      </div>
+      <div class="blko-vm-finder-meter" aria-hidden="true"><span></span></div>
+      <fieldset data-finder-panel="depth">
+        <legend tabindex="-1" class="blko-vm-h2">{{ 'vm.shade_finder_quiz.which_is_closest_to_your_skin' | t }}</legend>
+        <p class="blko-vm-finder-instruction">{{ 'vm.shade_finder_quiz.compare_the_photos_with_your_jaw' | t }}</p>
+        <div class="blko-vm-finder-portraits" data-vm-reveal="stagger">
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="0" aria-label="{{ 'vm.shade_finder_quiz.fair' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-1.webp' %}" width="206" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="1" aria-label="{{ 'vm.shade_finder_quiz.light' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-2.webp' %}" width="214" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="light" data-finder-depth-index="2" aria-label="{{ 'vm.shade_finder_quiz.golden_light' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-3.webp' %}" width="215" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="3" aria-label="{{ 'vm.shade_finder_quiz.light_medium' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-4.webp' %}" width="206" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="4" aria-label="{{ 'vm.shade_finder_quiz.medium' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-5.webp' %}" width="214" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="medium" data-finder-depth-index="5" aria-label="{{ 'vm.shade_finder_quiz.rich_medium' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-6.webp' %}" width="215" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="6" aria-label="{{ 'vm.shade_finder_quiz.tan' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-7.webp' %}" width="206" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="7" aria-label="{{ 'vm.shade_finder_quiz.deep' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-8.webp' %}" width="214" height="210" alt="">
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="deep" data-finder-depth-index="8" aria-label="{{ 'vm.shade_finder_quiz.very_deep' | t | escape }}">
+                <img src="{% render 'blko-img-url', name: 'blko-vm-finder-depth-9.webp' %}" width="215" height="210" alt="">
+            </button>
+        </div>
+      </fieldset>
+      <fieldset data-finder-panel="undertone" hidden>
+        <legend tabindex="-1" class="blko-vm-h2">{{ 'vm.shade_finder_quiz.let_s_narrow_it_down' | t }}</legend>
+        <p class="blko-vm-finder-instruction">{{ 'vm.shade_finder_quiz.which_undertone_looks_closest_to_your' | t }}</p>
+        <div class="blko-vm-finder-refine">
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="cool" data-finder-refine-index="0" aria-label="{{ 'vm.shade_finder_quiz.rosy' | t | escape }}">
+              <span class="blko-vm-finder-sample" aria-hidden="true"></span>
+              <span class="blko-vm-finder-tone-label">{{ 'vm.shade_finder_quiz.rosy' | t }}</span>
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="cool-neutral" data-finder-refine-index="1" aria-label="{{ 'vm.shade_finder_quiz.rosy_neutral' | t | escape }}">
+              <span class="blko-vm-finder-sample" aria-hidden="true"></span>
+              <span class="blko-vm-finder-tone-label">{{ 'vm.shade_finder_quiz.rosy_neutral' | t }}</span>
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="neutral" data-finder-refine-index="2" aria-label="{{ 'vm.shade_finder_quiz.neutral' | t | escape }}">
+              <span class="blko-vm-finder-sample" aria-hidden="true"></span>
+              <span class="blko-vm-finder-tone-label">{{ 'vm.shade_finder_quiz.neutral' | t }}</span>
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="warm-neutral" data-finder-refine-index="3" aria-label="{{ 'vm.shade_finder_quiz.golden_neutral' | t | escape }}">
+              <span class="blko-vm-finder-sample" aria-hidden="true"></span>
+              <span class="blko-vm-finder-tone-label">{{ 'vm.shade_finder_quiz.golden_neutral' | t }}</span>
+            </button>
+            <button type="button" class="blko-vm-finder-tile" data-finder-answer="warm" data-finder-refine-index="4" aria-label="{{ 'vm.shade_finder_quiz.golden' | t | escape }}">
+              <span class="blko-vm-finder-sample" aria-hidden="true"></span>
+              <span class="blko-vm-finder-tone-label">{{ 'vm.shade_finder_quiz.golden' | t }}</span>
+            </button>
+        </div>
+        <button type="button" class="blko-vm-finder-back blko-vm-link" data-finder-answer="">{{ 'vm.shade_finder_quiz.i_m_not_sure' | t }}</button>
+      </fieldset>
+      <fieldset data-finder-panel="sun" hidden>
+        <legend tabindex="-1" class="blko-vm-h2">{{ 'vm.shade_finder_quiz.how_does_your_skin_change_in' | t }}</legend>
+        <div class="blko-vm-finder-options">
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="lighter">{{ 'vm.shade_finder_quiz.it_stays_about_the_same' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="deeper">{{ 'vm.shade_finder_quiz.it_gets_a_little_deeper' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="deeper">{{ 'vm.shade_finder_quiz.it_gets_much_deeper' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="">{{ 'vm.shade_finder_quiz.i_m_not_sure' | t }}</button>
+        </div>
+      </fieldset>
+      <fieldset data-finder-panel="finish" hidden>
+        <legend tabindex="-1" class="blko-vm-h2">{{ 'vm.shade_finder_quiz.how_do_you_like_your_base' | t }}</legend>
+        <div class="blko-vm-finder-options">
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="tint">{{ 'vm.shade_finder_quiz.sheer_with_a_soft_sheen' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="concealer">{{ 'vm.shade_finder_quiz.soft_coverage_where_i_want_it' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-answer="">{{ 'vm.shade_finder_quiz.i_m_open_to_either' | t }}</button>
+        </div>
+      </fieldset>
+      <fieldset data-finder-panel="current" hidden>
+        <legend tabindex="-1" class="blko-vm-h2">{{ 'vm.shade_finder_quiz.already_wear_one_of_our_shades' | t }}</legend>
+        <p>{{ 'vm.shade_finder_quiz.choose_a_shade_you_know_fits' | t }}</p>
+        <label for="VmCurrent-finder-quiz">{{ 'vm.shade_finder_quiz.current_shade' | t }}</label>
+        <select class="blko-vm-input" id="VmCurrent-finder-quiz" data-finder-current>
+          <option value="">{{ 'vm.shade_finder_quiz.skip_this_question' | t }}</option>
+        </select>
+        <button type="button" class="blko-vm-button" data-finder-next>{{ 'vm.shade_finder_quiz.see_my_shades' | t }}</button>
+      </fieldset>
+      <div data-finder-result hidden>
+        <h2 class="blko-vm-h2" tabindex="-1">{{ 'vm.shade_finder_quiz.your_shade_shortlist' | t }}</h2>
+        <p>{{ 'vm.shade_finder_quiz.swipe_a_stripe_of_each_along' | t }}</p>
+        <div class="blko-vm-finder-results blko-vm-finder-results--with-kit">
+            <article data-finder-card hidden>
+              <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
+              <div class="blko-vm-finder-card-copy">
+                <p class="blko-vm-finder-result-label">
+                  <span data-finder-swatch hidden aria-hidden="true"></span>
+                  {{ 'vm.shade_finder_quiz.start_here' | t }}
+                </p>
+                <h3 class="blko-vm-h3" data-finder-name></h3>
+                <a class="blko-vm-link" data-finder-link>{{ 'vm.shade_finder_quiz.view_shade_details' | t }}</a>
+                <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
+                  <input type="hidden" name="id">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="blko-vm-button" data-added="{{ 'vm.shade_finder_quiz.added' | t | escape }}"></button>
+                  <p role="status" data-cart-status data-error="{{ 'vm.shade_finder_quiz.this_shade_couldn_t_be_added' | t | escape }}"></p>
+                </form>
+              </div>
+            </article>
+            <article data-finder-card hidden>
+              <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" data-finder-image alt="" width="420" height="420" loading="lazy" hidden>
+              <div class="blko-vm-finder-card-copy">
+                <p class="blko-vm-finder-result-label">
+                  <span data-finder-swatch hidden aria-hidden="true"></span>
+                  {{ 'vm.shade_finder_quiz.also_try' | t }}
+                </p>
+                <h3 class="blko-vm-h3" data-finder-name></h3>
+                <a class="blko-vm-link" data-finder-link>{{ 'vm.shade_finder_quiz.view_shade_details' | t }}</a>
+                <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
+                  <input type="hidden" name="id">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="blko-vm-button" data-added="{{ 'vm.shade_finder_quiz.added' | t | escape }}"></button>
+                  <p role="status" data-cart-status data-error="{{ 'vm.shade_finder_quiz.this_shade_couldn_t_be_added' | t | escape }}"></p>
+                </form>
+              </div>
+            </article>
+            {%- assign kit = all_products['shade-sample-kit'] -%}
+{%- if kit != blank and kit.title != blank -%}
+<article>
+              {%- if kit.featured_image != blank -%}<img src="{{ kit.featured_image | image_url: width: 420 }}" width="420" height="420" alt="" loading="lazy">{%- endif -%}
+              <div class="blko-vm-finder-card-copy">
+                <p>{{ 'vm.shade_finder_quiz.compare_at_home' | t }}</p>
+                <h3 class="blko-vm-h3">{{ kit.title | escape }}</h3>
+                {% render 'blko-vm-price', variant: kit.selected_or_first_available_variant %}
+                <a class="blko-vm-button blko-vm-button--outline" href="{{ kit.url }}">{{ 'vm.shade_finder_quiz.try_the_sample_kit' | t }}</a>
+              </div>
+            </article>
+{%- endif -%}
+        </div>
+        <div class="blko-vm-finder-controls">
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-edit>{{ 'vm.shade_finder_quiz.change_answers' | t }}</button>
+          <button type="button" class="blko-vm-button blko-vm-button--outline" data-finder-restart>{{ 'vm.shade_finder_quiz.start_again' | t }}</button>
+        </div>
+      </div>
+    </div>
+    <template data-finder-variants>
+{%- assign fp_handles = 'second-skin-tint,soft-cover-concealer' | split: ',' -%}
+{%- for fp_handle in fp_handles -%}
+{%- assign fp = all_products[fp_handle] -%}
+{%- if fp == blank or fp.title == blank -%}{%- continue -%}{%- endif -%}
+{%- if fp_handle == 'second-skin-tint' -%}{%- assign fp_formula = 'tint' -%}{%- else -%}{%- assign fp_formula = 'concealer' -%}{%- endif -%}
+{%- for sv in fp.options_with_values.first.values -%}
+{%- assign sname = sv.name | default: sv -%}
+{%- assign svs = fp.variants | where: 'option1', sname -%}
+{%- assign svar = svs | where: 'available' | first | default: svs.first -%}
+{%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
+{%- capture simg -%}{% render 'blko-vm-variant-image', product: fp, variant: svar, width: 420 %}{%- endcapture -%}
+<span data-id="{{ svar.id }}" data-swatch="{{ scolour }}" data-name="{{ sname | escape }}" data-product="{{ fp.title | escape }}" data-formula="{{ fp_formula }}" data-available="{{ svar.available }}" data-requires-plan="{{ fp.requires_selling_plan }}" data-price="{% render 'blko-vm-price', variant: svar, plain: true %}" data-image="{{ simg }}" data-url="{{ fp.url }}?variant={{ svar.id }}"></span>
+{%- endfor -%}
+{%- endfor -%}
+    </template>
+  </div>
+</blko-vm-finder-quiz>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.shade_finder_quiz.name",
+  "settings": []
+}
+{% endschema %}

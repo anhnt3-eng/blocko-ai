@@ -1,0 +1,32 @@
+<div class="shopify-section">
+{%- liquid
+  assign st_total = 0
+  assign st_handles = 'second-skin-tint,soft-cover-concealer,cheek-lip-balm' | split: ','
+  for st_h in st_handles
+    assign st_p = all_products[st_h]
+    if st_p != blank
+      assign st_total = st_total | plus: st_p.price
+    endif
+  endfor
+  assign st_reduced = st_total | times: 85 | divided_by: 100.0
+  assign st_reduced_money = st_reduced | round | money
+-%}
+{% render 'vm-asset', file: 'blko-vm-student.css' %}<section class="blko-vm-student-hero blko-vm-scheme-porcelain" aria-labelledby="StudentHeading-hero">
+  <div class="blko-vm-container blko-vm-student-hero__grid">
+    <div class="blko-vm-student-hero__copy">
+      <h1 class="blko-vm-h1 blko-vm-student-lines" id="StudentHeading-hero" data-vm-reveal="lines"><span class="blko-vm-student-line blko-vm-heading-accent">{{ 'vm.student_hero.student' | t }}</span><span class="blko-vm-student-line">{{ 'vm.student_hero.pricing_all_year' | t }}</span>
+      </h1><p class="blko-vm-lead" data-vm-reveal="up">{{ 'vm.student_hero.verify_once_with_your_student' | t }}</p><div class="blko-vm-student-offer" data-vm-reveal="up">
+          <p class="blko-vm-numeral">{{ 'vm.student_hero.stat_discount' | t }}</p><p>{{ 'vm.student_hero.off_full_size_tints_concealers_a' | t }}</p></div><div class="blko-vm-student-hero__actions" data-vm-reveal="up">
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.student_hero.verify_student_status' | t }}</a>
+
+<a class="blko-vm-link" href="#how-it-works">{{ 'vm.student_hero.see_what_s_included' | t }}</a></div><p class="blko-vm-small" data-vm-reveal="up">{{ 'vm.student_hero.takes_about_a_minute_have' | t }}</p></div><div class="blko-vm-student-hero__visual">
+        <figure class="blko-vm-student-hero__media" data-vm-reveal="image"><img src="{% render 'blko-img-url', name: 'blko-vm-_lifestyle--people--getting-ready-side-by-side.webp' %}" alt="{{ 'vm.student_hero.two_friends_at_a_table' | t }}" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax></figure><a class="blko-vm-student-hero__card" href="#starter" data-vm-reveal="blur" data-vm-delay="3">
+            <span class="blko-vm-student-hero__card-title">{{ 'vm.student_hero.tint_concealer_and_balm' | t }}</span><span class="blko-vm-small">{{ 'vm.student_hero.price_with_student_pricing' | t: price: st_reduced_money }}</span></a></div></div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.student_hero.name",
+  "settings": []
+}
+{% endschema %}

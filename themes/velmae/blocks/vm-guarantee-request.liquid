@@ -1,0 +1,88 @@
+<div class="shopify-section">
+{%- assign swap_handles = 'second-skin-tint,soft-cover-concealer,cheek-lip-balm,brow-set-gel,lip-treatment-oil' | split: ',' -%}
+{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
+{% render 'vm-asset', file: 'blko-vm-program-pages.js' %}<section class="blko-vm-pp blko-vm-guarantee-request blko-vm-section blko-vm-scheme-porcelain" id="blko-vm-swap-request" aria-labelledby="RequestTitle-request">
+  <div class="blko-vm-container blko-vm-guarantee-request__grid">
+    <div class="blko-vm-guarantee-request__copy">
+      <h2 class="blko-vm-h2" id="RequestTitle-request" data-vm-reveal="up">{{ 'vm.guarantee_request.start_a_swap' | t }}</h2>
+      <p class="blko-vm-pp-muted" data-vm-reveal="up">{{ 'vm.guarantee_request.your_order_number_is_in' | t }}</p>
+      
+        <div class="blko-vm-guarantee-request__side" data-vm-reveal="up">
+          <h3 class="blko-vm-h3">{{ 'vm.guarantee_request.not_sure_which_shade_to' | t }}</h3>
+          <p class="blko-vm-pp-muted">{{ 'vm.guarantee_request.choose_not_sure_and_tell' | t }}</p>
+          <a class="blko-vm-link" href="{% render 'vm-url', to: 'shade-finder' %}">{{ 'vm.guarantee_request.open_the_shade_finder' | t }}</a>
+        </div>
+      
+    </div>
+
+    <div class="blko-vm-guarantee-request__card" data-vm-reveal="up">
+      
+      <div data-blko-own>
+        <blko-vm-swap-form>
+          {% form 'contact', id: 'SwapRequest-request', class: 'blko-vm-pp-form' %}
+
+              <input type="hidden" name="contact[Request]" value="Shade swap">
+              <div class="blko-vm-pp-form__field">
+                <label class="blko-vm-label" for="SwapRequest-request-email">{{ 'vm.guarantee_request.email_used_for_the_order' | t }}</label>
+                <input class="blko-vm-input" id="SwapRequest-request-email" type="email" name="contact[email]" autocomplete="email" spellcheck="false" required>
+              </div>
+              <div class="blko-vm-pp-form__field">
+                <label class="blko-vm-label" for="SwapRequest-request-order">{{ 'vm.guarantee_request.order_number' | t }}</label>
+                <input class="blko-vm-input" id="SwapRequest-request-order" type="text" name="contact[Order number]" placeholder="{{ 'vm.guarantee_request.1001' | t }}" required>
+              </div>
+              
+                <div class="blko-vm-pp-form__field blko-vm-pp-form__field--wide">
+                  <label class="blko-vm-label" for="SwapRequest-request-product">{{ 'vm.guarantee_request.product' | t }}</label>
+                  <select class="blko-vm-input" id="SwapRequest-request-product" name="contact[Product]" data-swap-product>
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<option value="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{{ swap_p.title | escape }}</option>{%- endif -%}{%- endfor -%}
+
+                  </select>
+                </div><div class="blko-vm-pp-form__field">
+                  <label class="blko-vm-label" for="SwapRequest-request-have">{{ 'vm.guarantee_request.shade_you_have' | t }}</label>
+                  <select class="blko-vm-input" id="SwapRequest-request-have" name="contact[Shade I have]" required data-swap-shade>
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape }}: {{ swap_v | escape }}">{{ swap_v | escape }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
+
+                  </select>
+                </div>
+                <div class="blko-vm-pp-form__field">
+                  <label class="blko-vm-label" for="SwapRequest-request-want">{{ 'vm.guarantee_request.shade_you_d_like' | t }}</label>
+                  <select class="blko-vm-input" id="SwapRequest-request-want" name="contact[Shade I want]" data-swap-shade>
+                    <option value="Not sure, please suggest">{{ 'vm.guarantee_request.not_sure_suggest_one' | t }}</option>
+                    {%- for swap_h in swap_handles -%}{%- assign swap_p = all_products[swap_h] -%}{%- if swap_p != blank -%}<optgroup label="{{ swap_p.title | escape }}" data-handle="{{ swap_p.handle }}">{%- for swap_v in swap_p.options_with_values.first.values -%}<option value="{{ swap_p.title | escape }}: {{ swap_v | escape }}">{{ swap_v | escape }}</option>{%- endfor -%}</optgroup>{%- endif -%}{%- endfor -%}
+
+                  </select>
+                </div>
+              
+              <fieldset class="blko-vm-pp-form__field blko-vm-pp-form__field--wide blko-vm-guarantee-request__reasons">
+                <legend class="blko-vm-label">{{ 'vm.guarantee_request.how_does_it_look_on' | t }}</legend>
+                
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Too light" required><span>{{ 'vm.guarantee_request.too_light' | t }}</span></label>
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Too dark"><span>{{ 'vm.guarantee_request.too_dark' | t }}</span></label>
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Too pink"><span>{{ 'vm.guarantee_request.too_pink' | t }}</span></label>
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Too yellow"><span>{{ 'vm.guarantee_request.too_yellow' | t }}</span></label>
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Too grey"><span>{{ 'vm.guarantee_request.too_grey' | t }}</span></label>
+                <label class="blko-vm-pp-radio"><input type="radio" name="contact[How it looks]" value="Something else"><span>{{ 'vm.guarantee_request.something_else' | t }}</span></label>
+                
+              </fieldset>
+              <div class="blko-vm-pp-form__field blko-vm-pp-form__field--wide">
+                <label class="blko-vm-label" for="SwapRequest-request-note">{{ 'vm.guarantee_request.anything_else_optional' | t }}</label>
+                <textarea class="blko-vm-input" id="SwapRequest-request-note" name="contact[body]" rows="3"></textarea>
+              </div>
+              <div class="blko-vm-pp-form__submit">
+                <button class="blko-vm-button" type="submit">{{ 'vm.guarantee_request.send_swap_request' | t }}</button>
+                <p class="blko-vm-small">{{ 'vm.guarantee_request.we_reply_within_one_working' | t }}</p>
+              </div>
+            
+          {%- if form.posted_successfully? -%}<p class="blko-vm-small" role="status">{{ 'vm.guarantee_request.form_sent' | t }}</p>{%- endif -%}{%- if form.errors -%}<p class="blko-vm-small" role="alert">{{ 'vm.guarantee_request.form_error' | t }}</p>{%- endif -%}{% endform %}
+        </blko-vm-swap-form>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.guarantee_request.name",
+  "settings": []
+}
+{% endschema %}

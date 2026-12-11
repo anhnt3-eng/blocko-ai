@@ -1,0 +1,61 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-program-pages.css' %}{% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}{% render 'vm-asset', file: 'blko-vm-c-feeds.js' %}
+{% render 'vm-asset', file: 'blko-vm-program-pages.js', module: true %}<section class="blko-vm-pp blko-vm-refer-hero blko-vm-scheme-porcelain" aria-labelledby="ReferTitle-hero">
+  <div class="blko-vm-container blko-vm-refer-hero__grid">
+    <div class="blko-vm-refer-hero__copy">
+      <h1 class="blko-vm-h1 blko-vm-pp-title" id="ReferTitle-hero" data-vm-reveal="lines">
+        <span class="blko-vm-pp-line">{{ 'vm.refer_hero.give_a_shade' | t }}</span> <span class="blko-vm-pp-line blko-vm-heading-accent">{{ 'vm.refer_hero.get_one_back' | t }}</span></h1>
+        <p class="blko-vm-lead blko-vm-pp-lead" data-vm-reveal="up">{{ 'vm.refer_hero.your_friend_gets_money_off_their' | t }}</p>
+        <dl class="blko-vm-refer-hero__offer" data-vm-reveal="stagger">
+            <div class="blko-vm-refer-hero__deal">
+              <dt>{{ 'vm.refer_hero.your_friend_gets' | t }}</dt>
+              <dd><span class="blko-vm-refer-hero__value">$10</span>{{ 'vm.refer_hero.off_a_first_order_of_40' | t }}</dd>
+            </div>
+            <div class="blko-vm-refer-hero__deal">
+              <dt>{{ 'vm.refer_hero.you_get' | t }}</dt>
+              <dd><span class="blko-vm-refer-hero__value">$10</span>{{ 'vm.refer_hero.in_credit_when_their_order_ships' | t }}</dd>
+            </div>
+        </dl>
+      <div class="blko-vm-refer-hero__panel" id="ReferInvite-hero" data-vm-reveal="up">
+        {% if customer %}
+<div data-blko-own data-blko-app="referral" data-endpoint="{{ routes.root_url | append: '/apps/blocko/referral' | replace: '//', '/' }}" data-vm-c-feed="referral" aria-busy="true">
+<i hidden data-blko-block="referral"></i>
+<h2 class="blko-vm-h3">{{ 'vm.refer_hero.your_invite_link' | t }}</h2>
+<p class="blko-vm-pp-muted">{{ 'vm.refer_hero.share_it_with_a' | t }}</p>
+<span class="blko-vm-c-skel" data-vm-skel aria-hidden="true"></span>
+<blko-vm-refer-share hidden data-title="{{ shop.name | escape }}">
+<div class="blko-vm-refer-hero__link"><input class="blko-vm-input" type="text" readonly value="" aria-label="{{ 'vm.refer_hero.your_invite_link' | t | escape }}"><button class="blko-vm-button" type="button" data-copy>{{ 'vm.refer_hero.copy_link' | t }}</button></div>
+<button class="blko-vm-button blko-vm-button--outline" type="button" data-share hidden>{{ 'vm.refer_hero.share' | t }}</button>
+<p class="blko-vm-refer-hero__status" data-status role="status"></p>
+</blko-vm-refer-share>
+</div>
+{% else %}
+<div data-blko-own>
+            <h2 class="blko-vm-h3">{{ 'vm.refer_hero.get_your_invite_link' | t }}</h2>
+            <p class="blko-vm-pp-muted">{{ 'vm.refer_hero.sign_in_or_create_an_account' | t }}</p>
+            <div class="blko-vm-refer-hero__ways">
+  <a class="blko-vm-button" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.refer_hero.create_an_account' | t }}</a>
+              <a class="blko-vm-button blko-vm-button--outline" href="{% render 'vm-url', to: 'login' %}">{{ 'vm.refer_hero.sign_in' | t }}</a>
+            </div>
+        </div>
+{% endif %}
+          <p class="blko-vm-small blko-vm-refer-hero__fine">{{ 'vm.refer_hero.invite_rewards_are_tracked_by_our' | t }}</p>
+      </div>
+    </div>
+    <div class="blko-vm-refer-hero__media">
+      <figure class="blko-vm-refer-hero__main" data-vm-reveal="image" data-vm-zoom>
+        <img src="{% render 'blko-img-url', name: 'blko-vm-shade-sample-kit--packshot.webp' %}" alt="{{ 'vm.refer_hero.shade_sample_kit_with_three_tint' | t | escape }}" width="1024" height="1536" loading="eager" fetchpriority="high" data-vm-demo-art>
+      </figure>
+      <figure class="blko-vm-refer-hero__inset" data-vm-parallax>
+        <img src="{% render 'blko-img-url', name: 'blko-vm-second-skin-tint--packshot.webp' %}" alt="{{ 'vm.refer_hero.second_skin_tint_bottle_with_its' | t | escape }}" width="1024" height="1536" loading="lazy" fetchpriority="auto" data-vm-demo-art>
+        <figcaption class="blko-vm-small">{{ 'vm.refer_hero.second_skin_tint_ten_shades' | t }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "t:blko_schema.vm.refer_hero.name",
+  "settings": []
+}
+{% endschema %}

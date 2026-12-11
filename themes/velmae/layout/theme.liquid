@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- render 'seo-meta' -%}
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">
+    {%- endif -%}
+    {{ 'blko-vm-base.css' | asset_url | stylesheet_tag }}
+    {%- render 'theme-styles' -%}
+    {{ content_for_header }}
+    <script>
+      (function (root) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=off\b/.test(location.search) || !('IntersectionObserver' in window)) return;
+        root.classList.add('vm-motion');
+        setTimeout(function () { if (!window.blkoVmMotion) root.classList.remove('vm-motion'); }, 1500);
+      })(document.documentElement);
+    </script>
+    <script type="module" src="{{ 'blko-vm-base.js' | asset_url }}"></script>
+    {%- if template.name == 'index' -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": {{ shop.name | json }},
+            "url": {{ shop.url | json }},
+            {%- if settings.logo != blank %}
+            "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+            {%- endif %}
+            "description": {{ shop.description | default: page_description | json }}
+          },
+          {
+            "@type": "WebSite",
+            "name": {{ shop.name | json }},
+            "url": {{ shop.url | json }},
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+      </script>
+    {%- elsif template.name == 'product' -%}
+      {%- render 'json-ld-product', product: product -%}
+      {%- assign ld_collection = collection | default: product.collections.first -%}
+      {%- render 'json-ld-breadcrumb', trail_1_title: ld_collection.title, trail_1_url: ld_collection.url, current: product.title -%}
+    {%- elsif template.name == 'collection' -%}
+      {%- render 'json-ld-breadcrumb', current: collection.title -%}
+    {%- elsif template.name == 'article' -%}
+      {%- render 'json-ld-article', article: article -%}
+      {%- render 'json-ld-breadcrumb', trail_1_title: blog.title, trail_1_url: blog.url, current: article.title -%}
+    {%- endif -%}
+  </head>
+  <body class="blko-vm-theme blko-vm-scheme-porcelain">
+    <blko-vm-store data-root="{{ routes.root_url }}" data-cart-url="{{ routes.cart_url }}">
+      <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">{{ 'blko_vm.skip' | t }}</a>
+      {%- block 'vm-announcement' -%}{%- endblock -%}
+      {%- block 'vm-header' -%}{%- endblock -%}
+      {%- block 'vm-mega-menu' -%}{%- endblock -%}
+      <main id="blko-vm-main" class="blko-vm-main" tabindex="-1">
+        {%- if request.page_type == 'policy' -%}{% render 'vm-policy' %}{%- else -%}{{ content_for_layout }}{%- endif -%}
+      </main>
+      {%- block 'vm-footer' -%}{%- endblock -%}
+      {%- block 'vm-offers' -%}{%- endblock -%}
+      {%- if settings.show_cookie != false -%}{%- block 'vm-cookie' -%}{%- endblock -%}{%- endif -%}
+      {%- if settings.show_popup != false -%}{%- block 'vm-popup' -%}{%- endblock -%}{%- endif -%}
+      {%- block 'vm-search-overlay' -%}{%- endblock -%}
+      {%- block 'vm-quick-view' -%}{%- endblock -%}
+      {%- block 'vm-cart-drawer' -%}{%- endblock -%}
+      {%- block 'vm-notify' -%}{%- endblock -%}
+    </blko-vm-store>
+  </body>
+</html>

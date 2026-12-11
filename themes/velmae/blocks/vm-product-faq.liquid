@@ -1,0 +1,29 @@
+{% render 'vm-asset', file: 'blko-vm-product-story.css' %}
+{%- liquid
+  # Questions. Data: custom.faq (JSON list of {"question","answer"}), custom.undertone and custom.packaging
+  # (rich text) join written questions. Hidden without questions.
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+  assign details = product.metafields.custom
+-%}
+{% capture items -%}
+  {% for item in details.faq.value %}{% if item.question != blank and item.answer != blank %}<details><summary>{{ item.question | escape }}</summary><div><p>{{ item.answer | escape }}</p></div></details>{% endif %}{% endfor -%}
+{% endcapture -%}
+{% assign items = items | strip -%}
+{% if items != blank -%}
+  {% capture items %}{{ items }}{% if details.undertone.value != blank %}<details><summary>{{ 'vm.product_faq.undertone' | t }}</summary><div>{{ details.undertone | metafield_tag }}</div></details>{% endif %}{% if details.packaging.value != blank %}<details><summary>{{ 'vm.product_faq.packaging' | t }}</summary><div>{{ details.packaging | metafield_tag }}</div></details>{% endif %}{% endcapture -%}
+  <section class="blko-vm-pdp-section blko-vm-pdp-faq" aria-labelledby="VmFaq-product-faq">
+    <div class="blko-vm-pdp-faq-inner">
+      <h2 id="VmFaq-product-faq" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_faq.heading' | t }}</h2>
+      <p class="blko-vm-pdp-faq-help">{{ 'vm.product_faq.help' | t }} <a href="{{ pages.contact.url | default: routes.root_url }}">{{ 'vm.product_faq.contact' | t }}</a></p>
+      <div class="blko-vm-pdp-accordion" data-vm-reveal="stagger">{{ items }}</div>
+    </div>
+  </section>
+{% endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.product_faq.name",
+  "settings": []
+}
+{% endschema %}
