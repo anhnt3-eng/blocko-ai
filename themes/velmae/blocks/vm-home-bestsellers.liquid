@@ -37,13 +37,14 @@
       assign bs_sold = bs_products | where: 'available', false
       assign bs_sorted = bs_available | concat: bs_sold
     -%}
+    {%- capture bs_fit -%}{% render 'vm-fit-count', size: bs_sorted.size, max: 8 %}{%- endcapture -%}{%- assign bs_fit = bs_fit | plus: 0 -%}
     {%- assign bs_count = bs_count | plus: 1 -%}
     {%- capture bs_tab -%}<button type="button" id="Tab-bestsellers-{{ bs_index }}" data-tab role="tab" aria-selected="{% if bs_count == 1 %}true{% else %}false{% endif %}" tabindex="{% if bs_count == 1 %}0{% else %}-1{% endif %}" aria-controls="Shelf-bestsellers-{{ bs_index }}">{{ bs_label | escape }}</button>{%- endcapture -%}
     {%- assign bs_tabs = bs_tabs | append: bs_tab -%}
     <div data-blko-block="vm-home-bestsellers" id="Shelf-bestsellers-{{ bs_index }}" class="blko-vm-home-bestsellers-panel" data-panel role="tabpanel" aria-labelledby="Tab-bestsellers-{{ bs_index }}"{% if bs_count > 1 %} hidden{% endif %}>
       <h3 class="blko-vm-visually-hidden" data-shelf-heading>{{ bs_label | escape }}</h3>
       <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="{{ 'blko_vm.shelf_products' | t: label: bs_label }}"{% if bs_index == 1 %} data-vm-reveal="stagger"{% endif %}>
-        {%- for bs_product in bs_sorted limit: 8 -%}
+        {%- for bs_product in bs_sorted limit: bs_fit -%}
           {%- liquid
             assign bs_badge = bs_product.metafields.custom.merchandising_label.value
             assign bs_variant = bs_product.selected_or_first_available_variant

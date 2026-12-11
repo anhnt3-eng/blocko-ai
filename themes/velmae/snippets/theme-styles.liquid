@@ -1,172 +1,150 @@
 {%- doc -%}
-  Theme tokens: Rethink Sans from font_picker + font_face (Shopify font CDN), Libre Caslon Display from Content > Files via blko-img-url (not in the font library). Neither uses asset_url, which fails in Canvas drafts and the Velmae variables, every value from theme settings with a Liquid fallback (Canvas does not apply schema defaults).
+  Theme tokens (brand-kit-tokens T7). Emits the --blko-* values from theme settings after assets/blko-vm-tokens.css, which holds the same values as defaults plus the Velmae aliases.
+  Every setting has a | default: equal to themes-html/velmae/brand-kit.json (Canvas does not apply schema defaults). Applying a brand kit to the theme = writing these settings.
+  Rethink Sans comes from font_picker + font_face (Shopify font CDN). Libre Caslon Display is not in the font library: Content > Files via blko-img-url, never asset_url (fails in Canvas drafts).
 {%- enddoc -%}
-{%- comment -%} Brand colours: shop.brand (Settings > Brand) feeds the tokens when the theme setting is blank; the Velmae palette is only the fallback. Text pairs are forced to >= 4.5 contrast. {%- endcomment -%}
 {%- liquid
-  assign br_btn = shop.brand.colors.primary[0].background
-  assign br_btn_text = nil
-  assign br_btn_hover = nil
-  assign br_bg = shop.brand.colors.secondary[0].background
-  assign br_text = nil
-  assign br_alt = nil
-  if br_btn != blank
-    assign br_btn_text = shop.brand.colors.primary[0].foreground
-    assign r_btn = 0
-    if br_btn_text != blank
-      assign r_btn = br_btn | color_contrast: br_btn_text
-    endif
-    if r_btn < 4.5
-      assign c_w = br_btn | color_contrast: '#FFFFFF'
-      assign c_k = br_btn | color_contrast: '#1A1A1A'
-      if c_w >= c_k
-        assign br_btn_text = '#FFFFFF'
-      else
-        assign br_btn_text = '#1A1A1A'
-      endif
-    endif
-    assign l_btn = br_btn | color_brightness
-    if l_btn > 128
-      assign br_btn_hover = br_btn | color_darken: 10
+  assign t_bg = settings.color_bg | default: '#FDFBF8'
+  assign t_ink = settings.color_text | default: '#241C17'
+  assign t_btn = settings.color_primary | default: '#4A3A30'
+  assign t_band_src = settings.color_secondary | default: '#E2D4C0'
+  assign t_accent = settings.color_accent | default: '#A0532F'
+  assign t_btn_text = settings.color_btn_text | default: '#FDFBF8'
+
+  # Button text must read on the button fill: the setting, else the first of text, background, white, near-black that does.
+  assign r_btn = t_btn | color_contrast: t_btn_text
+  if r_btn < 4.5
+    assign t_btn_text = t_ink
+    assign r_btn = t_btn | color_contrast: t_btn_text
+  endif
+  if r_btn < 4.5
+    assign t_btn_text = t_bg
+    assign r_btn = t_btn | color_contrast: t_btn_text
+  endif
+  if r_btn < 4.5
+    assign t_btn_text = '#FFFFFF'
+    assign r_btn = t_btn | color_contrast: t_btn_text
+  endif
+  if r_btn < 4.5
+    assign t_btn_text = '#111111'
+  endif
+
+  # Links: the accent when it reads 5.5:1 on the page (so it also reads on cards), else the button colour, else the text colour.
+  assign r_link_accent = t_accent | color_contrast: t_bg
+  assign r_link_btn = t_btn | color_contrast: t_bg
+  assign t_link = t_ink
+  if r_link_btn >= 5.5
+    assign t_link = t_btn
+  endif
+  if r_link_accent >= 5.5
+    assign t_link = t_accent
+  endif
+
+  # Text on the band (secondary mixed toward the page) and on the accent: the text colour, else white, else near-black.
+  assign t_band_text = t_ink
+  assign r_band = t_band_src | color_contrast: t_band_text
+  if r_band < 4.5
+    assign t_band_text = '#FFFFFF'
+    assign r_band = t_band_src | color_contrast: t_band_text
+  endif
+  if r_band < 4.5
+    assign t_band_text = '#111111'
+  endif
+  assign t_accent_text = t_ink
+  assign r_accent = t_accent | color_contrast: t_accent_text
+  if r_accent < 4.5
+    assign t_accent_text = '#FFFFFF'
+    assign r_accent = t_accent | color_contrast: t_accent_text
+  endif
+  if r_accent < 4.5
+    assign t_accent_text = '#111111'
+  endif
+
+  # Status colours are not kit roles. They keep the theme red and green on a light page and turn lighter on a dark one so they read 4.5:1.
+  assign t_error = '#9C3B22'
+  assign t_success = '#3E6A47'
+  assign t_dark_page = false
+  assign t_bg_brightness = t_bg | color_brightness
+  if t_bg_brightness < 128
+    assign t_dark_page = true
+  endif
+  assign r_error = t_error | color_contrast: t_bg
+  if r_error < 5.5
+    if t_dark_page
+      assign t_error = '#F0A98A'
     else
-      assign br_btn_hover = br_btn | color_lighten: 10
+      assign t_error = t_error | color_darken: 15
     endif
   endif
-  if br_bg != blank
-    assign br_text = shop.brand.colors.secondary[0].foreground
-    assign r_bg = 0
-    if br_text != blank
-      assign r_bg = br_bg | color_contrast: br_text
-    endif
-    if r_bg < 4.5
-      assign c_w = br_bg | color_contrast: '#FFFFFF'
-      assign c_k = br_bg | color_contrast: '#1A1A1A'
-      if c_w >= c_k
-        assign br_text = '#FFFFFF'
-      else
-        assign br_text = '#1A1A1A'
-      endif
-    endif
-    assign l_bg = br_bg | color_brightness
-    if l_bg > 128
-      assign br_alt = br_bg | color_darken: 5
+  assign r_success = t_success | color_contrast: t_bg
+  if r_success < 5.5
+    if t_dark_page
+      assign t_success = '#A9CDA8'
     else
-      assign br_alt = br_bg | color_lighten: 8
+      assign t_success = t_success | color_darken: 15
     endif
   endif
+
+  assign t_radius = settings.radius | default: 8
+  assign t_radius_btn = t_radius | append: 'px'
+  if settings.button_pill
+    assign t_radius_btn = '999px'
+  endif
+
+  assign t_font_body = '"Rethink Sans", system-ui, sans-serif'
+  if settings.font_body != blank
+    assign t_font_body = settings.font_body.family | prepend: '"' | append: '", ' | append: settings.font_body.fallback_families
+  endif
+  assign t_font_heading = '"Libre Caslon Display", system-ui, sans-serif'
 -%}
 <style>
-      
-        {%- capture font_caslon -%}{%- render 'blko-img-url', name: 'blko-vm-caslon.woff2' -%}{%- endcapture -%}
-        @font-face {
-          font-family: "Libre Caslon Display";
-          src: url({{ font_caslon | strip }}) format("woff2");
-          font-weight: 400;
-          font-display: swap;
-        }
-        {%- if settings.font_body != blank -%}
-          {{ settings.font_body | font_face: font_display: 'swap' }}
-          {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
-          {{ font_body_bold | font_face: font_display: 'swap' }}
-        {%- endif -%}
-      
-      .blko-vm-theme {
-        --blko-vm-font-heading: "Libre Caslon Display", Georgia, serif;
-        --blko-vm-font-body: "Rethink Sans", system-ui, sans-serif;
-        --blko-vm-heading-case: none;
-        --blko-vm-heading-accent-style: normal;
-        --blko-vm-heading-tracking: -0.03em;
-        --blko-vm-type-scale: {{ settings.type_scale | default: 1 }};
-        --blko-vm-page-width: {{ settings.page_width | default: 1400 }}px;
-        --blko-vm-section-spacing: {{ settings.section_spacing | default: 0 }}px;
-        --blko-vm-button-case: none;
-        --blko-vm-button-tracking: 0em;
-        --blko-vm-button-weight: 500;
-        --blko-vm-radius-button: {{ settings.radius_button | default: 0 }}px;
-        --blko-vm-radius-card: {{ settings.radius_card | default: 8 }}px;
-        --blko-vm-radius-image: {{ settings.radius_image | default: 8 }}px;
-        --blko-vm-radius-input: {{ settings.radius_input | default: 0 }}px;
-        --blko-vm-card-ratio: 3/4;
-        --color-input-bg: {{ settings.color_input_bg | default: '#FFFFFF' }};
-        --color-input-text: {{ settings.color_input_text | default: '#241C17' }};
-        --color-pop-1: {{ settings.color_pop_1 | default: '#2B221C' }};
-        --color-pop-2: {{ settings.color_pop_2 | default: '#A0532F' }};
-        --color-pop-3: {{ settings.color_pop_3 | default: '#E7DCCD' }};
-        --color-pop-1-text: {{ settings.color_pop_1_text | default: '#F4EEE6' }};
-        --color-pop-2-text: {{ settings.color_pop_2_text | default: '#FBF8F3' }};
-        --color-pop-3-text: {{ settings.color_pop_3_text | default: '#241C17' }};
-      }
-      
-        .blko-vm-scheme-porcelain {
-          --color-bg: {{ settings.scheme_porcelain_color_bg | default: br_bg | default: '#FDFBF8' }};
-          --color-bg-alt: {{ settings.scheme_porcelain_color_bg_alt | default: br_alt | default: '#F1EAE0' }};
-          --color-background: {{ settings.scheme_porcelain_color_background | default: br_bg | default: '#FDFBF8' }};
-          --color-text: {{ settings.scheme_porcelain_color_text | default: br_text | default: '#241C17' }};
-          --color-text-muted: {{ settings.scheme_porcelain_color_text_muted | default: br_text | default: '#6B5F56' }};
-          --color-border: {{ settings.scheme_porcelain_color_border | default: '#EAE3D9' }};
-          --color-accent: {{ settings.scheme_porcelain_color_accent | default: '#A0532F' }};
-          --color-accent-scheme: {{ settings.scheme_porcelain_color_accent_scheme | default: '#A0532F' }};
-          --color-button: {{ settings.scheme_porcelain_color_button | default: br_btn | default: '#241C17' }};
-          --color-button-text: {{ settings.scheme_porcelain_color_button_text | default: br_btn_text | default: '#FBF8F3' }};
-          --color-button-hover: {{ settings.scheme_porcelain_color_button_hover | default: br_btn_hover | default: '#3B2F27' }};
-          --color-card: {{ settings.scheme_porcelain_color_card | default: br_bg | default: '#F6F1EA' }};
-          --color-control: {{ settings.scheme_porcelain_color_control | default: '#8A7B6E' }};
-          --color-sale: {{ settings.scheme_porcelain_color_sale | default: '#9C3B22' }};
-          --color-success: {{ settings.scheme_porcelain_color_success | default: '#3E6A47' }};
-          --color-error: {{ settings.scheme_porcelain_color_error | default: '#9C3B22' }};
-        }
-      
-        .blko-vm-scheme-sand {
-          --color-bg: {{ settings.scheme_sand_color_bg | default: '#E7DCCD' }};
-          --color-bg-alt: {{ settings.scheme_sand_color_bg_alt | default: '#DCCDBA' }};
-          --color-background: {{ settings.scheme_sand_color_background | default: '#E7DCCD' }};
-          --color-text: {{ settings.scheme_sand_color_text | default: '#241C17' }};
-          --color-text-muted: {{ settings.scheme_sand_color_text_muted | default: '#5E5249' }};
-          --color-border: {{ settings.scheme_sand_color_border | default: '#D5C9B9' }};
-          --color-accent: {{ settings.scheme_sand_color_accent | default: '#93492A' }};
-          --color-accent-scheme: {{ settings.scheme_sand_color_accent_scheme | default: '#93492A' }};
-          --color-button: {{ settings.scheme_sand_color_button | default: br_btn | default: '#241C17' }};
-          --color-button-text: {{ settings.scheme_sand_color_button_text | default: br_btn_text | default: '#FBF8F3' }};
-          --color-button-hover: {{ settings.scheme_sand_color_button_hover | default: br_btn_hover | default: '#3B2F27' }};
-          --color-card: {{ settings.scheme_sand_color_card | default: '#F4EEE6' }};
-          --color-control: {{ settings.scheme_sand_color_control | default: '#7F7064' }};
-          --color-sale: {{ settings.scheme_sand_color_sale | default: '#8E3520' }};
-          --color-success: {{ settings.scheme_sand_color_success | default: '#3A6343' }};
-          --color-error: {{ settings.scheme_sand_color_error | default: '#8E3520' }};
-        }
-      
-        .blko-vm-scheme-espresso {
-          --color-bg: {{ settings.scheme_espresso_color_bg | default: '#2B221C' }};
-          --color-bg-alt: {{ settings.scheme_espresso_color_bg_alt | default: '#382D26' }};
-          --color-background: {{ settings.scheme_espresso_color_background | default: '#2B221C' }};
-          --color-text: {{ settings.scheme_espresso_color_text | default: '#F4EEE6' }};
-          --color-text-muted: {{ settings.scheme_espresso_color_text_muted | default: '#CDBFB0' }};
-          --color-border: {{ settings.scheme_espresso_color_border | default: '#40362F' }};
-          --color-accent: {{ settings.scheme_espresso_color_accent | default: '#E09A74' }};
-          --color-accent-scheme: {{ settings.scheme_espresso_color_accent_scheme | default: '#E09A74' }};
-          --color-button: {{ settings.scheme_espresso_color_button | default: '#F4EEE6' }};
-          --color-button-text: {{ settings.scheme_espresso_color_button_text | default: '#241C17' }};
-          --color-button-hover: {{ settings.scheme_espresso_color_button_hover | default: '#E7DCCD' }};
-          --color-card: {{ settings.scheme_espresso_color_card | default: '#382D26' }};
-          --color-control: {{ settings.scheme_espresso_color_control | default: '#A39282' }};
-          --color-sale: {{ settings.scheme_espresso_color_sale | default: '#F0A98A' }};
-          --color-success: {{ settings.scheme_espresso_color_success | default: '#A9CDA8' }};
-          --color-error: {{ settings.scheme_espresso_color_error | default: '#F0A98A' }};
-        }
-      .blko-vm-scheme-plum {
-          --color-bg: {{ settings.scheme_espresso_color_bg | default: '#2B221C' }};
-          --color-bg-alt: {{ settings.scheme_espresso_color_bg_alt | default: '#382D26' }};
-          --color-background: {{ settings.scheme_espresso_color_background | default: '#2B221C' }};
-          --color-text: {{ settings.scheme_espresso_color_text | default: '#F4EEE6' }};
-          --color-text-muted: {{ settings.scheme_espresso_color_text_muted | default: '#CDBFB0' }};
-          --color-border: {{ settings.scheme_espresso_color_border | default: '#40362F' }};
-          --color-accent: {{ settings.scheme_espresso_color_accent | default: '#E09A74' }};
-          --color-accent-scheme: {{ settings.scheme_espresso_color_accent_scheme | default: '#E09A74' }};
-          --color-button: {{ settings.scheme_espresso_color_button | default: '#F4EEE6' }};
-          --color-button-text: {{ settings.scheme_espresso_color_button_text | default: '#241C17' }};
-          --color-button-hover: {{ settings.scheme_espresso_color_button_hover | default: '#E7DCCD' }};
-          --color-card: {{ settings.scheme_espresso_color_card | default: '#382D26' }};
-          --color-control: {{ settings.scheme_espresso_color_control | default: '#A39282' }};
-          --color-sale: {{ settings.scheme_espresso_color_sale | default: '#F0A98A' }};
-          --color-success: {{ settings.scheme_espresso_color_success | default: '#A9CDA8' }};
-          --color-error: {{ settings.scheme_espresso_color_error | default: '#F0A98A' }};
-        }</style>
+  {%- capture font_caslon -%}{%- render 'blko-img-url', name: 'blko-vm-caslon.woff2' -%}{%- endcapture -%}
+  @font-face {
+    font-family: "Libre Caslon Display";
+    src: url({{ font_caslon | strip }}) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  {%- if settings.font_body != blank -%}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+    {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
+    {{ font_body_bold | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  :root {
+    --blko-bg: {{ t_bg }};
+    --blko-bg-alt: color-mix(in srgb, {{ t_ink }} 4%, {{ t_bg }});
+    --blko-ink: {{ t_ink }};
+    --blko-body: color-mix(in srgb, {{ t_ink }} 82%, {{ t_bg }});
+    --blko-meta: color-mix(in srgb, {{ t_ink }} 58%, {{ t_bg }});
+    --blko-line: color-mix(in srgb, {{ t_ink }} 14%, {{ t_bg }});
+    --blko-accent: {{ t_accent }};
+    --blko-accent-soft: color-mix(in srgb, {{ t_accent }} 12%, {{ t_bg }});
+    --blko-btn: {{ t_btn }};
+    --blko-btn-text: {{ t_btn_text }};
+    --blko-link: {{ t_link }};
+    --blko-band: color-mix(in srgb, {{ t_band_src }} 45%, {{ t_bg }});
+    --blko-band-text: {{ t_band_text }};
+    --blko-header-bg: {{ t_bg }};
+    --blko-header-ink: {{ t_ink }};
+    --blko-accent-text: {{ t_accent_text }};
+    --blko-error: {{ t_error }};
+    --blko-sale: {{ t_error }};
+    --blko-success: {{ t_success }};
+    --blko-radius: {{ t_radius }}px;
+    --blko-radius-btn: {{ t_radius_btn }};
+    --blko-font: {{ t_font_body }};
+    --blko-heading-font: {{ t_font_heading }};
+  }
+  .blko-vm-theme {
+    --blko-vm-heading-case: none;
+    --blko-vm-heading-accent-style: normal;
+    --blko-vm-heading-tracking: -0.03em;
+    --blko-vm-type-scale: {{ settings.type_scale | default: 1 }};
+    --blko-vm-page-width: {{ settings.page_width | default: 1400 }}px;
+    --blko-vm-section-spacing: {{ settings.section_spacing | default: 0 }}px;
+    --blko-vm-button-case: none;
+    --blko-vm-button-tracking: 0em;
+    --blko-vm-button-weight: 500;
+    --blko-vm-card-ratio: 3/4;
+  }
+</style>

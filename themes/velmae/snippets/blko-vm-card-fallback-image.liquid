@@ -1,0 +1,34 @@
+{%- doc -%}
+  Image URL for a product card whose product has no photo of its own. Prints a URL, or nothing (the card then draws its text tile).
+  Order: first image of the first variant; a bundle borrows the featured image of the first set component that sits in a collection the bundle is in.
+  @param {product} product - The card's product
+  @param {number} [width] - Requested Shopify CDN image width
+{%- enddoc -%}
+{%- liquid
+  assign fallback_width = width | default: 720
+  assign first_variant = product.variants.first
+  if first_variant.featured_image != blank
+    echo first_variant.featured_image | image_url: width: fallback_width
+  else
+    assign set_parts = product.metafields.custom.components.value
+    if set_parts != blank
+      assign own_handles = product.collections | map: 'handle'
+      for part in set_parts
+        if part.featured_image == blank
+          continue
+        endif
+        assign shared = false
+        for part_collection in part.collections
+          if own_handles contains part_collection.handle
+            assign shared = true
+            break
+          endif
+        endfor
+        if shared
+          echo part.featured_image | image_url: width: fallback_width
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}

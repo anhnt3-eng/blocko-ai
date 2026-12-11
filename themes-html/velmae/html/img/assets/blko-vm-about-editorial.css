@@ -290,6 +290,7 @@ a:hover .blko-vm-content__more svg { translate: 4px 0; }
 /* ---------- Mobile ---------- */
 @media (max-width: 989px) {
   .blko-vm-content__products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blko-vm-content__products > :nth-child(odd):last-child:not(:first-child) { display: none; } /* two columns: never one card alone on the last row */
   .blko-vm-content__articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blko-vm-content__faq { grid-template-columns: minmax(0, 1fr); }
   .blko-vm-content__faq-topics { position: static; }
@@ -383,3 +384,7 @@ a:hover .blko-vm-content__more svg { translate: 4px 0; }
 }
 /* Until the layout renders blko-vm-policy-reading: room below the index in the layout's inline policy wrapper */
 blko-vm-contents.blko-vm-content__reading[data-prefix="Policy"] > [data-reading-nav] { margin-block-end: clamp(32px, 4vw, 48px); }
+
+/* no-media modifiers: the image slot is dropped, the grid collapses to one column */
+.blko-vm-content__about-open--no-media, .blko-vm-content__beats--no-media, .blko-vm-content__faq-mast--no-media, .blko-vm-content__contact--no-media { grid-template-columns: minmax(0, 1fr); }
+.blko-vm-content__beats--no-media { margin-block-start: 0; }

@@ -1,0 +1,17 @@
+{
+  "name": "Velmae",
+  "slogan": "Prep and tint, together",
+  "description": "Velmae is a small makeup line for skin that still looks like skin: tints, concealer, balm and brow gel, with shades picked in daylight.",
+  "voice": "Calm, precise, warm. Do: name the shade, the finish and what it is for, in short sentences. Don't: promise results or talk down to the reader.",
+  "colors": {
+    "primary": "#4A3A30",
+    "secondary": "#E2D4C0",
+    "accent": "#A0532F",
+    "background": "#FDFBF8",
+    "text": "#241C17",
+    "buttonText": "#FDFBF8"
+  },
+  "fonts": {"heading": "Libre Caslon Display", "body": "Rethink Sans"},
+  "radius": 8,
+  "buttonStyle": "solid"
+}

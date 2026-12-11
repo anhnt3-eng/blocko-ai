@@ -36,7 +36,7 @@
 .blko-vm-finder-workbench legend {
   margin: 0 auto 12px;
   padding: 0;
-  font: 400 clamp(26px, 3.4vw, 36px)/1.14 var(--blko-vm-font-body, sans-serif);
+  font: 400 clamp(26px, 3.4vw, 36px)/1.14 var(--blko-vm-font-body);
   letter-spacing: -.02em;
 }
 .blko-vm-finder-workbench legend:focus { outline: none; }

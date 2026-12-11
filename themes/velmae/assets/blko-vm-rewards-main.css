@@ -18,10 +18,10 @@
 }
 .blko-vm-p7--rewards-main .blko-vm-h1 {
   margin: 0 0 16px;
-  font: 400 clamp(44px, 5.4vw, 76px)/1 var(--blko-vm-font-heading, Georgia, serif);
+  font: 400 clamp(44px, 5.4vw, 76px)/1 var(--blko-vm-font-heading);
 }
 .blko-vm-p7--rewards-main .blko-vm-h2 {
-  font: 400 clamp(36px, 4vw, 52px)/1.08 var(--blko-vm-font-heading, Georgia, serif);
+  font: 400 clamp(36px, 4vw, 52px)/1.08 var(--blko-vm-font-heading);
 }
 .blko-vm-p7-hello { margin-bottom: 14px; color: var(--color-text-muted); font-size: 17px; }
 .blko-vm-p7-lede { max-width: 34ch; margin: 0 0 18px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
@@ -96,11 +96,11 @@
 .blko-vm-p7-tier-table :is(th, td) { padding: clamp(12px, 2vw, 20px); border-bottom: 1px solid var(--color-border); }
 .blko-vm-p7-tier-table th:first-child { text-align: start; }
 .blko-vm-p7-tier-table th { font-weight: 500; }
-.blko-vm-p7-tier-table thead th:not(:first-child) { font: 400 clamp(22px, 3vw, 34px)/1.1 var(--blko-vm-font-heading, Georgia, serif); }
+.blko-vm-p7-tier-table thead th:not(:first-child) { font: 400 clamp(22px, 3vw, 34px)/1.1 var(--blko-vm-font-heading); }
 .blko-vm-p7-tier-table th.is-featured { background: var(--color-bg-alt); }
 .blko-vm-p7-tier-table td p, .blko-vm-p7-tier-table td ul { margin: 0; }
 .blko-vm-p7-tier-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color-text-muted); }
-.blko-vm-p7-tag { display: block; font: 13px/1.4 var(--blko-vm-font-body, sans-serif); }
+.blko-vm-p7-tag { display: block; font: 13px/1.4 var(--blko-vm-font-body); }
 .blko-vm-p7-rewards-app { margin-top: 24px; background: var(--color-card); padding: 16px; }
 
 /* Rewards catalogue */

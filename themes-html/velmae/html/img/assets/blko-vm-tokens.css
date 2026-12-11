@@ -1,0 +1,99 @@
+/* Velmae tokens. Values: generated from themes-html/velmae/brand-kit.json with the Blocko app's kitVars
+   (packages/assets/src/pages/Library/sectionPreviews/brandKit.js). Do not pick a colour or font here by hand: edit the kit and regenerate.
+   Liquid: snippets/theme-styles.liquid re-declares the values from theme settings after this file loads. */
+:root {
+  --blko-bg: #FDFBF8;
+  --blko-bg-alt: color-mix(in srgb, #241C17 4%, #FDFBF8);
+  --blko-ink: #241C17;
+  --blko-body: color-mix(in srgb, #241C17 82%, #FDFBF8);
+  --blko-meta: #615a56;
+  --blko-line: color-mix(in srgb, #241C17 14%, #FDFBF8);
+  --blko-accent: #A0532F;
+  --blko-accent-soft: color-mix(in srgb, #A0532F 12%, #FDFBF8);
+  --blko-btn: #4A3A30;
+  --blko-btn-text: #FDFBF8;
+  --blko-link: #4A3A30;
+  --blko-band: #f1e9df;
+  --blko-band-text: #241C17;
+  --blko-header-bg: #FDFBF8;
+  --blko-header-ink: #241C17;
+  --blko-accent-text: #ffffff;
+  --blko-error: #9c3b22;
+  --blko-sale: #9c3b22;
+  --blko-success: #3b6543;
+  --blko-radius: 8px;
+  --blko-radius-btn: 8px;
+  --blko-font: "Rethink Sans", system-ui, sans-serif;
+  --blko-heading-font: "Libre Caslon Display", system-ui, sans-serif;
+}
+/* Velmae names -> --blko-* (brand-kit-tokens T2). Every Velmae colour, font and radius variable is declared here and nowhere else. */
+.blko-vm-theme {
+  --blko-vm-font-heading: var(--blko-heading-font);
+  --blko-vm-font-body: var(--blko-font);
+  --blko-vm-radius-button: var(--blko-radius-btn);
+  --blko-vm-radius-card: var(--blko-radius);
+  --blko-vm-radius-image: var(--blko-radius);
+  --blko-vm-radius-input: var(--blko-radius-btn);
+  --color-input-bg: var(--blko-bg);
+  --color-input-text: var(--blko-ink);
+  --color-pop-1: var(--blko-ink);
+  --color-pop-1-text: var(--blko-bg);
+  --color-pop-2: var(--blko-accent);
+  --color-pop-2-text: var(--blko-accent-text);
+  --color-pop-3: var(--blko-band);
+  --color-pop-3-text: var(--blko-band-text);
+}
+.blko-vm-scheme-porcelain {
+  --color-bg: var(--blko-bg);
+  --color-background: var(--blko-bg);
+  --color-bg-alt: color-mix(in srgb, var(--blko-ink) 8%, var(--blko-bg));
+  --color-card: var(--blko-bg-alt);
+  --color-text: var(--blko-ink);
+  --color-text-muted: var(--blko-meta);
+  --color-border: var(--blko-line);
+  --color-control: var(--blko-meta);
+  --color-accent: var(--blko-link);
+  --color-accent-scheme: var(--blko-link);
+  --color-button: var(--blko-btn);
+  --color-button-text: var(--blko-btn-text);
+  --color-button-hover: color-mix(in srgb, var(--blko-btn) 85%, var(--blko-ink));
+  --color-sale: var(--blko-sale);
+  --color-success: var(--blko-success);
+  --color-error: var(--blko-error);
+}
+.blko-vm-scheme-sand {
+  --color-bg: var(--blko-band);
+  --color-background: var(--blko-band);
+  --color-bg-alt: color-mix(in srgb, var(--blko-band-text) 4%, var(--blko-band));
+  --color-card: color-mix(in srgb, var(--blko-bg) 55%, var(--blko-band));
+  --color-text: var(--blko-band-text);
+  --color-text-muted: var(--blko-band-text);
+  --color-border: color-mix(in srgb, var(--blko-band-text) 16%, var(--blko-band));
+  --color-control: color-mix(in srgb, var(--blko-band-text) 60%, var(--blko-band));
+  --color-accent: var(--blko-band-text);
+  --color-accent-scheme: var(--blko-band-text);
+  --color-button: var(--blko-btn);
+  --color-button-text: var(--blko-btn-text);
+  --color-button-hover: color-mix(in srgb, var(--blko-btn) 85%, var(--blko-ink));
+  --color-sale: var(--blko-sale);
+  --color-success: var(--blko-success);
+  --color-error: var(--blko-error);
+}
+.blko-vm-scheme-espresso, .blko-vm-scheme-plum {
+  --color-bg: var(--blko-ink);
+  --color-background: var(--blko-ink);
+  --color-bg-alt: color-mix(in srgb, var(--blko-bg) 2%, var(--blko-ink));
+  --color-card: color-mix(in srgb, var(--blko-bg) 1%, var(--blko-ink));
+  --color-text: var(--blko-bg);
+  --color-text-muted: var(--blko-bg);
+  --color-border: color-mix(in srgb, var(--blko-bg) 20%, var(--blko-ink));
+  --color-control: color-mix(in srgb, var(--blko-bg) 60%, var(--blko-ink));
+  --color-accent: var(--blko-bg);
+  --color-accent-scheme: var(--blko-bg);
+  --color-button: var(--blko-bg);
+  --color-button-text: var(--blko-ink);
+  --color-button-hover: color-mix(in srgb, var(--blko-bg) 85%, var(--blko-ink));
+  --color-sale: var(--blko-bg);
+  --color-success: var(--blko-bg);
+  --color-error: var(--blko-bg);
+}

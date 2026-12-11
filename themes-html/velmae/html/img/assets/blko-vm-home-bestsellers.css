@@ -90,6 +90,7 @@
   .blko-vm-home-bestsellers-offer-photo { grid-column: 2; grid-row: 1 / span 2; min-height: 0; }
   .blko-vm-home-bestsellers-offer-copy strong { font-size: 30px; }
   .blko-vm-home-bestsellers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+  .blko-vm-home-bestsellers-grid > :nth-child(odd):last-child:not(:first-child) { display: none; } /* two columns: never one card alone on the last row */
   .blko-vm-home-bestsellers-grid .blko-vm-card-name { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {

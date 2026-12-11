@@ -10,6 +10,7 @@
     
     
     <link rel="stylesheet" href="img/assets/blko-vm-base.css">
+    <link rel="stylesheet" href="img/assets/blko-vm-tokens.css">
     
       
     
@@ -29,8 +30,6 @@
         }
       
       .blko-vm-theme {
-        --blko-vm-font-heading: "Libre Caslon Display", Georgia, serif;
-        --blko-vm-font-body: "Rethink Sans", system-ui, sans-serif;
         --blko-vm-heading-case: none;
         --blko-vm-heading-accent-style: normal;
         --blko-vm-heading-tracking: -0.03em;
@@ -40,95 +39,8 @@
         --blko-vm-button-case: none;
         --blko-vm-button-tracking: 0em;
         --blko-vm-button-weight: 500;
-        --blko-vm-radius-button: 0px;
-        --blko-vm-radius-card: 8px;
-        --blko-vm-radius-image: 8px;
-        --blko-vm-radius-input: 0px;
         --blko-vm-card-ratio: 3/4;
-        --color-input-bg: #FFFFFF;
-        --color-input-text: #241C17;
-        --color-pop-1: #2B221C;
-        --color-pop-2: #A0532F;
-        --color-pop-3: #E7DCCD;
-        --color-pop-1-text: #F4EEE6;
-        --color-pop-2-text: #FBF8F3;
-        --color-pop-3-text: #241C17;
-      }
-      
-        .blko-vm-scheme-porcelain {
-          --color-bg: #FDFBF8;
-          --color-bg-alt: #F1EAE0;
-          --color-background: #FDFBF8;
-          --color-text: #241C17;
-          --color-text-muted: #6B5F56;
-          --color-border: #EAE3D9;
-          --color-accent: #A0532F;
-          --color-accent-scheme: #A0532F;
-          --color-button: #241C17;
-          --color-button-text: #FBF8F3;
-          --color-button-hover: #3B2F27;
-          --color-card: #F6F1EA;
-          --color-control: #8A7B6E;
-          --color-sale: #9C3B22;
-          --color-success: #3E6A47;
-          --color-error: #9C3B22;
-        }
-      
-        .blko-vm-scheme-sand {
-          --color-bg: #E7DCCD;
-          --color-bg-alt: #DCCDBA;
-          --color-background: #E7DCCD;
-          --color-text: #241C17;
-          --color-text-muted: #5E5249;
-          --color-border: #D5C9B9;
-          --color-accent: #93492A;
-          --color-accent-scheme: #93492A;
-          --color-button: #241C17;
-          --color-button-text: #FBF8F3;
-          --color-button-hover: #3B2F27;
-          --color-card: #F4EEE6;
-          --color-control: #7F7064;
-          --color-sale: #8E3520;
-          --color-success: #3A6343;
-          --color-error: #8E3520;
-        }
-      
-        .blko-vm-scheme-espresso {
-          --color-bg: #2B221C;
-          --color-bg-alt: #382D26;
-          --color-background: #2B221C;
-          --color-text: #F4EEE6;
-          --color-text-muted: #CDBFB0;
-          --color-border: #40362F;
-          --color-accent: #E09A74;
-          --color-accent-scheme: #E09A74;
-          --color-button: #F4EEE6;
-          --color-button-text: #241C17;
-          --color-button-hover: #E7DCCD;
-          --color-card: #382D26;
-          --color-control: #A39282;
-          --color-sale: #F0A98A;
-          --color-success: #A9CDA8;
-          --color-error: #F0A98A;
-        }
-      .blko-vm-scheme-plum {
-          --color-bg: #2B221C;
-          --color-bg-alt: #382D26;
-          --color-background: #2B221C;
-          --color-text: #F4EEE6;
-          --color-text-muted: #CDBFB0;
-          --color-border: #40362F;
-          --color-accent: #E09A74;
-          --color-accent-scheme: #E09A74;
-          --color-button: #F4EEE6;
-          --color-button-text: #241C17;
-          --color-button-hover: #E7DCCD;
-          --color-card: #382D26;
-          --color-control: #A39282;
-          --color-sale: #F0A98A;
-          --color-success: #A9CDA8;
-          --color-error: #F0A98A;
-        }</style>
+      }</style>
     <script>
       (function (root) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=off\b/.test(location.search) || !('IntersectionObserver' in window)) return;
@@ -532,7 +444,7 @@
     <div class="blko-vm-card-media">
       <a href="product-barrier-serum.html" aria-label="Barrier serum" data-card-media>
         
-          <svg class="blko-vm-card-image blko-vm-card-placeholder" viewBox="0 0 525 525" role="img" aria-label="No photo" xmlns="http://www.w3.org/2000/svg"><rect width="525" height="525" fill="#e8e1d8"/></svg>
+          <span class="blko-vm-card-image blko-vm-card-tile" role="img" aria-label="Barrier serum"><span aria-hidden="true">Barrier serum</span></span>
         
         
       </a>

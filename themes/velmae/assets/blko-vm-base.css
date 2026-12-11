@@ -30,16 +30,16 @@
   --blko-vm-section-gap: clamp(48px, 5vw, 72px);
   --blko-vm-frame-inset: clamp(12px, 1.25vw, 24px);
   margin: 0;
-  background: var(--color-background, #f4eee6);
-  color: var(--color-text, #241c17);
-  font: 400 calc(var(--blko-vm-size-body) * var(--blko-vm-type-scale, 1))/1.5 var(--blko-vm-font-body, system-ui, sans-serif);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 400 calc(var(--blko-vm-size-body) * var(--blko-vm-type-scale, 1))/1.5 var(--blko-vm-font-body);
   letter-spacing: var(--blko-vm-tracking-body);
 }
 
 .blko-vm-theme :where(.blko-vm-container, .blko-vm-card, .blko-vm-button, .blko-vm-input, .blko-vm-chip) { box-sizing: border-box; }
-.blko-vm-theme :where(input, progress) { accent-color: var(--color-accent, #a0532f); }
-.blko-vm-theme :where(a:any-link) { color: var(--color-accent, #a0532f); }
-.blko-vm-theme :focus-visible { outline: 2px solid var(--color-accent, #a0532f); outline-offset: 3px; }
+.blko-vm-theme :where(input, progress) { accent-color: var(--color-accent); }
+.blko-vm-theme :where(a:any-link) { color: var(--color-accent); }
+.blko-vm-theme :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .blko-vm-theme [hidden] { display: none !important; }
 .blko-vm-theme [data-app-on] [data-blko-own]:not([data-blko-keep]) { display: none; }
 .blko-vm-theme :where(.blko-vm-scheme-porcelain, .blko-vm-scheme-sand, .blko-vm-scheme-espresso) { background: var(--color-background); color: var(--color-text); }
@@ -53,7 +53,7 @@
 .blko-vm-frame { margin-inline: var(--blko-vm-frame-inset); border-radius: var(--blko-vm-radius-image, 8px); overflow: clip; }
 
 .blko-vm-display, .blko-vm-h1, .blko-vm-h2 {
-  font-family: var(--blko-vm-font-heading, Georgia, serif);
+  font-family: var(--blko-vm-font-heading);
   font-weight: 400;
   letter-spacing: var(--blko-vm-heading-tracking, -.015em);
   text-transform: var(--blko-vm-heading-case, none);
@@ -73,10 +73,10 @@
 .blko-vm-numeral { font-size: calc(64px * var(--blko-vm-type-scale)); line-height: 1; font-weight: 500; letter-spacing: -.02em; }
 .blko-vm-quote { font-size: calc(28px * var(--blko-vm-type-scale)); line-height: 1.4; }
 .blko-vm-lead { font-size: calc(20px * var(--blko-vm-type-scale)); line-height: 1.5; }
-.blko-vm-small { font-size: calc(14px * var(--blko-vm-type-scale)); line-height: 1.5; color: var(--color-text-muted, #6b5f56); }
+.blko-vm-small { font-size: calc(14px * var(--blko-vm-type-scale)); line-height: 1.5; color: var(--color-text-muted); }
 .blko-vm-label { font-size: max(13px, calc(13px * var(--blko-vm-type-scale))); line-height: 1.4; font-weight: 500; }
 .blko-vm-heading-accent { font-family: var(--blko-vm-font-body); font-style: var(--blko-vm-heading-accent-style, normal); }
-.blko-vm-link { color: var(--color-accent, #a0532f); text-underline-offset: .22em; }
+.blko-vm-link { color: var(--color-accent); text-underline-offset: .22em; }
 .blko-vm-link:hover { text-decoration-thickness: 2px; }
 /* Standalone text links (a link on its own line, a list of links, a jump bar, breadcrumbs): no resting underline,
    underline on hover and keyboard focus. A link inside a sentence keeps the underline (WCAG 1.4.1), so only these
@@ -103,18 +103,18 @@
   gap: 8px;
   min-height: 48px;
   padding: 10px 24px;
-  border: 1px solid var(--color-button, #241c17);
+  border: 1px solid var(--color-button);
   border-radius: var(--blko-vm-radius-button, 0px);
-  background: var(--color-button, #241c17);
-  color: var(--color-button-text, #f4eee6);
-  font: var(--blko-vm-button-weight, 500) calc(14px * var(--blko-vm-type-scale, 1))/1.2 var(--blko-vm-font-body, system-ui, sans-serif);
+  background: var(--color-button);
+  color: var(--color-button-text);
+  font: var(--blko-vm-button-weight, 500) calc(14px * var(--blko-vm-type-scale, 1))/1.2 var(--blko-vm-font-body);
   letter-spacing: var(--blko-vm-button-tracking, 0);
   text-transform: var(--blko-vm-button-case, none);
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--blko-vm-micro) ease-out, color var(--blko-vm-micro) ease-out;
 }
-.blko-vm-button:hover:not(:disabled) { background: var(--color-button-hover, #3b2f27); }
+.blko-vm-button:hover:not(:disabled) { background: var(--color-button-hover); }
 .blko-vm-button--outline { color: var(--color-text); background: transparent; border-color: var(--color-text); }
 .blko-vm-button--outline:hover:not(:disabled) { color: var(--color-button-text); background: var(--color-button); border-color: var(--color-button); }
 /* Underline field (newsletter): no box, one ink hairline, action sits inside the line. */
@@ -165,6 +165,12 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
   object-fit: cover;
   background: var(--color-card);
   border-radius: var(--blko-vm-radius-image, 8px);
+}
+/* Product without a photo: a text tile in the kit's own pair (ink on bg-alt, heading font), same ratio as a photo. Never a placeholder icon or a grey box. */
+.blko-vm-card-image.blko-vm-card-tile {
+  display: grid; place-items: center; box-sizing: border-box; padding: 16px; text-align: center; overflow: hidden;
+  background: var(--blko-bg-alt); color: var(--blko-ink);
+  font-family: var(--blko-heading-font); font-size: clamp(20px, 2vw, 30px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance;
 }
 .blko-vm-card-media + * { margin-block-start: 8px; }
 .blko-vm-card-name { font-size: calc(var(--blko-vm-size-card) * var(--blko-vm-type-scale)); font-weight: 400; line-height: 1.12; letter-spacing: var(--blko-vm-tracking-tight); margin: 0; }
@@ -433,7 +439,7 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 
 /* Text wordmark when the store has no logo image (P0 04/12) */
 /* P2B 07/12: the wordmark sizes to its content. Long names step down a size and wrap (balanced), never an ellipsis. */
-.blko-vm-logo-text { display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word; }
+.blko-vm-logo-text { display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word; }
 .blko-vm-logo-text--long { font-size: 24px; }
 .blko-vm-logo-text--xlong { font-size: 20px; }
 @media (max-width: 749px) {

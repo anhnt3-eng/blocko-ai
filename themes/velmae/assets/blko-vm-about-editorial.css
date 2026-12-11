@@ -290,6 +290,7 @@ a:hover .blko-vm-content__more svg { translate: 4px 0; }
 /* ---------- Mobile ---------- */
 @media (max-width: 989px) {
   .blko-vm-content__products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blko-vm-content__products > :nth-child(odd):last-child:not(:first-child) { display: none; } /* two columns: never one card alone on the last row */
   .blko-vm-content__articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blko-vm-content__faq { grid-template-columns: minmax(0, 1fr); }
   .blko-vm-content__faq-topics { position: static; }

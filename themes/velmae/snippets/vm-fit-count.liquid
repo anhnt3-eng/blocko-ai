@@ -1,0 +1,15 @@
+{%- doc -%}
+  How many cards a wrapping product grid renders without leaving one card alone on the last row.
+  Desktop grids are 4 columns and tablet and mobile grids 2, so 4 or more products show a multiple of 4.
+  Prints a number (capture it).
+  @param {number} size - Products available
+  @param {number} max - Most the block ever shows
+{%- enddoc -%}
+{%- liquid
+  assign fit = size | at_most: max
+  if fit >= 4
+    assign fit_rows = fit | divided_by: 4
+    assign fit = fit_rows | times: 4
+  endif
+  echo fit
+-%}

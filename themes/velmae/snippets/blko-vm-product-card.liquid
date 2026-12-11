@@ -48,6 +48,11 @@
     assign shade_id = id | append: '-shades'
   -%}
   {%- capture image -%}{% render 'blko-vm-variant-image', product: item %}{%- endcapture -%}
+  {%- assign image = image | strip -%}
+  {%- if image == blank -%}
+    {%- capture image -%}{% render 'blko-vm-card-fallback-image', product: item %}{%- endcapture -%}
+    {%- assign image = image | strip -%}
+  {%- endif -%}
   {%- liquid
     assign has_skin_alt = false
     if compact and skin_image_url != blank
@@ -64,8 +69,7 @@
         {% if image != blank %}
           <img class="blko-vm-card-image" src="{{ image | escape }}" alt="{{ item.featured_image.alt | default: title | escape }}" width="720" height="1080" loading="lazy" data-card-image>
         {% else %}
-          {{ 'product-1' | placeholder_svg_tag: 'blko-vm-card-image blko-vm-card-placeholder' }}
-
+          <span class="blko-vm-card-image blko-vm-card-tile" role="img" aria-label="{{ title | escape }}"><span aria-hidden="true">{{ title | escape }}</span></span>
         {% endif %}
         {%- liquid
           # Swap on hover only when a real second photo exists (not the same file, not an empty media slot).

@@ -8,6 +8,7 @@
       <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">
     {%- endif -%}
     {{ 'blko-vm-base.css' | asset_url | stylesheet_tag }}
+    {{ 'blko-vm-tokens.css' | asset_url | stylesheet_tag }}
     {%- render 'theme-styles' -%}
     {{ content_for_header }}
     <script>

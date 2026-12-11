@@ -56,7 +56,8 @@
           <a class="blko-vm-link" href="{{ shelf_url }}">{{ 'vm.404_recovery.shop_all' | t }}</a>
         </div>
         <div class="blko-vm-content__products" data-vm-reveal="stagger" data-vm-delay="1">
-          {%- for item in shelf limit: 4 -%}
+          {%- capture shelf_fit -%}{% render 'vm-fit-count', size: shelf.size, max: 4 %}{%- endcapture -%}{%- assign shelf_fit = shelf_fit | plus: 0 -%}
+          {%- for item in shelf limit: shelf_fit -%}
             {%- assign card_id = block_id | append: '-auto-' | append: forloop.index -%}
             <div>{% render 'blko-vm-product-card', product: item, id: card_id %}</div>
           {%- endfor -%}

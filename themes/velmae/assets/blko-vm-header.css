@@ -1,5 +1,5 @@
 /* Header: logo centred, tools right, category row below (V3 alignment, 04/12). Sentence case, normal tracking. */
-.blko-vm-header { border-block-end: 1px solid var(--color-border); font-size: 14px; letter-spacing: 0; }
+.blko-vm-header { border-block-end: 1px solid var(--color-border); background: var(--blko-header-bg); color: var(--blko-header-ink); font-size: 14px; letter-spacing: 0; }
 .blko-vm-header a { color: inherit; text-decoration: none; }
 .blko-vm-header-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; min-height: 68px; }
 .blko-vm-header-start { display: flex; align-items: center; }
@@ -47,7 +47,7 @@
 }
 
 /* Static header like the reference (P2B 04/12): it scrolls away with the page and never covers section tops. */
-[data-vm-header] { position: relative; z-index: 40; background: var(--color-background); }
+[data-vm-header] { position: relative; z-index: 40; background: var(--blko-header-bg); color: var(--blko-header-ink); }
 
 /* Mobile menu (below 880px): hamburger + drawer. The dialog gives the focus trap and Esc; JS in blko-vm-mega-menu.js. */
 .blko-vm-header-menu-button {
@@ -57,9 +57,9 @@
 .blko-vm-mobile-menu {
   margin: 0; inset: 0 auto 0 0; width: min(88vw, 380px); max-width: none; height: 100dvh; max-height: none;
   padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--color-background); color: var(--color-text);
+  background: var(--blko-header-bg); color: var(--blko-header-ink);
 }
-.blko-vm-mobile-menu::backdrop { background: color-mix(in srgb, var(--color-text) 40%, transparent); }
+.blko-vm-mobile-menu::backdrop { background: color-mix(in srgb, var(--blko-header-ink) 40%, transparent); }
 .blko-vm-mobile-menu-inner { display: grid; gap: 8px; padding: 8px 20px 32px; }
 .blko-vm-mobile-menu-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
 .blko-vm-mobile-menu-title { font-weight: 500; }
