@@ -19,7 +19,7 @@
   endfor
 -%}
 {%- if sh_tint != blank -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}<section class="blko-vm-finder-faq blko-vm-scheme-porcelain">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}<section data-blko-block="vm-shade-finder-faq" class="blko-vm-finder-faq blko-vm-scheme-porcelain">
   <div class="blko-vm-container">
       {%- if pages['shades'] != blank -%}<div class="blko-vm-finder-routes" data-vm-reveal="stagger">
         <h2 class="blko-vm-h2">{{ 'vm.shade_finder_faq.other_ways_to_choose' | t }}</h2>

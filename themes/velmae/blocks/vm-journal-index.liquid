@@ -1,7 +1,7 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
 {% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}
 {% render 'vm-asset', file: 'blko-vm-search-results.css' %}
-<section class="blko-vm-content blko-vm-content--blog-index blko-vm-scheme-porcelain">
+<section data-blko-block="vm-journal-index" class="blko-vm-content blko-vm-content--blog-index blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
     {%- paginate blog.articles by 12 -%}
     {%- liquid

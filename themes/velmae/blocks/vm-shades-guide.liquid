@@ -46,7 +46,7 @@
 {%- capture scolour -%}{% render 'blko-vm-shade-colour', value: sv %}{%- endcapture -%}
 {%- capture simg -%}{% render 'blko-vm-variant-image', product: tint, variant: svar, width: 480 %}{%- endcapture -%}
 <li data-depth="{{ sdepth }}">
-<a href="{{ tint.url }}?variant={{ svar.id }}" class="blko-vm-shades-bottle{% unless svar.available %} is-sold-out{% endunless %}">
+<a data-blko-block="vm-shades-guide" href="{{ tint.url }}?variant={{ svar.id }}" class="blko-vm-shades-bottle{% unless svar.available %} is-sold-out{% endunless %}">
 <span class="blko-vm-shades-bottle__media">{%- if simg != blank -%}<img src="{{ simg }}" alt="" width="480" height="480" loading="lazy">{%- endif -%}</span>
 <span class="blko-vm-shades-bottle__name">
 <span class="blko-vm-shades-dot"{% if scolour != blank %} style="--blko-vm-swatch: {{ scolour }}"{% endif %} aria-hidden="true"></span>

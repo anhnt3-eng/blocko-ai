@@ -6,7 +6,7 @@
 {%- capture pl_done -%}
 {%- assign pl_t = 'vm.planet_ledger.glass_bottles_and_jars_for' | t -%}{%- assign pl_d = 'vm.planet_ledger.tint_serum_moisturiser_cleansing' | t -%}{%- assign pl_w = 'vm.planet_ledger.since_launch' | t -%}
 {%- if pl_t != blank -%}{%- assign pl_done_n = pl_done_n | plus: 1 -%}
-                <li class="blko-vm-planet-ledger__item" >
+                <li data-blko-block="vm-planet-ledger" class="blko-vm-planet-ledger__item" >
                   <span class="blko-vm-planet-ledger__mark" aria-hidden="true"></span>
                   <div>
                     <h4 class="blko-vm-planet-ledger__title">{{ pl_t }}</h4>

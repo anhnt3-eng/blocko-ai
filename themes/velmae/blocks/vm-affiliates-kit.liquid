@@ -4,7 +4,7 @@
   assign kit_n = 0
 -%}
 {%- capture kit_shots -%}{%- for p in kit_products -%}{%- if p.featured_image != blank -%}{%- assign kit_n = kit_n | plus: 1 -%}<li data-vm-reveal="settle" style="--vm-i: {{ kit_n | minus: 1 }}">
-            <a class="blko-vm-affiliates-kit__shot" href="{{ p.url }}">
+            <a data-blko-block="vm-affiliates-kit" class="blko-vm-affiliates-kit__shot" href="{{ p.url }}">
               <span class="blko-vm-affiliates-kit__frame"><img src="{{ p.featured_image | image_url: width: 900 }}" alt="" width="900" height="{{ 900 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy"></span>
               <span class="blko-vm-affiliates-kit__name">{{ p.title | escape_once }}</span>
             </a>

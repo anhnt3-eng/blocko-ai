@@ -6,7 +6,7 @@
   assign sp_products = collections.all.products
 -%}
 {%- if sp_pct > 0 -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-student.css' %}<section class="blko-vm-student-faq blko-vm-section blko-vm-scheme-porcelain" id="questions" aria-labelledby="StudentFaq-faq">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-student.css' %}<section data-blko-block="vm-student-faq" class="blko-vm-student-faq blko-vm-section blko-vm-scheme-porcelain" id="questions" aria-labelledby="StudentFaq-faq">
   <div class="blko-vm-container blko-vm-student-faq__grid">
     <div class="blko-vm-student-faq__intro" data-vm-reveal="up">
       <h2 class="blko-vm-h2" id="StudentFaq-faq">{{ 'vm.student_faq.student_questions' | t }}</h2><p>{{ 'vm.student_faq.anything_not_here_write_to' | t }}</p>

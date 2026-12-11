@@ -4,7 +4,7 @@
   assign pr_products = collections.all.products
 -%}
 {%- if pr_pct > 0 and pr_products.size > 0 -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section class="blko-vm-pro-range blko-vm-section blko-vm-scheme-porcelain" id="range" aria-labelledby="RangeHeading-range">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section data-blko-block="vm-pro-range" class="blko-vm-pro-range blko-vm-section blko-vm-scheme-porcelain" id="range" aria-labelledby="RangeHeading-range">
   <div class="blko-vm-container">
     <div class="blko-vm-pro-range__head" data-vm-reveal="up">
       <h2 class="blko-vm-h2" id="RangeHeading-range">{{ 'vm.pro_range.every_shade_side_by_side' | t }}</h2>{%- assign pr_lede = 'vm.pro_range.each_swatch_is_the_same' | t -%}{%- if pr_lede != blank -%}<p>{{ pr_lede }}</p>{%- endif -%}</div>

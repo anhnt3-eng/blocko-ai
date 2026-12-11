@@ -25,7 +25,7 @@
   endif
 -%}
 {%- if ae_show -%}
-<section class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-porcelain">
+<section data-blko-block="vm-about-editorial" class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
     <div class="blko-vm-content__about-open{% if ae_img1 == blank %} blko-vm-content__about-open--no-media{% endif %}">
       <header class="blko-vm-content__mast">{%- if ae_steps or ae_has_promise -%}<nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.about_editorial.on_this_page' | t }}" data-vm-reveal="up">

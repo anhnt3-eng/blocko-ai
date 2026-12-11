@@ -3,7 +3,7 @@
 {%- for p in refill_col.products limit: 2 -%}
 {%- if p == blank or p.title == blank -%}{%- continue -%}{%- endif -%}
 {%- assign pi = p.featured_image -%}
-<li class="blko-vm-care-product">
+<li data-blko-block="vm-refill-main" class="blko-vm-care-product">
 <a href="{{ p.url }}" aria-label="{{ p.title | escape_once }}" data-vm-reveal="image">{%- if pi != blank -%}<img src="{{ pi | image_url: width: 608 }}" alt="" width="608" height="{{ 608 | divided_by: pi.aspect_ratio | round }}" loading="lazy">{%- endif -%}</a>
 <div>
 <h3 class="blko-vm-h3">{{ p.title | escape_once }}</h3>

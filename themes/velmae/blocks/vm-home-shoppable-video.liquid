@@ -22,7 +22,7 @@
           endif
         -%}
         {%- if sv_product != blank -%}
-      <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape_once }}"{% if forloop.first %} data-active{% endif %} >
+      <article data-blko-block="vm-home-shoppable-video" class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape_once }}"{% if forloop.first %} data-active{% endif %} >
         <div class="blko-vm-home-shoppable-video-media">
             <video src="{{ sv_src | escape }}"{% if sv_product.featured_image != blank %} poster="{{ sv_product.featured_image | image_url: width: 540 }}"{% endif %} muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>
             <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>

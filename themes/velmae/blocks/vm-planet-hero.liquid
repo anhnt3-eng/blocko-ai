@@ -19,7 +19,7 @@
 -%}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'hero', override: block.settings.image %}{%- endcapture -%}
 {%- if ph_lede != blank or vm_src != blank or ph_link_rec or ph_link_refill or ph_facts -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section class="blko-vm-planet-hero blko-vm-scheme-porcelain" aria-labelledby="VmPlanetHero-planet-hero">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section data-blko-block="vm-planet-hero" class="blko-vm-planet-hero blko-vm-scheme-porcelain" aria-labelledby="VmPlanetHero-planet-hero">
   <div class="blko-vm-container blko-vm-planet-hero__grid">
     <div class="blko-vm-planet-hero__copy">
       <h1 id="VmPlanetHero-planet-hero" class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.planet_hero.less_to' | t }}<br>{{ 'vm.planet_hero.throw_away' | t }}</h1>

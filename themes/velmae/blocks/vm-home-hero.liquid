@@ -23,7 +23,7 @@
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 2400, override: settings.home_hero_image %}{%- endcapture -%}
 {%- assign vm_ov_m = settings.home_hero_image_mobile | default: settings.home_hero_image -%}
 {%- capture vm_src_m -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--campaign-sets.webp', width: 900, override: vm_ov_m %}{%- endcapture -%}
-<section class="blko-vm-home-hero blko-vm-scheme-porcelain blko-vm-home-hero--dark" aria-labelledby="Hero-hero">
+<section data-blko-block="vm-home-hero" class="blko-vm-home-hero blko-vm-scheme-porcelain blko-vm-home-hero--dark" aria-labelledby="Hero-hero">
   <div class="blko-vm-home-hero-frame"><div class="blko-vm-home-hero-media">
       {%- if vm_src != blank -%}<picture class="blko-vm-home-hero-drift" data-vm-parallax>
           {%- if vm_src_m != blank -%}<source media="(max-width: 749px)" srcset="{{ vm_src_m }}">{%- endif -%}

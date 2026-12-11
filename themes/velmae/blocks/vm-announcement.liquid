@@ -15,7 +15,7 @@
 -%}
 {%- if ann_text != blank -%}
 {% render 'vm-asset', file: 'blko-vm-announcement.css' %}
-  <aside class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent" aria-label="{{ 'vm.announcement.store_announcement' | t }}">
+  <aside data-blko-block="vm-announcement" class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent" aria-label="{{ 'vm.announcement.store_announcement' | t }}">
     <div class="blko-vm-container blko-vm-announcement-inner">
       <p>{{ ann_text }}</p>
       <button type="button" popovertarget="blko-vm-offers-panel" class="blko-vm-announcement-link">{{ 'vm.announcement.view_offers' | t }} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></button>

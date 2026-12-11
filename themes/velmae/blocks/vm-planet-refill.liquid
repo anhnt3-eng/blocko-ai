@@ -7,7 +7,7 @@
 {%- assign pr_skip = 'vm.planet_refill.skip_or_cancel_from_your' | t -%}
 {%- assign pr_ship = 'vm.planet_refill.ships_in_the_same_paper' | t -%}
 {%- if pr_n > 0 -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section class="blko-vm-planet-refill blko-vm-scheme-porcelain" aria-labelledby="VmPlanetRefill-planet-refill">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-planet.css' %}<section data-blko-block="vm-planet-refill" class="blko-vm-planet-refill blko-vm-scheme-porcelain" aria-labelledby="VmPlanetRefill-planet-refill">
   <div class="blko-vm-container blko-vm-planet-refill__grid">
     <div class="blko-vm-planet-refill__copy" data-vm-reveal="up">
       <h2 id="VmPlanetRefill-planet-refill" class="blko-vm-h2">{{ 'vm.planet_refill.reorder_only_what_runs_out' | t }}</h2>

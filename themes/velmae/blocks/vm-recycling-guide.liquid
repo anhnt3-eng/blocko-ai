@@ -1,6 +1,6 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-recycling.css' %}
 {% render 'vm-asset', file: 'blko-vm-recycling.js' %}{%- if collections.all.products.first != blank -%}
-<section class="blko-vm-recycling-guide blko-vm-scheme-porcelain" aria-labelledby="VmRecycle-recycling-guide">
+<section data-blko-block="vm-recycling-guide" class="blko-vm-recycling-guide blko-vm-scheme-porcelain" aria-labelledby="VmRecycle-recycling-guide">
   <div class="blko-vm-container">
     <header class="blko-vm-recycling-guide__head">
       <h1 id="VmRecycle-recycling-guide" class="blko-vm-display" data-vm-reveal="lines">{{ 'vm.recycling_guide.where_each' | t }}<br>{{ 'vm.recycling_guide.part_goes' | t }}</h1>

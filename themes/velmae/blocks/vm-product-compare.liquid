@@ -15,7 +15,7 @@
   {% if after_image != blank and before_image != blank -%}
     {%- assign lbl_before = 'vm.product_compare.before' | t -%}
     {%- assign lbl_after = 'vm.product_compare.after' | t -%}
-    <section class="blko-vm-pdp-section blko-vm-pdp-compare" aria-labelledby="VmCompare-product-compare">
+    <section data-blko-block="vm-product-compare" class="blko-vm-pdp-section blko-vm-pdp-compare" aria-labelledby="VmCompare-product-compare">
       <div class="blko-vm-pdp-wrap blko-vm-pdp-split blko-vm-pdp-compare--split">
         <div class="blko-vm-pdp-copy">
           <h2 id="VmCompare-product-compare" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_compare.heading' | t }}</h2>

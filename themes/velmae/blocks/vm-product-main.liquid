@@ -53,7 +53,7 @@
     {% for component in component_products -%}
       {% capture component_photo %}{% render 'blko-vm-variant-image', product: component %}{% endcapture -%}
       {% if component_photo != blank -%}
-        <figure class="blko-vm-product-image"><img src="{{ component_photo }}" alt="{{ component.title | escape_once }}" width="720" height="900" loading="lazy"><figcaption>{{ component.title | escape_once }}</figcaption></figure>
+        <figure data-blko-block="vm-product-main" class="blko-vm-product-image"><img src="{{ component_photo }}" alt="{{ component.title | escape_once }}" width="720" height="900" loading="lazy"><figcaption>{{ component.title | escape_once }}</figcaption></figure>
       {% endif -%}
     {% endfor -%}
   {% endcapture -%}

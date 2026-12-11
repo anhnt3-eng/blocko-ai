@@ -21,7 +21,7 @@
 {%- if sh_tint != blank -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-finder-quiz.css' %}
 {% render 'vm-asset', file: 'blko-vm-finder-quiz.js', module: true %}
-<blko-vm-finder-quiz class="blko-vm-finder-quiz blko-vm-scheme-porcelain" aria-labelledby="VmP6-finder-quiz" data-t-question="{{ 'vm.shade_finder_quiz.question_of' | t | escape }}" data-t-results="{{ 'vm.shade_finder_quiz.your_results' | t | escape }}" data-t-sold-out="{{ 'vm.shade_finder_quiz.sold_out' | t | escape }}" data-t-add="{{ 'vm.shade_finder_quiz.add_to_bag' | t | escape }}">
+<blko-vm-finder-quiz data-blko-block="vm-shade-finder-quiz" class="blko-vm-finder-quiz blko-vm-scheme-porcelain" aria-labelledby="VmP6-finder-quiz" data-t-question="{{ 'vm.shade_finder_quiz.question_of' | t | escape }}" data-t-results="{{ 'vm.shade_finder_quiz.your_results' | t | escape }}" data-t-sold-out="{{ 'vm.shade_finder_quiz.sold_out' | t | escape }}" data-t-add="{{ 'vm.shade_finder_quiz.add_to_bag' | t | escape }}">
   <div class="blko-vm-container blko-vm-finder-shell"><header class="blko-vm-finder-header">
       <h1 id="VmP6-finder-quiz" class="blko-vm-visually-hidden">{{ 'vm.shade_finder_quiz.find_your_shade' | t }}</h1>
     </header>

@@ -4,7 +4,7 @@
   assign pr_products = collections.all.products
 -%}
 {%- if pr_pct > 0 -%}
-<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section class="blko-vm-pro-benefits blko-vm-section blko-vm-scheme-sand" id="benefits" aria-labelledby="BenefitsHeading-benefits">
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}<section data-blko-block="vm-pro-benefits" class="blko-vm-pro-benefits blko-vm-section blko-vm-scheme-sand" id="benefits" aria-labelledby="BenefitsHeading-benefits">
   <div class="blko-vm-container blko-vm-pro-benefits__grid">
     <div class="blko-vm-pro-benefits__intro" data-vm-reveal="up">
       <h2 class="blko-vm-h2" id="BenefitsHeading-benefits">{{ 'vm.pro_benefits.what_members_get' | t }}</h2><div class="blko-vm-pro-rte"><p>{{ 'vm.pro_benefits.pricing_for_your_kit_not' | t }}</p></div></div>

@@ -426,6 +426,8 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 .blko-vm-theme .blko-vm-card > :is(.blko-vm-card-form, .blko-vm-button) { order: 5; margin-block-start: auto; }
 .blko-vm-theme .blko-vm-card .blko-vm-card-form > :is(blko-vm-shades, [data-card-shade-preview]) { order: 4; max-height: var(--blko-vm-card-meta); overflow: clip; overflow-clip-margin: 4px; }
 .blko-vm-theme .blko-vm-card .blko-vm-card-form > :is([data-select-shade], [data-card-add], [data-cart-status]) { order: 5; }
+/* Whatever wraps the action (a form, or display:contents on a shelf), the visible action itself takes the free space above it, so every button in a row shares one bottom line. */
+.blko-vm-theme .blko-vm-card :is([data-select-shade], [data-card-add]) { margin-block-start: auto; }
 /* Card actions keep symmetric block padding so labels sit centred, whatever spacing a section adds around them (P0 nit 04/12). */
 .blko-vm-theme .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]) { padding-block: 10px; }
 

@@ -6,7 +6,7 @@
   endif
   assign sets_image = sets_product.featured_image
 -%}
-{%- if sets_product != blank -%}{% render 'vm-asset', file: 'blko-vm-sets-builder.css' %}<section class="blko-vm-sets blko-vm-scheme-porcelain" aria-labelledby="Sets-sets-builder">
+{%- if sets_product != blank -%}{% render 'vm-asset', file: 'blko-vm-sets-builder.css' %}<section data-blko-block="vm-sets-builder" class="blko-vm-sets blko-vm-scheme-porcelain" aria-labelledby="Sets-sets-builder">
   <div class="blko-vm-container">
     <div class="blko-vm-sets-heading">
       <p class="blko-vm-h1" id="Sets-sets-builder" data-vm-reveal="lines">{{ 'vm.sets_builder.sets_and_gifts' | t }}</p>

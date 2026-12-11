@@ -1,6 +1,6 @@
     <div id="shopify-section-overlay-group__search-overlay" class="shopify-section shopify-section-group-overlay-group">
 {% render 'vm-asset', file: 'blko-vm-search-overlay.css' %}
-{% render 'vm-asset', file: 'blko-vm-search-overlay.js', module: true %}<blko-vm-search-overlay data-section="overlay-group__search-overlay" data-suggest="{{ routes.root_url | append: 'search/suggest.json' | replace: '//', '/' }}" data-currency="{{ cart.currency.iso_code }}" data-heading="{{ 'vm.search_overlay.products' | t | escape }}">
+{% render 'vm-asset', file: 'blko-vm-search-overlay.js', module: true %}<blko-vm-search-overlay data-blko-block="vm-search" data-section="overlay-group__search-overlay" data-suggest="{{ routes.root_url | append: 'search/suggest.json' | replace: '//', '/' }}" data-currency="{{ cart.currency.iso_code }}" data-heading="{{ 'vm.search_overlay.products' | t | escape }}">
   <dialog class="blko-vm-search-sheet blko-vm-scheme-porcelain" aria-labelledby="SearchSheet-overlay-group__search-overlay">
     <div class="blko-vm-search-shell">
       <h2 class="blko-vm-visually-hidden" id="SearchSheet-overlay-group__search-overlay">{{ 'vm.search_overlay.search_the_store' | t }}</h2>

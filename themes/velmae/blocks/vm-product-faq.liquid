@@ -42,7 +42,7 @@
 {% assign items = items | strip -%}
 {% if items != blank -%}
   {% capture items %}{{ items }}{% if details.undertone.value != blank %}<details><summary>{{ 'vm.product_faq.undertone' | t }}</summary><div>{{ details.undertone | metafield_tag }}</div></details>{% endif %}{% if details.packaging.value != blank %}<details><summary>{{ 'vm.product_faq.packaging' | t }}</summary><div>{{ details.packaging | metafield_tag }}</div></details>{% endif %}{% endcapture -%}
-  <section class="blko-vm-pdp-section blko-vm-pdp-faq" aria-labelledby="VmFaq-product-faq">
+  <section data-blko-block="vm-product-faq" class="blko-vm-pdp-section blko-vm-pdp-faq" aria-labelledby="VmFaq-product-faq">
     <div class="blko-vm-pdp-faq-inner">
       <h2 id="VmFaq-product-faq" class="blko-vm-pdp-heading" data-vm-reveal="lines">{{ 'vm.product_faq.heading' | t }}</h2>
       <p class="blko-vm-pdp-faq-help">{{ 'vm.product_faq.help' | t }} <a href="{{ pages.contact.url | default: routes.root_url }}">{{ 'vm.product_faq.contact' | t }}</a></p>

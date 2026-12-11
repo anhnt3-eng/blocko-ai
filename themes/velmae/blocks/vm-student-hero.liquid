@@ -18,7 +18,7 @@
 -%}
 {% render 'vm-asset', file: 'blko-vm-student.css' %}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--getting-ready-side-by-side.webp', override: block.settings.image %}{%- endcapture -%}
-<section class="blko-vm-student-hero blko-vm-student-hero{% if vm_src == blank %}--text{% else %}--media{% endif %} blko-vm-scheme-porcelain" aria-labelledby="StudentHeading-hero">
+<section data-blko-block="vm-student-hero" class="blko-vm-student-hero blko-vm-student-hero{% if vm_src == blank %}--text{% else %}--media{% endif %} blko-vm-scheme-porcelain" aria-labelledby="StudentHeading-hero">
   <div class="blko-vm-container blko-vm-student-hero__grid">
     <div class="blko-vm-student-hero__copy">
       <h1 class="blko-vm-h1 blko-vm-student-lines" id="StudentHeading-hero" data-vm-reveal="lines"><span class="blko-vm-student-line blko-vm-heading-accent">{{ 'vm.student_hero.student' | t }}</span><span class="blko-vm-student-line">{{ 'vm.student_hero.pricing_all_year' | t }}</span>

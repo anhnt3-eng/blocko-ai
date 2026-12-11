@@ -23,6 +23,11 @@ class VelmaeSearchOverlay extends HTMLElement {
     this.#listeners = new AbortController();
     const options = { signal: this.#listeners.signal };
     document.addEventListener('click', this.#open, options);
+    // Search links keep href="/search" for no-JS. With JS they act as buttons that open this panel; the href is
+    // removed because some hosts (the Canvas preview) turn every link click into a page visit before we see it.
+    this.#arm(document);
+    document.addEventListener('keydown', this.#armKeys, options);
+    document.addEventListener('shopify:section:load', event => this.#arm(event.target), options);
     this.#dialog.addEventListener('click', event => {
       if (event.target === this.#dialog || event.target.closest('[data-search-close]')) this.#dialog.close();
     }, options);
@@ -54,6 +59,23 @@ class VelmaeSearchOverlay extends HTMLElement {
     this.#listeners?.abort();
     this.#reset();
   }
+
+  #arm(scope) {
+    scope.querySelectorAll('a[data-vm-search-trigger][href], a[data-blko-predictive-open][href]').forEach(link => {
+      link.setAttribute('data-search-href', link.getAttribute('href'));
+      link.removeAttribute('href');
+      link.setAttribute('role', 'button');
+      link.setAttribute('tabindex', '0');
+    });
+  }
+
+  #armKeys = event => {
+    if ((event.key !== 'Enter' && event.key !== ' ') || event.isComposing) return;
+    const trigger = event.target.closest?.('a[data-search-href]');
+    if (!trigger) return;
+    event.preventDefault();
+    trigger.click();
+  };
 
   #open = event => {
     const trigger = event.target.closest('[data-vm-search-trigger], [data-blko-predictive-open]');
@@ -204,7 +226,7 @@ class VelmaeSearchOverlay extends HTMLElement {
       title.textContent = product.title;
       const price = document.createElement('span');
       price.className = 'blko-vm-price';
-      price.textContent = money(product.price);
+      price.textContent = product.priceText || money(product.price);
       text.append(title, price);
       link.append(thumb, text);
       item.append(link);
@@ -213,6 +235,29 @@ class VelmaeSearchOverlay extends HTMLElement {
     inner.append(heading, list);
     group.append(inner);
     return group;
+  }
+
+  // Hosts without /search/suggest.json (the Canvas preview): read the product cards from the results page instead.
+  async #fromResults(query, signal) {
+    const root = (this.dataset.suggest || '').replace(/search\/suggest(\.json)?$/, '');
+    const response = await fetch(new URL(root + 'search?' + new URLSearchParams({ q: query, 'options[prefix]': 'last' }), location.origin), { signal });
+    if (!response.ok) throw new Error('Suggestions unavailable');
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const seen = new Set();
+    const found = [];
+    page.querySelectorAll('.blko-vm-card').forEach(card => {
+      const link = card.querySelector('.blko-vm-card-name a');
+      const url = link && new URL(link.getAttribute('href'), location.origin).pathname;
+      if (!url || seen.has(url) || found.length >= 4) return;
+      seen.add(url);
+      found.push({
+        title: link.textContent.trim(),
+        url,
+        image: card.querySelector('img.blko-vm-card-image')?.getAttribute('src') || '',
+        priceText: card.querySelector('[data-card-price]')?.textContent.replace(/\s+/g, ' ').trim() || ''
+      });
+    });
+    return found;
   }
 
   async #suggest(query) {
@@ -228,11 +273,18 @@ class VelmaeSearchOverlay extends HTMLElement {
       'resources[options][unavailable_products]': 'last'
     });
     try {
-      const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error('Suggestions unavailable');
-      const data = await response.json();
+      const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } }).catch(error => {
+        if (controller.signal.aborted) throw error;
+        return null;
+      });
+      let products = [];
+      if (response?.ok) {
+        const data = await response.json();
+        products = data?.resources?.results?.products ?? [];
+      } else {
+        products = await this.#fromResults(query, controller.signal);
+      }
       if (controller.signal.aborted) return;
-      const products = data?.resources?.results?.products ?? [];
       this.#sync();
       if (!products.length) {
         this.#status.textContent = 'No suggestions';

@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script src="img/assets/blko-vm-demo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="collection.html">
+    <title>Shop all | Velmae</title>
+    
+    
+    
+    <link rel="stylesheet" href="img/assets/blko-vm-base.css">
+    
+      
+    
+    <style>
+      
+        @font-face {
+          font-family: "Libre Caslon Display";
+          src: url(img/assets/blko-vm-caslon.woff2) format("woff2");
+          font-weight: 400;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "Rethink Sans";
+          src: url(img/assets/blko-vm-rethink.woff2) format("woff2");
+          font-weight: 400 600;
+          font-display: swap;
+        }
+      
+      .blko-vm-theme {
+        --blko-vm-font-heading: "Libre Caslon Display", Georgia, serif;
+        --blko-vm-font-body: "Rethink Sans", system-ui, sans-serif;
+        --blko-vm-heading-case: none;
+        --blko-vm-heading-accent-style: normal;
+        --blko-vm-heading-tracking: -0.03em;
+        --blko-vm-type-scale: 1;
+        --blko-vm-page-width: 1400px;
+        --blko-vm-section-spacing: 0px;
+        --blko-vm-button-case: none;
+        --blko-vm-button-tracking: 0em;
+        --blko-vm-button-weight: 500;
+        --blko-vm-radius-button: 0px;
+        --blko-vm-radius-card: 8px;
+        --blko-vm-radius-image: 8px;
+        --blko-vm-radius-input: 0px;
+        --blko-vm-card-ratio: 3/4;
+        --color-input-bg: #FFFFFF;
+        --color-input-text: #241C17;
+        --color-pop-1: #2B221C;
+        --color-pop-2: #A0532F;
+        --color-pop-3: #E7DCCD;
+        --color-pop-1-text: #F4EEE6;
+        --color-pop-2-text: #FBF8F3;
+        --color-pop-3-text: #241C17;
+      }
+      
+        .blko-vm-scheme-porcelain {
+          --color-bg: #FDFBF8;
+          --color-bg-alt: #F1EAE0;
+          --color-background: #FDFBF8;
+          --color-text: #241C17;
+          --color-text-muted: #6B5F56;
+          --color-border: #EAE3D9;
+          --color-accent: #A0532F;
+          --color-accent-scheme: #A0532F;
+          --color-button: #241C17;
+          --color-button-text: #FBF8F3;
+          --color-button-hover: #3B2F27;
+          --color-card: #F6F1EA;
+          --color-control: #8A7B6E;
+          --color-sale: #9C3B22;
+          --color-success: #3E6A47;
+          --color-error: #9C3B22;
+        }
+      
+        .blko-vm-scheme-sand {
+          --color-bg: #E7DCCD;
+          --color-bg-alt: #DCCDBA;
+          --color-background: #E7DCCD;
+          --color-text: #241C17;
+          --color-text-muted: #5E5249;
+          --color-border: #D5C9B9;
+          --color-accent: #93492A;
+          --color-accent-scheme: #93492A;
+          --color-button: #241C17;
+          --color-button-text: #FBF8F3;
+          --color-button-hover: #3B2F27;
+          --color-card: #F4EEE6;
+          --color-control: #7F7064;
+          --color-sale: #8E3520;
+          --color-success: #3A6343;
+          --color-error: #8E3520;
+        }
+      
+        .blko-vm-scheme-espresso {
+          --color-bg: #2B221C;
+          --color-bg-alt: #382D26;
+          --color-background: #2B221C;
+          --color-text: #F4EEE6;
+          --color-text-muted: #CDBFB0;
+          --color-border: #40362F;
+          --color-accent: #E09A74;
+          --color-accent-scheme: #E09A74;
+          --color-button: #F4EEE6;
+          --color-button-text: #241C17;
+          --color-button-hover: #E7DCCD;
+          --color-card: #382D26;
+          --color-control: #A39282;
+          --color-sale: #F0A98A;
+          --color-success: #A9CDA8;
+          --color-error: #F0A98A;
+        }
+      .blko-vm-scheme-plum {
+          --color-bg: #2B221C;
+          --color-bg-alt: #382D26;
+          --color-background: #2B221C;
+          --color-text: #F4EEE6;
+          --color-text-muted: #CDBFB0;
+          --color-border: #40362F;
+          --color-accent: #E09A74;
+          --color-accent-scheme: #E09A74;
+          --color-button: #F4EEE6;
+          --color-button-text: #241C17;
+          --color-button-hover: #E7DCCD;
+          --color-card: #382D26;
+          --color-control: #A39282;
+          --color-sale: #F0A98A;
+          --color-success: #A9CDA8;
+          --color-error: #F0A98A;
+        }</style>
+    <script>
+      (function (root) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=off\b/.test(location.search) || !('IntersectionObserver' in window)) return;
+        root.classList.add('vm-motion');
+        setTimeout(function () { if (!window.blkoVmMotion) root.classList.remove('vm-motion'); }, 1500);
+      })(document.documentElement);
+    </script>
+    <script type="module" src="img/assets/blko-vm-base.js"></script>
+  </head>
+  <body class="blko-vm-theme blko-vm-scheme-porcelain">
+<main id="blko-vm-main" class="blko-vm-main" style="padding:24px">
+<h1 class="blko-vm-h2">Card states</h1>
+<p class="blko-vm-small">Every state of the product card in one grid. Buttons share one bottom line per row; price sits directly under the title.</p>
+<link rel="stylesheet" href="img/assets/blko-vm-collection-grid.css">
+<ul class="blko-vm-collection-grid" role="list">
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Rating, one variant (Add to bag)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-barrier-serum.html" aria-label="Barrier serum" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-barrier-serum--30-ml.webp" alt="Barrier serum" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="barrier-serum" data-variant="6000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-barrier-serum.html">Barrier serum</a></h2>
+    
+    <p class="blko-vm-small">A few drops under your tint.</p><span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 96%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.8</span><span class="blko-vm-rating-count" aria-hidden="true">(96)</span>
+    <span class="blko-vm-visually-hidden">4.8 out of 5 stars, 96 reviews</span>
+  </span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $42
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-6" id="CardForm-collection-grid-collection-6" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="6000">
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added">Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">No rating, one variant (Add to bag)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-daily-moisturiser.html" aria-label="Daily moisturiser" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-daily-moisturiser--50-ml.webp" alt="Daily moisturiser" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="daily-moisturiser" data-variant="7000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-daily-moisturiser.html">Daily moisturiser</a></h2>
+    
+    <p class="blko-vm-small">A thin layer of moisture.</p><span class="blko-vm-rating blko-vm-rating--empty" aria-hidden="true"></span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $36
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-7" id="CardForm-collection-grid-collection-7" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="7000">
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added">Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Rating, many variants (Choose options)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-melting-cleansing-balm.html" aria-label="Melting cleansing balm" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-melting-cleansing-balm--100-ml.webp" alt="Melting cleansing balm" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="melting-cleansing-balm" data-variant="8000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-melting-cleansing-balm.html">Melting cleansing balm</a></h2>
+    
+    <p class="blko-vm-small">Melts away makeup.</p><span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 94%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.7</span><span class="blko-vm-rating-count" aria-hidden="true">(88)</span>
+    <span class="blko-vm-visually-hidden">4.7 out of 5 stars, 88 reviews</span>
+  </span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $32
+      
+    </span></div>
+    
+    <a class="blko-vm-button blko-vm-button--outline" href="product.html">Choose options</a>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">No rating, many variants (Choose options)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-complexion-brush.html" aria-label="Complexion brush" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-complexion-brush--packshot.webp" alt="Complexion brush" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="complexion-brush" data-variant="9000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-complexion-brush.html">Complexion brush</a></h2>
+    
+    <p class="blko-vm-small">Dense, soft, washable.</p><span class="blko-vm-rating blko-vm-rating--empty" aria-hidden="true"></span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $30
+      
+    </span></div>
+    
+    <a class="blko-vm-button blko-vm-button--outline" href="product.html">Choose options</a>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Shades (Select shade)</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product.html" aria-label="Second skin tint" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-second-skin-tint--packshot.webp" alt="Second skin tint" width="720" height="1080" loading="lazy" data-card-image>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-second-skin-tint--arm-swatches.webp" alt="" width="720" height="1080" loading="lazy" data-vm-hover-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="second-skin-tint" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product.html">Second skin tint</a></h2>
+    
+    <p class="blko-vm-small">Sheer tint with a soft satin finish.</p><span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 94%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.7</span><span class="blko-vm-rating-count" aria-hidden="true">(214)</span>
+    <span class="blko-vm-visually-hidden">4.7 out of 5 stars, 214 reviews</span>
+  </span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $38
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-1" id="CardForm-collection-grid-collection-1" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="1000">
+      
+        
+  <blko-vm-shades data-product="second-skin-tint" data-card-shade-preview hidden>
+    <div class="blko-vm-chip-list" id="collection-grid-collection-1-shades" role="radiogroup" aria-label="Shades">
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1000" data-name="01 Fair cool" data-depth="light" data-undertone="cool"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--01-fair-cool.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 01, $38"
+            aria-label="01 Fair cool"
+            role="radio" aria-checked="false"
+            tabindex="-1">
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #f1d9c9;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1001" data-name="02 Fair neutral" data-depth="light" data-undertone="neutral"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--02-fair-neutral.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 02, $38"
+            aria-label="02 Fair neutral"
+            role="radio" aria-checked="false"
+            tabindex="-1">
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #e9cbb3;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1002" data-name="03 Light warm" data-depth="light" data-undertone="warm"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--03-light-warm.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 03, $38"
+            aria-label="03 Light warm"
+            role="radio" aria-checked="false"
+            tabindex="-1">
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #ddb898;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1003" data-name="04 Light neutral" data-depth="light" data-undertone="neutral"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--04-light-neutral.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 04, $38"
+            aria-label="04 Light neutral"
+            role="radio" aria-checked="false"
+            tabindex="-1">
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #d2a784;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1004" data-name="05 Medium cool" data-depth="medium" data-undertone="cool"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--05-medium-cool.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 05, $38"
+            aria-label="05 Medium cool"
+            role="radio" aria-checked="false"
+            tabindex="-1">
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #c29170;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1005" data-name="06 Medium warm" data-depth="medium" data-undertone="warm"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--06-medium-warm.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 06, $38"
+            aria-label="06 Medium warm"
+            role="radio" aria-checked="false"
+            tabindex="-1" data-extra-shade hidden>
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #ae7a5a;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1006" data-name="07 Tan neutral" data-depth="deep" data-undertone="neutral"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--07-tan-neutral.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 07, $38"
+            aria-label="07 Tan neutral"
+            role="radio" aria-checked="false"
+            tabindex="-1" data-extra-shade hidden>
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #96634a;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1007" data-name="08 Tan warm" data-depth="deep" data-undertone="warm"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--08-tan-warm.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 08, $38"
+            aria-label="08 Tan warm"
+            role="radio" aria-checked="false"
+            tabindex="-1" data-extra-shade hidden>
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #7c4f3a;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1008" data-name="09 Deep warm" data-depth="deep" data-undertone="warm"
+            data-available="true" data-image="img/assets/blko-vm-second-skin-tint--09-deep-warm.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Add shade 09, $38"
+            aria-label="09 Deep warm"
+            role="radio" aria-checked="false"
+            tabindex="-1" data-extra-shade hidden>
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #613c2d;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+          <button class="blko-vm-chip" type="button" data-shade
+            data-variant="1009" data-name="10 Deep neutral" data-depth="deep" data-undertone="neutral"
+            data-available="false" data-image="img/assets/blko-vm-second-skin-tint--10-deep-neutral.webp" data-price="3800"
+            data-price-markup="&lt;span class=&#34;blko-vm-price&#34;&gt;
+      
+      $38
+      
+    &lt;/span&gt;" data-add-label="Sold out"
+            aria-label="10 Deep neutral, Sold out"
+            role="radio" aria-checked="false"
+            tabindex="-1" data-extra-shade hidden>
+            <span class="blko-vm-chip-face" style="--blko-vm-swatch: #472b21;" aria-hidden="true">
+              
+            </span>
+          </button>
+        
+      
+    </div>
+    
+        
+        <button class="blko-vm-button blko-vm-button--outline blko-vm-chip-more" type="button" data-more-shades aria-controls="collection-grid-collection-1-shades" aria-expanded="false" aria-label="Show 5 more shades">+5</button>
+    
+  </blko-vm-shades>
+
+
+        <a class="blko-vm-button blko-vm-button--outline" href="product.html" data-select-shade>Select shade</a>
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added" hidden>Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">No image</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-barrier-serum.html" aria-label="Barrier serum" data-card-media>
+        
+          <svg class="blko-vm-card-image blko-vm-card-placeholder" viewBox="0 0 525 525" role="img" aria-label="No photo" xmlns="http://www.w3.org/2000/svg"><rect width="525" height="525" fill="#e8e1d8"/></svg>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="barrier-serum" data-variant="6000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-barrier-serum.html">Barrier serum</a></h2>
+    
+    <p class="blko-vm-small">A few drops under your tint.</p><span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 96%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.8</span><span class="blko-vm-rating-count" aria-hidden="true">(96)</span>
+    <span class="blko-vm-visually-hidden">4.8 out of 5 stars, 96 reviews</span>
+  </span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $42
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-6" id="CardForm-collection-grid-collection-6" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="6000">
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added">Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Long title, rating</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-melting-cleansing-balm.html" aria-label="Melting cleansing balm" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-melting-cleansing-balm--100-ml.webp" alt="Melting cleansing balm" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="melting-cleansing-balm" data-variant="8000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-melting-cleansing-balm.html">Melting cleansing balm with oat milk, squalane and a very long name that wraps over three lines</a></h2>
+    
+    <p class="blko-vm-small">Melts away makeup.</p><span class="blko-vm-rating">
+    <span class="blko-vm-stars" style="--vm-stars: 94%" aria-hidden="true"></span>
+    <span class="blko-vm-rating-value" aria-hidden="true">4.7</span><span class="blko-vm-rating-count" aria-hidden="true">(88)</span>
+    <span class="blko-vm-visually-hidden">4.7 out of 5 stars, 88 reviews</span>
+  </span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $32
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-8" id="CardForm-collection-grid-collection-8" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="8000">
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added">Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+<li class="blko-vm-collection-item"><p class="blko-vm-small" style="margin:0 0 8px">Long title, no rating</p><div class="blko-vm-collection-card"><blko-vm-product-card class="blko-vm-card">
+    <div class="blko-vm-card-media">
+      <a href="product-daily-moisturiser.html" aria-label="Daily moisturiser" data-card-media>
+        
+          <img class="blko-vm-card-image" src="img/assets/blko-vm-daily-moisturiser--50-ml.webp" alt="Daily moisturiser" width="720" height="1080" loading="lazy" data-card-image>
+        
+        
+      </a>
+      
+      
+        
+  <blko-vm-wish-heart data-handle="daily-moisturiser" data-variant="7000" data-save-label="Save to wishlist" data-remove-label="Remove from wishlist" data-error="Your wishlist could not be updated.">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="Save to wishlist" hidden>
+      <svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17 3.7 10.9C.4 7.7 2.8 3.5 6 3.5c1.6 0 3 .9 4 2.2 1-1.3 2.4-2.2 4-2.2 3.2 0 5.6 4.2 2.3 7.4L10 17Z"/></svg>
+
+    </button>
+    <span class="blko-vm-visually-hidden" role="status"></span>
+  </blko-vm-wish-heart>
+
+
+      
+    </div>
+    <h2 class="blko-vm-card-name"><a href="product-daily-moisturiser.html">Daily moisturiser with ceramides, peptides and a very long name that wraps over three lines</a></h2>
+    
+    <p class="blko-vm-small">A thin layer of moisture.</p><span class="blko-vm-rating blko-vm-rating--empty" aria-hidden="true"></span>
+    <div data-card-price><span class="blko-vm-price">
+      
+      $36
+      
+    </span></div>
+    
+    <form method="post" action="/cart/add#CardForm-collection-grid-collection-7" id="CardForm-collection-grid-collection-7" class="blko-vm-card-form" data-vm-cart-add accept-charset="UTF-8"><input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="7000">
+      
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="Added">Add to bag</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="The bag could not be updated. Check your bag before trying again."></p>
+    </form>
+    
+  </blko-vm-product-card></div></li>
+</ul>
+<h2 class="blko-vm-h2" style="margin-top:48px">Ingredients states</h2>
+<link rel="stylesheet" href="img/assets/blko-vm-product-story.css">
+<p class="blko-vm-small">Long full list (3 lines, Show full list)</p>
+<section class="blko-vm-pdp-section blko-vm-pdp-ingredients" aria-labelledby="VmIngredients-long">
+        <div class="blko-vm-pdp-wrap">
+          <div class="blko-vm-pdp-panel blko-vm-pdp-panel--text" data-vm-reveal="settle">
+            <div class="blko-vm-pdp-copy">
+              <h2 id="VmIngredients-long" class="blko-vm-pdp-heading" data-vm-reveal="lines">What’s in it</h2>
+              
+              
+              
+              
+                <ul class="blko-vm-pdp-list blko-vm-pdp-list--key" data-vm-reveal="stagger"><li ><strong>Squalane</strong><span>A light oil that keeps the tint comfortable on skin.</span></li>
+                  
+                
+                  
+                  
+                    <li ><strong>Glycerin</strong><span>Holds water in the skin so the finish stays soft.</span></li>
+                  
+                
+                  
+                  
+                    <li ><strong>Niacinamide</strong><span>A vitamin B3 that supports an even-looking tone.</span></li>
+                  
+                
+                  
+                  
+                    <li ><strong>Iron oxides</strong><span>The mineral pigments that give each shade its colour.</span></li></ul>
+              
+              
+                <div class="blko-vm-pdp-full" data-vm-inci><p class="blko-vm-pdp-full-title">Full ingredient list</p><div class="blko-vm-pdp-inci" id="VmInci-long" data-vm-inci-text>Aqua, Aloe barbadensis leaf juice, Caprylic/capric triglyceride, Cetearyl alcohol, Sodium hyaluronate, Squalane, Glycerin, Niacinamide, Tocopherol, Phenoxyethanol, Ethylhexylglycerin, Xanthan gum, Citric acid, Sodium benzoate, Potassium sorbate, Iron oxides (CI 77491, CI 77492, CI 77499), Titanium dioxide (CI 77891), Parfum, Limonene, Linalool, Citronellol, Geraniol, Benzyl salicylate.</div><button type="button" class="blko-vm-pdp-full-toggle" aria-expanded="false" aria-controls="VmInci-long" data-vm-inci-toggle data-show="Show full list" data-hide="Hide full list">Show full list</button><p><a class="blko-vm-pdp-full-more" href="whats-in-it.html">How we choose ingredients</a></p></div>
+              
+            </div>
+            
+          </div>
+        </div>
+      </section>
+<p class="blko-vm-small">Empty (no key ingredients, no full list: the panel keeps its heading only, and a product with neither metafield hides it)</p>
+<section class="blko-vm-pdp-section blko-vm-pdp-ingredients" aria-labelledby="VmIngredients-empty">
+        <div class="blko-vm-pdp-wrap">
+          <div class="blko-vm-pdp-panel blko-vm-pdp-panel--text" data-vm-reveal="settle">
+            <div class="blko-vm-pdp-copy">
+              <h2 id="VmIngredients-empty" class="blko-vm-pdp-heading" data-vm-reveal="lines">What’s in it</h2>
+              
+              
+              
+              
+                
+              
+              
+                
+              
+            </div>
+            
+          </div>
+        </div>
+      </section>
+</main>
+<script type="module" src="img/assets/blko-vm-base.js"></script>
+<script type="module" src="img/assets/blko-vm-product-story.js"></script>
+</body>
+</html>

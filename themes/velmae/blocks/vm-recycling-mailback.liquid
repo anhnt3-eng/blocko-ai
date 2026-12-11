@@ -1,6 +1,6 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-recycling.css' %}{%- assign mb_text = settings.vmp_recycle_mailback | default: '' -%}
 {%- if mb_text != blank -%}
-<section class="blko-vm-recycling-mailback blko-vm-scheme-porcelain" aria-labelledby="VmMailbackTitle-recycling-mailback">
+<section data-blko-block="vm-recycling-mailback" class="blko-vm-recycling-mailback blko-vm-scheme-porcelain" aria-labelledby="VmMailbackTitle-recycling-mailback">
   <div class="blko-vm-container blko-vm-recycling-mailback__grid">
     <div class="blko-vm-recycling-mailback__copy" data-vm-reveal="up">
       <h2 id="VmMailbackTitle-recycling-mailback" class="blko-vm-h2">{{ 'vm.recycling_mailback.send_your_empties_back' | t }}</h2>

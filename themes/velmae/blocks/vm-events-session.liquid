@@ -11,7 +11,7 @@
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-lip-treatment-oil--on-skin.webp', override: block.settings.image %}{%- endcapture -%}
-<section class="blko-vm-pp blko-vm-events-session blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="SessionTitle-session">
+<section data-blko-block="vm-events-session" class="blko-vm-pp blko-vm-events-session blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="SessionTitle-session">
   <div class="blko-vm-container blko-vm-events-session__grid{% if vm_src == blank %} blko-vm-events-session__grid--no-media{% endif %}">
     {%- if vm_src != blank -%}
     <figure class="blko-vm-events-session__media" data-vm-reveal="image" data-vm-zoom>

@@ -11,7 +11,7 @@
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-program-pages.css' %}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--arm-swatches.webp', override: block.settings.image %}{%- endcapture -%}
-<section class="blko-vm-pp blko-vm-events-hero blko-vm-scheme-porcelain" aria-labelledby="EventsTitle-hero">
+<section data-blko-block="vm-events-hero" class="blko-vm-pp blko-vm-events-hero blko-vm-scheme-porcelain" aria-labelledby="EventsTitle-hero">
   <div class="blko-vm-container blko-vm-events-hero__grid{% if vm_src == blank %} blko-vm-events-hero__grid--no-media{% endif %}">
     <div class="blko-vm-events-hero__copy">
       <h1 class="blko-vm-h1 blko-vm-pp-title" id="EventsTitle-hero" data-vm-reveal="lines">

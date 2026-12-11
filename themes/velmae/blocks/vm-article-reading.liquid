@@ -9,7 +9,7 @@
   assign shelf = article.metafields.custom.products.value
   assign hero_alt = article.image.alt | default: article.title
 -%}
-<article class="blko-vm-content blko-vm-content--article-reading blko-vm-scheme-porcelain">
+<article data-blko-block="vm-article-reading" class="blko-vm-content blko-vm-content--article-reading blko-vm-scheme-porcelain">
   <div class="blko-vm-content__wrap">
     <header class="blko-vm-content__mast blko-vm-content__article-head">
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">

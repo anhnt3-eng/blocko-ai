@@ -5,7 +5,7 @@
   assign recover_open = false
 -%}
 {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--morning-mirror.webp' %}{%- endcapture -%}
-<section class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
+<section data-blko-block="vm-login-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--login-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container blko-vm-p7-login-layout{% if vm_src == blank %} blko-vm-p7-login-layout--no-media{% endif %}">
 <div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.login_main.sign_in' | t }}</h1><p class="blko-vm-small">{{ 'vm.login_main.lede' | t }}</p>
 {%- form 'customer_login', id: 'customer-login' -%}

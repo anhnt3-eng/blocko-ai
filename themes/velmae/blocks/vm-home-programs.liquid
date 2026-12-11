@@ -16,7 +16,7 @@
 -%}
 {%- if hp_rows > 0 -%}
 <div class="shopify-section">
-{% render 'vm-asset', file: 'blko-vm-home-programs.css' %}<section class="blko-vm-home-programs blko-vm-scheme-porcelain" aria-label="{{ 'vm.home_programs.shade_programmes' | t }}">
+{% render 'vm-asset', file: 'blko-vm-home-programs.css' %}<section data-blko-block="vm-home-programs" class="blko-vm-home-programs blko-vm-scheme-porcelain" aria-label="{{ 'vm.home_programs.shade_programmes' | t }}">
     <div class="blko-vm-container blko-vm-home-programs-layout">{%- capture hp_frame -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--programs--shade-finder.webp' %}{%- endcapture -%}{%- if hp_frame != blank -%}<div class="blko-vm-home-programs-frame" data-vm-reveal="up">
           <img src="{{ hp_frame }}" alt="" width="1229" height="1536" loading="lazy" style="--blko-vm-pos: 50% 58%;">
         </div>{%- endif -%}<div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" data-vm-reveal="stagger" style="--vm-rows: {{ hp_rows }};">

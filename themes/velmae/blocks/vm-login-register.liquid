@@ -1,7 +1,7 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
 {% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
 {%- assign block_id = 'login-register' -%}
-<section class="blko-vm-p7 blko-vm-care blko-vm-p7--login-register blko-vm-scheme-porcelain">
+<section data-blko-block="vm-login-register" class="blko-vm-p7 blko-vm-care blko-vm-p7--login-register blko-vm-scheme-porcelain">
 <div class="blko-vm-container blko-vm-p7-login-layout">
 <div class="blko-vm-p7-login-copy"><h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.login_register.title' | t }}</h1><p class="blko-vm-small">{{ 'vm.login_register.lede' | t }}</p>
 {%- form 'create_customer' -%}

@@ -4,7 +4,7 @@
 -%}
 {%- if pr_pct > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-pro.css' %}{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--people--holding-glass-bottle.webp', override: block.settings.image %}{%- endcapture -%}
-<section class="blko-vm-pro-hero{% if vm_src == blank %} blko-vm-pro-hero--text{% endif %} blko-vm-scheme-porcelain" aria-labelledby="ProHeading-hero">
+<section data-blko-block="vm-pro-hero" class="blko-vm-pro-hero{% if vm_src == blank %} blko-vm-pro-hero--text{% endif %} blko-vm-scheme-porcelain" aria-labelledby="ProHeading-hero">
   <div class="blko-vm-container blko-vm-pro-hero__grid">{%- if vm_src != blank -%}<figure class="blko-vm-pro-hero__media" data-vm-reveal="image"><img src="{{ vm_src }}" alt="" width="1229" height="1536" loading="eager" fetchpriority="high" data-vm-parallax></figure>{%- endif -%}<div class="blko-vm-pro-hero__copy">
       <h1 class="blko-vm-h1 blko-vm-pro-lines" id="ProHeading-hero" data-vm-reveal="lines">
         <span class="blko-vm-pro-line">{{ 'vm.pro_hero.pro_program' | t }}</span><span class="blko-vm-pro-line blko-vm-heading-accent">{{ 'vm.pro_hero.for_people_who_match_skin' | t }}</span></h1><p class="blko-vm-lead" data-vm-reveal="up">{{ 'vm.pro_hero.makeup_artists_estheticians_and_' | t }}</p><div class="blko-vm-pro-hero__actions" data-vm-reveal="up">

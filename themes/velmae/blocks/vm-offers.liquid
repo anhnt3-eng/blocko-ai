@@ -8,7 +8,7 @@
 {%- if off_ship > 0 or off_days > 0 -%}
 {% render 'vm-asset', file: 'blko-vm-offers.css' %}
 
-<div class="blko-vm-offers blko-vm-scheme-porcelain" popover id="blko-vm-offers-panel" role="region" aria-labelledby="blko-vm-offers-title">
+<div data-blko-block="vm-offers" class="blko-vm-offers blko-vm-scheme-porcelain" popover id="blko-vm-offers-panel" role="region" aria-labelledby="blko-vm-offers-title">
   <div class="blko-vm-offers-head">
     <h2 class="blko-vm-h2" id="blko-vm-offers-title">{{ 'vm.offers.current_offers' | t }}</h2>
     <button type="button" popovertarget="blko-vm-offers-panel" popovertargetaction="hide" aria-label="{{ 'vm.offers.close_offers' | t }}" autofocus><svg class="blko-vm-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>

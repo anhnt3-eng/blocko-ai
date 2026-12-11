@@ -25,7 +25,7 @@
     endif
   -%}
   {% if has_use -%}
-    <section class="blko-vm-pdp-section blko-vm-pdp-use" aria-labelledby="VmUse-product-story">
+    <section data-blko-block="vm-product-use" class="blko-vm-pdp-section blko-vm-pdp-use" aria-labelledby="VmUse-product-story">
       <div class="blko-vm-pdp-wrap blko-vm-pdp-split{% if use_video == blank and photo_use == blank %} blko-vm-pdp-split--text{% endif %}">
         {% if use_video != blank -%}
           <blko-vm-howto-video class="blko-vm-pdp-media blko-vm-pdp-video" data-vm-reveal="image">{{ use_video | video_tag: muted: true, loop: true, playsinline: true, controls: true, preload: 'none', image_size: '1200x' -}}

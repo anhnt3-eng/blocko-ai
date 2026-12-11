@@ -6,7 +6,7 @@
   assign mm_menu_handle = settings.menu | default: 'main-menu'
   assign mm_menu = linklists[mm_menu_handle]
 -%}
-<blko-vm-mega class="blko-vm-mega blko-vm-scheme-porcelain">
+<blko-vm-mega data-blko-block="vm-mega-menu" class="blko-vm-mega blko-vm-scheme-porcelain">
 {%- if mm_menu != blank -%}
   {%- for link in mm_menu.links -%}
     {%- liquid

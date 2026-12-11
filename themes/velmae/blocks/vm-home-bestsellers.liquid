@@ -38,7 +38,7 @@
     -%}
     {%- capture bs_tab -%}<button type="button" id="Tab-bestsellers-{{ bs_index }}" data-tab aria-controls="Shelf-bestsellers-{{ bs_index }}">{{ bs_label | escape }}</button>{%- endcapture -%}
     {%- assign bs_tabs = bs_tabs | append: bs_tab -%}
-    <div id="Shelf-bestsellers-{{ bs_index }}" class="blko-vm-home-bestsellers-panel" data-panel >
+    <div data-blko-block="vm-home-bestsellers" id="Shelf-bestsellers-{{ bs_index }}" class="blko-vm-home-bestsellers-panel" data-panel >
       <h3 class="blko-vm-visually-hidden" data-shelf-heading>{{ bs_label | escape }}</h3>
       <div class="blko-vm-home-bestsellers-grid" data-shelf-track role="region" aria-label="{{ 'blko_vm.shelf_products' | t: label: bs_label }}"{% if bs_index == 1 %} data-vm-reveal="stagger"{% endif %}>
         {%- for bs_product in bs_sorted limit: 8 -%}

@@ -12,7 +12,7 @@
     endfor
   endif
 -%}
-<section class="blko-vm-p7 blko-vm-p7--gift-product blko-vm-scheme-porcelain">
+<section data-blko-block="vm-gift-product" class="blko-vm-p7 blko-vm-p7--gift-product blko-vm-scheme-porcelain">
   <div class="blko-vm-container blko-vm-p7-gift-layout"{% unless card.featured_image != blank %} style="grid-template-columns: minmax(0, 1fr); max-width: 720px;"{% endunless %}>
     {%- if card != blank and card.gift_card? -%}
       {%- if card.featured_image != blank -%}

@@ -6,7 +6,7 @@
   assign menu = linklists[menu_handle]
   assign all_products = collections.all.products
 -%}
-<section class="blko-vm-sitemap blko-vm-scheme-porcelain" aria-labelledby="VmSitemap-{{ block_id }}">
+<section data-blko-block="vm-sitemap" class="blko-vm-sitemap blko-vm-scheme-porcelain" aria-labelledby="VmSitemap-{{ block_id }}">
   <div class="blko-vm-container">
     <header class="blko-vm-sitemap__head">
       <h1 id="VmSitemap-{{ block_id }}" class="blko-vm-display" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>

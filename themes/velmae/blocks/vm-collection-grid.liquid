@@ -10,7 +10,7 @@
   assign default_title = 'vm.collection_grid.shop_all' | t
   assign block_id = 'collection-grid'
 -%}
-<section class="blko-vm-collection blko-vm-scheme-porcelain" aria-labelledby="Browse-{{ block_id }}">
+<section data-blko-block="vm-collection-grid" class="blko-vm-collection blko-vm-scheme-porcelain" aria-labelledby="Browse-{{ block_id }}">
   <div class="blko-vm-collection-wrap">
     {%- paginate shelf.products by per_page -%}
       {%- liquid

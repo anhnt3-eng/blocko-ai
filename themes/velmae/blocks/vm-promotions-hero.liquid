@@ -16,7 +16,7 @@
 -%}
 {%- if pm_products.size > 0 or pm_ship > 0 or pm_days > 0 or pm_credit > 0 -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-promotions.css' %}
-{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp', override: block.settings.image %}{%- endcapture -%}<section class="blko-vm-promotions-hero blko-vm-scheme-porcelain" aria-labelledby="PromotionsHeading-hero">
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--collection-banners--cheek-and-lip.webp', override: block.settings.image %}{%- endcapture -%}<section data-blko-block="vm-promotions-hero" class="blko-vm-promotions-hero blko-vm-scheme-porcelain" aria-labelledby="PromotionsHeading-hero">
   <div class="blko-vm-container">
     <div class="blko-vm-promotions-hero__top">
       <h1 class="blko-vm-h1 blko-vm-promotions-lines" id="PromotionsHeading-hero" data-vm-reveal="lines">

@@ -13,7 +13,7 @@
   <template data-vm-recent-card>
     {% render 'blko-vm-product-card', product: product, id: 'recent-product-recent-1' %}
   </template>
-  <blko-vm-product-recent class="blko-vm-product-shelf blko-vm-scheme-porcelain" data-current="{{ product.handle | escape }}" hidden>
+  <blko-vm-product-recent data-blko-block="vm-product-shelf" class="blko-vm-product-shelf blko-vm-scheme-porcelain" data-current="{{ product.handle | escape }}" hidden>
     <div class="blko-vm-product-shelf-inner">
       <h2 data-vm-reveal="lines">{{ 'vm.product_shelf.heading' | t }}</h2>
       <div class="blko-vm-product-rail" data-vm-rail-root>

@@ -9,7 +9,7 @@
   assign pg_note = 'vm.planet_progress.glass_bottles_glass_jars_and' | t
 -%}
 {%- if pg_v > 0 and pg_t > 0 -%}{%- assign pg_n = pg_n | plus: 1 -%}
-      <li class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 0" >
+      <li data-blko-block="vm-planet-progress" class="blko-vm-planet-meter" data-vm-reveal="blur" style="--vm-i: 0" >
           <p class="blko-vm-planet-meter__figure"><span>{{ pg_v }}</span> {{ 'vm.planet_progress.of_total' | t: total: pg_t }}</p>
           <h3 class="blko-vm-planet-meter__label">{{ 'vm.planet_progress.packs_you_can_recycle_at' | t }}</h3>
           <div class="blko-vm-planet-meter__track" role="img" aria-label="{{ 'vm.planet_progress.meter_label' | t: value: pg_v, total: pg_t }}">

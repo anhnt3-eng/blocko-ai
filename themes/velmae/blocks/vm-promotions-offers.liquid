@@ -18,7 +18,7 @@
 <div class="shopify-section">
 {%- assign pm_n = pm_products.size | at_most: 3 -%}
 {% render 'vm-asset', file: 'blko-vm-promotions.css' %}
-{% render 'vm-asset', file: 'blko-vm-promotions.js', module: true %}<section class="blko-vm-promotions-offers blko-vm-section blko-vm-scheme-porcelain" id="offers" aria-labelledby="OffersHeading-offers">
+{% render 'vm-asset', file: 'blko-vm-promotions.js', module: true %}<section data-blko-block="vm-promotions-offers" class="blko-vm-promotions-offers blko-vm-section blko-vm-scheme-porcelain" id="offers" aria-labelledby="OffersHeading-offers">
   <div class="blko-vm-container">
     <div class="blko-vm-promotions-head" data-vm-reveal="up">
       <h2 class="blko-vm-h2" id="OffersHeading-offers">{{ 'vm.promotions_offers.on_now' | t }}</h2></div><div class="blko-vm-promotions-mosaic">{%- for pm_p in pm_products limit: 3 -%}

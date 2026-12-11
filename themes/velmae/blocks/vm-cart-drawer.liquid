@@ -5,7 +5,7 @@
   assign root = routes.root_url | append: '/' | replace: '//', '/'
 -%}
 <blko-vm-bag class="blko-vm-bag blko-vm-bag--drawer blko-vm-scheme-porcelain" data-section="{{ bag_id }}" data-root="{{ root }}" data-bag-mode="drawer">
-  <dialog data-blko-vm-cart-drawer aria-labelledby="BagTitle-{{ bag_id }}">
+  <dialog data-blko-block="vm-cart-drawer" data-blko-vm-cart-drawer aria-labelledby="BagTitle-{{ bag_id }}">
     <header class="blko-vm-bag-head">
       <h2 id="BagTitle-{{ bag_id }}">{{ 'vm.cart_drawer.shopping_bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
       <button class="blko-vm-bag-close" type="button" data-blko-vm-cart-close aria-label="{{ 'vm.cart_drawer.close_bag' | t }}" autofocus>{% render 'blko-vm-icon', name: 'close' %}</button>

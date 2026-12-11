@@ -21,7 +21,7 @@
     assign ft_flat = ft_flat | plus: 1
   endif
 -%}
-<footer class="blko-vm-footer blko-vm-scheme-sand">
+<footer data-blko-block="vm-footer" class="blko-vm-footer blko-vm-scheme-sand">
   <div class="blko-vm-container">
     
       <div class="blko-vm-footer-signup" data-vm-reveal>
@@ -122,7 +122,7 @@
         {% endform %}{% endif %}
 
         <ul class="blko-vm-footer-payments" role="list" aria-label="{{ 'vm.footer.accepted_payment_methods' | t }}">
-          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'blko-vm-payment-icon' }}</li>{%- endfor -%}
         </ul>
       
     </div>
