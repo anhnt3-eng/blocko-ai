@@ -18,7 +18,7 @@
   box-shadow: var(--blko-vm-overlay-shadow);
 }
 /* The header stays readable above the panel; only the page below dims. */
-.blko-vm-search-sheet::backdrop { background: linear-gradient(to bottom, transparent var(--vm-search-top, 0px), color-mix(in srgb, var(--color-pop-1-text) 32%, transparent) var(--vm-search-top, 0px)); }
+.blko-vm-search-sheet::backdrop { background: color-mix(in srgb, var(--color-pop-1-text) 32%, transparent); }
 .blko-vm-search-shell { width: min(calc(100% - 48px), 1400px); margin-inline: auto; padding-block: clamp(20px, 2.6vw, 32px) clamp(28px, 3.4vw, 48px); }
 
 .blko-vm-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }

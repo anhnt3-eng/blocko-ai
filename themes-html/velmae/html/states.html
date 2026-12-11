@@ -54,7 +54,8 @@
       })(document.documentElement);
     </script>
     <script type="module" src="img/assets/blko-vm-base.js"></script>
-  </head>
+  <link rel="stylesheet" href="img/assets/blko-vm-page-states.css">
+</head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
 <main id="blko-vm-main" class="blko-vm-main states-page">
 <h1 class="blko-vm-h2">Card states</h1>
@@ -981,7 +982,7 @@
               </div>
 <section id="vm-page-states" data-blko-block="vm-page-states"><h2 class="blko-vm-h2 states-heading">Generic page template states</h2>
 <p class="blko-vm-small">page.html with the merchant content in each shape. Open one with page.html?state=short, long, images or noimage.</p>
-<style>.vm-page-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}.vm-page-states iframe{width:100%;height:760px;border:1px solid var(--blko-line);border-radius:var(--blko-radius)}@media (max-width:749px){.vm-page-states{grid-template-columns:1fr}}</style>
+
 <ul class="vm-page-states" role="list">
 <li><p class="blko-vm-small">Very short content (one paragraph)</p><iframe title="Short content" src="page.html?state=short&amp;motion=off" loading="lazy"></iframe></li>
 <li><p class="blko-vm-small">Very long content with h2, h3 and tables</p><iframe title="Long content" src="page.html?state=long&amp;motion=off" loading="lazy"></iframe></li>

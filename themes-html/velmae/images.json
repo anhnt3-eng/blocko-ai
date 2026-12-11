@@ -2217,6 +2217,22 @@
    "pages": [
     "account-order"
    ]
+  },
+  {
+   "file": "img/assets/blko-vm-crop-_lifestyle--people--blending-tint-2.webp",
+   "size": [
+    983,
+    1229
+   ],
+   "kb": 81,
+   "source": "own-crop",
+   "crop_of": "_lifestyle--people--blending-tint",
+   "slot": "new pages",
+   "alt": "",
+   "pages": [
+    "pages"
+   ],
+   "regenerate": "codex after 2026-01-02"
   }
  ]
 }

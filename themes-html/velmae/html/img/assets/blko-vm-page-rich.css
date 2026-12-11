@@ -42,3 +42,5 @@
 .vm-pr__help-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:var(--blko-radius-btn);background:var(--blko-btn);color:var(--blko-btn-text);font:600 16px/1 var(--blko-font);text-decoration:none}
 .vm-pr__help-link .vm-ic{width:18px;height:18px}
 @media (max-width:980px){.vm-pr__wrap{grid-template-columns:1fr}.vm-pr__aside{position:static}}
+
+.vm-pr__prose figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}

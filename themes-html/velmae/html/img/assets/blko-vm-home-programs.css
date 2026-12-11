@@ -26,9 +26,7 @@
 /* Soft scrim in the scheme's ink, densest at the bottom where the text sits; the top of each photo stays clear. */
 .blko-vm-home-programs-media:has(img)::after {
   content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--vm-scrim) 80%, transparent) 0%, color-mix(in srgb, var(--vm-scrim) 62%, transparent) 40%, transparent 88%),
-    linear-gradient(90deg, color-mix(in srgb, var(--vm-scrim) 26%, transparent) 0%, transparent 70%);
+  background: color-mix(in srgb, var(--vm-scrim) 66%, transparent);
 }
 .blko-vm-home-programs-row:has(.blko-vm-home-programs-media img) { color: var(--color-background); }
 .blko-vm-home-programs-text { display: grid; gap: 6px; min-width: 0; max-width: min(34ch, 62%); }
@@ -51,7 +49,7 @@
   .blko-vm-home-programs-text { max-width: none; }
   /* On phones the text wraps and climbs higher, so the dense part of the scrim reaches further up. */
   .blko-vm-home-programs-media:has(img)::after {
-    background: linear-gradient(0deg, color-mix(in srgb, var(--vm-scrim) 82%, transparent) 0%, color-mix(in srgb, var(--vm-scrim) 72%, transparent) 58%, transparent 100%);
+    background: color-mix(in srgb, var(--vm-scrim) 72%, transparent);
   }
   .blko-vm-home-programs-name { font-size: 28px; }
   .blko-vm-home-programs-note { font-size: 15px; }

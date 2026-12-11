@@ -1,0 +1,1 @@
+.vm-page-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}.vm-page-states iframe{width:100%;height:760px;border:1px solid var(--blko-line);border-radius:var(--blko-radius)}@media (max-width:749px){.vm-page-states{grid-template-columns:1fr}}

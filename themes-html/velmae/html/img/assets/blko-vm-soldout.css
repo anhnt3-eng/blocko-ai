@@ -14,7 +14,7 @@
 .vms__text{margin:0;font:400 17px/1.6 var(--blko-font);color:var(--blko-body);max-width:46ch}
 .vms__shades{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .vms__shade{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--blko-line);border-radius:999px;font:500 15px/1 var(--blko-font);color:var(--blko-body)}
-.vms__shade[aria-disabled=true]{text-decoration:line-through;color:var(--blko-meta)}
+.vms__shade[data-unavailable]{text-decoration:line-through;color:var(--blko-meta)}
 .vms__shade img{height:auto;width:28px;height:28px;border-radius:50%;object-fit:cover}
 .vms__notify{display:grid;gap:10px;width:100%;max-width:480px}
 .vms__notify-row{display:flex;gap:10px}.vms__notify-row .blko-vm-input{flex:1;min-width:0}
