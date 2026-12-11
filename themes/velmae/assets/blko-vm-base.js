@@ -23,6 +23,21 @@ define('blko-vm-store', class extends HTMLElement {
     motion();
     this.#reduced.addEventListener('change', motion, options);
     this.addEventListener('click', this.#click, options);
+    // Canvas stops every click on a[href] before it reaches this element. With JS on, the bag link becomes a button; without JS it stays a link to the cart page.
+    const arm = scope => scope.querySelectorAll('a[data-cart-open][href], a[data-blko-cart-open][href]').forEach(link => {
+      link.dataset.cartHref = link.getAttribute('href');
+      link.removeAttribute('href');
+      link.setAttribute('role', 'button');
+      link.tabIndex = 0;
+    });
+    arm(document);
+    document.addEventListener('shopify:section:load', () => arm(document), options);
+    this.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target.matches?.('a[data-cart-href]')) {
+        event.preventDefault();
+        event.target.click();
+      }
+    }, options);
     this.addEventListener('submit', this.#submit, options);
     document.addEventListener('cart:refresh', this.#onRefresh, options);
     document.addEventListener('blko:cart:updated', this.#onUpdated, options);
