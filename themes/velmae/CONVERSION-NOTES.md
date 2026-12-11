@@ -92,3 +92,5 @@ Parity after the fix pass: fails 1, 2a, 3, 4a, 6c, 8. 2a and 3 are the accepted 
 - 8 default handles: vm-url keeps generic page/collection cases; callers gate on pages[...] / collections[...].
 Optional lookups of a collection named bestsellers remain in search overlay, 404 and empty cart; each falls back to collections.all.
 Claims (free shipping, swap days, points, events, tiers, commission, student/pro percent) are blank by default and come from theme settings.
+
+Footer payments: the HTML now shows labelled outline icons (Visa, Mastercard, Amex, PayPal, Apple Pay, Shop Pay) instead of grey rects. The Liquid footer renders the store's real payment types with `payment_type_svg_tag`; any difference in the payment list is accepted (store data replaces demo data). Parity result unchanged.
