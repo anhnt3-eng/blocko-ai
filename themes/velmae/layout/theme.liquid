@@ -59,17 +59,42 @@
     {%- endif -%}
   </head>
   <body class="blko-vm-theme blko-vm-scheme-porcelain">
+    {%- render 'vm-icons-sprite' -%}
     <blko-vm-store data-root="{{ routes.root_url }}" data-cart-url="{{ routes.cart_url }}">
       <a class="blko-vm-skip blko-vm-visually-hidden" href="#blko-vm-main">{{ 'blko_vm.skip' | t }}</a>
       {%- if template.name == 'index' -%}{%- block 'vm-announcement' -%}{%- endblock -%}{%- endif -%}
       {%- block 'vm-header' -%}{%- endblock -%}
       {%- block 'vm-mega-menu' -%}{%- endblock -%}
       <main id="blko-vm-main" class="blko-vm-main" tabindex="-1">
-        {%- if request.page_type == 'policy' -%}{% render 'vm-policy' %}{%- else -%}{{ content_for_layout }}{%- endif -%}
+        {%- if request.page_type == 'policy' -%}
+          {%- assign vm_pol = policy -%}
+          {%- if vm_pol == blank -%}{%- for p in shop.policies -%}{%- if p.url == request.path -%}{%- assign vm_pol = p -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if vm_pol != blank -%}
+{%- if vm_pol.handle == 'privacy-policy' or vm_pol.handle == 'refund-policy' or vm_pol.handle == 'shipping-policy' or vm_pol.handle == 'terms-of-service' -%}
+{%- assign vm_pcopy = 'policy_' | append: vm_pol.handle | replace: '-', '_' -%}
+{% block 'vm-page-hero', copy: vm_pcopy, title: vm_pol.title %}{% endblock %}
+{%- else -%}
+{% block 'vm-page-hero', title: vm_pol.title %}{% endblock %}
+{%- endif -%}
+          {% render 'vm-policy' %}
+{%- if vm_pol.handle == 'privacy-policy' -%}{% block 'vm-icon-row', copy: 'policy_privacy_policy', alt: true, cols: '2' %}{% endblock %}
+{%- elsif vm_pol.handle == 'refund-policy' -%}{% block 'vm-icon-row', copy: 'policy_refund_policy', style: 'steps', cols: '2' %}{% endblock %}
+{%- elsif vm_pol.handle == 'shipping-policy' -%}{% block 'vm-icon-row', copy: 'policy_shipping_policy', style: 'steps', cols: '2' %}{% endblock %}
+{%- elsif vm_pol.handle == 'terms-of-service' -%}{% block 'vm-icon-row', copy: 'policy_terms_of_service', style: 'cards', cols: '2' %}{% endblock %}
+{%- endif -%}
+{%- if vm_pol.handle == 'privacy-policy' -%}{% block 'vm-image-band', copy: 'policy_privacy_policy' %}{% endblock %}
+{%- elsif vm_pol.handle == 'refund-policy' -%}{% block 'vm-image-band', copy: 'policy_refund_policy', left: true %}{% endblock %}
+{%- elsif vm_pol.handle == 'shipping-policy' -%}{% block 'vm-image-band', copy: 'policy_shipping_policy' %}{% endblock %}
+{%- elsif vm_pol.handle == 'terms-of-service' -%}{% block 'vm-image-band', copy: 'policy_terms_of_service', left: true %}{% endblock %}
+{%- endif -%}
+          {% render 'vm-policy', part: 'more' %}
+          {%- else -%}{% render 'vm-policy' %}{%- endif -%}
+        {%- else -%}{{ content_for_layout }}{%- endif -%}
       </main>
       {%- block 'vm-footer' -%}{%- endblock -%}
       {%- block 'vm-offers' -%}{%- endblock -%}
       {%- if settings.show_cookie != false -%}{%- block 'vm-cookie' -%}{%- endblock -%}{%- endif -%}
+      {%- block 'vm-apps-dock' -%}{%- endblock -%}
       {%- if settings.show_popup != false -%}{%- block 'vm-popup' -%}{%- endblock -%}{%- endif -%}
       {%- block 'vm-search' -%}{%- endblock -%}
       {%- block 'vm-quick-view' -%}{%- endblock -%}

@@ -1,2 +1,8 @@
+{%- if cart.item_count == 0 -%}
+{% block 'vm-empty', copy: 'cart-empty' %}{% endblock %}
+{% block 'vm-next-links', copy: 'cart_empty' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'cart_empty', alt: true %}{% endblock %}
+{%- else -%}
 {% block 'vm-cart-page' %}{% endblock %}
+{%- endif -%}
 {% block 'vm-cart-apps' %}{% endblock %}

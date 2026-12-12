@@ -1,0 +1,212 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-form.css' %}
+{%- liquid
+  # One block, many forms. cfg.copy picks the copy and the real Shopify form:
+  # signup, coming-soon, insiders-waitlist = customer form with a tag; privacy-request, ambassador, wholesale = contact form;
+  # password = storefront_password; account-activate, account-reset-password = customer password forms.
+  # Text = block setting of the same name, else locale key vm.form.<copy>.<field>, "translation missing" counts as blank.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'signup' | replace: '-', '_'
+  assign pfx = 'vm.form.' | append: key | append: '.'
+  assign fid = 'VmForm-' | append: key
+  assign tag = cfg.tag | default: key | replace: '_', '-'
+  assign mode = 'customer'
+  case key
+    when 'privacy_request' or 'ambassador' or 'wholesale'
+      assign mode = 'contact'
+    when 'password'
+      assign mode = 'password'
+    when 'account_activate'
+      assign mode = 'activate'
+    when 'account_reset_password'
+      assign mode = 'reset'
+  endcase
+  assign accounts_mode = settings.customer_accounts_mode | default: 'new'
+  assign accounts_new = false
+  if mode == 'activate' or mode == 'reset'
+    if accounts_mode == 'new'
+      assign accounts_new = true
+    endif
+  endif
+
+  assign v = pfx | append: 'title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign title = cfg.title | default: v
+  assign v = pfx | append: 'lede' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign lede = cfg.lede | default: v
+  assign v = pfx | append: 'button' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign button = cfg.button | default: v
+  assign v = pfx | append: 'done_title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign done_title = cfg.done_title | default: v
+  assign v = pfx | append: 'done_text' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign done_text = cfg.done_text | default: v
+  assign v = pfx | append: 'error' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign error_text = cfg.error | default: v
+  assign note_before = pfx | append: 'note_before' | t
+  if note_before contains 'translation missing'
+    assign note_before = ''
+  endif
+  assign note_link = pfx | append: 'note_link' | t
+  if note_link contains 'translation missing'
+    assign note_link = ''
+  endif
+  assign note_after = pfx | append: 'note_after' | t
+  if note_after contains 'translation missing'
+    assign note_after = ''
+  endif
+  assign note_url = ''
+  if key == 'password'
+    assign note_url = shop.url | append: '/admin'
+  elsif note_link != blank
+    assign note_url = shop.privacy_policy.url
+  endif
+
+  if note_link != blank and note_url == blank
+    assign note_before = ''
+    assign note_link = ''
+    assign note_after = ''
+  endif
+  assign image = cfg.image
+  assign image_alt = image.alt | default: ''
+  assign vmf_state = 'default'
+-%}
+{%- capture fields -%}
+  {%- case key -%}
+    {%- when 'signup' -%}
+      <div class="vmf__row"><label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label><label class="vmf__field" for="{{ fid }}-phone">{{ pfx | append: 'phone' | t }}<input class="blko-vm-input" id="{{ fid }}-phone" name="contact[phone]" type="tel" autocomplete="tel"></label></div>
+      <fieldset class="vmf__choices"><legend>{{ pfx | append: 'topic' | t }}</legend>
+        {%- for n in (1..3) -%}
+          {%- assign opt = pfx | append: 'topic_' | append: n | t -%}
+          <label class="vmf__choice"><input type="radio" name="contact[tags]" value="{{ tag | append: ', ' | append: opt | escape }}"{% if n == 1 %} required checked{% endif %}>{{ opt }}</label>
+        {%- endfor -%}
+      </fieldset>
+    {%- when 'coming_soon' -%}
+      <input type="hidden" name="contact[tags]" value="{{ tag | escape }}">
+      <label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label>
+    {%- when 'insiders_waitlist' -%}
+      <label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label>
+      <label class="vmf__field" for="{{ fid }}-shade">{{ pfx | append: 'shade' | t }}<select class="blko-vm-input" id="{{ fid }}-shade" name="contact[tags]">
+        {%- for n in (1..5) -%}
+          {%- assign opt = pfx | append: 'shade_' | append: n | t -%}
+          <option value="{{ tag | append: ', ' | append: opt | escape }}">{{ opt }}</option>
+        {%- endfor -%}
+      </select></label>
+    {%- when 'privacy_request' -%}
+      <fieldset class="vmf__choices"><legend>{{ pfx | append: 'request' | t }}</legend>
+        {%- for n in (1..3) -%}
+          {%- assign opt = pfx | append: 'request_' | append: n | t -%}
+          <label class="vmf__choice"><input type="radio" name="contact[Request type]" value="{{ opt | escape }}"{% if n == 1 %} required checked{% endif %}>{{ opt }}</label>
+        {%- endfor -%}
+      </fieldset>
+      <div class="vmf__row"><label class="vmf__field" for="{{ fid }}-name">{{ pfx | append: 'name' | t }}<input class="blko-vm-input" id="{{ fid }}-name" name="contact[name]" type="text" autocomplete="name" required></label><label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label></div>
+      <label class="vmf__field" for="{{ fid }}-details">{{ pfx | append: 'details' | t }}<textarea class="blko-vm-input" id="{{ fid }}-details" name="contact[body]" rows="4"></textarea></label>
+    {%- when 'ambassador' -%}
+      <div class="vmf__row"><label class="vmf__field" for="{{ fid }}-name">{{ pfx | append: 'name' | t }}<input class="blko-vm-input" id="{{ fid }}-name" name="contact[name]" type="text" autocomplete="name" required></label><label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label></div>
+      <label class="vmf__field" for="{{ fid }}-link">{{ pfx | append: 'link' | t }}<input class="blko-vm-input" id="{{ fid }}-link" name="contact[Link]" type="url"></label>
+      <label class="vmf__field" for="{{ fid }}-why">{{ pfx | append: 'why' | t: shop: shop.name }}<textarea class="blko-vm-input" id="{{ fid }}-why" name="contact[body]" rows="4" required></textarea></label>
+    {%- when 'wholesale' -%}
+      <div class="vmf__row"><label class="vmf__field" for="{{ fid }}-biz">{{ pfx | append: 'business' | t }}<input class="blko-vm-input" id="{{ fid }}-biz" name="contact[Business]" type="text" autocomplete="organization" required></label><label class="vmf__field" for="{{ fid }}-name">{{ pfx | append: 'name' | t }}<input class="blko-vm-input" id="{{ fid }}-name" name="contact[name]" type="text" autocomplete="name" required></label></div>
+      <div class="vmf__row"><label class="vmf__field" for="{{ fid }}-email">{{ pfx | append: 'email' | t }}<input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" required></label><label class="vmf__field" for="{{ fid }}-site">{{ pfx | append: 'website' | t }}<input class="blko-vm-input" id="{{ fid }}-site" name="contact[Website]" type="url"></label></div>
+      <label class="vmf__field" for="{{ fid }}-note">{{ pfx | append: 'details' | t }}<textarea class="blko-vm-input" id="{{ fid }}-note" name="contact[body]" rows="4" required></textarea></label>
+    {%- when 'password' -%}
+      <label class="vmf__field" for="{{ fid }}-pw">{{ pfx | append: 'password' | t }}<input class="blko-vm-input" id="{{ fid }}-pw" name="password" type="password" autocomplete="current-password" required></label>
+    {%- when 'account_activate' -%}
+      <label class="vmf__field" for="{{ fid }}-pw">{{ pfx | append: 'password' | t }}<input class="blko-vm-input" id="{{ fid }}-pw" name="customer[password]" type="password" autocomplete="new-password" required></label><label class="vmf__field" for="{{ fid }}-pw2">{{ pfx | append: 'confirm' | t }}<input class="blko-vm-input" id="{{ fid }}-pw2" name="customer[password_confirmation]" type="password" autocomplete="new-password" required></label>
+    {%- when 'account_reset_password' -%}
+      <label class="vmf__field" for="{{ fid }}-pw">{{ pfx | append: 'password' | t }}<input class="blko-vm-input" id="{{ fid }}-pw" name="customer[password]" type="password" autocomplete="new-password" required></label><label class="vmf__field" for="{{ fid }}-pw2">{{ pfx | append: 'confirm' | t }}<input class="blko-vm-input" id="{{ fid }}-pw2" name="customer[password_confirmation]" type="password" autocomplete="new-password" required></label>
+  {%- endcase -%}
+{%- endcapture -%}
+{%- capture actions -%}
+  <div class="vmf__actions"><button class="blko-vm-button" type="submit">{{ button }}</button></div>
+  {%- if note_before != blank or note_link != blank -%}
+    <p class="vmf__note">{{ note_before }}{% if note_url != blank and note_link != blank %}<a class="blko-vm-link" href="{{ note_url }}"{% if key == 'password' %} rel="nofollow"{% endif %}>{{ note_link }}</a>{% endif %}{{ note_after }}</p>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture card -%}
+  {%- if title != blank -%}<h2 class="vmf__title" data-vm-reveal="up">{{ title | escape_once }}</h2>{%- endif -%}
+  {%- if lede != blank -%}<p class="vmf__lede">{{ lede | escape_once }}</p>{%- endif -%}
+  {%- if accounts_new -%}
+    <div class="vmf__actions"><a class="blko-vm-button" href="{{ routes.account_login_url }}">{{ 'vm.form.new_accounts_sign_in' | t }}</a><a class="blko-vm-button blko-vm-button--outline" href="{{ routes.account_url }}">{{ 'vm.form.new_accounts_account' | t }}</a></div>
+  {%- else -%}
+    {%- case mode -%}
+      {%- when 'customer' -%}
+        {%- form 'customer', class: 'vmf__form', id: fid, data-vmf-form: 'true' -%}
+          {{ fields }}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- elsif form.posted_successfully? -%}{%- assign vmf_state = 'success' -%}{%- endif -%}
+          <p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{{ form.errors | default_errors }}{% endif %}</p>
+          {{ actions }}
+        {%- endform -%}
+      {%- when 'contact' -%}
+        {%- form 'contact', class: 'vmf__form', id: fid, data-vmf-form: 'true' -%}
+          <input type="hidden" name="contact[tags]" value="{{ tag | escape }}">
+          {{ fields }}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- elsif form.posted_successfully? -%}{%- assign vmf_state = 'success' -%}{%- endif -%}
+          <p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{{ form.errors | default_errors }}{% endif %}</p>
+          {{ actions }}
+        {%- endform -%}
+      {%- when 'password' -%}
+        {%- form 'storefront_password', class: 'vmf__form', id: fid, data-vmf-form: 'true' -%}
+          {{ fields }}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- endif -%}
+          <p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{% if error_text != blank %}{{ error_text | escape_once }}{% else %}{{ form.errors | default_errors }}{% endif %}{% endif %}</p>
+          {{ actions }}
+        {%- endform -%}
+      {%- when 'activate' -%}
+        {%- form 'activate_customer_password', class: 'vmf__form', id: fid, data-vmf-form: 'true' -%}
+          {{ fields }}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- endif -%}
+          <p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{{ form.errors | default_errors }}{% endif %}</p>
+          {{ actions }}
+        {%- endform -%}
+      {%- when 'reset' -%}
+        {%- form 'reset_customer_password', class: 'vmf__form', id: fid, data-vmf-form: 'true' -%}
+          {{ fields }}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- endif -%}
+          <p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{{ form.errors | default_errors }}{% endif %}</p>
+          {{ actions }}
+        {%- endform -%}
+    {%- endcase -%}
+    {%- if mode == 'customer' or mode == 'contact' -%}
+      <div class="vmf__done" data-vmf-done role="status"{% unless vmf_state == 'success' %} hidden{% endunless %}><span class="vmf__done-icon">{% render 'vm-ic', name: 'check' %}</span><h3 tabindex="-1">{{ done_title | escape_once }}</h3>{%- if done_text != blank -%}<p>{{ done_text | escape_once }}</p>{%- endif -%}</div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+<section data-blko-block="vm-form" class="vmf{% if image == blank %} vmf--solo{% endif %}" data-vmf data-vmf-state="{{ vmf_state }}"{% if error_text != blank %} data-vmf-error="{{ error_text | escape }}"{% endif %}>
+  <div class="vmf__wrap">
+    {%- if image != blank -%}<figure class="vmf__media">{{ image | image_url: width: 984 | image_tag: loading: 'lazy', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
+    <div class="vmf__card">{{ card }}</div>
+  </div>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Form",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy and form (signup, coming-soon, insiders-waitlist, privacy-request, ambassador, wholesale, password, account-activate, account-reset-password)" },
+    { "type": "text", "id": "title", "label": "Heading (blank = default text)" },
+    { "type": "textarea", "id": "lede", "label": "Intro text (blank = default text)" },
+    { "type": "text", "id": "button", "label": "Button label (blank = default text)" },
+    { "type": "text", "id": "done_title", "label": "Thank-you heading (blank = default text)" },
+    { "type": "text", "id": "done_text", "label": "Thank-you text (blank = default text)" },
+    { "type": "text", "id": "error", "label": "Error text (blank = the error Shopify returns)" },
+    { "type": "text", "id": "tag", "label": "Tag added to the customer or message (blank = the copy name)" },
+    { "type": "image_picker", "id": "image", "label": "Photo (blank hides the photo and centres the form)" }
+  ]
+}
+{% endschema %}

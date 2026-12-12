@@ -17,3 +17,5 @@
 .vmo__step-name a{color:var(--blko-ink);text-decoration:none}.vmo__step-name a:hover{text-decoration:underline;text-underline-offset:3px}
 .vmo__step-text{margin:2px 0 0;font:400 15px/1.5 var(--blko-font);color:var(--blko-body)}
 @media (max-width:900px){.vmo__cols{grid-template-columns:minmax(0,1fr)}}
+.vmo__cols--one{grid-template-columns:minmax(0,1fr)}
+.vmo__step--text{grid-template-columns:minmax(0,1fr)}

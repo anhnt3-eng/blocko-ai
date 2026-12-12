@@ -1,0 +1,79 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-builder.css' %}
+{%- liquid
+  # Bundle builder from the real products of cfg.collection (handle). No collection, an unknown collection or fewer products than the box holds = the block is hidden. No 'all' fallback.
+  # The box is added through the store's cart JS (blko-vm-store.add), see blko-vm-builder.js. The discount percent is only a display value:
+  # it is shown only when set and needs a matching automatic discount in Shopify to apply at checkout.
+  # Text = block setting of the same name, else locale key vm.builder.<copy>.<field>; "translation missing" counts as blank.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'bundle-builder' | replace: '-', '_'
+  assign pfx = 'vm.builder.' | append: key | append: '.'
+  assign max = cfg.max | default: 3 | plus: 0
+  assign pct = cfg.discount | default: 0 | plus: 0
+  assign source = collections[cfg.collection]
+  assign title_key = pfx | append: 'title'
+  assign lede_key = pfx | append: 'lede'
+  if pct > 0
+    assign lede_key = pfx | append: 'lede_off'
+  endif
+  assign v = title_key | t: n: max
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign title = cfg.title | default: v
+  assign v = lede_key | t: n: max, pct: pct
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign lede = cfg.lede | default: v
+  capture slot_icon
+    render 'vm-ic', name: 'box'
+  endcapture
+  assign card_n = 0
+-%}
+{%- capture cards -%}
+  {%- if source != blank -%}
+    {%- for product in source.products limit: 24 -%}
+      {%- assign pv = product.selected_or_first_available_variant -%}
+      {%- if product.available and pv.price > 0 and card_n < 12 -%}
+        {%- assign card_n = card_n | plus: 1 -%}
+        {%- assign pic = pv.featured_image | default: product.featured_image -%}
+        {%- assign pic_url = '' -%}
+        {%- if pic != blank -%}{%- assign pic_url = pic | image_url: width: 96 -%}{%- endif -%}
+        <li class="vmb__card" data-vmb-card data-picked="false" data-id="{{ pv.id }}" data-name="{{ product.title | escape }}" data-price="{{ pv.price | divided_by: 100.0 }}" data-img="{{ pic_url }}">{%- if pic != blank -%}{{ pic | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 1000px) 14vw, 40vw', alt: '' }}{%- endif -%}<h3 class="vmb__name">{{ product.title | escape_once }}</h3><p class="vmb__price" data-vmb-price>{{ pv.price | money_without_trailing_zeros }}</p>
+          {%- if product.variants.size > 1 -%}
+            <select class="blko-vm-input vmb__variant" data-vmb-variant aria-label="{{ 'vm.builder.variant' | t: product: product.title }}">
+              {%- for variant in product.variants -%}
+                {%- if variant.available -%}
+                  {%- assign vpic = variant.featured_image | default: pic -%}
+                  <option value="{{ variant.id }}" data-price="{{ variant.price | divided_by: 100.0 }}" data-money="{{ variant.price | money_without_trailing_zeros | escape }}"{% if vpic != blank %} data-img="{{ vpic | image_url: width: 96 }}"{% endif %}{% if variant.id == pv.id %} selected{% endif %}>{{ variant.title | escape_once }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          <button class="blko-vm-button blko-vm-button--outline" type="button" aria-pressed="false">{{ 'vm.builder.add' | t }}</button></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if card_n >= max and max > 0 and title != blank -%}
+<section data-blko-block="vm-builder" data-blko-app="bundle-builder" class="vmb" data-vmb data-max="{{ max }}" data-discount="{% if pct > 0 %}{{ pct }}{% endif %}" data-currency="{{ cart.currency.iso_code }}" data-t-add="{{ 'vm.builder.add' | t | escape }}" data-t-remove="{{ 'vm.builder.remove' | t | escape }}" data-t-choose="{{ 'vm.builder.choose' | t | escape }}" data-t-remove-name="{{ 'vm.builder.remove_name' | t | escape }}" data-t-more="{{ 'vm.builder.more' | t | escape }}" data-t-more-off="{{ 'vm.builder.more_off' | t | escape }}" data-t-full="{{ 'vm.builder.full' | t | escape }}" data-t-full-off="{{ 'vm.builder.full_off' | t | escape }}" data-t-total="{{ 'vm.builder.total' | t | escape }}" data-t-added="{{ 'vm.builder.added' | t | escape }}" data-t-error="{{ 'vm.builder.error' | t | escape }}">
+  {% render 'vm-asset', file: 'blko-vm-builder.js', module: true %}
+  <div class="vmb__wrap"><div><h2 class="vmb__title">{{ title | escape_once }}</h2>{%- if lede != blank -%}<p class="vmb__lede">{{ lede | escape_once }}</p>{%- endif -%}<ul class="vmb__grid">{{ cards }}</ul></div>
+  <aside class="vmb__box" aria-label="{{ 'vm.builder.box' | t }}"><h3 class="vmb__box-title">{{ 'vm.builder.box' | t }}</h3><div class="vmb__meter"><span data-vmb-meter></span></div><p class="vmb__hint" data-vmb-hint role="status"></p>
+  <ul class="vmb__slots">{%- for n in (1..max) -%}<li class="vmb__slot" data-vmb-slot data-filled="false" data-icon="{{ slot_icon | escape }}"><span data-vmb-slot-body></span></li>{%- endfor -%}</ul><div class="vmb__total" data-vmb-total></div><button class="blko-vm-button" type="button" data-vmb-cta disabled>{{ 'vm.builder.cta' | t }}</button></aside></div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Bundle builder",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (blank = bundle-builder)" },
+    { "type": "text", "id": "title", "label": "Heading (blank = default text)" },
+    { "type": "textarea", "id": "lede", "label": "Intro text (blank = default text)" },
+    { "type": "text", "id": "collection", "label": "Collection handle with the products to choose from (required, blank hides the block)" },
+    { "type": "range", "id": "max", "label": "Products in the box", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "discount", "label": "Box discount percent shown to shoppers (blank = none; needs a matching automatic discount in Shopify)" }
+  ]
+}
+{% endschema %}

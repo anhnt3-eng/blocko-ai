@@ -18,3 +18,4 @@
 .vme__terms a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--blko-line);border-radius:999px;color:var(--blko-ink);text-decoration:none;font:500 15px/1 var(--blko-font)}
 .vme__terms a:hover{border-color:var(--blko-ink)}
 @media (max-width:900px){.vme__wrap{grid-template-columns:minmax(0,1fr)}.vme__media{aspect-ratio:16/10}.vme__search{flex-direction:column}}
+.vme--solo .vme__wrap{grid-template-columns:minmax(0,680px);justify-content:center}

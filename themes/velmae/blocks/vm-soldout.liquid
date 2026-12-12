@@ -1,0 +1,109 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-soldout.css' %}{% render 'vm-asset', file: 'blko-vm-form.css' %}
+{%- liquid
+  # Product page state for a product with no stock: shown only when the page's product exists and product.available is false.
+  # Back-in-stock request = real contact form tagged back-in-stock (same message as the product page notify form).
+  # Alternatives = available products of cfg.collection, else of the product's own first collection. No 'all' fallback.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'product-sold-out' | replace: '-', '_'
+  assign pfx = 'vm.soldout.' | append: key | append: '.'
+  assign show = false
+  if product != blank
+    unless product.available
+      assign show = true
+    endunless
+  endif
+
+  assign v = pfx | append: 'badge' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign badge = cfg.badge | default: v
+  assign v = pfx | append: 'button' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign button = cfg.button | default: v
+  assign v = pfx | append: 'done_title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign done_title = cfg.done_title | default: v
+  assign v = pfx | append: 'done_text' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign done_text = cfg.done_text | default: v
+  assign v = pfx | append: 'alts_title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign alts_title = cfg.alts_title | default: v
+
+  assign alt_collection = collections[cfg.collection]
+  if alt_collection == blank
+    assign alt_collection = product.collections.first
+  endif
+  assign crumb_collection = product.collections.first
+  assign fid = 'VmSoldoutNotify'
+  assign about = product.description | strip_html | truncate: 240
+-%}
+{%- if show -%}
+<section data-blko-block="vm-soldout" class="vms{% if product.images.size == 0 %} vms--solo{% endif %}">
+  <div class="vms__wrap">
+    {%- if product.images.size > 0 -%}
+    <div class="vms__gallery">{%- for image in product.images limit: 3 -%}{%- assign image_alt = image.alt | default: '' -%}{%- if forloop.first -%}{{ image | image_url: width: 984 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 984', sizes: '(min-width: 900px) 50vw, 100vw', alt: image_alt }}{%- else -%}{{ image | image_url: width: 984 | image_tag: loading: 'lazy', widths: '480, 720, 984', sizes: '(min-width: 900px) 25vw, 50vw', alt: image_alt }}{%- endif -%}{%- endfor -%}</div>
+    {%- endif -%}
+    <div class="vms__body">
+      <nav class="vms__crumbs" aria-label="{{ 'vm.soldout.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'vm.soldout.home' | t }}</a><span aria-hidden="true">/</span>{%- if crumb_collection != blank -%}<a href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape_once }}</a><span aria-hidden="true">/</span>{%- endif -%}<span aria-current="page">{{ product.title | escape_once }}</span></nav>
+      <h1 class="vms__title">{{ product.title | escape_once }}</h1><p class="vms__price">{{ product.price | money_without_trailing_zeros }}</p>
+      {%- if badge != blank -%}<span class="vms__badge">{% render 'vm-ic', name: 'clock' %}{{ badge | escape_once }}</span>{%- endif -%}
+      {%- if about != blank -%}<p class="vms__text">{{ about | escape_once }}</p>{%- endif -%}
+      {%- capture notify -%}
+        {%- form 'contact', id: fid, data-vmf-form: 'true' -%}
+          {%- if form.errors -%}{%- assign vmf_state = 'error' -%}{%- elsif form.posted_successfully? -%}{%- assign vmf_state = 'success' -%}{%- endif -%}
+          <input type="hidden" name="contact[tags]" value="back-in-stock">
+          <input type="hidden" name="contact[body]" value="{{ 'vm.soldout.restock_body' | t: title: product.title }}">
+          <label class="blko-vm-visually-hidden" for="{{ fid }}-email">{{ 'vm.soldout.email' | t }}</label><div class="vms__notify-row"><input class="blko-vm-input" id="{{ fid }}-email" name="contact[email]" type="email" autocomplete="email" placeholder="{{ 'vm.soldout.email_placeholder' | t }}" required>{%- if button != blank -%}<button class="blko-vm-button" type="submit">{{ button | escape_once }}</button>{%- endif -%}</div><p class="vmf__status" role="alert" data-vmf-status>{% if form.errors %}{{ form.errors | default_errors }}{% endif %}</p>
+        {%- endform -%}
+      {%- endcapture -%}
+      <div data-vmf class="vms__notify" data-vmf-state="{{ vmf_state | default: 'default' }}">{{ notify }}
+      <div class="vmf__done" data-vmf-done role="status"{% unless vmf_state == 'success' %} hidden{% endunless %}><span class="vmf__done-icon">{% render 'vm-ic', name: 'check' %}</span><h2 tabindex="-1">{{ done_title | escape_once }}</h2>{%- if done_text != blank -%}<p>{{ done_text | escape_once }}</p>{%- endif -%}</div></div>
+      {%- if product.variants.size > 1 -%}
+        {%- capture gone -%}
+          {%- for variant in product.variants -%}{%- unless variant.available -%}<li class="vms__shade" data-unavailable>{%- if variant.featured_image != blank -%}<img src="{{ variant.featured_image | image_url: width: 56 }}" alt="" width="28" height="28" loading="lazy">{%- endif -%}{{ variant.title | escape_once }}</li>{%- endunless -%}{%- endfor -%}
+        {%- endcapture -%}
+        {%- if gone != blank -%}<ul class="vms__shades" aria-label="{{ 'vm.soldout.options_label' | t }}">{{ gone }}</ul>{%- endif -%}
+      {%- endif -%}
+      {%- capture alts -%}
+        {%- if alt_collection != blank -%}
+          {%- assign alt_n = 0 -%}
+          {%- for alt in alt_collection.products -%}
+            {%- if alt.available and alt.id != product.id and alt_n < 4 -%}
+              {%- assign alt_n = alt_n | plus: 1 -%}
+              <li class="vms__alt"><a href="{{ alt.url }}">{%- if alt.featured_image != blank -%}{{ alt.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '120px', alt: '' }}{%- endif -%}<span class="vms__alt-name">{{ alt.title | escape_once }}</span><span class="vms__alt-price">{{ alt.price | money_without_trailing_zeros }}</span></a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if alts != blank and alts_title != blank -%}
+        <div class="vms__alts"><h2 class="vms__alts-title">{{ alts_title | escape_once }}</h2><ul class="vms__alts-list">{{ alts }}</ul></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Sold out product",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (blank = product-sold-out)" },
+    { "type": "text", "id": "badge", "label": "Sold-out note (blank = default text)" },
+    { "type": "text", "id": "button", "label": "Notify button label (blank = default text)" },
+    { "type": "text", "id": "done_title", "label": "Thank-you heading (blank = default text)" },
+    { "type": "text", "id": "done_text", "label": "Thank-you text (blank = default text)" },
+    { "type": "text", "id": "alts_title", "label": "Alternatives heading (blank = default text)" },
+    { "type": "text", "id": "collection", "label": "Collection handle for alternatives (blank = the product's own collection)" }
+  ]
+}
+{% endschema %}

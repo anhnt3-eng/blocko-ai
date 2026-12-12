@@ -1,0 +1,106 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-hub.css' %}
+{%- liquid
+  # Page hub: every group lists only the pages this store really has. A link whose page is missing is not drawn; a group with no link is not drawn.
+  # Item format handle:icon. Shopify routes are resolved in the case below, other handles are store pages (pages[handle]).
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'pages' | replace: '-', '_'
+  assign pfx = 'vm.hub.' | append: key | append: '.'
+  assign blog = blogs['journal']
+  if blog == blank
+    assign blog = blogs.first
+  endif
+  assign groups = 'system,account,programs,brand,legal,marketing,extras,theme' | split: ','
+  assign shown_groups = 0
+-%}
+{%- capture hub_body -%}
+{%- for group in groups -%}
+  {%- liquid
+    case group
+      when 'system'
+        assign items = 'home:compass,collection:list,list-collections:list,product:tag,cart:bag,search:search,journal:book,article:file,gift-card:gift' | split: ','
+      when 'account'
+        assign items = 'login:user,register:user,account:user' | split: ','
+      when 'programs'
+        assign items = 'subscription:swap,refer:heart,store-locator:pin,order-tracking:truck,gift-offer:gift,bundle-builder:box,wishlist:heart' | split: ','
+      when 'brand'
+        assign items = 'about:book,why-us:check,whats-in-it:list,education:book,quality:shield,planet:leaf,press:mail,careers:user,faq:chat,contact:mail,guarantee:shield,reviews:star' | split: ','
+      when 'legal'
+        assign items = 'policy-privacy-policy:file,policy-terms-of-service:file,policy-refund-policy:file,policy-shipping-policy:file,privacy-request:lock,legal:file' | split: ','
+      when 'marketing'
+        assign items = 'landing:sun,giveaway-rules:file,signup:mail,coming-soon:clock' | split: ','
+      when 'extras'
+        assign items = 'ingredient-spotlight:drop,regimen:sun,gift-guide:gift,insiders-waitlist:star,where-to-buy:pin,ambassador:heart,wholesale:box,events:clock' | split: ','
+      when 'theme'
+        assign items = 'shade-finder:compass,shades:swatch,promotions:tag,refill:recycle,recycling:recycle,student:user,pro:user,affiliates:heart,sitemap:list' | split: ','
+    endcase
+  -%}
+  {%- capture links -%}
+    {%- for item in items -%}
+      {%- liquid
+        assign parts = item | split: ':'
+        assign handle = parts[0]
+        assign icon = parts[1]
+        assign url = ''
+        case handle
+          when 'home'
+            assign url = routes.root_url
+          when 'collection'
+            assign url = routes.all_products_collection_url
+          when 'list-collections'
+            assign url = routes.collections_url
+          when 'product'
+            assign url = collections.all.products.first.url
+          when 'cart'
+            assign url = routes.cart_url
+          when 'search'
+            assign url = routes.search_url
+          when 'journal'
+            assign url = blog.url
+          when 'article'
+            assign url = blog.articles.first.url
+          when 'login'
+            assign url = routes.account_login_url
+          when 'register'
+            assign url = routes.account_register_url
+          when 'account'
+            assign url = routes.account_url
+          when 'policy-privacy-policy'
+            assign url = shop.privacy_policy.url
+          when 'policy-terms-of-service'
+            assign url = shop.terms_of_service.url
+          when 'policy-refund-policy'
+            assign url = shop.refund_policy.url
+          when 'policy-shipping-policy'
+            assign url = shop.shipping_policy.url
+          else
+            assign url = pages[handle].url
+        endcase
+        assign label_key = pfx | append: 'link_' | append: handle | replace: '-', '_'
+        assign label = label_key | t
+      -%}
+      {%- if url != blank and label != blank -%}
+        <li><a href="{{ url }}">{% render 'vm-ic', name: icon %}<span>{{ label }}</span></a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign links = links | strip -%}
+  {%- if links != blank -%}
+    {%- assign shown_groups = shown_groups | plus: 1 -%}
+    {%- assign title_key = pfx | append: 'group_' | append: group | append: '_title' -%}
+    {%- assign sub_key = pfx | append: 'group_' | append: group | append: '_sub' -%}
+    <div class="vmh__group"><div><h2 class="vmh__title">{{ title_key | t }}</h2><p class="vmh__sub">{{ sub_key | t }}</p></div><ul class="vmh__list">{{ links }}</ul></div>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown_groups > 0 -%}
+<section data-blko-block="vm-hub" class="vmh"><div class="vmh__wrap">{{ hub_body }}</div></section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Page hub",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (blank = pages)" }
+  ]
+}
+{% endschema %}

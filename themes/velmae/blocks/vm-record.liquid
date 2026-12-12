@@ -1,0 +1,139 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-record.css' %}
+{%- liquid
+  # Read-only record rows. cfg.copy picks the source:
+  #   order-summary / order-delivery = the real order on the account order template (order object), else the rows typed in the block setting "rows";
+  #   ingredient-spotlight = products of cfg.collection (handle, no 'all' fallback), else typed rows;
+  #   careers (or any other copy) = typed rows. No rows = the block is hidden.
+  # Text = block setting of the same name, else locale key vm.record.<copy>.<field>; "translation missing" counts as blank.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'careers' | replace: '-', '_'
+  assign pfx = 'vm.record.' | append: key | append: '.'
+  assign contact_url = pages['contact'].url
+
+  assign v = pfx | append: 'title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign title = cfg.title | default: v
+  assign v = pfx | append: 'lede' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign lede = cfg.lede | default: v
+  assign v = pfx | append: 'link' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign link_label = cfg.link | default: v
+
+  assign cols = 1
+  assign alt = false
+  assign row_n = 0
+  assign totals = ''
+  assign head_actions = ''
+  assign is_order = false
+  if order != blank
+    if key == 'order_summary' or key == 'order_delivery'
+      assign is_order = true
+    endif
+  endif
+  if key == 'ingredient_spotlight'
+    assign cols = 2
+    assign alt = true
+  elsif key == 'order_delivery'
+    assign cols = 3
+    assign alt = true
+  endif
+  if cfg.alt
+    assign alt = true
+  endif
+-%}
+{%- capture rows -%}
+  {%- if is_order and key == 'order_summary' -%}
+    {%- for item in order.line_items -%}
+      {%- assign row_n = row_n | plus: 1 -%}
+      <li class="vmr__item">{%- if item.image != blank -%}<img class="vmr__thumb" src="{{ item.image | image_url: width: 164 }}" alt="" width="82" height="{{ 82 | divided_by: item.image.aspect_ratio | round }}" loading="lazy">{%- endif -%}<div><h3 class="vmr__name">{{ item.product.title | default: item.title | escape_once }}{%- unless item.product.has_only_default_variant or item.variant.title == blank %}, {{ item.variant.title | escape_once }}{% endunless %}</h3><p class="vmr__meta">{{ 'vm.record.quantity' | t: n: item.quantity }}</p></div><div class="vmr__side">{{ item.final_line_price | money_without_trailing_zeros }}</div>{%- if item.url != blank and link_label != blank -%}<div class="vmr__actions"><a class="vmr__link" href="{{ item.url }}">{{ link_label | escape_once }}</a></div>{%- endif -%}</li>
+    {%- endfor -%}
+    {%- capture totals -%}
+      <dl class="vmr__totals"><div><dt>{{ 'vm.record.subtotal' | t }}</dt><dd>{{ order.line_items_subtotal_price | money_without_trailing_zeros }}</dd></div>
+        {%- if order.shipping_methods.size > 0 -%}<div><dt>{{ 'vm.record.shipping' | t }}</dt><dd>{%- if order.shipping_price > 0 -%}{{ order.shipping_price | money_without_trailing_zeros }}{%- else -%}{{ 'vm.record.free' | t }}{%- endif -%}</dd></div>{%- endif -%}
+        {%- for discount in order.cart_level_discount_applications -%}<div><dt>{{ discount.title | escape_once }}</dt><dd>-{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd></div>{%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}<div><dt>{{ tax_line.title | escape_once }}</dt><dd>{{ tax_line.price | money_without_trailing_zeros }}</dd></div>{%- endfor -%}
+        <div class="vmr__total"><dt>{{ 'vm.record.total' | t }}</dt><dd>{{ order.total_price | money_without_trailing_zeros }}</dd></div></dl>
+    {%- endcapture -%}
+  {%- elsif is_order and key == 'order_delivery' -%}
+    {%- liquid
+      assign ship = order.shipping_address
+      assign bill = order.billing_address
+      assign same = false
+      if ship != blank and bill != blank
+        if ship.address1 == bill.address1 and ship.zip == bill.zip and ship.name == bill.name
+          assign same = true
+        endif
+      endif
+      assign default_address = customer.default_address
+    -%}
+    {%- if ship != blank -%}
+      {%- assign row_n = row_n | plus: 1 -%}
+      <li class="vmr__item"><span class="vmr__icon">{% render 'vm-ic', name: 'pin' %}</span><div><h3 class="vmr__name">{{ 'vm.record.shipping_address' | t }}{%- if default_address != blank and default_address.address1 == ship.address1 and default_address.zip == ship.zip %} <span class="vmr__badge">{{ 'vm.record.default' | t }}</span>{%- endif -%}</h3><p class="vmr__meta">{{ ship.name | escape_once }}</p><p class="vmr__meta">{{ ship.address1 | escape_once }}{% if ship.address2 != blank %}, {{ ship.address2 | escape_once }}{% endif %}, {{ ship.city | escape_once }}{% if ship.province_code != blank %}, {{ ship.province_code | escape_once }}{% endif %} {{ ship.zip | escape_once }}</p>{%- if order.shipping_methods.size > 0 -%}<p class="vmr__meta">{{ order.shipping_methods.first.title | escape_once }}</p>{%- endif -%}</div></li>
+    {%- endif -%}
+    {%- if bill != blank -%}
+      {%- assign row_n = row_n | plus: 1 -%}
+      <li class="vmr__item"><span class="vmr__icon">{% render 'vm-ic', name: 'file' %}</span><div><h3 class="vmr__name">{{ 'vm.record.billing_address' | t }}</h3>{%- if same -%}<p class="vmr__meta">{{ 'vm.record.same_as_shipping' | t }}</p>{%- else -%}<p class="vmr__meta">{{ bill.name | escape_once }}</p><p class="vmr__meta">{{ bill.address1 | escape_once }}{% if bill.address2 != blank %}, {{ bill.address2 | escape_once }}{% endif %}, {{ bill.city | escape_once }}{% if bill.province_code != blank %}, {{ bill.province_code | escape_once }}{% endif %} {{ bill.zip | escape_once }}</p>{%- endif -%}</div></li>
+    {%- endif -%}
+    {%- if order.financial_status_label != blank -%}
+      {%- assign row_n = row_n | plus: 1 -%}
+      <li class="vmr__item"><span class="vmr__icon">{% render 'vm-ic', name: 'bag' %}</span><div><h3 class="vmr__name">{{ 'vm.record.payment' | t }}</h3><p class="vmr__meta">{{ order.financial_status_label | escape_once }}</p></div></li>
+    {%- endif -%}
+    {%- if contact_url != blank -%}
+      {%- capture head_actions -%}<div class="vmr__acts"><a class="blko-vm-button blko-vm-button--outline" href="{{ contact_url }}">{{ 'vm.record.get_help' | t }}</a></div>{%- endcapture -%}
+    {%- endif -%}
+  {%- elsif key == 'ingredient_spotlight' and cfg.collection != blank and collections[cfg.collection] != blank -%}
+    {%- for product in collections[cfg.collection].products limit: 8 -%}
+      {%- assign row_n = row_n | plus: 1 -%}
+      {%- assign about = product.metafields.custom.tagline.value | default: product.description | strip_html | truncate: 120 -%}
+      <li class="vmr__item">{%- if product.featured_image != blank -%}<img class="vmr__thumb" src="{{ product.featured_image | image_url: width: 164 }}" alt="" width="82" height="{{ 82 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}<div><h3 class="vmr__name">{{ product.title | escape_once }}</h3>{%- if about != blank -%}<p class="vmr__meta">{{ about | escape_once }}</p>{%- endif -%}</div><div class="vmr__side">{{ product.price | money_without_trailing_zeros }}</div>{%- if link_label != blank -%}<div class="vmr__actions"><a class="vmr__link" href="{{ product.url }}">{{ link_label | escape_once }}</a></div>{%- endif -%}</li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign typed = cfg.rows | newline_to_br | split: '<br />' -%}
+    {%- for line in typed -%}
+      {%- assign part = line | split: '|' -%}
+      {%- assign p_name = part[0] | strip -%}
+      {%- if p_name != blank -%}
+        {%- assign row_n = row_n | plus: 1 -%}
+        {%- assign p_meta = part[1] | strip -%}
+        {%- assign p_side = part[2] | strip -%}
+        {%- assign p_url = part[3] | strip -%}
+        {%- assign p_link = part[4] | strip | default: link_label -%}
+        <li class="vmr__item"><span class="vmr__icon">{% render 'vm-ic', name: 'file' %}</span><div><h3 class="vmr__name">{{ p_name | escape_once }}</h3>{%- if p_meta != blank -%}<p class="vmr__meta">{{ p_meta | escape_once }}</p>{%- endif -%}</div>{%- if p_side != blank -%}<div class="vmr__side">{{ p_side | escape_once }}</div>{%- endif -%}{%- if p_url != blank and p_link != blank -%}<div class="vmr__actions"><a class="vmr__link" href="{{ p_url | escape }}">{{ p_link | escape_once }}</a></div>{%- endif -%}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if row_n > 0 -%}
+  {%- if row_n < cols -%}{%- assign cols = row_n -%}{%- endif -%}
+  {%- if is_order and key == 'order_summary' and title != blank -%}
+    {%- assign lede_key = pfx | append: 'lede_other' -%}
+    {%- if order.line_items.size == 1 -%}{%- assign lede_key = pfx | append: 'lede_one' -%}{%- endif -%}
+    {%- if cfg.lede == blank -%}{%- assign lede = lede_key | t: n: order.line_items.size -%}{%- endif -%}
+  {%- endif -%}
+<section data-blko-block="vm-record" class="vmr{% if alt %} vmr--alt{% endif %}" style="--vmr-cols:{{ cols }}">
+  <div class="vmr__wrap">{%- if title != blank or head_actions != blank -%}<div class="vmr__head"><div>{%- if title != blank -%}<h2 class="vmr__title">{{ title | escape_once }}</h2>{%- endif -%}{%- if lede != blank -%}<p class="vmr__lede">{{ lede | escape_once }}</p>{%- endif -%}</div>{{ head_actions }}</div>{%- endif -%}
+  <ul class="vmr__list">{{ rows }}</ul>{{ totals }}</div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Record rows",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (careers, ingredient-spotlight, order-summary, order-delivery)" },
+    { "type": "text", "id": "title", "label": "Heading (blank = default text)" },
+    { "type": "textarea", "id": "lede", "label": "Intro text (blank = default text)" },
+    { "type": "text", "id": "link", "label": "Row link label (blank = default text)" },
+    { "type": "text", "id": "collection", "label": "Collection handle (ingredient-spotlight: the products to list; blank hides the block)" },
+    { "type": "textarea", "id": "rows", "label": "Rows when there is no order or collection: one per line, name | detail | value | link URL | link label" },
+    { "type": "checkbox", "id": "alt", "label": "Alternate background", "default": false }
+  ]
+}
+{% endschema %}

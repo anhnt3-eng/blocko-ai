@@ -1,0 +1,94 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-routine.css' %}
+{%- liquid
+  # Two-column routine. Steps are real products named by a setting: product handles (comma separated, in step order) or a collection handle, per column.
+  # No setting = no column. No column = the block is hidden. No 'all' fallback.
+  # Text = block setting of the same name, else locale key vm.routine.<copy>.<field>; "translation missing" counts as blank.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'regimen' | replace: '-', '_'
+  assign pfx = 'vm.routine.' | append: key | append: '.'
+
+  assign v = pfx | append: 'title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign title = cfg.title | default: v
+  assign v = pfx | append: 'lede' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign lede = cfg.lede | default: v
+  assign v = pfx | append: 'morning' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign morning_title = cfg.morning_title | default: v
+  assign v = pfx | append: 'evening' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign evening_title = cfg.evening_title | default: v
+  assign shown_cols = 0
+-%}
+{%- capture cols_html -%}
+  {%- for col in (1..2) -%}
+    {%- liquid
+      if col == 1
+        assign col_title = morning_title
+        assign col_icon = 'sun'
+        assign handle_list = cfg.morning_products
+        assign handles = handle_list | split: ','
+        assign col_collection = cfg.morning_collection | strip
+      else
+        assign col_title = evening_title
+        assign col_icon = 'drop'
+        assign handle_list = cfg.evening_products
+        assign handles = handle_list | split: ','
+        assign col_collection = cfg.evening_collection | strip
+      endif
+      assign step_n = 0
+    -%}
+    {%- capture steps_html -%}
+      {%- if handle_list != blank -%}
+        {%- for h in handles -%}
+          {%- assign hh = h | strip -%}
+          {%- assign step = all_products[hh] -%}
+          {%- if step != blank -%}
+            {%- assign step_n = step_n | plus: 1 -%}
+            {%- assign about = step.metafields.custom.tagline.value | default: step.description | strip_html | truncate: 90 -%}
+            <li class="vmo__step{% if step.featured_image == blank %} vmo__step--text{% endif %}">{%- if step.featured_image != blank -%}<img src="{{ step.featured_image | image_url: width: 144 }}" alt="" width="72" height="{{ 72 | divided_by: step.featured_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}<div><p class="vmo__step-name"><a href="{{ step.url }}">{{ step.title | escape_once }}</a></p><p class="vmo__step-text">{% if about != blank %}{{ about | escape_once }} {% endif %}{{ step.price | money_without_trailing_zeros }}</p></div></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif col_collection != blank and collections[col_collection] != blank -%}
+        {%- for step in collections[col_collection].products limit: 8 -%}
+          {%- assign step_n = step_n | plus: 1 -%}
+          {%- assign about = step.metafields.custom.tagline.value | default: step.description | strip_html | truncate: 90 -%}
+          <li class="vmo__step{% if step.featured_image == blank %} vmo__step--text{% endif %}">{%- if step.featured_image != blank -%}<img src="{{ step.featured_image | image_url: width: 144 }}" alt="" width="72" height="{{ 72 | divided_by: step.featured_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}<div><p class="vmo__step-name"><a href="{{ step.url }}">{{ step.title | escape_once }}</a></p><p class="vmo__step-text">{% if about != blank %}{{ about | escape_once }} {% endif %}{{ step.price | money_without_trailing_zeros }}</p></div></li>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if step_n > 0 -%}
+      {%- assign shown_cols = shown_cols | plus: 1 -%}
+      <div class="vmo__col"><div class="vmo__col-head">{% render 'vm-ic', name: col_icon %}{%- if col_title != blank -%}<h3 class="vmo__col-title">{{ col_title | escape_once }}</h3>{%- endif -%}</div><ol class="vmo__steps">{{ steps_html }}</ol></div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown_cols > 0 -%}
+<section data-blko-block="vm-routine" class="vmo"><div class="vmo__wrap">{%- if title != blank -%}<header class="vmo__head"><h2 class="vmo__title" data-vm-reveal="up">{{ title | escape_once }}</h2>{%- if lede != blank -%}<p class="vmo__lede">{{ lede | escape_once }}</p>{%- endif -%}</header>{%- endif -%}<div class="vmo__cols{% if shown_cols == 1 %} vmo__cols--one{% endif %}">{{ cols_html }}</div></div></section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Routine",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (blank = regimen)" },
+    { "type": "text", "id": "title", "label": "Heading (blank = default text)" },
+    { "type": "textarea", "id": "lede", "label": "Intro text (blank = default text)" },
+    { "type": "text", "id": "morning_title", "label": "First column title (blank = default text)" },
+    { "type": "text", "id": "morning_products", "label": "First column: product handles in step order, comma separated" },
+    { "type": "text", "id": "morning_collection", "label": "First column: collection handle (used when no product handles)" },
+    { "type": "text", "id": "evening_title", "label": "Second column title (blank = default text)" },
+    { "type": "text", "id": "evening_products", "label": "Second column: product handles in step order, comma separated" },
+    { "type": "text", "id": "evening_collection", "label": "Second column: collection handle (used when no product handles)" }
+  ]
+}
+{% endschema %}

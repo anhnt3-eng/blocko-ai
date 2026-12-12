@@ -1,2 +1,9 @@
 {% assign seo_page_size = 12 %}
+{%- if search.performed and search.results_count == 0 -%}
+{% block 'vm-empty', copy: 'search-empty' %}{% endblock %}
+{% block 'vm-next-links', copy: 'search_empty' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'search_empty', alt: true %}{% endblock %}
+{%- else -%}
 {% block 'vm-search-results' %}{% endblock %}
+{% block 'vm-next-links', copy: 'search', cols: '4' %}{% endblock %}
+{%- endif -%}

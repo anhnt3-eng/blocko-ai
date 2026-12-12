@@ -1,3 +1,8 @@
+{%- if product.available == false -%}
+{% block 'vm-soldout' %}{% endblock %}
+{% block 'vm-next-links', copy: 'sold_out' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'sold_out', alt: true %}{% endblock %}
+{%- else -%}
 {% block 'vm-product-main' %}{% endblock %}
 {% block 'vm-product-claims' %}{% endblock %}
 {% block 'vm-product-compare' %}{% endblock %}
@@ -8,3 +13,4 @@
 {% block 'vm-product-faq' %}{% endblock %}
 {% block 'vm-product-reviews' %}{% endblock %}
 {% block 'vm-product-shelf' %}{% endblock %}
+{%- endif -%}

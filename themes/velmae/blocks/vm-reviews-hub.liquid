@@ -1,0 +1,78 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-reviews-hub.css' %}
+{%- liquid
+  # Store-wide reviews. App block: the live list, summary and the write-a-review form go through the Blocko proxy (/apps/blocko/reviews, no product_id = whole shop).
+  # First paint from Judge.me metafields (same source as the product reviews block and the home reviews block):
+  #   summary = reviews.rating / reviews.rating_count (else judgeme.review_widget_data) of the first 50 products, weighted by count;
+  #   cards = shop.metafields.judgeme.reviews_grid (all_reviews, else featured_reviews), up to 6 with a rating and text.
+  # No server data and no proxy answer = the block hides (blko-vm-reviews-hub.js). The proxy answer replaces the first-paint cards.
+  assign sum_w = 0.0
+  assign sum_c = 0
+  assign pick_products = collections.all.products
+  for p in pick_products limit: 50
+    assign p_avg = p.metafields.reviews.rating.value.rating
+    assign p_cnt = p.metafields.reviews.rating_count.value | plus: 0
+    if p_avg == blank or p_cnt == 0
+      assign p_jm = p.metafields.judgeme.review_widget_data.value
+      assign p_cnt = p_jm.number_of_reviews | plus: 0
+      assign p_avg = p_jm.average_rating
+    endif
+    if p_avg != blank and p_cnt > 0
+      assign sum_w = p_avg | plus: 0.0 | times: p_cnt | plus: sum_w
+      assign sum_c = sum_c | plus: p_cnt
+    endif
+  endfor
+  assign avg = 0.0
+  if sum_c > 0
+    assign avg = sum_w | divided_by: sum_c | round: 1
+  endif
+  assign ssr_rows = shop.metafields.judgeme.reviews_grid.value.all_reviews.reviews
+  if ssr_rows == blank
+    assign ssr_rows = shop.metafields.judgeme.reviews_grid.value.featured_reviews.reviews
+  endif
+-%}
+{%- capture ssr_cards -%}
+  {%- assign ssr_n = 0 -%}
+  {%- for r in ssr_rows -%}
+    {%- if ssr_n < 6 and r.rating >= 1 and r.body != blank -%}
+      {%- assign ssr_n = ssr_n | plus: 1 -%}
+      {%- assign r_rating = r.rating | plus: 0 -%}
+      {%- assign r_prod = all_products[r.product_handle] -%}
+      <li class="vmrv__card" data-vmrv-card data-product="{{ r.product_handle | escape }}"><div class="vmrv__meta"><span class="blko-vm-stars" style="--vm-stars:{{ r_rating | times: 20 }}%" aria-hidden="true"></span><span class="blko-vm-visually-hidden">{{ 'vm.reviews_hub.rated' | t: stars: r_rating, max: 5 }}</span>{%- if r.reviewer_name != blank -%}<span>{{ r.reviewer_name | escape_once }}</span>{%- endif -%}{%- if r.created_at != blank -%}<span>{{ r.created_at | time_tag: format: 'date' }}</span>{%- endif -%}</div>{%- if r.title != blank -%}<h3 class="vmrv__title">{{ r.title | escape_once }}</h3>{%- endif -%}<p class="vmrv__text">{{ r.body | strip_html | truncate: 400 }}</p>{%- if r_prod != blank -%}<a class="vmrv__prod" href="{{ r_prod.url }}">{%- if r_prod.featured_image != blank -%}<img src="{{ r_prod.featured_image | image_url: width: 64 }}" alt="" width="32" height="{{ 32 | divided_by: r_prod.featured_image.aspect_ratio | round }}" loading="lazy">{%- endif -%}{{ r_prod.title | escape_once }}</a>{%- endif -%}</li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign ssr_cards = ssr_cards | strip -%}
+<section data-blko-block="vm-reviews-hub" data-blko-app="reviews" class="vmrv" data-vmrv data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true">
+  {% render 'vm-asset', file: 'blko-vm-reviews-hub.js', module: true %}
+  <script type="application/json" data-vmrv-strings>
+    {
+      "rated": {{ 'vm.reviews_hub.js_rated' | t | json }},
+      "basedOne": {{ 'vm.reviews_hub.js_based_one' | t | json }},
+      "basedOther": {{ 'vm.reviews_hub.js_based_other' | t | json }},
+      "allProducts": {{ 'vm.reviews_hub.all_products' | t | json }},
+      "thanks": {{ 'vm.reviews_hub.thanks' | t | json }},
+      "failed": {{ 'vm.reviews_hub.failed' | t | json }}
+    }
+  </script>
+  <div class="vmrv__wrap"><aside class="vmrv__sum" aria-label="{{ 'vm.reviews_hub.summary' | t }}"><h2 class="blko-vm-visually-hidden">{{ 'vm.reviews_hub.summary' | t }}</h2>
+    <p class="vmrv__score"{% if avg <= 0 %} hidden{% endif %}>{% if avg > 0 %}{{ avg | round: 1 }}{% endif %}</p><span class="blko-vm-stars" style="--vm-stars:{{ avg | times: 20 }}%" aria-hidden="true"{% if avg <= 0 %} hidden{% endif %}></span><p class="vmrv__count"{% if sum_c == 0 %} hidden{% endif %}>{% if sum_c == 1 %}{{ 'vm.reviews_hub.count_one' | t: n: sum_c }}{% elsif sum_c > 1 %}{{ 'vm.reviews_hub.count_other' | t: n: sum_c }}{% endif %}</p><ul class="vmrv__bars" aria-label="{{ 'vm.reviews_hub.bars_label' | t }}" hidden></ul>{%- if pick_products.size > 0 -%}<button class="blko-vm-button" type="button" data-vmrv-open>{{ 'vm.reviews_hub.write' | t }}</button>{%- endif -%}</aside>
+  <div><div class="vmrv__tools"><label class="vmrv__filter" for="VmRvFilter" hidden>{{ 'vm.reviews_hub.filter' | t }}<select id="VmRvFilter" data-vmrv-filter><option value="">{{ 'vm.reviews_hub.all_products' | t }}</option></select></label><p class="vmf__note" data-vmrv-status role="status"></p></div>
+  <ul class="vmrv__list">{{ ssr_cards }}{%- if ssr_cards == blank -%}{%- for n in (1..3) -%}<li class="vmrv__card vmrv__card--skeleton" data-vmrv-skeleton aria-hidden="true"></li>{%- endfor -%}{%- endif -%}</ul><p class="vmrv__empty" data-vmrv-empty hidden>{{ 'vm.reviews_hub.empty' | t }}</p></div></div>
+  <dialog class="vmrv__dlg" aria-labelledby="VmRvDlgTitle"><div class="vmrv__dlg-inner"><div class="vmrv__dlg-head"><h2 class="vmrv__dlg-title" id="VmRvDlgTitle">{{ 'vm.reviews_hub.write' | t }}</h2><button class="vmrv__x" type="button" data-vmrv-close aria-label="{{ 'vm.reviews_hub.close' | t }}">&times;</button></div>
+    <form class="vmf__form" method="dialog">
+    <div class="vmf__row"><label class="vmf__field" for="VmRvProduct">{{ 'vm.reviews_hub.product' | t }}<select class="blko-vm-input" id="VmRvProduct" name="rv-product" required>
+      {%- for p in pick_products limit: 50 -%}<option value="{{ p.id }}" data-handle="{{ p.handle }}" data-url="{{ p.url }}"{% if p.featured_image != blank %} data-img="{{ p.featured_image | image_url: width: 64 }}"{% endif %}>{{ p.title | escape_once }}</option>{%- endfor -%}
+    </select></label><label class="vmf__field" for="VmRvName">{{ 'vm.reviews_hub.name' | t }}<input class="blko-vm-input" id="VmRvName" name="rv-name" type="text" autocomplete="name" required></label></div>
+    <fieldset class="vmrv__stars"><legend>{{ 'vm.reviews_hub.rating' | t }}</legend>{%- for n in (1..5) reversed -%}<label><input type="radio" name="rv-stars" value="{{ n }}"{% if n == 5 %} required{% endif %}>{{ n }}</label>{%- endfor -%}</fieldset>
+    <div class="vmf__row"><label class="vmf__field" for="VmRvTitle">{{ 'vm.reviews_hub.headline' | t }}<input class="blko-vm-input" id="VmRvTitle" name="rv-title" type="text" maxlength="150"></label><label class="vmf__field" for="VmRvEmail">{{ 'vm.reviews_hub.email' | t }}<input class="blko-vm-input" id="VmRvEmail" name="rv-email" type="email" autocomplete="email" required></label></div>
+    <label class="vmf__field" for="VmRvBody">{{ 'vm.reviews_hub.review' | t }}<textarea class="blko-vm-input" id="VmRvBody" name="rv-body" rows="4" minlength="20" maxlength="1000" required></textarea></label>
+    <p class="vmrv__form-status" role="alert" data-vmrv-form-status></p>
+    <div class="vmf__actions"><button class="blko-vm-button" type="submit">{{ 'vm.reviews_hub.send' | t }}</button><button class="blko-vm-button blko-vm-button--outline" type="button" data-vmrv-close>{{ 'vm.reviews_hub.cancel' | t }}</button></div></form></div></dialog>
+</section>
+</div>
+{% schema %}
+{
+  "name": "Reviews hub",
+  "settings": []
+}
+{% endschema %}

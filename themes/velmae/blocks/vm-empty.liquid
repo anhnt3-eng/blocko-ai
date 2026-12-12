@@ -1,0 +1,81 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-icon.css' %}{% render 'vm-asset', file: 'blko-vm-empty.css' %}
+{%- liquid
+  # Empty or no-result state. cfg.copy: cart-empty (icon bag) or search-empty (icon search + search box + popular terms).
+  # Text = block setting of the same name, else locale key vm.empty.<copy>.<field>; "translation missing" counts as blank.
+  assign cfg = block.settings
+  assign key = cfg.copy | default: 'cart-empty' | replace: '-', '_'
+  assign pfx = 'vm.empty.' | append: key | append: '.'
+  assign icon = 'bag'
+  if key == 'search_empty'
+    assign icon = 'search'
+  endif
+
+  assign v = pfx | append: 'crumb' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign crumb = cfg.crumb | default: v
+  assign v = pfx | append: 'title' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign title = cfg.title | default: v
+  assign v = pfx | append: 'text' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign text = cfg.text | default: v
+  assign v = pfx | append: 'shop_all' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign shop_all = cfg.shop_all | default: v
+  assign v = pfx | append: 'finder' | t
+  if v contains 'translation missing'
+    assign v = ''
+  endif
+  assign finder = cfg.finder | default: v
+  assign finder_url = pages['shade-finder'].url
+
+  assign terms = cfg.terms | split: ','
+  assign image = cfg.image
+  if image == blank
+    assign image = collections.all.products.first.featured_image
+  endif
+  assign image_alt = image.alt | default: ''
+-%}
+{%- if title != blank -%}
+<section data-blko-block="vm-empty" class="vme{% if image == blank %} vme--solo{% endif %}">
+  <div class="vme__wrap">
+    {%- if image != blank -%}<figure class="vme__media">{{ image | image_url: width: 984 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
+    <div class="vme__body">
+      <nav class="vme__crumbs" aria-label="{{ 'vm.empty.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'vm.empty.home' | t }}</a>{%- if crumb != blank -%}<span aria-hidden="true">/</span><span>{{ crumb | escape_once }}</span>{%- endif -%}</nav>
+      <span class="vme__icon">{% render 'vm-ic', name: icon %}</span>
+      <h1 class="vme__title" data-vm-reveal="lines">{{ title | escape_once }}</h1>{%- if text != blank -%}<p class="vme__text">{{ text | escape_once }}</p>{%- endif -%}
+      {%- if key == 'search_empty' -%}
+        <form class="vme__search" action="{{ routes.search_url }}" method="get" role="search"><label class="blko-vm-visually-hidden" for="VmEmptyQ-{{ key }}">{{ 'vm.empty.search_label' | t }}</label><input class="blko-vm-input" id="VmEmptyQ-{{ key }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'vm.empty.search_label' | t }}" required><input type="hidden" name="options[prefix]" value="last"><button class="blko-vm-button" type="submit">{{ 'vm.empty.search_button' | t }}</button></form>
+      {%- endif -%}
+      <div class="vme__actions">{%- if shop_all != blank -%}<a class="blko-vm-button" href="{{ routes.all_products_collection_url }}">{{ shop_all | escape_once }}</a>{%- endif -%}{%- if finder_url != blank and finder != blank -%}<a class="blko-vm-button blko-vm-button--outline" href="{{ finder_url }}">{{ finder | escape_once }}</a>{%- endif -%}</div>
+      {%- if key == 'search_empty' and terms.size > 0 -%}
+        <p class="vme__terms-title">{{ 'vm.empty.terms_title' | t }}</p><ul class="vme__terms">{%- for term in terms -%}{%- assign term_text = term | strip -%}{%- if term_text != blank -%}<li><a href="{{ routes.search_url }}?q={{ term_text | url_encode }}">{{ term_text | escape_once }}</a></li>{%- endif -%}{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Empty state",
+  "settings": [
+    { "type": "text", "id": "copy", "label": "Copy (cart-empty or search-empty)" },
+    { "type": "text", "id": "crumb", "label": "Last breadcrumb (blank = default text)" },
+    { "type": "text", "id": "title", "label": "Heading (blank = default text)" },
+    { "type": "textarea", "id": "text", "label": "Text (blank = default text)" },
+    { "type": "text", "id": "shop_all", "label": "Shop button label (blank = default text)" },
+    { "type": "text", "id": "finder", "label": "Shade finder button label (shown only when the shade-finder page exists)" },
+    { "type": "text", "id": "terms", "label": "Popular searches, comma separated (search page only, blank hides them)" },
+    { "type": "image_picker", "id": "image", "label": "Photo (blank uses the first product image, no image hides the photo)" }
+  ]
+}
+{% endschema %}
