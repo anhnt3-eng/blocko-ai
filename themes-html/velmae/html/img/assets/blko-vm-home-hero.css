@@ -16,10 +16,10 @@
 }
 .blko-vm-home-hero--dark .blko-vm-home-hero-copy { color: var(--blko-ink); }
 .blko-vm-home-hero--light .blko-vm-home-hero-copy { color: var(--blko-bg); }
-/* Copy over the photo reads on a wash of its own pair (ink on bg, or bg on ink), so any kit keeps 4.5:1 on the brightest pixel. */
+/* Copy reads on a scrim of its own pair (ink on bg, or bg on ink) that covers only the text column (copy is at most 46% wide) and fades out by 72%, so the photo stays clear on the right and the copy keeps 4.5:1 on the brightest pixel. */
 .blko-vm-home-hero--dark .blko-vm-home-hero-media::after, .blko-vm-home-hero--light .blko-vm-home-hero-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: color-mix(in srgb, var(--wash) 72%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--wash) 72%, transparent) 0, color-mix(in srgb, var(--wash) 72%, transparent) 50%, transparent 72%);
 }
 .blko-vm-home-hero--dark { --wash: var(--blko-bg); }
 .blko-vm-home-hero--light { --wash: var(--blko-ink); }
