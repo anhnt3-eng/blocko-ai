@@ -1,0 +1,17 @@
+{% render 'vm-asset', file: 'blko-vm-apps.css' %}{% render 'vm-asset', file: 'blko-vm-c-apps.js' %}
+{%- assign app_empty = 'vm.app_shell.empty' | t -%}
+{%- if product != blank -%}
+<section class="vma vma--sub" data-blko-block="vm-app-bundle-fbt" data-blko-app="bundle-fbt" data-endpoint="{{ routes.root_url }}apps/blocko/bundles" data-vma data-state="loading" aria-busy="true" {% render 'vm-app-data', product: product %} {% render 'vm-app-strings', kind: 'bundle-fbt' %}>
+  <header class="vma__head">
+    <h3 class="vma__title">{{ 'vm.app_fbt.heading' | t }}</h3>
+  </header>
+  {% render 'vm-app-shell', view: 'main', none_text: app_empty %}
+  <noscript><p class="vma__empty vma__empty--on">{{ 'vm.app_shell.no_js' | t }}</p></noscript>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.app_bundle_fbt.name",
+  "settings": []
+}
+{% endschema %}

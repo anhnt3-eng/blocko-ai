@@ -1,0 +1,6 @@
+{%- doc -%}
+  Product data attributes for the Blocko app blocks (bundles, subscribe), read by blko-vm-c-apps.js. Prints attributes only.
+  @param {object} product - the product page's product
+{%- enddoc -%}
+{%- assign vad_variant = product.selected_or_first_available_variant -%}
+data-root="{{ routes.root_url }}" data-currency="{{ cart.currency.iso_code }}" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}" data-collection-ids="{{ product.collections | map: 'id' | join: ',' }}" data-price="{{ vad_variant.price }}" data-variant="{{ vad_variant.id }}" data-title="{{ product.title | escape_once }}" data-url="{{ product.url }}"{% if product.featured_image != blank %} data-image="{{ product.featured_image | image_url: width: 240 }}"{% endif %}

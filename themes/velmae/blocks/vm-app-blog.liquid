@@ -1,0 +1,46 @@
+{% render 'vm-asset', file: 'blko-vm-apps.css' %}
+{%- liquid
+  # Posts come straight from the store's blog: nothing to fetch, nothing to wait for.
+  assign ab_blog = blogs.first
+  if block.settings.blog_handle != blank and blogs[block.settings.blog_handle] != blank
+    assign ab_blog = blogs[block.settings.blog_handle]
+  endif
+  assign ab_heading = block.settings.heading
+  if ab_heading == blank
+    assign ab_heading = 'vm.app_blog.heading' | t
+  endif
+  assign ab_lede = block.settings.lede
+-%}
+{%- if ab_blog.articles_count > 0 -%}
+<div class="shopify-section">
+<section class="vma" data-blko-block="vm-app-blog" data-blko-app="blog" data-state="filled">
+  <div class="vma__wrap">
+    <header class="vma__head">
+      <h2 class="vma__title">{{ ab_heading | escape_once }}</h2>
+      {%- if ab_lede != blank -%}<p class="vma__lede">{{ ab_lede | escape_once }}</p>{%- endif -%}
+    </header>
+    <div class="vma__body">
+      <div data-vma-view="main">
+        <ul class="vma__grid">
+          {%- for ab_article in ab_blog.articles limit: 3 -%}
+          <li><a class="vma__post" href="{{ ab_article.url }}">
+            {%- if ab_article.image != blank -%}{{ ab_article.image | image_url: width: 720 | image_tag: widths: '360,540,720', sizes: '(min-width: 900px) 30vw, 90vw', loading: 'lazy', alt: ab_article.image.alt | default: ab_article.title }}{%- endif -%}
+            <span class="vma__muted">{{ ab_article.published_at | date: format: 'abbreviated_date' }}</span><b>{{ ab_article.title | escape_once }}</b></a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.app_blog.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (blank = default)" },
+    { "type": "text", "id": "lede", "label": "Intro line (blank hides it)" },
+    { "type": "text", "id": "blog_handle", "label": "Blog handle (blank = first blog)" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- doc -%}
+  Translated strings the blko-vm-c-apps.js renderer needs for one app kind, as data-t-* attributes. Prints attributes only.
+  @param {string} kind - bundle-qty, bundle-fbt, subscribe, cart-upsell, referral or chat
+{%- enddoc -%}
+{%- case kind -%}
+  {%- when 'bundle-qty' -%}
+    data-t-qty-label="{{ 'vm.app_qty.label' | t }}" data-t-buy-n="{{ 'vm.app_qty.buy_n' | t: n: '__n__' }}" data-t-save="{{ 'vm.app_qty.save' | t: pct: '__pct__' }}"
+  {%- when 'bundle-fbt' -%}
+    data-t-include="{{ 'vm.app_fbt.include' | t: name: '__name__' }}" data-t-total="{{ 'vm.app_fbt.total' | t }}" data-t-add="{{ 'vm.app_fbt.add_selected' | t }}" data-t-added="{{ 'vm.app_fbt.added' | t }}" data-t-failed="{{ 'vm.app_fbt.add_failed' | t }}"
+  {%- when 'subscribe' -%}
+    data-t-purchase-options="{{ 'vm.app_subscribe.purchase_options' | t }}" data-t-once="{{ 'vm.app_subscribe.one_time' | t }}" data-t-deliver="{{ 'vm.app_subscribe.deliver_every' | t }}" data-t-rhythm="{{ 'vm.app_subscribe.rhythm' | t }}" data-t-save="{{ 'vm.app_subscribe.save' | t: pct: '__pct__' }}"
+  {%- when 'cart-upsell' -%}
+    data-t-add="{{ 'vm.app_upsell.add' | t }}" data-t-options="{{ 'vm.app_upsell.choose_options' | t }}" data-t-added="{{ 'vm.app_upsell.added' | t }}" data-t-failed="{{ 'vm.app_upsell.add_failed' | t }}"
+  {%- when 'referral' -%}
+    data-t-login="{{ 'vm.app_referral.sign_in' | t }}" data-t-register="{{ 'vm.app_referral.create_account' | t }}" data-t-guest-title="{{ 'vm.app_referral.guest_title' | t }}" data-t-guest-text="{{ 'vm.app_referral.guest_text' | t }}" data-t-member-title="{{ 'vm.app_referral.member_title' | t }}" data-t-friend="{{ 'vm.app_referral.friend_gets' | t: reward: '__reward__' }}" data-t-you="{{ 'vm.app_referral.you_get' | t: reward: '__reward__' }}" data-t-copy="{{ 'vm.app_referral.copy_link' | t }}" data-t-copied="{{ 'vm.app_referral.copied' | t }}" data-t-invited="{{ 'vm.app_referral.invited' | t }}" data-t-ordered="{{ 'vm.app_referral.ordered' | t }}" data-t-credit="{{ 'vm.app_referral.credit' | t }}" data-login-url="{{ routes.account_login_url }}" data-register-url="{{ routes.account_register_url }}"
+  {%- when 'chat' -%}
+    data-t-greeting="{{ 'vm.app_chat.greeting' | t }}" data-t-talk="{{ 'vm.app_chat.talk_to_us' | t }}"
+{%- endcase -%}

@@ -2,10 +2,8 @@
 {% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
 {% render 'vm-asset', file: 'blko-vm-wishlist.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-wishlist.js', module: true %}
-<section data-blko-block="vm-wishlist-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--wishlist-main blko-vm-scheme-porcelain">
+<section data-blko-block="vm-wishlist-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--wishlist-main blko-vm-scheme-porcelain" data-blko-app="wishlist">
 <div class="blko-vm-container">
-<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.wishlist_main.saved_shades' | t }}</h1>
-<p>{{ 'vm.wishlist_main.come_back_to_the_products_and' | t }}</p>
     <blko-vm-wishlist-page data-root="{{ routes.root_url }}" data-t-loading="{{ 'vm.wishlist_main.loading' | t | escape }}" data-t-retry="{{ 'vm.wishlist_main.retry' | t | escape }}" data-t-failed="{{ 'vm.wishlist_main.load_failed' | t | escape }}">
       <p data-list-status role="status"></p>
       <ul class="blko-vm-saved-grid" role="list" data-list></ul>

@@ -1,0 +1,20 @@
+{% render 'vm-asset', file: 'blko-vm-apps.css' %}{% render 'vm-asset', file: 'blko-vm-c-apps.js' %}
+{%- assign app_empty = 'vm.app_shell.empty' | t -%}
+{%- assign sub_note = block.settings.note -%}
+{%- if product != blank -%}
+<section class="vma vma--sub" data-blko-block="vm-app-subscribe" data-blko-app="subscribe" data-endpoint="{{ routes.root_url }}apps/blocko/subscriptions" data-vma data-state="loading" aria-busy="true" {% render 'vm-app-data', product: product %} {% render 'vm-app-strings', kind: 'subscribe' %}{%- if sub_note != blank %} data-note="{{ sub_note | escape }}"{%- endif %}>
+  <header class="vma__head">
+    <h3 class="vma__title">{{ 'vm.app_subscribe.heading' | t }}</h3>
+  </header>
+  {% render 'vm-app-shell', view: 'main', none_text: app_empty %}
+  <noscript><p class="vma__empty vma__empty--on">{{ 'vm.app_shell.no_js' | t }}</p></noscript>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:blko_schema.vm.app_subscribe.name",
+  "settings": [
+    { "type": "text", "id": "note", "label": "Note under the options (blank hides it)" }
+  ]
+}
+{% endschema %}

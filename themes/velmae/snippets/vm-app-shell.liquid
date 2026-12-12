@@ -1,0 +1,9 @@
+{%- doc -%}
+  The four states every Blocko app block carries (HTML parity): skeleton while loading, body when filled, empty, error. The block script fills [data-vma-view] and hides the whole block on empty or error.
+  @param {string} view - name of the view container, e.g. main, faq, guest, member
+  @param {string} none_text - text of the empty state
+{%- enddoc -%}
+<div class="vma__skel" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="vma__body"><div data-vma-view="{{ view | default: 'main' }}"></div></div>
+<p class="vma__empty">{{ none_text }}</p>
+<p class="vma__error" role="alert">{{ 'vm.app_shell.error' | t }} <button class="vma__retry" type="button">{{ 'vm.app_shell.retry' | t }}</button></p>
