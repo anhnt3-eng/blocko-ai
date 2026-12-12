@@ -1,0 +1,227 @@
+<div class="shopify-section">{%- liquid
+  assign vm_c = block.settings.copy | default: '' | strip
+  assign vm_k = 'vm.qa.' | append: vm_c | append: '.'
+  assign vm_fn = 'title'
+  assign vm_title = block.settings[vm_fn]
+  if vm_title == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_title = vm_t
+  endif
+  assign vm_fn = 'lede'
+  assign vm_lede = block.settings[vm_fn]
+  if vm_lede == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lede = vm_t
+  endif
+  assign vm_fn = 'icon'
+  assign vm_icon = block.settings[vm_fn]
+  if vm_icon == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_icon = vm_t
+  endif
+assign vm_plain = block.settings.plain | append: ''
+if vm_plain != 'true'
+  assign vm_plain = ''
+endif
+  assign vm_anchor = block.settings.anchor | default: '' | handleize
+  assign vm_n = 0
+-%}
+{% render 'vm-asset', file: 'blko-vm-qa.css' %}
+{%- capture vm_items -%}
+{%- for vm_i in (1..8) -%}
+{%- liquid
+  assign vm_fn = 'item_' | append: vm_i | append: '_q'
+  assign vm_q = block.settings[vm_fn]
+  if vm_q == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_q = vm_t
+  endif
+  assign vm_fn = 'item_' | append: vm_i | append: '_a'
+  assign vm_a = block.settings[vm_fn]
+  if vm_a == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_a = vm_t
+  endif
+-%}
+{%- if vm_q != blank and vm_a != blank -%}{%- assign vm_n = vm_n | plus: 1 -%}<details><summary>{{ vm_q | escape_once }}</summary><p>{{ vm_a | escape_once }}</p></details>{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if vm_n > 0 -%}
+<section data-blko-block="vm-qa" class="vmq{% if vm_plain == 'true' %} vmq--plain{% endif %}"{% if vm_anchor != blank %} id="{{ vm_anchor }}"{% endif %}>
+  <div class="vmq__wrap">{%- if vm_title != blank or vm_lede != blank or vm_icon != blank -%}<header class="vmq__head">{%- if vm_icon != blank -%}<span class="vmq__icon">{% render 'vm-ic', name: vm_icon %}</span>{%- endif -%}{%- if vm_title != blank -%}<h2 class="vmq__title">{{ vm_title | escape_once }}</h2>{%- endif -%}{%- if vm_lede != blank -%}<p class="vmq__lede">{{ vm_lede | escape_once }}</p>{%- endif -%}</header>{%- endif -%}
+  <div class="vmq__list">{{ vm_items }}</div></div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "copy",
+      "label": "Copy key",
+      "info": "Locale key prefix: vm.<block>.<copy>.<field>. Every field below overrides its locale text."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Lede"
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "plain",
+      "label": "Plain background",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "info": "Lets links jump to this block with #anchor"
+    },
+    {
+      "type": "header",
+      "content": "Question 1"
+    },
+    {
+      "type": "text",
+      "id": "item_1_q",
+      "label": "Question 1"
+    },
+    {
+      "type": "textarea",
+      "id": "item_1_a",
+      "label": "Answer 1"
+    },
+    {
+      "type": "header",
+      "content": "Question 2"
+    },
+    {
+      "type": "text",
+      "id": "item_2_q",
+      "label": "Question 2"
+    },
+    {
+      "type": "textarea",
+      "id": "item_2_a",
+      "label": "Answer 2"
+    },
+    {
+      "type": "header",
+      "content": "Question 3"
+    },
+    {
+      "type": "text",
+      "id": "item_3_q",
+      "label": "Question 3"
+    },
+    {
+      "type": "textarea",
+      "id": "item_3_a",
+      "label": "Answer 3"
+    },
+    {
+      "type": "header",
+      "content": "Question 4"
+    },
+    {
+      "type": "text",
+      "id": "item_4_q",
+      "label": "Question 4"
+    },
+    {
+      "type": "textarea",
+      "id": "item_4_a",
+      "label": "Answer 4"
+    },
+    {
+      "type": "header",
+      "content": "Question 5"
+    },
+    {
+      "type": "text",
+      "id": "item_5_q",
+      "label": "Question 5"
+    },
+    {
+      "type": "textarea",
+      "id": "item_5_a",
+      "label": "Answer 5"
+    },
+    {
+      "type": "header",
+      "content": "Question 6"
+    },
+    {
+      "type": "text",
+      "id": "item_6_q",
+      "label": "Question 6"
+    },
+    {
+      "type": "textarea",
+      "id": "item_6_a",
+      "label": "Answer 6"
+    },
+    {
+      "type": "header",
+      "content": "Question 7"
+    },
+    {
+      "type": "text",
+      "id": "item_7_q",
+      "label": "Question 7"
+    },
+    {
+      "type": "textarea",
+      "id": "item_7_a",
+      "label": "Answer 7"
+    },
+    {
+      "type": "header",
+      "content": "Question 8"
+    },
+    {
+      "type": "text",
+      "id": "item_8_q",
+      "label": "Question 8"
+    },
+    {
+      "type": "textarea",
+      "id": "item_8_a",
+      "label": "Answer 8"
+    }
+  ]
+}
+{% endschema %}

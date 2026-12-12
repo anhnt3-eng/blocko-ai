@@ -1,0 +1,258 @@
+<div class="shopify-section">{%- liquid
+  assign vm_c = block.settings.copy | default: '' | strip
+  assign vm_k = 'vm.page_rail.' | append: vm_c | append: '.'
+  assign vm_fn = 'title'
+  assign vm_title = block.settings[vm_fn]
+  if vm_title == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_title = vm_t
+  endif
+  assign vm_fn = 'lede'
+  assign vm_lede = block.settings[vm_fn]
+  if vm_lede == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lede = vm_t
+  endif
+  assign vm_b = 'cta'
+  assign vm_href = ''
+  assign vm_fn = vm_b | append: '_page'
+  assign vm_lp = block.settings[vm_fn]
+  if vm_lp == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lp = vm_t
+  endif
+  if vm_lp != blank
+    assign vm_lp = vm_lp | strip
+    if pages[vm_lp] != blank
+      assign vm_href = pages[vm_lp].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_collection'
+  assign vm_lc = block.settings[vm_fn]
+  if vm_lc == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lc = vm_t
+  endif
+  if vm_href == blank and vm_lc != blank
+    assign vm_lc = vm_lc | strip
+    if collections[vm_lc] != blank
+      assign vm_href = collections[vm_lc].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_product'
+  assign vm_lq = block.settings[vm_fn]
+  if vm_lq == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lq = vm_t
+  endif
+  if vm_href == blank and vm_lq != blank
+    assign vm_lq = vm_lq | strip
+    if all_products[vm_lq] != blank
+      assign vm_href = all_products[vm_lq].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_url'
+  assign vm_lu = block.settings[vm_fn]
+  if vm_lu == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lu = vm_t
+  endif
+  if vm_href == blank and vm_lu != blank
+    assign vm_lu = vm_lu | strip
+    assign vm_u1 = vm_lu | slice: 0, 1
+    assign vm_u8 = vm_lu | slice: 0, 8
+    case vm_lu
+      when 'home'
+        assign vm_href = routes.root_url
+      when 'collections_all'
+        assign vm_href = routes.all_products_collection_url
+      when 'collections'
+        assign vm_href = routes.collections_url
+      when 'cart'
+        assign vm_href = routes.cart_url
+      when 'search'
+        assign vm_href = routes.search_url
+      when 'account'
+        assign vm_href = routes.account_url
+      when 'login'
+        assign vm_href = routes.account_login_url
+      when 'register'
+        assign vm_href = routes.account_register_url
+      when 'journal'
+        if blogs.first != blank
+          assign vm_href = blogs.first.url
+        endif
+      when 'refund_policy'
+        if shop.refund_policy != blank
+          assign vm_href = shop.refund_policy.url
+        endif
+      when 'privacy_policy'
+        if shop.privacy_policy != blank
+          assign vm_href = shop.privacy_policy.url
+        endif
+      when 'shipping_policy'
+        if shop.shipping_policy != blank
+          assign vm_href = shop.shipping_policy.url
+        endif
+      when 'terms_of_service'
+        if shop.terms_of_service != blank
+          assign vm_href = shop.terms_of_service.url
+        endif
+      else
+        if vm_u1 == '/' or vm_u1 == '#' or vm_u8 == 'https://'
+          assign vm_href = vm_lu
+        endif
+    endcase
+  endif
+  assign vm_fn = vm_b | append: '_label'
+  assign vm_label = block.settings[vm_fn]
+  if vm_label == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_label = vm_t
+  endif
+  assign vm_fn = 'collection'
+  assign vm_coll = block.settings[vm_fn]
+  if vm_coll == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_coll = vm_t
+  endif
+  assign vm_ch = ''
+  if vm_coll != blank
+    assign vm_coll = vm_coll | strip
+    if collections[vm_coll].products_count > 0
+      assign vm_ch = vm_coll
+    endif
+  endif
+  if vm_ch == blank
+    capture vm_best
+      render 'vm-best-handle'
+    endcapture
+    assign vm_ch = vm_best | strip
+  endif
+  assign vm_list = collections.all.products
+  if vm_ch != blank
+    assign vm_list = collections[vm_ch].products
+  endif
+  if vm_title == blank
+    assign vm_title = 'vm.page_rail.ui.title' | t
+  endif
+  if vm_lede == blank
+    assign vm_lede = 'vm.page_rail.ui.lede' | t
+  endif
+  if vm_label == blank
+    assign vm_label = 'vm.page_rail.ui.all' | t
+  endif
+  if vm_href == blank
+    if vm_ch != blank
+      assign vm_href = collections[vm_ch].url
+    else
+      assign vm_href = routes.all_products_collection_url
+    endif
+  endif
+-%}
+{%- if vm_list.size > 0 -%}
+{% render 'vm-asset', file: 'blko-vm-about-editorial.css' %}
+{% render 'vm-asset', file: 'blko-vm-c2-editorial.css' %}
+<section class="blko-vm-content blko-vm-content--page-rail" data-blko-block="vm-page-rail"><div class="blko-vm-content__wrap"><div class="blko-vm-content__shelf">
+  <div class="blko-vm-content__shelf-head" data-vm-reveal="up">
+    <div>
+      <h2 class="blko-vm-h2">{{ vm_title | escape_once }}</h2>{%- if vm_lede != blank -%}<p>{{ vm_lede | escape_once }}</p>{%- endif -%}</div>
+    <a class="blko-vm-link" href="{{ vm_href }}">{{ vm_label | escape_once }}</a>
+  </div>
+  <div class="blko-vm-content__products" data-vm-reveal="stagger" data-vm-delay="1">
+    {%- for vm_p in vm_list limit: 4 -%}{%- assign vm_cid = 'page-rail-' | append: forloop.index -%}<div>{% render 'blko-vm-product-card', product: vm_p, id: vm_cid %}</div>{%- endfor -%}
+  </div>
+</div></div></section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Page product rail",
+  "settings": [
+    {
+      "type": "text",
+      "id": "copy",
+      "label": "Copy key",
+      "info": "Locale key prefix: vm.<block>.<copy>.<field>. Every field below overrides its locale text."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Blank = default heading"
+    },
+    {
+      "type": "text",
+      "id": "lede",
+      "label": "Lede"
+    },
+    {
+      "type": "text",
+      "id": "collection",
+      "label": "Collection handle",
+      "info": "Blank = bestsellers, else all products"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label"
+    },
+    {
+      "type": "text",
+      "id": "cta_page",
+      "label": "Link page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_collection",
+      "label": "Link collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_product",
+      "label": "Link product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_url",
+      "label": "Link route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    }
+  ]
+}
+{% endschema %}

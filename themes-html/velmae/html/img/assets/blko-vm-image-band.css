@@ -14,3 +14,6 @@
 .vm-ib--inline{display:block;min-height:0;margin:clamp(24px,3vw,40px) 0;background:none}
 .vm-ib--inline .vm-ib__img{position:static;display:block;z-index:auto;width:100%;height:auto;aspect-ratio:16/8;border-radius:var(--blko-radius)}
 .vm-ib--inline figcaption{margin-top:10px;font:400 14px/1.4 var(--blko-font);color:var(--blko-meta)}
+/* no image: the panel sits on a calm token band, never a grey box */
+.vm-ib--noimage{min-height:0;background:var(--blko-bg-alt)}
+.vm-ib--noimage .vm-ib__wrap{padding-block:clamp(40px,5vw,72px)}

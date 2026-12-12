@@ -13,3 +13,5 @@
 .vm-nl__text{margin:-6px 0 0;font:400 16px/1.5 var(--blko-font);color:var(--blko-body)}
 @media (prefers-reduced-motion:reduce){.vm-nl__media img,.vm-nl__name .vm-ic{transition:none}}
 @media (max-width:760px){.vm-nl__list{grid-template-columns:1fr}.vm-nl__media{aspect-ratio:16/10}}
+/* card without a picture: a bordered card instead of a grey box */
+.vm-nl__card--noimage{align-content:start;padding:24px;border:1px solid var(--blko-line);border-radius:var(--blko-radius);background:var(--blko-bg)}

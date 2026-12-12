@@ -1,0 +1,473 @@
+<div class="shopify-section">{%- liquid
+  assign vm_c = block.settings.copy | default: '' | strip
+  assign vm_k = 'vm.feature.' | append: vm_c | append: '.'
+  assign vm_img = block.settings.image
+  assign vm_fn = 'image_alt'
+  assign vm_alt = block.settings[vm_fn]
+  if vm_alt == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_alt = vm_t
+  endif
+  if vm_alt == blank and vm_img != blank
+    assign vm_alt = vm_img.alt
+  endif
+  assign vm_fn = 'title'
+  assign vm_title = block.settings[vm_fn]
+  if vm_title == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_title = vm_t
+  endif
+  assign vm_fn = 'text'
+  assign vm_text = block.settings[vm_fn]
+  if vm_text == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_text = vm_t
+  endif
+  assign vm_b = 'cta'
+  assign vm_href = ''
+  assign vm_fn = vm_b | append: '_page'
+  assign vm_lp = block.settings[vm_fn]
+  if vm_lp == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lp = vm_t
+  endif
+  if vm_lp != blank
+    assign vm_lp = vm_lp | strip
+    if pages[vm_lp] != blank
+      assign vm_href = pages[vm_lp].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_collection'
+  assign vm_lc = block.settings[vm_fn]
+  if vm_lc == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lc = vm_t
+  endif
+  if vm_href == blank and vm_lc != blank
+    assign vm_lc = vm_lc | strip
+    if collections[vm_lc] != blank
+      assign vm_href = collections[vm_lc].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_product'
+  assign vm_lq = block.settings[vm_fn]
+  if vm_lq == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lq = vm_t
+  endif
+  if vm_href == blank and vm_lq != blank
+    assign vm_lq = vm_lq | strip
+    if all_products[vm_lq] != blank
+      assign vm_href = all_products[vm_lq].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_url'
+  assign vm_lu = block.settings[vm_fn]
+  if vm_lu == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lu = vm_t
+  endif
+  if vm_href == blank and vm_lu != blank
+    assign vm_lu = vm_lu | strip
+    assign vm_u1 = vm_lu | slice: 0, 1
+    assign vm_u8 = vm_lu | slice: 0, 8
+    case vm_lu
+      when 'home'
+        assign vm_href = routes.root_url
+      when 'collections_all'
+        assign vm_href = routes.all_products_collection_url
+      when 'collections'
+        assign vm_href = routes.collections_url
+      when 'cart'
+        assign vm_href = routes.cart_url
+      when 'search'
+        assign vm_href = routes.search_url
+      when 'account'
+        assign vm_href = routes.account_url
+      when 'login'
+        assign vm_href = routes.account_login_url
+      when 'register'
+        assign vm_href = routes.account_register_url
+      when 'journal'
+        if blogs.first != blank
+          assign vm_href = blogs.first.url
+        endif
+      when 'refund_policy'
+        if shop.refund_policy != blank
+          assign vm_href = shop.refund_policy.url
+        endif
+      when 'privacy_policy'
+        if shop.privacy_policy != blank
+          assign vm_href = shop.privacy_policy.url
+        endif
+      when 'shipping_policy'
+        if shop.shipping_policy != blank
+          assign vm_href = shop.shipping_policy.url
+        endif
+      when 'terms_of_service'
+        if shop.terms_of_service != blank
+          assign vm_href = shop.terms_of_service.url
+        endif
+      else
+        if vm_u1 == '/' or vm_u1 == '#' or vm_u8 == 'https://'
+          assign vm_href = vm_lu
+        endif
+    endcase
+  endif
+  assign vm_fn = vm_b | append: '_label'
+  assign vm_label = block.settings[vm_fn]
+  if vm_label == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_label = vm_t
+  endif
+assign vm_altm = block.settings.alt | append: ''
+if vm_altm != 'true'
+  assign vm_altm = ''
+endif
+  assign vm_fn = 'ratio'
+  assign vm_ratio = block.settings[vm_fn]
+  if vm_ratio == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_ratio = vm_t
+  endif
+  if vm_ratio != '4/3' and vm_ratio != '1/1'
+    assign vm_ratio = '4/5'
+  endif
+  assign vm_pos = block.settings.focus | default: '50% 40%'
+  assign vm_n = 0
+-%}
+{% render 'vm-asset', file: 'blko-vm-feature.css' %}
+{%- capture vm_items -%}
+{%- for vm_i in (1..8) -%}
+{%- liquid
+  assign vm_fn = 'item_' | append: vm_i | append: '_name'
+  assign vm_name = block.settings[vm_fn]
+  if vm_name == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_name = vm_t
+  endif
+  assign vm_fn = 'item_' | append: vm_i | append: '_text'
+  assign vm_itext = block.settings[vm_fn]
+  if vm_itext == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_itext = vm_t
+  endif
+  assign vm_fn = 'item_' | append: vm_i | append: '_icon'
+  assign vm_icon = block.settings[vm_fn]
+  if vm_icon == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_icon = vm_t
+  endif
+  if vm_icon == blank
+    assign vm_icon = 'check'
+  endif
+-%}
+{%- if vm_name != blank or vm_itext != blank -%}{%- assign vm_n = vm_n | plus: 1 -%}<li>{% render 'vm-ic', name: vm_icon %}<div>{%- if vm_name != blank -%}<strong>{{ vm_name | escape_once }}</strong>{%- endif -%}{%- if vm_itext != blank -%}<span>{{ vm_itext | escape_once }}</span>{%- endif -%}</div></li>{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if vm_title != blank or vm_text != blank or vm_n > 0 -%}
+<section data-blko-block="vm-feature" class="vmx{% if vm_altm == 'true' %} vmx--alt{% endif %}{% if vm_img == blank %} vmx--no-media{% endif %}" style="--vmx-ratio:{{ vm_ratio }};--vmx-pos:{{ vm_pos | escape }}">
+  <div class="vmx__wrap">{%- if vm_img != blank -%}<figure class="vmx__media"><img src="{{ vm_img | image_url: width: 1200 }}" alt="{{ vm_alt | escape }}" width="1200" height="{{ vm_img.height | times: 1200 | divided_by: vm_img.width }}" loading="lazy"></figure>{%- endif -%}<div class="vmx__body">
+    {%- if vm_title != blank -%}<h2 class="vmx__title" data-vm-reveal="up">{{ vm_title | escape_once }}</h2>{%- endif -%}{%- if vm_text != blank -%}<p class="vmx__text">{{ vm_text | escape_once }}</p>{%- endif -%}{%- if vm_n > 0 -%}<ul class="vmx__list">{{ vm_items }}</ul>{%- endif -%}{%- if vm_href != blank and vm_label != blank -%}<a class="vmx__link" href="{{ vm_href }}">{{ vm_label | escape_once }}{% render 'vm-ic', name: 'arrow' %}</a>{%- endif -%}
+  </div></div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Feature",
+  "settings": [
+    {
+      "type": "text",
+      "id": "copy",
+      "label": "Copy key",
+      "info": "Locale key prefix: vm.<block>.<copy>.<field>. Every field below overrides its locale text."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo (blank hides it and the column)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo alt text"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Photo ratio",
+      "default": "4/5",
+      "options": [
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "focus",
+      "label": "Photo focus",
+      "info": "CSS object-position, e.g. 50% 40%"
+    },
+    {
+      "type": "checkbox",
+      "id": "alt",
+      "label": "Tinted background",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label"
+    },
+    {
+      "type": "text",
+      "id": "cta_page",
+      "label": "Link page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_collection",
+      "label": "Link collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_product",
+      "label": "Link product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "cta_url",
+      "label": "Link route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "List item 1"
+    },
+    {
+      "type": "text",
+      "id": "item_1_name",
+      "label": "Item 1 title"
+    },
+    {
+      "type": "text",
+      "id": "item_1_text",
+      "label": "Item 1 text"
+    },
+    {
+      "type": "text",
+      "id": "item_1_icon",
+      "label": "Item 1 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 2"
+    },
+    {
+      "type": "text",
+      "id": "item_2_name",
+      "label": "Item 2 title"
+    },
+    {
+      "type": "text",
+      "id": "item_2_text",
+      "label": "Item 2 text"
+    },
+    {
+      "type": "text",
+      "id": "item_2_icon",
+      "label": "Item 2 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 3"
+    },
+    {
+      "type": "text",
+      "id": "item_3_name",
+      "label": "Item 3 title"
+    },
+    {
+      "type": "text",
+      "id": "item_3_text",
+      "label": "Item 3 text"
+    },
+    {
+      "type": "text",
+      "id": "item_3_icon",
+      "label": "Item 3 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 4"
+    },
+    {
+      "type": "text",
+      "id": "item_4_name",
+      "label": "Item 4 title"
+    },
+    {
+      "type": "text",
+      "id": "item_4_text",
+      "label": "Item 4 text"
+    },
+    {
+      "type": "text",
+      "id": "item_4_icon",
+      "label": "Item 4 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 5"
+    },
+    {
+      "type": "text",
+      "id": "item_5_name",
+      "label": "Item 5 title"
+    },
+    {
+      "type": "text",
+      "id": "item_5_text",
+      "label": "Item 5 text"
+    },
+    {
+      "type": "text",
+      "id": "item_5_icon",
+      "label": "Item 5 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 6"
+    },
+    {
+      "type": "text",
+      "id": "item_6_name",
+      "label": "Item 6 title"
+    },
+    {
+      "type": "text",
+      "id": "item_6_text",
+      "label": "Item 6 text"
+    },
+    {
+      "type": "text",
+      "id": "item_6_icon",
+      "label": "Item 6 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 7"
+    },
+    {
+      "type": "text",
+      "id": "item_7_name",
+      "label": "Item 7 title"
+    },
+    {
+      "type": "text",
+      "id": "item_7_text",
+      "label": "Item 7 text"
+    },
+    {
+      "type": "text",
+      "id": "item_7_icon",
+      "label": "Item 7 icon"
+    },
+    {
+      "type": "header",
+      "content": "List item 8"
+    },
+    {
+      "type": "text",
+      "id": "item_8_name",
+      "label": "Item 8 title"
+    },
+    {
+      "type": "text",
+      "id": "item_8_text",
+      "label": "Item 8 text"
+    },
+    {
+      "type": "text",
+      "id": "item_8_icon",
+      "label": "Item 8 icon"
+    }
+  ]
+}
+{% endschema %}

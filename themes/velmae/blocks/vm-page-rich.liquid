@@ -1,0 +1,684 @@
+<div class="shopify-section">{%- liquid
+  assign vm_c = block.settings.copy | default: '' | strip
+  assign vm_k = 'vm.page_rich.' | append: vm_c | append: '.'
+  assign vm_fn = 'help_title'
+  assign vm_htitle = block.settings[vm_fn]
+  if vm_htitle == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_htitle = vm_t
+  endif
+  assign vm_fn = 'related_title'
+  assign vm_rtitle = block.settings[vm_fn]
+  if vm_rtitle == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_rtitle = vm_t
+  endif
+  assign vm_fn = 'help_text'
+  assign vm_htext = block.settings[vm_fn]
+  if vm_htext == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_htext = vm_t
+  endif
+  assign vm_fn = 'help_icon'
+  assign vm_hicon = block.settings[vm_fn]
+  if vm_hicon == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_hicon = vm_t
+  endif
+  assign vm_b = 'help'
+  assign vm_href_h = ''
+  assign vm_fn = vm_b | append: '_page'
+  assign vm_lp = block.settings[vm_fn]
+  if vm_lp == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lp = vm_t
+  endif
+  if vm_lp != blank
+    assign vm_lp = vm_lp | strip
+    if pages[vm_lp] != blank
+      assign vm_href_h = pages[vm_lp].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_collection'
+  assign vm_lc = block.settings[vm_fn]
+  if vm_lc == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lc = vm_t
+  endif
+  if vm_href_h == blank and vm_lc != blank
+    assign vm_lc = vm_lc | strip
+    if collections[vm_lc] != blank
+      assign vm_href_h = collections[vm_lc].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_product'
+  assign vm_lq = block.settings[vm_fn]
+  if vm_lq == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lq = vm_t
+  endif
+  if vm_href_h == blank and vm_lq != blank
+    assign vm_lq = vm_lq | strip
+    if all_products[vm_lq] != blank
+      assign vm_href_h = all_products[vm_lq].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_url'
+  assign vm_lu = block.settings[vm_fn]
+  if vm_lu == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lu = vm_t
+  endif
+  if vm_href_h == blank and vm_lu != blank
+    assign vm_lu = vm_lu | strip
+    assign vm_u1 = vm_lu | slice: 0, 1
+    assign vm_u8 = vm_lu | slice: 0, 8
+    case vm_lu
+      when 'home'
+        assign vm_href_h = routes.root_url
+      when 'collections_all'
+        assign vm_href_h = routes.all_products_collection_url
+      when 'collections'
+        assign vm_href_h = routes.collections_url
+      when 'cart'
+        assign vm_href_h = routes.cart_url
+      when 'search'
+        assign vm_href_h = routes.search_url
+      when 'account'
+        assign vm_href_h = routes.account_url
+      when 'login'
+        assign vm_href_h = routes.account_login_url
+      when 'register'
+        assign vm_href_h = routes.account_register_url
+      when 'journal'
+        if blogs.first != blank
+          assign vm_href_h = blogs.first.url
+        endif
+      when 'refund_policy'
+        if shop.refund_policy != blank
+          assign vm_href_h = shop.refund_policy.url
+        endif
+      when 'privacy_policy'
+        if shop.privacy_policy != blank
+          assign vm_href_h = shop.privacy_policy.url
+        endif
+      when 'shipping_policy'
+        if shop.shipping_policy != blank
+          assign vm_href_h = shop.shipping_policy.url
+        endif
+      when 'terms_of_service'
+        if shop.terms_of_service != blank
+          assign vm_href_h = shop.terms_of_service.url
+        endif
+      else
+        if vm_u1 == '/' or vm_u1 == '#' or vm_u8 == 'https://'
+          assign vm_href_h = vm_lu
+        endif
+    endcase
+  endif
+  assign vm_fn = vm_b | append: '_label'
+  assign vm_label_h = block.settings[vm_fn]
+  if vm_label_h == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_label_h = vm_t
+  endif
+  assign vm_prose = page.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
+  assign vm_n = 0
+-%}
+{% render 'vm-asset', file: 'blko-vm-page-rich.css' %}
+{%- capture vm_items -%}
+{%- for vm_i in (1..8) -%}
+{%- liquid
+  assign vm_b = 'related_' | append: vm_i
+  assign vm_href = ''
+  assign vm_fn = vm_b | append: '_page'
+  assign vm_lp = block.settings[vm_fn]
+  if vm_lp == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lp = vm_t
+  endif
+  if vm_lp != blank
+    assign vm_lp = vm_lp | strip
+    if pages[vm_lp] != blank
+      assign vm_href = pages[vm_lp].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_collection'
+  assign vm_lc = block.settings[vm_fn]
+  if vm_lc == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lc = vm_t
+  endif
+  if vm_href == blank and vm_lc != blank
+    assign vm_lc = vm_lc | strip
+    if collections[vm_lc] != blank
+      assign vm_href = collections[vm_lc].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_product'
+  assign vm_lq = block.settings[vm_fn]
+  if vm_lq == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lq = vm_t
+  endif
+  if vm_href == blank and vm_lq != blank
+    assign vm_lq = vm_lq | strip
+    if all_products[vm_lq] != blank
+      assign vm_href = all_products[vm_lq].url
+    endif
+  endif
+  assign vm_fn = vm_b | append: '_url'
+  assign vm_lu = block.settings[vm_fn]
+  if vm_lu == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_lu = vm_t
+  endif
+  if vm_href == blank and vm_lu != blank
+    assign vm_lu = vm_lu | strip
+    assign vm_u1 = vm_lu | slice: 0, 1
+    assign vm_u8 = vm_lu | slice: 0, 8
+    case vm_lu
+      when 'home'
+        assign vm_href = routes.root_url
+      when 'collections_all'
+        assign vm_href = routes.all_products_collection_url
+      when 'collections'
+        assign vm_href = routes.collections_url
+      when 'cart'
+        assign vm_href = routes.cart_url
+      when 'search'
+        assign vm_href = routes.search_url
+      when 'account'
+        assign vm_href = routes.account_url
+      when 'login'
+        assign vm_href = routes.account_login_url
+      when 'register'
+        assign vm_href = routes.account_register_url
+      when 'journal'
+        if blogs.first != blank
+          assign vm_href = blogs.first.url
+        endif
+      when 'refund_policy'
+        if shop.refund_policy != blank
+          assign vm_href = shop.refund_policy.url
+        endif
+      when 'privacy_policy'
+        if shop.privacy_policy != blank
+          assign vm_href = shop.privacy_policy.url
+        endif
+      when 'shipping_policy'
+        if shop.shipping_policy != blank
+          assign vm_href = shop.shipping_policy.url
+        endif
+      when 'terms_of_service'
+        if shop.terms_of_service != blank
+          assign vm_href = shop.terms_of_service.url
+        endif
+      else
+        if vm_u1 == '/' or vm_u1 == '#' or vm_u8 == 'https://'
+          assign vm_href = vm_lu
+        endif
+    endcase
+  endif
+  assign vm_fn = vm_b | append: '_label'
+  assign vm_label = block.settings[vm_fn]
+  if vm_label == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_label = vm_t
+  endif
+  assign vm_fn = 'related_' | append: vm_i | append: '_icon'
+  assign vm_icon = block.settings[vm_fn]
+  if vm_icon == blank and vm_c != blank
+    assign vm_t = vm_k | append: vm_fn | t
+    assign vm_tl = vm_t | downcase
+    if vm_tl contains 'translation missing'
+      assign vm_t = ''
+    endif
+    assign vm_icon = vm_t
+  endif
+-%}
+{%- if vm_href != blank and vm_label != blank -%}{%- assign vm_n = vm_n | plus: 1 -%}<li><a href="{{ vm_href }}">{%- if vm_icon != blank -%}{% render 'vm-ic', name: vm_icon %}{%- endif -%}<span>{{ vm_label | escape_once }}</span>{% render 'vm-ic', name: 'arrow' %}</a></li>{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign vm_help = false -%}
+{%- if vm_htitle != blank or vm_htext != blank -%}{%- assign vm_help = true -%}{%- endif -%}
+{%- if vm_prose != blank -%}
+<section data-blko-block="vm-page-rich" class="vm-pr{% if vm_n == 0 and vm_help == false %} vm-pr--solo{% endif %}">
+  <div class="vm-pr__wrap">
+    <article class="vm-pr__prose" data-vm-prose>{{ vm_prose }}</article>
+    {%- if vm_n > 0 or vm_help -%}
+    <aside class="vm-pr__aside" aria-label="{{ 'vm.page_rich.ui.aside' | t }}">
+      {%- if vm_n > 0 -%}<nav class="vm-pr__card" aria-label="{{ 'vm.page_rich.ui.related' | t }}"><h2 class="vm-pr__card-title">{%- if vm_rtitle != blank -%}{{ vm_rtitle | escape_once }}{%- else -%}{{ 'vm.page_rich.ui.related_title' | t }}{%- endif -%}</h2><ul class="vm-pr__related">{{ vm_items }}</ul></nav>{%- endif -%}
+      {%- if vm_help -%}<div class="vm-pr__card vm-pr__card--help">{%- if vm_hicon != blank -%}<span class="vm-pr__help-icon">{% render 'vm-ic', name: vm_hicon %}</span>{%- endif -%}{%- if vm_htitle != blank -%}<h2 class="vm-pr__card-title">{{ vm_htitle | escape_once }}</h2>{%- endif -%}{%- if vm_htext != blank -%}<p>{{ vm_htext | escape_once }}</p>{%- endif -%}{%- if vm_href_h != blank and vm_label_h != blank -%}<a class="vm-pr__help-link" href="{{ vm_href_h }}">{{ vm_label_h | escape_once }}{% render 'vm-ic', name: 'arrow' %}</a>{%- endif -%}</div>{%- endif -%}
+    </aside>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Page body",
+  "settings": [
+    {
+      "type": "text",
+      "id": "copy",
+      "label": "Copy key",
+      "info": "Locale key prefix: vm.<block>.<copy>.<field>. Every field below overrides its locale text."
+    },
+    {
+      "type": "text",
+      "id": "related_title",
+      "label": "Related card heading"
+    },
+    {
+      "type": "header",
+      "content": "Help card"
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "Help heading"
+    },
+    {
+      "type": "textarea",
+      "id": "help_text",
+      "label": "Help text"
+    },
+    {
+      "type": "text",
+      "id": "help_icon",
+      "label": "Help icon"
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Help link label"
+    },
+    {
+      "type": "text",
+      "id": "help_page",
+      "label": "Help link page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "help_collection",
+      "label": "Help link collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "help_product",
+      "label": "Help link product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "help_url",
+      "label": "Help link route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 1"
+    },
+    {
+      "type": "text",
+      "id": "related_1_icon",
+      "label": "Related 1 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_1_label",
+      "label": "Related 1 label"
+    },
+    {
+      "type": "text",
+      "id": "related_1_page",
+      "label": "Related 1 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_1_collection",
+      "label": "Related 1 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_1_product",
+      "label": "Related 1 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_1_url",
+      "label": "Related 1 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 2"
+    },
+    {
+      "type": "text",
+      "id": "related_2_icon",
+      "label": "Related 2 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_2_label",
+      "label": "Related 2 label"
+    },
+    {
+      "type": "text",
+      "id": "related_2_page",
+      "label": "Related 2 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_2_collection",
+      "label": "Related 2 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_2_product",
+      "label": "Related 2 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_2_url",
+      "label": "Related 2 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 3"
+    },
+    {
+      "type": "text",
+      "id": "related_3_icon",
+      "label": "Related 3 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_3_label",
+      "label": "Related 3 label"
+    },
+    {
+      "type": "text",
+      "id": "related_3_page",
+      "label": "Related 3 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_3_collection",
+      "label": "Related 3 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_3_product",
+      "label": "Related 3 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_3_url",
+      "label": "Related 3 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 4"
+    },
+    {
+      "type": "text",
+      "id": "related_4_icon",
+      "label": "Related 4 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_4_label",
+      "label": "Related 4 label"
+    },
+    {
+      "type": "text",
+      "id": "related_4_page",
+      "label": "Related 4 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_4_collection",
+      "label": "Related 4 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_4_product",
+      "label": "Related 4 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_4_url",
+      "label": "Related 4 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 5"
+    },
+    {
+      "type": "text",
+      "id": "related_5_icon",
+      "label": "Related 5 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_5_label",
+      "label": "Related 5 label"
+    },
+    {
+      "type": "text",
+      "id": "related_5_page",
+      "label": "Related 5 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_5_collection",
+      "label": "Related 5 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_5_product",
+      "label": "Related 5 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_5_url",
+      "label": "Related 5 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 6"
+    },
+    {
+      "type": "text",
+      "id": "related_6_icon",
+      "label": "Related 6 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_6_label",
+      "label": "Related 6 label"
+    },
+    {
+      "type": "text",
+      "id": "related_6_page",
+      "label": "Related 6 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_6_collection",
+      "label": "Related 6 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_6_product",
+      "label": "Related 6 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_6_url",
+      "label": "Related 6 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 7"
+    },
+    {
+      "type": "text",
+      "id": "related_7_icon",
+      "label": "Related 7 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_7_label",
+      "label": "Related 7 label"
+    },
+    {
+      "type": "text",
+      "id": "related_7_page",
+      "label": "Related 7 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_7_collection",
+      "label": "Related 7 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_7_product",
+      "label": "Related 7 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_7_url",
+      "label": "Related 7 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    },
+    {
+      "type": "header",
+      "content": "Related 8"
+    },
+    {
+      "type": "text",
+      "id": "related_8_icon",
+      "label": "Related 8 icon"
+    },
+    {
+      "type": "text",
+      "id": "related_8_label",
+      "label": "Related 8 label"
+    },
+    {
+      "type": "text",
+      "id": "related_8_page",
+      "label": "Related 8 page handle",
+      "info": "Shown only when the page exists"
+    },
+    {
+      "type": "text",
+      "id": "related_8_collection",
+      "label": "Related 8 collection handle",
+      "info": "Shown only when the collection exists"
+    },
+    {
+      "type": "text",
+      "id": "related_8_product",
+      "label": "Related 8 product handle",
+      "info": "Shown only when the product exists"
+    },
+    {
+      "type": "text",
+      "id": "related_8_url",
+      "label": "Related 8 route or anchor",
+      "info": "home, collections_all, collections, cart, search, account, login, register, journal, refund_policy, privacy_policy, shipping_policy, terms_of_service, or a path starting with / or #"
+    }
+  ]
+}
+{% endschema %}

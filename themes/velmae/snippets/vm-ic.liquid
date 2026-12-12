@@ -1,0 +1,6 @@
+{%- doc -%}
+  Line icon from the Velmae sprite (assets/blko-vm-icons.svg), same markup as the HTML theme.
+  @param {string} name - icon id without the "i-" prefix, e.g. arrow, mail, truck
+{%- enddoc -%}
+{%- assign vm_ic_name = name | handleize -%}
+{%- if vm_ic_name != blank -%}<svg class="vm-ic" aria-hidden="true" focusable="false"><use href="{{ 'blko-vm-icons.svg' | asset_url }}#i-{{ vm_ic_name }}"/></svg>{%- endif -%}
