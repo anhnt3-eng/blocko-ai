@@ -30,3 +30,8 @@
 .vmrv__stars legend{padding:0 0 4px;font:500 15px/1.3 var(--blko-font)}
 .vmrv__stars label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:400 15px/1 var(--blko-font)}
 @media (max-width:900px){.vmrv__wrap{grid-template-columns:minmax(0,1fr)}.vmrv__sum{position:static}}
+.vmrv[aria-busy=true] .vmrv__card--skeleton{min-height:132px;background:linear-gradient(90deg,var(--blko-bg-alt),var(--blko-bg),var(--blko-bg-alt));background-size:200% 100%;animation:vmrv-pulse 1.4s ease-in-out infinite}
+@keyframes vmrv-pulse{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.vmrv[aria-busy=true] .vmrv__card--skeleton{animation:none}}
+.vmrv__sum [hidden],.vmrv__filter[hidden]{display:none}
+.vmrv__form-status{margin:0;font:500 15px/1.4 var(--blko-font);color:var(--blko-error)}.vmrv__form-status:empty{display:none}
