@@ -15,6 +15,21 @@
   if vm_alt == blank and vm_img != blank
     assign vm_alt = vm_img.alt
   endif
+  assign vm_src = ''
+  assign vm_ih = ''
+  if vm_img != blank
+    assign vm_src = vm_img | image_url: width: 1600
+    assign vm_ih = vm_img.height | times: 1600 | divided_by: vm_img.width
+  elsif vm_c != blank
+    capture vm_fi
+      render 'vm-file-image', key: vm_k, field: 'image'
+    endcapture
+    assign vm_fp = vm_fi | strip | split: '|'
+    if vm_fp.size == 3
+      assign vm_src = vm_fp[0] | file_url | append: '?width=1600'
+      assign vm_ih = vm_fp[2] | times: 1600 | divided_by: vm_fp[1]
+    endif
+  endif
   assign vm_fn = 'title'
   assign vm_title = block.settings[vm_fn]
   if vm_title == blank and vm_c != blank
@@ -248,12 +263,12 @@ endif
 {%- endcapture -%}
 {%- assign vm_facts = vm_facts | strip -%}
 {%- assign vm_actions = vm_actions | strip -%}
-<section data-blko-block="vm-page-hero" class="vm-ph{% if vm_compact == 'true' %} vm-ph--compact{% endif %}{% if vm_right == 'true' %} vm-ph--right{% endif %}{% if vm_img == blank %} vm-ph--noimage{% endif %}" style="--vm-ph-pos:{{ vm_pos | escape }}">
-  {%- if vm_img != blank -%}
-  <img class="vm-ph__img" src="{{ vm_img | image_url: width: 1600 }}" alt="{{ vm_alt | escape }}" width="1600" height="{{ vm_img.height | times: 1600 | divided_by: vm_img.width }}" loading="eager" fetchpriority="high">
+<section data-blko-block="vm-page-hero" class="vm-ph{% if vm_compact == 'true' %} vm-ph--compact{% endif %}{% if vm_right == 'true' %} vm-ph--right{% endif %}{% if vm_src == blank %} vm-ph--noimage{% endif %}" style="--vm-ph-pos:{{ vm_pos | escape }}">
+  {%- if vm_src != blank -%}
+  <img class="vm-ph__img" src="{{ vm_src }}" alt="{{ vm_alt | escape }}" width="1600" height="{{ vm_ih }}" onerror="this.hidden=true" loading="eager" fetchpriority="high">
   {%- endif -%}
   <div class="vm-ph__wrap"><div class="vm-ph__panel">
-    {%- if vm_img == blank -%}<span class="vm-ph__badge">{% render 'vm-ic', name: vm_badge %}</span>{%- endif -%}
+    {%- if vm_src == blank -%}<span class="vm-ph__badge">{% render 'vm-ic', name: vm_badge %}</span>{%- endif -%}
     <nav class="vm-ph__crumbs" aria-label="{{ 'vm.page_hero.ui.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'vm.page_hero.ui.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ vm_crumb_text | escape_once }}</span></nav>
     <h1 class="vm-ph__title" data-vm-reveal="lines">{{ vm_h1 | escape_once }}</h1>
     {%- if vm_lede != blank -%}<p class="vm-ph__lede" data-vm-reveal="up">{{ vm_lede | escape_once }}</p>{%- endif -%}

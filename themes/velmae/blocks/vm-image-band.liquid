@@ -15,6 +15,21 @@
   if vm_alt == blank and vm_img != blank
     assign vm_alt = vm_img.alt
   endif
+  assign vm_src = ''
+  assign vm_ih = ''
+  if vm_img != blank
+    assign vm_src = vm_img | image_url: width: 1600
+    assign vm_ih = vm_img.height | times: 1600 | divided_by: vm_img.width
+  elsif vm_c != blank
+    capture vm_fi
+      render 'vm-file-image', key: vm_k, field: 'image'
+    endcapture
+    assign vm_fp = vm_fi | strip | split: '|'
+    if vm_fp.size == 3
+      assign vm_src = vm_fp[0] | file_url | append: '?width=1600'
+      assign vm_ih = vm_fp[2] | times: 1600 | divided_by: vm_fp[1]
+    endif
+  endif
   assign vm_fn = 'title'
   assign vm_title = block.settings[vm_fn]
   if vm_title == blank and vm_c != blank
@@ -160,8 +175,8 @@ endif
 -%}
 {% render 'vm-asset', file: 'blko-vm-image-band.css' %}
 {%- if vm_title != blank or vm_text != blank -%}
-<section data-blko-block="vm-image-band" class="vm-ib{% if vm_left == 'true' %} vm-ib--left{% endif %}{% if vm_img == blank %} vm-ib--noimage{% endif %}" style="--vm-ib-pos:{{ vm_pos | escape }}">
-  {%- if vm_img != blank -%}<img class="vm-ib__img" src="{{ vm_img | image_url: width: 1600 }}" alt="{{ vm_alt | escape }}" width="1600" height="{{ vm_img.height | times: 1600 | divided_by: vm_img.width }}" loading="lazy">{%- endif -%}
+<section data-blko-block="vm-image-band" class="vm-ib{% if vm_left == 'true' %} vm-ib--left{% endif %}{% if vm_src == blank %} vm-ib--noimage{% endif %}" style="--vm-ib-pos:{{ vm_pos | escape }}">
+  {%- if vm_src != blank -%}<img class="vm-ib__img" src="{{ vm_src }}" alt="{{ vm_alt | escape }}" width="1600" height="{{ vm_ih }}" onerror="this.hidden=true" loading="lazy">{%- endif -%}
   <div class="vm-ib__wrap"><div class="vm-ib__panel">
     {%- if vm_title != blank -%}<h2 class="vm-ib__title" data-vm-reveal="up">{{ vm_title | escape_once }}</h2>{%- endif -%}
     {%- if vm_text != blank -%}<p class="vm-ib__text">{{ vm_text | escape_once }}</p>{%- endif -%}

@@ -15,6 +15,21 @@
   if vm_alt_text == blank and vm_img != blank
     assign vm_alt_text = vm_img.alt
   endif
+  assign vm_src = ''
+  assign vm_ih = ''
+  if vm_img != blank
+    assign vm_src = vm_img | image_url: width: 1200
+    assign vm_ih = vm_img.height | times: 1200 | divided_by: vm_img.width
+  elsif vm_c != blank
+    capture vm_fi
+      render 'vm-file-image', key: vm_k, field: 'image'
+    endcapture
+    assign vm_fp = vm_fi | strip | split: '|'
+    if vm_fp.size == 3
+      assign vm_src = vm_fp[0] | file_url | append: '?width=1200'
+      assign vm_ih = vm_fp[2] | times: 1200 | divided_by: vm_fp[1]
+    endif
+  endif
   assign vm_fn = 'title'
   assign vm_title = block.settings[vm_fn]
   if vm_title == blank and vm_c != blank
@@ -227,8 +242,8 @@ endif
 {%- endfor -%}
 {%- endcapture -%}
 {%- if vm_n > 0 -%}
-<section data-blko-block="vm-icon-row" class="vm-ir{% if vm_style == 'cards' %} vm-ir--cards{% elsif vm_style == 'steps' %} vm-ir--steps{% endif %}{% if vm_alt == 'true' %} vm-ir--alt{% endif %}{% if vm_img != blank %} vm-ir--media{% endif %}" style="--vm-ir-cols:{{ vm_cols }}">
-  <div class="vm-ir__wrap">{%- if vm_img != blank -%}<figure class="vm-ir__media"><img src="{{ vm_img | image_url: width: 1200 }}" alt="{{ vm_alt_text | escape }}" width="1200" height="{{ vm_img.height | times: 1200 | divided_by: vm_img.width }}" loading="lazy"></figure>{%- endif -%}<div class="vm-ir__body">
+<section data-blko-block="vm-icon-row" class="vm-ir{% if vm_style == 'cards' %} vm-ir--cards{% elsif vm_style == 'steps' %} vm-ir--steps{% endif %}{% if vm_alt == 'true' %} vm-ir--alt{% endif %}{% if vm_src != blank %} vm-ir--media{% endif %}" style="--vm-ir-cols:{{ vm_cols }}">
+  <div class="vm-ir__wrap">{%- if vm_src != blank -%}<figure class="vm-ir__media"><img src="{{ vm_src }}" alt="{{ vm_alt_text | escape }}" width="1200" height="{{ vm_ih }}" onerror="this.hidden=true" loading="lazy"></figure>{%- endif -%}<div class="vm-ir__body">
     {%- if vm_title != blank or vm_lede != blank -%}<header class="vm-ir__head">{%- if vm_title != blank -%}<h2 class="vm-ir__title" data-vm-reveal="up">{{ vm_title | escape_once }}</h2>{%- endif -%}{%- if vm_lede != blank -%}<p class="vm-ir__lede">{{ vm_lede | escape_once }}</p>{%- endif -%}</header>{%- endif -%}
     <ul class="vm-ir__list" data-vm-reveal="stagger">{{ vm_items }}</ul>
   </div></div>

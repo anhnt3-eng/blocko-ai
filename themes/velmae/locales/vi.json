@@ -1949,7 +1949,11 @@
         "fact_2_text": "Tín dụng sản phẩm",
         "fact_2_icon": "gift",
         "fact_3_text": "Chúng tôi trả lời tất cả mọi người",
-        "fact_3_icon": "mail"
+        "fact_3_icon": "mail",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity"
       },
       "careers": {
         "title": "Tuyển dụng",
@@ -1957,14 +1961,22 @@
         "fact_1_text": "Đội nhỏ",
         "fact_1_icon": "user",
         "fact_2_text": "Trả lời mọi thư",
-        "fact_2_icon": "mail"
+        "fact_2_icon": "mail",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "Serum and tint on a limestone vanity"
       },
       "coming_soon": {
         "title": "Có điều mới đang đến",
         "lede": "Chúng tôi sẽ báo bạn ngay ngày mở cửa.",
         "crumb": "Sắp mở cửa",
         "fact_1_text": "Chúng tôi chỉ viết một lần",
-        "fact_1_icon": "mail"
+        "fact_1_icon": "mail",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person laughing in the sun"
       },
       "education": {
         "title": "Học những điều cơ bản",
@@ -1973,7 +1985,11 @@
         "fact_1_text": "Hướng dẫn ngắn",
         "fact_1_icon": "book",
         "fact_2_text": "Kiểm tra dưới ánh sáng ban ngày",
-        "fact_2_icon": "sun"
+        "fact_2_icon": "sun",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A brow being brushed with gel"
       },
       "gift_guide": {
         "title": "Gợi ý quà tặng",
@@ -1981,7 +1997,11 @@
         "fact_1_text": "Thẻ quà tặng qua email",
         "fact_1_icon": "gift",
         "fact_2_text": "Đổi tông",
-        "fact_2_icon": "swap"
+        "fact_2_icon": "swap",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person applying balm in a hand mirror"
       },
       "gift_offer": {
         "title": "Quà tặng kèm đơn hàng",
@@ -1990,13 +2010,21 @@
         "fact_1_text": "Tự động thêm vào",
         "fact_1_icon": "gift",
         "action_1_label": "Mua tất cả",
-        "action_1_url": "collections_all"
+        "action_1_url": "collections_all",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "Two people getting ready side by side"
       },
       "giveaway_rules": {
         "title": "Thể lệ tặng quà",
         "lede": "Ai được tham gia, cách chọn người thắng và cách chúng tôi liên hệ.",
         "fact_1_text": "Thể lệ rõ ràng",
-        "fact_1_icon": "file"
+        "fact_1_icon": "file",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person blending tint along the jaw"
       },
       "ingredient_spotlight": {
         "title": "Thành phần nổi bật: squalane",
@@ -2005,7 +2033,11 @@
         "fact_1_text": "Dầu nhẹ",
         "fact_1_icon": "drop",
         "fact_2_text": "Danh sách đầy đủ trên bao bì",
-        "fact_2_icon": "list"
+        "fact_2_icon": "list",
+        "image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A drop of serum falling from a dropper"
       },
       "insiders_waitlist": {
         "title": "Danh sách chờ Insiders",
@@ -2014,7 +2046,11 @@
         "fact_1_text": "Truy cập sớm",
         "fact_1_icon": "star",
         "fact_2_text": "Một lời nhắn khi mở",
-        "fact_2_icon": "mail"
+        "fact_2_icon": "mail",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person holding a glass tint bottle"
       },
       "landing": {
         "title": "Bộ sưu tập ánh sáng ban ngày",
@@ -2023,7 +2059,11 @@
         "fact_1_icon": "sun",
         "action_1_label": "Mua bộ sưu tập",
         "action_2_label": "Tìm tông của bạn",
-        "action_2_page": "shade-finder"
+        "action_2_page": "shade-finder",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person with skin tint bottles on a table"
       },
       "press": {
         "title": "Báo chí và truyền thông",
@@ -2034,7 +2074,11 @@
         "fact_2_text": "Hình ảnh đã duyệt",
         "fact_2_icon": "camera",
         "action_1_label": "Gửi email cho đội",
-        "action_1_page": "contact"
+        "action_1_page": "contact",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person applying balm in a hand mirror"
       },
       "product_landing": {
         "title": "Second skin tint",
@@ -2045,7 +2089,11 @@
         "fact_2_text": "Chọn dưới ánh sáng ban ngày",
         "fact_2_icon": "sun",
         "action_1_label": "Mua kem tint",
-        "action_2_label": "Tìm tông của bạn"
+        "action_2_label": "Tìm tông của bạn",
+        "image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person with tint on the cheek"
       },
       "privacy_request": {
         "title": "Yêu cầu về quyền riêng tư",
@@ -2054,7 +2102,11 @@
         "fact_1_text": "Riêng tư theo mặc định",
         "fact_1_icon": "lock",
         "fact_2_text": "Chúng tôi trả lời qua email",
-        "fact_2_icon": "mail"
+        "fact_2_icon": "mail",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A brow being brushed with gel"
       },
       "quality": {
         "title": "Cách chúng tôi kiểm tra chất lượng",
@@ -2063,7 +2115,11 @@
         "fact_1_text": "Kiểm tra dưới ánh sáng ban ngày",
         "fact_1_icon": "sun",
         "fact_2_text": "Từng vệt trên da",
-        "fact_2_icon": "eye"
+        "fact_2_icon": "eye",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person with skin tint bottles on a table"
       },
       "regimen": {
         "title": "Quy trình hằng ngày đơn giản",
@@ -2072,14 +2128,22 @@
         "fact_1_text": "Buổi sáng",
         "fact_1_icon": "sun",
         "fact_2_text": "Buổi tối",
-        "fact_2_icon": "drop"
+        "fact_2_icon": "drop",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person with skin tint bottles on a table"
       },
       "reviews": {
         "title": "Đánh giá của khách hàng",
         "lede": "Khách hàng nói gì sau một tuần sử dụng. Lọc theo sản phẩm, hoặc thêm đánh giá của bạn.",
         "crumb": "Đánh giá",
         "fact_1_text": "Do khách hàng đánh giá",
-        "fact_1_icon": "star"
+        "fact_1_icon": "star",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp",
+        "image_w": "1000",
+        "image_h": "562",
+        "image_alt": "A person touching their skin in warm light"
       },
       "signup": {
         "title": "Tư vấn tông màu qua email",
@@ -2088,7 +2152,11 @@
         "fact_1_text": "Ngắn gọn và hữu ích",
         "fact_1_icon": "mail",
         "fact_2_text": "Hủy bất cứ lúc nào",
-        "fact_2_icon": "hand"
+        "fact_2_icon": "hand",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person applying balm in a hand mirror"
       },
       "subscription": {
         "title": "Giao hàng định kỳ",
@@ -2097,7 +2165,11 @@
         "fact_1_text": "Thay đổi bất cứ lúc nào",
         "fact_1_icon": "swap",
         "action_1_label": "Chọn sản phẩm",
-        "action_2_label": "Đọc các câu hỏi"
+        "action_2_label": "Đọc các câu hỏi",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person applying balm in a hand mirror"
       },
       "where_to_buy": {
         "title": "Nơi mua hàng",
@@ -2108,7 +2180,11 @@
         "fact_2_text": "Tại quầy",
         "fact_2_icon": "pin",
         "fact_3_text": "Thẻ quà tặng",
-        "fact_3_icon": "gift"
+        "fact_3_icon": "gift",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "Serum and tint on a limestone vanity"
       },
       "wholesale": {
         "title": "Bán sỉ",
@@ -2117,7 +2193,11 @@
         "fact_1_text": "Bảng giá qua email",
         "fact_1_icon": "box",
         "fact_2_text": "Giao hàng được sắp xếp",
-        "fact_2_icon": "truck"
+        "fact_2_icon": "truck",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A brow being brushed with gel"
       },
       "why_us": {
         "title": "Vì sao chọn Velmae",
@@ -2126,58 +2206,98 @@
         "fact_1_text": "Tông chọn dưới ánh sáng ban ngày",
         "fact_1_icon": "sun",
         "fact_2_text": "Nhận lại vỏ rỗng",
-        "fact_2_icon": "recycle"
+        "fact_2_icon": "recycle",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "Serum and tint on a limestone vanity"
       },
       "pages": {
         "title": "Tất cả các trang",
         "lede": "Mọi trang trên website, nhóm theo mục đích.",
         "crumb": "Tất cả các trang",
         "fact_1_text": "Nhóm theo mục đích",
-        "fact_1_icon": "list"
+        "fact_1_icon": "list",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person blending tint along the jaw"
       },
       "bundle_builder": {
         "title": "Tự tạo hộp của bạn",
         "lede": "Chọn những sản phẩm bạn muốn và thêm vào một hộp.",
         "crumb": "Tạo hộp",
         "fact_1_text": "Chọn sản phẩm của bạn",
-        "fact_1_icon": "box"
+        "fact_1_icon": "box",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person holding a glass tint bottle"
       },
       "password": {
         "title": "Cửa hàng sắp mở",
         "lede": "Chúng tôi đang chuẩn bị kệ hàng. Nếu bạn có mật khẩu, mời vào.",
         "crumb": "Mật khẩu",
         "fact_1_text": "Riêng tư cho đến khi mở",
-        "fact_1_icon": "lock"
+        "fact_1_icon": "lock",
+        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person laughing in the sun"
       },
       "faq": {
         "title": "Chúng tôi giúp gì được cho bạn?",
-        "lede": "Tìm câu trả lời về tông màu, đổi tông, giao hàng hoặc chuẩn bị da."
+        "lede": "Tìm câu trả lời về tông màu, đổi tông, giao hàng hoặc chuẩn bị da.",
+        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person touching up their skin in daylight"
       },
       "contact": {
         "title": "Nói chuyện với quầy",
         "lede": "Gửi cho chúng tôi câu hỏi về tông màu, chi tiết đơn hàng hoặc yêu cầu đổi tông.",
         "action_1_label": "Đi tới biểu mẫu tin nhắn",
         "action_1_url": "#ContactForm-contact-help",
-        "action_1_style": "link"
+        "action_1_style": "link",
+        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person blending tint along the jaw"
       },
       "legal": {
         "title": "Pháp lý",
-        "lede": "Mọi điều về cách cửa hàng vận hành, ở một nơi: đơn hàng, đổi trả và đổi tông, giao hàng và dữ liệu của bạn."
+        "lede": "Mọi điều về cách cửa hàng vận hành, ở một nơi: đơn hàng, đổi trả và đổi tông, giao hàng và dữ liệu của bạn.",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Complexion products on a limestone vanity"
       },
       "list_collections": {
         "title": "Tất cả bộ sưu tập",
         "lede": "Chọn theo điều bạn muốn làm: làm đều da, thêm màu, tạo dáng chân mày, hoặc chuẩn bị da trước.",
         "fact_1_text": "Tông màu được chọn dưới ánh sáng ban ngày",
         "fact_1_icon": "swatch",
-        "crumb": "Bộ sưu tập"
+        "crumb": "Bộ sưu tập",
+        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person laughing in the sun"
       },
       "sitemap": {
         "title": "Sơ đồ trang",
-        "lede": "Mọi trang trong cửa hàng trong một danh sách. Đang tìm một tông màu? Công cụ chọn tông nhanh hơn."
+        "lede": "Mọi trang trong cửa hàng trong một danh sách. Đang tìm một tông màu? Công cụ chọn tông nhanh hơn.",
+        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp",
+        "image_w": "1536",
+        "image_h": "658",
+        "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "wishlist": {
         "title": "Tông màu đã lưu",
-        "lede": "Quay lại với các sản phẩm và tông màu bạn đang cân nhắc."
+        "lede": "Quay lại với các sản phẩm và tông màu bạn đang cân nhắc.",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Cheek and lip balm in soft light"
       },
       "store_locator": {
         "title": "Tìm một quầy",
@@ -2186,55 +2306,113 @@
         "fact_1_icon": "sun",
         "action_1_label": "Tìm một địa điểm",
         "action_1_url": "#vm-counters-stores-locator",
-        "action_1_style": "link"
+        "action_1_style": "link",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Complexion products on a limestone vanity"
       },
       "policy_privacy_policy": {
         "title": "Chính sách quyền riêng tư",
-        "lede": "Chính sách này giải thích Velmae thu thập thông tin cá nhân nào khi bạn truy cập cửa hàng hoặc đặt hàng, lý do thu thập và các lựa chọn của bạn."
+        "lede": "Chính sách này giải thích Velmae thu thập thông tin cá nhân nào khi bạn truy cập cửa hàng hoặc đặt hàng, lý do thu thập và các lựa chọn của bạn.",
+        "image_file": "blko-vm-_lifestyle--home--skin-prep.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Skin prep products on a bathroom shelf in daylight"
       },
       "policy_refund_policy": {
         "title": "Chính sách hoàn tiền",
-        "lede": "Chúng tôi muốn bạn yêu thích món đã đặt. Nếu chưa, đây là cách đổi trả, hoàn tiền và đổi tông hoạt động."
+        "lede": "Chúng tôi muốn bạn yêu thích món đã đặt. Nếu chưa, đây là cách đổi trả, hoàn tiền và đổi tông hoạt động.",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "policy_shipping_policy": {
         "title": "Chính sách vận chuyển",
-        "lede": "Nơi chúng tôi giao hàng, mất bao lâu và chi phí ra sao."
+        "lede": "Nơi chúng tôi giao hàng, mất bao lâu và chi phí ra sao.",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
+        "image_w": "1536",
+        "image_h": "864",
+        "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "policy_terms_of_service": {
         "title": "Điều khoản dịch vụ",
-        "lede": "Các điều khoản này áp dụng khi bạn dùng cửa hàng và khi bạn mua từ Velmae. Khi đặt hàng, bạn đồng ý với các điều khoản đó."
+        "lede": "Các điều khoản này áp dụng khi bạn dùng cửa hàng và khi bạn mua từ Velmae. Khi đặt hàng, bạn đồng ý với các điều khoản đó.",
+        "image_file": "blko-vm-_lifestyle--home--complexion.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Complexion products arranged in warm window light"
       },
       "login": {
         "title": "Đăng nhập",
-        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng."
+        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng.",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "register": {
         "title": "Tạo tài khoản",
-        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng."
+        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng.",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "account": {
         "title": "Tài khoản của bạn",
-        "lede": "Xem đơn hàng cũ và quản lý thông tin giao hàng."
+        "lede": "Xem đơn hàng cũ và quản lý thông tin giao hàng.",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "account_order": {
         "title": "Đơn hàng {{ name }}",
-        "lede": "Đặt ngày {{ date }}."
+        "lede": "Đặt ngày {{ date }}.",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "account_addresses": {
         "title": "Địa chỉ của bạn",
-        "lede": "Lưu nơi bạn nhận hàng và chọn địa chỉ thanh toán ưu tiên."
+        "lede": "Lưu nơi bạn nhận hàng và chọn địa chỉ thanh toán ưu tiên.",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person laughing in the sun"
       },
       "account_activate": {
         "title": "Kích hoạt tài khoản",
-        "lede": "Chọn mật khẩu để hoàn tất và xem đơn hàng ở một nơi."
+        "lede": "Chọn mật khẩu để hoàn tất và xem đơn hàng ở một nơi.",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp",
+        "image_w": "1000",
+        "image_h": "563",
+        "image_alt": "A person touching their skin in warm light"
       },
       "account_reset_password": {
         "title": "Đặt lại mật khẩu",
-        "lede": "Chọn mật khẩu mới và bạn có thể vào lại tài khoản."
+        "lede": "Chọn mật khẩu mới và bạn có thể vào lại tài khoản.",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person holding a tint bottle by a window"
       },
       "order_tracking": {
         "title": "Theo dõi đơn hàng",
-        "lede": "Tìm kiện hàng của bạn, từ email vận chuyển đến cập nhật mới nhất của hãng vận chuyển."
+        "lede": "Tìm kiện hàng của bạn, từ email vận chuyển đến cập nhật mới nhất của hãng vận chuyển.",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
+        "image_w": "1536",
+        "image_h": "864",
+        "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
+      },
+      "page": {
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Shade finder swatches on a table"
       }
     },
     "page_rich": {
@@ -2311,7 +2489,11 @@
         "note_after": ". Bạn có thể hủy bất cứ lúc nào từ mọi thư.",
         "done_title": "Bạn đã có trong danh sách",
         "done_text": "Hãy kiểm tra hộp thư của bạn.",
-        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ.",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "Two people getting ready side by side"
       },
       "coming_soon": {
         "title": "Hãy là người đầu tiên biết",
@@ -2320,7 +2502,11 @@
         "email": "Email",
         "done_title": "Bạn đã có trong danh sách",
         "done_text": "Chúng tôi sẽ viết thư vào ngày mở bán.",
-        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ.",
+        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "insiders_waitlist": {
         "title": "Tham gia danh sách chờ",
@@ -2335,7 +2521,11 @@
         "shade_5": "Sâu",
         "done_title": "Bạn đã có trong danh sách",
         "done_text": "Chúng tôi sẽ viết thư ngay khi có chỗ.",
-        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ.",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person laughing in the sun"
       },
       "password": {
         "title": "Vào bằng mật khẩu",
@@ -2345,7 +2535,11 @@
         "note_before": "Bạn là chủ cửa hàng? ",
         "note_link": "Đăng nhập tại đây",
         "note_after": ".",
-        "error": "Mật khẩu không khớp. Hãy kiểm tra và thử lại."
+        "error": "Mật khẩu không khớp. Hãy kiểm tra và thử lại.",
+        "image_file": "blko-vm-cheek-lip-balm--on-skin.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person pressing balm onto the cheek"
       },
       "privacy_request": {
         "title": "Cho chúng tôi biết bạn cần gì",
@@ -2362,7 +2556,11 @@
         "note_link": "chính sách quyền riêng tư",
         "note_after": " để biết cách chúng tôi xử lý dữ liệu cá nhân.",
         "done_title": "Đã nhận yêu cầu",
-        "done_text": "Chúng tôi sẽ trả lời vào email bạn đã cung cấp. Chúng tôi có thể hỏi thêm để xác nhận đó là bạn."
+        "done_text": "Chúng tôi sẽ trả lời vào email bạn đã cung cấp. Chúng tôi có thể hỏi thêm để xác nhận đó là bạn.",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "ambassador": {
         "title": "Đăng ký ngay",
@@ -2373,7 +2571,11 @@
         "link": "Nơi bạn chia sẻ (liên kết)",
         "why": "Vì sao chọn {{ shop }}",
         "done_title": "Đã nhận đơn đăng ký",
-        "done_text": "Chúng tôi trả lời tất cả mọi người."
+        "done_text": "Chúng tôi trả lời tất cả mọi người.",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "wholesale": {
         "title": "Cho chúng tôi biết về doanh nghiệp của bạn",
@@ -2385,7 +2587,11 @@
         "website": "Website",
         "details": "Bạn bán gì và ở đâu",
         "done_title": "Đã nhận yêu cầu",
-        "done_text": "Chúng tôi sẽ trả lời qua email."
+        "done_text": "Chúng tôi sẽ trả lời qua email.",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person holding a tint bottle by a window"
       },
       "account_activate": {
         "title": "Chọn mật khẩu",
@@ -2393,14 +2599,22 @@
         "button": "Kích hoạt tài khoản",
         "password": "Mật khẩu",
         "confirm": "Xác nhận mật khẩu",
-        "note_before": "Bạn không yêu cầu việc này? Bạn có thể bỏ qua email và sẽ không có gì thay đổi."
+        "note_before": "Bạn không yêu cầu việc này? Bạn có thể bỏ qua email và sẽ không có gì thay đổi.",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "account_reset_password": {
         "title": "Chọn mật khẩu mới",
         "lede": "Hãy chọn một mật khẩu bạn chưa dùng ở nơi khác.",
         "button": "Lưu mật khẩu",
         "password": "Mật khẩu mới",
-        "confirm": "Xác nhận mật khẩu mới"
+        "confirm": "Xác nhận mật khẩu mới",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person with skin tint bottles on a table"
       }
     },
     "empty": {
@@ -2414,14 +2628,22 @@
         "title": "Giỏ hàng của bạn đang trống",
         "text": "Thêm một sản phẩm và nó sẽ chờ ở đây. Chưa biết bắt đầu từ đâu? Hãy thử công cụ chọn tông màu.",
         "shop_all": "Xem tất cả",
-        "finder": "Tìm tông của bạn"
+        "finder": "Tìm tông của bạn",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity"
       },
       "search_empty": {
         "crumb": "Tìm kiếm",
         "title": "Chúng tôi không tìm thấy kết quả nào",
         "text": "Hãy kiểm tra chính tả hoặc thử một từ ngắn hơn.",
         "shop_all": "Xem tất cả",
-        "finder": "Tìm tông của bạn"
+        "finder": "Tìm tông của bạn",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp",
+        "image_w": "1000",
+        "image_h": "562",
+        "image_alt": "A person touching their skin in warm light"
       }
     },
     "hub": {
@@ -2739,7 +2961,11 @@
         "item_2_icon": "chat",
         "item_3_name": "Chia sẻ và nhận",
         "item_3_text": "Tín dụng cho những gì bạn giới thiệu.",
-        "item_3_icon": "gift"
+        "item_3_icon": "gift",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-2.webp",
+        "image_w": "1000",
+        "image_h": "564",
+        "image_alt": "A person touching their skin in warm light"
       },
       "careers_how": {
         "title": "Quy trình tuyển dụng",
@@ -2752,7 +2978,11 @@
         "item_2_icon": "chat",
         "item_3_name": "Chúng tôi quyết định",
         "item_3_text": "Dù kết quả thế nào bạn cũng nhận được phản hồi.",
-        "item_3_icon": "check"
+        "item_3_icon": "check",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person pressing balm onto the cheek"
       },
       "coming_soon_wait": {
         "title": "Trong lúc chờ",
@@ -2770,7 +3000,11 @@
         "item_3_text": "Hướng dẫn ngắn về lớp nền, tông và dưỡng da.",
         "item_3_icon": "book",
         "item_3_link_label": "Nhật ký",
-        "item_3_link_url": "journal"
+        "item_3_link_url": "journal",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "Serum and tint on a limestone vanity"
       },
       "education_start": {
         "title": "Bắt đầu từ đây",
@@ -2786,7 +3020,11 @@
         "item_3_name": "Nên thoa che khuyết điểm ở đâu",
         "item_3_text": "Vị trí thoa theo hướng ánh sáng.",
         "item_3_icon": "eye",
-        "item_3_link_label": "Đọc"
+        "item_3_link_label": "Đọc",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "gift_guide_know": {
         "title": "Cần biết",
@@ -2804,7 +3042,11 @@
         "item_3_name": "Thẻ quà tặng qua email",
         "item_3_text": "Thẻ quà tặng được gửi qua email.",
         "item_3_icon": "mail",
-        "item_3_link_label": "Thẻ quà tặng"
+        "item_3_link_label": "Thẻ quà tặng",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "Two people getting ready side by side"
       },
       "gift_offer_how": {
         "title": "Ưu đãi hoạt động thế nào",
@@ -2829,7 +3071,11 @@
         "item_2_icon": "eye",
         "item_3_name": "Bao bì là danh sách đầy đủ",
         "item_3_text": "Các trang chỉ hiển thị thành phần chính.",
-        "item_3_icon": "file"
+        "item_3_icon": "file",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person blending tint along the jaw"
       },
       "insiders_waitlist_gets": {
         "title": "Thành viên Insiders nhận được gì",
@@ -2842,7 +3088,11 @@
         "item_2_icon": "box",
         "item_3_name": "Tiếng nói của bạn",
         "item_3_text": "Cho chúng tôi biết nên làm gì tiếp theo.",
-        "item_3_icon": "chat"
+        "item_3_icon": "chat",
+        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "landing_routine": {
         "title": "Ba sản phẩm, một quy trình",
@@ -2871,7 +3121,11 @@
         "item_2_icon": "package",
         "item_3_name": "Hình ảnh",
         "item_3_text": "Hình ảnh sản phẩm và đời sống đã duyệt, theo yêu cầu.",
-        "item_3_icon": "camera"
+        "item_3_icon": "camera",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "Two people getting ready side by side"
       },
       "product_landing_steps": {
         "title": "Ba bước để tìm tông của bạn",
@@ -2898,7 +3152,11 @@
         "item_2_icon": "shield",
         "item_3_name": "Chúng tôi trả lời",
         "item_3_text": "Chúng tôi cho bạn biết đã tìm thấy gì hoặc đã làm gì.",
-        "item_3_icon": "check"
+        "item_3_icon": "check",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person holding a tint bottle by a window"
       },
       "quality_checks": {
         "title": "Chúng tôi xem xét gì",
@@ -2914,7 +3172,11 @@
         "item_3_icon": "list",
         "item_4_name": "Sau khi mua",
         "item_4_text": "Nếu tông chưa hợp, xem cách đổi tông.",
-        "item_4_icon": "swap"
+        "item_4_icon": "swap",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person blending tint along the jaw"
       },
       "regimen_box": {
         "title": "Gom thành một hộp",
@@ -2940,7 +3202,11 @@
         "item_1_icon": "check",
         "item_2_name": "Tông và lớp hoàn thiện",
         "item_2_text": "Hãy cho biết bạn chọn tông nào.",
-        "item_2_icon": "swatch"
+        "item_2_icon": "swatch",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "signup_get": {
         "title": "Bạn nhận được gì",
@@ -2953,7 +3219,11 @@
         "item_2_icon": "tag",
         "item_3_name": "Thông báo hàng về lại",
         "item_3_text": "Khi tông bạn muốn đã có lại.",
-        "item_3_icon": "clock"
+        "item_3_icon": "clock",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person holding a glass tint bottle"
       },
       "subscription_how": {
         "title": "Cách hoạt động",
@@ -2994,7 +3264,11 @@
         "item_2_icon": "box",
         "item_3_name": "Giao hàng",
         "item_3_text": "Giao như thế nào và khi nào.",
-        "item_3_icon": "truck"
+        "item_3_icon": "truck",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "why_us_four": {
         "title": "Bốn điều chúng tôi làm",
@@ -3027,7 +3301,11 @@
         "item_2_icon": "swatch",
         "item_3_name": "Má và môi",
         "item_3_text": "Son dưỡng, dầu dưỡng môi và cọ.",
-        "item_3_icon": "heart"
+        "item_3_icon": "heart",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person laughing in the sun"
       },
       "password_wait": {
         "title": "Trong lúc chờ",
@@ -3040,7 +3318,11 @@
         "item_2_icon": "swap",
         "item_3_name": "Nhận lại vỏ rỗng",
         "item_3_text": "Gửi lại những gì bạn dùng hết.",
-        "item_3_icon": "recycle"
+        "item_3_icon": "recycle",
+        "image_file": "blko-vm-_lifestyle--home--hero.webp",
+        "image_w": "1536",
+        "image_h": "864",
+        "image_alt": "A person touching their skin in warm light"
       },
       "404": {
         "title": "Nên xem tiếp ở đâu",
@@ -3063,7 +3345,11 @@
         "item_4_name": "Hỏi một người thật",
         "item_4_icon": "chat",
         "item_4_link_label": "Liên hệ chúng tôi",
-        "item_4_link_page": "contact"
+        "item_4_link_page": "contact",
+        "image_file": "blko-vm-rail-tint-pat.webp",
+        "image_w": "540",
+        "image_h": "720",
+        "image_alt": "Patting tint onto the cheek"
       },
       "faq": {
         "title": "Các cách khác để liên hệ",
@@ -3081,7 +3367,11 @@
         "item_4_icon": "swatch",
         "item_4_text": "Bắt đầu từ độ đậm và tông nền da.",
         "item_4_link_label": "Mở công cụ chọn tông",
-        "item_4_link_page": "shade-finder"
+        "item_4_link_page": "shade-finder",
+        "image_file": "blko-vm-_lifestyle--people--holding-glass-bottle.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person holding a glass tint bottle"
       },
       "contact": {
         "title": "Việc gì xảy ra tiếp theo",
@@ -3097,7 +3387,11 @@
         "item_4_name": "Mọi việc được giải quyết",
         "item_4_icon": "swap",
         "item_4_link_label": "Chính sách hoàn tiền",
-        "item_4_link_url": "refund_policy"
+        "item_4_link_url": "refund_policy",
+        "image_file": "blko-vm-rail-lip.webp",
+        "image_w": "540",
+        "image_h": "720",
+        "image_alt": "Lip balm on the lips"
       },
       "legal": {
         "title": "Tìm nhanh",
@@ -3114,7 +3408,11 @@
         "item_3_icon": "lock",
         "item_3_text": "Chúng tôi thu thập gì và bạn có những lựa chọn nào.",
         "item_3_link_label": "Chính sách quyền riêng tư",
-        "item_3_link_url": "privacy_policy"
+        "item_3_link_url": "privacy_policy",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "list_collections": {
         "title": "Chưa biết bắt đầu từ đâu?",
@@ -3130,7 +3428,11 @@
         "item_3_name": "Hỏi một người thật",
         "item_3_icon": "chat",
         "item_3_link_label": "Liên hệ chúng tôi",
-        "item_3_link_page": "contact"
+        "item_3_link_page": "contact",
+        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person applying balm in a hand mirror"
       },
       "wishlist": {
         "title": "Đang phân vân giữa các tông?",
@@ -3144,7 +3446,11 @@
         "item_3_name": "Đổi nếu chưa hợp",
         "item_3_icon": "swap",
         "item_3_link_label": "Chính sách hoàn tiền",
-        "item_3_link_url": "refund_policy"
+        "item_3_link_url": "refund_policy",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "The shade sample kit open on a table"
       },
       "store_locator": {
         "title": "Tại quầy",
@@ -3159,7 +3465,11 @@
         "item_3_icon": "chat",
         "item_3_text": "Một người trong đội ngũ quầy giúp bạn chọn.",
         "item_3_link_label": "Hoặc viết thư cho chúng tôi",
-        "item_3_link_page": "contact"
+        "item_3_link_page": "contact",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Cheek and lip balm in soft light"
       },
       "policy_privacy_policy": {
         "title": "Lựa chọn của bạn, trong nháy mắt",
@@ -3172,7 +3482,11 @@
         "item_3_name": "Dữ liệu tài khoản",
         "item_3_icon": "user",
         "item_4_name": "Email tiếp thị",
-        "item_4_icon": "mail"
+        "item_4_icon": "mail",
+        "image_file": "blko-vm-_lifestyle--textures--balm-finger-swipe.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A swipe of balm on a fingertip"
       },
       "policy_refund_policy": {
         "title": "Quy trình đổi trả",
@@ -3189,7 +3503,11 @@
         "item_3_icon": "package",
         "item_3_text": "In nhãn trả phí trước, hoặc đưa mã QR tại điểm nhận.",
         "item_4_name": "Nhận tiền hoàn",
-        "item_4_icon": "check"
+        "item_4_icon": "check",
+        "image_file": "blko-vm-crop-rail-under-eye-d0.webp",
+        "image_w": "388",
+        "image_h": "518",
+        "image_alt": "Concealer under the eye"
       },
       "policy_shipping_policy": {
         "title": "Hành trình của đơn hàng",
@@ -3207,7 +3525,11 @@
         "item_4_icon": "leaf",
         "item_4_text": "Hộp giấy và bìa có thể bỏ thẳng vào thùng tái chế giấy.",
         "item_4_link_label": "Gửi lại vỏ rỗng",
-        "item_4_link_page": "recycling"
+        "item_4_link_page": "recycling",
+        "image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A drop of tint on glass"
       },
       "policy_terms_of_service": {
         "title": "Điều khoản trong nháy mắt",
@@ -3223,11 +3545,19 @@
         "item_3_text": "Giữ bí mật mật khẩu của bạn. Bạn chịu trách nhiệm với các đơn đặt từ tài khoản của mình.",
         "item_4_name": "Ưu đãi và mã giảm giá",
         "item_4_icon": "gift",
-        "item_4_text": "Mỗi ưu đãi hiển thị điều khoản bên cạnh. Mã không thể dùng chung trừ khi ưu đãi nói khác."
+        "item_4_text": "Mỗi ưu đãi hiển thị điều khoản bên cạnh. Mã không thể dùng chung trừ khi ưu đãi nói khác.",
+        "image_file": "blko-vm-rail-brow.webp",
+        "image_w": "540",
+        "image_h": "720",
+        "image_alt": "Setting a brow with gel"
       },
       "cart_empty": {
         "title": "Trước khi bạn đi",
-        "lede": "Ba điều giúp đơn đầu tiên dễ hơn."
+        "lede": "Ba điều giúp đơn đầu tiên dễ hơn.",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "A person pressing balm onto the cheek"
       },
       "search_empty": {
         "title": "Vẫn chưa xong?",
@@ -3245,7 +3575,11 @@
         "item_3_icon": "pin",
         "item_3_text": "Thử tông màu trực tiếp.",
         "item_3_link_label": "Các quầy",
-        "item_3_link_page": "store-locator"
+        "item_3_link_page": "store-locator",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "sold_out": {
         "title": "Trong lúc hết hàng",
@@ -3262,7 +3596,11 @@
         "item_3_name": "Hỏi một người thật",
         "item_3_icon": "chat",
         "item_3_link_label": "Liên hệ chúng tôi",
-        "item_3_link_page": "contact"
+        "item_3_link_page": "contact",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp",
+        "image_w": "983",
+        "image_h": "1229",
+        "image_alt": "A brow being brushed with gel"
       },
       "account_keeps": {
         "title": "Tài khoản lưu giữ gì",
@@ -3276,7 +3614,11 @@
         "item_2_link_label": "Sản phẩm đã lưu",
         "item_2_link_page": "wishlist",
         "item_1_icon": "package",
-        "item_2_icon": "heart"
+        "item_2_icon": "heart",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A brow being brushed with gel"
       },
       "account_home": {
         "title": "Mọi thứ ở một nơi",
@@ -3298,7 +3640,11 @@
         "item_1_icon": "package",
         "item_2_icon": "heart",
         "item_3_icon": "swap",
-        "item_4_icon": "pin"
+        "item_4_icon": "pin",
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Shade finder swatches on a table"
       },
       "addresses_used": {
         "title": "Dùng khi thanh toán",
@@ -3311,7 +3657,11 @@
         "item_3_text": "Chỉ bạn thấy các địa chỉ trong tài khoản.",
         "item_1_icon": "truck",
         "item_2_icon": "file",
-        "item_3_icon": "lock"
+        "item_3_icon": "lock",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person pressing balm onto the cheek"
       },
       "reset_help": {
         "title": "Nếu liên kết không hoạt động",
@@ -3328,7 +3678,11 @@
         "item_3_text": "Chúng tôi không bao giờ hỏi mật khẩu qua email.",
         "item_1_icon": "mail",
         "item_2_icon": "chat",
-        "item_3_icon": "lock"
+        "item_3_icon": "lock",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person blending tint along the jaw"
       },
       "tracking_help": {
         "title": "Nếu có gì bất thường",
@@ -3347,7 +3701,11 @@
         "item_3_link_page": "contact",
         "item_1_icon": "clock",
         "item_2_icon": "swap",
-        "item_3_icon": "chat"
+        "item_3_icon": "chat",
+        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person blending tint along the jaw"
       }
     },
     "qa": {
@@ -3434,115 +3792,195 @@
         "title": "Bạn biết ai phù hợp không?",
         "text": "Hãy bảo họ gửi lời nhắn cho đội quầy.",
         "cta_label": "Liên hệ",
-        "cta_page": "contact"
+        "cta_page": "contact",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--shop-all-0.webp",
+        "image_w": "1000",
+        "image_h": "428",
+        "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "gift_guide_band": {
         "title": "Vẫn chưa chắc?",
         "text": "Viết cho đội quầy và cho chúng tôi biết quà dành cho ai.",
         "cta_label": "Liên hệ",
-        "cta_page": "contact"
+        "cta_page": "contact",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--complexion-0.webp",
+        "image_w": "1000",
+        "image_h": "428",
+        "image_alt": "Complexion products on a shelf in warm light"
       },
       "giveaway_rules_band": {
         "title": "Có câu hỏi về chương trình tặng quà?",
         "text": "Hãy viết cho đội quầy.",
         "cta_label": "Liên hệ",
-        "cta_page": "contact"
+        "cta_page": "contact",
+        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-0.webp",
+        "image_w": "1000",
+        "image_h": "562",
+        "image_alt": "A Velmae kit and bottles on a stone terrace at golden hour"
       },
       "ingredient_spotlight_band": {
         "title": "Thêm về những gì bên trong",
         "text": "Mọi sản phẩm, mọi danh sách, bằng ngôn ngữ đơn giản.",
         "cta_label": "Có gì bên trong",
-        "cta_page": "whats-in-it"
+        "cta_page": "whats-in-it",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--brow-0.webp",
+        "image_w": "1000",
+        "image_h": "428",
+        "image_alt": "Brow gel and brush on a pale shelf"
       },
       "landing_band": {
         "title": "Mua bộ sưu tập",
         "cta_label": "Mua tất cả",
-        "cta_url": "collections_all"
+        "cta_url": "collections_all",
+        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-mobile-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "quality_band": {
         "title": "Có câu hỏi về sản phẩm?",
         "text": "Hãy gửi tin nhắn cho đội ngũ tư vấn.",
-        "cta_label": "Liên hệ"
+        "cta_label": "Liên hệ",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets.webp",
+        "image_w": "2400",
+        "image_h": "1350",
+        "image_alt": "A Velmae kit and bottles on a stone terrace at golden hour"
       },
       "where_to_buy_band": {
         "title": "Tìm quầy gần bạn",
         "text": "Tìm theo thị trấn hoặc mã bưu chính.",
-        "cta_label": "Các quầy"
+        "cta_label": "Các quầy",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--sets-and-kits-0.webp",
+        "image_w": "1000",
+        "image_h": "428",
+        "image_alt": "The sample kit and bottles on a shelf"
       },
       "why_us_band": {
         "title": "Xem trên kệ",
         "text": "Mọi thứ Velmae làm ra, ở một nơi.",
-        "cta_label": "Xem tất cả"
+        "cta_label": "Xem tất cả",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "404": {
         "title": "Bắt đầu từ kệ hàng",
         "text": "Mọi loại tint, kem che khuyết điểm, son dưỡng và gel chân mày ở một nơi.",
         "cta_label": "Xem tất cả",
-        "cta_url": "collections_all"
+        "cta_url": "collections_all",
+        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp",
+        "image_w": "1536",
+        "image_h": "658",
+        "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "faq": {
         "title": "Thử tông màu dọc đường hàm",
         "text": "Tán một chút mỗi tông và nhìn phần viền dưới ánh sáng ban ngày. Bộ mẫu thử cho bạn thử ba tông trước khi quyết định.",
-        "cta_label": "Lấy bộ mẫu thử"
+        "cta_label": "Lấy bộ mẫu thử",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "The shade sample kit open on a table"
       },
       "contact": {
         "title": "Thử tông màu trực tiếp",
         "text": "Ghé một quầy để thử tint và kem che khuyết điểm trên da và so sánh các tông.",
         "cta_label": "Tìm một quầy",
-        "cta_page": "store-locator"
+        "cta_page": "store-locator",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
+        "image_w": "1536",
+        "image_h": "864",
+        "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "legal": {
         "title": "Chưa biết cần trang nào?",
         "text": "Trung tâm trợ giúp trả lời hầu hết câu hỏi về đơn hàng, đổi tông và giao hàng.",
         "cta_label": "Mở trung tâm trợ giúp",
-        "cta_page": "faq"
+        "cta_page": "faq",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "list_collections": {
         "title": "Bắt đầu từ kệ hàng",
         "text": "Mọi loại tint, kem che khuyết điểm, son dưỡng và gel chân mày ở một nơi.",
         "cta_label": "Xem tất cả",
-        "cta_url": "collections_all"
+        "cta_url": "collections_all",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "sitemap": {
         "title": "Đang tìm một tông màu?",
         "text": "Bắt đầu từ độ đậm và tông nền da, công cụ sẽ gợi ý điểm xuất phát.",
         "cta_label": "Mở công cụ chọn tông",
-        "cta_page": "shade-finder"
+        "cta_page": "shade-finder",
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Shade finder swatches on a table"
       },
       "page": {
         "title": "Chưa biết bắt đầu từ đâu?",
         "text": "Trả lời vài câu hỏi về độ đậm và tông nền da, công cụ chọn tông sẽ gợi ý điểm bắt đầu.",
         "cta_label": "Mở công cụ chọn tông",
-        "cta_page": "shade-finder"
+        "cta_page": "shade-finder",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
+        "image_w": "1536",
+        "image_h": "864",
+        "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "policy_privacy_policy": {
         "title": "Có câu hỏi về dữ liệu của bạn?",
         "text": "Hãy viết cho chúng tôi và một người trong đội sẽ trả lời qua email.",
         "cta_label": "Liên hệ đội ngũ",
-        "cta_page": "contact"
+        "cta_page": "contact",
+        "image_file": "blko-vm-_lifestyle--people--getting-ready-side-by-side.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Two people getting ready side by side"
       },
       "policy_refund_policy": {
         "title": "Chưa chắc về tông màu của bạn?",
         "text": "Bắt đầu từ độ đậm và tông nền da, công cụ chọn tông sẽ gợi ý điểm bắt đầu.",
         "cta_label": "Mở công cụ chọn tông",
-        "cta_page": "shade-finder"
+        "cta_page": "shade-finder",
+        "image_file": "blko-vm-_lifestyle--home--complexion.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Complexion products arranged in warm window light"
       },
       "policy_shipping_policy": {
         "title": "Kiện hàng bị kẹt?",
         "cta_label": "Liên hệ đội ngũ",
-        "cta_page": "contact"
+        "cta_page": "contact",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "policy_terms_of_service": {
         "title": "Có điều gì chưa rõ?",
         "text": "Trung tâm trợ giúp trả lời hầu hết câu hỏi về đơn hàng, đổi tông và giao hàng.",
         "cta_label": "Mở trung tâm trợ giúp",
-        "cta_page": "faq"
+        "cta_page": "faq",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "Cheek and lip balm in soft light"
       },
       "tracking": {
         "title": "Chưa nhận được hàng?",
         "text": "Trong lúc chờ, hãy xem cửa hàng.",
         "cta_label": "Xem tất cả",
-        "cta_url": "collections_all"
+        "cta_url": "collections_all",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "The shade sample kit open on a table"
       }
     },
     "next_links": {
@@ -3553,7 +3991,19 @@
         "item_2_name": "Chăm sóc cọ của bạn",
         "item_2_text": "Giữ cọ sạch giữa các lần dùng.",
         "item_3_name": "Da mùa đông và lớp nền",
-        "item_3_text": "Điều chỉnh bước dưỡng khi không khí khô."
+        "item_3_text": "Điều chỉnh bước dưỡng khi không khí khô.",
+        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp",
+        "item_1_image_w": "720",
+        "item_1_image_h": "900",
+        "item_1_image_alt": "Tint being applied with a fingertip",
+        "item_2_image_file": "blko-vm-crop-complexion-brush--packshot-1.webp",
+        "item_2_image_w": "820",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "The complexion brush beside a smear of tint",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp",
+        "item_3_image_w": "983",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "A drop of serum falling from a dropper"
       },
       "gift_guide_pick": {
         "title": "Chọn theo người nhận",
@@ -3568,7 +4018,31 @@
         "item_5_name": "Người chăm chút lông mày",
         "item_5_text": "Gel định hình lông mày.",
         "item_6_name": "Má và môi",
-        "item_6_text": "Son dưỡng má và môi."
+        "item_6_text": "Son dưỡng má và môi.",
+        "item_1_image_file": "blko-vm-crop-shade-sample-kit--packshot-0.webp",
+        "item_1_image_w": "819",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "The shade sample kit box with three tubes",
+        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp",
+        "item_2_image_w": "820",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "The prep and tint set in its box",
+        "item_3_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp",
+        "item_3_image_w": "819",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "The travel prep kit in its box",
+        "item_4_image_file": "blko-vm-crop-_lifestyle--programs--gift-card-0.webp",
+        "item_4_image_w": "983",
+        "item_4_image_h": "1228",
+        "item_4_image_alt": "A Velmae gift card in a pink envelope",
+        "item_5_image_file": "blko-vm-crop-brow-set-gel--on-skin-0.webp",
+        "item_5_image_w": "983",
+        "item_5_image_h": "1228",
+        "item_5_image_alt": "A person brushing a brow with gel",
+        "item_6_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-2.webp",
+        "item_6_image_w": "983",
+        "item_6_image_h": "1229",
+        "item_6_image_alt": "A person pressing balm onto the cheek"
       },
       "gift_offer_start": {
         "title": "Nơi tốt để bắt đầu",
@@ -3577,7 +4051,19 @@
         "item_2_name": "Bộ và quà tặng",
         "item_2_text": "Các sản phẩm đi cùng nhau.",
         "item_3_name": "Thẻ quà tặng",
-        "item_3_text": "Để người khác tự chọn."
+        "item_3_text": "Để người khác tự chọn.",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp",
+        "item_1_image_w": "984",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person holding a tint bottle by a window",
+        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-0.webp",
+        "item_2_image_w": "819",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "The prep and tint set in its box",
+        "item_3_image_file": "blko-vm-_lifestyle--programs--gift-card.webp",
+        "item_3_image_w": "1229",
+        "item_3_image_h": "1536",
+        "item_3_image_alt": "A Velmae gift card in a pink envelope"
       },
       "insiders_waitlist_meanwhile": {
         "title": "Trong lúc này",
@@ -3588,7 +4074,19 @@
         "item_2_page": "shade-finder",
         "item_3_name": "Sự kiện",
         "item_3_text": "Thử trực tiếp.",
-        "item_3_page": "events"
+        "item_3_page": "events",
+        "item_1_image_file": "blko-vm-crop-lip-treatment-oil--on-skin-0.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person with lip treatment oil on the lips",
+        "item_2_image_file": "blko-vm-crop-rail-brow-1.webp",
+        "item_2_image_w": "432",
+        "item_2_image_h": "576",
+        "item_2_image_alt": "Setting a brow with gel",
+        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp",
+        "item_3_image_w": "432",
+        "item_3_image_h": "576",
+        "item_3_image_alt": "Patting tint onto the cheek"
       },
       "landing_edit": {
         "title": "Bộ sưu tập",
@@ -3597,7 +4095,19 @@
         "item_2_name": "Che khuyết điểm",
         "item_2_text": "Che phủ mềm.",
         "item_3_name": "Son dưỡng",
-        "item_3_text": "Má và môi."
+        "item_3_text": "Má và môi.",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--packshot-1.webp",
+        "item_1_image_w": "820",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "The second skin tint bottle",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--packshot-1.webp",
+        "item_2_image_w": "820",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "The soft cover concealer bottle",
+        "item_3_image_file": "blko-vm-crop-cheek-lip-balm--packshot-1.webp",
+        "item_3_image_w": "820",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "Cheek and lip balm"
       },
       "press_more": {
         "title": "Trang hữu ích",
@@ -3609,7 +4119,19 @@
         "item_2_page": "planet",
         "item_3_name": "Nhật ký",
         "item_3_text": "Hướng dẫn từ đội quầy.",
-        "item_3_url": "journal"
+        "item_3_url": "journal",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person holding a glass tint bottle",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp",
+        "item_2_image_w": "984",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "A person laughing in the sun",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp",
+        "item_3_image_w": "983",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "A person checking their skin in a mirror in the morning"
       },
       "product_landing_shades": {
         "title": "Xem các tông trên da",
@@ -3618,7 +4140,19 @@
         "item_2_name": "Trung bình",
         "item_2_text": "Thử trên đường hàm với da trung bình.",
         "item_3_name": "Đậm",
-        "item_3_text": "Thử trên đường hàm với da đậm."
+        "item_3_text": "Thử trên đường hàm với da đậm.",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--jaw-test-light-0.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A jaw test of two tint stripes on light skin",
+        "item_2_image_file": "blko-vm-second-skin-tint--jaw-test-medium.webp",
+        "item_2_image_w": "1229",
+        "item_2_image_h": "1536",
+        "item_2_image_alt": "A jaw test of two tint stripes on medium skin",
+        "item_3_image_file": "blko-vm-crop-second-skin-tint--jaw-test-deep-0.webp",
+        "item_3_image_w": "983",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "A jaw test of two tint stripes on deep skin"
       },
       "reviews_more": {
         "title": "Thử một sản phẩm và cho chúng tôi biết",
@@ -3627,7 +4161,19 @@
         "item_2_name": "Kem che khuyết điểm Soft cover",
         "item_2_text": "Che phủ mềm ở nơi bạn cần.",
         "item_3_name": "Bộ mẫu thử tông màu",
-        "item_3_text": "So sánh các tông tại nhà."
+        "item_3_text": "So sánh các tông tại nhà.",
+        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp",
+        "item_1_image_w": "720",
+        "item_1_image_h": "900",
+        "item_1_image_alt": "Tint being applied with a fingertip",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp",
+        "item_2_image_w": "983",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "A person applying concealer under the eye",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp",
+        "item_3_image_w": "983",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "The shade sample kit open on a table"
       },
       "subscription_repeat": {
         "title": "Sản phẩm được đặt lặp lại",
@@ -3636,7 +4182,19 @@
         "item_2_name": "Daily moisturiser",
         "item_2_text": "Một bước nhẹ cho buổi sáng và buổi tối.",
         "item_3_name": "Melting cleansing balm",
-        "item_3_text": "Làm sạch kem tint và kem chống nắng."
+        "item_3_text": "Làm sạch kem tint và kem chống nắng.",
+        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp",
+        "item_1_image_w": "432",
+        "item_1_image_h": "576",
+        "item_1_image_alt": "Setting a brow with gel",
+        "item_2_image_file": "blko-vm-crop-rail-lip-0.webp",
+        "item_2_image_w": "432",
+        "item_2_image_h": "576",
+        "item_2_image_alt": "Lip balm on the lips",
+        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp",
+        "item_3_image_w": "432",
+        "item_3_image_h": "576",
+        "item_3_image_alt": "Patting tint onto the cheek"
       },
       "why_us_more": {
         "title": "Đọc thêm",
@@ -3645,7 +4203,19 @@
         "item_2_name": "Nhật ký",
         "item_2_text": "Các hướng dẫn ngắn về lớp nền, tông màu và chuẩn bị da.",
         "item_3_name": "Các quầy",
-        "item_3_text": "Thử tông trực tiếp."
+        "item_3_text": "Thử tông trực tiếp.",
+        "item_1_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person pressing balm onto the cheek",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp",
+        "item_2_image_w": "1000",
+        "item_2_image_h": "563",
+        "item_2_image_alt": "A person touching their skin in warm light",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp",
+        "item_3_image_w": "984",
+        "item_3_image_h": "1228",
+        "item_3_image_alt": "A person smiling by a window beside a tint bottle"
       },
       "bundle_builder_picked": {
         "title": "Muốn chúng tôi chọn giúp?",
@@ -3654,7 +4224,19 @@
         "item_2_name": "Bộ chuẩn bị du lịch",
         "item_2_text": "Kích thước nhỏ cho túi xách.",
         "item_3_name": "Ý tưởng quà tặng",
-        "item_3_text": "Theo người nhận."
+        "item_3_text": "Theo người nhận.",
+        "item_1_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp",
+        "item_1_image_w": "820",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "The prep and tint set in its box",
+        "item_2_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp",
+        "item_2_image_w": "819",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "The travel prep kit in its box",
+        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp",
+        "item_3_image_w": "720",
+        "item_3_image_h": "900",
+        "item_3_image_alt": "Cheek and lip balm applied to the lips"
       },
       "list_collections": {
         "title": "Chọn một bộ sưu tập",
@@ -3681,7 +4263,19 @@
         "item_2_text": "Bắt đầu từ độ đậm và tông nền da.",
         "item_2_page": "shade-finder",
         "item_3_name": "Đổi tông màu",
-        "item_3_url": "refund_policy"
+        "item_3_url": "refund_policy",
+        "item_1_image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
+        "item_1_image_w": "1229",
+        "item_1_image_h": "1536",
+        "item_1_image_alt": "The shade sample kit open on a table",
+        "item_2_image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
+        "item_2_image_w": "1229",
+        "item_2_image_h": "1536",
+        "item_2_image_alt": "Shade finder swatches on a table",
+        "item_3_image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp",
+        "item_3_image_w": "1229",
+        "item_3_image_h": "1536",
+        "item_3_image_alt": "A drop of tint on glass"
       },
       "search": {
         "title": "Xem thay vào đó",
@@ -3699,7 +4293,19 @@
         "item_1_name": "Kem tint Second Skin",
         "item_2_name": "Kem che khuyết điểm Soft Cover",
         "item_3_name": "Son dưỡng má và môi",
-        "item_3_text": "Một thỏi cho cả hai."
+        "item_3_text": "Một thỏi cho cả hai.",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp",
+        "item_1_image_w": "984",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person with tint on the cheek",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp",
+        "item_2_image_w": "983",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "A person applying concealer under the eye",
+        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp",
+        "item_3_image_w": "720",
+        "item_3_image_h": "900",
+        "item_3_image_alt": "Cheek and lip balm applied to the lips"
       },
       "search_empty": {
         "title": "Hoặc bắt đầu từ một bộ sưu tập",
@@ -3708,7 +4314,23 @@
         "item_2_name": "Má và môi",
         "item_2_text": "Son dưỡng và dầu dưỡng môi.",
         "item_3_name": "Chuẩn bị da",
-        "item_3_text": "Làm sạch và dưỡng ẩm."
+        "item_3_text": "Làm sạch và dưỡng ẩm.",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1229",
+        "item_1_image_alt": "A person holding a tint bottle by a window",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp",
+        "item_2_image_w": "984",
+        "item_2_image_h": "1228",
+        "item_2_image_alt": "A person smiling with a cheek and lip balm in hand",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp",
+        "item_3_image_w": "983",
+        "item_3_image_h": "1229",
+        "item_3_image_alt": "A person with skin tint bottles on a table",
+        "item_4_image_file": "blko-vm-rail-under-eye.webp",
+        "item_4_image_w": "540",
+        "item_4_image_h": "720",
+        "item_4_image_alt": "Concealer under the eye"
       },
       "sold_out": {
         "title": "Tìm tông màu theo cách khác",
@@ -3720,7 +4342,19 @@
         "item_2_page": "article-compare-shades-in-daylight",
         "item_3_name": "Tìm một quầy",
         "item_3_text": "Thử tông màu trực tiếp.",
-        "item_3_page": "store-locator"
+        "item_3_page": "store-locator",
+        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp",
+        "item_1_image_w": "432",
+        "item_1_image_h": "576",
+        "item_1_image_alt": "Setting a brow with gel",
+        "item_2_image_file": "blko-vm-crop-rail-under-eye-0.webp",
+        "item_2_image_w": "432",
+        "item_2_image_h": "576",
+        "item_2_image_alt": "Concealer under the eye",
+        "item_3_image_file": "blko-vm-crop-rail-lip-0.webp",
+        "item_3_image_w": "432",
+        "item_3_image_h": "576",
+        "item_3_image_alt": "Lip balm on the lips"
       },
       "account_next": {
         "title": "Tiếp tục",
@@ -3732,7 +4366,19 @@
         "item_2_page": "wishlist",
         "item_3_name": "Liên hệ",
         "item_3_text": "Hỏi chúng tôi về đơn hàng của bạn.",
-        "item_3_page": "contact"
+        "item_3_page": "contact",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp",
+        "item_1_image_w": "983",
+        "item_1_image_h": "1228",
+        "item_1_image_alt": "A person applying balm in a hand mirror",
+        "item_2_image_file": "blko-vm-_lifestyle--about--small-colour-lab.webp",
+        "item_2_image_w": "1536",
+        "item_2_image_h": "864",
+        "item_2_image_alt": "Shade swatches and tools on a table in the colour lab",
+        "item_3_image_file": "blko-vm-howto--brow-set-gel.webp",
+        "item_3_image_w": "720",
+        "item_3_image_h": "900",
+        "item_3_image_alt": "A person applying brow gel"
       }
     },
     "feature": {
@@ -3746,7 +4392,11 @@
         "item_2_text": "Ngày và địa điểm của các buổi trực tiếp.",
         "item_2_icon": "user",
         "cta_label": "Xem sự kiện",
-        "cta_page": "events"
+        "cta_page": "events",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp",
+        "image_w": "1000",
+        "image_h": "563",
+        "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "gift_offer_gift": {
         "title": "Quà tặng tháng này",
@@ -3757,7 +4407,11 @@
         "item_2_name": "Đi kèm việc đổi tông",
         "item_2_text": "Hỏi về việc đổi nếu tông đầu tiên chưa hợp.",
         "item_2_icon": "swap",
-        "cta_label": "Về bộ mẫu"
+        "cta_label": "Về bộ mẫu",
+        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "The shade sample kit open on a table"
       },
       "ingredient_spotlight_what": {
         "title": "Vai trò trong sản phẩm",
@@ -3772,7 +4426,11 @@
         "item_3_text": "Ghi là Squalane trên bao bì.",
         "item_3_icon": "check",
         "cta_label": "Tất cả danh sách thành phần",
-        "cta_page": "whats-in-it"
+        "cta_page": "whats-in-it",
+        "image_file": "blko-vm-crop-_lifestyle--textures--tint-drop-on-glass-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A drop of tint on glass"
       },
       "landing_match": {
         "title": "Chọn tông dưới ánh sáng ban ngày",
@@ -3783,7 +4441,11 @@
         "item_2_name": "Đổi tông",
         "item_2_text": "Nếu bản đầy đủ chưa hợp, hãy hỏi về việc đổi.",
         "item_2_icon": "swap",
-        "cta_label": "Bộ mẫu thử tông"
+        "cta_label": "Bộ mẫu thử tông",
+        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-1.webp",
+        "image_w": "984",
+        "image_h": "1228",
+        "image_alt": "The shade sample kit open on a table"
       },
       "press_about": {
         "title": "Về Velmae",
@@ -3798,7 +4460,11 @@
         "item_3_text": "Tìm nơi thử trực tiếp.",
         "item_3_icon": "pin",
         "cta_label": "Câu chuyện của chúng tôi",
-        "cta_page": "about"
+        "cta_page": "about",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp",
+        "image_w": "1000",
+        "image_h": "563",
+        "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "product_landing_wears": {
         "title": "Mặc như da thật",
@@ -3812,7 +4478,11 @@
         "item_3_name": "Kiểm tra dưới ánh sáng ban ngày",
         "item_3_text": "Mỗi tông đều được so màu bên cửa sổ.",
         "item_3_icon": "sun",
-        "cta_label": "Xem chi tiết đầy đủ"
+        "cta_label": "Xem chi tiết đầy đủ",
+        "image_file": "blko-vm-crop-howto--second-skin-tint-0.webp",
+        "image_w": "576",
+        "image_h": "720",
+        "image_alt": "Tint being applied with a fingertip"
       },
       "quality_jaw": {
         "title": "Vì sao thử ở đường hàm",
@@ -3823,7 +4493,11 @@
         "item_2_name": "Nhìn vào viền",
         "item_2_text": "Tông phù hợp sẽ không có đường viền.",
         "item_2_icon": "check",
-        "cta_label": "Cách chọn tông hoạt động"
+        "cta_label": "Cách chọn tông hoạt động",
+        "image_file": "blko-vm-second-skin-tint--jaw-test-light.webp",
+        "image_w": "1229",
+        "image_h": "1536",
+        "image_alt": "A jaw test of two tint stripes on light skin"
       },
       "regimen_flex": {
         "title": "Không phải ngày nào, bước nào cũng cần",
@@ -3834,7 +4508,11 @@
         "item_2_name": "Đổi theo mùa",
         "item_2_text": "Da mùa đông thường cần thêm kem dưỡng.",
         "item_2_icon": "swap",
-        "cta_label": "Da mùa đông và lớp nền"
+        "cta_label": "Da mùa đông và lớp nền",
+        "image_file": "blko-vm-crop-rail-under-eye-0.webp",
+        "image_w": "432",
+        "image_h": "576",
+        "image_alt": "Concealer under the eye"
       },
       "subscription_runs_out": {
         "title": "Phù hợp nhất cho thứ nhanh hết",
@@ -3848,7 +4526,11 @@
         "item_3_name": "Melting cleansing balm",
         "item_3_text": "Một bước buổi tối.",
         "item_3_icon": "drop",
-        "cta_label": "Xem sản phẩm chuẩn bị da"
+        "cta_label": "Xem sản phẩm chuẩn bị da",
+        "image_file": "blko-vm-crop-refill-serum-crop-0.webp",
+        "image_w": "486",
+        "image_h": "729",
+        "image_alt": "The barrier serum bottle"
       },
       "where_to_buy_try": {
         "title": "Thử trước khi mua",
@@ -3859,7 +4541,11 @@
         "item_2_name": "Hỏi nhân viên",
         "item_2_text": "Đội ngũ tại quầy hiểu rõ dòng sản phẩm.",
         "item_2_icon": "user",
-        "cta_label": "Bộ mẫu thử"
+        "cta_label": "Bộ mẫu thử",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-1.webp",
+        "image_w": "1000",
+        "image_h": "562",
+        "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "why_us_skin": {
         "title": "Làm ra để mặc như da thật",
@@ -3873,7 +4559,11 @@
         "item_3_name": "Nói rõ để làm gì",
         "item_3_text": "Mỗi sản phẩm một công dụng.",
         "item_3_icon": "check",
-        "cta_label": "Xem tất cả"
+        "cta_label": "Xem tất cả",
+        "image_file": "blko-vm-crop-second-skin-tint--on-skin-0.webp",
+        "image_w": "983",
+        "image_h": "1228",
+        "image_alt": "A person with tint on the cheek"
       }
     }
   }

@@ -15,6 +15,21 @@
   if vm_alt == blank and vm_img != blank
     assign vm_alt = vm_img.alt
   endif
+  assign vm_src = ''
+  assign vm_ih = ''
+  if vm_img != blank
+    assign vm_src = vm_img | image_url: width: 1200
+    assign vm_ih = vm_img.height | times: 1200 | divided_by: vm_img.width
+  elsif vm_c != blank
+    capture vm_fi
+      render 'vm-file-image', key: vm_k, field: 'image'
+    endcapture
+    assign vm_fp = vm_fi | strip | split: '|'
+    if vm_fp.size == 3
+      assign vm_src = vm_fp[0] | file_url | append: '?width=1200'
+      assign vm_ih = vm_fp[2] | times: 1200 | divided_by: vm_fp[1]
+    endif
+  endif
   assign vm_fn = 'title'
   assign vm_title = block.settings[vm_fn]
   if vm_title == blank and vm_c != blank
@@ -214,8 +229,8 @@ endif
 {%- endfor -%}
 {%- endcapture -%}
 {%- if vm_title != blank or vm_text != blank or vm_n > 0 -%}
-<section data-blko-block="vm-feature" class="vmx{% if vm_altm == 'true' %} vmx--alt{% endif %}{% if vm_img == blank %} vmx--no-media{% endif %}" style="--vmx-ratio:{{ vm_ratio }};--vmx-pos:{{ vm_pos | escape }}">
-  <div class="vmx__wrap">{%- if vm_img != blank -%}<figure class="vmx__media"><img src="{{ vm_img | image_url: width: 1200 }}" alt="{{ vm_alt | escape }}" width="1200" height="{{ vm_img.height | times: 1200 | divided_by: vm_img.width }}" loading="lazy"></figure>{%- endif -%}<div class="vmx__body">
+<section data-blko-block="vm-feature" class="vmx{% if vm_altm == 'true' %} vmx--alt{% endif %}{% if vm_src == blank %} vmx--no-media{% endif %}" style="--vmx-ratio:{{ vm_ratio }};--vmx-pos:{{ vm_pos | escape }}">
+  <div class="vmx__wrap">{%- if vm_src != blank -%}<figure class="vmx__media"><img src="{{ vm_src }}" alt="{{ vm_alt | escape }}" width="1200" height="{{ vm_ih }}" onerror="this.hidden=true" loading="lazy"></figure>{%- endif -%}<div class="vmx__body">
     {%- if vm_title != blank -%}<h2 class="vmx__title" data-vm-reveal="up">{{ vm_title | escape_once }}</h2>{%- endif -%}{%- if vm_text != blank -%}<p class="vmx__text">{{ vm_text | escape_once }}</p>{%- endif -%}{%- if vm_n > 0 -%}<ul class="vmx__list">{{ vm_items }}</ul>{%- endif -%}{%- if vm_href != blank and vm_label != blank -%}<a class="vmx__link" href="{{ vm_href }}">{{ vm_label | escape_once }}{% render 'vm-ic', name: 'arrow' %}</a>{%- endif -%}
   </div></div>
 </section>

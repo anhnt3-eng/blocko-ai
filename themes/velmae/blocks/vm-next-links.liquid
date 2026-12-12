@@ -176,8 +176,28 @@
   if vm_alt == blank and vm_img != blank
     assign vm_alt = vm_img.alt
   endif
+  assign vm_src = ''
+  assign vm_ih = ''
+  assign vm_pfx = 'item_' | append: vm_i | append: '_image'
+  if vm_img != blank
+    assign vm_src = vm_img | image_url: width: 900
+    assign vm_ih = vm_img.height | times: 900 | divided_by: vm_img.width
+  elsif vm_c != blank
+    capture vm_fi
+      render 'vm-file-image', key: vm_k, field: vm_pfx
+    endcapture
+    assign vm_fp = vm_fi | strip | split: '|'
+    if vm_fp.size == 3
+      assign vm_src = vm_fp[0] | file_url | append: '?width=900'
+      assign vm_ih = vm_fp[2] | times: 900 | divided_by: vm_fp[1]
+      if vm_alt == blank
+        assign vm_fk = vm_k | append: vm_pfx | append: '_alt'
+        assign vm_alt = vm_fk | t
+      endif
+    endif
+  endif
 -%}
-{%- if vm_name != blank and vm_href != blank -%}{%- assign vm_n = vm_n | plus: 1 -%}<li><a class="vm-nl__card{% if vm_img == blank %} vm-nl__card--noimage{% endif %}" href="{{ vm_href }}">{%- if vm_img != blank -%}<span class="vm-nl__media"><img src="{{ vm_img | image_url: width: 900 }}" alt="{{ vm_alt | escape }}" width="900" height="{{ vm_img.height | times: 900 | divided_by: vm_img.width }}" loading="lazy"></span>{%- endif -%}<span class="vm-nl__name">{{ vm_name | escape_once }}{% render 'vm-ic', name: 'arrow' %}</span>{%- if vm_text != blank -%}<span class="vm-nl__text">{{ vm_text | escape_once }}</span>{%- endif -%}</a></li>{%- endif -%}
+{%- if vm_name != blank and vm_href != blank -%}{%- assign vm_n = vm_n | plus: 1 -%}<li><a class="vm-nl__card{% if vm_src == blank %} vm-nl__card--noimage{% endif %}" href="{{ vm_href }}">{%- if vm_src != blank -%}<span class="vm-nl__media"><img src="{{ vm_src }}" alt="{{ vm_alt | escape }}" width="900" height="{{ vm_ih }}" onerror="this.hidden=true" loading="lazy"></span>{%- endif -%}<span class="vm-nl__name">{{ vm_name | escape_once }}{% render 'vm-ic', name: 'arrow' %}</span>{%- if vm_text != blank -%}<span class="vm-nl__text">{{ vm_text | escape_once }}</span>{%- endif -%}</a></li>{%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}
 {%- if vm_n > 0 -%}

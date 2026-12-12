@@ -84,6 +84,19 @@
   endif
   assign image = cfg.image
   assign image_alt = image.alt | default: ''
+  assign image_file_url = ''
+  if image == blank
+    capture fi_raw
+      render 'vm-file-image', key: pfx, field: 'image'
+    endcapture
+    assign fi_parts = fi_raw | strip | split: '|'
+    if fi_parts.size == 3
+      assign image_file_url = fi_parts[0] | file_url | append: '?width=984'
+      assign fi_alt_key = pfx | append: 'image_alt'
+      assign image_alt = fi_alt_key | t
+      assign fi_h = fi_parts[2] | times: 984 | divided_by: fi_parts[1]
+    endif
+  endif
   assign vmf_state = 'default'
 -%}
 {%- capture fields -%}
@@ -187,9 +200,9 @@
     {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
-<section data-blko-block="vm-form" class="vmf{% if image == blank %} vmf--solo{% endif %}" data-vmf data-vmf-state="{{ vmf_state }}"{% if error_text != blank %} data-vmf-error="{{ error_text | escape_once }}"{% endif %}>
+<section data-blko-block="vm-form" class="vmf{% if image == blank and image_file_url == blank %} vmf--solo{% endif %}" data-vmf data-vmf-state="{{ vmf_state }}"{% if error_text != blank %} data-vmf-error="{{ error_text | escape_once }}"{% endif %}>
   <div class="vmf__wrap">
-    {%- if image != blank -%}<figure class="vmf__media">{{ image | image_url: width: 984 | image_tag: loading: 'lazy', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
+    {%- if image_file_url != blank -%}<figure class="vmf__media"><img src="{{ image_file_url }}" alt="{{ image_alt | escape }}" width="984" height="{{ fi_h }}" loading="lazy" onerror="this.hidden=true"></figure>{%- elsif image != blank -%}<figure class="vmf__media">{{ image | image_url: width: 984 | image_tag: loading: 'lazy', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
     <div class="vmf__card">{{ card }}</div>
   </div>
 </section>

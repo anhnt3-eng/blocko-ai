@@ -1,0 +1,27 @@
+{%- doc -%}
+  Default image of a generic block, kept in Shopify Files (Content > Files) and named by a locale key.
+  Prints "filename|width|height" or nothing. The block uses the editor image first and calls this only when the picker is blank.
+  @param {string} key - locale prefix of the block copy, e.g. 'vm.page_hero.press.'
+  @param {string} field - 'image' or 'item_2_image'
+{%- enddoc -%}
+{%- liquid
+  assign vmf_out = ''
+  if key != blank and key != 'vm.page_hero.' and key != 'vm.icon_row.' and key != 'vm.image_band.' and key != 'vm.feature.' and key != 'vm.next_links.'
+    assign vmf_k = key | append: field | append: '_file'
+    assign vmf_file = vmf_k | t
+    assign vmf_low = vmf_file | downcase
+    if vmf_low contains 'translation missing' or vmf_file == blank
+      assign vmf_file = ''
+    endif
+    if vmf_file != blank
+      assign vmf_k = key | append: field | append: '_w'
+      assign vmf_w = vmf_k | t | plus: 0
+      assign vmf_k = key | append: field | append: '_h'
+      assign vmf_h = vmf_k | t | plus: 0
+      if vmf_w > 0 and vmf_h > 0
+        assign vmf_out = vmf_file | append: '|' | append: vmf_w | append: '|' | append: vmf_h
+      endif
+    endif
+  endif
+  echo vmf_out
+-%}

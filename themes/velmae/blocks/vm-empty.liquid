@@ -39,15 +39,28 @@
 
   assign terms = cfg.terms | split: ','
   assign image = cfg.image
-  if image == blank
-    assign image = collections.all.products.first.featured_image
-  endif
+  assign image_file_url = ''
   assign image_alt = image.alt | default: ''
+  if image == blank
+    capture fi_raw
+      render 'vm-file-image', key: pfx, field: 'image'
+    endcapture
+    assign fi_parts = fi_raw | strip | split: '|'
+    if fi_parts.size == 3
+      assign image_file_url = fi_parts[0] | file_url | append: '?width=984'
+      assign fi_alt_key = pfx | append: 'image_alt'
+      assign image_alt = fi_alt_key | t
+      assign fi_h = fi_parts[2] | times: 984 | divided_by: fi_parts[1]
+    else
+      assign image = collections.all.products.first.featured_image
+      assign image_alt = image.alt | default: ''
+    endif
+  endif
 -%}
 {%- if title != blank -%}
-<section data-blko-block="vm-empty" class="vme{% if image == blank %} vme--solo{% endif %}">
+<section data-blko-block="vm-empty" class="vme{% if image == blank and image_file_url == blank %} vme--solo{% endif %}">
   <div class="vme__wrap">
-    {%- if image != blank -%}<figure class="vme__media">{{ image | image_url: width: 984 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
+    {%- if image_file_url != blank -%}<figure class="vme__media"><img src="{{ image_file_url }}" alt="{{ image_alt | escape }}" width="984" height="{{ fi_h }}" loading="eager" onerror="this.hidden=true"></figure>{%- elsif image != blank -%}<figure class="vme__media">{{ image | image_url: width: 984 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
     <div class="vme__body">
       <nav class="vme__crumbs" aria-label="{{ 'vm.empty.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'vm.empty.home' | t }}</a>{%- if crumb != blank -%}<span aria-hidden="true">/</span><span>{{ crumb | escape_once }}</span>{%- endif -%}</nav>
       <span class="vme__icon">{% render 'vm-ic', name: icon %}</span>
