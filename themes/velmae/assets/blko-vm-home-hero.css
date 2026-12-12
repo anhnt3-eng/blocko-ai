@@ -19,7 +19,7 @@
 /* Copy over the photo reads on a wash of its own pair (ink on bg, or bg on ink), so any kit keeps 4.5:1 on the brightest pixel. */
 .blko-vm-home-hero--dark .blko-vm-home-hero-media::after, .blko-vm-home-hero--light .blko-vm-home-hero-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--wash) 90%, transparent) 0%, color-mix(in srgb, var(--wash) 78%, transparent) 40%, transparent 68%);
+  background: color-mix(in srgb, var(--wash) 72%, transparent);
 }
 .blko-vm-home-hero--dark { --wash: var(--blko-bg); }
 .blko-vm-home-hero--light { --wash: var(--blko-ink); }

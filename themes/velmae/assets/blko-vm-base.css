@@ -152,7 +152,7 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 .blko-vm-rating-count { color: var(--color-text-muted); }
 .blko-vm-rating-value { font-weight: inherit; }
 .blko-vm-rating--empty { min-height: 1.25em; }
-@media (forced-colors: active) { .blko-vm-stars { forced-color-adjust: none; background: linear-gradient(90deg, CanvasText var(--vm-stars), GrayText var(--vm-stars)); } }
+@media (forced-colors: active) { .blko-vm-stars { forced-color-adjust: none; background: CanvasText; } }
 
 .blko-vm-card {
   display: flex;

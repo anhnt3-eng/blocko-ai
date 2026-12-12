@@ -6,7 +6,7 @@
 .blko-vm-home-campaign-photo, .blko-vm-home-campaign-photo :is(img, svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--blko-vm-campaign-focal, center); }
 .blko-vm-home-campaign-photo .blko-vm-media-placeholder { background: var(--color-card); }
 /* Soft fade from the text side only: enough contrast for copy, the subject stays untouched. */
-.blko-vm-home-campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--blko-vm-campaign-fade-dir, 90deg), var(--blko-vm-campaign-fade) 0%, color-mix(in srgb, var(--blko-vm-campaign-fade) 50%, transparent) 30%, transparent 58%); }
+.blko-vm-home-campaign-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--blko-vm-campaign-fade); }
 .blko-vm-home-campaign-frame--dark { --blko-vm-campaign-fade: color-mix(in srgb, var(--color-background) 62%, transparent); --blko-vm-campaign-ink: var(--color-text); }
 .blko-vm-home-campaign-frame--light { --blko-vm-campaign-fade: color-mix(in srgb, var(--color-text) 48%, transparent); --blko-vm-campaign-ink: var(--color-background); }
 .blko-vm-home-campaign-frame--right { --blko-vm-campaign-fade-dir: 270deg; }

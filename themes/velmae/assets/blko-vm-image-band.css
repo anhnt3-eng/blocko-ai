@@ -1,0 +1,16 @@
+/* vm-image-band: full-bleed photo with a short line and one link, panel on the opposite side to the hero. Tokens: --blko-* only. */
+.vm-ib{position:relative;display:grid;align-items:center;min-height:clamp(340px,34vw,460px);isolation:isolate;background:var(--blko-bg-alt);color:var(--blko-ink)}
+.vm-ib__img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:var(--vm-ib-pos,50% 50%)}
+.vm-ib__wrap{box-sizing:border-box;width:100%;max-width:var(--blko-vm-page-width,1400px);margin:0 auto;padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px);display:flex;justify-content:flex-end}
+.vm-ib--left .vm-ib__wrap{justify-content:flex-start}
+.vm-ib__panel{max-width:480px;padding:clamp(24px,3vw,40px);background:var(--blko-band);color:var(--blko-band-text);border-radius:var(--blko-radius);display:grid;gap:12px}
+.vm-ib__title{margin:0;font:400 clamp(28px,3vw,40px)/1.1 var(--blko-heading-font);letter-spacing:-.015em;text-wrap:balance;color:var(--blko-band-text)}
+.vm-ib__text{margin:0;font:400 17px/1.55 var(--blko-font);color:var(--blko-band-text)}
+.vm-ib__link{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;min-height:44px;padding:0 22px;border-radius:var(--blko-radius-btn);background:var(--blko-btn);color:var(--blko-btn-text);font:600 16px/1 var(--blko-font);text-decoration:none}
+.vm-ib__link:hover{filter:brightness(1.15)}
+.vm-ib__link .vm-ic{width:18px;height:18px}
+@media (max-width:760px){.vm-ib{display:block;min-height:0}.vm-ib__img{position:static;display:block;height:min(62vw,300px);z-index:auto}.vm-ib__wrap{padding:0}.vm-ib__panel{max-width:none;border-radius:0;padding:24px 20px 28px}}
+/* inline variant: a photo inside a reading column */
+.vm-ib--inline{display:block;min-height:0;margin:clamp(24px,3vw,40px) 0;background:none}
+.vm-ib--inline .vm-ib__img{position:static;display:block;z-index:auto;width:100%;height:auto;aspect-ratio:16/8;border-radius:var(--blko-radius)}
+.vm-ib--inline figcaption{margin-top:10px;font:400 14px/1.4 var(--blko-font);color:var(--blko-meta)}

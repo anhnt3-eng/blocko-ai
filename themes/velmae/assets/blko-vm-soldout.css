@@ -1,0 +1,22 @@
+/* vm-soldout: product page state for a product with no stock. Photo, name, price, sold-out note, back-in-stock request, alternatives. Tokens: --blko-* only. */
+.vms{padding:clamp(32px,4vw,64px) 0;background:var(--blko-bg);color:var(--blko-ink)}
+.vms__wrap{box-sizing:border-box;max-width:var(--blko-vm-page-width,1400px);margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.vms__gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.vms__gallery img{height:auto;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--blko-radius);background:var(--blko-bg-alt)}
+.vms__gallery img:first-child{grid-column:1 / -1;aspect-ratio:4/3}
+.vms__body{display:grid;gap:16px;justify-items:start}
+.vms__crumbs{display:flex;gap:8px;font:400 14px/1.4 var(--blko-font);color:var(--blko-meta)}
+.vms__crumbs a{color:var(--blko-meta);text-decoration:none}
+.vms__title{margin:0;font:400 clamp(34px,4vw,54px)/1.06 var(--blko-heading-font);letter-spacing:-.02em}
+.vms__price{margin:0;font:500 22px/1.2 var(--blko-font);font-variant-numeric:tabular-nums}
+.vms__badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--blko-accent-soft);color:var(--blko-ink);font:500 15px/1.3 var(--blko-font)}
+.vms__badge .vm-ic{width:18px;height:18px;color:var(--blko-accent)}
+.vms__text{margin:0;font:400 17px/1.6 var(--blko-font);color:var(--blko-body);max-width:46ch}
+.vms__shades{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.vms__shade{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--blko-line);border-radius:999px;font:500 15px/1 var(--blko-font);color:var(--blko-body)}
+.vms__shade[data-unavailable]{text-decoration:line-through;color:var(--blko-meta)}
+.vms__shade img{height:auto;width:28px;height:28px;border-radius:50%;object-fit:cover}
+.vms__notify{display:grid;gap:10px;width:100%;max-width:480px}
+.vms__notify-row{display:flex;gap:10px}.vms__notify-row .blko-vm-input{flex:1;min-width:0}
+.vms__done[hidden]{display:none}
+@media (max-width:900px){.vms__wrap{grid-template-columns:minmax(0,1fr)}.vms__notify-row{flex-direction:column}}

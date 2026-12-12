@@ -103,8 +103,7 @@ a.blko-vm-content__card:hover .blko-vm-content__card-go svg { translate: 3px 0; 
 .blko-vm-content__status[data-state="success"] { color: var(--color-success); }
 .blko-vm-content__status p { margin: 0; color: var(--color-text); }
 .blko-vm-content [type="search"]::-webkit-search-cancel-button {
-  appearance: none; width: 14px; height: 14px; cursor: pointer;
-  background: linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+  cursor: pointer;
 }
 
 /* Chips for topics, tags and quick links */

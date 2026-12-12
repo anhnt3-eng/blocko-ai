@@ -62,7 +62,7 @@
 .blko-vm-product .blko-vm-chip[aria-checked="true"] .blko-vm-chip-face { outline:1px solid var(--color-text); outline-offset:3px; }
 .blko-vm-product .blko-vm-chip--text { grid-column:span 3; }
 .blko-vm-product .blko-vm-chip--text .blko-vm-chip-face { border-radius:30px; min-height:36px; }
-.blko-vm-product .blko-vm-chip[data-available="false"] .blko-vm-chip-face { background:linear-gradient(to top right, transparent calc(50% - .5px), var(--color-text-muted) 50%, transparent calc(50% + .5px)), var(--blko-vm-swatch, var(--color-card)); }
+.blko-vm-product .blko-vm-chip[data-available="false"] .blko-vm-chip-face { position:relative;overflow:hidden;background:var(--blko-vm-swatch, var(--color-card)); }
 .blko-vm-product [data-vm-native], .blko-vm-product [data-vm-plans] { display:grid; gap:6px; margin-block:16px; }
 .blko-vm-product-options { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-block:16px; }
 .blko-vm-product-options[hidden] { display:none; }
@@ -231,3 +231,5 @@ label.blko-vm-product-option, .blko-vm-product-option--plan > label { display:gr
 .blko-vm-product-policies p { margin:0; }
 .blko-vm-product-policies strong { color:var(--color-text); font-weight:500; }
 .blko-vm-product-tagline { margin:6px 0 0; color:var(--color-text-muted); font-size:15px; }
+
+.blko-vm-product .blko-vm-chip[data-available="false"] .blko-vm-chip-face::after{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:1px;background:var(--color-text-muted);transform:rotate(-45deg)}
