@@ -96,7 +96,8 @@
   assign t_font_body = '"Rethink Sans", system-ui, sans-serif'
   if t_font_obj.family != blank
     assign t_fallback = t_font_obj.fallback_families | default: 'sans-serif'
-    assign t_font_body = t_font_obj.family | prepend: '"' | append: '", "Rethink Sans", system-ui, ' | append: t_fallback
+    assign t_family = t_font_obj.family | remove: '"' | remove: "'" | strip
+    assign t_font_body = t_family | prepend: '"' | append: '", "Rethink Sans", system-ui, ' | append: t_fallback
   endif
   assign t_font_heading = '"Libre Caslon Display", Georgia, "Times New Roman", serif'
 -%}
