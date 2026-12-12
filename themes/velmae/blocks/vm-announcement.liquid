@@ -4,8 +4,14 @@
   assign ann_ship = settings.free_shipping_threshold | default: 0 | plus: 0
   assign ann_days = settings.shade_swap_days | default: 0 | plus: 0
   assign ann_amount = ann_ship | times: 100 | money_without_trailing_zeros
-  assign ann_text = ''
-  if ann_ship > 0 and ann_days > 0
+  assign ann_text = settings.announcement_text | default: '' | strip
+  assign ann_custom = false
+  if ann_text != blank
+    assign ann_custom = true
+  endif
+  if ann_custom
+    assign ann_text = ann_text
+  elsif ann_ship > 0 and ann_days > 0
     assign ann_text = 'vm.announcement.message' | t: amount: ann_amount, days: ann_days
   elsif ann_ship > 0
     assign ann_text = 'vm.announcement.message_ship' | t: amount: ann_amount

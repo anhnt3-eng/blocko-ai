@@ -44,6 +44,11 @@
     "name": "Store rules",
     "settings": [
       {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement bar text on the home page (blank = built from the shipping and swap claims below, hidden when those are blank)"
+      },
+      {
         "type": "number",
         "id": "free_shipping_threshold",
         "label": "Free shipping from (whole units, blank hides the claim)"

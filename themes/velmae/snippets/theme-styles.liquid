@@ -91,11 +91,14 @@
     assign t_radius_btn = '999px'
   endif
 
+  # Rethink Sans: the font_picker value when Canvas resolves it to a font object, else the file in Files. A string or blank value must never produce `font-family: "", ` (invalid, falls to Times).
+  assign t_font_obj = settings.font_body
   assign t_font_body = '"Rethink Sans", system-ui, sans-serif'
-  if settings.font_body != blank
-    assign t_font_body = settings.font_body.family | prepend: '"' | append: '", ' | append: settings.font_body.fallback_families
+  if t_font_obj.family != blank
+    assign t_fallback = t_font_obj.fallback_families | default: 'sans-serif'
+    assign t_font_body = t_font_obj.family | prepend: '"' | append: '", "Rethink Sans", system-ui, ' | append: t_fallback
   endif
-  assign t_font_heading = '"Libre Caslon Display", system-ui, sans-serif'
+  assign t_font_heading = '"Libre Caslon Display", Georgia, "Times New Roman", serif'
 -%}
 <style>
   {%- capture font_caslon -%}{%- render 'blko-img-url', name: 'blko-vm-caslon.woff2' -%}{%- endcapture -%}
@@ -105,9 +108,16 @@
     font-weight: 400;
     font-display: swap;
   }
-  {%- if settings.font_body != blank -%}
-    {{ settings.font_body | font_face: font_display: 'swap' }}
-    {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
+  {%- capture font_rethink -%}{%- render 'blko-img-url', name: 'blko-vm-rethink.woff2' -%}{%- endcapture -%}
+  @font-face {
+    font-family: "Rethink Sans";
+    src: url({{ font_rethink | strip }}) format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+  }
+  {%- if t_font_obj.family != blank -%}
+    {{ t_font_obj | font_face: font_display: 'swap' }}
+    {%- assign font_body_bold = t_font_obj | font_modify: 'weight', 'bold' -%}
     {{ font_body_bold | font_face: font_display: 'swap' }}
   {%- endif -%}
   :root {

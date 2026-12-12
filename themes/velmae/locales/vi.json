@@ -747,7 +747,7 @@
       "breadcrumb": "Đường dẫn",
       "home": "Trang chủ",
       "talk_to_the_counter": "Liên hệ với chúng tôi",
-      "bring_us_your_shade_questions": "Gửi câu hỏi, thông tin đơn hàng hoặc yêu cầu đổi hàng cho chúng tôi.",
+      "bring_us_your_shade_questions": "Gửi cho chúng tôi câu hỏi, thông tin đơn hàng hoặc yêu cầu đổi trả.",
       "jump_to_the_message_form": "Đến biểu mẫu tin nhắn",
       "quick_help": "Hỗ trợ nhanh",
       "track_an_order": "Theo dõi đơn hàng",
@@ -2626,24 +2626,16 @@
       "cart_empty": {
         "crumb": "Giỏ hàng",
         "title": "Giỏ hàng của bạn đang trống",
-        "text": "Thêm một sản phẩm và nó sẽ chờ ở đây. Chưa biết bắt đầu từ đâu? Hãy thử công cụ chọn tông màu.",
+        "text": "Thêm sản phẩm và nó sẽ chờ bạn ở đây.",
         "shop_all": "Xem tất cả",
-        "finder": "Tìm tông của bạn",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
-        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity"
+        "finder": "Tìm tông của bạn"
       },
       "search_empty": {
         "crumb": "Tìm kiếm",
         "title": "Chúng tôi không tìm thấy kết quả nào",
         "text": "Hãy kiểm tra chính tả hoặc thử một từ ngắn hơn.",
         "shop_all": "Xem tất cả",
-        "finder": "Tìm tông của bạn",
-        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp",
-        "image_w": "1000",
-        "image_h": "562",
-        "image_alt": "A person touching their skin in warm light"
+        "finder": "Tìm tông của bạn"
       }
     },
     "hub": {

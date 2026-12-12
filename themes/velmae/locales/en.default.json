@@ -747,7 +747,7 @@
       "breadcrumb": "Breadcrumb",
       "home": "Home",
       "talk_to_the_counter": "Contact us",
-      "bring_us_your_shade_questions": "Bring us your questions, order details or a swap request.",
+      "bring_us_your_shade_questions": "Bring us your questions, order details or a return request.",
       "jump_to_the_message_form": "Jump to the message form",
       "quick_help": "Quick help",
       "track_an_order": "Track an order",
@@ -2626,24 +2626,16 @@
       "cart_empty": {
         "crumb": "Bag",
         "title": "Your bag is empty",
-        "text": "Add a product and it waits here. Not sure where to start? Try the shade finder.",
+        "text": "Add a product and it waits here.",
         "shop_all": "Shop all",
-        "finder": "Find your shade",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
-        "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity"
+        "finder": "Find your shade"
       },
       "search_empty": {
         "crumb": "Search",
         "title": "We found nothing for that",
         "text": "Check the spelling or try a shorter word.",
         "shop_all": "Shop all",
-        "finder": "Find your shade",
-        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp",
-        "image_w": "1000",
-        "image_h": "562",
-        "image_alt": "A person touching their skin in warm light"
+        "finder": "Find your shade"
       }
     },
     "hub": {

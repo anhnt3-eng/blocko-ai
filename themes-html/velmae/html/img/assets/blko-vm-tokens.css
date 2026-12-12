@@ -24,7 +24,7 @@
   --blko-radius: 8px;
   --blko-radius-btn: 8px;
   --blko-font: "Rethink Sans", system-ui, sans-serif;
-  --blko-heading-font: "Libre Caslon Display", system-ui, sans-serif;
+  --blko-heading-font: "Libre Caslon Display", Georgia, "Times New Roman", serif;
 }
 /* Velmae names -> --blko-* (brand-kit-tokens T2). Every Velmae colour, font and radius variable is declared here and nowhere else. */
 .blko-vm-theme {
