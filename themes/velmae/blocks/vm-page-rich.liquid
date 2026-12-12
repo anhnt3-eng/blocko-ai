@@ -301,7 +301,7 @@
 {%- if vm_prose != blank -%}
 <section data-blko-block="vm-page-rich" class="vm-pr{% if vm_n == 0 and vm_help == false %} vm-pr--solo{% endif %}">
   <div class="vm-pr__wrap">
-    <article class="vm-pr__prose" data-vm-prose>{{ vm_prose }}</article>
+    <article class="vm-pr__prose" data-vm-prose>{{ vm_prose }}</article>{%- if template.suffix == 'faq' -%}{%- render 'json-ld-faq', html: vm_prose -%}{%- endif -%}
     {%- if vm_n > 0 or vm_help -%}
     <aside class="vm-pr__aside" aria-label="{{ 'vm.page_rich.ui.aside' | t }}">
       {%- if vm_n > 0 -%}<nav class="vm-pr__card" aria-label="{{ 'vm.page_rich.ui.related' | t }}"><h2 class="vm-pr__card-title">{%- if vm_rtitle != blank -%}{{ vm_rtitle | escape_once }}{%- else -%}{{ 'vm.page_rich.ui.related_title' | t }}{%- endif -%}</h2><ul class="vm-pr__related">{{ vm_items }}</ul></nav>{%- endif -%}

@@ -74,6 +74,43 @@ Source: `themes-html/velmae/html` (63 pages). Dialect: Canvas (no sections/, no 
 Product media (packshots, on-skin, swatches, shade images) come from the store's product data, not from the theme. List: see `themes-data/velmae/files-manifest.json` for shipped files; the rest are store product images (41 files, all `blko-vm-<product>--*.webp`).
 
 ## Classes not in Liquid
+- blko-vm-events__chips: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__date: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__day: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__empty: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__kind: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__month: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__past: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__pulse: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__row--full: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__row--past: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__status: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-events__status--few: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-pp-chip: HTML-only, demo events with dates, kinds, seats-left status and a past list; Liquid lists only events the merchant types in theme settings (plain rows), no invented dates or availability
+- blko-vm-promotions-code: HTML-only, demo promo code tile (KITBACK8, $8); codes are a claim, the merchant states offers through settings
+- blko-vm-promotions-code__value: HTML-only, demo promo code tile (KITBACK8, $8); codes are a claim, the merchant states offers through settings
+- blko-vm-promotions-tile--code: HTML-only, demo promo code tile (KITBACK8, $8); codes are a claim, the merchant states offers through settings
+- blko-vm-promotions-progress: HTML-only, demo free-shipping progress bar with a $45 threshold; the real threshold bar lives in the cart (vm-cart-offers, setting)
+- blko-vm-recycling-parts: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part--back: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part--bin: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part--waste: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part__bin: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part__no: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part__what: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-part__where: HTML-only, demo per-product part list (materials and which bin); invented material claims, the Liquid guide shows steps only
+- blko-vm-recycling-form__select: HTML-only, demo "how many empties" bands inside the mail-back form; the mail-back promise is dropped (C105), the real form stays a plain contact form
+- blko-vm-affiliates-kit__item: HTML-only, demo kit contents list; Liquid shows the real products as shots (affiliates-kit__shot)
+- blko-vm-affiliates-kit__list: HTML-only, demo kit contents list; Liquid shows the real products as shots (affiliates-kit__shot)
+- blko-vm-affiliates-kit__note: HTML-only, demo kit contents list; Liquid shows the real products as shots (affiliates-kit__shot)
+- vm-ib--inline: HTML-only, inline figure injected inside the policy prose; policy bodies are the merchant text, never edited
+- blko-vm-components-index: HTML-only, HTML-only preview boards (components index, ?states pickers)
+- states-grid: HTML-only, HTML-only preview boards (components index, ?states pickers)
+- states-heading: HTML-only, HTML-only preview boards (components index, ?states pickers)
+- states-label: HTML-only, HTML-only preview boards (components index, ?states pickers)
+- states-page: HTML-only, HTML-only preview boards (components index, ?states pickers)
+- vm-page-states: HTML-only, HTML-only preview boards (components index, ?states pickers)
 Only classes built by JS (review list) are absent from Liquid. Check 1 of parity lists them.
 
 ## Store claims and demo content (2026-12-11)

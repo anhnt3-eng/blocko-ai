@@ -1,0 +1,30 @@
+{%- doc -%}
+  FAQPage JSON-LD built from the Q&A the page actually renders.
+  Reads merchant HTML: <details><summary>Q</summary>A</details>, or a heading (h2 to h4) followed by its answer.
+  @param {string} html - the rendered page body
+{%- enddoc -%}
+{%- liquid
+  assign faq_src = html | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>'
+  assign faq_src = faq_src | replace: '<details', '<h3' | replace: '<summary', '<i' | replace: '</summary>', '</i></h3>' | replace: '</details>', ''
+  assign faq_parts = faq_src | split: '<h3'
+  assign faq_items = ''
+  assign faq_count = 0
+  for part in faq_parts offset: 1
+    if part contains '</h3>'
+      assign faq_q = part | split: '</h3>' | first | strip_html | strip
+      assign faq_a = part | split: '</h3>' | last | strip_html | strip | strip_newlines
+      if faq_q != blank and faq_a != blank
+        assign faq_count = faq_count | plus: 1
+        assign faq_q_json = faq_q | json
+        assign faq_a_json = faq_a | json
+        if faq_count > 1
+          assign faq_items = faq_items | append: ','
+        endif
+        assign faq_items = faq_items | append: '{"@type":"Question","name":' | append: faq_q_json | append: ',"acceptedAnswer":{"@type":"Answer","text":' | append: faq_a_json | append: '}}'
+      endif
+    endif
+  endfor
+-%}
+{%- if faq_count > 0 -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_items }}]}</script>
+{%- endif -%}

@@ -1848,7 +1848,14 @@
         "layout/theme",
         "templates/404",
         "templates/cart",
+        "templates/customers/account",
+        "templates/customers/activate_account",
+        "templates/customers/addresses",
+        "templates/customers/login",
+        "templates/customers/register",
+        "templates/customers/reset_password",
         "templates/list-collections",
+        "templates/page.account",
         "templates/page.ambassador",
         "templates/page.bundle-builder",
         "templates/page.careers",
@@ -1862,6 +1869,7 @@
         "templates/page.insiders-waitlist",
         "templates/page.landing",
         "templates/page.legal",
+        "templates/page.order-tracking",
         "templates/page.press",
         "templates/page.privacy-request",
         "templates/page.product-landing",
@@ -1916,6 +1924,7 @@
         "templates/page.ingredient-spotlight",
         "templates/page.landing",
         "templates/page.legal",
+        "templates/page.order-tracking",
         "templates/page.quality",
         "templates/page.sitemap",
         "templates/page.where-to-buy",
@@ -2096,6 +2105,9 @@
       "name": "Next links",
       "templates": [
         "templates/cart",
+        "templates/customers/account",
+        "templates/customers/order",
+        "templates/page.account",
         "templates/page.bundle-builder",
         "templates/page.education",
         "templates/page.gift-guide",
@@ -2298,8 +2310,16 @@
       "name": "Page hero",
       "templates": [
         "layout/theme",
+        "templates/customers/account",
+        "templates/customers/activate_account",
+        "templates/customers/addresses",
+        "templates/customers/login",
+        "templates/customers/order",
+        "templates/customers/register",
+        "templates/customers/reset_password",
         "templates/list-collections",
         "templates/page",
+        "templates/page.account",
         "templates/page.ambassador",
         "templates/page.bundle-builder",
         "templates/page.careers",
@@ -2314,6 +2334,7 @@
         "templates/page.insiders-waitlist",
         "templates/page.landing",
         "templates/page.legal",
+        "templates/page.order-tracking",
         "templates/page.pages",
         "templates/page.press",
         "templates/page.privacy-request",
@@ -2470,6 +2491,7 @@
         "templates/page.why-us"
       ],
       "snippets": [
+        "json-ld-faq",
         "vm-asset",
         "vm-ic"
       ],
@@ -4561,8 +4583,8 @@
         "vm-ic"
       ],
       "product": {
-        "images": 1,
         "description": true,
+        "images": 1,
         "media_count": true,
         "variants": true
       },

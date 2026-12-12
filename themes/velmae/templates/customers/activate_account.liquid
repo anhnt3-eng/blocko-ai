@@ -1,2 +1,3 @@
-{%- comment -%} Frames this template still needs (generic blocks): vm-page-hero (above), vm-icon-row. {%- endcomment -%}
+{% block 'vm-page-hero', copy: 'account_activate', compact: true %}{% endblock %}
 {% block 'vm-customer-activate' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'account_keeps', cols: '2', alt: true %}{% endblock %}

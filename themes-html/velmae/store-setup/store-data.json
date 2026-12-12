@@ -828,5 +828,236 @@
    "needed": "optional"
   }
  ],
- "customer_accounts_mode": "setting in theme settings: new (default) or classic; classic shows theme forms"
+ "customer_accounts_mode": "setting in theme settings: new (default) or classic; classic shows theme forms",
+ "pages_needed": {
+  "store": "blocko-beauty",
+  "source": ".blocko-beauty-import/audit.md (2026-12-10); live not re-checked",
+  "rows": [
+   {
+    "handle": "about",
+    "template": "page.about",
+    "store_has_page": false
+   },
+   {
+    "handle": "account",
+    "template": "page.account",
+    "store_has_page": false
+   },
+   {
+    "handle": "affiliates",
+    "template": "page.affiliates",
+    "store_has_page": false
+   },
+   {
+    "handle": "ambassador",
+    "template": "page.ambassador",
+    "store_has_page": false
+   },
+   {
+    "handle": "bundle-builder",
+    "template": "page.bundle-builder",
+    "store_has_page": false
+   },
+   {
+    "handle": "careers",
+    "template": "page.careers",
+    "store_has_page": true
+   },
+   {
+    "handle": "coming-soon",
+    "template": "page.coming-soon",
+    "store_has_page": false
+   },
+   {
+    "handle": "contact",
+    "template": "page.contact",
+    "store_has_page": true
+   },
+   {
+    "handle": "education",
+    "template": "page.education",
+    "store_has_page": false
+   },
+   {
+    "handle": "events",
+    "template": "page.events",
+    "store_has_page": false
+   },
+   {
+    "handle": "faq",
+    "template": "page.faq",
+    "store_has_page": true
+   },
+   {
+    "handle": "gift-guide",
+    "template": "page.gift-guide",
+    "store_has_page": false
+   },
+   {
+    "handle": "gift-offer",
+    "template": "page.gift-offer",
+    "store_has_page": false
+   },
+   {
+    "handle": "giveaway-rules",
+    "template": "page.giveaway-rules",
+    "store_has_page": false
+   },
+   {
+    "handle": "guarantee",
+    "template": "page.guarantee",
+    "store_has_page": false
+   },
+   {
+    "handle": "ingredient-spotlight",
+    "template": "page.ingredient-spotlight",
+    "store_has_page": false
+   },
+   {
+    "handle": "insiders-waitlist",
+    "template": "page.insiders-waitlist",
+    "store_has_page": false
+   },
+   {
+    "handle": "landing",
+    "template": "page.landing",
+    "store_has_page": false
+   },
+   {
+    "handle": "legal",
+    "template": "page.legal",
+    "store_has_page": false
+   },
+   {
+    "handle": "order-tracking",
+    "template": "page.order-tracking",
+    "store_has_page": false
+   },
+   {
+    "handle": "pages",
+    "template": "page.pages",
+    "store_has_page": false
+   },
+   {
+    "handle": "planet",
+    "template": "page.planet",
+    "store_has_page": false
+   },
+   {
+    "handle": "press",
+    "template": "page.press",
+    "store_has_page": false
+   },
+   {
+    "handle": "privacy-request",
+    "template": "page.privacy-request",
+    "store_has_page": false
+   },
+   {
+    "handle": "pro",
+    "template": "page.pro",
+    "store_has_page": false
+   },
+   {
+    "handle": "product-landing",
+    "template": "page.product-landing",
+    "store_has_page": false
+   },
+   {
+    "handle": "promotions",
+    "template": "page.promotions",
+    "store_has_page": false
+   },
+   {
+    "handle": "quality",
+    "template": "page.quality",
+    "store_has_page": false
+   },
+   {
+    "handle": "recycling",
+    "template": "page.recycling",
+    "store_has_page": false
+   },
+   {
+    "handle": "refer",
+    "template": "page.refer",
+    "store_has_page": false
+   },
+   {
+    "handle": "refill",
+    "template": "page.refill",
+    "store_has_page": false
+   },
+   {
+    "handle": "regimen",
+    "template": "page.regimen",
+    "store_has_page": false
+   },
+   {
+    "handle": "reviews",
+    "template": "page.reviews",
+    "store_has_page": false
+   },
+   {
+    "handle": "shade-finder",
+    "template": "page.shade-finder",
+    "store_has_page": false
+   },
+   {
+    "handle": "shades",
+    "template": "page.shades",
+    "store_has_page": false
+   },
+   {
+    "handle": "signup",
+    "template": "page.signup",
+    "store_has_page": false
+   },
+   {
+    "handle": "sitemap",
+    "template": "page.sitemap",
+    "store_has_page": false
+   },
+   {
+    "handle": "store-locator",
+    "template": "page.store-locator",
+    "store_has_page": true
+   },
+   {
+    "handle": "student",
+    "template": "page.student",
+    "store_has_page": false
+   },
+   {
+    "handle": "subscription",
+    "template": "page.subscription",
+    "store_has_page": false
+   },
+   {
+    "handle": "whats-in-it",
+    "template": "page.whats-in-it",
+    "store_has_page": false
+   },
+   {
+    "handle": "where-to-buy",
+    "template": "page.where-to-buy",
+    "store_has_page": false
+   },
+   {
+    "handle": "wholesale",
+    "template": "page.wholesale",
+    "store_has_page": false
+   },
+   {
+    "handle": "why-us",
+    "template": "page.why-us",
+    "store_has_page": false
+   },
+   {
+    "handle": "wishlist",
+    "template": "page.wishlist",
+    "store_has_page": false
+   }
+  ]
+ }
 }

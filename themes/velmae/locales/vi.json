@@ -2022,7 +2022,6 @@
         "fact_1_text": "Tông chọn dưới ánh sáng ban ngày",
         "fact_1_icon": "sun",
         "action_1_label": "Mua bộ sưu tập",
-        "action_1_collection": "complexion",
         "action_2_label": "Tìm tông của bạn",
         "action_2_page": "shade-finder"
       },
@@ -2204,6 +2203,38 @@
       "policy_terms_of_service": {
         "title": "Điều khoản dịch vụ",
         "lede": "Các điều khoản này áp dụng khi bạn dùng cửa hàng và khi bạn mua từ Velmae. Khi đặt hàng, bạn đồng ý với các điều khoản đó."
+      },
+      "login": {
+        "title": "Đăng nhập",
+        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng."
+      },
+      "register": {
+        "title": "Tạo tài khoản",
+        "lede": "Xem sản phẩm bạn đã đặt và theo dõi trạng thái đơn hàng."
+      },
+      "account": {
+        "title": "Tài khoản của bạn",
+        "lede": "Xem đơn hàng cũ và quản lý thông tin giao hàng."
+      },
+      "account_order": {
+        "title": "Đơn hàng {{ name }}",
+        "lede": "Đặt ngày {{ date }}."
+      },
+      "account_addresses": {
+        "title": "Địa chỉ của bạn",
+        "lede": "Lưu nơi bạn nhận hàng và chọn địa chỉ thanh toán ưu tiên."
+      },
+      "account_activate": {
+        "title": "Kích hoạt tài khoản",
+        "lede": "Chọn mật khẩu để hoàn tất và xem đơn hàng ở một nơi."
+      },
+      "account_reset_password": {
+        "title": "Đặt lại mật khẩu",
+        "lede": "Chọn mật khẩu mới và bạn có thể vào lại tài khoản."
+      },
+      "order_tracking": {
+        "title": "Theo dõi đơn hàng",
+        "lede": "Tìm kiện hàng của bạn, từ email vận chuyển đến cập nhật mới nhất của hãng vận chuyển."
       }
     },
     "page_rich": {
@@ -2735,7 +2766,6 @@
         "item_2_text": "Thử các tông trước khi chọn bản đầy đủ.",
         "item_2_icon": "box",
         "item_2_link_label": "Bộ mẫu",
-        "item_2_link_product": "shade-sample-kit",
         "item_3_name": "Đọc nhật ký",
         "item_3_text": "Hướng dẫn ngắn về lớp nền, tông và dưỡng da.",
         "item_3_icon": "book",
@@ -2774,8 +2804,7 @@
         "item_3_name": "Thẻ quà tặng qua email",
         "item_3_text": "Thẻ quà tặng được gửi qua email.",
         "item_3_icon": "mail",
-        "item_3_link_label": "Thẻ quà tặng",
-        "item_3_link_product": "gift-card"
+        "item_3_link_label": "Thẻ quà tặng"
       },
       "gift_offer_how": {
         "title": "Ưu đãi hoạt động thế nào",
@@ -2822,17 +2851,14 @@
         "item_1_text": "Lớp nền mỏng nhẹ với nhiều tông.",
         "item_1_icon": "drop",
         "item_1_link_label": "Mua",
-        "item_1_link_product": "second-skin-tint",
         "item_2_name": "Soft cover concealer",
         "item_2_text": "Che phủ đúng nơi bạn muốn.",
         "item_2_icon": "eye",
         "item_2_link_label": "Mua",
-        "item_2_link_product": "soft-cover-concealer",
         "item_3_name": "Son dưỡng má và môi",
         "item_3_text": "Một thỏi dùng cho cả hai.",
         "item_3_icon": "heart",
-        "item_3_link_label": "Mua",
-        "item_3_link_product": "cheek-lip-balm"
+        "item_3_link_label": "Mua"
       },
       "press_how": {
         "title": "Cách liên hệ",
@@ -3101,7 +3127,6 @@
         "item_2_name": "Thử ba tông màu",
         "item_2_icon": "box",
         "item_2_link_label": "Bộ mẫu thử",
-        "item_2_link_product": "shade-sample-kit",
         "item_3_name": "Hỏi một người thật",
         "item_3_icon": "chat",
         "item_3_link_label": "Liên hệ chúng tôi",
@@ -3113,7 +3138,6 @@
         "item_1_name": "Thử ba tông cùng lúc",
         "item_1_icon": "swatch",
         "item_1_link_label": "Lấy bộ mẫu thử",
-        "item_1_link_product": "shade-sample-kit",
         "item_2_name": "Kiểm tra dưới ánh sáng ban ngày",
         "item_2_icon": "sun",
         "item_2_text": "Tán dọc đường hàm và nhìn phần viền bên cửa sổ.",
@@ -3239,6 +3263,91 @@
         "item_3_icon": "chat",
         "item_3_link_label": "Liên hệ chúng tôi",
         "item_3_link_page": "contact"
+      },
+      "account_keeps": {
+        "title": "Tài khoản lưu giữ gì",
+        "lede": "Mọi thứ bạn cần sau đơn hàng đầu tiên.",
+        "item_1_name": "Trạng thái đơn hàng",
+        "item_1_text": "Theo dõi từng kiện hàng từ email vận chuyển.",
+        "item_1_link_label": "Theo dõi đơn hàng",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Sản phẩm đã lưu",
+        "item_2_text": "Những sản phẩm bạn còn đang cân nhắc.",
+        "item_2_link_label": "Sản phẩm đã lưu",
+        "item_2_link_page": "wishlist",
+        "item_1_icon": "package",
+        "item_2_icon": "heart"
+      },
+      "account_home": {
+        "title": "Mọi thứ ở một nơi",
+        "lede": "Đơn hàng và thông tin của bạn được lưu trong tài khoản.",
+        "item_1_name": "Đơn hàng",
+        "item_1_text": "Theo dõi kiện hàng hoặc xem lại đơn cũ.",
+        "item_1_link_label": "Theo dõi đơn hàng",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Sản phẩm đã lưu",
+        "item_2_text": "Giữ lại những sản phẩm bạn đang cân nhắc.",
+        "item_2_link_label": "Sản phẩm đã lưu",
+        "item_2_link_page": "wishlist",
+        "item_3_name": "Đổi trả",
+        "item_3_text": "Xem cách đổi trả hoạt động.",
+        "item_3_link_label": "Chính sách hoàn tiền",
+        "item_3_link_url": "refund_policy",
+        "item_4_name": "Thông tin giao hàng",
+        "item_4_text": "Quản lý địa chỉ để thanh toán nhanh hơn.",
+        "item_1_icon": "package",
+        "item_2_icon": "heart",
+        "item_3_icon": "swap",
+        "item_4_icon": "pin"
+      },
+      "addresses_used": {
+        "title": "Dùng khi thanh toán",
+        "lede": "Thông tin đã lưu giúp đơn tiếp theo nhanh hơn.",
+        "item_1_name": "Giao hàng",
+        "item_1_text": "Chọn địa chỉ đã lưu thay vì nhập lại.",
+        "item_2_name": "Thanh toán",
+        "item_2_text": "Dùng cùng địa chỉ hoặc một địa chỉ khác.",
+        "item_3_name": "Riêng tư",
+        "item_3_text": "Chỉ bạn thấy các địa chỉ trong tài khoản.",
+        "item_1_icon": "truck",
+        "item_2_icon": "file",
+        "item_3_icon": "lock"
+      },
+      "reset_help": {
+        "title": "Nếu liên kết không hoạt động",
+        "lede": "Liên kết đặt lại chỉ dùng được một lần rồi hết hạn.",
+        "item_1_name": "Yêu cầu liên kết mới",
+        "item_1_text": "Quay lại trang đăng nhập và chọn Quên mật khẩu.",
+        "item_1_link_label": "Đăng nhập",
+        "item_1_link_url": "login",
+        "item_2_name": "Hỏi một người",
+        "item_2_text": "Đội ngũ có thể hỗ trợ truy cập tài khoản.",
+        "item_2_link_label": "Liên hệ",
+        "item_2_link_page": "contact",
+        "item_3_name": "Giữ bí mật",
+        "item_3_text": "Chúng tôi không bao giờ hỏi mật khẩu qua email.",
+        "item_1_icon": "mail",
+        "item_2_icon": "chat",
+        "item_3_icon": "lock"
+      },
+      "tracking_help": {
+        "title": "Nếu có gì bất thường",
+        "lede": "Chúng tôi muốn biết sớm.",
+        "item_1_name": "Theo dõi không cập nhật",
+        "item_1_text": "Liên hệ để chúng tôi xem xét gửi lại hoặc hoàn tiền.",
+        "item_1_link_label": "Chính sách vận chuyển",
+        "item_1_link_url": "shipping_policy",
+        "item_2_name": "Sai sản phẩm",
+        "item_2_text": "Xem cách đổi trả hoạt động.",
+        "item_2_link_label": "Chính sách hoàn tiền",
+        "item_2_link_url": "refund_policy",
+        "item_3_name": "Nói chuyện với một người",
+        "item_3_text": "Gửi số đơn hàng và chúng tôi sẽ hỗ trợ.",
+        "item_3_link_label": "Liên hệ",
+        "item_3_link_page": "contact",
+        "item_1_icon": "clock",
+        "item_2_icon": "swap",
+        "item_3_icon": "chat"
       }
     },
     "qa": {
@@ -3374,8 +3483,7 @@
       "faq": {
         "title": "Thử tông màu dọc đường hàm",
         "text": "Tán một chút mỗi tông và nhìn phần viền dưới ánh sáng ban ngày. Bộ mẫu thử cho bạn thử ba tông trước khi quyết định.",
-        "cta_label": "Lấy bộ mẫu thử",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "Lấy bộ mẫu thử"
       },
       "contact": {
         "title": "Thử tông màu trực tiếp",
@@ -3429,6 +3537,12 @@
         "text": "Trung tâm trợ giúp trả lời hầu hết câu hỏi về đơn hàng, đổi tông và giao hàng.",
         "cta_label": "Mở trung tâm trợ giúp",
         "cta_page": "faq"
+      },
+      "tracking": {
+        "title": "Chưa nhận được hàng?",
+        "text": "Trong lúc chờ, hãy xem cửa hàng.",
+        "cta_label": "Xem tất cả",
+        "cta_url": "collections_all"
       }
     },
     "next_links": {
@@ -3445,40 +3559,30 @@
         "title": "Chọn theo người nhận",
         "item_1_name": "Người mới trang điểm",
         "item_1_text": "Bộ mẫu thử tông.",
-        "item_1_product": "shade-sample-kit",
         "item_2_name": "Người mê dưỡng da",
         "item_2_text": "Bộ dưỡng và tint.",
-        "item_2_product": "prep-and-tint-set",
         "item_3_name": "Người hay đi xa",
         "item_3_text": "Bộ dưỡng du lịch.",
-        "item_3_product": "travel-prep-kit",
         "item_4_name": "Người thích tự chọn",
         "item_4_text": "Một thẻ quà tặng Velmae.",
-        "item_4_product": "gift-card",
         "item_5_name": "Người chăm chút lông mày",
         "item_5_text": "Gel định hình lông mày.",
-        "item_5_product": "brow-set-gel",
         "item_6_name": "Má và môi",
-        "item_6_text": "Son dưỡng má và môi.",
-        "item_6_product": "cheek-lip-balm"
+        "item_6_text": "Son dưỡng má và môi."
       },
       "gift_offer_start": {
         "title": "Nơi tốt để bắt đầu",
         "item_1_name": "Lớp nền",
         "item_1_text": "Tint và che khuyết điểm.",
-        "item_1_collection": "complexion",
         "item_2_name": "Bộ và quà tặng",
         "item_2_text": "Các sản phẩm đi cùng nhau.",
-        "item_2_collection": "sets",
         "item_3_name": "Thẻ quà tặng",
-        "item_3_text": "Để người khác tự chọn.",
-        "item_3_product": "gift-card"
+        "item_3_text": "Để người khác tự chọn."
       },
       "insiders_waitlist_meanwhile": {
         "title": "Trong lúc này",
         "item_1_name": "Mới",
         "item_1_text": "Những sản phẩm mới nhất.",
-        "item_1_collection": "new",
         "item_2_name": "Tìm tông",
         "item_2_text": "Bắt đầu với độ đậm và tông nền.",
         "item_2_page": "shade-finder",
@@ -3490,13 +3594,10 @@
         "title": "Bộ sưu tập",
         "item_1_name": "Tint",
         "item_1_text": "Mỏng nhẹ và đều màu.",
-        "item_1_product": "second-skin-tint",
         "item_2_name": "Che khuyết điểm",
         "item_2_text": "Che phủ mềm.",
-        "item_2_product": "soft-cover-concealer",
         "item_3_name": "Son dưỡng",
-        "item_3_text": "Má và môi.",
-        "item_3_product": "cheek-lip-balm"
+        "item_3_text": "Má và môi."
       },
       "press_more": {
         "title": "Trang hữu ích",
@@ -3559,32 +3660,23 @@
         "title": "Chọn một bộ sưu tập",
         "item_1_name": "Bán chạy nhất",
         "item_1_text": "Món mọi người mua lại nhiều nhất.",
-        "item_1_collection": "bestsellers",
         "item_2_name": "Mới",
         "item_2_text": "Món mới nhất lên kệ.",
-        "item_2_collection": "new",
         "item_3_name": "Lớp nền",
         "item_3_text": "Tint và kem che khuyết điểm cho lớp nền đều màu.",
-        "item_3_collection": "complexion",
         "item_4_name": "Má và môi",
-        "item_4_collection": "cheek-and-lip",
         "item_5_name": "Chân mày",
         "item_5_text": "Định hình và tạo dáng bằng gel.",
-        "item_5_collection": "brow",
         "item_6_name": "Chuẩn bị da",
         "item_6_text": "Làm sạch, làm dịu và dưỡng ẩm trước.",
-        "item_6_collection": "skin-prep",
         "item_7_name": "Bộ sản phẩm và quà tặng",
         "item_7_text": "Các sản phẩm được chọn để dùng cùng nhau.",
-        "item_7_collection": "sets",
         "item_8_name": "Dụng cụ",
-        "item_8_text": "Cọ và dụng cụ tán.",
-        "item_8_collection": "tools"
+        "item_8_text": "Cọ và dụng cụ tán."
       },
       "store_locator": {
         "title": "Không ở gần quầy nào?",
         "item_1_name": "Bộ mẫu thử tông màu",
-        "item_1_product": "shade-sample-kit",
         "item_2_name": "Công cụ chọn tông",
         "item_2_text": "Bắt đầu từ độ đậm và tông nền da.",
         "item_2_page": "shade-finder",
@@ -3595,38 +3687,28 @@
         "title": "Xem thay vào đó",
         "item_1_name": "Lớp nền",
         "item_1_text": "Tint và kem che khuyết điểm, chọn dưới ánh sáng ban ngày.",
-        "item_1_collection": "complexion",
         "item_2_name": "Chân mày",
         "item_2_text": "Gel cho chân mày mềm và vào nếp.",
-        "item_2_collection": "brow",
         "item_3_name": "Má và môi",
         "item_3_text": "Thỏi dưỡng cho cả hai.",
-        "item_3_collection": "cheek-and-lip",
         "item_4_name": "Chuẩn bị da",
-        "item_4_text": "Serum hàng rào bảo vệ, kem dưỡng ẩm và sáp tẩy trang.",
-        "item_4_collection": "skin-prep"
+        "item_4_text": "Serum hàng rào bảo vệ, kem dưỡng ẩm và sáp tẩy trang."
       },
       "cart_empty": {
         "title": "Mọi người bắt đầu từ đây",
         "item_1_name": "Kem tint Second Skin",
-        "item_1_product": "second-skin-tint",
         "item_2_name": "Kem che khuyết điểm Soft Cover",
-        "item_2_product": "soft-cover-concealer",
         "item_3_name": "Son dưỡng má và môi",
-        "item_3_text": "Một thỏi cho cả hai.",
-        "item_3_product": "cheek-lip-balm"
+        "item_3_text": "Một thỏi cho cả hai."
       },
       "search_empty": {
         "title": "Hoặc bắt đầu từ một bộ sưu tập",
         "item_1_name": "Lớp nền",
         "item_1_text": "Tint và kem che khuyết điểm.",
-        "item_1_collection": "complexion",
         "item_2_name": "Má và môi",
         "item_2_text": "Son dưỡng và dầu dưỡng môi.",
-        "item_2_collection": "cheek-and-lip",
         "item_3_name": "Chuẩn bị da",
-        "item_3_text": "Làm sạch và dưỡng ẩm.",
-        "item_3_collection": "skin-prep"
+        "item_3_text": "Làm sạch và dưỡng ẩm."
       },
       "sold_out": {
         "title": "Tìm tông màu theo cách khác",
@@ -3639,6 +3721,18 @@
         "item_3_name": "Tìm một quầy",
         "item_3_text": "Thử tông màu trực tiếp.",
         "item_3_page": "store-locator"
+      },
+      "account_next": {
+        "title": "Tiếp tục",
+        "item_1_name": "Theo dõi đơn hàng",
+        "item_1_text": "Xem cập nhật từ hãng vận chuyển.",
+        "item_1_page": "order-tracking",
+        "item_2_name": "Sản phẩm đã lưu",
+        "item_2_text": "Những sản phẩm bạn đang cân nhắc.",
+        "item_2_page": "wishlist",
+        "item_3_name": "Liên hệ",
+        "item_3_text": "Hỏi chúng tôi về đơn hàng của bạn.",
+        "item_3_page": "contact"
       }
     },
     "feature": {
@@ -3663,8 +3757,7 @@
         "item_2_name": "Đi kèm việc đổi tông",
         "item_2_text": "Hỏi về việc đổi nếu tông đầu tiên chưa hợp.",
         "item_2_icon": "swap",
-        "cta_label": "Về bộ mẫu",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "Về bộ mẫu"
       },
       "ingredient_spotlight_what": {
         "title": "Vai trò trong sản phẩm",
@@ -3690,8 +3783,7 @@
         "item_2_name": "Đổi tông",
         "item_2_text": "Nếu bản đầy đủ chưa hợp, hãy hỏi về việc đổi.",
         "item_2_icon": "swap",
-        "cta_label": "Bộ mẫu thử tông",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "Bộ mẫu thử tông"
       },
       "press_about": {
         "title": "Về Velmae",

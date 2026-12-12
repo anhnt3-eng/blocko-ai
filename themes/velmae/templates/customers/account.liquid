@@ -1,2 +1,4 @@
-{%- comment -%} Frames this template still needs (generic blocks): vm-page-hero (above), vm-icon-row, vm-next-links. {%- endcomment -%}
+{% block 'vm-page-hero', copy: 'account', compact: true %}{% endblock %}
 {% block 'vm-account-main' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'account_home', cols: '2', alt: true %}{% endblock %}
+{% block 'vm-next-links', copy: 'account_next', cols: '3' %}{% endblock %}

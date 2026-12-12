@@ -2022,7 +2022,6 @@
         "fact_1_text": "Daylight shades",
         "fact_1_icon": "sun",
         "action_1_label": "Shop the edit",
-        "action_1_collection": "complexion",
         "action_2_label": "Find your shade",
         "action_2_page": "shade-finder"
       },
@@ -2204,6 +2203,38 @@
       "policy_terms_of_service": {
         "title": "Terms of service",
         "lede": "These terms apply when you use this store and when you buy from Velmae. By placing an order you agree to them."
+      },
+      "login": {
+        "title": "Sign in",
+        "lede": "See the products you ordered and find your order status."
+      },
+      "register": {
+        "title": "Create your account",
+        "lede": "See the products you ordered and find your order status."
+      },
+      "account": {
+        "title": "Your account",
+        "lede": "Find past orders and manage your delivery details."
+      },
+      "account_order": {
+        "title": "Order {{ name }}",
+        "lede": "Placed on {{ date }}."
+      },
+      "account_addresses": {
+        "title": "Your addresses",
+        "lede": "Save the places you send orders to, and pick the one checkout uses first."
+      },
+      "account_activate": {
+        "title": "Activate your account",
+        "lede": "Choose a password to finish setting up and see your orders in one place."
+      },
+      "account_reset_password": {
+        "title": "Reset your password",
+        "lede": "Choose a new password and you are back in your account."
+      },
+      "order_tracking": {
+        "title": "Track your order",
+        "lede": "Find your parcel, from the shipping email to the carrier’s latest update."
       }
     },
     "page_rich": {
@@ -2735,7 +2766,6 @@
         "item_2_text": "Try shades before you choose a full size.",
         "item_2_icon": "box",
         "item_2_link_label": "Sample kit",
-        "item_2_link_product": "shade-sample-kit",
         "item_3_name": "Read the journal",
         "item_3_text": "Short guides on base, shade and prep.",
         "item_3_icon": "book",
@@ -2774,8 +2804,7 @@
         "item_3_name": "Gift cards by email",
         "item_3_text": "Gift cards are sent by email.",
         "item_3_icon": "mail",
-        "item_3_link_label": "Gift cards",
-        "item_3_link_product": "gift-card"
+        "item_3_link_label": "Gift cards"
       },
       "gift_offer_how": {
         "title": "How the offer works",
@@ -2822,17 +2851,14 @@
         "item_1_text": "Sheer base in a range of shades.",
         "item_1_icon": "drop",
         "item_1_link_label": "Shop",
-        "item_1_link_product": "second-skin-tint",
         "item_2_name": "Soft cover concealer",
         "item_2_text": "Cover where you want it.",
         "item_2_icon": "eye",
         "item_2_link_label": "Shop",
-        "item_2_link_product": "soft-cover-concealer",
         "item_3_name": "Cheek and lip balm",
         "item_3_text": "One balm for both.",
         "item_3_icon": "heart",
-        "item_3_link_label": "Shop",
-        "item_3_link_product": "cheek-lip-balm"
+        "item_3_link_label": "Shop"
       },
       "press_how": {
         "title": "How to reach us",
@@ -3101,7 +3127,6 @@
         "item_2_name": "Try three shades",
         "item_2_icon": "box",
         "item_2_link_label": "Sample kit",
-        "item_2_link_product": "shade-sample-kit",
         "item_3_name": "Ask a person",
         "item_3_icon": "chat",
         "item_3_link_label": "Contact us",
@@ -3113,7 +3138,6 @@
         "item_1_name": "Try three at once",
         "item_1_icon": "swatch",
         "item_1_link_label": "Get the sample kit",
-        "item_1_link_product": "shade-sample-kit",
         "item_2_name": "Check in daylight",
         "item_2_icon": "sun",
         "item_2_text": "Blend along your jaw and look at the edges by a window.",
@@ -3236,6 +3260,91 @@
         "item_2_link_label": "Find your shade",
         "item_2_link_page": "shade-finder",
         "item_3_name": "Ask a person",
+        "item_3_icon": "chat",
+        "item_3_link_label": "Contact us",
+        "item_3_link_page": "contact"
+      },
+      "account_keeps": {
+        "title": "What your account keeps",
+        "lede": "Everything you need after the first order.",
+        "item_1_name": "Order status",
+        "item_1_text": "Follow every parcel from the shipping email.",
+        "item_1_icon": "package",
+        "item_1_link_label": "Track an order",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Saved products",
+        "item_2_text": "Products you are still considering.",
+        "item_2_icon": "heart",
+        "item_2_link_label": "Saved products",
+        "item_2_link_page": "wishlist"
+      },
+      "account_home": {
+        "title": "Everything in one place",
+        "lede": "Your orders and details, saved on your account.",
+        "item_1_name": "Orders",
+        "item_1_text": "Follow a parcel or look back at past orders.",
+        "item_1_icon": "package",
+        "item_1_link_label": "Track an order",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Saved products",
+        "item_2_text": "Keep the products you are considering.",
+        "item_2_icon": "heart",
+        "item_2_link_label": "Saved products",
+        "item_2_link_page": "wishlist",
+        "item_3_name": "Returns",
+        "item_3_text": "Read how returns and swaps work.",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Refund policy",
+        "item_3_link_url": "refund_policy",
+        "item_4_name": "Delivery details",
+        "item_4_text": "Manage your addresses for faster checkout.",
+        "item_4_icon": "pin"
+      },
+      "addresses_used": {
+        "title": "Used at checkout",
+        "lede": "Saved details make the next order quicker.",
+        "item_1_name": "Delivery",
+        "item_1_text": "Choose a saved address instead of typing it again.",
+        "item_1_icon": "truck",
+        "item_2_name": "Billing",
+        "item_2_text": "Use the same address or a different one.",
+        "item_2_icon": "file",
+        "item_3_name": "Private",
+        "item_3_text": "Only you can see the addresses on your account.",
+        "item_3_icon": "lock"
+      },
+      "reset_help": {
+        "title": "If the link does not work",
+        "lede": "The reset link works once and then expires.",
+        "item_1_name": "Ask for a new link",
+        "item_1_text": "Go back to sign in and choose Forgot your password.",
+        "item_1_icon": "mail",
+        "item_1_link_label": "Sign in",
+        "item_1_link_url": "login",
+        "item_2_name": "Ask a person",
+        "item_2_text": "The team can help with account access.",
+        "item_2_icon": "chat",
+        "item_2_link_label": "Contact us",
+        "item_2_link_page": "contact",
+        "item_3_name": "Keep it private",
+        "item_3_text": "We never ask for your password by email.",
+        "item_3_icon": "lock"
+      },
+      "tracking_help": {
+        "title": "If something looks off",
+        "lede": "We would rather hear from you early.",
+        "item_1_name": "Tracking has not moved",
+        "item_1_text": "Contact the team and we will look into a replacement or refund.",
+        "item_1_icon": "clock",
+        "item_1_link_label": "Shipping policy",
+        "item_1_link_url": "shipping_policy",
+        "item_2_name": "Wrong item",
+        "item_2_text": "Read how a return or swap works.",
+        "item_2_icon": "swap",
+        "item_2_link_label": "Refund policy",
+        "item_2_link_url": "refund_policy",
+        "item_3_name": "Talk to a person",
+        "item_3_text": "Send us the order number and we will help.",
         "item_3_icon": "chat",
         "item_3_link_label": "Contact us",
         "item_3_link_page": "contact"
@@ -3374,8 +3483,7 @@
       "faq": {
         "title": "Try the shade along your jaw",
         "text": "Blend a little of each shade and look at the edges in daylight. The sample kit lets you try three before you commit.",
-        "cta_label": "Get the sample kit",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "Get the sample kit"
       },
       "contact": {
         "title": "Try shades in person",
@@ -3429,6 +3537,12 @@
         "text": "The help centre answers most questions about orders, swaps and delivery.",
         "cta_label": "Open the help centre",
         "cta_page": "faq"
+      },
+      "tracking": {
+        "title": "Waiting on a parcel?",
+        "text": "While it travels, browse the shop.",
+        "cta_label": "Shop all",
+        "cta_url": "collections_all"
       }
     },
     "next_links": {
@@ -3445,40 +3559,30 @@
         "title": "Choose by person",
         "item_1_name": "Someone new to makeup",
         "item_1_text": "The shade sample kit.",
-        "item_1_product": "shade-sample-kit",
         "item_2_name": "A skin prep fan",
         "item_2_text": "The prep and tint set.",
-        "item_2_product": "prep-and-tint-set",
         "item_3_name": "Always travelling",
         "item_3_text": "The travel prep kit.",
-        "item_3_product": "travel-prep-kit",
         "item_4_name": "Someone who likes to choose",
         "item_4_text": "A Velmae gift card.",
-        "item_4_product": "gift-card",
         "item_5_name": "The brow person",
         "item_5_text": "Brow set gel.",
-        "item_5_product": "brow-set-gel",
         "item_6_name": "Cheek and lip",
-        "item_6_text": "Cheek and lip balm.",
-        "item_6_product": "cheek-lip-balm"
+        "item_6_text": "Cheek and lip balm."
       },
       "gift_offer_start": {
         "title": "Good places to start",
         "item_1_name": "Complexion",
         "item_1_text": "Tint and concealer.",
-        "item_1_collection": "complexion",
         "item_2_name": "Sets and gifts",
         "item_2_text": "Products that go together.",
-        "item_2_collection": "sets",
         "item_3_name": "Gift cards",
-        "item_3_text": "For someone else to choose.",
-        "item_3_product": "gift-card"
+        "item_3_text": "For someone else to choose."
       },
       "insiders_waitlist_meanwhile": {
         "title": "Meanwhile",
         "item_1_name": "New",
         "item_1_text": "The latest on the shelf.",
-        "item_1_collection": "new",
         "item_2_name": "Shade finder",
         "item_2_text": "Start with depth and undertone.",
         "item_2_page": "shade-finder",
@@ -3490,13 +3594,10 @@
         "title": "The edit",
         "item_1_name": "Tint",
         "item_1_text": "Sheer and even.",
-        "item_1_product": "second-skin-tint",
         "item_2_name": "Concealer",
         "item_2_text": "Soft cover.",
-        "item_2_product": "soft-cover-concealer",
         "item_3_name": "Balm",
-        "item_3_text": "Cheek and lip.",
-        "item_3_product": "cheek-lip-balm"
+        "item_3_text": "Cheek and lip."
       },
       "press_more": {
         "title": "Useful pages",
@@ -3559,32 +3660,23 @@
         "title": "Choose a collection",
         "item_1_name": "Bestsellers",
         "item_1_text": "What people reorder most.",
-        "item_1_collection": "bestsellers",
         "item_2_name": "New",
         "item_2_text": "The latest to join the shelf.",
-        "item_2_collection": "new",
         "item_3_name": "Complexion",
         "item_3_text": "Tint and concealer for an even base.",
-        "item_3_collection": "complexion",
         "item_4_name": "Cheek and lip",
-        "item_4_collection": "cheek-and-lip",
         "item_5_name": "Brow",
         "item_5_text": "Set and shape with a gel.",
-        "item_5_collection": "brow",
         "item_6_name": "Skin prep",
         "item_6_text": "Cleanse, calm and moisturise first.",
-        "item_6_collection": "skin-prep",
         "item_7_name": "Sets and gifts",
         "item_7_text": "Products picked to go together.",
-        "item_7_collection": "sets",
         "item_8_name": "Tools",
-        "item_8_text": "Brush and applicators.",
-        "item_8_collection": "tools"
+        "item_8_text": "Brush and applicators."
       },
       "store_locator": {
         "title": "Not near a counter?",
         "item_1_name": "Shade sample kit",
-        "item_1_product": "shade-sample-kit",
         "item_2_name": "Shade finder",
         "item_2_text": "Start with depth and undertone.",
         "item_2_page": "shade-finder",
@@ -3595,38 +3687,28 @@
         "title": "Browse instead",
         "item_1_name": "Complexion",
         "item_1_text": "Tints and concealer, picked in daylight.",
-        "item_1_collection": "complexion",
         "item_2_name": "Brow",
         "item_2_text": "Gel for a soft, set brow.",
-        "item_2_collection": "brow",
         "item_3_name": "Cheek and lip",
         "item_3_text": "Balm for both.",
-        "item_3_collection": "cheek-and-lip",
         "item_4_name": "Skin prep",
-        "item_4_text": "Barrier serum, moisturiser and cleansing balm.",
-        "item_4_collection": "skin-prep"
+        "item_4_text": "Barrier serum, moisturiser and cleansing balm."
       },
       "cart_empty": {
         "title": "People start here",
         "item_1_name": "Second skin tint",
-        "item_1_product": "second-skin-tint",
         "item_2_name": "Soft cover concealer",
-        "item_2_product": "soft-cover-concealer",
         "item_3_name": "Cheek and lip balm",
-        "item_3_text": "One balm for both.",
-        "item_3_product": "cheek-lip-balm"
+        "item_3_text": "One balm for both."
       },
       "search_empty": {
         "title": "Or start from a collection",
         "item_1_name": "Complexion",
         "item_1_text": "Tint and concealer.",
-        "item_1_collection": "complexion",
         "item_2_name": "Cheek and lip",
         "item_2_text": "Balm and lip oil.",
-        "item_2_collection": "cheek-and-lip",
         "item_3_name": "Skin prep",
-        "item_3_text": "Cleanse and moisturise.",
-        "item_3_collection": "skin-prep"
+        "item_3_text": "Cleanse and moisturise."
       },
       "sold_out": {
         "title": "Find your shade another way",
@@ -3639,6 +3721,18 @@
         "item_3_name": "Find a counter",
         "item_3_text": "Try shades in person.",
         "item_3_page": "store-locator"
+      },
+      "account_next": {
+        "title": "Keep going",
+        "item_1_name": "Track an order",
+        "item_1_text": "See the carrier updates.",
+        "item_1_page": "order-tracking",
+        "item_2_name": "Saved products",
+        "item_2_text": "The products you are considering.",
+        "item_2_page": "wishlist",
+        "item_3_name": "Contact us",
+        "item_3_text": "Ask us anything about your order.",
+        "item_3_page": "contact"
       }
     },
     "feature": {
@@ -3663,8 +3757,7 @@
         "item_2_name": "Pairs with a shade swap",
         "item_2_text": "Ask about a swap if the first shade is off.",
         "item_2_icon": "swap",
-        "cta_label": "About the sample kit",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "About the sample kit"
       },
       "ingredient_spotlight_what": {
         "title": "What it does here",
@@ -3690,8 +3783,7 @@
         "item_2_name": "Shade swap",
         "item_2_text": "If the full size is off, ask about a swap.",
         "item_2_icon": "swap",
-        "cta_label": "Shade sample kit",
-        "cta_product": "shade-sample-kit"
+        "cta_label": "Shade sample kit"
       },
       "press_about": {
         "title": "About Velmae",

@@ -1,3 +1,7 @@
-{%- comment -%} Frames this template still needs (generic blocks): vm-page-hero (above), vm-next-links. {%- endcomment -%}
+{%- capture vm_order_title -%}{{ 'vm.page_hero.account_order.title' | t: name: order.name }}{%- endcapture -%}
+{%- assign vm_order_date = order.created_at | date: '%B %-d, %Y' -%}
+{%- capture vm_order_lede -%}{{ 'vm.page_hero.account_order.lede' | t: date: vm_order_date }}{%- endcapture -%}
+{% block 'vm-page-hero', copy: 'account_order', compact: true, title: vm_order_title, lede: vm_order_lede %}{% endblock %}
 {% block 'vm-order-journey' %}{% endblock %}
 {% block 'vm-customer-order' %}{% endblock %}
+{% block 'vm-next-links', copy: 'account_next', cols: '3' %}{% endblock %}

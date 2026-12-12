@@ -1,2 +1,3 @@
-{%- comment -%} Frames this template still needs (generic blocks): vm-page-hero (above), vm-icon-row. {%- endcomment -%}
+{% block 'vm-page-hero', copy: 'account_addresses', compact: true %}{% endblock %}
 {% block 'vm-address-book' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'addresses_used', cols: '3' %}{% endblock %}

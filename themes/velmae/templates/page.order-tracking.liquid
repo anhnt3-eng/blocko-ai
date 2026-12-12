@@ -1,2 +1,4 @@
-{%- comment -%} Frames this template still needs (generic blocks): vm-page-hero (above), vm-icon-row, vm-image-band. {%- endcomment -%}
+{% block 'vm-page-hero', copy: 'order_tracking', compact: true %}{% endblock %}
 {% block 'vm-order-tracking-main' %}{% endblock %}
+{% block 'vm-icon-row', copy: 'tracking_help', cols: '2', alt: true %}{% endblock %}
+{% block 'vm-image-band', copy: 'tracking' %}{% endblock %}
