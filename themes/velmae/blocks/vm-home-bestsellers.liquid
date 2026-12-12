@@ -37,7 +37,20 @@
       assign bs_sold = bs_products | where: 'available', false
       assign bs_sorted = bs_available | concat: bs_sold
     -%}
-    {%- capture bs_fit -%}{% render 'vm-fit-count', size: bs_sorted.size, max: 8 %}{%- endcapture -%}{%- assign bs_fit = bs_fit | plus: 0 -%}
+    {%- liquid
+      comment
+        Server-rendered cards always exist: fall back to the raw list if the availability split came back empty,
+        and count with plain arithmetic (no snippet output parsed as a number).
+      endcomment
+      if bs_sorted.size == 0
+        assign bs_sorted = bs_products
+      endif
+      assign bs_fit = bs_sorted.size | at_most: 8
+      if bs_fit >= 4
+        assign bs_rows = bs_fit | divided_by: 4
+        assign bs_fit = bs_rows | times: 4
+      endif
+    -%}
     {%- assign bs_count = bs_count | plus: 1 -%}
     {%- capture bs_tab -%}<button type="button" id="Tab-bestsellers-{{ bs_index }}" data-tab role="tab" aria-selected="{% if bs_count == 1 %}true{% else %}false{% endif %}" tabindex="{% if bs_count == 1 %}0{% else %}-1{% endif %}" aria-controls="Shelf-bestsellers-{{ bs_index }}">{{ bs_label | escape }}</button>{%- endcapture -%}
     {%- assign bs_tabs = bs_tabs | append: bs_tab -%}
