@@ -37,6 +37,12 @@
 .blko-vm-footer-heading { margin: 0 0 8px; font: 500 15px/1.4 var(--blko-vm-font-body); }
 .blko-vm-footer-col li a { display: inline-flex; align-items: center; min-height: 34px; font-size: 15px; line-height: 1.3; }
 .blko-vm-footer-apps { grid-column: 1 / -1; }
+/* Flat menu (no nested groups): one heading, links flowed into balanced columns instead of one tall column in a 4-column grid. */
+.blko-vm-footer-col--wide { grid-column: span 2; }
+.blko-vm-footer-col--wide ul { columns: 2; column-gap: clamp(16px, 2vw, 32px); }
+.blko-vm-footer-col--wide li { break-inside: avoid; }
+.blko-vm-footer-links:not(:has(.blko-vm-footer-col:not(.blko-vm-footer-col--flat))) .blko-vm-footer-col--wide { grid-column: 1 / -1; }
+.blko-vm-footer-links:not(:has(.blko-vm-footer-col:not(.blko-vm-footer-col--flat))) .blko-vm-footer-col--wide ul { columns: 4; }
 
 /* 3. Legal row. */
 .blko-vm-footer-base {
@@ -59,8 +65,11 @@
 @media (max-width: 1000px) {
   .blko-vm-footer-signup, .blko-vm-footer-main { grid-template-columns: minmax(0, 1fr); }
   .blko-vm-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blko-vm-footer-links:not(:has(.blko-vm-footer-col:not(.blko-vm-footer-col--flat))) .blko-vm-footer-col--wide ul { columns: 3; }
 }
 @media (max-width: 560px) {
+  .blko-vm-footer-col--wide ul, .blko-vm-footer-links:not(:has(.blko-vm-footer-col:not(.blko-vm-footer-col--flat))) .blko-vm-footer-col--wide ul { columns: 2; }
+  .blko-vm-footer-col--wide { grid-column: 1 / -1; }
   .blko-vm-footer-field { grid-template-columns: minmax(0, 1fr); }
   .blko-vm-footer-field .blko-vm-button { width: 100%; }
   .blko-vm-footer-localization { margin-inline-start: 0; }

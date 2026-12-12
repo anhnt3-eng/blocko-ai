@@ -683,7 +683,12 @@ const vmMotion = (() => {
       io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
       addEventListener('scroll', onScroll, { passive: true });
       addEventListener('scroll', catchUp, { passive: true });
-      setTimeout(() => { for (const el of pending) { const box = el.getBoundingClientRect(); if (box.top < innerHeight && box.bottom > 0) { el.classList.add('vm-in'); io.unobserve(el); pending.delete(el); } } }, 1500);
+      // Fallback so content is never left hidden: 1.5s after load reveal what is on screen, and everything when nobody scrolled
+      // (preview frames, screenshots, bots). After any scroll, 1.5s of quiet reveals whatever is on or above the screen.
+      let scrolled = false, idle = 0;
+      const sweep = all => { for (const el of pending) { const box = el.getBoundingClientRect(); if (all || box.top < innerHeight) { el.classList.add('vm-in'); io.unobserve(el); pending.delete(el); } } };
+      setTimeout(() => sweep(!scrolled), 1500);
+      addEventListener('scroll', () => { scrolled = true; clearTimeout(idle); idle = setTimeout(() => sweep(false), 1500); }, { passive: true });
       addEventListener('resize', onScroll, { passive: true });
     }
     scan();
