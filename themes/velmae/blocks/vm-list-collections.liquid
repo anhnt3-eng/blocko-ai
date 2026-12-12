@@ -5,7 +5,7 @@
 -%}
 <section class="blko-vm-home-categories blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="ListCollections-title">
   <div class="blko-vm-container">
-    <div class="blko-vm-home-categories-head"><h1 class="blko-vm-home-categories-title" id="ListCollections-title">{{ 'vm.list_collections.heading' | t }}</h1><a class="blko-vm-home-categories-all" href="{{ routes.all_products_collection_url }}">{{ 'blko_vm.shop_all' | t }}<span aria-hidden="true"> →</span></a>
+    <div class="blko-vm-home-categories-head"><h2 class="blko-vm-home-categories-title" id="ListCollections-title">{{ 'vm.list_collections.heading' | t }}</h2><a class="blko-vm-home-categories-all" href="{{ routes.all_products_collection_url }}">{{ 'blko_vm.shop_all' | t }}<span aria-hidden="true"> →</span></a>
     </div>
     {%- paginate collections by lc_per_page -%}
       <ul class="blko-vm-cats-list" role="list" style="--n: 4;">

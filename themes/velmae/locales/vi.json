@@ -582,7 +582,9 @@
       "forgot": "Quên mật khẩu?",
       "reset_sent": "Chúng tôi đã gửi liên kết đặt lại mật khẩu cho bạn.",
       "send_reset": "Gửi liên kết đặt lại",
-      "create": "Tạo tài khoản"
+      "create": "Tạo tài khoản",
+      "reset_sent_title": "Hãy kiểm tra email",
+      "hosted_text": "Đăng nhập hoặc tạo tài khoản trên trang tài khoản bảo mật của chúng tôi."
     },
     "login_register": {
       "title": "Tạo tài khoản",
@@ -595,7 +597,8 @@
       "aside_title": "Giữ thông tin của bạn gần tầm tay",
       "aside_text": "Theo dõi giao hàng, xem lại đơn cũ và lưu địa chỉ cho lần thanh toán sau.",
       "have_account": "Đã có tài khoản?",
-      "sign_in": "Đăng nhập"
+      "sign_in": "Đăng nhập",
+      "hosted_text": "Tạo tài khoản trên trang tài khoản bảo mật của chúng tôi."
     },
     "account_main": {
       "title": "Tài khoản của bạn",
@@ -1735,7 +1738,8 @@
       "order_name": "Đơn hàng {{ name }}",
       "placed_date": "Đặt ngày {{ date }}",
       "qty": "SL {{ count }}",
-      "running_late_text": ""
+      "running_late_text": "",
+      "status_refunded": "Đã hoàn tiền"
     },
     "shades_guide": {
       "depth_light": "Sáng",
@@ -1877,7 +1881,18 @@
         "shipping_address": "Địa chỉ giao hàng",
         "billing_address": "Địa chỉ thanh toán",
         "tracking": "Theo dõi",
-        "track": "Theo dõi kiện hàng"
+        "track": "Theo dõi kiện hàng",
+        "summary": "Tóm tắt đơn hàng",
+        "item_count": {
+          "one": "{{ count }} sản phẩm",
+          "other": "{{ count }} sản phẩm"
+        },
+        "buy_again": "Mua lại",
+        "free": "Miễn phí",
+        "delivery_payment": "Giao hàng và thanh toán",
+        "get_help": "Nhờ hỗ trợ về đơn hàng này",
+        "same_as_shipping": "Giống địa chỉ giao hàng",
+        "payment": "Thanh toán"
       },
       "addresses": {
         "back": "Quay lại tài khoản",
@@ -1905,7 +1920,8 @@
         "lede": "Chọn mật khẩu mới cho tài khoản của bạn.",
         "password": "Mật khẩu mới",
         "confirm": "Xác nhận mật khẩu",
-        "submit": "Đặt lại mật khẩu"
+        "submit": "Đặt lại mật khẩu",
+        "heading": "Chọn mật khẩu mới"
       },
       "activate": {
         "title": "Kích hoạt tài khoản",
@@ -1913,7 +1929,1859 @@
         "password": "Mật khẩu",
         "confirm": "Xác nhận mật khẩu",
         "submit": "Kích hoạt tài khoản",
-        "decline": "Từ chối lời mời"
+        "decline": "Từ chối lời mời",
+        "heading": "Chọn mật khẩu",
+        "note": "Bạn không yêu cầu điều này? Hãy bỏ qua email và mọi thứ vẫn giữ nguyên."
+      }
+    },
+    "page_hero": {
+      "ui": {
+        "home": "Trang chủ",
+        "breadcrumb": "Đường dẫn",
+        "facts": "Tóm tắt nhanh"
+      },
+      "ambassador": {
+        "title": "Chương trình đại sứ",
+        "lede": "Dành cho người mà bạn bè hay hỏi. Chia sẻ thứ bạn dùng và nhận tín dụng sản phẩm.",
+        "crumb": "Đại sứ",
+        "fact_1_text": "Chia sẻ thứ bạn dùng",
+        "fact_1_icon": "heart",
+        "fact_2_text": "Tín dụng sản phẩm",
+        "fact_2_icon": "gift",
+        "fact_3_text": "Chúng tôi trả lời tất cả mọi người",
+        "fact_3_icon": "mail"
+      },
+      "careers": {
+        "title": "Tuyển dụng",
+        "lede": "Một đội nhỏ. Chúng tôi tuyển chậm và trả lời tất cả mọi người.",
+        "fact_1_text": "Đội nhỏ",
+        "fact_1_icon": "user",
+        "fact_2_text": "Trả lời mọi thư",
+        "fact_2_icon": "mail"
+      },
+      "coming_soon": {
+        "title": "Có điều mới đang đến",
+        "lede": "Chúng tôi sẽ báo bạn ngay ngày mở cửa.",
+        "crumb": "Sắp mở cửa",
+        "fact_1_text": "Chúng tôi chỉ viết một lần",
+        "fact_1_icon": "mail"
+      },
+      "education": {
+        "title": "Học những điều cơ bản",
+        "lede": "Hướng dẫn ngắn từ đội quầy về tông, lớp nền và dưỡng da.",
+        "crumb": "Kiến thức",
+        "fact_1_text": "Hướng dẫn ngắn",
+        "fact_1_icon": "book",
+        "fact_2_text": "Kiểm tra dưới ánh sáng ban ngày",
+        "fact_2_icon": "sun"
+      },
+      "gift_guide": {
+        "title": "Gợi ý quà tặng",
+        "lede": "Gợi ý theo người nhận.",
+        "fact_1_text": "Thẻ quà tặng qua email",
+        "fact_1_icon": "gift",
+        "fact_2_text": "Đổi tông",
+        "fact_2_icon": "swap"
+      },
+      "gift_offer": {
+        "title": "Quà tặng kèm đơn hàng",
+        "lede": "Chi tiêu vượt mức quy định và quà sẽ được thêm vào giỏ. Không cần nhập gì.",
+        "crumb": "Ưu đãi quà tặng",
+        "fact_1_text": "Tự động thêm vào",
+        "fact_1_icon": "gift",
+        "action_1_label": "Mua tất cả",
+        "action_1_url": "collections_all"
+      },
+      "giveaway_rules": {
+        "title": "Thể lệ tặng quà",
+        "lede": "Ai được tham gia, cách chọn người thắng và cách chúng tôi liên hệ.",
+        "fact_1_text": "Thể lệ rõ ràng",
+        "fact_1_icon": "file"
+      },
+      "ingredient_spotlight": {
+        "title": "Thành phần nổi bật: squalane",
+        "lede": "Một loại dầu nhẹ giúp tint và che khuyết điểm mềm mịn trên da.",
+        "crumb": "Squalane",
+        "fact_1_text": "Dầu nhẹ",
+        "fact_1_icon": "drop",
+        "fact_2_text": "Danh sách đầy đủ trên bao bì",
+        "fact_2_icon": "list"
+      },
+      "insiders_waitlist": {
+        "title": "Danh sách chờ Insiders",
+        "lede": "Quyền truy cập sớm vào các tông mới và đợt giới hạn.",
+        "crumb": "Insiders",
+        "fact_1_text": "Truy cập sớm",
+        "fact_1_icon": "star",
+        "fact_2_text": "Một lời nhắn khi mở",
+        "fact_2_icon": "mail"
+      },
+      "landing": {
+        "title": "Bộ sưu tập ánh sáng ban ngày",
+        "lede": "Tint, che khuyết điểm và son dưỡng, chọn để đẹp bên cửa sổ.",
+        "fact_1_text": "Tông chọn dưới ánh sáng ban ngày",
+        "fact_1_icon": "sun",
+        "action_1_label": "Mua bộ sưu tập",
+        "action_1_collection": "complexion",
+        "action_2_label": "Tìm tông của bạn",
+        "action_2_page": "shade-finder"
+      },
+      "press": {
+        "title": "Báo chí và truyền thông",
+        "lede": "Dành cho câu hỏi, mượn sản phẩm và hình ảnh.",
+        "crumb": "Báo chí",
+        "fact_1_text": "Liên hệ báo chí qua email",
+        "fact_1_icon": "mail",
+        "fact_2_text": "Hình ảnh đã duyệt",
+        "fact_2_icon": "camera",
+        "action_1_label": "Gửi email cho đội",
+        "action_1_page": "contact"
+      },
+      "product_landing": {
+        "title": "Second skin tint",
+        "lede": "Kem tint mỏng nhẹ với lớp hoàn thiện satin mềm, các tông màu được chọn dưới ánh sáng ban ngày.",
+        "crumb": "Second skin tint",
+        "fact_1_text": "Nhiều tông màu",
+        "fact_1_icon": "swatch",
+        "fact_2_text": "Chọn dưới ánh sáng ban ngày",
+        "fact_2_icon": "sun",
+        "action_1_label": "Mua kem tint",
+        "action_2_label": "Tìm tông của bạn"
+      },
+      "privacy_request": {
+        "title": "Yêu cầu về quyền riêng tư",
+        "lede": "Yêu cầu xem, xóa hoặc hạn chế dữ liệu cá nhân chúng tôi lưu về bạn.",
+        "crumb": "Yêu cầu về quyền riêng tư",
+        "fact_1_text": "Riêng tư theo mặc định",
+        "fact_1_icon": "lock",
+        "fact_2_text": "Chúng tôi trả lời qua email",
+        "fact_2_icon": "mail"
+      },
+      "quality": {
+        "title": "Cách chúng tôi kiểm tra chất lượng",
+        "lede": "Mỗi tông đều được xem dưới ánh sáng ban ngày trước khi lên kệ.",
+        "crumb": "Chất lượng",
+        "fact_1_text": "Kiểm tra dưới ánh sáng ban ngày",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Từng vệt trên da",
+        "fact_2_icon": "eye"
+      },
+      "regimen": {
+        "title": "Quy trình hằng ngày đơn giản",
+        "lede": "Chuẩn bị da trước, rồi đến màu.",
+        "crumb": "Quy trình",
+        "fact_1_text": "Buổi sáng",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Buổi tối",
+        "fact_2_icon": "drop"
+      },
+      "reviews": {
+        "title": "Đánh giá của khách hàng",
+        "lede": "Khách hàng nói gì sau một tuần sử dụng. Lọc theo sản phẩm, hoặc thêm đánh giá của bạn.",
+        "crumb": "Đánh giá",
+        "fact_1_text": "Do khách hàng đánh giá",
+        "fact_1_icon": "star"
+      },
+      "signup": {
+        "title": "Tư vấn tông màu qua email",
+        "lede": "Tông mới, thông báo hàng về lại và một mẹo ánh sáng ban ngày thỉnh thoảng.",
+        "crumb": "Đăng ký",
+        "fact_1_text": "Ngắn gọn và hữu ích",
+        "fact_1_icon": "mail",
+        "fact_2_text": "Hủy bất cứ lúc nào",
+        "fact_2_icon": "hand"
+      },
+      "subscription": {
+        "title": "Giao hàng định kỳ",
+        "lede": "Chọn sản phẩm bạn dùng hết thường xuyên nhất và tần suất nhận. Bỏ qua, tạm dừng hoặc hủy trước khi lần giao tiếp theo được gửi đi.",
+        "crumb": "Đăng ký định kỳ",
+        "fact_1_text": "Thay đổi bất cứ lúc nào",
+        "fact_1_icon": "swap",
+        "action_1_label": "Chọn sản phẩm",
+        "action_2_label": "Đọc các câu hỏi"
+      },
+      "where_to_buy": {
+        "title": "Nơi mua hàng",
+        "lede": "Trực tuyến, tại quầy hoặc dưới dạng thẻ quà tặng.",
+        "crumb": "Nơi mua hàng",
+        "fact_1_text": "Trực tuyến",
+        "fact_1_icon": "bag",
+        "fact_2_text": "Tại quầy",
+        "fact_2_icon": "pin",
+        "fact_3_text": "Thẻ quà tặng",
+        "fact_3_icon": "gift"
+      },
+      "wholesale": {
+        "title": "Bán sỉ",
+        "lede": "Dành cho cửa hàng và salon muốn bày bán Velmae.",
+        "crumb": "Bán sỉ",
+        "fact_1_text": "Bảng giá qua email",
+        "fact_1_icon": "box",
+        "fact_2_text": "Giao hàng được sắp xếp",
+        "fact_2_icon": "truck"
+      },
+      "why_us": {
+        "title": "Vì sao chọn Velmae",
+        "lede": "Một dòng trang điểm nhỏ cho làn da vẫn trông như da thật.",
+        "crumb": "Vì sao chọn Velmae",
+        "fact_1_text": "Tông chọn dưới ánh sáng ban ngày",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Nhận lại vỏ rỗng",
+        "fact_2_icon": "recycle"
+      },
+      "pages": {
+        "title": "Tất cả các trang",
+        "lede": "Mọi trang trên website, nhóm theo mục đích.",
+        "crumb": "Tất cả các trang",
+        "fact_1_text": "Nhóm theo mục đích",
+        "fact_1_icon": "list"
+      },
+      "bundle_builder": {
+        "title": "Tự tạo hộp của bạn",
+        "lede": "Chọn những sản phẩm bạn muốn và thêm vào một hộp.",
+        "crumb": "Tạo hộp",
+        "fact_1_text": "Chọn sản phẩm của bạn",
+        "fact_1_icon": "box"
+      },
+      "password": {
+        "title": "Cửa hàng sắp mở",
+        "lede": "Chúng tôi đang chuẩn bị kệ hàng. Nếu bạn có mật khẩu, mời vào.",
+        "crumb": "Mật khẩu",
+        "fact_1_text": "Riêng tư cho đến khi mở",
+        "fact_1_icon": "lock"
+      },
+      "faq": {
+        "title": "Chúng tôi giúp gì được cho bạn?",
+        "lede": "Tìm câu trả lời về tông màu, đổi tông, giao hàng hoặc chuẩn bị da."
+      },
+      "contact": {
+        "title": "Nói chuyện với quầy",
+        "lede": "Gửi cho chúng tôi câu hỏi về tông màu, chi tiết đơn hàng hoặc yêu cầu đổi tông.",
+        "action_1_label": "Đi tới biểu mẫu tin nhắn",
+        "action_1_url": "#ContactForm-contact-help",
+        "action_1_style": "link"
+      },
+      "legal": {
+        "title": "Pháp lý",
+        "lede": "Mọi điều về cách cửa hàng vận hành, ở một nơi: đơn hàng, đổi trả và đổi tông, giao hàng và dữ liệu của bạn."
+      },
+      "list_collections": {
+        "title": "Tất cả bộ sưu tập",
+        "lede": "Chọn theo điều bạn muốn làm: làm đều da, thêm màu, tạo dáng chân mày, hoặc chuẩn bị da trước.",
+        "fact_1_text": "Tông màu được chọn dưới ánh sáng ban ngày",
+        "fact_1_icon": "swatch",
+        "crumb": "Bộ sưu tập"
+      },
+      "sitemap": {
+        "title": "Sơ đồ trang",
+        "lede": "Mọi trang trong cửa hàng trong một danh sách. Đang tìm một tông màu? Công cụ chọn tông nhanh hơn."
+      },
+      "wishlist": {
+        "title": "Tông màu đã lưu",
+        "lede": "Quay lại với các sản phẩm và tông màu bạn đang cân nhắc."
+      },
+      "store_locator": {
+        "title": "Tìm một quầy",
+        "lede": "Thử tint và kem che khuyết điểm trên da và so sánh các tông trực tiếp.",
+        "fact_1_text": "So sánh tông màu dưới ánh sáng ban ngày",
+        "fact_1_icon": "sun",
+        "action_1_label": "Tìm một địa điểm",
+        "action_1_url": "#vm-counters-stores-locator",
+        "action_1_style": "link"
+      },
+      "policy_privacy_policy": {
+        "title": "Chính sách quyền riêng tư",
+        "lede": "Chính sách này giải thích Velmae thu thập thông tin cá nhân nào khi bạn truy cập cửa hàng hoặc đặt hàng, lý do thu thập và các lựa chọn của bạn."
+      },
+      "policy_refund_policy": {
+        "title": "Chính sách hoàn tiền",
+        "lede": "Chúng tôi muốn bạn yêu thích món đã đặt. Nếu chưa, đây là cách đổi trả, hoàn tiền và đổi tông hoạt động."
+      },
+      "policy_shipping_policy": {
+        "title": "Chính sách vận chuyển",
+        "lede": "Nơi chúng tôi giao hàng, mất bao lâu và chi phí ra sao."
+      },
+      "policy_terms_of_service": {
+        "title": "Điều khoản dịch vụ",
+        "lede": "Các điều khoản này áp dụng khi bạn dùng cửa hàng và khi bạn mua từ Velmae. Khi đặt hàng, bạn đồng ý với các điều khoản đó."
+      }
+    },
+    "page_rich": {
+      "ui": {
+        "aside": "Đi tiếp",
+        "related": "Trang liên quan",
+        "related_title": "Đọc thêm"
+      },
+      "giveaway_rules": {
+        "related_title": "Đọc thêm",
+        "related_1_label": "Chính sách quyền riêng tư",
+        "related_1_url": "privacy_policy",
+        "related_1_icon": "shield",
+        "related_2_label": "Điều khoản dịch vụ",
+        "related_2_url": "terms_of_service",
+        "related_2_icon": "file",
+        "related_3_label": "Tìm tông của bạn",
+        "related_3_page": "shade-finder",
+        "related_3_icon": "swatch",
+        "help_title": "Cần hỗ trợ?",
+        "help_text": "Hãy viết cho đội quầy.",
+        "help_icon": "chat",
+        "help_label": "Liên hệ",
+        "help_page": "contact"
+      },
+      "page": {
+        "related_title": "Đọc thêm",
+        "related_1_label": "Tìm tông màu của bạn",
+        "related_1_icon": "swatch",
+        "related_1_page": "shade-finder",
+        "related_2_label": "Đọc nhật ký",
+        "related_2_icon": "book",
+        "related_2_url": "journal",
+        "related_3_label": "Chính sách hoàn tiền",
+        "related_3_icon": "swap",
+        "related_3_url": "refund_policy",
+        "related_4_label": "Tìm một quầy",
+        "related_4_icon": "pin",
+        "related_4_page": "store-locator",
+        "help_icon": "chat",
+        "help_title": "Cần giúp đỡ?",
+        "help_label": "Liên hệ chúng tôi",
+        "help_page": "contact"
+      }
+    },
+    "page_rail": {
+      "ui": {
+        "title": "Mua các sản phẩm bán chạy",
+        "lede": "Vài món được yêu thích trong cửa hàng.",
+        "all": "Xem tất cả"
+      },
+      "page": {
+        "title": "Mua hàng bán chạy",
+        "lede": "Vài món được yêu thích trong cửa hàng.",
+        "cta_label": "Xem tất cả",
+        "cta_url": "collections_all"
+      }
+    },
+    "form": {
+      "new_accounts_sign_in": "Đăng nhập",
+      "new_accounts_account": "Vào tài khoản của bạn",
+      "signup": {
+        "title": "Để lại thông tin của bạn",
+        "lede": "Chỉ cần email là đủ. Bạn có thể thêm số điện thoại nếu muốn.",
+        "button": "Đăng ký cho tôi",
+        "email": "Email",
+        "phone": "Số điện thoại (không bắt buộc)",
+        "topic": "Bạn muốn nhận gì?",
+        "topic_1": "Tư vấn tông màu",
+        "topic_2": "Tông mới và hàng về lại",
+        "topic_3": "Cả hai",
+        "note_before": "Khi đăng ký, bạn đồng ý với ",
+        "note_link": "chính sách quyền riêng tư",
+        "note_after": ". Bạn có thể hủy bất cứ lúc nào từ mọi thư.",
+        "done_title": "Bạn đã có trong danh sách",
+        "done_text": "Hãy kiểm tra hộp thư của bạn.",
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+      },
+      "coming_soon": {
+        "title": "Hãy là người đầu tiên biết",
+        "lede": "Để lại email, chúng tôi sẽ gửi một thư vào ngày mở bán.",
+        "button": "Báo cho tôi",
+        "email": "Email",
+        "done_title": "Bạn đã có trong danh sách",
+        "done_text": "Chúng tôi sẽ viết thư vào ngày mở bán.",
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+      },
+      "insiders_waitlist": {
+        "title": "Tham gia danh sách chờ",
+        "lede": "Cho chúng tôi biết tông bạn đang dùng để chúng tôi viết về những tông phù hợp.",
+        "button": "Tham gia danh sách chờ",
+        "email": "Email",
+        "shade": "Tông bạn đang dùng",
+        "shade_1": "Chưa chắc",
+        "shade_2": "Sáng",
+        "shade_3": "Trung bình",
+        "shade_4": "Rám nắng",
+        "shade_5": "Sâu",
+        "done_title": "Bạn đã có trong danh sách",
+        "done_text": "Chúng tôi sẽ viết thư ngay khi có chỗ.",
+        "error": "Hãy nhập một email hợp lệ để chúng tôi liên hệ."
+      },
+      "password": {
+        "title": "Vào bằng mật khẩu",
+        "lede": "Chủ cửa hàng đã chia sẻ mật khẩu này với bạn. Đây không phải mật khẩu tài khoản của bạn.",
+        "button": "Vào",
+        "password": "Mật khẩu cửa hàng",
+        "note_before": "Bạn là chủ cửa hàng? ",
+        "note_link": "Đăng nhập tại đây",
+        "note_after": ".",
+        "error": "Mật khẩu không khớp. Hãy kiểm tra và thử lại."
+      },
+      "privacy_request": {
+        "title": "Cho chúng tôi biết bạn cần gì",
+        "lede": "Chúng tôi chỉ dùng thông tin này để tìm hồ sơ của bạn và trả lời.",
+        "button": "Gửi yêu cầu",
+        "request": "Loại yêu cầu",
+        "request_1": "Nhận bản sao dữ liệu của tôi",
+        "request_2": "Xóa dữ liệu của tôi",
+        "request_3": "Từ chối việc bán hoặc chia sẻ dữ liệu",
+        "name": "Họ và tên",
+        "email": "Email trên tài khoản của bạn",
+        "details": "Điều gì chúng tôi nên biết",
+        "note_before": "Đọc ",
+        "note_link": "chính sách quyền riêng tư",
+        "note_after": " để biết cách chúng tôi xử lý dữ liệu cá nhân.",
+        "done_title": "Đã nhận yêu cầu",
+        "done_text": "Chúng tôi sẽ trả lời vào email bạn đã cung cấp. Chúng tôi có thể hỏi thêm để xác nhận đó là bạn."
+      },
+      "ambassador": {
+        "title": "Đăng ký ngay",
+        "lede": "Vài dòng là đủ.",
+        "button": "Gửi đơn đăng ký",
+        "name": "Tên",
+        "email": "Email",
+        "link": "Nơi bạn chia sẻ (liên kết)",
+        "why": "Vì sao chọn {{ shop }}",
+        "done_title": "Đã nhận đơn đăng ký",
+        "done_text": "Chúng tôi trả lời tất cả mọi người."
+      },
+      "wholesale": {
+        "title": "Cho chúng tôi biết về doanh nghiệp của bạn",
+        "lede": "Một ghi chú ngắn là đủ.",
+        "button": "Gửi yêu cầu",
+        "business": "Tên doanh nghiệp",
+        "name": "Tên của bạn",
+        "email": "Email công việc",
+        "website": "Website",
+        "details": "Bạn bán gì và ở đâu",
+        "done_title": "Đã nhận yêu cầu",
+        "done_text": "Chúng tôi sẽ trả lời qua email."
+      },
+      "account_activate": {
+        "title": "Chọn mật khẩu",
+        "lede": "Hãy chọn một mật khẩu bạn chưa dùng ở nơi khác.",
+        "button": "Kích hoạt tài khoản",
+        "password": "Mật khẩu",
+        "confirm": "Xác nhận mật khẩu",
+        "note_before": "Bạn không yêu cầu việc này? Bạn có thể bỏ qua email và sẽ không có gì thay đổi."
+      },
+      "account_reset_password": {
+        "title": "Chọn mật khẩu mới",
+        "lede": "Hãy chọn một mật khẩu bạn chưa dùng ở nơi khác.",
+        "button": "Lưu mật khẩu",
+        "password": "Mật khẩu mới",
+        "confirm": "Xác nhận mật khẩu mới"
+      }
+    },
+    "empty": {
+      "breadcrumb": "Đường dẫn",
+      "home": "Trang chủ",
+      "search_label": "Tìm trong cửa hàng",
+      "search_button": "Tìm kiếm",
+      "terms_title": "Tìm kiếm phổ biến",
+      "cart_empty": {
+        "crumb": "Giỏ hàng",
+        "title": "Giỏ hàng của bạn đang trống",
+        "text": "Thêm một sản phẩm và nó sẽ chờ ở đây. Chưa biết bắt đầu từ đâu? Hãy thử công cụ chọn tông màu.",
+        "shop_all": "Xem tất cả",
+        "finder": "Tìm tông của bạn"
+      },
+      "search_empty": {
+        "crumb": "Tìm kiếm",
+        "title": "Chúng tôi không tìm thấy kết quả nào",
+        "text": "Hãy kiểm tra chính tả hoặc thử một từ ngắn hơn.",
+        "shop_all": "Xem tất cả",
+        "finder": "Tìm tông của bạn"
+      }
+    },
+    "hub": {
+      "pages": {
+        "group_system_title": "Cửa hàng",
+        "group_system_sub": "Xem, tìm kiếm và thanh toán.",
+        "group_account_title": "Tài khoản",
+        "group_account_sub": "Đăng nhập, đăng ký và quản lý tài khoản của bạn.",
+        "group_programs_title": "Chương trình",
+        "group_programs_sub": "Đăng ký định kỳ, giới thiệu bạn bè, quà tặng và combo.",
+        "group_brand_title": "Thương hiệu và nội dung",
+        "group_brand_sub": "Chúng tôi là ai và bên trong có gì.",
+        "group_legal_title": "Pháp lý",
+        "group_legal_sub": "Chính sách và yêu cầu về quyền riêng tư.",
+        "group_marketing_title": "Tiếp thị",
+        "group_marketing_sub": "Chiến dịch, đăng ký nhận tin và sắp mở bán.",
+        "group_extras_title": "Thêm cho làm đẹp",
+        "group_extras_sub": "Các trang bổ sung cho thương hiệu làm đẹp.",
+        "group_theme_title": "Khác",
+        "group_theme_sub": "Hướng dẫn, ưu đãi và chương trình.",
+        "link_home": "Trang chủ",
+        "link_collection": "Tất cả sản phẩm",
+        "link_list_collections": "Tất cả bộ sưu tập",
+        "link_product": "Sản phẩm",
+        "link_cart": "Giỏ hàng",
+        "link_search": "Tìm kiếm",
+        "link_journal": "Blog",
+        "link_article": "Bài viết",
+        "link_gift_card": "Thẻ quà tặng",
+        "link_login": "Đăng nhập",
+        "link_register": "Đăng ký",
+        "link_account": "Tài khoản",
+        "link_subscription": "Đăng ký định kỳ",
+        "link_refer": "Giới thiệu bạn bè",
+        "link_store_locator": "Tìm cửa hàng",
+        "link_order_tracking": "Theo dõi đơn hàng",
+        "link_gift_offer": "Ưu đãi quà tặng",
+        "link_bundle_builder": "Tạo combo",
+        "link_wishlist": "Danh sách yêu thích",
+        "link_about": "Giới thiệu",
+        "link_why_us": "Vì sao chọn chúng tôi",
+        "link_whats_in_it": "Thành phần",
+        "link_education": "Kiến thức",
+        "link_quality": "Chất lượng",
+        "link_planet": "Hành tinh",
+        "link_press": "Báo chí",
+        "link_careers": "Tuyển dụng",
+        "link_faq": "Câu hỏi thường gặp",
+        "link_contact": "Liên hệ",
+        "link_guarantee": "Bảo đảm",
+        "link_reviews": "Đánh giá",
+        "link_policy_privacy_policy": "Chính sách quyền riêng tư",
+        "link_policy_terms_of_service": "Điều khoản dịch vụ",
+        "link_policy_refund_policy": "Chính sách hoàn tiền",
+        "link_policy_shipping_policy": "Chính sách vận chuyển",
+        "link_privacy_request": "Yêu cầu về quyền riêng tư",
+        "link_legal": "Pháp lý",
+        "link_landing": "Trang chiến dịch",
+        "link_giveaway_rules": "Thể lệ tặng quà",
+        "link_signup": "Đăng ký nhận tin",
+        "link_coming_soon": "Sắp mở bán",
+        "link_ingredient_spotlight": "Thành phần nổi bật",
+        "link_regimen": "Quy trình chăm sóc",
+        "link_gift_guide": "Gợi ý quà tặng",
+        "link_insiders_waitlist": "Danh sách chờ Insiders",
+        "link_where_to_buy": "Nơi mua hàng",
+        "link_ambassador": "Đại sứ thương hiệu",
+        "link_wholesale": "Bán sỉ",
+        "link_events": "Sự kiện",
+        "link_shade_finder": "Tìm tông màu",
+        "link_shades": "Các tông màu",
+        "link_promotions": "Khuyến mãi",
+        "link_refill": "Nạp lại",
+        "link_recycling": "Tái chế",
+        "link_student": "Giá sinh viên",
+        "link_pro": "Chuyên nghiệp",
+        "link_affiliates": "Tiếp thị liên kết",
+        "link_sitemap": "Sơ đồ trang"
+      }
+    },
+    "record": {
+      "quantity": "Số lượng {{ n }}",
+      "subtotal": "Tạm tính",
+      "shipping": "Vận chuyển",
+      "free": "Miễn phí",
+      "total": "Tổng cộng",
+      "shipping_address": "Địa chỉ giao hàng",
+      "billing_address": "Địa chỉ thanh toán",
+      "same_as_shipping": "Giống địa chỉ giao hàng",
+      "default": "Mặc định",
+      "payment": "Thanh toán",
+      "get_help": "Nhận hỗ trợ cho đơn hàng này",
+      "careers": {
+        "title": "Vị trí đang tuyển",
+        "link": "Xem thêm"
+      },
+      "ingredient_spotlight": {
+        "title": "Có trong",
+        "lede": "Các sản phẩm có thành phần này.",
+        "link": "Xem sản phẩm"
+      },
+      "order_summary": {
+        "title": "Tóm tắt đơn hàng",
+        "lede_one": "{{ n }} sản phẩm, một đơn hàng.",
+        "lede_other": "{{ n }} sản phẩm, một đơn hàng.",
+        "link": "Mua lại"
+      },
+      "order_delivery": {
+        "title": "Giao hàng và thanh toán"
+      },
+      "careers_roles": {
+        "title": "Vị trí đang mở",
+        "empty_lede": "Hiện chưa có vị trí nào đang mở. Các vị trí sẽ được liệt kê ở đây khi có.",
+        "empty_name": "Chưa có vị trí nào",
+        "empty_text": "Hãy quay lại sau, hoặc gửi cho chúng tôi một lời nhắn.",
+        "empty_link_label": "Gửi lời nhắn",
+        "empty_link_page": "contact"
+      },
+      "ingredient_spotlight_found": {
+        "title": "Có trong",
+        "lede": "Các sản phẩm Velmae có squalane trong danh sách thành phần.",
+        "cta_label": "Xem sản phẩm"
+      }
+    },
+    "routine": {
+      "regimen": {
+        "title": "Buổi sáng và buổi tối",
+        "lede": "Chuẩn bị da trước, rồi đến màu.",
+        "morning": "Buổi sáng",
+        "evening": "Buổi tối"
+      }
+    },
+    "soldout": {
+      "breadcrumb": "Đường dẫn",
+      "home": "Trang chủ",
+      "email": "Email",
+      "email_placeholder": "ban@example.com",
+      "options_label": "Lựa chọn đã hết hàng",
+      "restock_body": "Yêu cầu báo khi có hàng lại: {{ title }}",
+      "product_sold_out": {
+        "badge": "Tạm hết hàng",
+        "button": "Báo cho tôi khi có hàng lại",
+        "done_title": "Chúng tôi sẽ viết thư",
+        "done_text": "Một thư duy nhất, ngay khi có hàng lại.",
+        "alts_title": "Còn hàng"
+      }
+    },
+    "builder": {
+      "add": "Thêm vào hộp",
+      "remove": "Bỏ",
+      "choose": "Chọn sản phẩm {n}",
+      "remove_name": "Bỏ {name}",
+      "more": "Thêm {n} sản phẩm nữa để đầy hộp.",
+      "more_off": "Thêm {n} sản phẩm nữa để được giảm {pct}%.",
+      "full": "Hộp của bạn đã đầy.",
+      "full_off": "Hộp của bạn đã đầy. Giảm {pct}% đã được áp dụng.",
+      "total": "Tổng cộng",
+      "added": "Đã thêm vào giỏ hàng.",
+      "error": "Không thể thêm hộp vào giỏ. Vui lòng thử lại.",
+      "box": "Hộp của bạn",
+      "cta": "Thêm hộp vào giỏ",
+      "variant": "Lựa chọn cho {{ product }}",
+      "bundle_builder": {
+        "title": "Chọn {{ n }}",
+        "lede": "Chọn bất kỳ {{ n }} sản phẩm để đầy hộp.",
+        "lede_off": "Chọn bất kỳ {{ n }} sản phẩm. Khi hộp đầy, bạn được giảm {{ pct }}%."
+      }
+    },
+    "reviews_hub": {
+      "summary": "Tóm tắt đánh giá",
+      "bars_label": "Tỷ lệ đánh giá theo số sao",
+      "count_one": "Dựa trên {{ n }} đánh giá",
+      "count_other": "Dựa trên {{ n }} đánh giá",
+      "rated": "Đánh giá {{ stars }} trên {{ max }}",
+      "js_based_one": "Dựa trên {n} đánh giá",
+      "js_based_other": "Dựa trên {n} đánh giá",
+      "js_rated": "Đánh giá {stars} trên {max}",
+      "write": "Viết đánh giá",
+      "filter": "Xem đánh giá cho",
+      "all_products": "Tất cả sản phẩm",
+      "empty": "Chưa có đánh giá cho sản phẩm này. Hãy là người đầu tiên viết.",
+      "close": "Đóng",
+      "product": "Sản phẩm",
+      "name": "Tên của bạn",
+      "rating": "Xếp hạng",
+      "headline": "Tiêu đề",
+      "email": "Email",
+      "review": "Đánh giá của bạn",
+      "send": "Gửi đánh giá",
+      "cancel": "Hủy",
+      "thanks": "Cảm ơn bạn. Đánh giá sẽ hiển thị sau khi chúng tôi đọc xong.",
+      "failed": "Không thể gửi đánh giá. Hãy kiểm tra các trường và thử lại."
+    },
+    "order_journey": {
+      "title": "Đơn hàng của bạn đang ở đâu",
+      "progress": "Tiến trình đơn hàng",
+      "step_placed": "Đã đặt hàng",
+      "step_paid": "Đã xác nhận thanh toán",
+      "step_shipped": "Đã giao cho vận chuyển",
+      "step_cancelled": "Đã hủy",
+      "step_refunded": "Đã hoàn tiền",
+      "shipment": "Kiện hàng {{ number }} trên {{ total }}",
+      "note_shipped": "Qua {{ carrier }}.",
+      "carrier": "Đơn vị vận chuyển",
+      "tracking_number": "Mã vận đơn",
+      "ship_to": "Giao đến",
+      "track_with_carrier": "Theo dõi với đơn vị vận chuyển",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "status_cancelled": "Đã hủy vào {{ date }}.",
+      "status_cancelled_reason": "Đã hủy vào {{ date }}. Lý do: {{ reason }}.",
+      "status_refunded": "Đơn hàng này đã được hoàn tiền.",
+      "status_shipped": "Đã gửi hàng vào {{ date }}.",
+      "status_shipped_with": "Đã gửi hàng vào {{ date }} qua {{ carrier }}.",
+      "status_partial": "Một phần đơn hàng đã được gửi. Phần còn lại vẫn đang được chuẩn bị.",
+      "status_preparing": "Chúng tôi đang chuẩn bị đơn hàng của bạn. Liên kết theo dõi sẽ hiện ở đây khi hàng được gửi đi.",
+      "status_pending": "Thanh toán đang chờ xử lý."
+    },
+    "address_book": {
+      "title": "Địa chỉ đã lưu",
+      "lede": "Trang thanh toán hiển thị các địa chỉ này trước. Địa chỉ mặc định được dùng khi bạn không chọn.",
+      "hosted_text": "Địa chỉ của bạn được quản lý trên trang tài khoản bảo mật của chúng tôi.",
+      "hosted_link": "Quản lý địa chỉ",
+      "add_title": "Thêm địa chỉ mới",
+      "line2": "Căn hộ, phòng (không bắt buộc)",
+      "phone": "Số điện thoại (không bắt buộc)",
+      "make_default": "Đặt làm địa chỉ mặc định",
+      "save": "Lưu địa chỉ",
+      "save_changes": "Lưu thay đổi",
+      "default": "Mặc định",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "empty": "Bạn chưa có địa chỉ nào được lưu. Thêm một địa chỉ để lần thanh toán sau nhanh hơn.",
+      "delete_title": "Xóa địa chỉ này?",
+      "delete_text": "Địa chỉ sẽ bị xóa khỏi tài khoản và trang thanh toán. Không thể hoàn tác.",
+      "delete_confirm": "Xóa địa chỉ",
+      "keep": "Giữ lại"
+    },
+    "app_shell": {
+      "error": "Không tải được mục này. Hãy thử lại.",
+      "retry": "Thử lại",
+      "no_js": "Mục này cần bật JavaScript.",
+      "empty": "Chưa có gì để hiển thị."
+    },
+    "app_qty": {
+      "heading": "Mua nhiều hơn",
+      "label": "Số lượng",
+      "buy_n": "Mua {{ n }}",
+      "save": "Tiết kiệm {{ pct }}%"
+    },
+    "app_fbt": {
+      "heading": "Thường được mua cùng",
+      "include": "Thêm {{ name }}",
+      "total": "Tổng",
+      "add_selected": "Thêm các mục đã chọn vào giỏ",
+      "added": "Đã thêm vào giỏ hàng.",
+      "add_failed": "Không thể thêm các mục này. Vui lòng thử lại."
+    },
+    "app_subscribe": {
+      "heading": "Tùy chọn mua hàng",
+      "purchase_options": "Tùy chọn mua hàng",
+      "one_time": "Mua một lần",
+      "deliver_every": "Giao hàng mỗi",
+      "rhythm": "Chu kỳ giao hàng",
+      "save": "Tiết kiệm {{ pct }}%"
+    },
+    "app_upsell": {
+      "heading": "Có thể bạn cũng thích",
+      "add": "Thêm vào giỏ",
+      "choose_options": "Chọn tùy chọn",
+      "added": "Đã thêm vào giỏ hàng.",
+      "add_failed": "Không thể thêm sản phẩm này. Vui lòng thử lại."
+    },
+    "app_referral": {
+      "heading": "Lời mời của bạn",
+      "lede": "Chia sẻ liên kết của bạn và xem bạn nhận được gì.",
+      "sign_in": "Đăng nhập",
+      "create_account": "Tạo tài khoản",
+      "guest_title": "Nhận liên kết mời của bạn",
+      "guest_text": "Đăng nhập hoặc tạo tài khoản để nhận liên kết mời.",
+      "member_title": "Liên kết mời của bạn",
+      "friend_gets": "Bạn của bạn nhận {{ reward }}.",
+      "you_get": "Bạn nhận {{ reward }}.",
+      "copy_link": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "invited": "Đã mời",
+      "ordered": "Đã đặt hàng",
+      "credit": "Tín dụng"
+    },
+    "app_chat": {
+      "heading": "Trò chuyện với chúng tôi",
+      "label": "Trò chuyện",
+      "close": "Đóng",
+      "greeting": "Xin chào, chúng tôi có thể giúp gì? Chọn một câu hỏi hoặc nhắn cho chúng tôi.",
+      "talk_to_us": "Nhắn cho chúng tôi"
+    },
+    "apps_dock": {
+      "chat": "Trò chuyện"
+    },
+    "app_blog": {
+      "heading": "Từ tạp chí"
+    },
+    "product_offers": {
+      "heading": "Xây dựng thói quen chăm sóc"
+    },
+    "icon_row": {
+      "ambassador_how": {
+        "title": "Cách hoạt động",
+        "lede": "Đăng ký, nhận phản hồi, chia sẻ.",
+        "item_1_name": "Đăng ký",
+        "item_1_text": "Cho chúng tôi biết bạn chia sẻ thứ mình dùng như thế nào.",
+        "item_1_icon": "mail",
+        "item_2_name": "Chúng tôi trả lời",
+        "item_2_text": "Đồng ý hoặc chưa, gửi vào hộp thư của bạn.",
+        "item_2_icon": "chat",
+        "item_3_name": "Chia sẻ và nhận",
+        "item_3_text": "Tín dụng cho những gì bạn giới thiệu.",
+        "item_3_icon": "gift"
+      },
+      "careers_how": {
+        "title": "Quy trình tuyển dụng",
+        "lede": "Các bước đơn giản để bạn biết trước điều sắp tới.",
+        "item_1_name": "Bạn viết cho chúng tôi",
+        "item_1_text": "Gửi một lời nhắn ngắn về công việc của bạn và lý do bạn chọn Velmae.",
+        "item_1_icon": "mail",
+        "item_2_name": "Chúng ta trò chuyện",
+        "item_2_text": "Một cuộc trò chuyện, không phải bài kiểm tra.",
+        "item_2_icon": "chat",
+        "item_3_name": "Chúng tôi quyết định",
+        "item_3_text": "Dù kết quả thế nào bạn cũng nhận được phản hồi.",
+        "item_3_icon": "check"
+      },
+      "coming_soon_wait": {
+        "title": "Trong lúc chờ",
+        "lede": "Phần còn lại của cửa hàng đang mở.",
+        "item_1_name": "Tìm tông của bạn",
+        "item_1_text": "Bắt đầu với độ đậm và tông nền.",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Tìm tông",
+        "item_1_link_page": "shade-finder",
+        "item_2_name": "Thử bộ mẫu",
+        "item_2_text": "Thử các tông trước khi chọn bản đầy đủ.",
+        "item_2_icon": "box",
+        "item_2_link_label": "Bộ mẫu",
+        "item_2_link_product": "shade-sample-kit",
+        "item_3_name": "Đọc nhật ký",
+        "item_3_text": "Hướng dẫn ngắn về lớp nền, tông và dưỡng da.",
+        "item_3_icon": "book",
+        "item_3_link_label": "Nhật ký",
+        "item_3_link_url": "journal"
+      },
+      "education_start": {
+        "title": "Bắt đầu từ đây",
+        "lede": "Ba bài hướng dẫn nhiều người đọc đầu tiên.",
+        "item_1_name": "So sánh tông dưới ánh sáng ban ngày",
+        "item_1_text": "Kiểm tra dọc xương hàm, không phải cổ tay.",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Đọc",
+        "item_2_name": "Phủ tint lên lớp dưỡng da",
+        "item_2_text": "Thứ tự thoa và thời gian chờ.",
+        "item_2_icon": "drop",
+        "item_2_link_label": "Đọc",
+        "item_3_name": "Nên thoa che khuyết điểm ở đâu",
+        "item_3_text": "Vị trí thoa theo hướng ánh sáng.",
+        "item_3_icon": "eye",
+        "item_3_link_label": "Đọc"
+      },
+      "gift_guide_know": {
+        "title": "Cần biết",
+        "lede": "Những điều thực tế.",
+        "item_1_name": "Đổi tông",
+        "item_1_text": "Người nhận quà có thể hỏi về việc đổi tông.",
+        "item_1_icon": "swap",
+        "item_1_link_label": "Cách đổi tông",
+        "item_1_link_page": "guarantee",
+        "item_2_name": "Giao hàng",
+        "item_2_text": "Xem chính sách giao hàng để biết chi tiết.",
+        "item_2_icon": "truck",
+        "item_2_link_label": "Giao hàng",
+        "item_2_link_url": "shipping_policy",
+        "item_3_name": "Thẻ quà tặng qua email",
+        "item_3_text": "Thẻ quà tặng được gửi qua email.",
+        "item_3_icon": "mail",
+        "item_3_link_label": "Thẻ quà tặng",
+        "item_3_link_product": "gift-card"
+      },
+      "gift_offer_how": {
+        "title": "Ưu đãi hoạt động thế nào",
+        "item_1_name": "Thêm vào giỏ",
+        "item_1_text": "Thêm thứ bạn muốn. Thanh trong giỏ cho biết bạn còn cách bao xa.",
+        "item_1_icon": "bag",
+        "item_2_name": "Quà xuất hiện",
+        "item_2_text": "Khi đạt mức quy định, quà được thêm vào miễn phí.",
+        "item_2_icon": "gift",
+        "item_3_name": "Thanh toán như bình thường",
+        "item_3_text": "Quà hiển thị là một dòng miễn phí.",
+        "item_3_icon": "check"
+      },
+      "ingredient_spotlight_read": {
+        "title": "Đọc mọi danh sách theo cùng một cách",
+        "lede": "Ba thói quen giúp đọc danh sách thành phần dễ hơn.",
+        "item_1_name": "Thứ tự quan trọng",
+        "item_1_text": "Thành phần được liệt kê từ nhiều đến ít.",
+        "item_1_icon": "list",
+        "item_2_name": "Tìm tên gọi đơn giản",
+        "item_2_text": "Squalane vẫn là squalane.",
+        "item_2_icon": "eye",
+        "item_3_name": "Bao bì là danh sách đầy đủ",
+        "item_3_text": "Các trang chỉ hiển thị thành phần chính.",
+        "item_3_icon": "file"
+      },
+      "insiders_waitlist_gets": {
+        "title": "Thành viên Insiders nhận được gì",
+        "lede": "Không hứa gì ngoài danh sách này.",
+        "item_1_name": "Truy cập sớm",
+        "item_1_text": "Trước khi một tông mới được bán.",
+        "item_1_icon": "clock",
+        "item_2_name": "Ưu tiên đợt giới hạn",
+        "item_2_text": "Khi còn hàng.",
+        "item_2_icon": "box",
+        "item_3_name": "Tiếng nói của bạn",
+        "item_3_text": "Cho chúng tôi biết nên làm gì tiếp theo.",
+        "item_3_icon": "chat"
+      },
+      "landing_routine": {
+        "title": "Ba sản phẩm, một quy trình",
+        "lede": "Bắt đầu với lớp nền, rồi thêm màu.",
+        "item_1_name": "Second skin tint",
+        "item_1_text": "Lớp nền mỏng nhẹ với nhiều tông.",
+        "item_1_icon": "drop",
+        "item_1_link_label": "Mua",
+        "item_1_link_product": "second-skin-tint",
+        "item_2_name": "Soft cover concealer",
+        "item_2_text": "Che phủ đúng nơi bạn muốn.",
+        "item_2_icon": "eye",
+        "item_2_link_label": "Mua",
+        "item_2_link_product": "soft-cover-concealer",
+        "item_3_name": "Son dưỡng má và môi",
+        "item_3_text": "Một thỏi dùng cho cả hai.",
+        "item_3_icon": "heart",
+        "item_3_link_label": "Mua",
+        "item_3_link_product": "cheek-lip-balm"
+      },
+      "press_how": {
+        "title": "Cách liên hệ",
+        "lede": "Cho chúng tôi biết bạn đang làm gì và cần trước khi nào.",
+        "item_1_name": "Câu hỏi",
+        "item_1_text": "Gửi lời nhắn và chúng tôi sẽ trả lời những gì chúng tôi biết.",
+        "item_1_icon": "mail",
+        "item_2_name": "Mượn sản phẩm",
+        "item_2_text": "Hỏi mượn sản phẩm để thử. Cho chúng tôi biết tông bạn dùng.",
+        "item_2_icon": "package",
+        "item_3_name": "Hình ảnh",
+        "item_3_text": "Hình ảnh sản phẩm và đời sống đã duyệt, theo yêu cầu.",
+        "item_3_icon": "camera"
+      },
+      "product_landing_steps": {
+        "title": "Ba bước để tìm tông của bạn",
+        "item_1_name": "Trả lời bộ tìm tông",
+        "item_1_text": "Độ đậm và tông nền, trong một phút.",
+        "item_1_icon": "compass",
+        "item_1_link_label": "Tìm tông màu",
+        "item_2_name": "Thử tông tại nhà",
+        "item_2_text": "So sánh các tông bằng bộ mẫu thử trước khi chọn bản đầy đủ.",
+        "item_2_icon": "box",
+        "item_2_link_label": "Bộ mẫu thử",
+        "item_3_name": "Chưa vừa ý?",
+        "item_3_text": "Xem cách đổi tông hoạt động.",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Cách đổi tông"
+      },
+      "privacy_request_next": {
+        "title": "Điều gì xảy ra tiếp theo",
+        "item_1_name": "Bạn gửi biểu mẫu",
+        "item_1_text": "Chúng tôi gửi email xác nhận đã nhận.",
+        "item_1_icon": "mail",
+        "item_2_name": "Chúng tôi xác minh là bạn",
+        "item_2_text": "Chỉ cần trả lời email là đủ.",
+        "item_2_icon": "shield",
+        "item_3_name": "Chúng tôi trả lời",
+        "item_3_text": "Chúng tôi cho bạn biết đã tìm thấy gì hoặc đã làm gì.",
+        "item_3_icon": "check"
+      },
+      "quality_checks": {
+        "title": "Chúng tôi xem xét gì",
+        "lede": "Bốn bước kiểm tra, theo thứ tự này.",
+        "item_1_name": "Ánh sáng ban ngày",
+        "item_1_text": "Mỗi tông được so màu bên cửa sổ, dưới ánh sáng buổi sáng.",
+        "item_1_icon": "sun",
+        "item_2_name": "Trên da",
+        "item_2_text": "Các vệt dọc đường hàm để thấy rõ viền.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Mô tả",
+        "item_3_text": "Nội dung trên bao bì giống với trang sản phẩm.",
+        "item_3_icon": "list",
+        "item_4_name": "Sau khi mua",
+        "item_4_text": "Nếu tông chưa hợp, xem cách đổi tông.",
+        "item_4_icon": "swap"
+      },
+      "regimen_box": {
+        "title": "Gom thành một hộp",
+        "lede": "Mua cả quy trình một lần.",
+        "item_1_name": "Bộ chuẩn bị và tint",
+        "item_1_text": "Cách kết hợp riêng của chúng tôi giữa chuẩn bị da và tint.",
+        "item_1_icon": "box",
+        "item_1_link_label": "Xem bộ sản phẩm",
+        "item_2_name": "Tự tạo hộp của bạn",
+        "item_2_text": "Chọn những sản phẩm bạn muốn.",
+        "item_2_icon": "bag",
+        "item_2_link_label": "Tạo hộp",
+        "item_3_name": "Giao hàng định kỳ",
+        "item_3_text": "Đặt các bước hằng ngày giao lặp lại.",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Tìm hiểu thêm"
+      },
+      "reviews_how": {
+        "title": "Đánh giá hoạt động thế nào",
+        "lede": "Để bạn biết mình đang đọc gì.",
+        "item_1_name": "Từ khách hàng",
+        "item_1_text": "Do những người đã mua viết.",
+        "item_1_icon": "check",
+        "item_2_name": "Tông và lớp hoàn thiện",
+        "item_2_text": "Hãy cho biết bạn chọn tông nào.",
+        "item_2_icon": "swatch"
+      },
+      "signup_get": {
+        "title": "Bạn nhận được gì",
+        "lede": "Ngắn gọn và hữu ích.",
+        "item_1_name": "Một mẹo ánh sáng ban ngày",
+        "item_1_text": "Một ghi chú ngắn về tông, lớp nền hoặc chuẩn bị da.",
+        "item_1_icon": "sun",
+        "item_2_name": "Tông mới trước tiên",
+        "item_2_text": "Trước khi lên kệ.",
+        "item_2_icon": "tag",
+        "item_3_name": "Thông báo hàng về lại",
+        "item_3_text": "Khi tông bạn muốn đã có lại.",
+        "item_3_icon": "clock"
+      },
+      "subscription_how": {
+        "title": "Cách hoạt động",
+        "lede": "Ba bước, và bạn luôn kiểm soát từng đơn hàng.",
+        "item_1_name": "Chọn sản phẩm",
+        "item_1_text": "Chọn một sản phẩm trên trang của nó và chọn Giao mỗi.",
+        "item_1_icon": "list",
+        "item_2_name": "Đặt nhịp giao hàng",
+        "item_2_text": "Chọn tần suất nhận hàng.",
+        "item_2_icon": "clock",
+        "item_3_name": "Thay đổi khi bạn muốn",
+        "item_3_text": "Bỏ qua, tạm dừng hoặc hủy từ tài khoản trước khi lần giao tiếp theo được gửi đi.",
+        "item_3_icon": "swap"
+      },
+      "where_to_buy_ways": {
+        "title": "Ba cách để mua",
+        "item_1_name": "Trực tuyến",
+        "item_1_text": "Mọi sản phẩm, mọi tông màu.",
+        "item_1_icon": "bag",
+        "item_1_link_label": "Xem tất cả",
+        "item_2_name": "Tại quầy",
+        "item_2_text": "Thử tông dưới ánh sáng ban ngày cùng một nhân viên.",
+        "item_2_icon": "pin",
+        "item_2_link_label": "Tìm quầy",
+        "item_3_name": "Dưới dạng thẻ quà tặng",
+        "item_3_text": "Cho người muốn tự chọn.",
+        "item_3_icon": "gift",
+        "item_3_link_label": "Thẻ quà tặng"
+      },
+      "wholesale_send": {
+        "title": "Chúng tôi gửi gì",
+        "lede": "Sau khi bạn đăng ký, một email gồm:",
+        "item_1_name": "Bảng giá",
+        "item_1_text": "Mọi sản phẩm và tông màu.",
+        "item_1_icon": "list",
+        "item_2_name": "Đơn tối thiểu",
+        "item_2_text": "Đặt theo từng tài khoản.",
+        "item_2_icon": "box",
+        "item_3_name": "Giao hàng",
+        "item_3_text": "Giao như thế nào và khi nào.",
+        "item_3_icon": "truck"
+      },
+      "why_us_four": {
+        "title": "Bốn điều chúng tôi làm",
+        "lede": "Mỗi điều có trang riêng nếu bạn muốn xem chi tiết.",
+        "item_1_name": "Tông được chọn dưới ánh sáng ban ngày",
+        "item_1_text": "Chúng tôi chọn mỗi tông bên cửa sổ, không phải dưới đèn cửa hàng.",
+        "item_1_icon": "sun",
+        "item_1_link_label": "Cách chúng tôi chọn tông",
+        "item_2_name": "Đổi tông",
+        "item_2_text": "Xem cách đổi tông hoạt động.",
+        "item_2_icon": "swap",
+        "item_2_link_label": "Bảo đảm của chúng tôi",
+        "item_3_name": "Danh sách thành phần rõ ràng",
+        "item_3_text": "Danh sách cho từng sản phẩm, bằng lời đơn giản.",
+        "item_3_icon": "list",
+        "item_3_link_label": "Bên trong có gì",
+        "item_4_name": "Nhận lại vỏ rỗng",
+        "item_4_text": "Gửi lại những gì bạn dùng hết.",
+        "item_4_icon": "recycle",
+        "item_4_link_label": "Tái chế"
+      },
+      "bundle_builder_ideas": {
+        "title": "Những hộp phù hợp",
+        "lede": "Chưa biết chọn gì? Bắt đầu từ một quy trình.",
+        "item_1_name": "Chuẩn bị và rạng rỡ",
+        "item_1_text": "Sáp tẩy trang, serum và kem dưỡng.",
+        "item_1_icon": "drop",
+        "item_2_name": "Lớp nền và chân mày",
+        "item_2_text": "Kem tint, kem che khuyết điểm và gel chân mày.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Má và môi",
+        "item_3_text": "Son dưỡng, dầu dưỡng môi và cọ.",
+        "item_3_icon": "heart"
+      },
+      "password_wait": {
+        "title": "Trong lúc chờ",
+        "lede": "Cửa hàng sẽ có gì vào ngày khai trương.",
+        "item_1_name": "Tông được chọn dưới ánh sáng ban ngày",
+        "item_1_text": "Kem tint, kem che khuyết điểm, son dưỡng và gel chân mày với các tông được kiểm tra bên cửa sổ.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Hỗ trợ chọn tông",
+        "item_2_text": "Câu hỏi về tông màu luôn được chào đón khi cửa hàng mở.",
+        "item_2_icon": "swap",
+        "item_3_name": "Nhận lại vỏ rỗng",
+        "item_3_text": "Gửi lại những gì bạn dùng hết.",
+        "item_3_icon": "recycle"
+      },
+      "404": {
+        "title": "Nên xem tiếp ở đâu",
+        "lede": "Vài nơi mà hầu hết mọi người đang tìm.",
+        "item_1_name": "Tìm trong cửa hàng",
+        "item_1_icon": "search",
+        "item_1_text": "Nhập một sản phẩm, một tông màu hoặc một câu hỏi.",
+        "item_1_link_label": "Mở tìm kiếm",
+        "item_1_link_url": "search",
+        "item_2_name": "Tìm tông màu của bạn",
+        "item_2_icon": "swatch",
+        "item_2_text": "Bắt đầu từ độ đậm và tông nền da.",
+        "item_2_link_label": "Công cụ chọn tông",
+        "item_2_link_page": "shade-finder",
+        "item_3_name": "Đọc nhật ký",
+        "item_3_icon": "book",
+        "item_3_text": "Hướng dẫn ngắn về lớp nền, tông màu và chuẩn bị da.",
+        "item_3_link_label": "Mở nhật ký",
+        "item_3_link_url": "journal",
+        "item_4_name": "Hỏi một người thật",
+        "item_4_icon": "chat",
+        "item_4_link_label": "Liên hệ chúng tôi",
+        "item_4_link_page": "contact"
+      },
+      "faq": {
+        "title": "Các cách khác để liên hệ",
+        "lede": "Đội ngũ quầy đọc mọi tin nhắn.",
+        "item_1_name": "Viết thư cho chúng tôi",
+        "item_1_icon": "mail",
+        "item_1_link_label": "Gửi tin nhắn",
+        "item_1_link_page": "contact",
+        "item_3_name": "Đơn hàng của tôi đang ở đâu?",
+        "item_3_icon": "package",
+        "item_3_text": "Xem cập nhật mới nhất từ đơn vị vận chuyển.",
+        "item_3_link_label": "Theo dõi đơn hàng",
+        "item_3_link_page": "order-tracking",
+        "item_4_name": "Tìm tông màu của bạn",
+        "item_4_icon": "swatch",
+        "item_4_text": "Bắt đầu từ độ đậm và tông nền da.",
+        "item_4_link_label": "Mở công cụ chọn tông",
+        "item_4_link_page": "shade-finder"
+      },
+      "contact": {
+        "title": "Việc gì xảy ra tiếp theo",
+        "lede": "Từ tin nhắn của bạn đến khi đơn được giải quyết.",
+        "item_1_name": "Bạn viết cho chúng tôi",
+        "item_1_icon": "mail",
+        "item_1_text": "Cho biết mã đơn hàng nếu bạn có.",
+        "item_2_name": "Một người thật đọc tin",
+        "item_2_icon": "user",
+        "item_2_text": "Một người trong đội ngũ quầy đọc mọi tin nhắn.",
+        "item_3_name": "Bạn nhận phản hồi",
+        "item_3_icon": "clock",
+        "item_4_name": "Mọi việc được giải quyết",
+        "item_4_icon": "swap",
+        "item_4_link_label": "Chính sách hoàn tiền",
+        "item_4_link_url": "refund_policy"
+      },
+      "legal": {
+        "title": "Tìm nhanh",
+        "lede": "Bốn điều mọi người tìm nhiều nhất.",
+        "item_1_name": "Đổi trả và đổi tông",
+        "item_1_icon": "swap",
+        "item_1_link_label": "Chính sách hoàn tiền",
+        "item_1_link_url": "refund_policy",
+        "item_2_name": "Giao hàng",
+        "item_2_icon": "truck",
+        "item_2_link_label": "Chính sách vận chuyển",
+        "item_2_link_url": "shipping_policy",
+        "item_3_name": "Dữ liệu của bạn",
+        "item_3_icon": "lock",
+        "item_3_text": "Chúng tôi thu thập gì và bạn có những lựa chọn nào.",
+        "item_3_link_label": "Chính sách quyền riêng tư",
+        "item_3_link_url": "privacy_policy"
+      },
+      "list_collections": {
+        "title": "Chưa biết bắt đầu từ đâu?",
+        "lede": "Ba cách bắt đầu, từ nhanh nhất đến thực tế nhất.",
+        "item_1_name": "Tìm tông màu của bạn",
+        "item_1_icon": "compass",
+        "item_1_text": "Trả lời vài câu hỏi về độ đậm và tông nền da.",
+        "item_1_link_label": "Công cụ chọn tông",
+        "item_1_link_page": "shade-finder",
+        "item_2_name": "Thử ba tông màu",
+        "item_2_icon": "box",
+        "item_2_link_label": "Bộ mẫu thử",
+        "item_2_link_product": "shade-sample-kit",
+        "item_3_name": "Hỏi một người thật",
+        "item_3_icon": "chat",
+        "item_3_link_label": "Liên hệ chúng tôi",
+        "item_3_link_page": "contact"
+      },
+      "wishlist": {
+        "title": "Đang phân vân giữa các tông?",
+        "lede": "Ba cách để thu hẹp lựa chọn.",
+        "item_1_name": "Thử ba tông cùng lúc",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Lấy bộ mẫu thử",
+        "item_1_link_product": "shade-sample-kit",
+        "item_2_name": "Kiểm tra dưới ánh sáng ban ngày",
+        "item_2_icon": "sun",
+        "item_2_text": "Tán dọc đường hàm và nhìn phần viền bên cửa sổ.",
+        "item_3_name": "Đổi nếu chưa hợp",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Chính sách hoàn tiền",
+        "item_3_link_url": "refund_policy"
+      },
+      "store_locator": {
+        "title": "Tại quầy",
+        "lede": "Một chuyến ghé quầy để làm gì.",
+        "item_1_name": "So sánh tông màu",
+        "item_1_icon": "swatch",
+        "item_1_text": "Thử kem tint và kem che khuyết điểm trên da của bạn.",
+        "item_2_name": "Xem dưới ánh sáng ban ngày",
+        "item_2_icon": "sun",
+        "item_2_text": "Bước tới cửa sổ và kiểm tra phần viền.",
+        "item_3_name": "Hỏi một người thật",
+        "item_3_icon": "chat",
+        "item_3_text": "Một người trong đội ngũ quầy giúp bạn chọn.",
+        "item_3_link_label": "Hoặc viết thư cho chúng tôi",
+        "item_3_link_page": "contact"
+      },
+      "policy_privacy_policy": {
+        "title": "Lựa chọn của bạn, trong nháy mắt",
+        "lede": "Chúng tôi lưu gì và bạn kiểm soát gì.",
+        "item_1_name": "Cookie",
+        "item_1_icon": "cookie",
+        "item_1_text": "Cookie phân tích và tiếp thị chỉ chạy sau khi bạn chấp nhận. Đổi lựa chọn trong phần Cài đặt cookie ở chân trang.",
+        "item_2_name": "Hồ sơ đơn hàng",
+        "item_2_icon": "bag",
+        "item_3_name": "Dữ liệu tài khoản",
+        "item_3_icon": "user",
+        "item_4_name": "Email tiếp thị",
+        "item_4_icon": "mail"
+      },
+      "policy_refund_policy": {
+        "title": "Quy trình đổi trả",
+        "lede": "Bắt đầu từ tài khoản của bạn hoặc trang theo dõi đơn.",
+        "item_1_name": "Mở đơn hàng của bạn",
+        "item_1_icon": "user",
+        "item_1_text": "Dùng tài khoản của bạn, hoặc trang theo dõi đơn với mã đơn và email.",
+        "item_1_link_label": "Theo dõi đơn hàng",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Chọn sản phẩm",
+        "item_2_icon": "list",
+        "item_2_text": "Chọn sản phẩm và lý do.",
+        "item_3_name": "Gửi đi hoặc mang đến điểm nhận",
+        "item_3_icon": "package",
+        "item_3_text": "In nhãn trả phí trước, hoặc đưa mã QR tại điểm nhận.",
+        "item_4_name": "Nhận tiền hoàn",
+        "item_4_icon": "check"
+      },
+      "policy_shipping_policy": {
+        "title": "Hành trình của đơn hàng",
+        "lede": "Bốn bước từ xưởng đến cửa nhà bạn.",
+        "item_1_name": "Đóng gói",
+        "item_1_icon": "package",
+        "item_2_name": "Đang trên đường",
+        "item_2_icon": "truck",
+        "item_3_name": "Có theo dõi",
+        "item_3_icon": "search",
+        "item_3_text": "Bạn nhận liên kết theo dõi qua email ngay khi đơn được gửi đi.",
+        "item_3_link_label": "Theo dõi đơn hàng",
+        "item_3_link_page": "order-tracking",
+        "item_4_name": "Tái chế",
+        "item_4_icon": "leaf",
+        "item_4_text": "Hộp giấy và bìa có thể bỏ thẳng vào thùng tái chế giấy.",
+        "item_4_link_label": "Gửi lại vỏ rỗng",
+        "item_4_link_page": "recycling"
+      },
+      "policy_terms_of_service": {
+        "title": "Điều khoản trong nháy mắt",
+        "lede": "Diễn giải đơn giản những phần được hỏi nhiều nhất.",
+        "item_1_name": "Đơn hàng",
+        "item_1_icon": "bag",
+        "item_1_text": "Đơn hàng được chấp nhận khi chúng tôi gửi xác nhận vận chuyển.",
+        "item_2_name": "Giá",
+        "item_2_icon": "tag",
+        "item_2_text": "Tính bằng đô la Mỹ. Thuế và phí giao hàng hiển thị khi thanh toán.",
+        "item_3_name": "Tài khoản",
+        "item_3_icon": "lock",
+        "item_3_text": "Giữ bí mật mật khẩu của bạn. Bạn chịu trách nhiệm với các đơn đặt từ tài khoản của mình.",
+        "item_4_name": "Ưu đãi và mã giảm giá",
+        "item_4_icon": "gift",
+        "item_4_text": "Mỗi ưu đãi hiển thị điều khoản bên cạnh. Mã không thể dùng chung trừ khi ưu đãi nói khác."
+      },
+      "cart_empty": {
+        "title": "Trước khi bạn đi",
+        "lede": "Ba điều giúp đơn đầu tiên dễ hơn."
+      },
+      "search_empty": {
+        "title": "Vẫn chưa xong?",
+        "lede": "Một người thật có thể giúp.",
+        "item_1_name": "Hỏi đội ngũ quầy",
+        "item_1_icon": "chat",
+        "item_1_link_label": "Liên hệ chúng tôi",
+        "item_1_link_page": "contact",
+        "item_2_name": "Đọc nhật ký",
+        "item_2_icon": "book",
+        "item_2_text": "Hướng dẫn ngắn về lớp nền, tông màu và chuẩn bị da.",
+        "item_2_link_label": "Nhật ký",
+        "item_2_link_url": "journal",
+        "item_3_name": "Tìm một quầy",
+        "item_3_icon": "pin",
+        "item_3_text": "Thử tông màu trực tiếp.",
+        "item_3_link_label": "Các quầy",
+        "item_3_link_page": "store-locator"
+      },
+      "sold_out": {
+        "title": "Trong lúc hết hàng",
+        "lede": "Các lựa chọn của bạn hôm nay.",
+        "item_1_name": "Đổi tông màu",
+        "item_1_icon": "swap",
+        "item_1_link_label": "Cam kết của chúng tôi",
+        "item_1_link_page": "guarantee",
+        "item_2_name": "Công cụ chọn tông",
+        "item_2_icon": "compass",
+        "item_2_text": "Bắt đầu từ độ đậm và tông nền da.",
+        "item_2_link_label": "Tìm tông màu của bạn",
+        "item_2_link_page": "shade-finder",
+        "item_3_name": "Hỏi một người thật",
+        "item_3_icon": "chat",
+        "item_3_link_label": "Liên hệ chúng tôi",
+        "item_3_link_page": "contact"
+      }
+    },
+    "qa": {
+      "ambassador_faq": {
+        "title": "Câu hỏi",
+        "lede": "Điều nên biết.",
+        "icon": "chat",
+        "item_1_q": "Tôi có cần nhiều người theo dõi không?",
+        "item_1_a": "Không. Người chỉ kể cho bạn bè cũng phù hợp.",
+        "item_2_q": "Có được trả tiền không?",
+        "item_2_a": "Là tín dụng dùng cho sản phẩm. Điều khoản được gửi cùng phản hồi của chúng tôi.",
+        "item_3_q": "Tôi có thể dừng không?",
+        "item_3_a": "Có, bất cứ lúc nào."
+      },
+      "gift_offer_terms": {
+        "title": "Điều khoản ưu đãi",
+        "lede": "Bản ngắn gọn.",
+        "icon": "file",
+        "item_1_q": "Tôi có thể dùng thêm mã giảm giá không?",
+        "item_1_a": "Có, trừ khi mã nêu khác khi thanh toán.",
+        "item_2_q": "Nếu tôi bỏ bớt sản phẩm thì sao?",
+        "item_2_a": "Nếu giỏ xuống dưới mức quy định, quà sẽ bị gỡ ra.",
+        "item_3_q": "Tôi có thể đổi quà không?",
+        "item_3_a": "Không. Đó là món quà hiển thị trong giỏ của bạn."
+      },
+      "product_landing_qa": {
+        "title": "Câu hỏi về kem tint",
+        "lede": "Trả lời ngắn từ đội ngũ tư vấn.",
+        "icon": "chat",
+        "item_1_q": "Giá bao nhiêu?",
+        "item_1_a": "Giá nằm trên trang sản phẩm, giống nhau ở mọi tông.",
+        "item_2_q": "Tôi có thể dùng trên lớp dưỡng da không?",
+        "item_2_a": "Có. Hãy để kem dưỡng thấm một phút trước. Hướng dẫn chồng lớp cho thấy thứ tự.",
+        "item_3_q": "Nếu tông không hợp thì sao?",
+        "item_3_a": "Xem trang bảo đảm để biết cách đổi tông."
+      },
+      "quality_qa": {
+        "title": "Câu hỏi về chất lượng",
+        "lede": "Nếu bạn còn câu hỏi khác, hãy hỏi đội ngũ tư vấn.",
+        "icon": "shield",
+        "item_1_q": "Danh sách thành phần ở đâu?",
+        "item_1_a": "Mỗi trang sản phẩm có mục Thành phần, và danh sách đầy đủ có trên bao bì.",
+        "item_2_q": "Nếu tông trông khác ở nhà thì sao?",
+        "item_2_a": "Xem trang bảo đảm để biết cách đổi tông.",
+        "item_3_q": "Tôi đọc điều khoản đầy đủ ở đâu?",
+        "item_3_a": "Chính sách hoàn tiền có đầy đủ điều khoản đổi và trả hàng."
+      },
+      "subscription_qa": {
+        "title": "Câu hỏi về giao hàng",
+        "lede": "Trả lời ngắn. Điều khoản đầy đủ nằm trong chính sách hoàn tiền.",
+        "icon": "swap",
+        "item_1_q": "Tôi có thể bỏ qua một lần giao không?",
+        "item_1_a": "Có. Mở tài khoản, chọn lần giao và bỏ qua trước khi nó được gửi đi.",
+        "item_2_q": "Tôi có thể đổi sản phẩm không?",
+        "item_2_a": "Có. Đổi sản phẩm hoặc tông từ tài khoản cho đến khi đơn được gửi đi.",
+        "item_3_q": "Làm sao để hủy?",
+        "item_3_a": "Hủy từ tài khoản của bạn. Không yêu cầu số lần giao tối thiểu."
+      },
+      "where_to_buy_qa": {
+        "title": "Câu hỏi về mua hàng",
+        "lede": "Trả lời ngắn.",
+        "icon": "truck",
+        "item_1_q": "Bạn có giao hàng đi mọi nơi không?",
+        "item_1_a": "Chúng tôi giao đến các quốc gia trong bộ chọn ở chân trang. Phí vận chuyển hiện khi thanh toán.",
+        "item_2_q": "Giao hàng mất bao lâu?",
+        "item_2_a": "Các lựa chọn và thời gian giao hàng hiện khi thanh toán.",
+        "item_3_q": "Tôi có thể trả hàng không?",
+        "item_3_a": "Xem chính sách hoàn tiền để biết cách đổi và trả hàng."
+      },
+      "wholesale_qa": {
+        "title": "Câu hỏi về bán sỉ",
+        "lede": "Trả lời ngắn.",
+        "icon": "box",
+        "item_1_q": "Bạn có bán cho salon không?",
+        "item_1_a": "Có. Hãy cho chúng tôi biết bạn cung cấp gì trong biểu mẫu.",
+        "item_2_q": "Tôi có thể nhận hàng thử không?",
+        "item_2_a": "Hãy hỏi trong ghi chú của bạn và chúng tôi sẽ cho biết điều gì khả thi.",
+        "item_3_q": "Tôi tìm đơn tối thiểu ở đâu?",
+        "item_3_a": "Trong email chúng tôi gửi sau khi bạn đăng ký."
+      }
+    },
+    "image_band": {
+      "careers_band": {
+        "title": "Bạn biết ai phù hợp không?",
+        "text": "Hãy bảo họ gửi lời nhắn cho đội quầy.",
+        "cta_label": "Liên hệ",
+        "cta_page": "contact"
+      },
+      "gift_guide_band": {
+        "title": "Vẫn chưa chắc?",
+        "text": "Viết cho đội quầy và cho chúng tôi biết quà dành cho ai.",
+        "cta_label": "Liên hệ",
+        "cta_page": "contact"
+      },
+      "giveaway_rules_band": {
+        "title": "Có câu hỏi về chương trình tặng quà?",
+        "text": "Hãy viết cho đội quầy.",
+        "cta_label": "Liên hệ",
+        "cta_page": "contact"
+      },
+      "ingredient_spotlight_band": {
+        "title": "Thêm về những gì bên trong",
+        "text": "Mọi sản phẩm, mọi danh sách, bằng ngôn ngữ đơn giản.",
+        "cta_label": "Có gì bên trong",
+        "cta_page": "whats-in-it"
+      },
+      "landing_band": {
+        "title": "Mua bộ sưu tập",
+        "cta_label": "Mua tất cả",
+        "cta_url": "collections_all"
+      },
+      "quality_band": {
+        "title": "Có câu hỏi về sản phẩm?",
+        "text": "Hãy gửi tin nhắn cho đội ngũ tư vấn.",
+        "cta_label": "Liên hệ"
+      },
+      "where_to_buy_band": {
+        "title": "Tìm quầy gần bạn",
+        "text": "Tìm theo thị trấn hoặc mã bưu chính.",
+        "cta_label": "Các quầy"
+      },
+      "why_us_band": {
+        "title": "Xem trên kệ",
+        "text": "Mọi thứ Velmae làm ra, ở một nơi.",
+        "cta_label": "Xem tất cả"
+      },
+      "404": {
+        "title": "Bắt đầu từ kệ hàng",
+        "text": "Mọi loại tint, kem che khuyết điểm, son dưỡng và gel chân mày ở một nơi.",
+        "cta_label": "Xem tất cả",
+        "cta_url": "collections_all"
+      },
+      "faq": {
+        "title": "Thử tông màu dọc đường hàm",
+        "text": "Tán một chút mỗi tông và nhìn phần viền dưới ánh sáng ban ngày. Bộ mẫu thử cho bạn thử ba tông trước khi quyết định.",
+        "cta_label": "Lấy bộ mẫu thử",
+        "cta_product": "shade-sample-kit"
+      },
+      "contact": {
+        "title": "Thử tông màu trực tiếp",
+        "text": "Ghé một quầy để thử tint và kem che khuyết điểm trên da và so sánh các tông.",
+        "cta_label": "Tìm một quầy",
+        "cta_page": "store-locator"
+      },
+      "legal": {
+        "title": "Chưa biết cần trang nào?",
+        "text": "Trung tâm trợ giúp trả lời hầu hết câu hỏi về đơn hàng, đổi tông và giao hàng.",
+        "cta_label": "Mở trung tâm trợ giúp",
+        "cta_page": "faq"
+      },
+      "list_collections": {
+        "title": "Bắt đầu từ kệ hàng",
+        "text": "Mọi loại tint, kem che khuyết điểm, son dưỡng và gel chân mày ở một nơi.",
+        "cta_label": "Xem tất cả",
+        "cta_url": "collections_all"
+      },
+      "sitemap": {
+        "title": "Đang tìm một tông màu?",
+        "text": "Bắt đầu từ độ đậm và tông nền da, công cụ sẽ gợi ý điểm xuất phát.",
+        "cta_label": "Mở công cụ chọn tông",
+        "cta_page": "shade-finder"
+      },
+      "page": {
+        "title": "Chưa biết bắt đầu từ đâu?",
+        "text": "Trả lời vài câu hỏi về độ đậm và tông nền da, công cụ chọn tông sẽ gợi ý điểm bắt đầu.",
+        "cta_label": "Mở công cụ chọn tông",
+        "cta_page": "shade-finder"
+      },
+      "policy_privacy_policy": {
+        "title": "Có câu hỏi về dữ liệu của bạn?",
+        "text": "Hãy viết cho chúng tôi và một người trong đội sẽ trả lời qua email.",
+        "cta_label": "Liên hệ đội ngũ",
+        "cta_page": "contact"
+      },
+      "policy_refund_policy": {
+        "title": "Chưa chắc về tông màu của bạn?",
+        "text": "Bắt đầu từ độ đậm và tông nền da, công cụ chọn tông sẽ gợi ý điểm bắt đầu.",
+        "cta_label": "Mở công cụ chọn tông",
+        "cta_page": "shade-finder"
+      },
+      "policy_shipping_policy": {
+        "title": "Kiện hàng bị kẹt?",
+        "cta_label": "Liên hệ đội ngũ",
+        "cta_page": "contact"
+      },
+      "policy_terms_of_service": {
+        "title": "Có điều gì chưa rõ?",
+        "text": "Trung tâm trợ giúp trả lời hầu hết câu hỏi về đơn hàng, đổi tông và giao hàng.",
+        "cta_label": "Mở trung tâm trợ giúp",
+        "cta_page": "faq"
+      }
+    },
+    "next_links": {
+      "education_more": {
+        "title": "Thêm từ nhật ký",
+        "item_1_name": "Lớp nền trong năm phút",
+        "item_1_text": "Dưỡng da, tint và một chút màu.",
+        "item_2_name": "Chăm sóc cọ của bạn",
+        "item_2_text": "Giữ cọ sạch giữa các lần dùng.",
+        "item_3_name": "Da mùa đông và lớp nền",
+        "item_3_text": "Điều chỉnh bước dưỡng khi không khí khô."
+      },
+      "gift_guide_pick": {
+        "title": "Chọn theo người nhận",
+        "item_1_name": "Người mới trang điểm",
+        "item_1_text": "Bộ mẫu thử tông.",
+        "item_1_product": "shade-sample-kit",
+        "item_2_name": "Người mê dưỡng da",
+        "item_2_text": "Bộ dưỡng và tint.",
+        "item_2_product": "prep-and-tint-set",
+        "item_3_name": "Người hay đi xa",
+        "item_3_text": "Bộ dưỡng du lịch.",
+        "item_3_product": "travel-prep-kit",
+        "item_4_name": "Người thích tự chọn",
+        "item_4_text": "Một thẻ quà tặng Velmae.",
+        "item_4_product": "gift-card",
+        "item_5_name": "Người chăm chút lông mày",
+        "item_5_text": "Gel định hình lông mày.",
+        "item_5_product": "brow-set-gel",
+        "item_6_name": "Má và môi",
+        "item_6_text": "Son dưỡng má và môi.",
+        "item_6_product": "cheek-lip-balm"
+      },
+      "gift_offer_start": {
+        "title": "Nơi tốt để bắt đầu",
+        "item_1_name": "Lớp nền",
+        "item_1_text": "Tint và che khuyết điểm.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Bộ và quà tặng",
+        "item_2_text": "Các sản phẩm đi cùng nhau.",
+        "item_2_collection": "sets",
+        "item_3_name": "Thẻ quà tặng",
+        "item_3_text": "Để người khác tự chọn.",
+        "item_3_product": "gift-card"
+      },
+      "insiders_waitlist_meanwhile": {
+        "title": "Trong lúc này",
+        "item_1_name": "Mới",
+        "item_1_text": "Những sản phẩm mới nhất.",
+        "item_1_collection": "new",
+        "item_2_name": "Tìm tông",
+        "item_2_text": "Bắt đầu với độ đậm và tông nền.",
+        "item_2_page": "shade-finder",
+        "item_3_name": "Sự kiện",
+        "item_3_text": "Thử trực tiếp.",
+        "item_3_page": "events"
+      },
+      "landing_edit": {
+        "title": "Bộ sưu tập",
+        "item_1_name": "Tint",
+        "item_1_text": "Mỏng nhẹ và đều màu.",
+        "item_1_product": "second-skin-tint",
+        "item_2_name": "Che khuyết điểm",
+        "item_2_text": "Che phủ mềm.",
+        "item_2_product": "soft-cover-concealer",
+        "item_3_name": "Son dưỡng",
+        "item_3_text": "Má và môi.",
+        "item_3_product": "cheek-lip-balm"
+      },
+      "press_more": {
+        "title": "Trang hữu ích",
+        "item_1_name": "Về Velmae",
+        "item_1_text": "Câu chuyện của chúng tôi.",
+        "item_1_page": "about",
+        "item_2_name": "Hành tinh",
+        "item_2_text": "Cách chúng tôi đóng gói và thu hồi.",
+        "item_2_page": "planet",
+        "item_3_name": "Nhật ký",
+        "item_3_text": "Hướng dẫn từ đội quầy.",
+        "item_3_url": "journal"
+      },
+      "product_landing_shades": {
+        "title": "Xem các tông trên da",
+        "item_1_name": "Sáng",
+        "item_1_text": "Thử trên đường hàm với da sáng.",
+        "item_2_name": "Trung bình",
+        "item_2_text": "Thử trên đường hàm với da trung bình.",
+        "item_3_name": "Đậm",
+        "item_3_text": "Thử trên đường hàm với da đậm."
+      },
+      "reviews_more": {
+        "title": "Thử một sản phẩm và cho chúng tôi biết",
+        "item_1_name": "Second skin tint",
+        "item_1_text": "Kem tint mỏng nhẹ với lớp hoàn thiện satin.",
+        "item_2_name": "Kem che khuyết điểm Soft cover",
+        "item_2_text": "Che phủ mềm ở nơi bạn cần.",
+        "item_3_name": "Bộ mẫu thử tông màu",
+        "item_3_text": "So sánh các tông tại nhà."
+      },
+      "subscription_repeat": {
+        "title": "Sản phẩm được đặt lặp lại",
+        "item_1_name": "Barrier serum",
+        "item_1_text": "Làm dịu da và giữ ẩm.",
+        "item_2_name": "Daily moisturiser",
+        "item_2_text": "Một bước nhẹ cho buổi sáng và buổi tối.",
+        "item_3_name": "Melting cleansing balm",
+        "item_3_text": "Làm sạch kem tint và kem chống nắng."
+      },
+      "why_us_more": {
+        "title": "Đọc thêm",
+        "item_1_name": "Câu chuyện của chúng tôi",
+        "item_1_text": "Velmae bắt đầu từ đâu.",
+        "item_2_name": "Nhật ký",
+        "item_2_text": "Các hướng dẫn ngắn về lớp nền, tông màu và chuẩn bị da.",
+        "item_3_name": "Các quầy",
+        "item_3_text": "Thử tông trực tiếp."
+      },
+      "bundle_builder_picked": {
+        "title": "Muốn chúng tôi chọn giúp?",
+        "item_1_name": "Bộ chuẩn bị và tint",
+        "item_1_text": "Cách kết hợp riêng của chúng tôi.",
+        "item_2_name": "Bộ chuẩn bị du lịch",
+        "item_2_text": "Kích thước nhỏ cho túi xách.",
+        "item_3_name": "Ý tưởng quà tặng",
+        "item_3_text": "Theo người nhận."
+      },
+      "list_collections": {
+        "title": "Chọn một bộ sưu tập",
+        "item_1_name": "Bán chạy nhất",
+        "item_1_text": "Món mọi người mua lại nhiều nhất.",
+        "item_1_collection": "bestsellers",
+        "item_2_name": "Mới",
+        "item_2_text": "Món mới nhất lên kệ.",
+        "item_2_collection": "new",
+        "item_3_name": "Lớp nền",
+        "item_3_text": "Tint và kem che khuyết điểm cho lớp nền đều màu.",
+        "item_3_collection": "complexion",
+        "item_4_name": "Má và môi",
+        "item_4_collection": "cheek-and-lip",
+        "item_5_name": "Chân mày",
+        "item_5_text": "Định hình và tạo dáng bằng gel.",
+        "item_5_collection": "brow",
+        "item_6_name": "Chuẩn bị da",
+        "item_6_text": "Làm sạch, làm dịu và dưỡng ẩm trước.",
+        "item_6_collection": "skin-prep",
+        "item_7_name": "Bộ sản phẩm và quà tặng",
+        "item_7_text": "Các sản phẩm được chọn để dùng cùng nhau.",
+        "item_7_collection": "sets",
+        "item_8_name": "Dụng cụ",
+        "item_8_text": "Cọ và dụng cụ tán.",
+        "item_8_collection": "tools"
+      },
+      "store_locator": {
+        "title": "Không ở gần quầy nào?",
+        "item_1_name": "Bộ mẫu thử tông màu",
+        "item_1_product": "shade-sample-kit",
+        "item_2_name": "Công cụ chọn tông",
+        "item_2_text": "Bắt đầu từ độ đậm và tông nền da.",
+        "item_2_page": "shade-finder",
+        "item_3_name": "Đổi tông màu",
+        "item_3_url": "refund_policy"
+      },
+      "search": {
+        "title": "Xem thay vào đó",
+        "item_1_name": "Lớp nền",
+        "item_1_text": "Tint và kem che khuyết điểm, chọn dưới ánh sáng ban ngày.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Chân mày",
+        "item_2_text": "Gel cho chân mày mềm và vào nếp.",
+        "item_2_collection": "brow",
+        "item_3_name": "Má và môi",
+        "item_3_text": "Thỏi dưỡng cho cả hai.",
+        "item_3_collection": "cheek-and-lip",
+        "item_4_name": "Chuẩn bị da",
+        "item_4_text": "Serum hàng rào bảo vệ, kem dưỡng ẩm và sáp tẩy trang.",
+        "item_4_collection": "skin-prep"
+      },
+      "cart_empty": {
+        "title": "Mọi người bắt đầu từ đây",
+        "item_1_name": "Kem tint Second Skin",
+        "item_1_product": "second-skin-tint",
+        "item_2_name": "Kem che khuyết điểm Soft Cover",
+        "item_2_product": "soft-cover-concealer",
+        "item_3_name": "Son dưỡng má và môi",
+        "item_3_text": "Một thỏi cho cả hai.",
+        "item_3_product": "cheek-lip-balm"
+      },
+      "search_empty": {
+        "title": "Hoặc bắt đầu từ một bộ sưu tập",
+        "item_1_name": "Lớp nền",
+        "item_1_text": "Tint và kem che khuyết điểm.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Má và môi",
+        "item_2_text": "Son dưỡng và dầu dưỡng môi.",
+        "item_2_collection": "cheek-and-lip",
+        "item_3_name": "Chuẩn bị da",
+        "item_3_text": "Làm sạch và dưỡng ẩm.",
+        "item_3_collection": "skin-prep"
+      },
+      "sold_out": {
+        "title": "Tìm tông màu theo cách khác",
+        "item_1_name": "Công cụ chọn tông",
+        "item_1_text": "Trả lời vài câu hỏi.",
+        "item_1_page": "shade-finder",
+        "item_2_name": "So sánh dưới ánh sáng ban ngày",
+        "item_2_text": "Cách thử dọc đường hàm, từng bước.",
+        "item_2_page": "article-compare-shades-in-daylight",
+        "item_3_name": "Tìm một quầy",
+        "item_3_text": "Thử tông màu trực tiếp.",
+        "item_3_page": "store-locator"
+      }
+    },
+    "feature": {
+      "education_show": {
+        "title": "Muốn được hướng dẫn trực tiếp?",
+        "text": "Buổi hẹn tại quầy hướng dẫn bạn chọn tông và lớp nền trực tiếp. Tìm quầy gần nhất hoặc đặt buổi tại một sự kiện.",
+        "item_1_name": "Tìm quầy",
+        "item_1_text": "Thử tông dưới ánh sáng ban ngày cùng một người hướng dẫn.",
+        "item_1_icon": "pin",
+        "item_2_name": "Sự kiện",
+        "item_2_text": "Ngày và địa điểm của các buổi trực tiếp.",
+        "item_2_icon": "user",
+        "cta_label": "Xem sự kiện",
+        "cta_page": "events"
+      },
+      "gift_offer_gift": {
+        "title": "Quà tặng tháng này",
+        "text": "Một bộ mẫu thử tông, để bạn thử tông tiếp theo trước khi chọn bản đầy đủ.",
+        "item_1_name": "Mẫu thử tông",
+        "item_1_text": "Thử dọc xương hàm dưới ánh sáng ban ngày.",
+        "item_1_icon": "box",
+        "item_2_name": "Đi kèm việc đổi tông",
+        "item_2_text": "Hỏi về việc đổi nếu tông đầu tiên chưa hợp.",
+        "item_2_icon": "swap",
+        "cta_label": "Về bộ mẫu",
+        "cta_product": "shade-sample-kit"
+      },
+      "ingredient_spotlight_what": {
+        "title": "Vai trò trong sản phẩm",
+        "text": "Squalane là một loại dầu nhẹ, thân thiện với da. Trong tint, nó giúp sắc tố trải đều và giữ công thức mềm mịn thay vì khô.",
+        "item_1_name": "Trải đều",
+        "item_1_text": "Giúp sắc tố tán mượt.",
+        "item_1_icon": "drop",
+        "item_2_name": "Cảm giác nhẹ",
+        "item_2_text": "Không để lại lớp màng nặng trên da.",
+        "item_2_icon": "hand",
+        "item_3_name": "Gọi tên rõ ràng",
+        "item_3_text": "Ghi là Squalane trên bao bì.",
+        "item_3_icon": "check",
+        "cta_label": "Tất cả danh sách thành phần",
+        "cta_page": "whats-in-it"
+      },
+      "landing_match": {
+        "title": "Chọn tông dưới ánh sáng ban ngày",
+        "text": "Đặt bộ mẫu thử tông và thử dọc xương hàm bên cửa sổ.",
+        "item_1_name": "Mẫu thử tông",
+        "item_1_text": "Chọn những tông gần nhất từ công cụ tìm tông.",
+        "item_1_icon": "box",
+        "item_2_name": "Đổi tông",
+        "item_2_text": "Nếu bản đầy đủ chưa hợp, hãy hỏi về việc đổi.",
+        "item_2_icon": "swap",
+        "cta_label": "Bộ mẫu thử tông",
+        "cta_product": "shade-sample-kit"
+      },
+      "press_about": {
+        "title": "Về Velmae",
+        "text": "Velmae là một dòng trang điểm nhỏ cho làn da vẫn trông như da: tint, che khuyết điểm, son dưỡng và gel lông mày, với các tông được chọn dưới ánh sáng ban ngày.",
+        "item_1_name": "Sản phẩm",
+        "item_1_text": "Tint, che khuyết điểm, son dưỡng, gel lông mày, dưỡng da.",
+        "item_1_icon": "tag",
+        "item_2_name": "Cách tiếp cận",
+        "item_2_text": "Các tông được chọn dưới ánh sáng ban ngày.",
+        "item_2_icon": "sun",
+        "item_3_name": "Quầy",
+        "item_3_text": "Tìm nơi thử trực tiếp.",
+        "item_3_icon": "pin",
+        "cta_label": "Câu chuyện của chúng tôi",
+        "cta_page": "about"
+      },
+      "product_landing_wears": {
+        "title": "Mặc như da thật",
+        "text": "Một lớp mỏng làm đều màu da và vẫn giữ vẻ tự nhiên. Chồng thêm một chút ở nơi bạn muốn, hoặc để mỏng nhẹ.",
+        "item_1_name": "Hoàn thiện satin",
+        "item_1_text": "Mềm mại, không lì và không bóng ướt.",
+        "item_1_icon": "drop",
+        "item_2_name": "Dặm bằng đầu ngón tay",
+        "item_2_text": "Hoặc tán bằng cọ.",
+        "item_2_icon": "hand",
+        "item_3_name": "Kiểm tra dưới ánh sáng ban ngày",
+        "item_3_text": "Mỗi tông đều được so màu bên cửa sổ.",
+        "item_3_icon": "sun",
+        "cta_label": "Xem chi tiết đầy đủ"
+      },
+      "quality_jaw": {
+        "title": "Vì sao thử ở đường hàm",
+        "text": "Cổ tay có màu khác với khuôn mặt. Một vệt dọc đường hàm cho thấy tông hòa vào đâu và dừng ở đâu.",
+        "item_1_name": "Ba vệt màu",
+        "item_1_text": "So sánh ba tông gần nhất.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Nhìn vào viền",
+        "item_2_text": "Tông phù hợp sẽ không có đường viền.",
+        "item_2_icon": "check",
+        "cta_label": "Cách chọn tông hoạt động"
+      },
+      "regimen_flex": {
+        "title": "Không phải ngày nào, bước nào cũng cần",
+        "text": "Bỏ lớp màu vào những ngày bạn muốn để da trần. Bỏ serum nếu da đã ổn định. Quy trình là điểm khởi đầu, không phải quy tắc.",
+        "item_1_name": "Bắt đầu bằng bước chuẩn bị",
+        "item_1_text": "Giúp kem tint bám đẹp hơn.",
+        "item_1_icon": "check",
+        "item_2_name": "Đổi theo mùa",
+        "item_2_text": "Da mùa đông thường cần thêm kem dưỡng.",
+        "item_2_icon": "swap",
+        "cta_label": "Da mùa đông và lớp nền"
+      },
+      "subscription_runs_out": {
+        "title": "Phù hợp nhất cho thứ nhanh hết",
+        "text": "Sữa rửa mặt, kem dưỡng và serum dùng một ít mỗi ngày, nên đây là những món nên đặt lặp lại. Sản phẩm có màu nên mua khi bạn đã chắc về tông.",
+        "item_1_name": "Barrier serum",
+        "item_1_text": "Một hoặc hai lần mỗi ngày.",
+        "item_1_icon": "drop",
+        "item_2_name": "Daily moisturiser",
+        "item_2_text": "Cho buổi sáng và buổi tối.",
+        "item_2_icon": "drop",
+        "item_3_name": "Melting cleansing balm",
+        "item_3_text": "Một bước buổi tối.",
+        "item_3_icon": "drop",
+        "cta_label": "Xem sản phẩm chuẩn bị da"
+      },
+      "where_to_buy_try": {
+        "title": "Thử trước khi mua",
+        "text": "Tại quầy, bạn có thể so sánh các tông dọc đường hàm dưới ánh sáng ban ngày. Nếu không đến được, bộ mẫu thử cho bạn làm điều tương tự tại nhà.",
+        "item_1_name": "So sánh các tông",
+        "item_1_text": "Ba tông cùng lúc.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Hỏi nhân viên",
+        "item_2_text": "Đội ngũ tại quầy hiểu rõ dòng sản phẩm.",
+        "item_2_icon": "user",
+        "cta_label": "Bộ mẫu thử"
+      },
+      "why_us_skin": {
+        "title": "Làm ra để mặc như da thật",
+        "text": "Kem tint mỏng, kem che khuyết điểm mềm, một loại son dưỡng cho má và môi. Mỗi sản phẩm được đặt tên theo công dụng và mô tả giống nhau trên bao bì và trên trang.",
+        "item_1_name": "Gọi tên lớp hoàn thiện",
+        "item_1_text": "Satin, lì nhẹ, căng bóng: nói bằng lời đơn giản.",
+        "item_1_icon": "drop",
+        "item_2_name": "Gọi tên tông màu",
+        "item_2_text": "Độ đậm và tông nền, để bạn so sánh.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Nói rõ để làm gì",
+        "item_3_text": "Mỗi sản phẩm một công dụng.",
+        "item_3_icon": "check",
+        "cta_label": "Xem tất cả"
       }
     }
   }

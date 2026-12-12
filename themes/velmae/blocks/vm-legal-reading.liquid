@@ -12,7 +12,7 @@
       <nav class="blko-vm-content__crumbs" aria-label="{{ 'vm.article_reading.breadcrumb' | t }}" data-vm-reveal="up">
         <a href="{{ routes.root_url }}">{{ 'vm.policy.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape_once }}</span>
       </nav>
-      <h1 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h1>{%- assign lr_lede = 'vm.legal_reading.lede' | t -%}{%- if lr_lede != blank -%}<p class="blko-vm-content__lede" data-vm-reveal="blur" data-vm-delay="2">{{ lr_lede }}</p>{%- endif -%}</header><ul class="blko-vm-content__cards" data-vm-reveal="stagger" aria-label="{{ 'vm.legal_reading.cards_label' | t }}">
+      <h2 class="blko-vm-h1" data-vm-reveal="lines">{{ page.title | escape_once }}</h2>{%- assign lr_lede = 'vm.legal_reading.lede' | t -%}{%- if lr_lede != blank -%}<p class="blko-vm-content__lede" data-vm-reveal="blur" data-vm-delay="2">{{ lr_lede }}</p>{%- endif -%}</header><ul class="blko-vm-content__cards" data-vm-reveal="stagger" aria-label="{{ 'vm.legal_reading.cards_label' | t }}">
       {%- for p in shop.policies -%}
         <li><a class="blko-vm-content__card" href="{{ p.url }}">
                 <span class="blko-vm-content__card-title">{{ p.title | escape_once }}</span>

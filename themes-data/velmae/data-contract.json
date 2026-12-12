@@ -20,6 +20,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -28,11 +29,12 @@
         "blko-vm-store-img",
         "blko-vm-variant-image",
         "blko-vm-wish-heart",
-        "vm-asset"
+        "vm-asset",
+        "vm-fit-count"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -42,6 +44,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -129,6 +142,8 @@
         "blko-vm-shade-colour",
         "vm-account-orders",
         "vm-asset",
+        "vm-ic",
+        "vm-order-journey-view",
         "vm-url"
       ],
       "product": {
@@ -154,6 +169,34 @@
         "email",
         "name",
         "orders"
+      ],
+      "dynamic": []
+    },
+    "vm-address-book": {
+      "name": "Address book",
+      "templates": [
+        "templates/customers/addresses"
+      ],
+      "snippets": [
+        "vm-address-book-view",
+        "vm-address-form",
+        "vm-asset"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [
+        "*",
+        "addresses",
+        "default_address",
+        "new_address"
       ],
       "dynamic": []
     },
@@ -291,6 +334,239 @@
       "customer": [],
       "dynamic": []
     },
+    "vm-app-blog": {
+      "name": "App blog",
+      "templates": [
+        "templates/index"
+      ],
+      "snippets": [
+        "vm-asset"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "blog"
+      ]
+    },
+    "vm-app-bundle-fbt": {
+      "name": "App bought together",
+      "templates": [],
+      "snippets": [
+        "vm-app-data",
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "images": 1
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "bundle-fbt"
+      ]
+    },
+    "vm-app-bundle-qty": {
+      "name": "App bundle quantity",
+      "templates": [],
+      "snippets": [
+        "vm-app-data",
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "images": 1
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "bundle-qty"
+      ]
+    },
+    "vm-app-cart-upsell": {
+      "name": "App cart upsell",
+      "templates": [],
+      "snippets": [
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "cart-upsell"
+      ]
+    },
+    "vm-app-chat": {
+      "name": "App chat",
+      "templates": [],
+      "snippets": [
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset",
+        "vm-url"
+      ],
+      "product": {
+        "type": true
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [
+        "account",
+        "contact"
+      ],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [
+        "*"
+      ],
+      "dynamic": [],
+      "app_ids": [
+        "chat"
+      ]
+    },
+    "vm-app-referral": {
+      "name": "App referral",
+      "templates": [
+        "templates/page.refer"
+      ],
+      "snippets": [
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [
+        "*"
+      ],
+      "dynamic": [],
+      "app_ids": [
+        "referral"
+      ]
+    },
+    "vm-app-subscribe": {
+      "name": "App subscribe",
+      "templates": [],
+      "snippets": [
+        "vm-app-data",
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "images": 1
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "subscribe"
+      ]
+    },
+    "vm-apps-dock": {
+      "name": "Apps dock",
+      "templates": [
+        "layout/theme"
+      ],
+      "snippets": [
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset",
+        "vm-ic",
+        "vm-url"
+      ],
+      "product": {
+        "type": true
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [
+        "account",
+        "contact"
+      ],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [
+        "*"
+      ],
+      "dynamic": [],
+      "app_ids": [
+        "chat"
+      ]
+    },
     "vm-article-reading": {
       "name": "Article reading",
       "templates": [
@@ -298,6 +574,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -305,11 +582,12 @@
         "blko-vm-shade-chips",
         "blko-vm-variant-image",
         "blko-vm-wish-heart",
-        "vm-asset"
+        "vm-asset",
+        "vm-fit-count"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -325,6 +603,17 @@
           "key": "products",
           "list": true,
           "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
         },
         {
           "owner": "product",
@@ -374,6 +663,59 @@
       "dynamic": [],
       "option_names": [
         "shade"
+      ]
+    },
+    "vm-builder": {
+      "name": "Builder",
+      "templates": [
+        "templates/page.bundle-builder"
+      ],
+      "snippets": [
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "images": 1
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "bundle-builder"
+      ]
+    },
+    "vm-cart-apps": {
+      "name": "Cart apps",
+      "templates": [
+        "templates/cart"
+      ],
+      "snippets": [
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "cart-upsell"
       ]
     },
     "vm-cart-drawer": {
@@ -462,6 +804,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -472,8 +815,8 @@
         "vm-asset"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -489,6 +832,17 @@
           "key": "browse_badge",
           "list": false,
           "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
         },
         {
           "owner": "product",
@@ -600,7 +954,10 @@
       "customer": [
         "*"
       ],
-      "dynamic": []
+      "dynamic": [],
+      "app_ids": [
+        "cookie"
+      ]
     },
     "vm-customer-activate": {
       "name": "Customer activate",
@@ -628,10 +985,9 @@
     },
     "vm-customer-addresses": {
       "name": "Customer addresses",
-      "templates": [
-        "templates/customers/addresses"
-      ],
+      "templates": [],
       "snippets": [
+        "vm-address-book-view",
         "vm-address-form",
         "vm-asset"
       ],
@@ -659,14 +1015,23 @@
         "templates/customers/order"
       ],
       "snippets": [
-        "vm-asset"
+        "vm-asset",
+        "vm-ic",
+        "vm-url"
       ],
-      "product": {},
+      "product": {
+        "type": true
+      },
       "metafields": [],
       "collections": [],
-      "pages": [],
+      "pages": [
+        "account",
+        "contact"
+      ],
       "pages_unguarded": [],
-      "blogs": [],
+      "blogs": [
+        "*"
+      ],
       "blog_articles": false,
       "linklists": [],
       "shop_brand": [],
@@ -699,6 +1064,31 @@
         "*",
         "reset"
       ],
+      "dynamic": []
+    },
+    "vm-empty": {
+      "name": "Empty",
+      "templates": [
+        "templates/cart",
+        "templates/search"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [
+        "shade-finder"
+      ],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
       "dynamic": []
     },
     "vm-events-faq": {
@@ -824,6 +1214,43 @@
       ],
       "dynamic": []
     },
+    "vm-feature": {
+      "name": "Feature",
+      "templates": [
+        "templates/page.education",
+        "templates/page.gift-offer",
+        "templates/page.ingredient-spotlight",
+        "templates/page.landing",
+        "templates/page.press",
+        "templates/page.product-landing",
+        "templates/page.quality",
+        "templates/page.regimen",
+        "templates/page.subscription",
+        "templates/page.where-to-buy",
+        "templates/page.why-us"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
     "vm-footer": {
       "name": "Footer",
       "templates": [
@@ -856,6 +1283,36 @@
       "shop_brand": [
         "logo"
       ],
+      "apps": [],
+      "customer": [
+        "*"
+      ],
+      "dynamic": []
+    },
+    "vm-form": {
+      "name": "Form",
+      "templates": [
+        "templates/page.ambassador",
+        "templates/page.coming-soon",
+        "templates/page.insiders-waitlist",
+        "templates/page.privacy-request",
+        "templates/page.signup",
+        "templates/page.wholesale",
+        "templates/password"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
       "apps": [],
       "customer": [
         "*"
@@ -1066,6 +1523,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -1073,11 +1531,12 @@
         "blko-vm-shade-chips",
         "blko-vm-variant-image",
         "blko-vm-wish-heart",
-        "vm-asset"
+        "vm-asset",
+        "vm-fit-count"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -1087,6 +1546,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -1345,6 +1815,134 @@
         "shade"
       ]
     },
+    "vm-hub": {
+      "name": "Hub",
+      "templates": [
+        "templates/page.pages"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*",
+        "journal"
+      ],
+      "blog_articles": true,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "pages[handle]"
+      ]
+    },
+    "vm-icon-row": {
+      "name": "Icon row",
+      "templates": [
+        "layout/theme",
+        "templates/404",
+        "templates/cart",
+        "templates/list-collections",
+        "templates/page.ambassador",
+        "templates/page.bundle-builder",
+        "templates/page.careers",
+        "templates/page.coming-soon",
+        "templates/page.contact",
+        "templates/page.education",
+        "templates/page.faq",
+        "templates/page.gift-guide",
+        "templates/page.gift-offer",
+        "templates/page.ingredient-spotlight",
+        "templates/page.insiders-waitlist",
+        "templates/page.landing",
+        "templates/page.legal",
+        "templates/page.press",
+        "templates/page.privacy-request",
+        "templates/page.product-landing",
+        "templates/page.quality",
+        "templates/page.regimen",
+        "templates/page.reviews",
+        "templates/page.signup",
+        "templates/page.store-locator",
+        "templates/page.subscription",
+        "templates/page.where-to-buy",
+        "templates/page.wholesale",
+        "templates/page.why-us",
+        "templates/page.wishlist",
+        "templates/password",
+        "templates/product",
+        "templates/search"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
+    "vm-image-band": {
+      "name": "Image band",
+      "templates": [
+        "layout/theme",
+        "templates/404",
+        "templates/list-collections",
+        "templates/page",
+        "templates/page.careers",
+        "templates/page.contact",
+        "templates/page.faq",
+        "templates/page.gift-guide",
+        "templates/page.giveaway-rules",
+        "templates/page.ingredient-spotlight",
+        "templates/page.landing",
+        "templates/page.legal",
+        "templates/page.quality",
+        "templates/page.sitemap",
+        "templates/page.where-to-buy",
+        "templates/page.why-us"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
     "vm-journal-index": {
       "name": "Journal index",
       "templates": [
@@ -1494,6 +2092,47 @@
       "customer": [],
       "dynamic": []
     },
+    "vm-next-links": {
+      "name": "Next links",
+      "templates": [
+        "templates/cart",
+        "templates/page.bundle-builder",
+        "templates/page.education",
+        "templates/page.gift-guide",
+        "templates/page.gift-offer",
+        "templates/page.insiders-waitlist",
+        "templates/page.landing",
+        "templates/page.press",
+        "templates/page.product-landing",
+        "templates/page.reviews",
+        "templates/page.store-locator",
+        "templates/page.subscription",
+        "templates/page.why-us",
+        "templates/product",
+        "templates/search"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
     "vm-notify": {
       "name": "Notify",
       "templates": [
@@ -1547,6 +2186,29 @@
       ],
       "dynamic": []
     },
+    "vm-order-journey": {
+      "name": "Order journey",
+      "templates": [
+        "templates/customers/order"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic",
+        "vm-order-journey-view"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": []
+    },
     "vm-order-tracking-main": {
       "name": "Order tracking",
       "templates": [
@@ -1554,6 +2216,8 @@
       ],
       "snippets": [
         "vm-asset",
+        "vm-ic",
+        "vm-order-journey-view",
         "vm-url"
       ],
       "product": {
@@ -1584,12 +2248,10 @@
     "vm-page-body": {
       "name": "Page body",
       "templates": [
-        "templates/page",
         "templates/page.about",
         "templates/page.affiliates",
         "templates/page.contact",
         "templates/page.events",
-        "templates/page.faq",
         "templates/page.guarantee",
         "templates/page.planet",
         "templates/page.pro",
@@ -1632,11 +2294,206 @@
       ],
       "dynamic": []
     },
-    "vm-password": {
-      "name": "Password page",
+    "vm-page-hero": {
+      "name": "Page hero",
       "templates": [
+        "layout/theme",
+        "templates/list-collections",
+        "templates/page",
+        "templates/page.ambassador",
+        "templates/page.bundle-builder",
+        "templates/page.careers",
+        "templates/page.coming-soon",
+        "templates/page.contact",
+        "templates/page.education",
+        "templates/page.faq",
+        "templates/page.gift-guide",
+        "templates/page.gift-offer",
+        "templates/page.giveaway-rules",
+        "templates/page.ingredient-spotlight",
+        "templates/page.insiders-waitlist",
+        "templates/page.landing",
+        "templates/page.legal",
+        "templates/page.pages",
+        "templates/page.press",
+        "templates/page.privacy-request",
+        "templates/page.product-landing",
+        "templates/page.quality",
+        "templates/page.regimen",
+        "templates/page.reviews",
+        "templates/page.signup",
+        "templates/page.sitemap",
+        "templates/page.store-locator",
+        "templates/page.subscription",
+        "templates/page.where-to-buy",
+        "templates/page.wholesale",
+        "templates/page.why-us",
+        "templates/page.wishlist",
         "templates/password"
       ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
+    "vm-page-rail": {
+      "name": "Page rail",
+      "templates": [
+        "templates/page"
+      ],
+      "snippets": [
+        "blko-vm-button",
+        "blko-vm-card-fallback-image",
+        "blko-vm-icon",
+        "blko-vm-price",
+        "blko-vm-product-card",
+        "blko-vm-rating",
+        "blko-vm-shade-chips",
+        "blko-vm-variant-image",
+        "blko-vm-wish-heart",
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "compare_at_price": true,
+        "options": true,
+        "selling_plan_groups": true,
+        "images": 2,
+        "media_count": true,
+        "vendor": true,
+        "type": true,
+        "tags": true
+      },
+      "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "on_skin",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "tagline",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "judgeme",
+          "key": "review_widget_data",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "reviews",
+          "key": "rating",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "reviews",
+          "key": "rating_count",
+          "list": false,
+          "fields": []
+        }
+      ],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_ch]",
+        "collections[vm_coll]",
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ],
+      "option_names": [
+        "shade"
+      ]
+    },
+    "vm-page-rich": {
+      "name": "Page rich",
+      "templates": [
+        "templates/page",
+        "templates/page.bundle-builder",
+        "templates/page.faq",
+        "templates/page.giveaway-rules",
+        "templates/page.pages",
+        "templates/page.privacy-request",
+        "templates/page.product-landing",
+        "templates/page.quality",
+        "templates/page.regimen",
+        "templates/page.reviews",
+        "templates/page.signup",
+        "templates/page.subscription",
+        "templates/page.where-to-buy",
+        "templates/page.wholesale",
+        "templates/page.why-us"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [
+        "*"
+      ],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[vm_lc]",
+        "pages[vm_lp]"
+      ]
+    },
+    "vm-password": {
+      "name": "Password page",
+      "templates": [],
       "snippets": [
         "vm-asset"
       ],
@@ -1762,6 +2619,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -1772,8 +2630,8 @@
         "vm-asset"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -1783,6 +2641,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -2327,14 +3196,44 @@
       "linklists": [],
       "shop_brand": [],
       "apps": [],
-      "customer": [
-        "*"
-      ],
+      "customer": [],
       "dynamic": [],
       "option_names": [
         "shade",
         "shades",
         "size"
+      ]
+    },
+    "vm-product-offers": {
+      "name": "Product offers",
+      "templates": [
+        "templates/product"
+      ],
+      "snippets": [
+        "vm-app-data",
+        "vm-app-shell",
+        "vm-app-strings",
+        "vm-asset"
+      ],
+      "product": {
+        "variants": true,
+        "images": 1
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "bundle-fbt",
+        "bundle-qty",
+        "subscribe"
       ]
     },
     "vm-product-recycle": {
@@ -2430,6 +3329,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -2440,8 +3340,8 @@
         "vm-asset"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -2451,6 +3351,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -2572,6 +3483,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -2583,8 +3495,8 @@
         "vm-url"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -2594,6 +3506,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -2728,6 +3651,34 @@
       "customer": [],
       "dynamic": []
     },
+    "vm-qa": {
+      "name": "Qa",
+      "templates": [
+        "templates/page.ambassador",
+        "templates/page.gift-offer",
+        "templates/page.product-landing",
+        "templates/page.quality",
+        "templates/page.subscription",
+        "templates/page.where-to-buy",
+        "templates/page.wholesale"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {},
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": []
+    },
     "vm-quick-view": {
       "name": "Quick view",
       "templates": [
@@ -2747,6 +3698,44 @@
       "shop_brand": [],
       "apps": [],
       "customer": [],
+      "dynamic": []
+    },
+    "vm-record": {
+      "name": "Record",
+      "templates": [
+        "templates/page.careers",
+        "templates/page.ingredient-spotlight"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {
+        "description": true,
+        "images": 1
+      },
+      "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "tagline",
+          "list": false,
+          "fields": []
+        }
+      ],
+      "collections": [],
+      "pages": [
+        "contact"
+      ],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [
+        "default_address"
+      ],
       "dynamic": []
     },
     "vm-recycling-guide": {
@@ -3012,6 +4001,103 @@
       ],
       "dynamic": []
     },
+    "vm-reviews-hub": {
+      "name": "Reviews hub",
+      "templates": [
+        "templates/page.reviews"
+      ],
+      "snippets": [
+        "vm-asset"
+      ],
+      "product": {
+        "images": 1
+      },
+      "metafields": [
+        {
+          "owner": "product",
+          "namespace": "judgeme",
+          "key": "review_widget_data",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "reviews",
+          "key": "rating",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "product",
+          "namespace": "reviews",
+          "key": "rating_count",
+          "list": false,
+          "fields": []
+        },
+        {
+          "owner": "shop",
+          "namespace": "judgeme",
+          "key": "reviews_grid",
+          "list": true,
+          "fields": [
+            "body",
+            "created_at",
+            "product_handle",
+            "rating",
+            "reviewer_name",
+            "title"
+          ]
+        }
+      ],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [],
+      "app_ids": [
+        "reviews"
+      ]
+    },
+    "vm-routine": {
+      "name": "Routine",
+      "templates": [
+        "templates/page.regimen"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {
+        "description": true,
+        "images": 1
+      },
+      "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "tagline",
+          "list": false,
+          "fields": []
+        }
+      ],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": [
+        "collections[col_collection]"
+      ]
+    },
     "vm-search-results": {
       "name": "Search results",
       "templates": [
@@ -3019,6 +4105,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -3030,8 +4117,8 @@
       ],
       "product": {
         "description": true,
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -3041,6 +4128,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -3158,6 +4256,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -3168,8 +4267,8 @@
         "vm-asset"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -3179,6 +4278,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -3296,6 +4406,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -3309,8 +4420,8 @@
       ],
       "product": {
         "options": true,
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "selling_plan_groups": true,
         "images": 2,
         "media_count": true,
@@ -3319,6 +4430,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -3429,20 +4551,44 @@
       ],
       "dynamic": []
     },
+    "vm-soldout": {
+      "name": "Soldout",
+      "templates": [
+        "templates/product"
+      ],
+      "snippets": [
+        "vm-asset",
+        "vm-ic"
+      ],
+      "product": {
+        "images": 1,
+        "description": true,
+        "media_count": true,
+        "variants": true
+      },
+      "metafields": [],
+      "collections": [],
+      "pages": [],
+      "pages_unguarded": [],
+      "blogs": [],
+      "blog_articles": false,
+      "linklists": [],
+      "shop_brand": [],
+      "apps": [],
+      "customer": [],
+      "dynamic": []
+    },
     "vm-store-locator-main": {
       "name": "Store locator",
       "templates": [
         "templates/page.store-locator"
       ],
       "snippets": [
-        "blko-vm-store-img",
         "vm-asset"
       ],
       "product": {},
       "metafields": [],
-      "collections": [
-        "sets"
-      ],
+      "collections": [],
       "pages": [
         "shade-finder"
       ],
@@ -3451,9 +4597,7 @@
       "blog_articles": false,
       "linklists": [],
       "shop_brand": [],
-      "apps": [
-        "locator"
-      ],
+      "apps": [],
       "customer": [
         "*"
       ],
@@ -3525,6 +4669,7 @@
       ],
       "snippets": [
         "blko-vm-button",
+        "blko-vm-card-fallback-image",
         "blko-vm-icon",
         "blko-vm-price",
         "blko-vm-product-card",
@@ -3535,8 +4680,8 @@
         "vm-asset"
       ],
       "product": {
-        "compare_at_price": true,
         "variants": true,
+        "compare_at_price": true,
         "options": true,
         "selling_plan_groups": true,
         "images": 2,
@@ -3546,6 +4691,17 @@
         "tags": true
       },
       "metafields": [
+        {
+          "owner": "product",
+          "namespace": "custom",
+          "key": "components",
+          "list": true,
+          "fields": [
+            "collections",
+            "featured_image"
+          ],
+          "fields_dynamic": true
+        },
         {
           "owner": "product",
           "namespace": "custom",
@@ -3702,103 +4858,10 @@
       "customer": [
         "*"
       ],
-      "dynamic": []
-    }
-  },
-  "accounts": {
-    "classic_vs_new": "HTML keeps the full classic flows (login, register, recover, reset, activate, addresses manager). The Liquid picks one system with the theme setting customer_accounts_mode (classic | new). Shopify gives Liquid no property that tells new from classic accounts: shop.customer_accounts_enabled only says a login link is shown, shop.customer_accounts_optional only says accounts are optional at checkout (docs: https://shopify.dev/docs/api/liquid/objects/shop). The routes below redirect to the new customer accounts when those are on (docs: https://shopify.dev/docs/api/liquid/objects/routes), so linking through routes is safe in both systems.",
-    "setting": {
-      "id": "customer_accounts_mode",
-      "options": [
-        "new",
-        "classic"
-      ],
-      "default": "new",
-      "note": "blocko-beauty uses new customer accounts"
-    },
-    "note": "Address manager and order journey apply to classic accounts. On new-accounts stores order pages and addresses are Shopify-hosted."
-  },
-  "order_journey": {
-    "block": "vm-order-journey",
-    "applies_to": [
-      "classic accounts: account-order, account order cards",
-      "order-tracking (all store types)"
-    ],
-    "new_accounts": "Order pages are Shopify-hosted on new customer accounts, so the theme timeline applies to classic accounts and to order-tracking only.",
-    "steps": [
-      {
-        "step": "Order placed",
-        "liquid": "order.created_at",
-        "real": true
-      },
-      {
-        "step": "Payment confirmed",
-        "liquid": "order.financial_status (paid, partially_paid, refunded...)",
-        "real": true
-      },
-      {
-        "step": "Packed",
-        "liquid": "fulfillment.created_at (when a fulfillment exists)",
-        "real": true,
-        "note": "Shopify has no separate packed event; shown with the fulfillment date"
-      },
-      {
-        "step": "Shipped",
-        "liquid": "fulfillment.created_at, fulfillment.tracking_company, fulfillment.tracking_number, fulfillment.tracking_url",
-        "real": true
-      },
-      {
-        "step": "Out for delivery",
-        "liquid": null,
-        "real": false,
-        "note": "Liquid does NOT expose carrier events. Not rendered in Liquid."
-      },
-      {
-        "step": "Delivered",
-        "liquid": "fulfillment.status delivered is not exposed on every plan; no delivery date in Liquid",
-        "real": false,
-        "note": "Not rendered in Liquid unless the order is fulfilled; link to the carrier instead."
-      }
-    ],
-    "cancelled": {
-      "liquid": "order.cancelled, order.cancelled_at, order.cancel_reason (customer, declined, fraud, inventory, staff, other)",
-      "render": "stopped journey in the error colour with the mapped reason"
-    },
-    "refunded": {
-      "liquid": "order.financial_status == 'refunded' or 'partially_refunded'",
-      "render": "stopped journey with the refund line"
-    },
-    "liquid_rule": "The journey stops at the last real step. After it the page shows Track with carrier (fulfillment.tracking_url). Never invent dates for in-transit, out for delivery or delivered. In the HTML mock those steps carry data-blko-mock.",
-    "split_shipments": "One journey per order.fulfillments item",
-    "address_book": {
-      "block": "vm-address-book",
-      "classic": "{% form 'customer_address' %}, customer.addresses, customer.default_address",
-      "new": "routes.account_profile_url or routes.account_url"
-    }
-  },
-  "app_blocks": {
-    "subscribe": {
-      "block": "vm-app-subscribe",
-      "liquid": "product.selling_plan_groups, selling_plan.name, selling_plan.price_adjustments[0].value and value_type (percentage or fixed_amount), selling_plan_allocation.price",
-      "note": "The saving shown on the plan is the real price adjustment of the selling plan. No adjustment means no saving label. The HTML mock uses 10 percent, marked data-blko-mock."
-    },
-    "bundle-fbt": {
-      "endpoint": "/apps/blocko/bundles/together"
-    },
-    "bundle-qty": {
-      "endpoint": "/apps/blocko/bundles/quantity"
-    },
-    "cart-upsell": {
-      "endpoint": "/apps/blocko/recommendations"
-    },
-    "referral": {
-      "endpoint": "/apps/blocko/referral"
-    },
-    "blog": {
-      "endpoint": "/apps/blocko/blog"
-    },
-    "chat": {
-      "endpoint": "/apps/blocko/chat"
+      "dynamic": [],
+      "app_ids": [
+        "wishlist"
+      ]
     }
   }
 }

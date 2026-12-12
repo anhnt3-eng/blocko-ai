@@ -294,6 +294,36 @@
       },
       "password": {
         "name": "Trang mật khẩu"
+      },
+      "app_bundle_qty": {
+        "name": "App mua theo số lượng"
+      },
+      "app_bundle_fbt": {
+        "name": "App mua cùng nhau"
+      },
+      "app_subscribe": {
+        "name": "App đăng ký giao định kỳ"
+      },
+      "product_offers": {
+        "name": "Ưu đãi sản phẩm"
+      },
+      "app_cart_upsell": {
+        "name": "App gợi ý trong giỏ"
+      },
+      "cart_apps": {
+        "name": "App trong giỏ hàng"
+      },
+      "app_chat": {
+        "name": "App trò chuyện"
+      },
+      "apps_dock": {
+        "name": "Thanh app"
+      },
+      "app_blog": {
+        "name": "App bài viết"
+      },
+      "app_referral": {
+        "name": "App giới thiệu"
       }
     }
   }

@@ -517,5 +517,27 @@
         "default": "#A0532F"
       }
     ]
+  },
+  {
+    "name": "Customer accounts",
+    "settings": [
+      {
+        "type": "select",
+        "id": "customer_accounts_mode",
+        "label": "Customer accounts",
+        "options": [
+          {
+            "value": "new",
+            "label": "New customer accounts (sign in on the Shopify account page)"
+          },
+          {
+            "value": "classic",
+            "label": "Classic customer accounts (theme forms)"
+          }
+        ],
+        "default": "new",
+        "info": "New: the theme hides its sign in and create account forms and links to the Shopify account pages. Classic: the theme shows its own forms."
+      }
+    ]
   }
 ]

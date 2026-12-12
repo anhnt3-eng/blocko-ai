@@ -582,7 +582,9 @@
       "forgot": "Forgot your password?",
       "reset_sent": "We sent you a link to reset your password.",
       "send_reset": "Send reset link",
-      "create": "Create an account"
+      "create": "Create an account",
+      "reset_sent_title": "Check your email",
+      "hosted_text": "Sign in or create an account on our secure account page."
     },
     "login_register": {
       "title": "Create your account",
@@ -595,7 +597,8 @@
       "aside_title": "Keep your details close",
       "aside_text": "Check delivery, review past orders and save addresses for your next checkout.",
       "have_account": "Already have an account?",
-      "sign_in": "Sign in"
+      "sign_in": "Sign in",
+      "hosted_text": "Create your account on our secure account page."
     },
     "account_main": {
       "title": "Your account",
@@ -1735,7 +1738,8 @@
       "order_name": "Order {{ name }}",
       "placed_date": "Placed {{ date }}",
       "qty": "Qty {{ count }}",
-      "running_late_text": ""
+      "running_late_text": "",
+      "status_refunded": "Refunded"
     },
     "shades_guide": {
       "depth_light": "Light",
@@ -1877,7 +1881,18 @@
         "shipping_address": "Shipping address",
         "billing_address": "Billing address",
         "tracking": "Tracking",
-        "track": "Track parcel"
+        "track": "Track parcel",
+        "summary": "Order summary",
+        "item_count": {
+          "one": "{{ count }} item",
+          "other": "{{ count }} items"
+        },
+        "buy_again": "Buy again",
+        "free": "Free",
+        "delivery_payment": "Delivery and payment",
+        "get_help": "Get help with this order",
+        "same_as_shipping": "Same as shipping",
+        "payment": "Payment"
       },
       "addresses": {
         "back": "Back to your account",
@@ -1905,7 +1920,8 @@
         "lede": "Choose a new password for your account.",
         "password": "New password",
         "confirm": "Confirm password",
-        "submit": "Reset password"
+        "submit": "Reset password",
+        "heading": "Choose a new password"
       },
       "activate": {
         "title": "Activate your account",
@@ -1913,7 +1929,1859 @@
         "password": "Password",
         "confirm": "Confirm password",
         "submit": "Activate account",
-        "decline": "Decline invitation"
+        "decline": "Decline invitation",
+        "heading": "Choose a password",
+        "note": "Did you not ask for this? You can ignore the email and nothing changes."
+      }
+    },
+    "page_hero": {
+      "ui": {
+        "home": "Home",
+        "breadcrumb": "Breadcrumb",
+        "facts": "At a glance"
+      },
+      "ambassador": {
+        "title": "Ambassador programme",
+        "lede": "For people friends ask about. Share what you use and get product credit.",
+        "crumb": "Ambassador",
+        "fact_1_text": "Share what you use",
+        "fact_1_icon": "heart",
+        "fact_2_text": "Product credit",
+        "fact_2_icon": "gift",
+        "fact_3_text": "We reply to everyone",
+        "fact_3_icon": "mail"
+      },
+      "careers": {
+        "title": "Careers",
+        "lede": "A small team. We hire slowly and write back to everyone.",
+        "fact_1_text": "Small team",
+        "fact_1_icon": "user",
+        "fact_2_text": "Reply to every note",
+        "fact_2_icon": "mail"
+      },
+      "coming_soon": {
+        "title": "Something new is on its way",
+        "lede": "We will tell you the day it opens.",
+        "crumb": "Opening soon",
+        "fact_1_text": "We write once",
+        "fact_1_icon": "mail"
+      },
+      "education": {
+        "title": "Learn the basics",
+        "lede": "Short guides from the counter team on shade, base and prep.",
+        "crumb": "Education",
+        "fact_1_text": "Short guides",
+        "fact_1_icon": "book",
+        "fact_2_text": "Checked in daylight",
+        "fact_2_icon": "sun"
+      },
+      "gift_guide": {
+        "title": "Gift guide",
+        "lede": "Ideas by who it is for.",
+        "fact_1_text": "Gift cards by email",
+        "fact_1_icon": "gift",
+        "fact_2_text": "Shade swap",
+        "fact_2_icon": "swap"
+      },
+      "gift_offer": {
+        "title": "A gift with your order",
+        "lede": "Spend past the line and the gift is added to your bag. Nothing to enter.",
+        "crumb": "Gift offer",
+        "fact_1_text": "Added automatically",
+        "fact_1_icon": "gift",
+        "action_1_label": "Shop all",
+        "action_1_url": "collections_all"
+      },
+      "giveaway_rules": {
+        "title": "Giveaway rules",
+        "lede": "Who can enter, how a winner is chosen and how we get in touch.",
+        "fact_1_text": "Plain rules",
+        "fact_1_icon": "file"
+      },
+      "ingredient_spotlight": {
+        "title": "Ingredient spotlight: squalane",
+        "lede": "A light oil that keeps tint and concealer soft on skin.",
+        "crumb": "Squalane",
+        "fact_1_text": "Light oil",
+        "fact_1_icon": "drop",
+        "fact_2_text": "Full list on the pack",
+        "fact_2_icon": "list"
+      },
+      "insiders_waitlist": {
+        "title": "Insiders waitlist",
+        "lede": "Early access to new shades and limited runs.",
+        "crumb": "Insiders",
+        "fact_1_text": "Early access",
+        "fact_1_icon": "star",
+        "fact_2_text": "One note when it opens",
+        "fact_2_icon": "mail"
+      },
+      "landing": {
+        "title": "The daylight edit",
+        "lede": "Tint, concealer and balm, picked to look right by a window.",
+        "fact_1_text": "Daylight shades",
+        "fact_1_icon": "sun",
+        "action_1_label": "Shop the edit",
+        "action_1_collection": "complexion",
+        "action_2_label": "Find your shade",
+        "action_2_page": "shade-finder"
+      },
+      "press": {
+        "title": "Press and media",
+        "lede": "For questions, product loans and images.",
+        "crumb": "Press",
+        "fact_1_text": "Press enquiries by email",
+        "fact_1_icon": "mail",
+        "fact_2_text": "Approved images",
+        "fact_2_icon": "camera",
+        "action_1_label": "Email the team",
+        "action_1_page": "contact"
+      },
+      "product_landing": {
+        "title": "Second skin tint",
+        "lede": "Sheer tint with a soft satin finish, in shades picked in daylight.",
+        "crumb": "Second skin tint",
+        "fact_1_text": "Shade range",
+        "fact_1_icon": "swatch",
+        "fact_2_text": "Picked in daylight",
+        "fact_2_icon": "sun",
+        "action_1_label": "Shop the tint",
+        "action_2_label": "Find your shade"
+      },
+      "privacy_request": {
+        "title": "Privacy request",
+        "lede": "Ask to see, delete or limit the personal data we hold about you.",
+        "crumb": "Privacy request",
+        "fact_1_text": "Private by default",
+        "fact_1_icon": "lock",
+        "fact_2_text": "We reply by email",
+        "fact_2_icon": "mail"
+      },
+      "quality": {
+        "title": "How we check quality",
+        "lede": "Every shade is looked at in daylight before it goes on the shelf.",
+        "crumb": "Quality",
+        "fact_1_text": "Daylight checks",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Stripe by stripe on skin",
+        "fact_2_icon": "eye"
+      },
+      "regimen": {
+        "title": "A simple daily routine",
+        "lede": "Prep first, then colour.",
+        "crumb": "Routine",
+        "fact_1_text": "Morning",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Evening",
+        "fact_2_icon": "drop"
+      },
+      "reviews": {
+        "title": "Customer reviews",
+        "lede": "What people say after wearing it for a week. Filter by product, or add your own.",
+        "crumb": "Reviews",
+        "fact_1_text": "Rated by customers",
+        "fact_1_icon": "star"
+      },
+      "signup": {
+        "title": "Shade advice by email",
+        "lede": "New shades, restock notes and a daylight tip now and then.",
+        "crumb": "Sign up",
+        "fact_1_text": "Short and useful",
+        "fact_1_icon": "mail",
+        "fact_2_text": "Leave any time",
+        "fact_2_icon": "hand"
+      },
+      "subscription": {
+        "title": "Regular deliveries",
+        "lede": "Choose what you finish most often and how often it arrives. Skip, pause or cancel before the next one ships.",
+        "crumb": "Subscription",
+        "fact_1_text": "Change anytime",
+        "fact_1_icon": "swap",
+        "action_1_label": "Choose a product",
+        "action_2_label": "Read the questions"
+      },
+      "where_to_buy": {
+        "title": "Where to buy",
+        "lede": "Online, at a counter or as a gift card.",
+        "crumb": "Where to buy",
+        "fact_1_text": "Online",
+        "fact_1_icon": "bag",
+        "fact_2_text": "At a counter",
+        "fact_2_icon": "pin",
+        "fact_3_text": "Gift card",
+        "fact_3_icon": "gift"
+      },
+      "wholesale": {
+        "title": "Wholesale",
+        "lede": "For shops and salons that want to stock Velmae.",
+        "crumb": "Wholesale",
+        "fact_1_text": "Price list by email",
+        "fact_1_icon": "box",
+        "fact_2_text": "Delivery arranged",
+        "fact_2_icon": "truck"
+      },
+      "why_us": {
+        "title": "Why Velmae",
+        "lede": "A small makeup line for skin that still looks like skin.",
+        "crumb": "Why Velmae",
+        "fact_1_text": "Daylight shades",
+        "fact_1_icon": "sun",
+        "fact_2_text": "Empties taken back",
+        "fact_2_icon": "recycle"
+      },
+      "pages": {
+        "title": "All pages",
+        "lede": "Every page on the site, grouped by what it is for.",
+        "crumb": "All pages",
+        "fact_1_text": "Grouped by job",
+        "fact_1_icon": "list"
+      },
+      "bundle_builder": {
+        "title": "Build your own box",
+        "lede": "Choose the products you want and add them to a box.",
+        "crumb": "Build a box",
+        "fact_1_text": "Pick your products",
+        "fact_1_icon": "box"
+      },
+      "password": {
+        "title": "The shop is opening soon",
+        "lede": "We are getting the shelves ready. If you have the password, come on in.",
+        "crumb": "Password",
+        "fact_1_text": "Private until opening",
+        "fact_1_icon": "lock"
+      },
+      "faq": {
+        "title": "How can we help?",
+        "lede": "Find an answer about your shade, swap, delivery or prep."
+      },
+      "contact": {
+        "title": "Talk to the counter",
+        "lede": "Bring us your shade questions, order details or a swap request.",
+        "action_1_label": "Jump to the message form",
+        "action_1_url": "#ContactForm-contact-help",
+        "action_1_style": "link"
+      },
+      "legal": {
+        "title": "Legal",
+        "lede": "Everything about how the store works, in one place: orders, returns and shade swaps, delivery and your data."
+      },
+      "list_collections": {
+        "title": "All collections",
+        "lede": "Pick by what you want to do: even out skin, add colour, set a brow, or prep first.",
+        "fact_1_text": "Shades picked in daylight",
+        "fact_1_icon": "swatch",
+        "crumb": "Collections"
+      },
+      "sitemap": {
+        "title": "Sitemap",
+        "lede": "Every page in the store in one list. Looking for a shade? The finder is quicker."
+      },
+      "wishlist": {
+        "title": "Saved shades",
+        "lede": "Come back to the products and shades you’re considering."
+      },
+      "store_locator": {
+        "title": "Find a counter",
+        "lede": "Try tint and concealer on your skin and compare shades in person.",
+        "fact_1_text": "Compare shades in daylight",
+        "fact_1_icon": "sun",
+        "action_1_label": "Find a location",
+        "action_1_url": "#vm-counters-stores-locator",
+        "action_1_style": "link"
+      },
+      "policy_privacy_policy": {
+        "title": "Privacy policy",
+        "lede": "This policy explains what personal information Velmae collects when you visit the store or place an order, why we collect it and the choices you have."
+      },
+      "policy_refund_policy": {
+        "title": "Refund policy",
+        "lede": "We want you to love what you ordered. If you do not, here is how returns, refunds and shade swaps work."
+      },
+      "policy_shipping_policy": {
+        "title": "Shipping policy",
+        "lede": "Where we ship, how long it takes and what it costs."
+      },
+      "policy_terms_of_service": {
+        "title": "Terms of service",
+        "lede": "These terms apply when you use this store and when you buy from Velmae. By placing an order you agree to them."
+      }
+    },
+    "page_rich": {
+      "ui": {
+        "aside": "Way onward",
+        "related": "Related pages",
+        "related_title": "More to read"
+      },
+      "giveaway_rules": {
+        "related_title": "More to read",
+        "related_1_label": "Privacy policy",
+        "related_1_url": "privacy_policy",
+        "related_1_icon": "shield",
+        "related_2_label": "Terms of service",
+        "related_2_url": "terms_of_service",
+        "related_2_icon": "file",
+        "related_3_label": "Find your shade",
+        "related_3_page": "shade-finder",
+        "related_3_icon": "swatch",
+        "help_title": "Need a hand?",
+        "help_text": "Write to the counter team.",
+        "help_icon": "chat",
+        "help_label": "Contact us",
+        "help_page": "contact"
+      },
+      "page": {
+        "related_title": "More to read",
+        "related_1_label": "Find your shade",
+        "related_1_icon": "swatch",
+        "related_1_page": "shade-finder",
+        "related_2_label": "Read the journal",
+        "related_2_icon": "book",
+        "related_2_url": "journal",
+        "related_3_label": "Refund policy",
+        "related_3_icon": "swap",
+        "related_3_url": "refund_policy",
+        "related_4_label": "Find a counter",
+        "related_4_icon": "pin",
+        "related_4_page": "store-locator",
+        "help_icon": "chat",
+        "help_title": "Need a hand?",
+        "help_label": "Contact us",
+        "help_page": "contact"
+      }
+    },
+    "page_rail": {
+      "ui": {
+        "title": "Shop the bestsellers",
+        "lede": "A few favourites from the shop.",
+        "all": "Shop all"
+      },
+      "page": {
+        "title": "Shop the bestsellers",
+        "lede": "A few favourites from the shop.",
+        "cta_label": "Shop all",
+        "cta_url": "collections_all"
+      }
+    },
+    "form": {
+      "new_accounts_sign_in": "Sign in",
+      "new_accounts_account": "Go to your account",
+      "signup": {
+        "title": "Leave your details",
+        "lede": "Email is enough. Add a number if you like.",
+        "button": "Sign me up",
+        "email": "Email",
+        "phone": "Mobile number (optional)",
+        "topic": "What would you like?",
+        "topic_1": "Shade advice",
+        "topic_2": "New shades and restocks",
+        "topic_3": "Both",
+        "note_before": "By signing up you agree to the ",
+        "note_link": "privacy policy",
+        "note_after": ". Leave at any time from any message.",
+        "done_title": "You are on the list",
+        "done_text": "Check your inbox.",
+        "error": "Add a valid email so we can reach you."
+      },
+      "coming_soon": {
+        "title": "Be first to know",
+        "lede": "Leave your email and we send one note on opening day.",
+        "button": "Tell me",
+        "email": "Email",
+        "done_title": "You are on the list",
+        "done_text": "We will write on opening day.",
+        "error": "Add a valid email so we can reach you."
+      },
+      "insiders_waitlist": {
+        "title": "Join the waitlist",
+        "lede": "Tell us the shade you wear so we can write about the ones that matter.",
+        "button": "Join the waitlist",
+        "email": "Email",
+        "shade": "The shade you wear now",
+        "shade_1": "Not sure yet",
+        "shade_2": "Light",
+        "shade_3": "Medium",
+        "shade_4": "Tan",
+        "shade_5": "Deep",
+        "done_title": "You are on the list",
+        "done_text": "We write the day a place opens.",
+        "error": "Add a valid email so we can reach you."
+      },
+      "password": {
+        "title": "Enter with the password",
+        "lede": "The store owner shared it with you. It is not your account password.",
+        "button": "Enter",
+        "password": "Store password",
+        "note_before": "Are you the store owner? ",
+        "note_link": "Sign in here",
+        "note_after": ".",
+        "error": "That password does not match. Check it and try again."
+      },
+      "privacy_request": {
+        "title": "Tell us what you need",
+        "lede": "We use the details only to find your records and reply.",
+        "button": "Send request",
+        "request": "Request type",
+        "request_1": "Get a copy of my data",
+        "request_2": "Delete my data",
+        "request_3": "Opt out of sale or sharing",
+        "name": "Full name",
+        "email": "Email on your account",
+        "details": "Anything we should know",
+        "note_before": "Read the ",
+        "note_link": "privacy policy",
+        "note_after": " for how we handle personal data.",
+        "done_title": "Request received",
+        "done_text": "We will reply to the email you gave. We may ask a question to confirm it is you."
+      },
+      "ambassador": {
+        "title": "Apply now",
+        "lede": "A few lines is plenty.",
+        "button": "Send application",
+        "name": "Name",
+        "email": "Email",
+        "link": "Where you share (link)",
+        "why": "Why {{ shop }}",
+        "done_title": "Application received",
+        "done_text": "We reply to everyone."
+      },
+      "wholesale": {
+        "title": "Tell us about your business",
+        "lede": "A short note is enough.",
+        "button": "Send enquiry",
+        "business": "Business name",
+        "name": "Your name",
+        "email": "Work email",
+        "website": "Website",
+        "details": "What you sell and where",
+        "done_title": "Enquiry received",
+        "done_text": "We will reply by email."
+      },
+      "account_activate": {
+        "title": "Choose a password",
+        "lede": "Choose a password you do not use anywhere else.",
+        "button": "Activate account",
+        "password": "Password",
+        "confirm": "Confirm password",
+        "note_before": "Did you not ask for this? You can ignore the email and nothing changes."
+      },
+      "account_reset_password": {
+        "title": "Choose a new password",
+        "lede": "Choose a password you do not use anywhere else.",
+        "button": "Save password",
+        "password": "New password",
+        "confirm": "Confirm new password"
+      }
+    },
+    "empty": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "search_label": "Search the shop",
+      "search_button": "Search",
+      "terms_title": "Popular searches",
+      "cart_empty": {
+        "crumb": "Bag",
+        "title": "Your bag is empty",
+        "text": "Add a product and it waits here. Not sure where to start? Try the shade finder.",
+        "shop_all": "Shop all",
+        "finder": "Find your shade"
+      },
+      "search_empty": {
+        "crumb": "Search",
+        "title": "We found nothing for that",
+        "text": "Check the spelling or try a shorter word.",
+        "shop_all": "Shop all",
+        "finder": "Find your shade"
+      }
+    },
+    "hub": {
+      "pages": {
+        "group_system_title": "The shop",
+        "group_system_sub": "Browse, search and check out.",
+        "group_account_title": "Account",
+        "group_account_sub": "Sign in, register and manage your account.",
+        "group_programs_title": "Programs",
+        "group_programs_sub": "Subscriptions, referrals, gifts and bundles.",
+        "group_brand_title": "Brand and content",
+        "group_brand_sub": "Who we are and what is inside.",
+        "group_legal_title": "Legal",
+        "group_legal_sub": "Policies and privacy requests.",
+        "group_marketing_title": "Marketing",
+        "group_marketing_sub": "Campaigns, sign-up and opening soon.",
+        "group_extras_title": "Beauty extras",
+        "group_extras_sub": "More pages for a beauty brand.",
+        "group_theme_title": "More",
+        "group_theme_sub": "Guides, offers and programs.",
+        "link_home": "Home",
+        "link_collection": "All products",
+        "link_list_collections": "All collections",
+        "link_product": "Product",
+        "link_cart": "Cart",
+        "link_search": "Search",
+        "link_journal": "Blog",
+        "link_article": "Article",
+        "link_gift_card": "Gift card",
+        "link_login": "Sign in",
+        "link_register": "Register",
+        "link_account": "Account",
+        "link_subscription": "Subscription",
+        "link_refer": "Refer a friend",
+        "link_store_locator": "Store locator",
+        "link_order_tracking": "Track an order",
+        "link_gift_offer": "Gift offer",
+        "link_bundle_builder": "Bundle builder",
+        "link_wishlist": "Wishlist",
+        "link_about": "About",
+        "link_why_us": "Why us",
+        "link_whats_in_it": "What is in it",
+        "link_education": "Education",
+        "link_quality": "Quality",
+        "link_planet": "Planet",
+        "link_press": "Press",
+        "link_careers": "Careers",
+        "link_faq": "FAQ",
+        "link_contact": "Contact",
+        "link_guarantee": "Guarantee",
+        "link_reviews": "Reviews",
+        "link_policy_privacy_policy": "Privacy policy",
+        "link_policy_terms_of_service": "Terms of service",
+        "link_policy_refund_policy": "Refund policy",
+        "link_policy_shipping_policy": "Shipping policy",
+        "link_privacy_request": "Privacy request",
+        "link_legal": "Legal",
+        "link_landing": "Campaign landing",
+        "link_giveaway_rules": "Giveaway rules",
+        "link_signup": "Sign up",
+        "link_coming_soon": "Opening soon",
+        "link_ingredient_spotlight": "Ingredient spotlight",
+        "link_regimen": "Routine",
+        "link_gift_guide": "Gift guide",
+        "link_insiders_waitlist": "Insiders waitlist",
+        "link_where_to_buy": "Where to buy",
+        "link_ambassador": "Ambassador",
+        "link_wholesale": "Wholesale",
+        "link_events": "Events",
+        "link_shade_finder": "Shade finder",
+        "link_shades": "Shades",
+        "link_promotions": "Promotions",
+        "link_refill": "Refill",
+        "link_recycling": "Recycling",
+        "link_student": "Student pricing",
+        "link_pro": "Pro",
+        "link_affiliates": "Affiliates",
+        "link_sitemap": "Sitemap"
+      }
+    },
+    "record": {
+      "quantity": "Quantity {{ n }}",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "free": "Free",
+      "total": "Total",
+      "shipping_address": "Shipping address",
+      "billing_address": "Billing address",
+      "same_as_shipping": "Same as shipping",
+      "default": "Default",
+      "payment": "Payment",
+      "get_help": "Get help with this order",
+      "careers": {
+        "title": "Open roles",
+        "link": "Read more"
+      },
+      "ingredient_spotlight": {
+        "title": "Found in",
+        "lede": "The products that list this ingredient.",
+        "link": "See the product"
+      },
+      "order_summary": {
+        "title": "Order summary",
+        "lede_one": "{{ n }} item, one order.",
+        "lede_other": "{{ n }} items, one order.",
+        "link": "Buy again"
+      },
+      "order_delivery": {
+        "title": "Delivery and payment"
+      },
+      "careers_roles": {
+        "title": "Open roles",
+        "empty_lede": "Nothing is open right now. Roles will be listed here when they are.",
+        "empty_name": "No open roles",
+        "empty_text": "Check back soon, or send us a note.",
+        "empty_link_label": "Send a note",
+        "empty_link_page": "contact"
+      },
+      "ingredient_spotlight_found": {
+        "title": "Found in",
+        "lede": "The Velmae products that list squalane.",
+        "cta_label": "See the product"
+      }
+    },
+    "routine": {
+      "regimen": {
+        "title": "Morning and evening",
+        "lede": "Prep first, then colour.",
+        "morning": "Morning",
+        "evening": "Evening"
+      }
+    },
+    "soldout": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "email": "Email",
+      "email_placeholder": "you@example.com",
+      "options_label": "Out of stock options",
+      "restock_body": "Back in stock request: {{ title }}",
+      "product_sold_out": {
+        "badge": "Sold out for now",
+        "button": "Email me when it is back",
+        "done_title": "We will write",
+        "done_text": "One note, the day it is back.",
+        "alts_title": "Available now"
+      }
+    },
+    "builder": {
+      "add": "Add to box",
+      "remove": "Remove",
+      "choose": "Choose product {n}",
+      "remove_name": "Remove {name}",
+      "more": "Add {n} more to fill the box.",
+      "more_off": "Add {n} more to unlock {pct}% off.",
+      "full": "Your box is full.",
+      "full_off": "Your box is full. {pct}% off is applied.",
+      "total": "Total",
+      "added": "Added to your bag.",
+      "error": "The box could not be added. Please try again.",
+      "box": "Your box",
+      "cta": "Add box to bag",
+      "variant": "Option for {{ product }}",
+      "bundle_builder": {
+        "title": "Choose {{ n }}",
+        "lede": "Pick any {{ n }} products to fill the box.",
+        "lede_off": "Pick any {{ n }} products. When the box is full {{ pct }}% off applies."
+      }
+    },
+    "reviews_hub": {
+      "summary": "Rating summary",
+      "bars_label": "Share of reviews by star",
+      "count_one": "Based on {{ n }} review",
+      "count_other": "Based on {{ n }} reviews",
+      "rated": "Rated {{ stars }} out of {{ max }}",
+      "js_based_one": "Based on {n} review",
+      "js_based_other": "Based on {n} reviews",
+      "js_rated": "Rated {stars} out of {max}",
+      "write": "Write a review",
+      "filter": "Show reviews for",
+      "all_products": "All products",
+      "empty": "No reviews for this product yet. Be the first to write one.",
+      "close": "Close",
+      "product": "Product",
+      "name": "Your name",
+      "rating": "Rating",
+      "headline": "Headline",
+      "email": "Email",
+      "review": "Your review",
+      "send": "Send review",
+      "cancel": "Cancel",
+      "thanks": "Thank you. Your review will show once we have read it.",
+      "failed": "Your review could not be sent. Check the fields and try again."
+    },
+    "order_journey": {
+      "title": "Where your order is",
+      "progress": "Order progress",
+      "step_placed": "Order placed",
+      "step_paid": "Payment confirmed",
+      "step_shipped": "Shipped",
+      "step_cancelled": "Cancelled",
+      "step_refunded": "Refunded",
+      "shipment": "Shipment {{ number }} of {{ total }}",
+      "note_shipped": "With {{ carrier }}.",
+      "carrier": "Carrier",
+      "tracking_number": "Tracking number",
+      "ship_to": "Ship to",
+      "track_with_carrier": "Track with carrier",
+      "copy": "Copy",
+      "copied": "Copied",
+      "status_cancelled": "Cancelled on {{ date }}.",
+      "status_cancelled_reason": "Cancelled on {{ date }}. Reason: {{ reason }}.",
+      "status_refunded": "This order was refunded.",
+      "status_shipped": "Shipped on {{ date }}.",
+      "status_shipped_with": "Shipped on {{ date }} with {{ carrier }}.",
+      "status_partial": "Part of your order has shipped. The rest is still being prepared.",
+      "status_preparing": "We are preparing your order. A tracking link shows here once it ships.",
+      "status_pending": "Payment is pending."
+    },
+    "address_book": {
+      "title": "Saved addresses",
+      "lede": "Checkout offers these first. The default one is used when you do not choose.",
+      "hosted_text": "Your addresses are managed on your secure account page.",
+      "hosted_link": "Manage addresses",
+      "add_title": "Add a new address",
+      "line2": "Apartment, suite (optional)",
+      "phone": "Phone (optional)",
+      "make_default": "Make this my default address",
+      "save": "Save address",
+      "save_changes": "Save changes",
+      "default": "Default",
+      "edit": "Edit",
+      "delete": "Delete",
+      "empty": "You have no saved addresses yet. Add one and checkout is quicker next time.",
+      "delete_title": "Delete this address?",
+      "delete_text": "It is removed from your account and checkout. This cannot be undone.",
+      "delete_confirm": "Delete address",
+      "keep": "Keep it"
+    },
+    "app_shell": {
+      "error": "We could not load this. Try again.",
+      "retry": "Try again",
+      "no_js": "This needs JavaScript.",
+      "empty": "Nothing to show yet."
+    },
+    "app_qty": {
+      "heading": "Buy more",
+      "label": "Quantity",
+      "buy_n": "Buy {{ n }}",
+      "save": "Save {{ pct }}%"
+    },
+    "app_fbt": {
+      "heading": "Often bought together",
+      "include": "Include {{ name }}",
+      "total": "Total",
+      "add_selected": "Add selected to bag",
+      "added": "Added to your bag.",
+      "add_failed": "We could not add these. Please try again."
+    },
+    "app_subscribe": {
+      "heading": "Purchase options",
+      "purchase_options": "Purchase options",
+      "one_time": "One time purchase",
+      "deliver_every": "Deliver every",
+      "rhythm": "Delivery rhythm",
+      "save": "Save {{ pct }}%"
+    },
+    "app_upsell": {
+      "heading": "You may also like",
+      "add": "Add to bag",
+      "choose_options": "Choose options",
+      "added": "Added to your bag.",
+      "add_failed": "We could not add this. Please try again."
+    },
+    "app_referral": {
+      "heading": "Your invite",
+      "lede": "Share your link and see what you earn.",
+      "sign_in": "Sign in",
+      "create_account": "Create an account",
+      "guest_title": "Get your invite link",
+      "guest_text": "Sign in or create an account to get your invite link.",
+      "member_title": "Your invite link",
+      "friend_gets": "Your friend gets {{ reward }}.",
+      "you_get": "You get {{ reward }}.",
+      "copy_link": "Copy link",
+      "copied": "Copied",
+      "invited": "Invited",
+      "ordered": "Ordered",
+      "credit": "Credit"
+    },
+    "app_chat": {
+      "heading": "Chat with us",
+      "label": "Chat",
+      "close": "Close",
+      "greeting": "Hi, how can we help? Pick a question or talk to us.",
+      "talk_to_us": "Talk to us"
+    },
+    "apps_dock": {
+      "chat": "Chat"
+    },
+    "app_blog": {
+      "heading": "From the journal"
+    },
+    "product_offers": {
+      "heading": "Make it a routine"
+    },
+    "icon_row": {
+      "ambassador_how": {
+        "title": "How it works",
+        "lede": "Apply, hear back, share.",
+        "item_1_name": "Apply",
+        "item_1_text": "Tell us how you share what you wear.",
+        "item_1_icon": "mail",
+        "item_2_name": "We reply",
+        "item_2_text": "Yes or not yet, in your inbox.",
+        "item_2_icon": "chat",
+        "item_3_name": "Share and earn",
+        "item_3_text": "Credit for what you refer.",
+        "item_3_icon": "gift"
+      },
+      "careers_how": {
+        "title": "How hiring works",
+        "lede": "Plain steps, so you know what to expect.",
+        "item_1_name": "You write",
+        "item_1_text": "Send a short note about what you do and why Velmae.",
+        "item_1_icon": "mail",
+        "item_2_name": "We talk",
+        "item_2_text": "A conversation, not a quiz.",
+        "item_2_icon": "chat",
+        "item_3_name": "We decide",
+        "item_3_text": "You hear from us either way.",
+        "item_3_icon": "check"
+      },
+      "coming_soon_wait": {
+        "title": "While you wait",
+        "lede": "The rest of the shop is open.",
+        "item_1_name": "Find your shade",
+        "item_1_text": "Start with depth and undertone.",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Shade finder",
+        "item_1_link_page": "shade-finder",
+        "item_2_name": "Try the sample kit",
+        "item_2_text": "Try shades before you choose a full size.",
+        "item_2_icon": "box",
+        "item_2_link_label": "Sample kit",
+        "item_2_link_product": "shade-sample-kit",
+        "item_3_name": "Read the journal",
+        "item_3_text": "Short guides on base, shade and prep.",
+        "item_3_icon": "book",
+        "item_3_link_label": "Journal",
+        "item_3_link_url": "journal"
+      },
+      "education_start": {
+        "title": "Start here",
+        "lede": "Three guides most people read first.",
+        "item_1_name": "Compare shades in daylight",
+        "item_1_text": "Check along the jaw, not the wrist.",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Read",
+        "item_2_name": "Layer tint over skincare",
+        "item_2_text": "What goes on first and how long to wait.",
+        "item_2_icon": "drop",
+        "item_2_link_label": "Read",
+        "item_3_name": "Where to apply concealer",
+        "item_3_text": "Placement that follows the light.",
+        "item_3_icon": "eye",
+        "item_3_link_label": "Read"
+      },
+      "gift_guide_know": {
+        "title": "Good to know",
+        "lede": "The practical bits.",
+        "item_1_name": "Shade swap",
+        "item_1_text": "The person you give it to can ask about swapping a shade.",
+        "item_1_icon": "swap",
+        "item_1_link_label": "How a swap works",
+        "item_1_link_page": "guarantee",
+        "item_2_name": "Shipping",
+        "item_2_text": "Read the shipping policy for delivery details.",
+        "item_2_icon": "truck",
+        "item_2_link_label": "Shipping",
+        "item_2_link_url": "shipping_policy",
+        "item_3_name": "Gift cards by email",
+        "item_3_text": "Gift cards are sent by email.",
+        "item_3_icon": "mail",
+        "item_3_link_label": "Gift cards",
+        "item_3_link_product": "gift-card"
+      },
+      "gift_offer_how": {
+        "title": "How the offer works",
+        "item_1_name": "Fill your bag",
+        "item_1_text": "Add what you want. The bar in your bag shows how far you are.",
+        "item_1_icon": "bag",
+        "item_2_name": "The gift appears",
+        "item_2_text": "At the threshold the gift is added at no charge.",
+        "item_2_icon": "gift",
+        "item_3_name": "Check out as usual",
+        "item_3_text": "It shows as a free line.",
+        "item_3_icon": "check"
+      },
+      "ingredient_spotlight_read": {
+        "title": "Read any list the same way",
+        "lede": "Three habits that make ingredient lists easy.",
+        "item_1_name": "Order matters",
+        "item_1_text": "Ingredients are listed from most to least.",
+        "item_1_icon": "list",
+        "item_2_name": "Look for the plain name",
+        "item_2_text": "Squalane is squalane.",
+        "item_2_icon": "eye",
+        "item_3_name": "The pack is the full list",
+        "item_3_text": "Pages show the key ones.",
+        "item_3_icon": "file"
+      },
+      "insiders_waitlist_gets": {
+        "title": "What insiders get",
+        "lede": "No promises beyond this list.",
+        "item_1_name": "Early access",
+        "item_1_text": "Before a new shade goes on sale.",
+        "item_1_icon": "clock",
+        "item_2_name": "First go at limited runs",
+        "item_2_text": "While stock lasts.",
+        "item_2_icon": "box",
+        "item_3_name": "A say",
+        "item_3_text": "Tell us what to make next.",
+        "item_3_icon": "chat"
+      },
+      "landing_routine": {
+        "title": "Three products, one routine",
+        "lede": "Start with the base, then add colour.",
+        "item_1_name": "Second skin tint",
+        "item_1_text": "Sheer base in a range of shades.",
+        "item_1_icon": "drop",
+        "item_1_link_label": "Shop",
+        "item_1_link_product": "second-skin-tint",
+        "item_2_name": "Soft cover concealer",
+        "item_2_text": "Cover where you want it.",
+        "item_2_icon": "eye",
+        "item_2_link_label": "Shop",
+        "item_2_link_product": "soft-cover-concealer",
+        "item_3_name": "Cheek and lip balm",
+        "item_3_text": "One balm for both.",
+        "item_3_icon": "heart",
+        "item_3_link_label": "Shop",
+        "item_3_link_product": "cheek-lip-balm"
+      },
+      "press_how": {
+        "title": "How to reach us",
+        "lede": "Tell us what you are working on and by when.",
+        "item_1_name": "Questions",
+        "item_1_text": "Send a note and we will reply with what we know.",
+        "item_1_icon": "mail",
+        "item_2_name": "Product loans",
+        "item_2_text": "Ask for a product to try. Tell us the shade you wear.",
+        "item_2_icon": "package",
+        "item_3_name": "Images",
+        "item_3_text": "Approved product and lifestyle images, on request.",
+        "item_3_icon": "camera"
+      },
+      "product_landing_steps": {
+        "title": "Three steps to your shade",
+        "item_1_name": "Answer the finder",
+        "item_1_text": "Depth and undertone, in a minute.",
+        "item_1_icon": "compass",
+        "item_1_link_label": "Shade finder",
+        "item_2_name": "Try shades at home",
+        "item_2_text": "Compare shades with the sample kit before you choose a full size.",
+        "item_2_icon": "box",
+        "item_2_link_label": "Sample kit",
+        "item_3_name": "Not quite right?",
+        "item_3_text": "See how a swap works.",
+        "item_3_icon": "swap",
+        "item_3_link_label": "How a swap works"
+      },
+      "privacy_request_next": {
+        "title": "What happens next",
+        "item_1_name": "You send the form",
+        "item_1_text": "We email you to confirm we have it.",
+        "item_1_icon": "mail",
+        "item_2_name": "We check it is you",
+        "item_2_text": "Replying to the email is enough.",
+        "item_2_icon": "shield",
+        "item_3_name": "We answer",
+        "item_3_text": "We tell you what we found or what we did.",
+        "item_3_icon": "check"
+      },
+      "quality_checks": {
+        "title": "What we look at",
+        "lede": "Four checks, in this order.",
+        "item_1_name": "Daylight",
+        "item_1_text": "Each shade is matched by a window, in morning light.",
+        "item_1_icon": "sun",
+        "item_2_name": "On skin",
+        "item_2_text": "Stripes along the jaw, so the edge shows.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Description",
+        "item_3_text": "What the pack says is what the page says.",
+        "item_3_icon": "list",
+        "item_4_name": "After you buy",
+        "item_4_text": "If the shade is off, see how a swap works.",
+        "item_4_icon": "swap"
+      },
+      "regimen_box": {
+        "title": "Make it a box",
+        "lede": "Buy the routine in one go.",
+        "item_1_name": "Prep and tint set",
+        "item_1_text": "Our own pairing of prep and tint.",
+        "item_1_icon": "box",
+        "item_1_link_label": "See the set",
+        "item_2_name": "Build your own box",
+        "item_2_text": "Choose the products you want.",
+        "item_2_icon": "bag",
+        "item_2_link_label": "Build a box",
+        "item_3_name": "Regular deliveries",
+        "item_3_text": "Put the daily steps on repeat.",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Learn more"
+      },
+      "reviews_how": {
+        "title": "How reviews work",
+        "lede": "So you know what you are reading.",
+        "item_1_name": "From customers",
+        "item_1_text": "Written by people who bought.",
+        "item_1_icon": "check",
+        "item_2_name": "Shade and finish",
+        "item_2_text": "Say which shade you chose.",
+        "item_2_icon": "swatch"
+      },
+      "signup_get": {
+        "title": "What you get",
+        "lede": "Short and useful.",
+        "item_1_name": "One daylight tip",
+        "item_1_text": "A short note on shade, base or prep.",
+        "item_1_icon": "sun",
+        "item_2_name": "New shades first",
+        "item_2_text": "Before they reach the shelf.",
+        "item_2_icon": "tag",
+        "item_3_name": "Restock notes",
+        "item_3_text": "When a shade you wanted is back.",
+        "item_3_icon": "clock"
+      },
+      "subscription_how": {
+        "title": "How it works",
+        "lede": "Three steps, and you stay in control of every order.",
+        "item_1_name": "Choose a product",
+        "item_1_text": "Pick one on its product page and select Deliver every.",
+        "item_1_icon": "list",
+        "item_2_name": "Set the rhythm",
+        "item_2_text": "Pick how often it arrives.",
+        "item_2_icon": "clock",
+        "item_3_name": "Change when you like",
+        "item_3_text": "Skip, pause or cancel from your account before the next one ships.",
+        "item_3_icon": "swap"
+      },
+      "where_to_buy_ways": {
+        "title": "Three ways to buy",
+        "item_1_name": "Online",
+        "item_1_text": "Every product, every shade.",
+        "item_1_icon": "bag",
+        "item_1_link_label": "Shop all",
+        "item_2_name": "At a counter",
+        "item_2_text": "Try shades in daylight with a person.",
+        "item_2_icon": "pin",
+        "item_2_link_label": "Find a counter",
+        "item_3_name": "As a gift card",
+        "item_3_text": "For someone who wants to choose.",
+        "item_3_icon": "gift",
+        "item_3_link_label": "Gift cards"
+      },
+      "wholesale_send": {
+        "title": "What we send",
+        "lede": "After you apply, one email with:",
+        "item_1_name": "Price list",
+        "item_1_text": "Every product and shade.",
+        "item_1_icon": "list",
+        "item_2_name": "Minimum order",
+        "item_2_text": "Set per account.",
+        "item_2_icon": "box",
+        "item_3_name": "Delivery",
+        "item_3_text": "How and when it ships.",
+        "item_3_icon": "truck"
+      },
+      "why_us_four": {
+        "title": "Four things we do",
+        "lede": "Each one has its own page if you want the detail.",
+        "item_1_name": "Shades picked in daylight",
+        "item_1_text": "We choose every shade by a window, not under a shop light.",
+        "item_1_icon": "sun",
+        "item_1_link_label": "How we match",
+        "item_2_name": "Shade swaps",
+        "item_2_text": "Read how swapping a shade works.",
+        "item_2_icon": "swap",
+        "item_2_link_label": "Our guarantee",
+        "item_3_name": "Plain ingredient lists",
+        "item_3_text": "The list for each product, in plain words.",
+        "item_3_icon": "list",
+        "item_3_link_label": "What’s in it",
+        "item_4_name": "Empties taken back",
+        "item_4_text": "Send back what you finish.",
+        "item_4_icon": "recycle",
+        "item_4_link_label": "Recycling"
+      },
+      "bundle_builder_ideas": {
+        "title": "Boxes that work",
+        "lede": "Not sure what to pick? Start from a routine.",
+        "item_1_name": "Prep and glow",
+        "item_1_text": "Cleansing balm, serum and moisturiser.",
+        "item_1_icon": "drop",
+        "item_2_name": "Base and brow",
+        "item_2_text": "Tint, concealer and brow gel.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Cheek and lip",
+        "item_3_text": "Balm, lip oil and the brush.",
+        "item_3_icon": "heart"
+      },
+      "password_wait": {
+        "title": "While you wait",
+        "lede": "What the shop will have on opening day.",
+        "item_1_name": "Shades picked in daylight",
+        "item_1_text": "Tint, concealer, balm and brow gel in shades checked by a window.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Help with your shade",
+        "item_2_text": "Questions about a shade are welcome once the shop opens.",
+        "item_2_icon": "swap",
+        "item_3_name": "Empties taken back",
+        "item_3_text": "Send back what you finish.",
+        "item_3_icon": "recycle"
+      },
+      "404": {
+        "title": "Where to look next",
+        "lede": "A few places most people are looking for.",
+        "item_1_name": "Search the shop",
+        "item_1_icon": "search",
+        "item_1_text": "Type a product, a shade or a question.",
+        "item_1_link_label": "Open search",
+        "item_1_link_url": "search",
+        "item_2_name": "Find your shade",
+        "item_2_icon": "swatch",
+        "item_2_text": "Start with depth and undertone.",
+        "item_2_link_label": "Shade finder",
+        "item_2_link_page": "shade-finder",
+        "item_3_name": "Read the journal",
+        "item_3_icon": "book",
+        "item_3_text": "Short guides on base, shade and prep.",
+        "item_3_link_label": "Open the journal",
+        "item_3_link_url": "journal",
+        "item_4_name": "Ask a person",
+        "item_4_icon": "chat",
+        "item_4_link_label": "Contact us",
+        "item_4_link_page": "contact"
+      },
+      "faq": {
+        "title": "Other ways to reach us",
+        "lede": "The counter team reads every message.",
+        "item_1_name": "Write to us",
+        "item_1_icon": "mail",
+        "item_1_link_label": "Send a message",
+        "item_1_link_page": "contact",
+        "item_3_name": "Where is my order?",
+        "item_3_icon": "package",
+        "item_3_text": "Check the latest update from the carrier.",
+        "item_3_link_label": "Track an order",
+        "item_3_link_page": "order-tracking",
+        "item_4_name": "Find your shade",
+        "item_4_icon": "swatch",
+        "item_4_text": "Start with depth and undertone.",
+        "item_4_link_label": "Open the shade finder",
+        "item_4_link_page": "shade-finder"
+      },
+      "contact": {
+        "title": "What happens next",
+        "lede": "From your message to a sorted order.",
+        "item_1_name": "You write",
+        "item_1_icon": "mail",
+        "item_1_text": "Share your order number if you have one.",
+        "item_2_name": "A person reads it",
+        "item_2_icon": "user",
+        "item_2_text": "Someone on the counter team reads every message.",
+        "item_3_name": "You hear back",
+        "item_3_icon": "clock",
+        "item_4_name": "It is sorted",
+        "item_4_icon": "swap",
+        "item_4_link_label": "Refund policy",
+        "item_4_link_url": "refund_policy"
+      },
+      "legal": {
+        "title": "Find it fast",
+        "lede": "The four things people look for most.",
+        "item_1_name": "Returns and swaps",
+        "item_1_icon": "swap",
+        "item_1_link_label": "Refund policy",
+        "item_1_link_url": "refund_policy",
+        "item_2_name": "Delivery",
+        "item_2_icon": "truck",
+        "item_2_link_label": "Shipping policy",
+        "item_2_link_url": "shipping_policy",
+        "item_3_name": "Your data",
+        "item_3_icon": "lock",
+        "item_3_text": "What we collect and the choices you have.",
+        "item_3_link_label": "Privacy policy",
+        "item_3_link_url": "privacy_policy"
+      },
+      "list_collections": {
+        "title": "Not sure where to start?",
+        "lede": "Three ways in, from quickest to most hands-on.",
+        "item_1_name": "Find your shade",
+        "item_1_icon": "compass",
+        "item_1_text": "Answer a few questions about depth and undertone.",
+        "item_1_link_label": "Shade finder",
+        "item_1_link_page": "shade-finder",
+        "item_2_name": "Try three shades",
+        "item_2_icon": "box",
+        "item_2_link_label": "Sample kit",
+        "item_2_link_product": "shade-sample-kit",
+        "item_3_name": "Ask a person",
+        "item_3_icon": "chat",
+        "item_3_link_label": "Contact us",
+        "item_3_link_page": "contact"
+      },
+      "wishlist": {
+        "title": "Choosing between shades?",
+        "lede": "Three ways to narrow it down.",
+        "item_1_name": "Try three at once",
+        "item_1_icon": "swatch",
+        "item_1_link_label": "Get the sample kit",
+        "item_1_link_product": "shade-sample-kit",
+        "item_2_name": "Check in daylight",
+        "item_2_icon": "sun",
+        "item_2_text": "Blend along your jaw and look at the edges by a window.",
+        "item_3_name": "Swap if it is off",
+        "item_3_icon": "swap",
+        "item_3_link_label": "Refund policy",
+        "item_3_link_url": "refund_policy"
+      },
+      "store_locator": {
+        "title": "At the counter",
+        "lede": "What a visit is for.",
+        "item_1_name": "Compare shades",
+        "item_1_icon": "swatch",
+        "item_1_text": "Try tint and concealer on your own skin.",
+        "item_2_name": "See them in daylight",
+        "item_2_icon": "sun",
+        "item_2_text": "Step to the window and check the edges.",
+        "item_3_name": "Ask a person",
+        "item_3_icon": "chat",
+        "item_3_text": "Someone from the counter team helps you choose.",
+        "item_3_link_label": "Or write to us",
+        "item_3_link_page": "contact"
+      },
+      "policy_privacy_policy": {
+        "title": "Your choices, at a glance",
+        "lede": "What we keep and what you control.",
+        "item_1_name": "Cookies",
+        "item_1_icon": "cookie",
+        "item_1_text": "Analytics and marketing cookies run only after you accept them. Change your choice from Cookie settings in the footer.",
+        "item_2_name": "Order records",
+        "item_2_icon": "bag",
+        "item_3_name": "Account data",
+        "item_3_icon": "user",
+        "item_4_name": "Marketing emails",
+        "item_4_icon": "mail"
+      },
+      "policy_refund_policy": {
+        "title": "How a return works",
+        "lede": "Start from your account or the tracking page.",
+        "item_1_name": "Open your order",
+        "item_1_icon": "user",
+        "item_1_text": "Use your account, or the order tracking page with your order number and email.",
+        "item_1_link_label": "Track an order",
+        "item_1_link_page": "order-tracking",
+        "item_2_name": "Choose the items",
+        "item_2_icon": "list",
+        "item_2_text": "Pick the items and the reason.",
+        "item_3_name": "Send or drop off",
+        "item_3_icon": "package",
+        "item_3_text": "Print the prepaid label, or show the QR code at a drop-off point.",
+        "item_4_name": "Get your refund",
+        "item_4_icon": "check"
+      },
+      "policy_shipping_policy": {
+        "title": "How your order travels",
+        "lede": "Four steps from the studio to your door.",
+        "item_1_name": "Packed",
+        "item_1_icon": "package",
+        "item_2_name": "On its way",
+        "item_2_icon": "truck",
+        "item_3_name": "Tracked",
+        "item_3_icon": "search",
+        "item_3_text": "You get a tracking link by email the moment it ships.",
+        "item_3_link_label": "Track an order",
+        "item_3_link_page": "order-tracking",
+        "item_4_name": "Recycled",
+        "item_4_icon": "leaf",
+        "item_4_text": "The paper and card box can go straight into paper recycling.",
+        "item_4_link_label": "Send back empties",
+        "item_4_link_page": "recycling"
+      },
+      "policy_terms_of_service": {
+        "title": "The terms at a glance",
+        "lede": "Plain words for the parts people ask about most.",
+        "item_1_name": "Orders",
+        "item_1_icon": "bag",
+        "item_1_text": "An order is accepted when we send the shipping confirmation.",
+        "item_2_name": "Prices",
+        "item_2_icon": "tag",
+        "item_2_text": "In US dollars. Taxes and delivery are shown at checkout.",
+        "item_3_name": "Accounts",
+        "item_3_icon": "lock",
+        "item_3_text": "Keep your password private. You are responsible for orders placed from your account.",
+        "item_4_name": "Offers and codes",
+        "item_4_icon": "gift",
+        "item_4_text": "Each offer shows its terms beside it. Codes cannot be combined unless the offer says so."
+      },
+      "cart_empty": {
+        "title": "Before you go",
+        "lede": "Three things that make a first order easier."
+      },
+      "search_empty": {
+        "title": "Still stuck?",
+        "lede": "A person can help.",
+        "item_1_name": "Ask the counter team",
+        "item_1_icon": "chat",
+        "item_1_link_label": "Contact us",
+        "item_1_link_page": "contact",
+        "item_2_name": "Read the journal",
+        "item_2_icon": "book",
+        "item_2_text": "Short guides on base, shade and prep.",
+        "item_2_link_label": "Journal",
+        "item_2_link_url": "journal",
+        "item_3_name": "Find a counter",
+        "item_3_icon": "pin",
+        "item_3_text": "Try shades in person.",
+        "item_3_link_label": "Counters",
+        "item_3_link_page": "store-locator"
+      },
+      "sold_out": {
+        "title": "While it is out",
+        "lede": "Your options today.",
+        "item_1_name": "Shade swap",
+        "item_1_icon": "swap",
+        "item_1_link_label": "Our guarantee",
+        "item_1_link_page": "guarantee",
+        "item_2_name": "Shade finder",
+        "item_2_icon": "compass",
+        "item_2_text": "Start from depth and undertone.",
+        "item_2_link_label": "Find your shade",
+        "item_2_link_page": "shade-finder",
+        "item_3_name": "Ask a person",
+        "item_3_icon": "chat",
+        "item_3_link_label": "Contact us",
+        "item_3_link_page": "contact"
+      }
+    },
+    "qa": {
+      "ambassador_faq": {
+        "title": "Questions",
+        "lede": "What to expect.",
+        "icon": "chat",
+        "item_1_q": "Do I need a large audience?",
+        "item_1_a": "No. People who talk about it to friends fit too.",
+        "item_2_q": "Is it paid?",
+        "item_2_a": "Credit towards products. Terms are sent with your reply.",
+        "item_3_q": "Can I stop?",
+        "item_3_a": "Yes, at any time."
+      },
+      "gift_offer_terms": {
+        "title": "Offer terms",
+        "lede": "The short version.",
+        "icon": "file",
+        "item_1_q": "Can I use a discount code too?",
+        "item_1_a": "Yes, unless the code says otherwise at checkout.",
+        "item_2_q": "What if I remove items?",
+        "item_2_a": "If the bag falls below the threshold, the gift is taken out.",
+        "item_3_q": "Can I swap the gift?",
+        "item_3_a": "No. It is the one shown in your bag."
+      },
+      "product_landing_qa": {
+        "title": "Questions about the tint",
+        "lede": "Short answers from the counter team.",
+        "icon": "chat",
+        "item_1_q": "What does it cost?",
+        "item_1_a": "The price is on the product page, the same in every shade.",
+        "item_2_q": "Can I wear it over skincare?",
+        "item_2_a": "Yes. Let moisturiser settle for a minute first. The layering guide shows the order.",
+        "item_3_q": "What if the shade is wrong?",
+        "item_3_a": "Read the guarantee page for how a swap works."
+      },
+      "quality_qa": {
+        "title": "Quality questions",
+        "lede": "If you have another, ask the counter team.",
+        "icon": "shield",
+        "item_1_q": "Where are ingredient lists?",
+        "item_1_a": "Each product page has an Ingredients section, and the full list is on the pack.",
+        "item_2_q": "What if a shade looks different at home?",
+        "item_2_a": "Read the guarantee page for how a swap works.",
+        "item_3_q": "Where do I read the full terms?",
+        "item_3_a": "The refund policy has the full terms for swaps and returns."
+      },
+      "subscription_qa": {
+        "title": "Questions about deliveries",
+        "lede": "Short answers. The full terms are in the refund policy.",
+        "icon": "swap",
+        "item_1_q": "Can I skip a delivery?",
+        "item_1_a": "Yes. Open your account, choose the delivery and skip it before it ships.",
+        "item_2_q": "Can I change the product?",
+        "item_2_a": "Yes. Swap the product or the shade from your account until the order ships.",
+        "item_3_q": "How do I cancel?",
+        "item_3_a": "Cancel from your account. There is no minimum number of deliveries."
+      },
+      "where_to_buy_qa": {
+        "title": "Buying questions",
+        "lede": "Short answers.",
+        "icon": "truck",
+        "item_1_q": "Do you ship everywhere?",
+        "item_1_a": "We ship to the countries in the footer picker. Rates show at checkout.",
+        "item_2_q": "How long does delivery take?",
+        "item_2_a": "Delivery options and times show at checkout.",
+        "item_3_q": "Can I return it?",
+        "item_3_a": "Read the refund policy for how swaps and returns work."
+      },
+      "wholesale_qa": {
+        "title": "Wholesale questions",
+        "lede": "Short answers.",
+        "icon": "box",
+        "item_1_q": "Do you sell to salons?",
+        "item_1_a": "Yes. Tell us what you offer in the form.",
+        "item_2_q": "Can I get testers?",
+        "item_2_a": "Ask in your note and we will say what is possible.",
+        "item_3_q": "Where do I find the minimum order?",
+        "item_3_a": "In the email we send after you apply."
+      }
+    },
+    "image_band": {
+      "careers_band": {
+        "title": "Know someone who would fit?",
+        "text": "Tell them to send a note to the counter team.",
+        "cta_label": "Contact us",
+        "cta_page": "contact"
+      },
+      "gift_guide_band": {
+        "title": "Still not sure?",
+        "text": "Write to the counter team and tell us who it is for.",
+        "cta_label": "Contact us",
+        "cta_page": "contact"
+      },
+      "giveaway_rules_band": {
+        "title": "Questions about a giveaway?",
+        "text": "Write to the counter team.",
+        "cta_label": "Contact us",
+        "cta_page": "contact"
+      },
+      "ingredient_spotlight_band": {
+        "title": "More on what is inside",
+        "text": "Every product, every list, in plain words.",
+        "cta_label": "What’s in it",
+        "cta_page": "whats-in-it"
+      },
+      "landing_band": {
+        "title": "Shop the edit",
+        "cta_label": "Shop all",
+        "cta_url": "collections_all"
+      },
+      "quality_band": {
+        "title": "Questions about a product?",
+        "text": "Send the counter team a note.",
+        "cta_label": "Contact us"
+      },
+      "where_to_buy_band": {
+        "title": "Find a counter near you",
+        "text": "Search by town or postcode.",
+        "cta_label": "Counters"
+      },
+      "why_us_band": {
+        "title": "See it on a shelf",
+        "text": "Everything Velmae makes, in one place.",
+        "cta_label": "Shop all"
+      },
+      "404": {
+        "title": "Start from the shelf",
+        "text": "Every tint, concealer, balm and brow gel in one place.",
+        "cta_label": "Shop all",
+        "cta_url": "collections_all"
+      },
+      "faq": {
+        "title": "Try the shade along your jaw",
+        "text": "Blend a little of each shade and look at the edges in daylight. The sample kit lets you try three before you commit.",
+        "cta_label": "Get the sample kit",
+        "cta_product": "shade-sample-kit"
+      },
+      "contact": {
+        "title": "Try shades in person",
+        "text": "Visit a counter to try tint and concealer on your skin and compare shades.",
+        "cta_label": "Find a counter",
+        "cta_page": "store-locator"
+      },
+      "legal": {
+        "title": "Not sure which page you need?",
+        "text": "The help centre answers most questions about orders, swaps and delivery.",
+        "cta_label": "Open the help centre",
+        "cta_page": "faq"
+      },
+      "list_collections": {
+        "title": "Start from the shelf",
+        "text": "Every tint, concealer, balm and brow gel in one place.",
+        "cta_label": "Shop all",
+        "cta_url": "collections_all"
+      },
+      "sitemap": {
+        "title": "Looking for a shade?",
+        "text": "Start with depth and undertone and the finder picks a place to start.",
+        "cta_label": "Open the shade finder",
+        "cta_page": "shade-finder"
+      },
+      "page": {
+        "title": "Not sure where to start?",
+        "text": "Answer a few questions about depth and undertone and the shade finder picks a place to begin.",
+        "cta_label": "Open the shade finder",
+        "cta_page": "shade-finder"
+      },
+      "policy_privacy_policy": {
+        "title": "Questions about your data?",
+        "text": "Write to us and a person on the team will reply by email.",
+        "cta_label": "Contact the team",
+        "cta_page": "contact"
+      },
+      "policy_refund_policy": {
+        "title": "Not sure of your shade?",
+        "text": "Start with depth and undertone and the shade finder picks a place to begin.",
+        "cta_label": "Open the shade finder",
+        "cta_page": "shade-finder"
+      },
+      "policy_shipping_policy": {
+        "title": "Parcel stuck?",
+        "cta_label": "Contact the team",
+        "cta_page": "contact"
+      },
+      "policy_terms_of_service": {
+        "title": "Something unclear?",
+        "text": "The help centre answers most questions about orders, swaps and delivery.",
+        "cta_label": "Open the help centre",
+        "cta_page": "faq"
+      }
+    },
+    "next_links": {
+      "education_more": {
+        "title": "More from the journal",
+        "item_1_name": "A five minute base",
+        "item_1_text": "Skin prep, tint and one touch of colour.",
+        "item_2_name": "Caring for your brush",
+        "item_2_text": "Keep it clean between uses.",
+        "item_3_name": "Winter skin and your base",
+        "item_3_text": "Adjust prep when the air gets dry."
+      },
+      "gift_guide_pick": {
+        "title": "Choose by person",
+        "item_1_name": "Someone new to makeup",
+        "item_1_text": "The shade sample kit.",
+        "item_1_product": "shade-sample-kit",
+        "item_2_name": "A skin prep fan",
+        "item_2_text": "The prep and tint set.",
+        "item_2_product": "prep-and-tint-set",
+        "item_3_name": "Always travelling",
+        "item_3_text": "The travel prep kit.",
+        "item_3_product": "travel-prep-kit",
+        "item_4_name": "Someone who likes to choose",
+        "item_4_text": "A Velmae gift card.",
+        "item_4_product": "gift-card",
+        "item_5_name": "The brow person",
+        "item_5_text": "Brow set gel.",
+        "item_5_product": "brow-set-gel",
+        "item_6_name": "Cheek and lip",
+        "item_6_text": "Cheek and lip balm.",
+        "item_6_product": "cheek-lip-balm"
+      },
+      "gift_offer_start": {
+        "title": "Good places to start",
+        "item_1_name": "Complexion",
+        "item_1_text": "Tint and concealer.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Sets and gifts",
+        "item_2_text": "Products that go together.",
+        "item_2_collection": "sets",
+        "item_3_name": "Gift cards",
+        "item_3_text": "For someone else to choose.",
+        "item_3_product": "gift-card"
+      },
+      "insiders_waitlist_meanwhile": {
+        "title": "Meanwhile",
+        "item_1_name": "New",
+        "item_1_text": "The latest on the shelf.",
+        "item_1_collection": "new",
+        "item_2_name": "Shade finder",
+        "item_2_text": "Start with depth and undertone.",
+        "item_2_page": "shade-finder",
+        "item_3_name": "Events",
+        "item_3_text": "Try it in person.",
+        "item_3_page": "events"
+      },
+      "landing_edit": {
+        "title": "The edit",
+        "item_1_name": "Tint",
+        "item_1_text": "Sheer and even.",
+        "item_1_product": "second-skin-tint",
+        "item_2_name": "Concealer",
+        "item_2_text": "Soft cover.",
+        "item_2_product": "soft-cover-concealer",
+        "item_3_name": "Balm",
+        "item_3_text": "Cheek and lip.",
+        "item_3_product": "cheek-lip-balm"
+      },
+      "press_more": {
+        "title": "Useful pages",
+        "item_1_name": "About Velmae",
+        "item_1_text": "Our story.",
+        "item_1_page": "about",
+        "item_2_name": "Planet",
+        "item_2_text": "How we pack and take back.",
+        "item_2_page": "planet",
+        "item_3_name": "The journal",
+        "item_3_text": "Guides from the counter team.",
+        "item_3_url": "journal"
+      },
+      "product_landing_shades": {
+        "title": "See the shades on skin",
+        "item_1_name": "Light",
+        "item_1_text": "A jaw test on light skin.",
+        "item_2_name": "Medium",
+        "item_2_text": "A jaw test on medium skin.",
+        "item_3_name": "Deep",
+        "item_3_text": "A jaw test on deep skin."
+      },
+      "reviews_more": {
+        "title": "Try something and tell us",
+        "item_1_name": "Second skin tint",
+        "item_1_text": "Sheer tint with a satin finish.",
+        "item_2_name": "Soft cover concealer",
+        "item_2_text": "Soft cover where you want it.",
+        "item_3_name": "Shade sample kit",
+        "item_3_text": "Compare shades at home."
+      },
+      "subscription_repeat": {
+        "title": "Products people put on repeat",
+        "item_1_name": "Barrier serum",
+        "item_1_text": "Calm skin and hold it in.",
+        "item_2_name": "Daily moisturiser",
+        "item_2_text": "A light step for morning and evening.",
+        "item_3_name": "Melting cleansing balm",
+        "item_3_text": "Takes off tint and sunscreen."
+      },
+      "why_us_more": {
+        "title": "Read more",
+        "item_1_name": "Our story",
+        "item_1_text": "Where Velmae came from.",
+        "item_2_name": "The journal",
+        "item_2_text": "Short guides on base, shade and prep.",
+        "item_3_name": "Counters",
+        "item_3_text": "Try shades in person."
+      },
+      "bundle_builder_picked": {
+        "title": "Rather have it picked for you?",
+        "item_1_name": "Prep and tint set",
+        "item_1_text": "Our own pairing.",
+        "item_2_name": "Travel prep kit",
+        "item_2_text": "Small sizes for the bag.",
+        "item_3_name": "Gift ideas",
+        "item_3_text": "By who it is for."
+      },
+      "list_collections": {
+        "title": "Choose a collection",
+        "item_1_name": "Bestsellers",
+        "item_1_text": "What people reorder most.",
+        "item_1_collection": "bestsellers",
+        "item_2_name": "New",
+        "item_2_text": "The latest to join the shelf.",
+        "item_2_collection": "new",
+        "item_3_name": "Complexion",
+        "item_3_text": "Tint and concealer for an even base.",
+        "item_3_collection": "complexion",
+        "item_4_name": "Cheek and lip",
+        "item_4_collection": "cheek-and-lip",
+        "item_5_name": "Brow",
+        "item_5_text": "Set and shape with a gel.",
+        "item_5_collection": "brow",
+        "item_6_name": "Skin prep",
+        "item_6_text": "Cleanse, calm and moisturise first.",
+        "item_6_collection": "skin-prep",
+        "item_7_name": "Sets and gifts",
+        "item_7_text": "Products picked to go together.",
+        "item_7_collection": "sets",
+        "item_8_name": "Tools",
+        "item_8_text": "Brush and applicators.",
+        "item_8_collection": "tools"
+      },
+      "store_locator": {
+        "title": "Not near a counter?",
+        "item_1_name": "Shade sample kit",
+        "item_1_product": "shade-sample-kit",
+        "item_2_name": "Shade finder",
+        "item_2_text": "Start with depth and undertone.",
+        "item_2_page": "shade-finder",
+        "item_3_name": "Shade swap",
+        "item_3_url": "refund_policy"
+      },
+      "search": {
+        "title": "Browse instead",
+        "item_1_name": "Complexion",
+        "item_1_text": "Tints and concealer, picked in daylight.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Brow",
+        "item_2_text": "Gel for a soft, set brow.",
+        "item_2_collection": "brow",
+        "item_3_name": "Cheek and lip",
+        "item_3_text": "Balm for both.",
+        "item_3_collection": "cheek-and-lip",
+        "item_4_name": "Skin prep",
+        "item_4_text": "Barrier serum, moisturiser and cleansing balm.",
+        "item_4_collection": "skin-prep"
+      },
+      "cart_empty": {
+        "title": "People start here",
+        "item_1_name": "Second skin tint",
+        "item_1_product": "second-skin-tint",
+        "item_2_name": "Soft cover concealer",
+        "item_2_product": "soft-cover-concealer",
+        "item_3_name": "Cheek and lip balm",
+        "item_3_text": "One balm for both.",
+        "item_3_product": "cheek-lip-balm"
+      },
+      "search_empty": {
+        "title": "Or start from a collection",
+        "item_1_name": "Complexion",
+        "item_1_text": "Tint and concealer.",
+        "item_1_collection": "complexion",
+        "item_2_name": "Cheek and lip",
+        "item_2_text": "Balm and lip oil.",
+        "item_2_collection": "cheek-and-lip",
+        "item_3_name": "Skin prep",
+        "item_3_text": "Cleanse and moisturise.",
+        "item_3_collection": "skin-prep"
+      },
+      "sold_out": {
+        "title": "Find your shade another way",
+        "item_1_name": "Shade finder",
+        "item_1_text": "Answer a few questions.",
+        "item_1_page": "shade-finder",
+        "item_2_name": "Compare in daylight",
+        "item_2_text": "The jaw test, step by step.",
+        "item_2_page": "article-compare-shades-in-daylight",
+        "item_3_name": "Find a counter",
+        "item_3_text": "Try shades in person.",
+        "item_3_page": "store-locator"
+      }
+    },
+    "feature": {
+      "education_show": {
+        "title": "Prefer to be shown?",
+        "text": "Counter appointments walk you through shade and base in person. Find the nearest counter or book a session at an event.",
+        "item_1_name": "Find a counter",
+        "item_1_text": "Try shades in daylight with a person.",
+        "item_1_icon": "pin",
+        "item_2_name": "Events",
+        "item_2_text": "Dates and places for live sessions.",
+        "item_2_icon": "user",
+        "cta_label": "See events",
+        "cta_page": "events"
+      },
+      "gift_offer_gift": {
+        "title": "This month’s gift",
+        "text": "A shade sample kit, so you can try the next shade before you commit to a full size.",
+        "item_1_name": "Shade samples",
+        "item_1_text": "Try them along the jaw in daylight.",
+        "item_1_icon": "box",
+        "item_2_name": "Pairs with a shade swap",
+        "item_2_text": "Ask about a swap if the first shade is off.",
+        "item_2_icon": "swap",
+        "cta_label": "About the sample kit",
+        "cta_product": "shade-sample-kit"
+      },
+      "ingredient_spotlight_what": {
+        "title": "What it does here",
+        "text": "Squalane is a light, skin-friendly oil. In a tint it helps pigment spread evenly and keeps the formula soft on skin rather than dry.",
+        "item_1_name": "Spreads evenly",
+        "item_1_text": "Helps pigment glide on.",
+        "item_1_icon": "drop",
+        "item_2_name": "Feels light",
+        "item_2_text": "No heavy film on skin.",
+        "item_2_icon": "hand",
+        "item_3_name": "Named plainly",
+        "item_3_text": "Listed as Squalane on the pack.",
+        "item_3_icon": "check",
+        "cta_label": "All ingredient lists",
+        "cta_page": "whats-in-it"
+      },
+      "landing_match": {
+        "title": "Match it in daylight",
+        "text": "Order the shade sample kit and try shades along the jaw by a window.",
+        "item_1_name": "Shade samples",
+        "item_1_text": "Choose the closest ones from the finder.",
+        "item_1_icon": "box",
+        "item_2_name": "Shade swap",
+        "item_2_text": "If the full size is off, ask about a swap.",
+        "item_2_icon": "swap",
+        "cta_label": "Shade sample kit",
+        "cta_product": "shade-sample-kit"
+      },
+      "press_about": {
+        "title": "About Velmae",
+        "text": "Velmae is a small makeup line for skin that still looks like skin: tints, concealer, balm and brow gel, with shades picked in daylight.",
+        "item_1_name": "Products",
+        "item_1_text": "Tint, concealer, balm, brow gel, skin prep.",
+        "item_1_icon": "tag",
+        "item_2_name": "Approach",
+        "item_2_text": "Shades chosen in daylight.",
+        "item_2_icon": "sun",
+        "item_3_name": "Counters",
+        "item_3_text": "Find where to try it in person.",
+        "item_3_icon": "pin",
+        "cta_label": "Our story",
+        "cta_page": "about"
+      },
+      "product_landing_wears": {
+        "title": "Wears like skin",
+        "text": "A light layer evens out colour and leaves skin looking like skin. Build a little more where you want it, or leave it sheer.",
+        "item_1_name": "Satin finish",
+        "item_1_text": "Soft, not matte and not wet.",
+        "item_1_icon": "drop",
+        "item_2_name": "Pat on with fingertips",
+        "item_2_text": "Or blend with a brush.",
+        "item_2_icon": "hand",
+        "item_3_name": "Checked in daylight",
+        "item_3_text": "Every shade is matched by a window.",
+        "item_3_icon": "sun",
+        "cta_label": "See the full details"
+      },
+      "quality_jaw": {
+        "title": "Why the jaw",
+        "text": "The wrist is a different colour from the face. A stripe along the jaw shows where a shade blends and where it stops.",
+        "item_1_name": "Three stripes",
+        "item_1_text": "Compare the closest three.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Look at the edge",
+        "item_2_text": "The right shade has no line.",
+        "item_2_icon": "check",
+        "cta_label": "How shade matching works"
+      },
+      "regimen_flex": {
+        "title": "Not every day, not every step",
+        "text": "Skip the colour on days you want skin on its own. Skip the serum if your skin feels settled. The routine is a place to start, not a rule.",
+        "item_1_name": "Start with prep",
+        "item_1_text": "It makes the tint sit better.",
+        "item_1_icon": "check",
+        "item_2_name": "Change it with the season",
+        "item_2_text": "Winter skin often wants more moisturiser.",
+        "item_2_icon": "swap",
+        "cta_label": "Winter skin and your base"
+      },
+      "subscription_runs_out": {
+        "title": "Best for what runs out",
+        "text": "Cleanser, moisturiser and serum are used a little each day, so they are the ones to put on repeat. Shade products are better bought once you are sure of the match.",
+        "item_1_name": "Barrier serum",
+        "item_1_text": "Once or twice a day.",
+        "item_1_icon": "drop",
+        "item_2_name": "Daily moisturiser",
+        "item_2_text": "For morning and evening.",
+        "item_2_icon": "drop",
+        "item_3_name": "Melting cleansing balm",
+        "item_3_text": "An evening step.",
+        "item_3_icon": "drop",
+        "cta_label": "See skin prep"
+      },
+      "where_to_buy_try": {
+        "title": "Try before you buy",
+        "text": "Counters let you compare shades along the jaw in daylight. If you cannot get to one, the shade sample kit does the same at home.",
+        "item_1_name": "Compare shades",
+        "item_1_text": "Three at a time.",
+        "item_1_icon": "swatch",
+        "item_2_name": "Ask a person",
+        "item_2_text": "Counter teams know the range.",
+        "item_2_icon": "user",
+        "cta_label": "Sample kit"
+      },
+      "why_us_skin": {
+        "title": "Made to wear like skin",
+        "text": "Sheer tint, soft concealer, a balm for cheek and lip. Each one is named for what it does and described the same way on the pack and on the page.",
+        "item_1_name": "Name the finish",
+        "item_1_text": "Satin, soft matte, dewy: said in plain words.",
+        "item_1_icon": "drop",
+        "item_2_name": "Name the shade",
+        "item_2_text": "Depth and undertone, so you can compare.",
+        "item_2_icon": "swatch",
+        "item_3_name": "Say what it is for",
+        "item_3_text": "One job per product.",
+        "item_3_icon": "check",
+        "cta_label": "Shop all"
       }
     }
   }

@@ -194,7 +194,7 @@
             </fieldset>
           {% endif -%}
           {% if volume != blank %}<p class="blko-vm-product-size"><span>{{ 'vm.product_main.size' | t }}</span> {{ volume | escape }}</p>{% endif -%}
-          {% if product.selling_plan_groups.size > 0 -%}
+          {% if product.selling_plan_groups.size > 0 and product.requires_selling_plan -%}
             {% assign first_plan = selected.selling_plan_allocations.first -%}
             <fieldset class="blko-vm-product-purchase" data-vm-purchase>
               <legend>{{ 'vm.product_main.purchase_type' | t }}</legend>

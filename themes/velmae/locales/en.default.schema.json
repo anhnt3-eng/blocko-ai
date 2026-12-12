@@ -294,6 +294,36 @@
       },
       "password": {
         "name": "Password page"
+      },
+      "app_bundle_qty": {
+        "name": "App bundle quantity"
+      },
+      "app_bundle_fbt": {
+        "name": "App bought together"
+      },
+      "app_subscribe": {
+        "name": "App subscribe"
+      },
+      "product_offers": {
+        "name": "Product offers"
+      },
+      "app_cart_upsell": {
+        "name": "App cart upsell"
+      },
+      "cart_apps": {
+        "name": "Cart apps"
+      },
+      "app_chat": {
+        "name": "App chat"
+      },
+      "apps_dock": {
+        "name": "Apps dock"
+      },
+      "app_blog": {
+        "name": "App blog"
+      },
+      "app_referral": {
+        "name": "App referral"
       }
     }
   }

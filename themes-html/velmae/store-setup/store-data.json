@@ -1,7 +1,7 @@
 {
  "store": "TBD (Velmae dev store)",
  "brand": "Velmae (shop.name)",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "languages": {
   "default": "en",
   "added_unpublished": [
@@ -54,7 +54,30 @@
   "page.sitemap": "sitemap",
   "page.account": "account",
   "page.login": "login",
-  "page.register": "register"
+  "page.register": "register",
+  "page.ambassador": "ambassador",
+  "page.bundle-builder": "bundle-builder",
+  "page.careers": "careers",
+  "page.coming-soon": "coming-soon",
+  "page.education": "education",
+  "page.gift-guide": "gift-guide",
+  "page.gift-offer": "gift-offer",
+  "page.giveaway-rules": "giveaway-rules",
+  "page.ingredient-spotlight": "ingredient-spotlight",
+  "page.insiders-waitlist": "insiders-waitlist",
+  "page.landing": "landing",
+  "page.pages": "pages",
+  "page.press": "press",
+  "page.privacy-request": "privacy-request",
+  "page.product-landing": "product-landing",
+  "page.quality": "quality",
+  "page.regimen": "regimen",
+  "page.reviews": "reviews",
+  "page.signup": "signup",
+  "page.subscription": "subscription",
+  "page.where-to-buy": "where-to-buy",
+  "page.wholesale": "wholesale",
+  "page.why-us": "why-us"
  },
  "pages_missing_for_theme": [],
  "product_metafields": {
@@ -139,5 +162,671 @@
  ],
  "article_metafields": {
   "custom.products": "list.product_reference: products featured under a journal article (optional)"
- }
+ },
+ "theme_reads": [
+  {
+   "kind": "page",
+   "name": "<any handle given in *_page fields>",
+   "used_by": [
+    "all 8 generic blocks (links), checked with pages[h] != blank"
+   ],
+   "needed": "optional (link hidden when missing)"
+  },
+  {
+   "kind": "collection",
+   "name": "<any handle given in *_collection fields>",
+   "used_by": [
+    "all blocks (links), vm-page-rail products"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "<any handle given in *_product fields>",
+   "used_by": [
+    "all blocks (links), checked with all_products[h]"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "bestsellers (found by vm-best-handle)",
+   "used_by": [
+    "vm-page-rail"
+   ],
+   "needed": "optional (falls back to collections.all)"
+  },
+  {
+   "kind": "policy",
+   "name": "shop.refund_policy / privacy_policy / shipping_policy / terms_of_service",
+   "used_by": [
+    "*_url keys refund_policy etc."
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "blog",
+   "name": "blogs.first",
+   "used_by": [
+    "*_url key journal"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "form-type",
+   "name": "customer (with tag)",
+   "used_by": [
+    "vm-form copy signup, coming-soon, insiders-waitlist (tags: signup / coming-soon / insiders-waitlist, plus the chosen topic or shade)"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "form-type",
+   "name": "contact (hidden contact[tags])",
+   "used_by": [
+    "vm-form copy privacy-request, ambassador, wholesale (tag = copy name; extra fields sent as contact[Request type], contact[Link], contact[Business], contact[Website]); vm-soldout back-in-stock (tag back-in-stock)"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "form-type",
+   "name": "storefront_password",
+   "used_by": [
+    "vm-form copy password (password template)"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "form-type",
+   "name": "activate_customer_password",
+   "used_by": [
+    "vm-form copy account-activate (classic accounts only; customers/activate_account template)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "form-type",
+   "name": "reset_customer_password",
+   "used_by": [
+    "vm-form copy account-reset-password (classic accounts only; customers/reset_password template)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "setting",
+   "name": "settings.customer_accounts_mode",
+   "used_by": [
+    "vm-form activate/reset (new = link to routes.account_login_url / routes.account_url)"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "page",
+   "name": "contact",
+   "used_by": [
+    "hero/band/help links",
+    "icon_row.404.item_4_link_page, icon_row.faq.item_1_link_page, icon_row.list_collections.item_3_link_page, icon_row.search_empty.item_1_link_page ...",
+    "quality image band",
+    "vm-app-chat, vm-apps-dock (Talk to us link)",
+    "vm-hub link, vm-record order help link",
+    "vm-order-tracking-main (help link), vm-customer-order (get help button)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "shade-finder",
+   "used_by": [
+    "icon_row.404.item_2_link_page, icon_row.faq.item_4_link_page, icon_row.list_collections.item_1_link_page, icon_row.sold_out.item_2_link_page ...",
+    "links",
+    "product-landing hero action, product-landing steps",
+    "templates vm-empty finder link (a2)",
+    "vm-empty second button",
+    "vm-wishlist-main, vm-store-locator-main (existing links)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "gift-card, subscription, refer, store-locator, order-tracking, gift-offer, bundle-builder, wishlist, about, why-us, whats-in-it, education, quality, planet, press, careers, faq, contact, guarantee, reviews, privacy-request, legal, landing, giveaway-rules, signup, coming-soon, ingredient-spotlight, regimen, gift-guide, insiders-waitlist, where-to-buy, ambassador, wholesale, events, shade-finder, shades, promotions, refill, recycling, student, pro, affiliates, sitemap",
+   "used_by": [
+    "vm-hub (each link drawn only when the page exists)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "blog",
+   "name": "journal (else first blog)",
+   "used_by": [
+    "vm-hub blog and article links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "shop-policy",
+   "name": "shop.privacy_policy, terms_of_service, refund_policy, shipping_policy",
+   "used_by": [
+    "vm-hub legal group, vm-form privacy note link"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "<setting> builder collection handle",
+   "used_by": [
+    "vm-builder (block hidden without it, no 'all' fallback)"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "collection",
+   "name": "<setting> ingredient-spotlight collection handle",
+   "used_by": [
+    "vm-record copy ingredient-spotlight"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "<setting> morning/evening collection handles or product handles",
+   "used_by": [
+    "vm-routine"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "<setting> alternatives collection (else the product's first collection)",
+   "used_by": [
+    "vm-soldout"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "all",
+   "used_by": [
+    "vm-reviews-hub first-50 product rating summary and write-a-review product list; vm-empty fallback image; vm-hub product link"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "reviews.rating",
+   "used_by": [
+    "vm-reviews-hub SSR summary"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "reviews.rating_count",
+   "used_by": [
+    "vm-reviews-hub SSR summary"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "judgeme.review_widget_data",
+   "used_by": [
+    "vm-reviews-hub SSR summary (average_rating, number_of_reviews)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "shop judgeme.reviews_grid",
+   "used_by": [
+    "vm-reviews-hub SSR first-paint cards (all_reviews / featured_reviews)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "custom.tagline",
+   "used_by": [
+    "vm-record ingredient-spotlight, vm-routine step text"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "proxy-route",
+   "name": "GET/POST /apps/blocko/reviews (no product_id = whole shop)",
+   "used_by": [
+    "vm-reviews-hub"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "page",
+   "name": "wishlist",
+   "used_by": [
+    "vm-account-main (saved shades link)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "account",
+   "used_by": [
+    "page.account template (header account icon when signed in, C46)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "all (collections.all.products.first.featured_image)",
+   "used_by": [
+    "vm-login-main, vm-customer-activate, vm-customer-reset photo fallback"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "route",
+   "name": "routes.account_url / account_login_url / account_register_url / account_logout_url / account_addresses_url / account_profile_url",
+   "used_by": [
+    "account blocks"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "object",
+   "name": "customer, customer.orders, customer.addresses, order",
+   "used_by": [
+    "account blocks"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "blog",
+   "name": "blogs.first (or block setting blog_handle)",
+   "used_by": [
+    "vm-app-blog"
+   ],
+   "needed": "optional (block hides with no articles)"
+  },
+  {
+   "kind": "metafield",
+   "name": "shop avada_bundle.offer / mixMatchOffers (read by Blocko proxy /bundles)",
+   "used_by": [
+    "vm-app-bundle-qty, vm-app-bundle-fbt, vm-app-cart-upsell"
+   ],
+   "needed": "optional (blocks hide when no offer)"
+  },
+  {
+   "kind": "selling plans",
+   "name": "product selling plan groups (read by proxy /subscriptions)",
+   "used_by": [
+    "vm-app-subscribe"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "avada_faq.questions or faq_item metaobjects (proxy /faq)",
+   "used_by": [
+    "vm-app-chat"
+   ],
+   "needed": "optional (dock hides when none)"
+  },
+  {
+   "kind": "program",
+   "name": "Avada Referral program (proxy /referral)",
+   "used_by": [
+    "vm-app-referral"
+   ],
+   "needed": "optional (hides when not connected)"
+  },
+  {
+   "kind": "metafield",
+   "name": "custom.ingredients, custom.key_ingredients",
+   "used_by": [
+    "vm-product-ingredients (lead paragraph reuses custom.ingredients, no new reads)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "ambassador, careers, coming-soon, education, gift-guide, gift-offer, giveaway-rules, ingredient-spotlight, insiders-waitlist, landing, press",
+   "used_by": [
+    "page templates page.<stem>"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "page",
+   "name": "events",
+   "used_by": [
+    "education, insiders next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "guarantee",
+   "used_by": [
+    "gift-guide icon row link",
+    "icon_row.sold_out.item_1_link_page",
+    "product-landing, quality, why-us links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "about",
+   "used_by": [
+    "press feature + next-links",
+    "why-us next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "planet",
+   "used_by": [
+    "press next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "whats-in-it",
+   "used_by": [
+    "ingredient-spotlight links",
+    "why-us icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "complexion",
+   "used_by": [
+    "landing hero action, gift-offer card",
+    "next_links.list_collections.item_3_collection, next_links.search.item_1_collection, next_links.search_empty.item_1_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "sets",
+   "used_by": [
+    "gift-offer card",
+    "next_links.list_collections.item_7_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "new",
+   "used_by": [
+    "insiders card",
+    "next_links.list_collections.item_2_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "shade-sample-kit",
+   "used_by": [
+    "coming-soon, gift-offer, landing, gift-guide",
+    "icon_row.list_collections.item_2_link_product, icon_row.wishlist.item_1_link_product, image_band.faq.cta_product, next_links.store_locator.item_1_product",
+    "product-landing steps, reviews next-links, where-to-buy feature cta"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "prep-and-tint-set, travel-prep-kit, gift-card, brow-set-gel, cheek-lip-balm",
+   "used_by": [
+    "gift-guide cards"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "second-skin-tint, soft-cover-concealer",
+   "used_by": [
+    "landing",
+    "reviews next-links, regimen routine"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "blog",
+   "name": "journal (articles compare-shades-in-daylight, how-to-layer-tint, where-to-apply-concealer, a-five-minute-base, caring-for-your-brush, winter-skin-and-base)",
+   "used_by": [
+    "education literal /blogs/journal/<handle> urls (do not hide if article missing)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "metafield",
+   "name": "custom.ingredients",
+   "used_by": [
+    "vm-record ingredient_spotlight_found (match: squalane), by a2"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page content",
+   "name": "giveaway-rules page body (the rules prose)",
+   "used_by": [
+    "vm-page-rich"
+   ],
+   "needed": "required"
+  },
+  {
+   "kind": "page",
+   "name": "shades",
+   "used_by": [
+    "quality feature cta, why-us icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "bundle-builder",
+   "used_by": [
+    "regimen icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "subscription",
+   "used_by": [
+    "regimen icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "store-locator",
+   "used_by": [
+    "icon_row.search_empty.item_3_link_page, image_band.contact.cta_page, next_links.sold_out.item_3_page, page_rich.page.related_4_page",
+    "where-to-buy, why-us"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "recycling",
+   "used_by": [
+    "icon_row.policy_shipping_policy.item_4_link_page",
+    "why-us icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "gift-guide",
+   "used_by": [
+    "bundle-builder next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "(page.content of the page using each template)",
+   "used_by": [
+    "vm-page-rich on every template except password"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "skin-prep",
+   "used_by": [
+    "next_links.list_collections.item_6_collection, next_links.search.item_4_collection, next_links.search_empty.item_3_collection",
+    "subscription hero action_1 and feature cta (falls back to collections_all)"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "barrier-serum, daily-moisturiser, melting-cleansing-balm",
+   "used_by": [
+    "subscription next-links, regimen routine"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "cheek-lip-balm, lip-treatment-oil",
+   "used_by": [
+    "regimen routine"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "prep-and-tint-set, travel-prep-kit",
+   "used_by": [
+    "regimen icon-row, bundle-builder next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "gift-card",
+   "used_by": [
+    "where-to-buy icon-row"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "blog",
+   "name": "journal (url alias)",
+   "used_by": [
+    "regimen feature cta, why-us next-links"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "all handles read by vm-hub (blocks/vm-hub.liquid)",
+   "used_by": [
+    "pages template"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "bestsellers",
+   "used_by": [
+    "next_links.list_collections.item_1_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "brow",
+   "used_by": [
+    "next_links.list_collections.item_5_collection, next_links.search.item_2_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "cheek-and-lip",
+   "used_by": [
+    "next_links.list_collections.item_4_collection, next_links.search.item_3_collection, next_links.search_empty.item_2_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "collection",
+   "name": "tools",
+   "used_by": [
+    "next_links.list_collections.item_8_collection"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "article-compare-shades-in-daylight",
+   "used_by": [
+    "next_links.sold_out.item_2_page"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "used_by": [
+    "image_band.legal.cta_page, image_band.policy_terms_of_service.cta_page"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "order-tracking",
+   "used_by": [
+    "icon_row.faq.item_3_link_page, icon_row.policy_refund_policy.item_1_link_page, icon_row.policy_shipping_policy.item_3_link_page"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "cheek-lip-balm",
+   "used_by": [
+    "next_links.cart_empty.item_3_product"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "second-skin-tint",
+   "used_by": [
+    "next_links.cart_empty.item_1_product"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "product",
+   "name": "soft-cover-concealer",
+   "used_by": [
+    "next_links.cart_empty.item_2_product"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "linklist",
+   "name": "shop.policies",
+   "used_by": [
+    "snippets/vm-policy.liquid other policies"
+   ],
+   "needed": "optional"
+  },
+  {
+   "kind": "page",
+   "name": "legal",
+   "used_by": [
+    "snippets/vm-policy.liquid (via vm-policy crumb, existing)"
+   ],
+   "needed": "optional"
+  }
+ ],
+ "customer_accounts_mode": "setting in theme settings: new (default) or classic; classic shows theme forms"
 }

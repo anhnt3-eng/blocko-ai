@@ -102,3 +102,11 @@ Listed in themes-data/velmae/optional.json. The HTML and the Liquid blocks/templ
 ## Removed 2026-12-11
 
 Loyalty (rewards page, points, redeem, launcher) and accessibility (page and widget) are removed from Velmae by the user. They will load through an external script, so the theme keeps no Liquid, CSS or mount point for them. Alt text, focus and contrast stay part of every block.
+
+## Run 4 (2026-12-12): redesigned HTML ported
+- 30 new components ported as blocks: generic page frame (vm-page-hero, icon-row, image-band, next-links, feature, qa, page-rich, page-rail; copy comes from locale keys through the `copy` setting, images from image_picker only, blank hides), vm-form, vm-empty, vm-hub, vm-record, vm-routine, vm-soldout, vm-builder, vm-reviews-hub, vm-order-journey (real steps only), vm-address-book, and the Blocko app blocks (bundle-qty, bundle-fbt, subscribe, cart-upsell, referral, blog, chat dock, product-offers, cart-apps) through /apps/blocko only.
+- Not ported on purpose: vm-preview and vm-page-states (HTML-only `?states` pickers), mock.json, demo JS, blko-vm-components-index.css. Loyalty and accessibility stay removed; the merchant enables the Joy and Avada Accessibility widgets as app embeds (bottom-right stays free).
+- 24 new page templates (page.<stem>.liquid). list-collections reads real collections (the HTML demo handles are not used). Product page: native selling-plan fieldset only when the product requires a plan; optional plans come from vm-app-subscribe.
+- Diverged JS: blko-vm-cart.js, blko-vm-quick-view.js (no Section Rendering API), blko-vm-c-*.js, blko-vm-reviews-feed.js, blko-vm-c-apps.js, blko-vm-c-address-book.js (proxy / Liquid data).
+- Icons: sprite inlined once after <body> (snippet vm-icons-sprite), vm-ic emits `#i-name`.
+- Accepted parity fails: 1 (events/affiliates demo-only markup, JS-built classes, components-index), 2a (images come from Files), 3 (mock JS and HTML-only JS not shipped), 4a (blank image hides), 6c (block-level settings), 8 (vm-url generic cases).

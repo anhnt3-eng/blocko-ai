@@ -187,7 +187,7 @@
     {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
-<section data-blko-block="vm-form" class="vmf{% if image == blank %} vmf--solo{% endif %}" data-vmf data-vmf-state="{{ vmf_state }}"{% if error_text != blank %} data-vmf-error="{{ error_text | escape }}"{% endif %}>
+<section data-blko-block="vm-form" class="vmf{% if image == blank %} vmf--solo{% endif %}" data-vmf data-vmf-state="{{ vmf_state }}"{% if error_text != blank %} data-vmf-error="{{ error_text | escape_once }}"{% endif %}>
   <div class="vmf__wrap">
     {%- if image != blank -%}<figure class="vmf__media">{{ image | image_url: width: 984 | image_tag: loading: 'lazy', widths: '480, 720, 984', sizes: '(min-width: 900px) 40vw, 100vw', alt: image_alt }}</figure>{%- endif -%}
     <div class="vmf__card">{{ card }}</div>
