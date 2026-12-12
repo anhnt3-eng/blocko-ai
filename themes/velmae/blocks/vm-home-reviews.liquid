@@ -1,52 +1,19 @@
 {%- liquid
-  # Real reviews only: Judge.me metafields (shop.judgeme.reviews_grid, else each product's judgeme.review_widget_data).
-  # Nothing to show = the whole block is hidden. No review text lives in the theme.
-  assign hr_max = 3
-  assign hr_grid = shop.metafields.judgeme.reviews_grid.value
-  assign hr_rows = hr_grid.featured_reviews.reviews
-  if hr_rows == blank
-    assign hr_rows = hr_grid.all_reviews.reviews
-  endif
+  # Real reviews only, through the Blocko proxy (/apps/blocko/reviews). No review text lives in the theme and no partner-app metafield is read.
+  # The skeleton clears on every outcome: reviews found = cards, nothing or error = the whole block hides (assets/blko-vm-c-home-reviews.js).
   assign hr_star = 'vm.home_reviews.text' | t
 -%}
-{%- capture hr_items -%}
-  {%- assign hr_shown = 0 -%}
-  {%- for hr in hr_rows -%}
-    {%- if hr_shown < hr_max and hr.rating >= 4 and hr.body != blank -%}
-      {%- assign hr_shown = hr_shown | plus: 1 -%}
-      {%- assign hr_handle = hr.product_handle -%}
-      {%- assign hr_product = all_products[hr_handle] -%}
-      {%- render 'vm-home-review-item', review: hr, product: hr_product, star: hr_star -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if hr_shown == 0 -%}
-    {%- for hp in collections.all.products limit: 24 -%}
-      {%- if hr_shown < hr_max -%}
-        {%- assign hp_rows = hp.metafields.judgeme.review_widget_data.value.reviews -%}
-        {%- for hr in hp_rows -%}
-          {%- if hr_shown < hr_max and hr.rating >= 4 and hr.body != blank -%}
-            {%- assign hr_shown = hr_shown | plus: 1 -%}
-            {%- render 'vm-home-review-item', review: hr, product: hp, star: hr_star -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-{%- endcapture -%}
-{%- assign hr_items = hr_items | strip -%}
 {%- capture hr_photo -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}
-{%- if hr_items != blank -%}
 <div class="shopify-section">
 
 {% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
-  <section data-blko-block="vm-home-reviews" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
+{% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}
+{% render 'vm-asset', file: 'blko-vm-c-home-reviews.js' %}
+  <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true" data-star="{{ hr_star | escape }}" data-verified="{{ 'vm.home_reviews.verified' | t | escape }}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
     <div class="blko-vm-home-reviews-inner{% if hr_photo == blank %} blko-vm-home-reviews-inner--text{% endif %}">
       <div class="blko-vm-home-reviews-body">
         <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title" data-vm-reveal="up">{{ 'vm.home_reviews.worn_in_daylight' | t }}</h2>
-        
-        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reveal="stagger">{{ hr_items }}</ul>
-        
+        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reviews>{%- for n in (1..3) -%}<li class="blko-vm-c-skel" data-vm-skeleton aria-hidden="true"></li>{%- endfor -%}</ul>
       </div>
       {%- if hr_photo != blank -%}
         <figure class="blko-vm-home-reviews-photo" data-vm-reveal="image"><img src="{{ hr_photo }}" alt="" width="1229" height="1536" loading="lazy"></figure>
@@ -55,7 +22,6 @@
   </section>
 
 </div>
-{%- endif -%}
 {% schema %}
 {
   "name": "t:blko_schema.vm.home_reviews.name",

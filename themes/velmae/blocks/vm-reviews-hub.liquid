@@ -1,21 +1,14 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-reviews-hub.css' %}
 {%- liquid
   # Store-wide reviews. App block: the live list, summary and the write-a-review form go through the Blocko proxy (/apps/blocko/reviews, no product_id = whole shop).
-  # First paint from Judge.me metafields (same source as the product reviews block and the home reviews block):
-  #   summary = reviews.rating / reviews.rating_count (else judgeme.review_widget_data) of the first 50 products, weighted by count;
-  #   cards = shop.metafields.judgeme.reviews_grid (all_reviews, else featured_reviews), up to 6 with a rating and text.
-  # No server data and no proxy answer = the block hides (blko-vm-reviews-hub.js). The proxy answer replaces the first-paint cards.
+  # First paint: summary from the standard Shopify reviews.rating / reviews.rating_count metafields of the first 50 products, weighted by count. Cards and bars come from the proxy only.
+  # No proxy answer and no cards = the block hides (blko-vm-reviews-hub.js).
   assign sum_w = 0.0
   assign sum_c = 0
   assign pick_products = collections.all.products
   for p in pick_products limit: 50
     assign p_avg = p.metafields.reviews.rating.value.rating
     assign p_cnt = p.metafields.reviews.rating_count.value | plus: 0
-    if p_avg == blank or p_cnt == 0
-      assign p_jm = p.metafields.judgeme.review_widget_data.value
-      assign p_cnt = p_jm.number_of_reviews | plus: 0
-      assign p_avg = p_jm.average_rating
-    endif
     if p_avg != blank and p_cnt > 0
       assign sum_w = p_avg | plus: 0.0 | times: p_cnt | plus: sum_w
       assign sum_c = sum_c | plus: p_cnt
@@ -25,10 +18,7 @@
   if sum_c > 0
     assign avg = sum_w | divided_by: sum_c | round: 1
   endif
-  assign ssr_rows = shop.metafields.judgeme.reviews_grid.value.all_reviews.reviews
-  if ssr_rows == blank
-    assign ssr_rows = shop.metafields.judgeme.reviews_grid.value.featured_reviews.reviews
-  endif
+  assign ssr_rows = ''
 -%}
 {%- capture ssr_cards -%}
   {%- assign ssr_n = 0 -%}

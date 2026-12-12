@@ -3,7 +3,7 @@
 Makeup storefront theme. Canvas dialect: no `sections/`, no JSON templates; every template is `templates/*.liquid` composed from `{% block %}`; defaults are assigned inside each block (schema `default` is not applied in Canvas).
 
 - Blocko-connected: reviews, wishlist, store locator and the rest go through `/apps/blocko/*` (loaded by `/apps/blocko/beacon.js` in `layout/theme.liquid`). No partner app script or API call.
-- Brand name is `shop.name`. Claims about the store (free shipping amount, shade swap days, sample kit credit) come from theme settings (Store rules) and are blank by default: a blank claim hides. Home reviews come from Judge.me metafields, hidden when absent.
+- Brand name is `shop.name`. Claims about the store (free shipping amount, shade swap days, sample kit credit) come from theme settings (Store rules) and are blank by default: a blank claim hides. Reviews come only through the Blocko proxy and hide when it has none.
 - Folder: `assets/` (flat), `blocks/`, `config/`, `layout/`, `locales/`, `snippets/`, `templates/`, `templates/customers/`. Design notes: `CONVERSION-NOTES.md`.
 - Source of store data: `themes-html/velmae/store-setup/store-data.json`. Images: `themes-data/velmae/files-manifest.json` (66 files, URLs pinned to a sha).
 

@@ -71,13 +71,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -631,13 +624,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -855,13 +841,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -1573,13 +1552,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -1747,29 +1719,10 @@
       ],
       "snippets": [
         "blko-vm-store-img",
-        "vm-asset",
-        "vm-home-review-item"
+        "vm-asset"
       ],
       "product": {},
-      "metafields": [
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": true,
-          "fields": [
-            "body",
-            "rating"
-          ]
-        },
-        {
-          "owner": "shop",
-          "namespace": "judgeme",
-          "key": "reviews_grid",
-          "list": false,
-          "fields": []
-        }
-      ],
+      "metafields": [],
       "collections": [
         "sets"
       ],
@@ -1781,7 +1734,10 @@
       "shop_brand": [],
       "apps": [],
       "customer": [],
-      "dynamic": []
+      "dynamic": [],
+      "app_ids": [
+        "reviews"
+      ]
     },
     "vm-home-shoppable-video": {
       "name": "Home shoppable video",
@@ -2430,13 +2386,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -2685,13 +2634,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -3174,13 +3116,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -3308,13 +3243,6 @@
       "metafields": [
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -3395,13 +3323,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -3550,13 +3471,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -4037,13 +3951,6 @@
       "metafields": [
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -4055,20 +3962,6 @@
           "key": "rating_count",
           "list": false,
           "fields": []
-        },
-        {
-          "owner": "shop",
-          "namespace": "judgeme",
-          "key": "reviews_grid",
-          "list": true,
-          "fields": [
-            "body",
-            "created_at",
-            "product_handle",
-            "rating",
-            "reviewer_name",
-            "title"
-          ]
         }
       ],
       "collections": [],
@@ -4177,13 +4070,6 @@
         },
         {
           "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
           "namespace": "reviews",
           "key": "rating",
           "list": false,
@@ -4228,13 +4114,6 @@
         "type": true
       },
       "metafields": [
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
-          "list": false,
-          "fields": []
-        },
         {
           "owner": "product",
           "namespace": "reviews",
@@ -4322,13 +4201,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -4474,13 +4346,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },
@@ -4735,13 +4600,6 @@
           "owner": "product",
           "namespace": "custom",
           "key": "tagline",
-          "list": false,
-          "fields": []
-        },
-        {
-          "owner": "product",
-          "namespace": "judgeme",
-          "key": "review_widget_data",
           "list": false,
           "fields": []
         },

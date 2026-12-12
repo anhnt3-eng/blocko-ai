@@ -11,14 +11,6 @@
   assign rv_count = product.metafields.reviews.rating_count.value | plus: 0
   assign rv_has = false
   assign rv_avg = rv_raw.rating
-  if rv_avg == blank or rv_count == 0
-    assign rv_jm = product.metafields.judgeme.review_widget_data.value
-    assign rv_jm_count = rv_jm.number_of_reviews | plus: 0
-    if rv_jm_count > 0
-      assign rv_avg = rv_jm.average_rating
-      assign rv_count = rv_jm_count
-    endif
-  endif
   if rv_avg != blank and rv_count > 0
     assign rv_has = true
     assign rv_value = rv_avg | plus: 0 | round: 1

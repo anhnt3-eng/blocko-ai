@@ -107,8 +107,6 @@
   "custom.packaging": "rich_text_field: extra FAQ answer How is it packaged",
   "reviews.rating": "rating (Shopify standard, filled by the reviews app)",
   "reviews.rating_count": "number_integer (Shopify standard)",
-  "judgeme.review_widget_data": "json (written by Judge.me on each product: average_rating, number_of_reviews, reviews[])",
-  "judgeme.reviews_grid": "json (shop metafield written by Judge.me: featured_reviews, all_reviews)",
   "custom.tagline": "single_line_text_field: one-line product promise on cards and the product page",
   "custom.merchandising_label": "single_line_text_field: optional badge on home shelves (New, Limited...). Empty = On sale badge when compare-at price is set"
  },
@@ -363,22 +361,6 @@
    "name": "reviews.rating_count",
    "used_by": [
     "vm-reviews-hub SSR summary"
-   ],
-   "needed": "optional"
-  },
-  {
-   "kind": "metafield",
-   "name": "judgeme.review_widget_data",
-   "used_by": [
-    "vm-reviews-hub SSR summary (average_rating, number_of_reviews)"
-   ],
-   "needed": "optional"
-  },
-  {
-   "kind": "metafield",
-   "name": "shop judgeme.reviews_grid",
-   "used_by": [
-    "vm-reviews-hub SSR first-paint cards (all_reviews / featured_reviews)"
    ],
    "needed": "optional"
   },
