@@ -1,6 +1,6 @@
 /* Loading skeletons for blocks filled by the Blocko proxy (/apps/blocko/*). Cleared by blko-vm-c-feeds.js on every outcome. */
-.blko-vm-c-skel { display: block; min-height: 1.2em; border-radius: 6px; background: linear-gradient(90deg, var(--color-bg-alt, #eee) 25%, var(--color-card, #f6f6f6) 50%, var(--color-bg-alt, #eee) 75%); background-size: 200% 100%; animation: blko-vm-c-skel 1.4s linear infinite; }
+.blko-vm-c-skel { display: block; min-height: 1.2em; border-radius: 6px; background: var(--color-bg-alt, #eee); animation: blko-vm-c-skel 1.4s ease-in-out infinite; }
 li.blko-vm-c-skel { min-height: 120px; list-style: none; }
 .blko-vm-c-skel--line { min-height: 1.4em; width: 8ch; }
-@keyframes blko-vm-c-skel { to { background-position: -200% 0; } }
+@keyframes blko-vm-c-skel { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .blko-vm-c-skel { animation: none; } }

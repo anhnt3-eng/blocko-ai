@@ -51,6 +51,7 @@
       {%- assign ld_collection = collection | default: product.collections.first -%}
       {%- render 'json-ld-breadcrumb', trail_1_title: ld_collection.title, trail_1_url: ld_collection.url, current: product.title -%}
     {%- elsif template.name == 'collection' -%}
+      {%- render 'json-ld-collection', collection: collection -%}
       {%- render 'json-ld-breadcrumb', current: collection.title -%}
     {%- elsif template.name == 'article' -%}
       {%- render 'json-ld-article', article: article -%}

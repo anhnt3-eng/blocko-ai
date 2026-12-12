@@ -37,8 +37,11 @@
                 {% endfor -%}
               </ul>
             {% endif -%}
+            {% if key_list == blank and details.ingredients.value != blank -%}
+              <p class="blko-vm-pdp-ingredients-lead">{{ details.ingredients | metafield_text | truncate: 140 | escape }}</p>
+            {% endif -%}
             {% if details.ingredients.value != blank -%}
-              <div class="blko-vm-pdp-full" data-vm-inci><p class="blko-vm-pdp-full-title">{{ 'vm.product_ingredients.full_list' | t }}</p><div class="blko-vm-pdp-inci" id="VmInci-product-story" data-vm-inci-text>{{ details.ingredients | metafield_text | escape }}</div><button type="button" class="blko-vm-pdp-full-toggle" aria-expanded="false" aria-controls="VmInci-product-story" data-vm-inci-toggle data-show="{{ 'vm.product_ingredients.show_full' | t | escape }}" data-hide="{{ 'vm.product_ingredients.hide_full' | t | escape }}">{{ 'vm.product_ingredients.show_full' | t }}</button>{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div>
+              <div class="blko-vm-pdp-full" data-vm-inci><p class="blko-vm-pdp-full-title">{{ 'vm.product_ingredients.full_list' | t }}</p><div class="blko-vm-pdp-inci" id="VmInci-product-story" data-vm-inci-text>{{ details.ingredients | metafield_text | escape }}</div><button type="button" class="blko-vm-pdp-full-toggle" aria-expanded="false" aria-controls="VmInci-product-story" data-vm-inci-toggle data-show="{{ 'vm.product_ingredients.show_full' | t }}" data-hide="{{ 'vm.product_ingredients.hide_full' | t }}">{{ 'vm.product_ingredients.show_full' | t }}</button>{% if pages['whats-in-it'] != blank %}<p><a class="blko-vm-pdp-full-more" href="{{ pages['whats-in-it'].url }}">{{ 'vm.product_ingredients.how_we_choose' | t }}</a></p>{% endif %}</div>
             {% endif -%}
           </div>
           {% if photo_texture != blank %}<div class="blko-vm-pdp-media" data-vm-reveal="image"><img src="{{ photo_texture }}" alt="{{ product.title | escape_once }}" width="960" height="1080" loading="lazy"></div>{% endif -%}

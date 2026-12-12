@@ -131,8 +131,8 @@
         {% render 'blko-vm-shade-chips', product: item, id: shade_id, preview_limit: 5, preview_only: true %}
         <a class="blko-vm-button blko-vm-button--outline" href="{{ item.url }}" data-select-shade>{{ 'blko_vm.select_shade' | t }}</a>
       {% endif %}
-      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="{{ 'blko_vm.added' | t | escape }}"{% if shades %} hidden{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ label | escape }}</button>
-      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="{{ 'blko_vm.cart_error' | t | escape }}"></p>
+      <button class="blko-vm-button blko-vm-button--outline" type="submit" data-card-add data-added="{{ 'blko_vm.added' | t }}"{% if shades %} hidden{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ label | escape }}</button>
+      <p class="blko-vm-status blko-vm-small" role="status" data-cart-status data-error="{{ 'blko_vm.cart_error' | t }}"></p>
     </form>
     {% endif %}
   </blko-vm-product-card>

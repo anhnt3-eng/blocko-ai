@@ -4,8 +4,8 @@
   @param {variant} [variant] - Selected variant
 {%- enddoc -%}
 {% if product != blank %}
-  <blko-vm-wish-heart data-handle="{{ product.handle | escape }}"{% if variant != blank %} data-variant="{{ variant.id }}"{% endif %} data-save-label="{{ 'blko_vm.save' | t | escape }}" data-remove-label="{{ 'blko_vm.remove' | t | escape }}" data-error="{{ 'blko_vm.wishlist_error' | t | escape }}">
-    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="{{ 'blko_vm.save' | t | escape }}" hidden>
+  <blko-vm-wish-heart data-handle="{{ product.handle | escape }}"{% if variant != blank %} data-variant="{{ variant.id }}"{% endif %} data-save-label="{{ 'blko_vm.save' | t }}" data-remove-label="{{ 'blko_vm.remove' | t }}" data-error="{{ 'blko_vm.wishlist_error' | t }}">
+    <button class="blko-vm-button blko-vm-button--outline blko-vm-wish-button" type="button" aria-pressed="false" aria-label="{{ 'blko_vm.save' | t }}" hidden>
       {% render 'blko-vm-icon', name: 'heart' %}
     </button>
     <span class="blko-vm-visually-hidden" role="status"></span>

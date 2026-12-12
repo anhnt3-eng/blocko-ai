@@ -13,7 +13,7 @@
 -%}
 {% if option_name == 'shade' %}
   <blko-vm-shades data-product="{{ product.handle | escape }}"{% if preview_only %} data-card-shade-preview hidden{% endif %}>
-    <div class="blko-vm-chip-list" id="{{ id | escape }}" role="radiogroup" aria-label="{{ 'blko_vm.shade_picker' | t | escape }}">
+    <div class="blko-vm-chip-list" id="{{ id | escape }}" role="radiogroup" aria-label="{{ 'blko_vm.shade_picker' | t }}">
       {% for value in shade_option.values %}
         {%- liquid
           assign shade = value.name | default: value
@@ -84,7 +84,7 @@
             data-variant="{{ shade_variant.id }}" data-name="{{ shade | escape }}" data-depth="{{ depth }}" data-undertone="{{ undertone }}"
             data-available="{{ shade_variant.available }}" data-image="{{ image | escape }}" data-price="{{ shade_variant.price }}"
             data-price-markup="{{ price_markup | escape }}" data-add-label="{{ label | escape }}"
-            aria-label="{{ shade | escape }}{% unless shade_variant.available %}, {{ 'blko_vm.sold_out' | t | escape }}{% endunless %}"
+            aria-label="{{ shade | escape }}{% unless shade_variant.available %}, {{ 'blko_vm.sold_out' | t }}{% endunless %}"
             role="radio" aria-checked="{% if variant.option1 == shade and preview_only != true %}true{% else %}false{% endif %}"
             tabindex="-1"{% if preview_limit and forloop.index > preview_limit %} data-extra-shade hidden{% endif %}>
             <span class="blko-vm-chip-face"{% if swatch != blank %} style="--blko-vm-swatch: {{ swatch | escape }};"{% endif %} aria-hidden="true">

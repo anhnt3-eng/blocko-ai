@@ -1,0 +1,15 @@
+{%- doc -%}
+  CollectionPage JSON-LD from the real collection. Description only when the collection has one.
+  @param {collection} collection
+{%- enddoc -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ collection.title | json }},
+  {%- if collection.description != blank %}
+  "description": {{ collection.description | strip_html | strip_newlines | truncate: 300 | json }},
+  {%- endif %}
+  "url": {{ canonical_url | json }}
+}
+</script>
