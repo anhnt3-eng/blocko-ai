@@ -1,0 +1,162 @@
+{%- doc -%}
+  Inner markup of the order journey (the HTML .vmj__wrap). Built only from the order object: created_at, financial_status,
+  each fulfillment (created_at, tracking_company, tracking_number, tracking_url) and cancelled_at. A step shows only when its data exists.
+  No dates are invented: the payment and refund steps have no date because the order object has none.
+  @param {object} order - the order (global order, or one of customer.orders)
+  @param {string} [mode] - full (title, steps, status line, carrier card), steps (steps with dates), compact (labels only)
+  @param {string} [heading] - title text for full mode
+{%- enddoc -%}
+{%- liquid
+  assign vj_mode = mode | default: 'full'
+  assign vj_ffs = order.fulfillments
+  assign vj_paid = false
+  case order.financial_status
+    when 'paid'
+      assign vj_paid = true
+    when 'partially_refunded'
+      assign vj_paid = true
+    when 'refunded'
+      assign vj_paid = true
+  endcase
+  assign vj_passes = vj_ffs.size | at_least: 1
+  assign vj_fmt = '%-d %b, %H:%M'
+-%}
+{%- if vj_mode == 'full' -%}
+      {%- liquid
+        assign vj_tone = ''
+        assign vj_line_text = ''
+        if order.cancelled_at != blank
+          assign vj_tone = ' data-tone="stopped"'
+          assign vj_cdate = order.cancelled_at | date: '%-d %B'
+          if order.cancel_reason_label != blank
+            assign vj_line_text = 'vm.order_journey.status_cancelled_reason' | t: date: vj_cdate, reason: order.cancel_reason_label
+          else
+            assign vj_line_text = 'vm.order_journey.status_cancelled' | t: date: vj_cdate
+          endif
+        elsif order.financial_status == 'refunded'
+          assign vj_tone = ' data-tone="stopped"'
+          assign vj_line_text = 'vm.order_journey.status_refunded' | t
+        elsif order.fulfillment_status == 'fulfilled'
+          assign vj_sdate = vj_ffs.last.created_at | date: '%-d %B'
+          assign vj_scarrier = vj_ffs.last.tracking_company
+          if vj_scarrier != blank
+            assign vj_line_text = 'vm.order_journey.status_shipped_with' | t: date: vj_sdate, carrier: vj_scarrier
+          else
+            assign vj_line_text = 'vm.order_journey.status_shipped' | t: date: vj_sdate
+          endif
+        elsif order.fulfillment_status == 'partial'
+          assign vj_line_text = 'vm.order_journey.status_partial' | t
+        elsif vj_paid
+          assign vj_line_text = 'vm.order_journey.status_preparing' | t
+        else
+          assign vj_line_text = 'vm.order_journey.status_pending' | t
+        endif
+      -%}
+{%- capture vj_status_html -%}<p class="vmj__status"{{ vj_tone }} role="status">{{ vj_line_text | escape_once }}</p>{%- endcapture -%}
+{%- endif -%}
+<div class="vmj__wrap">
+  {%- if vj_mode == 'full' and heading != blank -%}<header class="vmj__head"><h2 class="vmj__title">{{ heading | escape_once }}</h2></header>{%- endif -%}
+  <div class="vmj__view">
+    {%- for pass in (1..vj_passes) -%}
+      {%- liquid
+        assign vj_ff = vj_ffs[forloop.index0]
+        assign vj_keys = 'placed'
+        if vj_paid
+          assign vj_keys = vj_keys | append: ',paid'
+        endif
+        if vj_ff != blank
+          assign vj_keys = vj_keys | append: ',shipped'
+        endif
+        if forloop.last
+          if order.cancelled_at != blank
+            assign vj_keys = vj_keys | append: ',cancelled'
+          endif
+          if order.financial_status == 'refunded'
+            assign vj_keys = vj_keys | append: ',refunded'
+          endif
+        endif
+        assign vj_list = vj_keys | split: ','
+        assign vj_n = vj_list.size
+        assign vj_last = vj_n | minus: 1
+      -%}
+      {%- if vj_ffs.size > 1 and vj_mode != 'compact' -%}<p class="vmj__ship-label">{{ 'vm.order_journey.shipment' | t: number: forloop.index, total: vj_ffs.size }}</p>{%- endif -%}
+      <ol class="vmj__steps" style="--vmj-n:{{ vj_n }}" aria-label="{{ 'vm.order_journey.progress' | t }}">
+        {%- for key in vj_list -%}
+          {%- liquid
+            assign vj_stopped = false
+            if key == 'cancelled' or key == 'refunded'
+              assign vj_stopped = true
+            endif
+            assign vj_status = 'done'
+            if vj_stopped
+              assign vj_status = 'stopped'
+            elsif forloop.last
+              assign vj_status = 'current'
+            endif
+            assign vj_line = 'off'
+            unless forloop.last
+              assign vj_next = vj_list[forloop.index]
+              if vj_next == 'cancelled' or vj_next == 'refunded'
+                assign vj_line = 'stop'
+              elsif forloop.index == vj_last
+                assign vj_line = 'accent'
+              else
+                assign vj_line = 'on'
+              endif
+            endunless
+            assign vj_icon = 'bag'
+            assign vj_date = blank
+            assign vj_note = blank
+            case key
+              when 'placed'
+                assign vj_label = 'vm.order_journey.step_placed' | t
+                assign vj_date = order.created_at | date: vj_fmt
+              when 'paid'
+                assign vj_label = 'vm.order_journey.step_paid' | t
+                assign vj_icon = 'lock'
+              when 'shipped'
+                assign vj_label = 'vm.order_journey.step_shipped' | t
+                assign vj_icon = 'truck'
+                assign vj_date = vj_ff.created_at | date: vj_fmt
+                if forloop.last and vj_ff.tracking_company != blank
+                  assign vj_note = 'vm.order_journey.note_shipped' | t: carrier: vj_ff.tracking_company
+                endif
+              when 'cancelled'
+                assign vj_label = 'vm.order_journey.step_cancelled' | t
+                assign vj_icon = 'x'
+                assign vj_date = order.cancelled_at | date: vj_fmt
+                assign vj_note = order.cancel_reason_label
+              when 'refunded'
+                assign vj_label = 'vm.order_journey.step_refunded' | t
+                assign vj_icon = 'swap'
+            endcase
+          -%}
+          <li class="vmj__step" data-status="{{ vj_status }}" data-line="{{ vj_line }}"{% if vj_status == 'current' %} aria-current="step"{% endif %}><span class="vmj__dot">{% render 'vm-ic', name: vj_icon %}</span><span class="vmj__label">{{ vj_label }}</span>
+            {%- if vj_mode != 'compact' and vj_date != blank -%}<span class="vmj__date">{{ vj_date }}</span>{%- endif -%}
+            {%- if vj_mode != 'compact' and vj_note != blank -%}<p class="vmj__note">{{ vj_note | escape_once }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if vj_mode == 'full' and vj_ffs.size < 2 -%}{{ vj_status_html }}{%- endif -%}
+      {%- if vj_mode == 'full' and vj_ff != blank -%}
+        {%- assign vj_addr = order.shipping_address -%}
+        <div class="vmj__card"><dl class="vmj__facts">
+          {%- if vj_ff.tracking_company != blank -%}<div><dt>{{ 'vm.order_journey.carrier' | t }}</dt><dd>{{ vj_ff.tracking_company | escape_once }}</dd></div>{%- endif -%}
+          {%- if vj_ff.tracking_number != blank -%}<div><dt>{{ 'vm.order_journey.tracking_number' | t }}</dt><dd class="vmj__track"><span>{{ vj_ff.tracking_number | escape_once }}</span><button class="vmj__copy" type="button" data-vmj-copy="{{ vj_ff.tracking_number | escape }}" data-copied="{{ 'vm.order_journey.copied' | t }}">{{ 'vm.order_journey.copy' | t }}</button></dd></div>{%- endif -%}
+          {%- if vj_addr != blank -%}<div><dt>{{ 'vm.order_journey.ship_to' | t }}</dt><dd>{{ vj_addr.address1 | escape_once }}{% if vj_addr.city != blank %}, {{ vj_addr.city | escape_once }}{% endif %}{% if vj_addr.province_code != blank %}, {{ vj_addr.province_code | escape_once }}{% endif %}{% if vj_addr.zip != blank %} {{ vj_addr.zip | escape_once }}{% endif %}</dd></div>{%- endif -%}
+          {%- if vj_ff.tracking_url != blank -%}<div><dd><a class="vmj__link" href="{{ vj_ff.tracking_url }}" rel="noopener">{{ 'vm.order_journey.track_with_carrier' | t }}</a></dd></div>{%- endif -%}
+        </dl>
+        {%- if vj_ff.fulfillment_line_items.size > 0 -%}
+        <ul class="vmj__items">
+          {%- for fli in vj_ff.fulfillment_line_items -%}
+            {%- assign vj_item = fli.line_item -%}
+            <li>{%- if vj_item.image != blank -%}<img src="{{ vj_item.image | image_url: width: 112 }}" alt="" width="56" height="75" loading="lazy">{%- endif -%}<span>{{ vj_item.title | escape_once }}<small>{{ 'vm.account_main.quantity' | t: count: vj_item.quantity }}</small></span></li>
+          {%- endfor -%}
+        </ul>
+        {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if vj_mode == 'full' and vj_ffs.size > 1 -%}{{ vj_status_html }}{%- endif -%}
+  </div>
+</div>

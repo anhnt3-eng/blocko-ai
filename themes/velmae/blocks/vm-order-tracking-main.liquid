@@ -1,11 +1,12 @@
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-account-programs.css' %}
 {% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
+{% render 'vm-asset', file: 'blko-vm-order-journey.css' %}
+{%- assign cfg = block.settings -%}
 <section data-blko-block="vm-order-tracking-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--track-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container">
-<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.order_tracking_main.track_your_order' | t }}</h1><p>{{ 'vm.order_tracking_main.find_your_parcel_from_the_shipping' | t }}</p>
     {%- if customer -%}
 {%- assign who = customer.first_name | default: customer.email -%}
-<div data-track-view="account">
+    <div data-track-view="account">
       <div class="blko-vm-track-me" data-vm-reveal="up"><h2 class="blko-vm-h3">{{ 'vm.order_tracking_main.hi_name' | t: name: who }}</h2>
         <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="{{ routes.account_url }}">{{ 'vm.order_tracking_main.all_orders' | t }}</a><a class="blko-vm-link" href="{{ routes.account_logout_url }}">{{ 'vm.order_tracking_main.log_out' | t }}</a></p>
       </div>
@@ -13,41 +14,38 @@
 {%- if orders.size > 0 -%}
 {%- assign o = orders.first -%}
 {%- liquid
-  assign step = 1
   assign status_key = 'vm.order_tracking_main.status_ordered'
-  if o.fulfillment_status == 'fulfilled'
-    assign step = 2
+  if o.cancelled_at != blank
+    assign status_key = 'vm.order_tracking_main.status_cancelled'
+  elsif o.financial_status == 'refunded'
+    assign status_key = 'vm.order_tracking_main.status_refunded'
+  elsif o.fulfillment_status == 'fulfilled'
     assign status_key = 'vm.order_tracking_main.status_shipped'
   elsif o.fulfillment_status == 'partial'
-    assign step = 2
     assign status_key = 'vm.order_tracking_main.status_part_shipped'
   endif
-  assign ff = o.fulfillments.first
-  assign ship_class = ''
-  assign ship_cur = ''
-  if step == 2
-    assign ship_class = 'is-done'
-    assign ship_cur = ' aria-current="step"'
+  assign ff = blank
+  for f in o.fulfillments
+    if ff == blank and f.tracking_url != blank
+      assign ff = f
+    endif
+  endfor
+  if ff == blank
+    assign ff = o.fulfillments.first
   endif
   assign placed_on = o.created_at | date: '%B %-d, %Y'
+  assign late_text = cfg.late_text
 -%}
         <article class="blko-vm-track-latest" data-vm-reveal="up" aria-labelledby="track-main-latest">
           <div class="blko-vm-track-latest__main">
-            <p class="blko-vm-track-latest__status">{%- if o.cancelled -%}{{ 'vm.order_tracking_main.status_cancelled' | t }}{%- else -%}{{ status_key | t }}{%- endif -%}</p>
+            <p class="blko-vm-track-latest__status">{{ status_key | t }}</p>
             <h3 class="blko-vm-h2" id="track-main-latest">{{ 'vm.order_tracking_main.order_name' | t: name: o.name }}</h3>
             <p class="blko-vm-small">{{ 'vm.order_tracking_main.placed_date' | t: date: placed_on }}</p>
-              {%- unless o.cancelled -%}
-              <ol class="blko-vm-track-timeline" aria-label="{{ 'vm.order_tracking_main.delivery_progress' | t | escape }}">
-                <li class="is-done"{% if step == 1 %} aria-current="step"{% endif %}><span>{{ 'vm.order_tracking_main.ordered' | t }}</span><span class="blko-vm-small">{{ o.created_at | date: '%b %-d' }}</span></li>
-                <li class="{{ ship_class }}"{{ ship_cur }}><span>{{ 'vm.order_tracking_main.shipped' | t }}</span>{% if ship_class != blank and ff != blank %}<span class="blko-vm-small">{{ ff.created_at | date: '%b %-d' }}</span>{% endif %}</li>
-                <li><span>{{ 'vm.order_tracking_main.out_for_delivery' | t }}</span></li>
-                <li><span>{{ 'vm.order_tracking_main.delivered' | t }}</span></li>
-              </ol>
-              {%- endunless -%}
+            <section data-blko-block="vm-order-journey" class="vmj">{% render 'vm-order-journey-view', order: o, mode: 'steps' %}</section>
             <div class="blko-vm-track-latest__actions">
-                {%- if ff.tracking_url != blank -%}<a class="blko-vm-button" href="{{ ff.tracking_url }}">{{ 'vm.order_tracking_main.track_parcel' | t }}</a>{%- endif -%}
+                {%- if ff.tracking_url != blank -%}<a class="blko-vm-button" href="{{ ff.tracking_url }}" rel="noopener">{{ 'vm.order_tracking_main.track_parcel' | t }}</a>{%- endif -%}
                 <a class="blko-vm-link" href="{{ o.customer_url }}">{{ 'vm.order_tracking_main.view_order' | t }}</a>
-                {%- if ff.tracking_number != blank -%}<span class="blko-vm-small">{{ ff.tracking_company | escape }} {{ ff.tracking_number | escape }}</span>{%- endif -%}
+                {%- if ff.tracking_number != blank -%}<span class="blko-vm-small">{{ ff.tracking_company | escape_once }} {{ ff.tracking_number | escape_once }}</span>{%- endif -%}
             </div>
           </div>
           <div class="blko-vm-track-latest__side">
@@ -56,58 +54,46 @@
                 {%- for item in o.line_items limit: 3 -%}
                 <li>
                     <span class="blko-vm-track-lines__photo">{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 128 }}" alt="" loading="lazy" width="64" height="76">{%- endif -%}</span>
-                    <span><a class="blko-vm-track-lines__title" href="{{ item.url }}">{{ item.product.title | default: item.title | escape_once }}</a>{%- unless item.product.has_only_default_variant -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape_once }}</span>{%- endunless -%}</span>
+                    <span><a class="blko-vm-track-lines__title" href="{{ item.url }}">{{ item.product.title | default: item.title | escape_once }}</a>{%- unless item.product.has_only_default_variant or item.variant.title == blank -%}<span class="blko-vm-p7-shade">{{ item.variant.title | escape_once }}</span>{%- endunless -%}</span>
                     <span class="blko-vm-small">{{ 'vm.order_tracking_main.qty' | t: count: item.quantity }}</span>
                   </li>
                 {%- endfor -%}
             </ul>
-              {%- assign late_text = 'vm.order_tracking_main.running_late_text' | t: name: o.name -%}
-              <div class="blko-vm-track-late"{% if late_text == blank %} hidden{% endif %}>
+              {%- if late_text != blank -%}
+              <div class="blko-vm-track-late">
                 <h4 class="blko-vm-track-latest__label">{{ 'vm.order_tracking_main.running_late' | t }}</h4>
-                <p>{{ late_text }}</p>
+                <p>{{ late_text | escape_once }}</p>
                 {%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a>{%- endif -%}
               </div>
+              {%- endif -%}
           </div>
         </article>
 {%- if orders.size > 1 -%}
           <h3 class="blko-vm-track-earlier">{{ 'vm.order_tracking_main.earlier_orders' | t }}</h3>
           <ol class="blko-vm-track-orders" data-vm-reveal="stagger">
               {%- for e in orders offset: 1 limit: 5 -%}
-              {%- liquid
-                assign estep = 1
-                assign eship_class = ''
-                assign eship_cur = ''
-                assign e_part = false
-                if e.fulfillment_status == 'fulfilled'
-                  assign estep = 2
-                elsif e.fulfillment_status == 'partial'
-                  assign estep = 2
-                  assign e_part = true
-                endif
-                if estep == 2
-                  assign eship_class = 'is-done'
-                  assign eship_cur = ' aria-current="step"'
-                endif
-              -%}
               <li class="blko-vm-track-order">
                   <div class="blko-vm-track-order__head">
                     <h3>{{ 'vm.order_tracking_main.order_name' | t: name: e.name }}</h3>
                     <span class="blko-vm-small">{{ e.created_at | date: '%B %-d, %Y' }}</span>
                   </div>
-                  <ul class="blko-vm-track-order__items" aria-label="{{ 'vm.order_tracking_main.items' | t | escape }}">
+                  <ul class="blko-vm-track-order__items" aria-label="{{ 'vm.order_tracking_main.items' | t }}">
                       {%- for item in e.line_items limit: 4 -%}
-                      <li>{%- if item.image != blank -%}<img src="{{ item.image | image_url: width: 112 }}" alt="{{ item.title | escape_once }}" loading="lazy" width="56" height="64">{%- endif -%}</li>
+                      {%- if item.image != blank -%}<li><img src="{{ item.image | image_url: width: 112 }}" alt="{{ item.title | escape_once }}" loading="lazy" width="56" height="64"></li>{%- endif -%}
                       {%- endfor -%}
                     {%- if e.line_items.size > 4 -%}<li class="blko-vm-track-order__more">+{{ e.line_items.size | minus: 4 }}</li>{%- endif -%}
                   </ul>
-                    {%- unless e.cancelled -%}
-                    <ol class="blko-vm-track-steps" aria-label="{{ 'vm.order_tracking_main.delivery_progress' | t | escape }}">
-                      <li class="is-done"{% if estep == 1 %} aria-current="step"{% endif %}>{{ 'vm.order_tracking_main.ordered' | t }}</li>
-                      <li class="{{ eship_class }}"{{ eship_cur }}>{% if e_part %}{{ 'vm.order_tracking_main.status_part_shipped' | t }}{% else %}{{ 'vm.order_tracking_main.shipped' | t }}{% endif %}</li>
-                      <li>{{ 'vm.order_tracking_main.out_for_delivery' | t }}</li>
-                      <li>{{ 'vm.order_tracking_main.delivered' | t }}</li>
+                    <ol class="blko-vm-track-steps" aria-label="{{ 'vm.order_tracking_main.delivery_progress' | t }}">
+                      {%- if e.cancelled_at != blank -%}
+                      <li class="is-done">{{ 'vm.order_tracking_main.ordered' | t }}</li>
+                      <li class="is-done" aria-current="step">{{ 'vm.order_tracking_main.status_cancelled' | t }}</li>
+                      {%- elsif e.fulfillment_status == 'fulfilled' or e.fulfillment_status == 'partial' -%}
+                      <li class="is-done">{{ 'vm.order_tracking_main.ordered' | t }}</li>
+                      <li class="is-done" aria-current="step">{% if e.fulfillment_status == 'partial' %}{{ 'vm.order_tracking_main.status_part_shipped' | t }}{% else %}{{ 'vm.order_tracking_main.shipped' | t }}{% endif %}</li>
+                      {%- else -%}
+                      <li class="is-done" aria-current="step">{{ 'vm.order_tracking_main.ordered' | t }}</li>
+                      {%- endif -%}
                     </ol>
-                    {%- endunless -%}
                   <div class="blko-vm-track-order__actions">
   <a class="blko-vm-button blko-vm-button--outline" href="{{ e.customer_url }}">{{ 'vm.order_tracking_main.view_order' | t }}</a>
                   </div>
@@ -121,10 +107,10 @@
 {%- endif -%}
     </div>
 {%- else -%}
-<div data-track-view="guest">
+    <div data-track-view="guest">
       <div class="blko-vm-track-me" data-vm-reveal="up"><h2 class="blko-vm-h3">{{ 'vm.order_tracking_main.sign_in_to_see_your_orders' | t }}</h2>
         <p>{{ 'vm.order_tracking_main.your_parcels_and_their_latest_status' | t }}</p>
-        <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="{% render 'vm-url', to: 'login' %}">{{ 'vm.order_tracking_main.sign_in' | t }}</a><a class="blko-vm-link" href="{% render 'vm-url', to: 'register' %}">{{ 'vm.order_tracking_main.create_an_account' | t }}</a></p>
+        <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="{{ routes.account_login_url }}">{{ 'vm.order_tracking_main.sign_in' | t }}</a><a class="blko-vm-link" href="{{ routes.account_register_url }}">{{ 'vm.order_tracking_main.create_an_account' | t }}</a></p>
       </div>
     </div>
 {%- endif -%}
@@ -133,14 +119,16 @@
       <details><summary>{{ 'vm.order_tracking_main.where_is_my_tracking_number' | t }}</summary><p>{{ 'vm.order_tracking_main.look_in_your_shipping_confirmation_if' | t }}</p></details>
       <details><summary>{{ 'vm.order_tracking_main.what_if_the_carrier_hasn_t' | t }}</summary><p>{{ 'vm.order_tracking_main.check_the_tracking_link_again_after' | t }}</p></details>
       <details><summary>{{ 'vm.order_tracking_main.what_if_my_parcel_is_marked' | t }}</summary><p>{{ 'vm.order_tracking_main.check_the_delivery_location_shown_by' | t }}</p></details>
-      <p>{%- if pages['contact'] != blank -%}<a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a>{%- endif -%}</p>
+      {%- if pages['contact'] != blank -%}<p><a class="blko-vm-link" href="{% render 'vm-url', to: 'contact' %}">{{ 'vm.order_tracking_main.contact_customer_care' | t }}</a></p>{%- endif -%}
     </div>
 </div>
 </section>
 </div>
 {% schema %}
 {
-  "name": "t:blko_schema.vm.order_tracking_main.name",
-  "settings": []
+  "name": "Order tracking",
+  "settings": [
+    { "type": "text", "id": "late_text", "label": "Running late note (blank hides it)" }
+  ]
 }
 {% endschema %}

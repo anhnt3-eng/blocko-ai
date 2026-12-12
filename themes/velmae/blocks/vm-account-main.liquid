@@ -2,6 +2,11 @@
 {% render 'vm-asset', file: 'blko-vm-customer-care.css' %}
 {%- if customer != blank -%}
 {%- liquid
+  assign acct_mode = settings.customer_accounts_mode | default: 'new'
+  assign addr_url = routes.account_addresses_url
+  if acct_mode != 'classic'
+    assign addr_url = routes.account_profile_url | default: routes.account_url
+  endif
   assign last_item = blank
   assign last_value = blank
   for order in customer.orders limit: 10
@@ -22,8 +27,6 @@
 -%}
 <section data-blko-block="vm-account-main" class="blko-vm-p7 blko-vm-care blko-vm-p7--account-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container">
-<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.account_main.title' | t }}</h1>
-<p>{{ 'vm.account_main.lede' | t }}</p>
     <div class="blko-vm-care-dashboard" data-vm-reveal="stagger">
       <section class="blko-vm-care-panel">
         <h2 class="blko-vm-h3">{{ 'vm.account_main.profile' | t }}</h2>
@@ -44,8 +47,8 @@
             <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
               <input type="hidden" name="id" value="{{ last_item.variant_id }}">
               <input type="hidden" name="quantity" value="1">
-              <button class="blko-vm-button blko-vm-button--outline" type="submit" data-added="{{ 'blko_vm.added' | t | escape }}">{{ 'vm.account_main.reorder_shade_plain' | t }}</button>
-              <span role="status" data-cart-status data-error="{{ 'vm.account_main.add_error' | t | escape }}"></span>
+              <button class="blko-vm-button blko-vm-button--outline" type="submit" data-added="{{ 'blko_vm.added' | t }}">{{ 'vm.account_main.reorder_shade_plain' | t }}</button>
+              <span role="status" data-cart-status data-error="{{ 'vm.account_main.add_error' | t }}"></span>
             </form>
           {%- endif -%}
       </section>
@@ -54,7 +57,7 @@
         <h2 class="blko-vm-h3">{{ 'vm.account_main.quick_links' | t }}</h2>
         <ul>
           {%- if pages['wishlist'] != blank -%}<li><a class="blko-vm-link" href="{% render 'vm-url', to: 'wishlist' %}">{{ 'vm.account_main.saved' | t }}</a></li>{%- endif -%}
-          <li><a class="blko-vm-link" href="{{ routes.account_addresses_url }}">{{ 'vm.account_main.addresses' | t }}</a></li>
+          <li><a class="blko-vm-link" href="{{ addr_url }}">{{ 'vm.account_main.addresses' | t }}</a></li>
           <li><a class="blko-vm-link" href="{{ routes.account_logout_url }}">{{ 'vm.account_main.sign_out' | t }}</a></li>
         </ul>
       </nav>
@@ -83,7 +86,6 @@
 {%- else -%}
 <section class="blko-vm-p7 blko-vm-care blko-vm-p7--account-main blko-vm-scheme-porcelain">
 <div class="blko-vm-container">
-<h1 class="blko-vm-h1" data-vm-reveal="lines">{{ 'vm.account_main.title' | t }}</h1>
 <p>{{ 'vm.account_main.sign_in_text' | t }}</p>
 <a class="blko-vm-button" href="{{ routes.account_login_url }}">{{ 'vm.account_main.sign_in' | t }}</a>
 </div>

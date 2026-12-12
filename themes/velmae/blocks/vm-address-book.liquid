@@ -1,0 +1,19 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-address-book.css' %}
+{%- assign acct_mode = settings.customer_accounts_mode | default: 'new' -%}
+{%- if customer != blank and acct_mode == 'classic' -%}
+<section data-blko-block="vm-address-book" class="vab" data-vab data-vab-base="{{ routes.account_addresses_url }}">{% render 'vm-address-book-view' %}</section>
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script src="{{ 'customer_area.js' | shopify_asset_url }}" defer></script>
+{% render 'vm-asset', file: 'blko-vm-c-address-book.js' %}
+{%- elsif customer != blank -%}
+<section data-blko-block="vm-address-book" class="vab">
+  <div class="vab__wrap"><div><h2 class="vab__title">{{ 'vm.address_book.title' | t }}</h2><p class="vab__lede">{{ 'vm.address_book.hosted_text' | t }}</p><a class="blko-vm-button" href="{{ routes.account_profile_url | default: routes.account_url }}">{{ 'vm.address_book.hosted_link' | t }}</a></div></div>
+</section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Address book",
+  "settings": []
+}
+{% endschema %}

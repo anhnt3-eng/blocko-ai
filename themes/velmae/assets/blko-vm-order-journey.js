@@ -20,5 +20,5 @@ document.querySelectorAll('[data-vmj]').forEach((root) => {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-vmj-copy]'); if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.vmjCopy); } catch {}
-  const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => { b.textContent = t; }, 1800);
+  const t = b.textContent; b.textContent = b.dataset.copied || 'Copied'; setTimeout(() => { b.textContent = t; }, 1800);
 });

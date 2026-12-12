@@ -1,0 +1,28 @@
+{%- doc -%}
+  Inner markup of the address book (the HTML .vab__wrap and delete dialog) for classic customer accounts. Reads customer.addresses.
+{%- enddoc -%}
+{%- if customer != blank -%}
+{%- paginate customer.addresses by 10 -%}
+<div class="vab__wrap"><div><h2 class="vab__title">{{ 'vm.address_book.title' | t }}</h2><p class="vab__lede">{{ 'vm.address_book.lede' | t }}</p>
+  <ul class="vab__list">
+    {%- for address in customer.addresses -%}
+      {%- assign vm_is_default = false -%}
+      {%- if address.id == customer.default_address.id -%}{%- assign vm_is_default = true -%}{%- endif -%}
+      <li class="vab__item" data-id="{{ address.id }}" data-default="{{ vm_is_default }}"><h3 class="vab__name">{{ address.first_name | escape_once }} {{ address.last_name | escape_once }}{% if vm_is_default %} <span class="vab__badge">{{ 'vm.address_book.default' | t }}</span>{% endif %}</h3>
+        <p class="vab__line">{{ address.address1 | escape_once }}{% if address.address2 != blank %}, {{ address.address2 | escape_once }}{% endif %}</p><p class="vab__line">{{ address.city | escape_once }} {{ address.zip | escape_once }}, {{ address.country | escape_once }}</p>{%- if address.phone != blank -%}<p class="vab__line">{{ address.phone | escape_once }}</p>{%- endif -%}
+        <div class="vab__acts"><details class="vab__edit"><summary class="vab__btn">{{ 'vm.address_book.edit' | t }}</summary>{% render 'vm-address-form', address: address, uid: address.id, edit: true %}</details><button class="vab__btn vab__btn--danger" type="button" data-vab-del="{{ address.id }}">{{ 'vm.address_book.delete' | t }}</button></div></li>
+    {%- endfor -%}
+  </ul>
+  <p class="vab__empty"{% if customer.addresses.size > 0 %} hidden{% endif %}>{{ 'vm.address_book.empty' | t }}</p>
+  {%- if paginate.pages > 1 -%}
+    <nav class="blko-vm-results-pages" aria-label="{{ 'vm.account_main.pages' | t }}">
+      {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'vm.account_main.previous' | t }}</a>{%- endif -%}
+      <span>{{ 'vm.account_main.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+      {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'vm.account_main.next' | t }}</a>{%- endif -%}
+    </nav>
+  {%- endif -%}
+</div>
+{% render 'vm-address-form', address: customer.new_address, uid: 'new' %}</div>
+<dialog class="vab__dlg" aria-labelledby="vab-dlg-t"><h2 id="vab-dlg-t">{{ 'vm.address_book.delete_title' | t }}</h2><p>{{ 'vm.address_book.delete_text' | t }}</p><div class="vab__actions"><button class="blko-vm-button" type="button" data-vab-confirm>{{ 'vm.address_book.delete_confirm' | t }}</button><button class="blko-vm-button blko-vm-button--outline" type="button" data-vab-keep>{{ 'vm.address_book.keep' | t }}</button></div></dialog>
+{%- endpaginate -%}
+{%- endif -%}

@@ -1,0 +1,22 @@
+<div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-order-journey.css' %}
+{%- liquid
+  assign cfg = block.settings
+  assign vm_order = order
+  assign vm_title = cfg.title
+  if vm_title == blank
+    assign vm_title = 'vm.order_journey.title' | t
+  endif
+-%}
+{%- if vm_order != blank -%}
+<section data-blko-block="vm-order-journey" class="vmj">{% render 'vm-order-journey-view', order: vm_order, mode: 'full', heading: vm_title %}</section>
+{% render 'vm-asset', file: 'blko-vm-order-journey.js' %}
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Order journey",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title (blank uses the default)" }
+  ]
+}
+{% endschema %}
