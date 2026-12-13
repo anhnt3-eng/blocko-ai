@@ -4,7 +4,6 @@
     "select_shade": "Select shade",
     "more_shades": "Show {{ count }} more shades",
     "shade_picker": "Shades",
-    "add": "Add to bag {{ price }}",
     "add_plain": "Add to bag",
     "add_shade": "Add shade {{ shade }}, {{ price }}",
     "sold_out": "Sold out",
@@ -17,15 +16,11 @@
     "remove": "Remove from wishlist",
     "wishlist_error": "Your wishlist could not be updated.",
     "gift_card": "Gift card",
-    "gift_code": "Gift card code",
-    "shop": "Go to the store",
     "choose_shade": "Choose shade",
     "choose_options": "Choose options",
-    "customise": "Customise {{ price }}",
     "customise_plain": "Customise",
     "on_sale": "On sale",
     "shop_all": "Shop all",
-    "products_soon": "Products will appear here when the shop opens.",
     "shelf_products": "{{ label }} products",
     "product_collections": "Product collections",
     "play_video": "Play video",
@@ -33,20 +28,11 @@
     "mute_video": "Mute video",
     "unmute_video": "Unmute video",
     "show_clip": "Show this clip: {{ title }}",
-    "previous_clip": "Previous clip",
-    "next_clip": "Next clip",
-    "showing_clip": "Showing {{ title }}, clip {{ index }} of {{ count }}",
     "lib": {
       "help_contact": "Contact us",
       "help_contact_text": "Write to the team about an order or a question.",
       "help_faq": "Help centre",
       "help_faq_text": "Answers about products, orders and returns.",
-      "help_track": "Track an order",
-      "help_track_text": "Check where your parcel is.",
-      "footer_shop_all": "Shop all",
-      "footer_contact": "Contact",
-      "footer_returns": "Returns",
-      "footer_about": "Our approach",
       "bag_ship_gift": "Free shipping and gift",
       "bag_ship": "Free shipping",
       "bag_gift": "Gift",
@@ -286,7 +272,6 @@
       "heading": "Our favourites"
     },
     "home_campaign": {
-      "skin_tint_blended_across_the": "Skin tint blended across the cheek in daylight",
       "the_one_that_disappears": "Discover the collection",
       "sheer_tint_with_a_soft": "",
       "shop_the_tint": "Shop now"
@@ -295,9 +280,6 @@
       "heading": "Shop by collection"
     },
     "home_hero": {
-      "velmae_sets_on_a_stone": "",
-      "prep_and_tint_together": "Prep and tint, together",
-      "serum_moisturiser_and_your_tint": "",
       "shop_the_set": "Shop now",
       "shop_collection": "Shop {{ title }}"
     },
@@ -311,39 +293,19 @@
       "one_free_shade_swap": "One free exchange",
       "swap_your_tint_or_concealer": "Exchange your order within {{ days }} days, even if you have opened it.",
       "8_toward_your_tint": "{{ amount }} toward your first order",
-      "use_the_code_in_your": "Use the code in your sample kit for {{ amount }} off your first full-size order.",
-      "ten_shades_in_daylight": "",
-      "each_tint_shade_was_checked": ""
+      "use_the_code_in_your": "Use the code in your sample kit for {{ amount }} off your first full-size order."
     },
     "home_reviews": {
       "worn_in_daylight": "What customers say",
-      "wears_shade": "Wears shade",
       "text": "★",
       "text_2": "→",
-      "woman_by_a_sunny_window": "Woman by a sunny window",
       "stars_label": "{{ rating }} out of 5 stars",
       "verified": "Verified buyer"
     },
     "home_shoppable_video": {
       "see_it_on_skin": "See it on skin",
       "each_clip_shows_the_shade": "",
-      "second_skin_tint_on_skin": "Second skin tint on skin",
-      "play_video": "Play video",
-      "text": "▶",
-      "show_this_clip_second_skin": "Show this clip: Second skin tint",
-      "add_second_skin_tint": "Add Second skin tint",
-      "shades": "Shades",
-      "10_deep_neutral_sold_out": "10 Deep neutral, Sold out",
       "add_selected_shade": "Add selected shade",
-      "soft_cover_concealer_on_skin": "Soft cover concealer on skin",
-      "show_this_clip_soft_cover": "Show this clip: Soft cover concealer",
-      "add_soft_cover_concealer": "Add Soft cover concealer",
-      "cheek_and_lip_balm_on": "Cheek and lip balm on skin",
-      "show_this_clip_cheek_and": "Show this clip: Cheek and lip balm",
-      "add_cheek_and_lip_balm": "Add Cheek and lip balm",
-      "brow_set_gel_on_skin": "Brow set gel on skin",
-      "show_this_clip_brow_set": "Show this clip: Brow set gel",
-      "add_brow_set_gel": "Add Brow set gel",
       "previous_clip": "Previous clip",
       "text_2": "←",
       "next_clip": "Next clip",
@@ -438,7 +400,6 @@
       "contents": "What’s in the set",
       "description": "Description",
       "finish": "Finish: {{ finish }}",
-      "ingredients": "Ingredients",
       "how_to_use": "How to use",
       "edit": "Edit",
       "images": "{{ title }} images",
@@ -455,8 +416,7 @@
       "return_policy": "Return policy",
       "bundle_note": "",
       "shipping_note": "Free shipping over {{ amount }}",
-      "swap_note": "Free exchange within {{ days }} days",
-      "dispatch": ""
+      "swap_note": "Free exchange within {{ days }} days"
     },
     "product_recycle": {
       "heading": "When it’s empty"
@@ -507,7 +467,6 @@
     },
     "search_overlay": {
       "search_the_store": "Search the store",
-      "search_products_and_shades": "Search products and shades",
       "clear_search": "Clear search",
       "search": "Search",
       "close": "Close",
@@ -522,7 +481,6 @@
     "search_results": {
       "popular_searches": "Popular searches",
       "popular_title": "Popular right now",
-      "suggestions": "",
       "quick_view": "Quick view",
       "quick_view_named": "Quick view {{ title }}",
       "results_for": "Results for “{{ terms }}”",
@@ -576,7 +534,6 @@
     },
     "login_main": {
       "sign_in": "Sign in",
-      "lede": "Check your order status and manage your details.",
       "email": "Email",
       "password": "Password",
       "forgot": "Forgot your password?",
@@ -587,8 +544,6 @@
       "hosted_text": "Sign in or create an account on our secure account page."
     },
     "login_register": {
-      "title": "Create your account",
-      "lede": "Check your order status and manage your details.",
       "first_name": "First name",
       "last_name": "Last name",
       "email": "Email",
@@ -601,8 +556,6 @@
       "hosted_text": "Create your account on our secure account page."
     },
     "account_main": {
-      "title": "Your account",
-      "lede": "Find past orders and manage your delivery details.",
       "profile": "Profile",
       "last_shade": "Last shade ordered",
       "reorder_shade_plain": "Reorder shade",
@@ -633,7 +586,6 @@
     },
     "policy": {
       "home": "Home",
-      "legal": "Legal",
       "on_this_page": "On this page",
       "other": "Other policies",
       "read": "Read",
@@ -681,10 +633,7 @@
       "on_this_page": "On this page",
       "at_the_counter": "At the counter",
       "make_room_to_try": "Make room to try",
-      "where_a_shade_begins": "Where a shade begins",
       "velmae_began_at_a_makeup": "",
-      "makeup_studio_lit_by_a": "Makeup studio lit by a large window",
-      "makeup_shades_arranged_on_a": "Makeup shades arranged on a colour lab workbench",
       "start_by_the_window": "",
       "try_a_thin_stripe_across": "",
       "compare_undertones": "",
@@ -692,7 +641,6 @@
       "see_the_finish": "",
       "a_second_layer_belongs_where": "",
       "take_three_shades_home_with": "",
-      "see_the_sample_kit": "See the sample kit",
       "read_the_return_policy": "Read the return policy"
     },
     "faq_search": {
@@ -702,7 +650,6 @@
       "find_an_answer_about_your": "Find an answer about your shade, swap, delivery or prep.",
       "search_help": "Search help",
       "search_for_example_shipping": "Search, for example: shipping",
-      "a_person_laughing_in_warm": "A person laughing in warm afternoon light",
       "help_topics": "Help topics",
       "finding_your_shade": "Finding your shade",
       "returns_and_exchanges": "Returns and exchanges",
@@ -756,9 +703,6 @@
       "returns_and_swaps": "Returns and swaps",
       "check_which_items_you_can": "Check which items you can return or swap.",
       "read_the_policy": "Read the policy",
-      "find_a_shade": "Find a shade",
-      "start_with_depth_and_undertone": "Start with depth and undertone.",
-      "open_the_shade_finder": "Open the shade finder",
       "common_questions": "Common questions",
       "get_quick_answers_on_delivery": "Get quick answers on delivery and returns.",
       "browse_answers": "Browse answers",
@@ -777,20 +721,12 @@
       "send_message": "Send message",
       "form_sent": "Thank you. Your message has been sent.",
       "form_error": "Something went wrong. Check the fields and try again.",
-      "tint_mascara_and_a_balm": "Tint, mascara and a balm on a sunlit counter with a mirror",
       "hours": "Hours",
-      "monday_to_friday_9_am": "",
-      "reply_time": "Reply time",
-      "within_two_working_days": "",
-      "shade_help": "Shade help",
-      "not_sure_which_shade": "Not sure which shade?",
-      "try_the_shade_finder": "Try the shade finder",
-      "first_then_tell_us_what": "first, then tell us what it suggested."
+      "reply_time": "Reply time"
     },
     "whats_in_it": {
       "what_s_in_it": "What’s in it",
       "look_up_ingredients_by_product": "Look up ingredients by product and see what each one does in the formula.",
-      "a_drop_of_skin_tint": "A drop of skin tint spread on glass",
       "a_job_for_your_skin": "A job for your skin",
       "see_what_each_base_is": "See what each base is designed to do for your skin.",
       "finish_in_plain_words": "Finish in plain words",
@@ -800,11 +736,7 @@
       "the_complete_list": "The complete list",
       "check_the_product_packaging_for": "Check the product packaging for the full ingredient list.",
       "look_up_a_product": "Look up a product",
-      "sheer_tint_with_a_soft": "Sheer tint with a soft satin finish.",
-      "ingredient_information": "Ingredient information",
-      "water_squalane_glycerin_niacinam": "Water, Squalane, Glycerin, Niacinamide, Iron oxides (CI 77491, CI 77492, CI 77499), Titanium dioxide (CI 77891). Full list on the pack.",
-      "soft_coverage_where_you_want": "Soft coverage where you want it.",
-      "squalane_caprylic_capric_triglyc": "Squalane, Caprylic/capric triglyceride, Silica, Iron oxides, Titanium dioxide. Full list on the pack."
+      "ingredient_information": "Ingredient information"
     },
     "guarantee_hero": {
       "wrong_shade": "Wrong shade?",
@@ -812,11 +744,8 @@
       "wear_your_tint_or_concealer": "Wear it for up to {{ days }} days. If it isn't the right match, we send another shade.",
       "start_a_swap": "Start a swap",
       "not_sure_which_shade_use": "Not sure which shade? Use the finder",
-      "second_skin_tint_in_shade": "Second skin tint in shade 04",
       "you_have_04_light_neutral": "",
-      "second_skin_tint_in_shade_2": "Second skin tint in shade 06",
       "we_send_06_medium_warm": "",
-      "30_days": "",
       "from_delivery_even_if_you_ve": "from delivery",
       "stat_cost": "",
       "for_the_new_shade_and": "",
@@ -849,7 +778,6 @@
       "it_s_been_more_than_30": "It's been more than {{ days }} days",
       "not_covered": "Not covered",
       "we_can_t_swap_or_refund": "We can't swap it now, but we'll still help you choose.",
-      "after_30_days": "",
       "sets_swap_the_tint_shade": "",
       "days_from_delivery": "{{ days }} days from delivery",
       "after_days": "After {{ days }} days"
@@ -904,7 +832,6 @@
       "too_dark": "Too dark",
       "still_between_two_shades": "Still between two shades?",
       "try_three_at_home_first": "Try three at home first.",
-      "shop_the_sample_kit": "",
       "take_the_shade_finder": "Take the shade finder",
       "kit_credit": "The kit's cost, {{ amount }}, comes back as credit on a full-size product."
     },
@@ -936,7 +863,6 @@
       "glass_you_can_recycle_at": "",
       "see_where_each_part_goes": "See where each part goes",
       "refill_serum_and_moisturiser": "Refill serum and moisturiser",
-      "paper_box_holding_three_glass": "",
       "prep_and_tint_set_paper": "",
       "packs_go_in_your_home": "packs go in your home recycling",
       "9_of_12": "",
@@ -979,15 +905,11 @@
       "refill_what_runs_out": "Refill what runs out",
       "where_we_are_today": "Where we are today",
       "counted_across_our_12_products": "",
-      "of_12": "",
       "packs_you_can_recycle_at": "Packs you can recycle at home",
-      "9_of_12": "",
       "glass_bottles_glass_jars_and": "",
       "products_in_glass": "Products in glass",
-      "6_of_12": "",
       "every_liquid_and_balm_sets": "",
       "products_with_a_scheduled_refill": "Products with a scheduled refill",
-      "2_of_12": "",
       "barrier_serum_and_daily_moisturi": "",
       "how_to_sort_each_pack": "How to sort each pack",
       "of_total": "of {{ total }}",
@@ -1017,17 +939,12 @@
       "they_are_small_glass_bottles": "They are small glass bottles with a pump, like the full size. Recycle the glass, send the pumps back."
     },
     "pro_hero": {
-      "a_man_holding_a_bottle": "A man holding a bottle of second skin tint up to the light",
       "pro_program": "Pro program",
       "for_people_who_match_skin": "for people who match skin for a living",
       "makeup_artists_estheticians_and_": "Makeup artists, estheticians and salons get pro pricing on the full range.",
       "apply": "Apply",
       "see_the_shade_wall": "See the range",
-      "off_full_sizes_for_your": "off full sizes for your kit",
-      "stat_discount": "",
-      "shades_across_tint_concealer_and": "",
-      "to_hear_back_on_your": "",
-      "5_days": ""
+      "off_full_sizes_for_your": "off full sizes for your kit"
     },
     "pro_range": {
       "every_shade_side_by_side": "The range, side by side",
@@ -1036,29 +953,16 @@
         "one": "{{ count }} option",
         "other": "{{ count }} options"
       },
-      "sheer_to_medium_builds_without": "",
-      "sold_out": "Sold out",
-      "same_depth_names_as_the": "",
-      "one_pot_for_cheeks_and": ""
+      "sold_out": "Sold out"
     },
     "pro_benefits": {
       "what_members_get": "What members get",
       "pricing_for_your_kit_not": "Pricing for your kit, not for resale. Everything else is there to make your working day easier.",
       "pro_pricing": "Pro pricing",
       "on_every_full_size_tint_conceale": "On every full-size product, every order.",
-      "30_off": "",
-      "new_shades_first": "",
-      "samples_of_new_shades_two": "",
-      "2_weeks": "",
-      "shade_kit_at_cost": "",
-      "all_10_tint_shades_and": "",
-      "stat_detail": "",
       "a_person_to_write_to": "A person to write to",
       "one_inbox_for_pro_members": "One inbox for pro members, for bulk orders, shade questions and swaps.",
-      "1_day_reply": "",
       "shade_swap_still_applies": "Shade swap still applies",
-      "wrong_shade_for_a_client": "",
-      "30_days": "",
       "p_off": "{{ percent }}% off",
       "p_days": "{{ days }} days",
       "p_swap_body": "Wrong shade for a client? Swap it free within {{ days }} days, opened or not."
@@ -1105,87 +1009,6 @@
       "choose_a_product": "Choose a product",
       "scroll_products_back": "Scroll products back",
       "scroll_products_forward": "Scroll products forward",
-      "second_skin_tint_with_its": "Second skin tint with its parts",
-      "thirty_seconds_per_bottle_twist": "Thirty seconds per bottle: twist, rinse, sort.",
-      "pump": "Pump",
-      "plastic_with_a_small_metal": "Plastic with a small metal spring",
-      "send_back_to_us": "Send back to us",
-      "twist_it_off_and_keep": "Twist it off and keep it with the label parcel",
-      "bottle": "Bottle",
-      "clear_glass": "Clear glass",
-      "glass_recycling": "Glass recycling",
-      "rinse_with_warm_water_the": "Rinse with warm water, the tint lifts easily",
-      "cap": "Cap",
-      "plastic_type_5": "Plastic, type 5",
-      "plastic_recycling_where_type_5": "Plastic recycling where type 5 is taken",
-      "check_your_local_list": "Check your local list",
-      "soft_cover_concealer_with_its": "Soft cover concealer with its parts",
-      "the_wand_mixes_plastics_so": "The wand mixes plastics, so it comes back to us.",
-      "wand_and_cap": "Wand and cap",
-      "two_plastics_joined": "Two plastics joined",
-      "pull_straight_up_the_wiper": "Pull straight up, the wiper stays in the neck",
-      "soak_for_a_minute_to": "Soak for a minute to loosen the last of it",
-      "wiper": "Wiper",
-      "soft_plastic": "Soft plastic",
-      "leave_it_in_the_bottle": "Leave it in the bottle neck",
-      "sorting_lines_remove_it_with": "Sorting lines remove it with the glass",
-      "barrier_serum_with_its_parts": "Barrier serum with its parts",
-      "keep_the_dropper_whole_when": "Keep the dropper whole when you send it back.",
-      "dropper": "Dropper",
-      "glass_pipette_rubber_bulb_plasti": "Glass pipette, rubber bulb, plastic collar",
-      "unscrew_and_keep_the_parts": "Unscrew and keep the parts together",
-      "rinse_with_warm_water": "Rinse with warm water",
-      "daily_moisturiser_with_its_parts": "Daily moisturiser with its parts",
-      "frosted_glass_recycles_the_same": "Frosted glass recycles the same as clear.",
-      "frosted_glass": "Frosted glass",
-      "melting_cleansing_balm_with_its": "Melting cleansing balm with its parts",
-      "wipe_the_jar_out_first": "Wipe the jar out first, the balm is oil.",
-      "lid": "Lid",
-      "jar": "Jar",
-      "glass": "Glass",
-      "wipe_out_the_last_of": "Wipe out the last of the balm with a tissue, then rinse hot",
-      "cheek_and_lip_balm_with": "Cheek and lip balm with its parts",
-      "small_pots_fall_through_most": "Small pots fall through most sorting lines.",
-      "lid_and_pot": "Lid and pot",
-      "under_5_cm_too_small": "Under 5 cm, too small for most home collections",
-      "brow_set_gel_with_its": "Brow set gel with its parts",
-      "tube_wand_and_cap_all": "Tube, wand and cap all come back.",
-      "tube_wand_and_cap": "Tube, wand and cap",
-      "mixed_plastics": "Mixed plastics",
-      "put_the_wand_back_in": "Put the wand back in the tube",
-      "lip_treatment_oil_with_its": "Lip treatment oil with its parts",
-      "the_bottle_is_glass_the": "The bottle is glass, the wand comes back.",
-      "wipe_the_oil_off_the": "Wipe the oil off the wand",
-      "soak_in_hot_soapy_water": "Soak in hot soapy water to lift the oil",
-      "shade_sample_kit_with_its": "Shade sample kit with its parts",
-      "box_to_paper_bottles_to": "Box to paper, bottles to glass, pumps to us.",
-      "box": "Box",
-      "paperboard": "Paperboard",
-      "paper_recycling": "Paper recycling",
-      "flatten_it": "Flatten it",
-      "three_bottles": "Three bottles",
-      "three_pumps": "Three pumps",
-      "keep_them_together_in_a": "Keep them together in a bag",
-      "complexion_brush_with_its_parts": "Complexion brush with its parts",
-      "wash_it_keep_it_a": "Wash it, keep it. A brush lasts years.",
-      "handle_and_ferrule": "Handle and ferrule",
-      "plastic_and_aluminium": "Plastic and aluminium",
-      "general_waste_when_worn_out": "General waste when worn out",
-      "wash_weekly_so_it_lasts": "Wash weekly so it lasts",
-      "bristles": "Bristles",
-      "synthetic_fibre": "Synthetic fibre",
-      "no_need_to_send_it": "No need to send it back",
-      "prep_and_tint_set_with": "Prep and tint set with its parts",
-      "everything_in_the_set_sorts": "Everything in the set sorts like the full sizes.",
-      "clear_and_frosted_glass": "Clear and frosted glass",
-      "two_pumps_and_a_dropper": "Two pumps and a dropper",
-      "plastic_metal_spring_rubber_bulb": "Plastic, metal spring, rubber bulb",
-      "travel_prep_kit_with_its": "Travel prep kit with its parts",
-      "small_jars_same_rules_as": "Small jars, same rules as the full sizes.",
-      "two_jars_and_a_bottle": "Two jars and a bottle",
-      "wipe_out_balm_before_rinsing": "Wipe out balm before rinsing",
-      "lids_and_dropper": "Lids and dropper",
-      "plastic_rubber_bulb": "Plastic, rubber bulb",
       "have_an_older_pack_that": "Have an older pack that isn't listed?",
       "ask_us_how_to_sort": "Ask us how to sort it",
       "generic_line": "Rinse the packaging and check your local recycling list before you recycle it.",
@@ -1205,7 +1028,6 @@
     },
     "recycling_mailback": {
       "send_your_empties_back": "Send your empties back",
-      "pumps_droppers_wands_and_small": "",
       "collect_five_or_more_empties": "",
       "ask_for_a_free_label": "",
       "print_it_tape_it_to": "",
@@ -1213,10 +1035,6 @@
       "name": "Name",
       "email_address": "Email address",
       "how_many_empties": "How many empties",
-      "choose": "Choose",
-      "1_to_5": "",
-      "6_to_10": "",
-      "more_than_10": "",
       "postcode": "Postcode",
       "anything_we_should_know": "Anything we should know",
       "optional": "(optional)",
@@ -1229,12 +1047,10 @@
       "student": "Student",
       "pricing_all_year": "pricing, all year",
       "verify_once_with_your_student": "Verify once with your student email and get a code for your orders while you study.",
-      "stat_discount": "",
       "off_full_size_tints_concealers_a": "off full-size products while you are verified.",
       "verify_student_status": "Verify student status",
       "see_what_s_included": "See what's included",
       "takes_about_a_minute_have": "Have your student email ready.",
-      "two_friends_at_a_table": "Two friends at a table trying cheek and lip balm",
       "tint_concealer_and_balm": "Start with three",
       "price_with_student_pricing": "{{ price }} with student pricing"
     },
@@ -1243,16 +1059,10 @@
       "verify_once": "Verify once",
       "use_your_student_email_or": "Use your student email, or upload proof of enrolment.",
       "get_your_code": "Get your code",
-      "we_email_a_personal_code": "",
       "shop_as_usual": "Shop as usual",
       "enter_the_code_at_checkout": "Enter the code at checkout.",
-      "what_the_15_covers": "",
       "included": "Included",
-      "second_skin_tint_and_soft": "",
-      "cheek_and_lip_balm_brow": "",
-      "cleansing_balm_serum_and_moistur": "",
       "not_included": "Not included",
-      "sets_and_kits_that_already": "",
       "gift_cards": "Gift cards",
       "re_verify_every_12_months_to": "",
       "p_covers": "What the {{ percent }}% covers",
@@ -1278,7 +1088,6 @@
       "can_i_use_it_with": "Can I use it with another code?",
       "one_code_fits_each_order": "One code fits each order, so it won't stack with another code. Set prices, free shipping and the shade swap still apply.",
       "what_if_i_pick_the": "What if I pick the wrong shade?",
-      "swap_your_tint_or_concealer": "",
       "how_long_does_it_last": "How long does it last?",
       "12_months_from_the_day": "",
       "p_swap": "Swap your shade free within {{ days }} days, opened or not."
@@ -1294,62 +1103,13 @@
       "no_purchase_needed": "",
       "bring_nothing": "Bring nothing",
       "bare_skin_or_your_usual": "bare skin or your usual base is fine",
-      "ten_tint_shades_swatched_along": "",
       "all_ten_tint_shades_light": ""
     },
     "events_list": {
       "upcoming_dates": "Upcoming dates",
-      "filter_by_city": "",
-      "all_cities": "",
-      "portland": "",
-      "seattle": "",
-      "online": "",
-      "san_francisco": "",
-      "dec_2026": "",
-      "shade_session": "",
-      "saturday_shade_matching": "",
-      "saturday_10_00_to_17_00": "",
-      "studio_counter_14_mercer_lane": "",
-      "drop_in_or_book_a": "",
-      "a_few_spots_left": "",
       "book_a_spot": "Book a spot",
-      "saturday_shade_matching_2": "",
-      "small_class": "",
-      "prep_under_tint_a_small": "",
-      "friday_18_30_to_19_45": "",
-      "eight_people_at_the_sink": "",
-      "full": "",
-      "join_the_waitlist": "",
-      "prep_under_tint_a": "",
-      "jan_2027": "",
-      "pop_up_counter": "",
-      "winter_pop_up_counter": "",
-      "saturday_11_00_to_18_00": "",
-      "alder_market_ground_floor_seattl": "",
-      "the_full_range_on_a": "",
-      "winter_pop_up_counter_2": "",
-      "find_your_shade_over_video": "",
-      "saturday_every_half_hour_9_00": "",
-      "video_call_online": "",
-      "sit_by_a_window_with": "",
-      "find_your_shade_over": "",
-      "shade_matching_weekend": "",
-      "saturday_10_00_to_16_00": "",
-      "hayes_street_pop_up_space_san": "",
-      "two_days_one_counter_all": "",
-      "shade_matching_weekend_2": "",
-      "nothing_in_this_city_yet": "",
-      "ask_us_to_come_nearby": "",
-      "past_events_1": "",
-      "nov_2026": "",
-      "autumn_shade_session": "",
       "pick_a_date_and_we_ll": "We'll confirm your time by email.",
       "event": "Event",
-      "saturday_shade_matching_sat_12": "",
-      "prep_under_tint_a_small_2": "",
-      "winter_pop_up_counter_sat_9": "",
-      "find_your_shade_over_video_2": "",
-      "shade_matching_weekend_sat_30": "",
       "name": "Name",
       "email": "Email",
       "people": "People",
@@ -1362,7 +1122,6 @@
       "form_error": "Something went wrong. Check the fields and try again."
     },
     "events_session": {
-      "a_close_up_of_lip_oil": "A close-up of lip oil being applied with the wand",
       "twenty_minutes_start_to_finish": "How a session works",
       "no_makeover_and_no_sales": "No makeover and no sales script. Your shade, checked on skin in daylight.",
       "0_to_5_min": "",
@@ -1394,15 +1153,12 @@
       "other_ways_to_find_it": "Other ways to find it",
       "shade_finder": "Shade finder",
       "five_questions_about_two_minutes": "Five questions, about two minutes",
-      "shade_sample_kit": "",
-      "three_shades_to_try_at": "",
       "counters_near_you": "Counters near you",
       "where_the_range_is_on": "Where the range is on a shelf",
       "planning_a_group_or_a": "Planning a group or a private session?",
       "write_to_us": "Write to us"
     },
     "affiliates_hero": {
-      "serum_moisturiser_and_cleansing_": "Serum, moisturiser and cleansing balm on a stone tray in warm light",
       "affiliate_program": "Affiliate program",
       "for_people_who_post_honest": "for people who post honest swatches",
       "share_the_shades_you_actually": "Share the shades you actually wear, earn on every order your link brings in, and get a kit to start with.",
@@ -1413,13 +1169,8 @@
       "how_it_works": "How it works",
       "no_follower_minimum_we_look": "No follower minimum. We look for clear, daylight swatches and people who say what shade they wear.",
       "on_every_order_from_your": "on every order from your link",
-      "stat_commission": "",
       "for_a_visit_to_turn": "for a visit to turn into an order",
-      "30_days": "",
-      "payouts_once_you_pass_25": "",
-      "monthly": "",
       "for_your_audience_with_your": "for your audience with your code",
-      "10_off": "",
       "apply_in_a_few_minutes": "Apply in a few minutes",
       "send_a_link_to_where": "Send a link to where you post.",
       "get_your_kit": "Get your kit",
@@ -1429,18 +1180,8 @@
       "payouts_label": "payouts"
     },
     "affiliates_kit": {
-      "shade_sample_kit": "",
-      "travel_prep_kit": "",
-      "complexion_brush": "",
       "your_first_kit": "Your first kit",
       "everything_you_need_to_show": "Everything you need to show the range honestly on your own skin.",
-      "your_tint_shade_full_size": "",
-      "matched_with_you_before_we": "",
-      "concealer_in_the_same_depth": "",
-      "so_the_two_pair_up": "",
-      "the_shades_either_side_of": "",
-      "cleansing_balm_serum_and_moistur": "",
-      "for_blending_tint_without_streak": "",
       "sent_once_you_re_accepted_you": "Sent once you're accepted. You keep it, no post required."
     },
     "affiliates_guidelines": {
@@ -1494,49 +1235,23 @@
       "offers_on_now": "Offers on now",
       "and_the_ones_that_stay": "and the ones that stay",
       "two_set_prices_8_back": "Current offers and the terms that go with them.",
-      "each_offer_lists_its_own": "",
       "offer_types": "Offer types",
       "sets_and_kits": "Sets and kits",
-      "codes": "",
       "free_shipping": "Free shipping",
       "small_adds_under_30": "Small adds",
       "terms": "Terms",
-      "cheek_and_lip_balm_open": "",
-      "free_shipping_on_orders_over": "",
-      "swap_your_shade_free_within": "",
-      "8_back_on_your_first": "",
-      "a_free_shade_sample_with": "",
       "p_ship": "Free shipping on orders over {{ amount }}",
       "p_swap": "Swap your shade free within {{ days }} days, opened or not",
       "p_credit": "{{ amount }} back on your first full-size order after a sample kit"
     },
     "promotions_offers": {
       "on_now": "On now",
-      "set_prices_show_here_and": "",
       "save_amount": "Save {{ amount }}",
-      "your_tint_in_your_shade": "",
       "regular_price": "Regular price",
       "you_save_amount": "You save {{ amount }} against buying each item alone.",
-      "8_back_on_your_first": "",
-      "tried_the_shade_sample_kit": "",
-      "copied": "Copied",
-      "code": "Code",
-      "kitback8": "",
-      "copy_code": "Copy code",
-      "one_use_per_customer_full_size": "",
       "free_shipping_over_45": "Free shipping over {{ amount }}",
-      "under_45_shipping_is_a": "",
-      "your_bag_qualifies": "",
-      "small_adds_under_30": "",
       "one_free_shade_swap": "One free shade swap",
-      "wrong_shade_swap_tint_or": "",
       "how_the_swap_works": "How the swap works",
-      "a_free_shade_sample_over": "",
-      "pick_one_tint_shade_sample": "",
-      "find_your_shade_first": "",
-      "cleansing_balm_serum_and_moistur": "",
-      "8_back": "",
-      "three_tint_shades_2_ml": "",
       "p_gift_title": "A free gift over {{ amount }}",
       "p_gift_text": "It is added to your bag once your order reaches {{ amount }}.",
       "p_swap_text": "Wrong shade? Swap it within {{ days }} days, opened or not.",
@@ -1544,7 +1259,6 @@
     },
     "promotions_adds": {
       "small_adds_under_30": "Small adds",
-      "handy_when_your_bag_is": "",
       "shop_everything": "Shop everything",
       "previous_products": "Previous products",
       "next_products": "Next products",
@@ -1555,16 +1269,9 @@
       "the_short_version_of_how": "The short version of how each offer works. The full wording sits in our policies.",
       "refund_policy": "Refund policy",
       "ask_about_an_offer": "Ask about an offer",
-      "how_codes_work": "",
-      "enter_one_code_at_checkout": "",
       "set_prices": "Set prices",
       "a_set_s_saving_is_against": "A set's saving is against buying each item at its full price. The set price holds for as long as the set is listed.",
       "the_shade_swap": "The shade swap",
-      "one_free_swap_per_tint": "",
-      "free_shipping_and_the_free": "",
-      "free_standard_shipping_and_the": "",
-      "can_i_combine_offers": "",
-      "set_prices_free_shipping_and": "",
       "p_swap": "One free swap per item within {{ days }} days of delivery, opened or not. Start it from your order page or write to us.",
       "p_ship_title": "Free shipping",
       "p_ship": "Free standard shipping applies when your bag is {{ amount }} or more after discounts.",
@@ -1575,7 +1282,6 @@
       "get_one_back": "get one back",
       "your_friend_gets_money_off_their": "Your friend gets money off their first order. When it ships, you get credit toward your next tint.",
       "your_friend_gets": "Your friend gets",
-      "off_a_first_order_of_40": "",
       "you_get": "You get",
       "in_credit_when_their_order_ships": "in credit when their order ships",
       "get_your_invite_link": "Get your invite link",
@@ -1583,9 +1289,6 @@
       "create_an_account": "Create an account",
       "sign_in": "Sign in",
       "invite_rewards_are_tracked_by_our": "Invite rewards are tracked by our referral app. The terms are below.",
-      "shade_sample_kit_with_three_tint": "Shade sample kit with three tint bottles in their box",
-      "second_skin_tint_bottle_with_its": "Second skin tint bottle with its cap off",
-      "second_skin_tint_ten_shades": "",
       "your_invite_link": "Your invite link",
       "share_it_with_a": "Share it with a friend. They get their offer, you get your reward.",
       "copy_link": "Copy link",
@@ -1599,8 +1302,6 @@
       "share_your_link": "Share your link",
       "send_it_by_text_email_or": "Send it by text, email or wherever you talk. It works for anyone who hasn't ordered from us yet.",
       "they_find_their_shade": "They find their shade",
-      "your_friend_takes_10_off_a": "",
-      "you_get_10_in_credit": "",
       "it_lands_in_your_account_the": "It lands in your account when their order ships.",
       "p_s2_min": "Your friend takes {{ credit }} off a first order of {{ amount }} or more.",
       "p_s2": "Your friend takes {{ credit }} off their first order.",
@@ -1616,9 +1317,7 @@
     "refer_faq": {
       "the_offer_in_plain_words": "The offer in plain words",
       "your_friend_s_offer": "Your friend's offer",
-      "10_off_a_first_order_of": "",
       "your_reward": "Your reward",
-      "10_store_credit_per_friend": "",
       "when_it_lands": "When it lands",
       "the_day_their_order_ships": "The day their order ships",
       "credit_lasts": "Credit lasts",
@@ -1655,10 +1354,6 @@
       "shades": "{{ count }} options"
     },
     "store_locator_main": {
-      "find_a_counter": "Find a store",
-      "try_tint_and_concealer_on_your": "Visit us in person.",
-      "find_a_location": "Find a location",
-      "complexion_products_on_a_limestone_vanit": "Complexion products on a limestone vanity",
       "counters_and_stockists": "Stockists",
       "before_you_try_a_shade": "Before you try a shade",
       "bring_the_tint_you_wear_now": "Bring the tint you wear now. Try two shades along your jaw, then check them in daylight.",
@@ -1667,8 +1362,6 @@
       "to_name": "to {{ name }}"
     },
     "wishlist_main": {
-      "saved_shades": "Saved items",
-      "come_back_to_the_products_and": "Come back to the products you are considering.",
       "nothing_saved_yet_tap_the_heart": "Nothing saved yet. Tap the heart on a product to keep it here.",
       "shop_all": "Shop all",
       "enable_javascript_to_view_shades_saved": "Enable JavaScript to view items saved on this device.",
@@ -1683,7 +1376,6 @@
       "restock_your_skin_prep": "Restock your skin prep",
       "replace_the_serum_or_moisturiser_you": "Replace the serum or moisturiser you reach for most.",
       "browse_skin_prep": "Browse skin prep",
-      "barrier_serum_and_daily_moisturiser_alon": "",
       "choose_what_to_replenish": "Choose what to replenish",
       "browse_all_products": "Browse all products",
       "plan_your_next_restock": "Plan your next restock",
@@ -1701,15 +1393,11 @@
       "build_your_prep_and_tint": "Build your set"
     },
     "order_tracking_main": {
-      "track_your_order": "Track your order",
-      "find_your_parcel_from_the_shipping": "Find your parcel, from the shipping email to the carrier’s latest update.",
       "all_orders": "All orders",
       "log_out": "Log out",
       "delivery_progress": "Delivery progress",
       "ordered": "Ordered",
       "shipped": "Shipped",
-      "out_for_delivery": "Out for delivery",
-      "delivered": "Delivered",
       "track_parcel": "Track parcel",
       "view_order": "View order",
       "in_this_parcel": "In this parcel",
@@ -1738,7 +1426,6 @@
       "order_name": "Order {{ name }}",
       "placed_date": "Placed {{ date }}",
       "qty": "Qty {{ count }}",
-      "running_late_text": "",
       "status_refunded": "Refunded"
     },
     "shades_guide": {
@@ -1773,14 +1460,12 @@
       "find_your_shade": "Find your shade",
       "see_every_shade": "See every shade",
       "jump_to": "Jump to",
-      "tint_and_concealer_by_depth": "tint and concealer by depth",
-      "tint_swatches_across_three_skin_depths": "Tint swatches across three skin depths"
+      "tint_and_concealer_by_depth": "tint and concealer by depth"
     },
     "shade_finder_quiz": {
       "find_your_shade": "Find your shade",
       "compare_shades_by_depth_in_the": "Compare shades by depth in the shade guide, or try a sample at home.",
       "browse_the_shade_guide": "Browse the shade guide",
-      "or_try_shade_sample_kit": "Or try shade sample kit",
       "back": "← Back",
       "which_is_closest_to_your_skin": "Which is closest to your skin?",
       "compare_the_photos_with_your_jaw": "Compare the photos with your jaw in daylight.",
@@ -1821,8 +1506,6 @@
       "added": "Added",
       "this_shade_couldn_t_be_added": "This shade couldn’t be added. Please try again.",
       "also_try": "Also try",
-      "compare_at_home": "Compare at home",
-      "try_the_sample_kit": "Try the sample kit",
       "change_answers": "Change answers",
       "start_again": "Start again",
       "question_of": "Question {n} of {total}",
@@ -1835,9 +1518,6 @@
       "see_every_shade_side_by_side": "See every shade side by side",
       "all_tint_and_concealer_shades_sorted": "All tint and concealer shades, sorted by depth.",
       "open_the_shade_guide": "Open the shade guide",
-      "shade_sample_kit": "Shade sample kit",
-      "try_shades_at_home_before_a": "Try shades at home before a full size.",
-      "shop_the_kit": "Shop the kit",
       "try_it_in_daylight": "Try it in daylight",
       "start_at_your_jaw": "Start at your jaw.",
       "place_a_small_stripe_of_each": "Place a small stripe of each shade where your face meets your neck.",
@@ -1871,17 +1551,12 @@
     },
     "customer": {
       "order": {
-        "back": "Back to your account",
-        "placed": "Placed on {{ date }}",
-        "cancelled_on": "Cancelled on {{ date }}",
         "sku": "SKU {{ sku }}",
         "subtotal": "Subtotal",
         "shipping": "Shipping",
         "total": "Total",
         "shipping_address": "Shipping address",
         "billing_address": "Billing address",
-        "tracking": "Tracking",
-        "track": "Track parcel",
         "summary": "Order summary",
         "item_count": {
           "one": "{{ count }} item",
@@ -1895,28 +1570,13 @@
         "payment": "Payment"
       },
       "addresses": {
-        "back": "Back to your account",
-        "title": "Your addresses",
-        "default": "Default address",
-        "edit": "Edit",
-        "delete": "Delete",
-        "delete_confirm": "Delete this address?",
-        "none": "You have no saved addresses yet.",
-        "add_title": "Add a new address",
-        "add": "Add address",
-        "update": "Update address",
-        "company": "Company",
-        "phone": "Phone",
         "address1": "Address",
-        "address2": "Apartment, suite, etc.",
         "city": "City",
         "zip": "Postal code",
         "country": "Country or region",
-        "province": "Province or state",
-        "set_default": "Set as default address"
+        "province": "Province or state"
       },
       "reset": {
-        "title": "Reset your password",
         "lede": "Choose a new password for your account.",
         "password": "New password",
         "confirm": "Confirm password",
@@ -1924,7 +1584,6 @@
         "heading": "Choose a new password"
       },
       "activate": {
-        "title": "Activate your account",
         "lede": "Create a password to finish setting up your account.",
         "password": "Password",
         "confirm": "Confirm password",
@@ -1950,9 +1609,7 @@
         "fact_2_icon": "gift",
         "fact_3_text": "We reply to everyone",
         "fact_3_icon": "mail",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--oak-vanity-0.webp|983|1228",
         "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity"
       },
       "careers": {
@@ -1962,9 +1619,7 @@
         "fact_1_icon": "user",
         "fact_2_text": "Reply to every note",
         "fact_2_icon": "mail",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp|984|1228",
         "image_alt": "Serum and tint on a limestone vanity"
       },
       "coming_soon": {
@@ -1973,9 +1628,7 @@
         "crumb": "Opening soon",
         "fact_1_text": "We write once",
         "fact_1_icon": "mail",
-        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp|984|1228",
         "image_alt": "A person laughing in the sun"
       },
       "education": {
@@ -1986,9 +1639,7 @@
         "fact_1_icon": "book",
         "fact_2_text": "Checked in daylight",
         "fact_2_icon": "sun",
-        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp|984|1228",
         "image_alt": "A brow being brushed with gel"
       },
       "gift_guide": {
@@ -1998,9 +1649,7 @@
         "fact_1_icon": "gift",
         "fact_2_text": "Shade swap",
         "fact_2_icon": "swap",
-        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-2.webp|983|1229",
         "image_alt": "A person applying balm in a hand mirror"
       },
       "gift_offer": {
@@ -2011,9 +1660,7 @@
         "fact_1_icon": "gift",
         "action_1_label": "Shop all",
         "action_1_url": "collections_all",
-        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp|983|1228",
         "image_alt": "Two people getting ready side by side"
       },
       "giveaway_rules": {
@@ -2021,9 +1668,7 @@
         "lede": "Who can enter, how a winner is chosen and how we get in touch.",
         "fact_1_text": "Plain rules",
         "fact_1_icon": "file",
-        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp|984|1228",
         "image_alt": "A person blending tint along the jaw"
       },
       "ingredient_spotlight": {
@@ -2034,9 +1679,7 @@
         "fact_1_icon": "drop",
         "fact_2_text": "Full list on the pack",
         "fact_2_icon": "list",
-        "image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp|983|1228",
         "image_alt": "A drop of serum falling from a dropper"
       },
       "insiders_waitlist": {
@@ -2047,9 +1690,7 @@
         "fact_1_icon": "star",
         "fact_2_text": "One note when it opens",
         "fact_2_icon": "mail",
-        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp|984|1228",
         "image_alt": "A person holding a glass tint bottle"
       },
       "landing": {
@@ -2060,9 +1701,7 @@
         "action_1_label": "Shop the edit",
         "action_2_label": "Find your shade",
         "action_2_page": "shade-finder",
-        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp|984|1228",
         "image_alt": "A person with skin tint bottles on a table"
       },
       "press": {
@@ -2075,9 +1714,7 @@
         "fact_2_icon": "camera",
         "action_1_label": "Email the team",
         "action_1_page": "contact",
-        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp|984|1228",
         "image_alt": "A person applying balm in a hand mirror"
       },
       "product_landing": {
@@ -2090,9 +1727,7 @@
         "fact_2_icon": "sun",
         "action_1_label": "Shop the tint",
         "action_2_label": "Find your shade",
-        "image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp|984|1228",
         "image_alt": "A person with tint on the cheek"
       },
       "privacy_request": {
@@ -2103,9 +1738,7 @@
         "fact_1_icon": "lock",
         "fact_2_text": "We reply by email",
         "fact_2_icon": "mail",
-        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-1.webp|984|1228",
         "image_alt": "A brow being brushed with gel"
       },
       "quality": {
@@ -2116,9 +1749,7 @@
         "fact_1_icon": "sun",
         "fact_2_text": "Stripe by stripe on skin",
         "fact_2_icon": "eye",
-        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-1.webp|984|1228",
         "image_alt": "A person with skin tint bottles on a table"
       },
       "regimen": {
@@ -2129,9 +1760,7 @@
         "fact_1_icon": "sun",
         "fact_2_text": "Evening",
         "fact_2_icon": "drop",
-        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp|983|1229",
         "image_alt": "A person with skin tint bottles on a table"
       },
       "reviews": {
@@ -2140,9 +1769,7 @@
         "crumb": "Reviews",
         "fact_1_text": "Rated by customers",
         "fact_1_icon": "star",
-        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp",
-        "image_w": "1000",
-        "image_h": "562",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-1.webp|1000|562",
         "image_alt": "A person touching their skin in warm light"
       },
       "signup": {
@@ -2153,9 +1780,7 @@
         "fact_1_icon": "mail",
         "fact_2_text": "Leave any time",
         "fact_2_icon": "hand",
-        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-1.webp|984|1228",
         "image_alt": "A person applying balm in a hand mirror"
       },
       "subscription": {
@@ -2166,9 +1791,7 @@
         "fact_1_icon": "swap",
         "action_1_label": "Choose a product",
         "action_2_label": "Read the questions",
-        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp|983|1228",
         "image_alt": "A person applying balm in a hand mirror"
       },
       "where_to_buy": {
@@ -2181,9 +1804,7 @@
         "fact_2_icon": "pin",
         "fact_3_text": "Gift card",
         "fact_3_icon": "gift",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-2.webp|983|1229",
         "image_alt": "Serum and tint on a limestone vanity"
       },
       "wholesale": {
@@ -2194,9 +1815,7 @@
         "fact_1_icon": "box",
         "fact_2_text": "Delivery arranged",
         "fact_2_icon": "truck",
-        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp|983|1229",
         "image_alt": "A brow being brushed with gel"
       },
       "why_us": {
@@ -2207,9 +1826,7 @@
         "fact_1_icon": "sun",
         "fact_2_text": "Empties taken back",
         "fact_2_icon": "recycle",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-0.webp|983|1228",
         "image_alt": "Serum and tint on a limestone vanity"
       },
       "pages": {
@@ -2218,9 +1835,7 @@
         "crumb": "All pages",
         "fact_1_text": "Grouped by job",
         "fact_1_icon": "list",
-        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-2.webp|983|1229",
         "image_alt": "A person blending tint along the jaw"
       },
       "bundle_builder": {
@@ -2229,9 +1844,7 @@
         "crumb": "Build a box",
         "fact_1_text": "Pick your products",
         "fact_1_icon": "box",
-        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp|983|1228",
         "image_alt": "A person holding a glass tint bottle"
       },
       "password": {
@@ -2240,17 +1853,13 @@
         "crumb": "Password",
         "fact_1_text": "Private until opening",
         "fact_1_icon": "lock",
-        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp|1229|1536",
         "image_alt": "A person laughing in the sun"
       },
       "faq": {
         "title": "How can we help?",
         "lede": "Find an answer about your shade, swap, delivery or prep.",
-        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp|1229|1536",
         "image_alt": "A person touching up their skin in daylight"
       },
       "contact": {
@@ -2259,17 +1868,13 @@
         "action_1_label": "Jump to the message form",
         "action_1_url": "#ContactForm-contact-help",
         "action_1_style": "link",
-        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp|1229|1536",
         "image_alt": "A person blending tint along the jaw"
       },
       "legal": {
         "title": "Legal",
         "lede": "Everything about how the store works, in one place: orders, returns and shade swaps, delivery and your data.",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp|1229|1536",
         "image_alt": "Complexion products on a limestone vanity"
       },
       "list_collections": {
@@ -2278,25 +1883,19 @@
         "fact_1_text": "Shades picked in daylight",
         "fact_1_icon": "swatch",
         "crumb": "Collections",
-        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--laughing-in-sun.webp|1229|1536",
         "image_alt": "A person laughing in the sun"
       },
       "sitemap": {
         "title": "Sitemap",
         "lede": "Every page in the store in one list. Looking for a shade? The finder is quicker.",
-        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp",
-        "image_w": "1536",
-        "image_h": "658",
+        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp|1536|658",
         "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "wishlist": {
         "title": "Saved shades",
         "lede": "Come back to the products and shades you’re considering.",
-        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp|1229|1536",
         "image_alt": "Cheek and lip balm in soft light"
       },
       "store_locator": {
@@ -2307,111 +1906,83 @@
         "action_1_label": "Find a location",
         "action_1_url": "#vm-counters-stores-locator",
         "action_1_style": "link",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-vanity.webp|1229|1536",
         "image_alt": "Complexion products on a limestone vanity"
       },
       "policy_privacy_policy": {
         "title": "Privacy policy",
         "lede": "This policy explains what personal information Velmae collects when you visit the store or place an order, why we collect it and the choices you have.",
-        "image_file": "blko-vm-_lifestyle--home--skin-prep.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--skin-prep.webp|1229|1536",
         "image_alt": "Skin prep products on a bathroom shelf in daylight"
       },
       "policy_refund_policy": {
         "title": "Refund policy",
         "lede": "We want you to love what you ordered. If you do not, here is how returns, refunds and shade swaps work.",
-        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp|1229|1536",
         "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "policy_shipping_policy": {
         "title": "Shipping policy",
         "lede": "Where we ship, how long it takes and what it costs.",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
-        "image_w": "1536",
-        "image_h": "864",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp|1536|864",
         "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "policy_terms_of_service": {
         "title": "Terms of service",
         "lede": "These terms apply when you use this store and when you buy from Velmae. By placing an order you agree to them.",
-        "image_file": "blko-vm-_lifestyle--home--complexion.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--complexion.webp|1229|1536",
         "image_alt": "Complexion products arranged in warm window light"
       },
       "login": {
         "title": "Sign in",
         "lede": "See the products you ordered and find your order status.",
-        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp|1229|1536",
         "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "register": {
         "title": "Create your account",
         "lede": "See the products you ordered and find your order status.",
-        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp|1229|1536",
         "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "account": {
         "title": "Your account",
         "lede": "Find past orders and manage your delivery details.",
-        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp|1229|1536",
         "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "account_order": {
         "title": "Order {{ name }}",
         "lede": "Placed on {{ date }}.",
-        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp|983|1228",
         "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "account_addresses": {
         "title": "Your addresses",
         "lede": "Save the places you send orders to, and pick the one checkout uses first.",
-        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp|983|1228",
         "image_alt": "A person laughing in the sun"
       },
       "account_activate": {
         "title": "Activate your account",
         "lede": "Choose a password to finish setting up and see your orders in one place.",
-        "image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp",
-        "image_w": "1000",
-        "image_h": "563",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp|1000|563",
         "image_alt": "A person touching their skin in warm light"
       },
       "account_reset_password": {
         "title": "Reset your password",
         "lede": "Choose a new password and you are back in your account.",
-        "image_file": "blko-vm-crop-_lifestyle--home--complexion-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-0.webp|983|1228",
         "image_alt": "A person holding a tint bottle by a window"
       },
       "order_tracking": {
         "title": "Track your order",
         "lede": "Find your parcel, from the shipping email to the carrier’s latest update.",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
-        "image_w": "1536",
-        "image_h": "864",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp|1536|864",
         "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "page": {
-        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp|1229|1536",
         "image_alt": "Shade finder swatches on a table"
       }
     },
@@ -2490,9 +2061,7 @@
         "done_title": "You are on the list",
         "done_text": "Check your inbox.",
         "error": "Add a valid email so we can reach you.",
-        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp|984|1228",
         "image_alt": "Two people getting ready side by side"
       },
       "coming_soon": {
@@ -2503,9 +2072,7 @@
         "done_title": "You are on the list",
         "done_text": "We will write on opening day.",
         "error": "Add a valid email so we can reach you.",
-        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp|983|1228",
         "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "insiders_waitlist": {
@@ -2522,9 +2089,7 @@
         "done_title": "You are on the list",
         "done_text": "We write the day a place opens.",
         "error": "Add a valid email so we can reach you.",
-        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-2.webp|983|1229",
         "image_alt": "A person laughing in the sun"
       },
       "password": {
@@ -2536,9 +2101,7 @@
         "note_link": "Sign in here",
         "note_after": ".",
         "error": "That password does not match. Check it and try again.",
-        "image_file": "blko-vm-cheek-lip-balm--on-skin.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-cheek-lip-balm--on-skin.webp|1229|1536",
         "image_alt": "A person pressing balm onto the cheek"
       },
       "privacy_request": {
@@ -2557,9 +2120,7 @@
         "note_after": " for how we handle personal data.",
         "done_title": "Request received",
         "done_text": "We will reply to the email you gave. We may ask a question to confirm it is you.",
-        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp|984|1228",
         "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "ambassador": {
@@ -2572,9 +2133,7 @@
         "why": "Why {{ shop }}",
         "done_title": "Application received",
         "done_text": "We reply to everyone.",
-        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp|983|1229",
         "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "wholesale": {
@@ -2588,9 +2147,7 @@
         "details": "What you sell and where",
         "done_title": "Enquiry received",
         "done_text": "We will reply by email.",
-        "image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp|983|1229",
         "image_alt": "A person holding a tint bottle by a window"
       },
       "account_activate": {
@@ -2600,9 +2157,7 @@
         "password": "Password",
         "confirm": "Confirm password",
         "note_before": "Did you not ask for this? You can ignore the email and nothing changes.",
-        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-0.webp|983|1228",
         "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "account_reset_password": {
@@ -2611,9 +2166,7 @@
         "button": "Save password",
         "password": "New password",
         "confirm": "Confirm new password",
-        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--skin-prep-0.webp|983|1228",
         "image_alt": "A person with skin tint bottles on a table"
       }
     },
@@ -2954,9 +2507,7 @@
         "item_3_name": "Share and earn",
         "item_3_text": "Credit for what you refer.",
         "item_3_icon": "gift",
-        "image_file": "blko-vm-crop-_lifestyle--home--hero-2.webp",
-        "image_w": "1000",
-        "image_h": "564",
+        "image_file": "blko-vm-crop-_lifestyle--home--hero-2.webp|1000|564",
         "image_alt": "A person touching their skin in warm light"
       },
       "careers_how": {
@@ -2971,9 +2522,7 @@
         "item_3_name": "We decide",
         "item_3_text": "You hear from us either way.",
         "item_3_icon": "check",
-        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp|984|1228",
         "image_alt": "A person pressing balm onto the cheek"
       },
       "coming_soon_wait": {
@@ -2993,9 +2542,7 @@
         "item_3_icon": "book",
         "item_3_link_label": "Journal",
         "item_3_link_url": "journal",
-        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--vanity--limestone-vanity-1.webp|984|1228",
         "image_alt": "Serum and tint on a limestone vanity"
       },
       "education_start": {
@@ -3013,9 +2560,7 @@
         "item_3_text": "Placement that follows the light.",
         "item_3_icon": "eye",
         "item_3_link_label": "Read",
-        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-0.webp|983|1228",
         "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "gift_guide_know": {
@@ -3035,9 +2580,7 @@
         "item_3_text": "Gift cards are sent by email.",
         "item_3_icon": "mail",
         "item_3_link_label": "Gift cards",
-        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-1.webp|984|1228",
         "image_alt": "Two people getting ready side by side"
       },
       "gift_offer_how": {
@@ -3064,9 +2607,7 @@
         "item_3_name": "The pack is the full list",
         "item_3_text": "Pages show the key ones.",
         "item_3_icon": "file",
-        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-1.webp|984|1228",
         "image_alt": "A person blending tint along the jaw"
       },
       "insiders_waitlist_gets": {
@@ -3081,9 +2622,7 @@
         "item_3_name": "A say",
         "item_3_text": "Tell us what to make next.",
         "item_3_icon": "chat",
-        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-1.webp|984|1228",
         "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "landing_routine": {
@@ -3114,9 +2653,7 @@
         "item_3_name": "Images",
         "item_3_text": "Approved product and lifestyle images, on request.",
         "item_3_icon": "camera",
-        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--getting-ready-side-by-side-0.webp|983|1228",
         "image_alt": "Two people getting ready side by side"
       },
       "product_landing_steps": {
@@ -3145,9 +2682,7 @@
         "item_3_name": "We answer",
         "item_3_text": "We tell you what we found or what we did.",
         "item_3_icon": "check",
-        "image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp|984|1228",
         "image_alt": "A person holding a tint bottle by a window"
       },
       "quality_checks": {
@@ -3165,9 +2700,7 @@
         "item_4_name": "After you buy",
         "item_4_text": "If the shade is off, see how a swap works.",
         "item_4_icon": "swap",
-        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp|983|1228",
         "image_alt": "A person blending tint along the jaw"
       },
       "regimen_box": {
@@ -3195,9 +2728,7 @@
         "item_2_name": "Shade and finish",
         "item_2_text": "Say which shade you chose.",
         "item_2_icon": "swatch",
-        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp|984|1228",
         "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "signup_get": {
@@ -3212,9 +2743,7 @@
         "item_3_name": "Restock notes",
         "item_3_text": "When a shade you wanted is back.",
         "item_3_icon": "clock",
-        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-1.webp|984|1228",
         "image_alt": "A person holding a glass tint bottle"
       },
       "subscription_how": {
@@ -3257,9 +2786,7 @@
         "item_3_name": "Delivery",
         "item_3_text": "How and when it ships.",
         "item_3_icon": "truck",
-        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-2.webp|983|1229",
         "image_alt": "A person smiling with a cheek and lip balm in hand"
       },
       "why_us_four": {
@@ -3294,9 +2821,7 @@
         "item_3_name": "Cheek and lip",
         "item_3_text": "Balm, lip oil and the brush.",
         "item_3_icon": "heart",
-        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-0.webp|983|1228",
         "image_alt": "A person laughing in the sun"
       },
       "password_wait": {
@@ -3311,9 +2836,7 @@
         "item_3_name": "Empties taken back",
         "item_3_text": "Send back what you finish.",
         "item_3_icon": "recycle",
-        "image_file": "blko-vm-_lifestyle--home--hero.webp",
-        "image_w": "1536",
-        "image_h": "864",
+        "image_file": "blko-vm-_lifestyle--home--hero.webp|1536|864",
         "image_alt": "A person touching their skin in warm light"
       },
       "404": {
@@ -3338,9 +2861,7 @@
         "item_4_icon": "chat",
         "item_4_link_label": "Contact us",
         "item_4_link_page": "contact",
-        "image_file": "blko-vm-rail-tint-pat.webp",
-        "image_w": "540",
-        "image_h": "720",
+        "image_file": "blko-vm-rail-tint-pat.webp|540|720",
         "image_alt": "Patting tint onto the cheek"
       },
       "faq": {
@@ -3360,9 +2881,7 @@
         "item_4_text": "Start with depth and undertone.",
         "item_4_link_label": "Open the shade finder",
         "item_4_link_page": "shade-finder",
-        "image_file": "blko-vm-_lifestyle--people--holding-glass-bottle.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--holding-glass-bottle.webp|1229|1536",
         "image_alt": "A person holding a glass tint bottle"
       },
       "contact": {
@@ -3380,9 +2899,7 @@
         "item_4_icon": "swap",
         "item_4_link_label": "Refund policy",
         "item_4_link_url": "refund_policy",
-        "image_file": "blko-vm-rail-lip.webp",
-        "image_w": "540",
-        "image_h": "720",
+        "image_file": "blko-vm-rail-lip.webp|540|720",
         "image_alt": "Lip balm on the lips"
       },
       "legal": {
@@ -3401,9 +2918,7 @@
         "item_3_text": "What we collect and the choices you have.",
         "item_3_link_label": "Privacy policy",
         "item_3_link_url": "privacy_policy",
-        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--vanity--oak-vanity.webp|1229|1536",
         "image_alt": "A bottle of skin tint and a cheek balm on an oak vanity in morning light"
       },
       "list_collections": {
@@ -3421,9 +2936,7 @@
         "item_3_icon": "chat",
         "item_3_link_label": "Contact us",
         "item_3_link_page": "contact",
-        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--daylight-touch-up.webp|1229|1536",
         "image_alt": "A person applying balm in a hand mirror"
       },
       "wishlist": {
@@ -3439,9 +2952,7 @@
         "item_3_icon": "swap",
         "item_3_link_label": "Refund policy",
         "item_3_link_url": "refund_policy",
-        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp|1229|1536",
         "image_alt": "The shade sample kit open on a table"
       },
       "store_locator": {
@@ -3458,9 +2969,7 @@
         "item_3_text": "Someone from the counter team helps you choose.",
         "item_3_link_label": "Or write to us",
         "item_3_link_page": "contact",
-        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp|1229|1536",
         "image_alt": "Cheek and lip balm in soft light"
       },
       "policy_privacy_policy": {
@@ -3475,9 +2984,7 @@
         "item_3_icon": "user",
         "item_4_name": "Marketing emails",
         "item_4_icon": "mail",
-        "image_file": "blko-vm-_lifestyle--textures--balm-finger-swipe.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--textures--balm-finger-swipe.webp|1229|1536",
         "image_alt": "A swipe of balm on a fingertip"
       },
       "policy_refund_policy": {
@@ -3496,9 +3003,7 @@
         "item_3_text": "Print the prepaid label, or show the QR code at a drop-off point.",
         "item_4_name": "Get your refund",
         "item_4_icon": "check",
-        "image_file": "blko-vm-crop-rail-under-eye-d0.webp",
-        "image_w": "388",
-        "image_h": "518",
+        "image_file": "blko-vm-crop-rail-under-eye-d0.webp|388|518",
         "image_alt": "Concealer under the eye"
       },
       "policy_shipping_policy": {
@@ -3518,9 +3023,7 @@
         "item_4_text": "The paper and card box can go straight into paper recycling.",
         "item_4_link_label": "Send back empties",
         "item_4_link_page": "recycling",
-        "image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp|1229|1536",
         "image_alt": "A drop of tint on glass"
       },
       "policy_terms_of_service": {
@@ -3538,17 +3041,13 @@
         "item_4_name": "Offers and codes",
         "item_4_icon": "gift",
         "item_4_text": "Each offer shows its terms beside it. Codes cannot be combined unless the offer says so.",
-        "image_file": "blko-vm-rail-brow.webp",
-        "image_w": "540",
-        "image_h": "720",
+        "image_file": "blko-vm-rail-brow.webp|540|720",
         "image_alt": "Setting a brow with gel"
       },
       "cart_empty": {
         "title": "Before you go",
         "lede": "Three things that make a first order easier.",
-        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-1.webp|984|1228",
         "image_alt": "A person pressing balm onto the cheek"
       },
       "search_empty": {
@@ -3568,9 +3067,7 @@
         "item_3_text": "Try shades in person.",
         "item_3_link_label": "Counters",
         "item_3_link_page": "store-locator",
-        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-2.webp|983|1229",
         "image_alt": "A person smiling by a window beside a tint bottle"
       },
       "sold_out": {
@@ -3589,9 +3086,7 @@
         "item_3_icon": "chat",
         "item_3_link_label": "Contact us",
         "item_3_link_page": "contact",
-        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp",
-        "image_w": "983",
-        "image_h": "1229",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-2.webp|983|1229",
         "image_alt": "A brow being brushed with gel"
       },
       "account_keeps": {
@@ -3607,9 +3102,7 @@
         "item_2_icon": "heart",
         "item_2_link_label": "Saved products",
         "item_2_link_page": "wishlist",
-        "image_file": "blko-vm-crop-_lifestyle--home--brow-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--brow-0.webp|983|1228",
         "image_alt": "A brow being brushed with gel"
       },
       "account_home": {
@@ -3633,9 +3126,7 @@
         "item_4_name": "Delivery details",
         "item_4_text": "Manage your addresses for faster checkout.",
         "item_4_icon": "pin",
-        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp|1229|1536",
         "image_alt": "Shade finder swatches on a table"
       },
       "addresses_used": {
@@ -3650,9 +3141,7 @@
         "item_3_name": "Private",
         "item_3_text": "Only you can see the addresses on your account.",
         "item_3_icon": "lock",
-        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp|983|1228",
         "image_alt": "A person pressing balm onto the cheek"
       },
       "reset_help": {
@@ -3671,9 +3160,7 @@
         "item_3_name": "Keep it private",
         "item_3_text": "We never ask for your password by email.",
         "item_3_icon": "lock",
-        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--people--blending-tint-0.webp|983|1228",
         "image_alt": "A person blending tint along the jaw"
       },
       "tracking_help": {
@@ -3694,9 +3181,7 @@
         "item_3_icon": "chat",
         "item_3_link_label": "Contact us",
         "item_3_link_page": "contact",
-        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--blending-tint.webp|1229|1536",
         "image_alt": "A person blending tint along the jaw"
       }
     },
@@ -3785,9 +3270,7 @@
         "text": "Tell them to send a note to the counter team.",
         "cta_label": "Contact us",
         "cta_page": "contact",
-        "image_file": "blko-vm-crop-_lifestyle--collection-banners--shop-all-0.webp",
-        "image_w": "1000",
-        "image_h": "428",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--shop-all-0.webp|1000|428",
         "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "gift_guide_band": {
@@ -3795,9 +3278,7 @@
         "text": "Write to the counter team and tell us who it is for.",
         "cta_label": "Contact us",
         "cta_page": "contact",
-        "image_file": "blko-vm-crop-_lifestyle--collection-banners--complexion-0.webp",
-        "image_w": "1000",
-        "image_h": "428",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--complexion-0.webp|1000|428",
         "image_alt": "Complexion products on a shelf in warm light"
       },
       "giveaway_rules_band": {
@@ -3805,9 +3286,7 @@
         "text": "Write to the counter team.",
         "cta_label": "Contact us",
         "cta_page": "contact",
-        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-0.webp",
-        "image_w": "1000",
-        "image_h": "562",
+        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-0.webp|1000|562",
         "image_alt": "A Velmae kit and bottles on a stone terrace at golden hour"
       },
       "ingredient_spotlight_band": {
@@ -3815,45 +3294,35 @@
         "text": "Every product, every list, in plain words.",
         "cta_label": "What’s in it",
         "cta_page": "whats-in-it",
-        "image_file": "blko-vm-crop-_lifestyle--collection-banners--brow-0.webp",
-        "image_w": "1000",
-        "image_h": "428",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--brow-0.webp|1000|428",
         "image_alt": "Brow gel and brush on a pale shelf"
       },
       "landing_band": {
         "title": "Shop the edit",
         "cta_label": "Shop all",
         "cta_url": "collections_all",
-        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-mobile-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--home--campaign-sets-mobile-0.webp|983|1228",
         "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "quality_band": {
         "title": "Questions about a product?",
         "text": "Send the counter team a note.",
         "cta_label": "Contact us",
-        "image_file": "blko-vm-_lifestyle--home--campaign-sets.webp",
-        "image_w": "2400",
-        "image_h": "1350",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets.webp|2400|1350",
         "image_alt": "A Velmae kit and bottles on a stone terrace at golden hour"
       },
       "where_to_buy_band": {
         "title": "Find a counter near you",
         "text": "Search by town or postcode.",
         "cta_label": "Counters",
-        "image_file": "blko-vm-crop-_lifestyle--collection-banners--sets-and-kits-0.webp",
-        "image_w": "1000",
-        "image_h": "428",
+        "image_file": "blko-vm-crop-_lifestyle--collection-banners--sets-and-kits-0.webp|1000|428",
         "image_alt": "The sample kit and bottles on a shelf"
       },
       "why_us_band": {
         "title": "See it on a shelf",
         "text": "Everything Velmae makes, in one place.",
         "cta_label": "Shop all",
-        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp|1229|1536",
         "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "404": {
@@ -3861,18 +3330,14 @@
         "text": "Every tint, concealer, balm and brow gel in one place.",
         "cta_label": "Shop all",
         "cta_url": "collections_all",
-        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp",
-        "image_w": "1536",
-        "image_h": "658",
+        "image_file": "blko-vm-_lifestyle--collection-banners--shop-all.webp|1536|658",
         "image_alt": "A wide shelf of Velmae products in natural light"
       },
       "faq": {
         "title": "Try the shade along your jaw",
         "text": "Blend a little of each shade and look at the edges in daylight. The sample kit lets you try three before you commit.",
         "cta_label": "Get the sample kit",
-        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp|1229|1536",
         "image_alt": "The shade sample kit open on a table"
       },
       "contact": {
@@ -3880,9 +3345,7 @@
         "text": "Visit a counter to try tint and concealer on your skin and compare shades.",
         "cta_label": "Find a counter",
         "cta_page": "store-locator",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
-        "image_w": "1536",
-        "image_h": "864",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp|1536|864",
         "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "legal": {
@@ -3890,9 +3353,7 @@
         "text": "The help centre answers most questions about orders, swaps and delivery.",
         "cta_label": "Open the help centre",
         "cta_page": "faq",
-        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp|1229|1536",
         "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "list_collections": {
@@ -3900,9 +3361,7 @@
         "text": "Every tint, concealer, balm and brow gel in one place.",
         "cta_label": "Shop all",
         "cta_url": "collections_all",
-        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--campaign-sets-mobile.webp|1229|1536",
         "image_alt": "A Velmae kit and bottles on a stone terrace"
       },
       "sitemap": {
@@ -3910,9 +3369,7 @@
         "text": "Start with depth and undertone and the finder picks a place to start.",
         "cta_label": "Open the shade finder",
         "cta_page": "shade-finder",
-        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--shade-finder.webp|1229|1536",
         "image_alt": "Shade finder swatches on a table"
       },
       "page": {
@@ -3920,9 +3377,7 @@
         "text": "Answer a few questions about depth and undertone and the shade finder picks a place to begin.",
         "cta_label": "Open the shade finder",
         "cta_page": "shade-finder",
-        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp",
-        "image_w": "1536",
-        "image_h": "864",
+        "image_file": "blko-vm-_lifestyle--vanity--limestone-by-the-window.webp|1536|864",
         "image_alt": "Limestone windowsill in soft morning light with a few makeup pieces"
       },
       "policy_privacy_policy": {
@@ -3930,9 +3385,7 @@
         "text": "Write to us and a person on the team will reply by email.",
         "cta_label": "Contact the team",
         "cta_page": "contact",
-        "image_file": "blko-vm-_lifestyle--people--getting-ready-side-by-side.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--getting-ready-side-by-side.webp|1229|1536",
         "image_alt": "Two people getting ready side by side"
       },
       "policy_refund_policy": {
@@ -3940,18 +3393,14 @@
         "text": "Start with depth and undertone and the shade finder picks a place to begin.",
         "cta_label": "Open the shade finder",
         "cta_page": "shade-finder",
-        "image_file": "blko-vm-_lifestyle--home--complexion.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--complexion.webp|1229|1536",
         "image_alt": "Complexion products arranged in warm window light"
       },
       "policy_shipping_policy": {
         "title": "Parcel stuck?",
         "cta_label": "Contact the team",
         "cta_page": "contact",
-        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--people--morning-mirror.webp|1229|1536",
         "image_alt": "A person checking their skin in a mirror in the morning"
       },
       "policy_terms_of_service": {
@@ -3959,9 +3408,7 @@
         "text": "The help centre answers most questions about orders, swaps and delivery.",
         "cta_label": "Open the help centre",
         "cta_page": "faq",
-        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--home--cheek-and-lip.webp|1229|1536",
         "image_alt": "Cheek and lip balm in soft light"
       },
       "tracking": {
@@ -3969,9 +3416,7 @@
         "text": "While it travels, browse the shop.",
         "cta_label": "Shop all",
         "cta_url": "collections_all",
-        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-_lifestyle--programs--sample-kit.webp|1229|1536",
         "image_alt": "The shade sample kit open on a table"
       }
     },
@@ -3984,17 +3429,11 @@
         "item_2_text": "Keep it clean between uses.",
         "item_3_name": "Winter skin and your base",
         "item_3_text": "Adjust prep when the air gets dry.",
-        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp",
-        "item_1_image_w": "720",
-        "item_1_image_h": "900",
+        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp|720|900",
         "item_1_image_alt": "Tint being applied with a fingertip",
-        "item_2_image_file": "blko-vm-crop-complexion-brush--packshot-1.webp",
-        "item_2_image_w": "820",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-complexion-brush--packshot-1.webp|820|1228",
         "item_2_image_alt": "The complexion brush beside a smear of tint",
-        "item_3_image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp",
-        "item_3_image_w": "983",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--textures--serum-dropper-0.webp|983|1228",
         "item_3_image_alt": "A drop of serum falling from a dropper"
       },
       "gift_guide_pick": {
@@ -4011,29 +3450,17 @@
         "item_5_text": "Brow set gel.",
         "item_6_name": "Cheek and lip",
         "item_6_text": "Cheek and lip balm.",
-        "item_1_image_file": "blko-vm-crop-shade-sample-kit--packshot-0.webp",
-        "item_1_image_w": "819",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-shade-sample-kit--packshot-0.webp|819|1228",
         "item_1_image_alt": "The shade sample kit box with three tubes",
-        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp",
-        "item_2_image_w": "820",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp|820|1228",
         "item_2_image_alt": "The prep and tint set in its box",
-        "item_3_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp",
-        "item_3_image_w": "819",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp|819|1228",
         "item_3_image_alt": "The travel prep kit in its box",
-        "item_4_image_file": "blko-vm-crop-_lifestyle--programs--gift-card-0.webp",
-        "item_4_image_w": "983",
-        "item_4_image_h": "1228",
+        "item_4_image_file": "blko-vm-crop-_lifestyle--programs--gift-card-0.webp|983|1228",
         "item_4_image_alt": "A Velmae gift card in a pink envelope",
-        "item_5_image_file": "blko-vm-crop-brow-set-gel--on-skin-0.webp",
-        "item_5_image_w": "983",
-        "item_5_image_h": "1228",
+        "item_5_image_file": "blko-vm-crop-brow-set-gel--on-skin-0.webp|983|1228",
         "item_5_image_alt": "A person brushing a brow with gel",
-        "item_6_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-2.webp",
-        "item_6_image_w": "983",
-        "item_6_image_h": "1229",
+        "item_6_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-2.webp|983|1229",
         "item_6_image_alt": "A person pressing balm onto the cheek"
       },
       "gift_offer_start": {
@@ -4044,17 +3471,11 @@
         "item_2_text": "Products that go together.",
         "item_3_name": "Gift cards",
         "item_3_text": "For someone else to choose.",
-        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp",
-        "item_1_image_w": "984",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-1.webp|984|1228",
         "item_1_image_alt": "A person holding a tint bottle by a window",
-        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-0.webp",
-        "item_2_image_w": "819",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-prep-and-tint-set--packshot-0.webp|819|1228",
         "item_2_image_alt": "The prep and tint set in its box",
-        "item_3_image_file": "blko-vm-_lifestyle--programs--gift-card.webp",
-        "item_3_image_w": "1229",
-        "item_3_image_h": "1536",
+        "item_3_image_file": "blko-vm-_lifestyle--programs--gift-card.webp|1229|1536",
         "item_3_image_alt": "A Velmae gift card in a pink envelope"
       },
       "insiders_waitlist_meanwhile": {
@@ -4067,17 +3488,11 @@
         "item_3_name": "Events",
         "item_3_text": "Try it in person.",
         "item_3_page": "events",
-        "item_1_image_file": "blko-vm-crop-lip-treatment-oil--on-skin-0.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-lip-treatment-oil--on-skin-0.webp|983|1228",
         "item_1_image_alt": "A person with lip treatment oil on the lips",
-        "item_2_image_file": "blko-vm-crop-rail-brow-1.webp",
-        "item_2_image_w": "432",
-        "item_2_image_h": "576",
+        "item_2_image_file": "blko-vm-crop-rail-brow-1.webp|432|576",
         "item_2_image_alt": "Setting a brow with gel",
-        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp",
-        "item_3_image_w": "432",
-        "item_3_image_h": "576",
+        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp|432|576",
         "item_3_image_alt": "Patting tint onto the cheek"
       },
       "landing_edit": {
@@ -4088,17 +3503,11 @@
         "item_2_text": "Soft cover.",
         "item_3_name": "Balm",
         "item_3_text": "Cheek and lip.",
-        "item_1_image_file": "blko-vm-crop-second-skin-tint--packshot-1.webp",
-        "item_1_image_w": "820",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--packshot-1.webp|820|1228",
         "item_1_image_alt": "The second skin tint bottle",
-        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--packshot-1.webp",
-        "item_2_image_w": "820",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--packshot-1.webp|820|1228",
         "item_2_image_alt": "The soft cover concealer bottle",
-        "item_3_image_file": "blko-vm-crop-cheek-lip-balm--packshot-1.webp",
-        "item_3_image_w": "820",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-cheek-lip-balm--packshot-1.webp|820|1228",
         "item_3_image_alt": "Cheek and lip balm"
       },
       "press_more": {
@@ -4112,17 +3521,11 @@
         "item_3_name": "The journal",
         "item_3_text": "Guides from the counter team.",
         "item_3_url": "journal",
-        "item_1_image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--people--holding-glass-bottle-0.webp|983|1228",
         "item_1_image_alt": "A person holding a glass tint bottle",
-        "item_2_image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp",
-        "item_2_image_w": "984",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--people--laughing-in-sun-1.webp|984|1228",
         "item_2_image_alt": "A person laughing in the sun",
-        "item_3_image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp",
-        "item_3_image_w": "983",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--people--morning-mirror-0.webp|983|1228",
         "item_3_image_alt": "A person checking their skin in a mirror in the morning"
       },
       "product_landing_shades": {
@@ -4133,17 +3536,11 @@
         "item_2_text": "A jaw test on medium skin.",
         "item_3_name": "Deep",
         "item_3_text": "A jaw test on deep skin.",
-        "item_1_image_file": "blko-vm-crop-second-skin-tint--jaw-test-light-0.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--jaw-test-light-0.webp|983|1228",
         "item_1_image_alt": "A jaw test of two tint stripes on light skin",
-        "item_2_image_file": "blko-vm-second-skin-tint--jaw-test-medium.webp",
-        "item_2_image_w": "1229",
-        "item_2_image_h": "1536",
+        "item_2_image_file": "blko-vm-second-skin-tint--jaw-test-medium.webp|1229|1536",
         "item_2_image_alt": "A jaw test of two tint stripes on medium skin",
-        "item_3_image_file": "blko-vm-crop-second-skin-tint--jaw-test-deep-0.webp",
-        "item_3_image_w": "983",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-second-skin-tint--jaw-test-deep-0.webp|983|1228",
         "item_3_image_alt": "A jaw test of two tint stripes on deep skin"
       },
       "reviews_more": {
@@ -4154,17 +3551,11 @@
         "item_2_text": "Soft cover where you want it.",
         "item_3_name": "Shade sample kit",
         "item_3_text": "Compare shades at home.",
-        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp",
-        "item_1_image_w": "720",
-        "item_1_image_h": "900",
+        "item_1_image_file": "blko-vm-howto--second-skin-tint.webp|720|900",
         "item_1_image_alt": "Tint being applied with a fingertip",
-        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp",
-        "item_2_image_w": "983",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp|983|1228",
         "item_2_image_alt": "A person applying concealer under the eye",
-        "item_3_image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp",
-        "item_3_image_w": "983",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp|983|1228",
         "item_3_image_alt": "The shade sample kit open on a table"
       },
       "subscription_repeat": {
@@ -4175,17 +3566,11 @@
         "item_2_text": "A light step for morning and evening.",
         "item_3_name": "Melting cleansing balm",
         "item_3_text": "Takes off tint and sunscreen.",
-        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp",
-        "item_1_image_w": "432",
-        "item_1_image_h": "576",
+        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp|432|576",
         "item_1_image_alt": "Setting a brow with gel",
-        "item_2_image_file": "blko-vm-crop-rail-lip-0.webp",
-        "item_2_image_w": "432",
-        "item_2_image_h": "576",
+        "item_2_image_file": "blko-vm-crop-rail-lip-0.webp|432|576",
         "item_2_image_alt": "Lip balm on the lips",
-        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp",
-        "item_3_image_w": "432",
-        "item_3_image_h": "576",
+        "item_3_image_file": "blko-vm-crop-rail-tint-pat-0.webp|432|576",
         "item_3_image_alt": "Patting tint onto the cheek"
       },
       "why_us_more": {
@@ -4196,17 +3581,11 @@
         "item_2_text": "Short guides on base, shade and prep.",
         "item_3_name": "Counters",
         "item_3_text": "Try shades in person.",
-        "item_1_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-cheek-lip-balm--on-skin-0.webp|983|1228",
         "item_1_image_alt": "A person pressing balm onto the cheek",
-        "item_2_image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp",
-        "item_2_image_w": "1000",
-        "item_2_image_h": "563",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--home--hero-0.webp|1000|563",
         "item_2_image_alt": "A person touching their skin in warm light",
-        "item_3_image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp",
-        "item_3_image_w": "984",
-        "item_3_image_h": "1228",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--about--natural-light-studio-1.webp|984|1228",
         "item_3_image_alt": "A person smiling by a window beside a tint bottle"
       },
       "bundle_builder_picked": {
@@ -4217,17 +3596,11 @@
         "item_2_text": "Small sizes for the bag.",
         "item_3_name": "Gift ideas",
         "item_3_text": "By who it is for.",
-        "item_1_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp",
-        "item_1_image_w": "820",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-prep-and-tint-set--packshot-1.webp|820|1228",
         "item_1_image_alt": "The prep and tint set in its box",
-        "item_2_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp",
-        "item_2_image_w": "819",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-travel-prep-kit--packshot-0.webp|819|1228",
         "item_2_image_alt": "The travel prep kit in its box",
-        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp",
-        "item_3_image_w": "720",
-        "item_3_image_h": "900",
+        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp|720|900",
         "item_3_image_alt": "Cheek and lip balm applied to the lips"
       },
       "list_collections": {
@@ -4256,17 +3629,11 @@
         "item_2_page": "shade-finder",
         "item_3_name": "Shade swap",
         "item_3_url": "refund_policy",
-        "item_1_image_file": "blko-vm-_lifestyle--programs--sample-kit.webp",
-        "item_1_image_w": "1229",
-        "item_1_image_h": "1536",
+        "item_1_image_file": "blko-vm-_lifestyle--programs--sample-kit.webp|1229|1536",
         "item_1_image_alt": "The shade sample kit open on a table",
-        "item_2_image_file": "blko-vm-_lifestyle--programs--shade-finder.webp",
-        "item_2_image_w": "1229",
-        "item_2_image_h": "1536",
+        "item_2_image_file": "blko-vm-_lifestyle--programs--shade-finder.webp|1229|1536",
         "item_2_image_alt": "Shade finder swatches on a table",
-        "item_3_image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp",
-        "item_3_image_w": "1229",
-        "item_3_image_h": "1536",
+        "item_3_image_file": "blko-vm-_lifestyle--textures--tint-drop-on-glass.webp|1229|1536",
         "item_3_image_alt": "A drop of tint on glass"
       },
       "search": {
@@ -4286,17 +3653,11 @@
         "item_2_name": "Soft cover concealer",
         "item_3_name": "Cheek and lip balm",
         "item_3_text": "One balm for both.",
-        "item_1_image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp",
-        "item_1_image_w": "984",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-second-skin-tint--on-skin-1.webp|984|1228",
         "item_1_image_alt": "A person with tint on the cheek",
-        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp",
-        "item_2_image_w": "983",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-soft-cover-concealer--on-skin-0.webp|983|1228",
         "item_2_image_alt": "A person applying concealer under the eye",
-        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp",
-        "item_3_image_w": "720",
-        "item_3_image_h": "900",
+        "item_3_image_file": "blko-vm-howto--cheek-lip-balm.webp|720|900",
         "item_3_image_alt": "Cheek and lip balm applied to the lips"
       },
       "search_empty": {
@@ -4307,21 +3668,13 @@
         "item_2_text": "Balm and lip oil.",
         "item_3_name": "Skin prep",
         "item_3_text": "Cleanse and moisturise.",
-        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1229",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--home--complexion-2.webp|983|1229",
         "item_1_image_alt": "A person holding a tint bottle by a window",
-        "item_2_image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp",
-        "item_2_image_w": "984",
-        "item_2_image_h": "1228",
+        "item_2_image_file": "blko-vm-crop-_lifestyle--home--cheek-and-lip-1.webp|984|1228",
         "item_2_image_alt": "A person smiling with a cheek and lip balm in hand",
-        "item_3_image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp",
-        "item_3_image_w": "983",
-        "item_3_image_h": "1229",
+        "item_3_image_file": "blko-vm-crop-_lifestyle--home--skin-prep-2.webp|983|1229",
         "item_3_image_alt": "A person with skin tint bottles on a table",
-        "item_4_image_file": "blko-vm-rail-under-eye.webp",
-        "item_4_image_w": "540",
-        "item_4_image_h": "720",
+        "item_4_image_file": "blko-vm-rail-under-eye.webp|540|720",
         "item_4_image_alt": "Concealer under the eye"
       },
       "sold_out": {
@@ -4335,17 +3688,11 @@
         "item_3_name": "Find a counter",
         "item_3_text": "Try shades in person.",
         "item_3_page": "store-locator",
-        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp",
-        "item_1_image_w": "432",
-        "item_1_image_h": "576",
+        "item_1_image_file": "blko-vm-crop-rail-brow-0.webp|432|576",
         "item_1_image_alt": "Setting a brow with gel",
-        "item_2_image_file": "blko-vm-crop-rail-under-eye-0.webp",
-        "item_2_image_w": "432",
-        "item_2_image_h": "576",
+        "item_2_image_file": "blko-vm-crop-rail-under-eye-0.webp|432|576",
         "item_2_image_alt": "Concealer under the eye",
-        "item_3_image_file": "blko-vm-crop-rail-lip-0.webp",
-        "item_3_image_w": "432",
-        "item_3_image_h": "576",
+        "item_3_image_file": "blko-vm-crop-rail-lip-0.webp|432|576",
         "item_3_image_alt": "Lip balm on the lips"
       },
       "account_next": {
@@ -4359,17 +3706,11 @@
         "item_3_name": "Contact us",
         "item_3_text": "Ask us anything about your order.",
         "item_3_page": "contact",
-        "item_1_image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp",
-        "item_1_image_w": "983",
-        "item_1_image_h": "1228",
+        "item_1_image_file": "blko-vm-crop-_lifestyle--people--daylight-touch-up-0.webp|983|1228",
         "item_1_image_alt": "A person applying balm in a hand mirror",
-        "item_2_image_file": "blko-vm-_lifestyle--about--small-colour-lab.webp",
-        "item_2_image_w": "1536",
-        "item_2_image_h": "864",
+        "item_2_image_file": "blko-vm-_lifestyle--about--small-colour-lab.webp|1536|864",
         "item_2_image_alt": "Shade swatches and tools on a table in the colour lab",
-        "item_3_image_file": "blko-vm-howto--brow-set-gel.webp",
-        "item_3_image_w": "720",
-        "item_3_image_h": "900",
+        "item_3_image_file": "blko-vm-howto--brow-set-gel.webp|720|900",
         "item_3_image_alt": "A person applying brow gel"
       }
     },
@@ -4385,9 +3726,7 @@
         "item_2_icon": "user",
         "cta_label": "See events",
         "cta_page": "events",
-        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp",
-        "image_w": "1000",
-        "image_h": "563",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp|1000|563",
         "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "gift_offer_gift": {
@@ -4400,9 +3739,7 @@
         "item_2_text": "Ask about a swap if the first shade is off.",
         "item_2_icon": "swap",
         "cta_label": "About the sample kit",
-        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-0.webp|983|1228",
         "image_alt": "The shade sample kit open on a table"
       },
       "ingredient_spotlight_what": {
@@ -4419,9 +3756,7 @@
         "item_3_icon": "check",
         "cta_label": "All ingredient lists",
         "cta_page": "whats-in-it",
-        "image_file": "blko-vm-crop-_lifestyle--textures--tint-drop-on-glass-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--textures--tint-drop-on-glass-0.webp|983|1228",
         "image_alt": "A drop of tint on glass"
       },
       "landing_match": {
@@ -4434,9 +3769,7 @@
         "item_2_text": "If the full size is off, ask about a swap.",
         "item_2_icon": "swap",
         "cta_label": "Shade sample kit",
-        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-1.webp",
-        "image_w": "984",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-_lifestyle--programs--sample-kit-1.webp|984|1228",
         "image_alt": "The shade sample kit open on a table"
       },
       "press_about": {
@@ -4453,9 +3786,7 @@
         "item_3_icon": "pin",
         "cta_label": "Our story",
         "cta_page": "about",
-        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp",
-        "image_w": "1000",
-        "image_h": "563",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-0.webp|1000|563",
         "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "product_landing_wears": {
@@ -4471,9 +3802,7 @@
         "item_3_text": "Every shade is matched by a window.",
         "item_3_icon": "sun",
         "cta_label": "See the full details",
-        "image_file": "blko-vm-crop-howto--second-skin-tint-0.webp",
-        "image_w": "576",
-        "image_h": "720",
+        "image_file": "blko-vm-crop-howto--second-skin-tint-0.webp|576|720",
         "image_alt": "Tint being applied with a fingertip"
       },
       "quality_jaw": {
@@ -4486,9 +3815,7 @@
         "item_2_text": "The right shade has no line.",
         "item_2_icon": "check",
         "cta_label": "How shade matching works",
-        "image_file": "blko-vm-second-skin-tint--jaw-test-light.webp",
-        "image_w": "1229",
-        "image_h": "1536",
+        "image_file": "blko-vm-second-skin-tint--jaw-test-light.webp|1229|1536",
         "image_alt": "A jaw test of two tint stripes on light skin"
       },
       "regimen_flex": {
@@ -4501,9 +3828,7 @@
         "item_2_text": "Winter skin often wants more moisturiser.",
         "item_2_icon": "swap",
         "cta_label": "Winter skin and your base",
-        "image_file": "blko-vm-crop-rail-under-eye-0.webp",
-        "image_w": "432",
-        "image_h": "576",
+        "image_file": "blko-vm-crop-rail-under-eye-0.webp|432|576",
         "image_alt": "Concealer under the eye"
       },
       "subscription_runs_out": {
@@ -4519,9 +3844,7 @@
         "item_3_text": "An evening step.",
         "item_3_icon": "drop",
         "cta_label": "See skin prep",
-        "image_file": "blko-vm-crop-refill-serum-crop-0.webp",
-        "image_w": "486",
-        "image_h": "729",
+        "image_file": "blko-vm-crop-refill-serum-crop-0.webp|486|729",
         "image_alt": "The barrier serum bottle"
       },
       "where_to_buy_try": {
@@ -4534,9 +3857,7 @@
         "item_2_text": "Counter teams know the range.",
         "item_2_icon": "user",
         "cta_label": "Sample kit",
-        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-1.webp",
-        "image_w": "1000",
-        "image_h": "562",
+        "image_file": "blko-vm-crop-_lifestyle--about--small-colour-lab-1.webp|1000|562",
         "image_alt": "Shade swatches and tools on a table in the colour lab"
       },
       "why_us_skin": {
@@ -4552,9 +3873,7 @@
         "item_3_text": "One job per product.",
         "item_3_icon": "check",
         "cta_label": "Shop all",
-        "image_file": "blko-vm-crop-second-skin-tint--on-skin-0.webp",
-        "image_w": "983",
-        "image_h": "1228",
+        "image_file": "blko-vm-crop-second-skin-tint--on-skin-0.webp|983|1228",
         "image_alt": "A person with tint on the cheek"
       }
     }
