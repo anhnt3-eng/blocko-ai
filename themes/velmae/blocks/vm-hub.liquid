@@ -7,7 +7,7 @@
   assign pfx = 'vm.hub.' | append: key | append: '.'
   assign blog = blogs['journal']
   if blog == blank
-    assign blog = blogs.first
+    assign blog = blogs.news
   endif
   assign groups = 'system,account,programs,brand,legal,marketing,extras,theme' | split: ','
   assign shown_groups = 0

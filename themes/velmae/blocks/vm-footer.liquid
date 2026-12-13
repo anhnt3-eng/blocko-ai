@@ -6,9 +6,9 @@
   assign ft_menu = linklists[ft_menu_handle]
   assign ft_urls = ft_menu.links | map: 'url' | join: ' '
   assign ft_journal = blank
-  if blogs.first != blank
-    unless ft_urls contains blogs.first.url
-      assign ft_journal = blogs.first
+  if blogs.news != blank
+    unless ft_urls contains blogs.news.url
+      assign ft_journal = blogs.news
     endunless
   endif
   assign ft_flat = 0

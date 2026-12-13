@@ -2,7 +2,7 @@
   Store url for a page of the HTML theme. Replaces the html file links.
   Never returns a demo handle. Resolved from real store data:
   - product: first product of collections.all; set: first product whose type contains "Set", else the first product; gift-card: the store's gift card product, else blank (callers must gate on a non-blank result).
-  - journal / article-<handle>: the first real blog (blogs.first), journal falls back to the home url when the store has no blog.
+  - journal / article-<handle>: the store blog with handle news (blogs.news), journal falls back to the home url when the store has no blog.
   - account: /pages/account only when the customer is signed in and that page exists, else the account url.
   Other values build a path from the handle (collection-<handle>, product-<handle>, policy-<slug>, any page handle). Those do NOT check that the target exists: the caller must gate on pages['handle'], collections['handle'] or a real object.
   @param {string} to - index, cart, search, collection, collection-<handle>, product, set, gift-card, product-<handle>, policy-<slug>, journal, article-<handle>, login, register, account, or any page handle
@@ -29,8 +29,8 @@
     when 'register'
       echo routes.account_register_url
     when 'journal'
-      if blogs.first != blank
-        echo blogs.first.url
+      if blogs.news != blank
+        echo blogs.news.url
       else
         echo routes.root_url
       endif
@@ -74,8 +74,8 @@
       elsif vu_kind == 'policy' and vu_rest != blank
         echo vu_root | append: 'policies/' | append: vu_rest | replace: '//', '/'
       elsif vu_kind == 'article' and vu_rest != blank
-        if blogs.first != blank
-          echo blogs.first.url | append: '/' | append: vu_rest
+        if blogs.news != blank
+          echo blogs.news.url | append: '/' | append: vu_rest
         else
           echo routes.root_url
         endif

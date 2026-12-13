@@ -1,7 +1,7 @@
 {% render 'vm-asset', file: 'blko-vm-apps.css' %}
 {%- liquid
   # Posts come straight from the store's blog: nothing to fetch, nothing to wait for.
-  assign ab_blog = blogs.first
+  assign ab_blog = blogs.news
   if block.settings.blog_handle != blank and blogs[block.settings.blog_handle] != blank
     assign ab_blog = blogs[block.settings.blog_handle]
   endif
@@ -10,8 +10,9 @@
     assign ab_heading = 'vm.app_blog.heading' | t
   endif
   assign ab_lede = block.settings.lede
+  assign ab_count = ab_blog.articles_count | plus: 0
 -%}
-{%- if ab_blog.articles_count > 0 -%}
+{%- if ab_count > 0 -%}
 <div class="shopify-section">
 <section class="vma" data-blko-block="vm-app-blog" data-blko-app="blog" data-state="filled">
   <div class="vma__wrap">

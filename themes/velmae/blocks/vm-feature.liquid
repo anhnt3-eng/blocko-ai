@@ -132,8 +132,8 @@
       when 'register'
         assign vm_href = routes.account_register_url
       when 'journal'
-        if blogs.first != blank
-          assign vm_href = blogs.first.url
+        if blogs.news != blank
+          assign vm_href = blogs.news.url
         endif
       when 'refund_policy'
         if shop.refund_policy != blank
