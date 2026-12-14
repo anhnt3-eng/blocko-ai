@@ -65,7 +65,13 @@
               <span class="blko-vm-home-programs-text">
                 <span class="blko-vm-home-programs-name">{{ hp_page.title | escape_once }}</span><span class="blko-vm-home-programs-note">{%- liquid
                   assign hp_note = ''
-                  assign hp_paras = hp_page.content | split: '<p'
+                  assign hp_vparts = hp_page.content | split: '<video'
+                  assign hp_clean = hp_vparts | first
+                  for hp_vp in hp_vparts offset: 1
+                    assign hp_after = hp_vp | split: '</video>' | last
+                    assign hp_clean = hp_clean | append: hp_after
+                  endfor
+                  assign hp_paras = hp_clean | split: '<p'
                   for hp_para in hp_paras offset: 1
                     assign hp_txt = hp_para | prepend: '<p' | split: '</p>' | first | strip_html | strip
                     if hp_txt != blank
@@ -74,7 +80,7 @@
                     endif
                   endfor
                   if hp_note == blank
-                    assign hp_note = hp_page.content | strip_html | strip | truncatewords: 18
+                    assign hp_note = hp_clean | strip_html | strip | truncatewords: 18
                   endif
                 -%}{{ hp_note }}</span></span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
