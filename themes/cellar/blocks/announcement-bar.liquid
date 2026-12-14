@@ -1,18 +1,22 @@
 {%- liquid
   assign bs = block.settings
-  assign ab_text = bs.text | default: '' | strip
+  assign ab_text = bs.text | default: shop.brand.slogan | default: '' | strip
+  assign ab_dim = ''
+  if ab_text == blank
+    assign ab_text = 'cellar.dim.text' | t
+    assign ab_dim = ' blko-dim'
+  endif
   assign ab_label = bs.link_label | default: '' | strip
   assign ab_url = bs.link_url | default: ''
 -%}
-{%- if ab_text != blank -%}
 {% render 'cellar-asset', file: 'announcement-bar.css' %}
-<div class="blko-announce" data-blko-block="announcement-bar"><div class="blko-wrap blko-announce__in"><p>{{ ab_text | escape_once }}{% if ab_label != blank and ab_url != blank %}<a href="{{ ab_url }}">{{ ab_label | escape_once }}</a>{% endif %}</p></div></div>
-{%- endif -%}
+{% render 'cellar-asset', file: 'dim.css' %}
+<div class="blko-announce{{ ab_dim }}" data-blko-block="announcement-bar"><div class="blko-wrap blko-announce__in"><p>{{ ab_text | escape_once }}{% if ab_label != blank and ab_url != blank %}<a href="{{ ab_url }}">{{ ab_label | escape_once }}</a>{% endif %}</p></div></div>
 {% schema %}
 {
   "name": "Announcement bar",
   "settings": [
-    { "type": "text", "id": "text", "label": "Text", "info": "Blank hides the bar" },
+    { "type": "text", "id": "text", "label": "Text", "info": "Blank uses the brand slogan" },
     { "type": "text", "id": "link_label", "label": "Link label" },
     { "type": "url", "id": "link_url", "label": "Link" }
   ]

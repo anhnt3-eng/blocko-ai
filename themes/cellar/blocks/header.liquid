@@ -8,7 +8,7 @@
 <header class="blko-header" data-blko-block="header"><div class="blko-wrap blko-header__in">
   <div class="blko-header__left">
     <button class="blko-icon-btn blko-header__menu" type="button" data-open="mobile-menu" aria-label="{{ 'cellar.header.open_menu' | t }}">{% render 'cellar-icon', name: 'menu' %}</button>
-    <nav class="blko-nav" aria-label="{{ 'cellar.header.main' | t }}"><ul>
+    <nav class="blko-nav" data-more="{{ 'cellar.header.more' | t }}" aria-label="{{ 'cellar.header.main' | t }}"><ul>
       {%- for link in hd_menu.links -%}
         <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape_once }}</a></li>
       {%- endfor -%}

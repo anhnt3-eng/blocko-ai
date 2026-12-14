@@ -28,7 +28,7 @@
     assign meta_image = shop.brand.logo
   endif
   assign noindex = false
-  if template.name == 'cart' or template.name == 'password' or template.name == '404'
+  if template.name == 'cart' or template.name == 'password' or template.name == '404' or template.name == 'search'
     assign noindex = true
   endif
 -%}

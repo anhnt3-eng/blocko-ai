@@ -21,7 +21,8 @@
       "bag": {
         "one": "Bag, {{ count }} item",
         "other": "Bag, {{ count }} items"
-      }
+      },
+      "more": "More"
     },
     "hero": {
       "shop_all": "Shop all products",
@@ -206,6 +207,34 @@
       "label": "Password",
       "submit": "Enter",
       "wrong": "The password is not correct."
+    },
+    "dim": {
+      "text": "Add your own text here in the editor.",
+      "title": "Add a title"
+    },
+    "search_page": {
+      "title": "Search results",
+      "for": "Results for “{{ terms }}”",
+      "count": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      },
+      "none": "No results found. Check the spelling or use a different word or phrase.",
+      "prompt": "Type a word to search the shop."
+    },
+    "gift": {
+      "title": "Your gift card",
+      "balance": "Balance",
+      "code": "Gift card code",
+      "copy": "Copy code",
+      "expires": "Expires {{ date }}",
+      "disabled": "This gift card has been disabled",
+      "use": "Use it at checkout",
+      "shop": "Shop now",
+      "print": "Print"
+    },
+    "collections_list": {
+      "title": "Collections"
     }
   }
 }

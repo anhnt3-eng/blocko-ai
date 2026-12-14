@@ -1,0 +1,30 @@
+{%- assign page_css = 'prose.css, search-page.css, product-grid.css, product-card.css, collection.css' -%}
+{%- comment -%} Search results page. Not linked anywhere (the header opens the search overlay). {%- endcomment -%}
+{% render 'cellar-asset', file: 'prose.css' %}
+{% render 'cellar-asset', file: 'search-page.css' %}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+{% render 'cellar-asset', file: 'collection.css' %}
+{%- assign pg_title = 'cellar.search_page.title' | t -%}
+<div class="blko-wrap">{% render 'cellar-crumbs', current: pg_title %}</div>
+<section class="blko-phead" data-blko-block="page-head">
+<div class="blko-wrap blko-phead__in">
+<h1>{{ 'cellar.search_page.title' | t }}</h1>
+{%- if search.performed -%}<p class="blko-lead">{{ 'cellar.search_page.for' | t: terms: search.terms }}</p>{%- else -%}<p class="blko-lead">{{ 'cellar.search_page.prompt' | t }}</p>{%- endif -%}</div></section>
+<section class="blko-section" aria-label="{{ 'cellar.search_page.title' | t }}"><div class="blko-wrap">
+  {%- paginate search.results by 12 -%}
+  {%- if search.performed and search.results_count > 0 -%}
+  <ul class="blko-grid blko-grid--4">
+    {%- for item in search.results -%}
+      {%- if item.object_type == 'product' -%}{% render 'cellar-product-card', product: item %}
+      {%- else -%}<li class="blko-card"><div class="blko-card__body"><h3 class="blko-card__title"><a href="{{ item.url }}">{{ item.title | escape_once }}</a></h3></div></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  {%- if paginate.pages > 1 -%}{% render 'cellar-pager', paginate: paginate, base_url: search.url %}{%- endif -%}
+  {%- elsif search.performed -%}
+  <div class="blko-empty"><p class="blko-lead">{{ 'cellar.search_page.none' | t }}</p></div>
+  {%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}

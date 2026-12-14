@@ -1,0 +1,5 @@
+/* Missing store data: the block keeps its approved design but renders faded and inert (never hidden). Not in the HTML. */
+.blko-dim { opacity: .5; }
+.blko-dim :is(a, button, input) { pointer-events: none; }
+.blko-dim svg { width: 100%; height: 100%; }
+.blko-skel :is(h3, p) { min-height: 1.2em; background: var(--blko-line); border-radius: var(--blko-radius); }

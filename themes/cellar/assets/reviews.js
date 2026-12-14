@@ -120,6 +120,8 @@
       band.querySelector('[data-rband-count]').textContent = msg(band, s.count === 1 ? 'based-one' : 'based-other').replace('__N__', s.count);
       sum.hidden = false;
       var ul = band.querySelector('[data-rband-list]');
+      ul.textContent = '';
+      band.classList.remove('blko-dim');
       s.reviews.forEach(function (r) {
         var li = el('li', 'blko-rcard');
         li.appendChild(stars(r.rating, msg(band, 'rated').replace('__R__', r.rating)));

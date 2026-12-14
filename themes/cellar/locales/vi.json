@@ -21,7 +21,8 @@
       "bag": {
         "one": "Giỏ hàng, {{ count }} sản phẩm",
         "other": "Giỏ hàng, {{ count }} sản phẩm"
-      }
+      },
+      "more": "Thêm"
     },
     "hero": {
       "shop_all": "Xem tất cả sản phẩm",
@@ -206,6 +207,34 @@
       "label": "Mật khẩu",
       "submit": "Vào",
       "wrong": "Mật khẩu chưa đúng."
+    },
+    "dim": {
+      "text": "Thêm nội dung của bạn ở đây trong trình chỉnh sửa.",
+      "title": "Thêm tiêu đề"
+    },
+    "search_page": {
+      "title": "Kết quả tìm kiếm",
+      "for": "Kết quả cho “{{ terms }}”",
+      "count": {
+        "one": "{{ count }} kết quả",
+        "other": "{{ count }} kết quả"
+      },
+      "none": "Không tìm thấy kết quả. Kiểm tra chính tả hoặc thử từ khác.",
+      "prompt": "Nhập từ khóa để tìm trong cửa hàng."
+    },
+    "gift": {
+      "title": "Thẻ quà tặng của bạn",
+      "balance": "Số dư",
+      "code": "Mã thẻ quà tặng",
+      "copy": "Sao chép mã",
+      "expires": "Hết hạn {{ date }}",
+      "disabled": "Thẻ quà tặng này đã bị vô hiệu hóa",
+      "use": "Dùng khi thanh toán",
+      "shop": "Mua ngay",
+      "print": "In"
+    },
+    "collections_list": {
+      "title": "Bộ sưu tập"
     }
   }
 }

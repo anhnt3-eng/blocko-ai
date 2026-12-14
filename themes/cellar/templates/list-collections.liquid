@@ -1,0 +1,16 @@
+{%- assign page_css = 'prose.css, collection-tiles.css' -%}
+{% render 'cellar-asset', file: 'prose.css' %}
+{% render 'cellar-asset', file: 'collection-tiles.css' %}
+{%- assign pg_title = 'cellar.collections_list.title' | t -%}
+<div class="blko-wrap">{% render 'cellar-crumbs', current: pg_title %}</div>
+<section class="blko-phead" data-blko-block="page-head">
+<div class="blko-wrap blko-phead__in"><h1>{{ 'cellar.collections_list.title' | t }}</h1></div></section>
+<section class="blko-section" aria-label="{{ 'cellar.collections_list.title' | t }}"><div class="blko-wrap">
+  <ul class="blko-tiles">
+    {%- for c in collections -%}
+      {%- if c.handle != 'all' -%}
+      <li class="blko-tile"><h3><a href="{{ c.url }}">{{ c.title | escape_once }}</a></h3><span class="blko-tile__foot"><span>{{ 'cellar.tiles.products' | t: count: c.products_count }}</span>{% render 'cellar-icon', name: 'arrow' %}</span></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div></section>

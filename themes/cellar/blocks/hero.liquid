@@ -1,28 +1,42 @@
 {%- liquid
   assign bs = block.settings
-  assign h_eyebrow = bs.eyebrow | default: '' | strip
+  assign h_first = collections.all.products.first
+  assign h_set = null
+  for c in collections
+    if c.handle contains 'set' and c.handle != 'all' and c.products_count > 0
+      assign h_set = c
+      break
+    endif
+  endfor
+  assign h_eyebrow = bs.eyebrow | default: h_first.type | default: shop.name | strip
   assign h_title = bs.heading | default: shop.brand.slogan | default: shop.name
-  assign h_lead = bs.text | default: shop.brand.short_description | default: shop.description
+  assign h_lead = bs.text | default: shop.brand.short_description | default: shop.description | strip_html | strip
+  assign h_lead_dim = false
+  if h_lead == blank
+    assign h_lead = 'cellar.dim.text' | t
+    assign h_lead_dim = true
+  endif
   assign h_btn_label = bs.button_label | default: 'cellar.hero.shop_all' | t
   assign h_btn_url = bs.button_url | default: routes.all_products_collection_url
-  assign h2_coll = bs.second_collection
+  assign h2_coll = bs.second_collection | default: h_set
   assign h_img = bs.image
   if h_img == blank
-    assign h_img = bs.collection.image | default: collections.all.products.first.featured_image
+    assign h_img = bs.collection.image | default: h_first.featured_image
   endif
   assign h_alt = h_img.alt | default: shop.name
 -%}
 {% render 'cellar-asset', file: 'hero.css' %}
+{% render 'cellar-asset', file: 'dim.css' %}
 <section class="blko-hero" data-blko-block="hero" aria-labelledby="hero-title">
   <div class="blko-hero__text">
     {%- if h_eyebrow != blank -%}<span class="blko-eyebrow">{{ h_eyebrow | escape_once }}</span>{%- endif -%}
     <h1 id="hero-title">{{ h_title | escape_once }}</h1>
-    {%- if h_lead != blank -%}<p class="blko-lead">{{ h_lead | strip_html | truncate: 220 | escape_once }}</p>{%- endif -%}
+    <p class="blko-lead{% if h_lead_dim %} blko-dim{% endif %}">{{ h_lead | truncate: 220 | escape_once }}</p>
     <div class="blko-hero__actions"><a class="blko-btn" href="{{ h_btn_url }}">{{ h_btn_label | escape_once }}</a>{% if h2_coll != blank %}<a class="blko-link" href="{{ h2_coll.url }}">{{ 'cellar.hero.shop_collection' | t: title: h2_coll.title }}</a>{% endif %}</div>
   </div>
-  {%- if h_img != blank -%}
-  <div class="blko-hero__media">{{ h_img | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 960px) 50vw, 100vw', alt: h_alt, width: 900, height: 900, loading: 'eager', fetchpriority: 'high' }}</div>
-  {%- endif -%}
+  <div class="blko-hero__media{% if h_img == blank %} blko-dim{% endif %}">
+  {%- if h_img != blank -%}{{ h_img | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 900px) 50vw, 100vw', alt: h_alt, width: 900, height: 900, loading: 'eager', fetchpriority: 'high' }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}
+  </div>
 </section>
 {% schema %}
 {
@@ -30,7 +44,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Blank uses the brand slogan, then the shop name" },
-    { "type": "textarea", "id": "text", "label": "Text", "info": "Blank uses the brand short description" },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Blank uses the brand short description, then the shop description" },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Blank uses the collection image, then the first product image" },
     { "type": "collection", "id": "collection", "label": "Collection for the image" },
     { "type": "text", "id": "button_label", "label": "Button label" },
