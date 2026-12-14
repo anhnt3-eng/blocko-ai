@@ -1,6 +1,6 @@
-/* product cards: ratings from the Blocko reviews proxy (one request for up to 24 cards). Cards without ratings stay hidden. */
+/* product cards: ratings from the Blocko reviews proxy (one request for up to 24 cards). Cards without ratings stay dimmed. */
 (function () {
-  var slots = Array.prototype.slice.call(document.querySelectorAll('.blko-rating[data-product-id][hidden]'));
+  var slots = Array.prototype.slice.call(document.querySelectorAll('.blko-rating[data-product-id][data-pending]'));
   if (!slots.length) return;
   var ROOT = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
   var ids = [];
@@ -23,7 +23,8 @@
         s.textContent = '';
         s.appendChild(stars);
         s.appendChild(label);
-        s.hidden = false;
+        s.classList.remove('blko-dim');
+        s.removeAttribute('data-pending');
       });
     })
     .catch(function () {});

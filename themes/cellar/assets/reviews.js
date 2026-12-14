@@ -111,9 +111,7 @@
   /* home band */
   if (band) {
     var bandEmpty = function () {
-      var ul = band.querySelector('[data-rband-list]');
-      ul.textContent = '';
-      ul.appendChild(el('li', 'blko-rcard blko-rcard--empty', msg(band, 'empty')));
+      band.querySelectorAll('[data-rband-skel]').forEach(function (li) { li.classList.remove('blko-skel'); });
       band.classList.add('blko-dim');
     };
     get(band.getAttribute('data-endpoint'), 'per_page=3&sort=highest').then(function (s) {

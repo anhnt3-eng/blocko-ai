@@ -159,6 +159,8 @@
       "about": "About",
       "country": "Country and currency",
       "language": "Language",
+      "contact_us": "Contact us",
+      "accessibility": "Accessibility",
       "payment": "Accepted payment methods"
     },
     "forms": {

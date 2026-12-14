@@ -18,7 +18,7 @@
     "settings": [
       { "type": "link_list", "id": "main_menu", "label": "Main menu", "info": "Blank uses the main-menu list" },
       { "type": "link_list", "id": "help_menu", "label": "Help menu", "info": "Blank uses the footer list, then the shop policies" },
-      { "type": "link_list", "id": "about_menu", "label": "About menu", "info": "Blank links the blog" },
+      { "type": "link_list", "id": "about_menu", "label": "About menu", "info": "Blank lists the story page and the blog" },
       { "type": "text", "id": "blog_handle", "label": "Blog handle", "info": "Blank uses news" }
     ]
   },

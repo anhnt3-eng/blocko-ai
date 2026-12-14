@@ -16,6 +16,9 @@
   if product.has_only_default_variant == false and cc_opt.values.size > 0
     assign cc_meta = cc_opt.values | join: ', '
   endif
+  if cc_meta == blank
+    assign cc_meta = product.type | default: product.vendor
+  endif
   assign cc_badge = ''
   if product.available == false
     assign cc_badge = 'cellar.general.sold_out' | t
@@ -34,10 +37,10 @@
     {%- if cc_rating > 0 and cc_count > 0 -%}
       <span class="blko-rating" data-product-id="{{ product.id }}"><span class="blko-stars" style="--rating:{{ cc_rating }}" role="img" aria-label="{{ 'cellar.reviews.rated' | t: rating: cc_rating }}"><span></span></span><span>{{ cc_rating }} ({{ cc_count }})</span></span>
     {%- else -%}
-      <span class="blko-rating" data-product-id="{{ product.id }}" data-label="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}" hidden></span>
+      <span class="blko-rating blko-dim" data-product-id="{{ product.id }}" data-pending data-label="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}"><span class="blko-stars" style="--rating:0" aria-hidden="true"><span></span></span></span>
     {%- endif -%}
     <h3 class="blko-card__title"><a href="{{ product.url }}">{{ product.title | escape_once }}</a></h3>
-    {%- if cc_meta != blank -%}<p class="blko-card__meta">{{ cc_meta | escape_once }}</p>{%- endif -%}
+    <p class="blko-card__meta{% if cc_meta == blank %} blko-dim{% endif %}">{{ cc_meta | escape_once | default: '&nbsp;' }}</p>
     <div class="blko-card__foot">{% render 'cellar-price', price: product.price, compare: product.compare_at_price %}</div>
   </div>
 </li>

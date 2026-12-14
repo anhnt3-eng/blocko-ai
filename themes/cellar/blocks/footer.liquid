@@ -1,12 +1,51 @@
 {%- liquid
   assign bs = block.settings
   assign ft_help = settings.help_menu
-  if ft_help == blank
-    assign ft_help = linklists['footer']
-  endif
   assign ft_about = settings.about_menu
   assign ft_blog_handle = settings.blog_handle | default: 'news'
   assign ft_blog = blogs[ft_blog_handle]
+  if ft_blog.url == blank
+    assign ft_blog = nil
+    for b in blogs
+      if b.url != blank
+        assign ft_blog = b
+      elsif blogs[b].url != blank
+        assign ft_blog = blogs[b]
+      endif
+      break
+    endfor
+  endif
+  assign ft_contact = nil
+  assign ft_access = nil
+  assign ft_story = nil
+  for p in pages
+    if ft_contact == nil and p.template_suffix == 'contact'
+      assign ft_contact = p
+    endif
+    if ft_access == nil and p.handle contains 'accessibility'
+      assign ft_access = p
+    endif
+  endfor
+  for p in pages
+    if ft_contact == nil and p.handle contains 'contact' and p != ft_access
+      assign ft_contact = p
+    endif
+  endfor
+  for p in pages
+    if p.handle == 'our-story' or p.handle == 'about' or p.handle == 'story'
+      assign ft_story = p
+      break
+    endif
+  endfor
+  if ft_story == nil
+    for p in pages
+      if p != ft_contact and p != ft_access
+        assign ft_story = p
+        break
+      endif
+    endfor
+  endif
+  assign ft_bl = shop.brand.metafields.social_links
   assign ft_news_title_fb = 'cellar.footer.news_title' | t
   assign ft_news_title = bs.news_heading | default: ft_news_title_fb
   assign ft_news_text_fb = 'cellar.footer.news_text' | t
@@ -16,7 +55,6 @@
   assign ft_year = 'now' | date: '%Y'
   assign ft_locales = localization.available_countries.size
   assign ft_langs = localization.available_languages.size
-  assign ft_pay = shop.enabled_payment_types
 -%}
 {% render 'cellar-asset', file: 'footer.css' %}
 {% render 'cellar-asset', file: 'accordion.css' %}
@@ -62,20 +100,25 @@
         {%- if ft_help.links.size > 0 -%}
           {%- for link in ft_help.links -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endfor -%}
         {%- else -%}
-          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape_once }}</a></li>{%- endfor -%}
-          {%- if pages['contact'] != blank -%}<li><a href="{{ pages['contact'].url }}">{{ pages['contact'].title | escape_once }}</a></li>{%- endif -%}
-          {%- if pages['accessibility'] != blank -%}<li><a href="{{ pages['accessibility'].url }}">{{ pages['accessibility'].title | escape_once }}</a></li>{%- endif -%}
+          {%- if shop.refund_policy != blank -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape_once }}</a></li>{%- endif -%}
+          {%- if shop.shipping_policy != blank -%}<li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape_once }}</a></li>{%- endif -%}
+          {%- if shop.privacy_policy != blank -%}<li><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape_once }}</a></li>{%- endif -%}
+          {%- if shop.terms_of_service != blank -%}<li><a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title | escape_once }}</a></li>{%- endif -%}
+          {%- if shop.subscription_policy != blank -%}<li><a href="{{ shop.subscription_policy.url }}">{{ shop.subscription_policy.title | escape_once }}</a></li>{%- endif -%}
+          {%- if ft_contact != nil -%}<li><a href="{{ ft_contact.url }}">{{ 'cellar.footer.contact_us' | t }}</a></li>{%- endif -%}
+          {%- if ft_access != nil -%}<li><a href="{{ ft_access.url }}">{{ 'cellar.footer.accessibility' | t }}</a></li>{%- endif -%}
         {%- endif -%}
       </ul>
     </div>
-    {%- if ft_about.links.size > 0 or ft_blog != blank -%}
+    {%- if ft_about.links.size > 0 or ft_story != nil or ft_blog != nil -%}
     <div class="blko-footer__col">
       <h2>{{ 'cellar.footer.about' | t }}</h2>
       <ul>
         {%- if ft_about.links.size > 0 -%}
           {%- for link in ft_about.links -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endfor -%}
         {%- else -%}
-          <li><a href="{{ ft_blog.url }}">{{ ft_blog.title | escape_once }}</a></li>
+          {%- if ft_story != nil -%}<li><a href="{{ ft_story.url }}">{{ ft_story.title | escape_once }}</a></li>{%- endif -%}
+          {%- if ft_blog != nil -%}<li><a href="{{ ft_blog.url }}">{{ ft_blog.title | escape_once }}</a></li>{%- endif -%}
         {%- endif -%}
       </ul>
     </div>
@@ -85,13 +128,23 @@
     <div class="blko-footer__bar">
       <div class="blko-footer__legal">
         <span>© {{ ft_year }} {{ shop.name | escape_once }}</span>
+        {%- liquid
+          assign sl_instagram = settings.social_instagram | default: ft_bl.instagram_link.value
+          assign sl_facebook = settings.social_facebook | default: ft_bl.facebook_link.value
+          assign sl_pinterest = settings.social_pinterest | default: ft_bl.pinterest_link.value
+          assign sl_tiktok = settings.social_tiktok | default: ft_bl.tiktok_link.value
+          assign sl_youtube = settings.social_youtube | default: ft_bl.youtube_link.value
+          assign sl_any = sl_instagram | append: sl_facebook | append: sl_pinterest | append: sl_tiktok | append: sl_youtube
+        -%}
+        {%- if sl_any != blank -%}
         <ul class="blko-social">
-          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" aria-label="Instagram" rel="noopener">{% render 'cellar-icon', name: 'instagram' %}</a></li>{%- endif -%}
-          {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" aria-label="Facebook" rel="noopener">{% render 'cellar-icon', name: 'facebook' %}</a></li>{%- endif -%}
-          {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" aria-label="Pinterest" rel="noopener">{% render 'cellar-icon', name: 'pinterest' %}</a></li>{%- endif -%}
-          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" aria-label="TikTok" rel="noopener">{% render 'cellar-icon', name: 'tiktok' %}</a></li>{%- endif -%}
-          {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" aria-label="YouTube" rel="noopener">{% render 'cellar-icon', name: 'youtube' %}</a></li>{%- endif -%}
+          {%- if sl_instagram != blank -%}<li><a href="{{ sl_instagram }}" aria-label="Instagram" rel="noopener">{% render 'cellar-icon', name: 'instagram' %}</a></li>{%- endif -%}
+          {%- if sl_facebook != blank -%}<li><a href="{{ sl_facebook }}" aria-label="Facebook" rel="noopener">{% render 'cellar-icon', name: 'facebook' %}</a></li>{%- endif -%}
+          {%- if sl_pinterest != blank -%}<li><a href="{{ sl_pinterest }}" aria-label="Pinterest" rel="noopener">{% render 'cellar-icon', name: 'pinterest' %}</a></li>{%- endif -%}
+          {%- if sl_tiktok != blank -%}<li><a href="{{ sl_tiktok }}" aria-label="TikTok" rel="noopener">{% render 'cellar-icon', name: 'tiktok' %}</a></li>{%- endif -%}
+          {%- if sl_youtube != blank -%}<li><a href="{{ sl_youtube }}" aria-label="YouTube" rel="noopener">{% render 'cellar-icon', name: 'youtube' %}</a></li>{%- endif -%}
         </ul>
+        {%- endif -%}
       </div>
       <div class="blko-footer__pay">
         {%- if ft_locales > 1 or ft_langs > 1 -%}
@@ -117,9 +170,9 @@
           </ul>
         </details>
         {%- endif -%}
-        {%- if ft_pay.size > 0 -%}
+        {%- if shop.enabled_payment_types.size > 0 -%}
         <ul class="blko-pay" role="list" aria-label="{{ 'cellar.footer.payment' | t }}">
-          {%- for type in ft_pay -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
         </ul>
         {%- endif -%}
       </div>
