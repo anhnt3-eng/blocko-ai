@@ -227,12 +227,6 @@
         "info": "Blank = a product photo from the store"
       },
       {
-        "type": "image_picker",
-        "id": "home_reviews_image",
-        "label": "Home reviews: image",
-        "info": "Blank = a product photo from the store"
-      },
-      {
         "type": "text",
         "id": "home_promise_title",
         "label": "Home promise: heading"
@@ -330,12 +324,6 @@
         "type": "textarea",
         "id": "home_promise_credit_text",
         "label": "Home promise: sample credit text",
-        "info": "Blank = theme default text"
-      },
-      {
-        "type": "text",
-        "id": "home_reviews_title",
-        "label": "Home reviews: heading",
         "info": "Blank = theme default text"
       },
       {

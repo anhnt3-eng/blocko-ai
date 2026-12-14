@@ -1,90 +1,26 @@
+{%- doc -%}
+  Bespoke region for the home reviews: owns the section and the photo. The heading (vm-text) and the list (vm-reviews-list) are composed in templates/index.liquid and arrive as {{ content }}.
+  @param {image} [image] - Photo, blank = a store product photo
+{%- enddoc -%}
 {%- liquid
-  # Real reviews only, through the Blocko proxy (/apps/blocko/reviews). No review text lives in the theme and no partner-app metafield is read.
-  # The skeleton clears on every outcome: reviews found = cards, nothing or error = the dimmed skeleton preview, never hidden (data-dim-preview, snippet vm-dim-gate; assets/blko-vm-c-home-reviews.js).
+  # Real reviews only, through the Blocko proxy (/apps/blocko/reviews). Skeleton clears on every outcome: reviews = cards, nothing or error = the dimmed preview, never hidden (data-dim-preview, snippet vm-dim-gate; assets/blko-vm-c-home-reviews.js).
   assign hr_star = 'vm.home_reviews.text' | t
 -%}
 {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
-{%- liquid
-  # Step 2 when the proxy has no quotes: top-rated store products from the standard review metafields (same source as blko-vm-rating).
-  assign hr_keys = ''
-  for hr_p in collections.all.products limit: 50
-    assign hr_r = hr_p.metafields.reviews.rating.value
-    assign hr_n = hr_p.metafields.reviews.rating_count.value | plus: 0
-    if hr_r.rating != blank and hr_n > 0
-      assign hr_score = hr_r.rating | plus: 0 | times: 10 | round | plus: 1000 | append: ''
-      assign hr_keys = hr_keys | append: hr_score | append: '|' | append: hr_p.handle | append: ','
-    endif
-  endfor
-  assign hr_keys = hr_keys | split: ',' | sort | reverse
--%}
-{%- capture hr_photo -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}
-{%- capture hr_photo_html -%}
-  {%- if settings.home_reviews_image != blank -%}{% render 'vm-shop-image', image: settings.home_reviews_image, width: 1200 %}
-  {%- elsif hr_photo != blank -%}<img src="{{ hr_photo }}" alt="" width="1229" height="1536" loading="lazy">
-  {%- else -%}{% render 'vm-shop-image', index: 11, width: 1200 %}{%- endif -%}
-{%- endcapture -%}
+{%- capture hr_photo_html -%}{% render 'vm-shop-image', image: image, index: 11, width: 1200 %}{%- endcapture -%}
 <div class="shopify-section">
-
 {% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-home-reviews.js' %}
   <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true"{% if vm_dim != blank %} data-dim-preview{% endif %} data-star="{{ hr_star | escape }}" data-verified="{%- if settings.home_reviews_verified_label != blank -%}{{ settings.home_reviews_verified_label | escape }}{%- else -%}{{ 'vm.home_reviews.verified' | t }}{%- endif -%}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
-    <div class="blko-vm-home-reviews-inner">
-      <div class="blko-vm-home-reviews-body">
-        <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title">{%- if settings.home_reviews_title != blank -%}{{ settings.home_reviews_title | escape_once }}{%- else -%}{{ 'vm.home_reviews.worn_in_daylight' | t }}{%- endif -%}</h2>
-        <ul class="blko-vm-home-reviews-list" role="list" data-vm-reviews>{%- for n in (1..3) -%}<li class="blko-vm-c-skel" data-vm-skeleton aria-hidden="true"></li>{%- endfor -%}</ul>
-      </div>
-        <figure class="blko-vm-home-reviews-photo" data-vm-reveal="image">{{ hr_photo_html }}</figure>
-    </div>
-    {%- if vm_dim != blank -%}
-    {%- if hr_keys.size > 0 -%}
-    <template data-vm-rated>
-{%- for hr_k in hr_keys limit: 3 -%}
-{%- assign hr_parts = hr_k | split: '|' -%}{%- assign hr_prod = all_products[hr_parts[1]] -%}
-      <li class="blko-vm-home-reviews-item">
-        <div class="blko-vm-home-reviews-meta">{% render 'blko-vm-rating', product: hr_prod %}</div>
-        <p class="blko-vm-home-reviews-foot"><a href="{{ hr_prod.url }}">{{ hr_prod.title | escape_once }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a></p>
-      </li>
-{%- endfor -%}
-    </template>
-    {%- endif -%}
-    <template data-vm-dim-demo>
-      <li class="blko-vm-home-reviews-item">
-        <blockquote class="blko-vm-home-reviews-quote"><p>“Two pumps and it just looks like my skin on a good day.”</p></blockquote>
-        <div class="blko-vm-home-reviews-meta">
-          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #c29170" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>05 Medium cool</span></span>
-          <span class="blko-vm-home-reviews-skin">Medium skin, cool undertone</span>
-          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
-        </div>
-        <p class="blko-vm-home-reviews-foot"><span>Second skin tint <span aria-hidden="true">→</span></span></p>
-      </li>
-      <li class="blko-vm-home-reviews-item">
-        <blockquote class="blko-vm-home-reviews-quote"><p>“Covers the redness around my nose and doesn’t settle into lines.”</p></blockquote>
-        <div class="blko-vm-home-reviews-meta">
-          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #f1d9c9" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>C1 Fair</span></span>
-          <span class="blko-vm-home-reviews-skin">Fair skin, some redness</span>
-          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
-        </div>
-        <p class="blko-vm-home-reviews-foot"><span>Soft cover concealer <span aria-hidden="true">→</span></span></p>
-      </li>
-      <li class="blko-vm-home-reviews-item">
-        <blockquote class="blko-vm-home-reviews-quote"><p>“One shade works on my cheeks and lips. I just tap it in with a finger.”</p></blockquote>
-        <div class="blko-vm-home-reviews-meta">
-          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #a8615c" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>Rosewood</span></span>
-          <span class="blko-vm-home-reviews-skin">Deep skin, warm undertone</span>
-          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
-        </div>
-        <p class="blko-vm-home-reviews-foot"><span>Cheek and lip balm <span aria-hidden="true">→</span></span></p>
-      </li>
-    </template>
-    <template data-vm-dim-photo><figure class="blko-vm-home-reviews-photo">{% render 'vm-shop-image', image: settings.home_reviews_image, index: 11, width: 800, class: 'blko-vm-placeholder' %}</figure></template>
-    {%- endif -%}
+    <div class="blko-vm-home-reviews-inner"><div class="blko-vm-home-reviews-body">{{ content }}</div><figure class="blko-vm-home-reviews-photo" data-vm-reveal="image">{{ hr_photo_html }}</figure></div>
   </section>
-
 </div>
-{% schema %}
+{%- schema %}
 {
   "name": "t:blko_schema.vm.home_reviews.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ]
 }
-{% endschema %}
+{% endschema -%}

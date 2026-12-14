@@ -5,5 +5,9 @@
 {% block 'vm-home-campaign' %}{% endblock %}
 {% block 'vm-home-programs' %}{% endblock %}
 {% block 'vm-home-promise' %}{% endblock %}
-{% block 'vm-home-reviews' %}{% endblock %}
+{%- assign hr_title_attrs = 'id="Home-reviews-reviews"' -%}
+{% block 'vm-home-reviews' %}
+  {% block 'vm-text', tag: 'h2', class: 'blko-vm-home-reviews-title', attributes: hr_title_attrs %}{{ 'vm.home_reviews.worn_in_daylight' | t }}{% endblock %}
+  {% block 'vm-reviews-list' %}{% endblock %}
+{% endblock %}
 {% block 'vm-app-blog' %}{% endblock %}
