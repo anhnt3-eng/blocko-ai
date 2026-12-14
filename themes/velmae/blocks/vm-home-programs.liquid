@@ -63,7 +63,20 @@
 <li><a class="blko-vm-home-programs-row" href="{{ hp_page.url }}">
               <span class="blko-vm-home-programs-media" aria-hidden="true">{%- if hp_rimg != blank -%}{{ hp_rimg | image_url: width: 900 | image_tag: width: 900, height: 1125, alt: '', loading: 'lazy' }}{%- endif -%}</span>
               <span class="blko-vm-home-programs-text">
-                <span class="blko-vm-home-programs-name">{{ hp_page.title | escape_once }}</span><span class="blko-vm-home-programs-note">{{ hp_page.content | strip_html | strip | truncatewords: 18 }}</span></span>
+                <span class="blko-vm-home-programs-name">{{ hp_page.title | escape_once }}</span><span class="blko-vm-home-programs-note">{%- liquid
+                  assign hp_note = ''
+                  assign hp_paras = hp_page.content | split: '<p'
+                  for hp_para in hp_paras offset: 1
+                    assign hp_txt = hp_para | prepend: '<p' | split: '</p>' | first | strip_html | strip
+                    if hp_txt != blank
+                      assign hp_note = hp_txt | truncatewords: 18
+                      break
+                    endif
+                  endfor
+                  if hp_note == blank
+                    assign hp_note = hp_page.content | strip_html | strip | truncatewords: 18
+                  endif
+                -%}{{ hp_note }}</span></span>
               <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
             </a></li>
 {%- endfor -%}

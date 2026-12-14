@@ -12,10 +12,31 @@
   assign sv_real = false
   assign sv_real_list = ''
   if sv_rows.size == 0
-    assign sv_all = collections.all.products
-    assign sv_real_list = sv_all | where: 'available' | concat: sv_all
-    assign sv_real_list = sv_real_list | uniq
+    assign sv_handles = ''
+    for sv_p in collections.all.products
+      if sv_p.available
+        assign sv_handles = sv_handles | append: sv_p.handle | append: ','
+      endif
+    endfor
+    assign sv_real_list = sv_handles | split: ','
     assign sv_rows = '1,2,3' | split: ','
+    # Store videos embedded in the store's own pages (main menu and footer menu), used when a product has no video media.
+    assign sv_page_vids = ''
+    assign sv_menu_links = linklists['main-menu'].links | concat: linklists['footer'].links
+    for sv_link in sv_menu_links
+      if sv_link.type == 'page_link' and sv_link.object.content contains '<video'
+        assign sv_vparts = sv_link.object.content | split: '<video'
+        for sv_vpart in sv_vparts offset: 1
+          assign sv_vsrc = sv_vpart | split: '</video>' | first | split: 'src="' | slice: 1 | first | split: '"' | first
+          if sv_vsrc != blank
+            unless sv_page_vids contains sv_vsrc
+              assign sv_page_vids = sv_page_vids | append: sv_vsrc | append: '|'
+            endunless
+          endif
+        endfor
+      endif
+    endfor
+    assign sv_page_vids = sv_page_vids | split: '|'
     assign sv_real = true
   endif
 -%}
@@ -27,8 +48,8 @@
           assign sv_src = settings[sv_key_s]
           if sv_real
             assign sv_idx = forloop.index0
-            assign sv_product = sv_real_list[sv_idx]
-            assign sv_src = ''
+            assign sv_product = all_products[sv_real_list[sv_idx]]
+            assign sv_src = sv_page_vids[sv_idx] | default: ''
           endif
           assign sv_vtitle = ''
           assign sv_variant = sv_product.selected_or_first_available_variant
@@ -47,7 +68,7 @@
         <div class="blko-vm-home-shoppable-video-media">
             {%- if sv_real and sv_vid != blank -%}{{ sv_vid | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
             {%- elsif sv_real and sv_xvid != blank -%}{{ sv_xvid | external_video_tag }}
-            {%- elsif sv_real -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}{%- endif -%}
+            {%- elsif sv_real and sv_src == blank -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}{%- endif -%}
             {%- else -%}<video src="{{ sv_src | escape }}"{% if sv_product.featured_image != blank %} poster="{{ sv_product.featured_image | image_url: width: 540 }}"{% endif %} muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>{%- endif -%}
             <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
               <button type="button" data-play aria-label="{{ 'blko_vm.play_video' | t }}"><span aria-hidden="true">▶</span></button>

@@ -66,7 +66,7 @@ html.vm-motion .blko-vm-home-shoppable-video-card:nth-child(3n) .blko-vm-home-sh
 .blko-vm-home-shoppable-video-product-link > span { min-width: 0; }
 .blko-vm-home-shoppable-video-product-link > span > * { display: block; }
 .blko-vm-home-shoppable-video-product-link strong { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.blko-vm-home-shoppable-video-product-link img { flex: 0 0 auto; width: 48px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--color-card); }
+.blko-vm-home-shoppable-video-product-link :is(img, .blko-vm-placeholder) { flex: 0 0 auto; width: 48px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--color-card); }
 .blko-vm-home-shoppable-video-shade { color: var(--color-text-muted); }
 .blko-vm-home-shoppable-video-shade:empty { display: none; }
 .blko-vm-home-shoppable-video-add { width: 36px; height: 36px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; font: 300 22px/1 var(--blko-vm-font-body); transition: background-color var(--blko-vm-micro, 160ms) ease-out, color var(--blko-vm-micro, 160ms) ease-out; }
