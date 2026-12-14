@@ -1,143 +1,22 @@
-{%- liquid
-  assign hpm_claim_title = settings.home_promise_claim_title
-  assign hpm_claim_text = settings.home_promise_claim_text
-  assign hpm_title = settings.home_promise_title
-  if hpm_title == blank
-    assign hpm_title = 'vm.home_promise.shades_are_chosen_on_skin' | t
-  endif
-  assign hpm_days = settings.shade_swap_days | default: 0 | plus: 0
-  assign hpm_credit = settings.sample_kit_credit | default: 0 | plus: 0
-  assign hpm_credit_money = hpm_credit | times: 100 | money_without_trailing_zeros
-  assign hpm_i = 0
--%}
-{%- if hpm_days > 0 or hpm_credit > 0 or hpm_claim_title != blank -%}
+{%- doc -%}
+  Home promise region: owns the section, grid and photo. Heading and the list are composed in templates/index.liquid and arrive as {{ content }}; the comment marker <!--media--> in the body says where the photo goes (between heading and list). Static, hand-edited.
+  @param {image} [image] - Photo, blank = a store product photo
+{%- enddoc -%}
+{%- assign hpm_parts = content | split: '<!--media-->' -%}
 <div class="shopify-section">
-
 {% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
 {% render 'vm-asset', file: 'blko-vm-home-promise.js', module: true %}
-  
   <blko-vm-home-promise data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain">
     <section class="blko-vm-home-promise-inner" aria-labelledby="Promise-promise">
-      <div class="blko-vm-home-promise-grid">
-        
-        <div class="blko-vm-home-promise-intro" data-vm-reveal="up">
-          <h2 class="blko-vm-home-promise-title" id="Promise-promise">{{ hpm_title | escape }}</h2>
-
-        </div>
-
-        {%- capture hpm_media -%}{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-light.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
-
-              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
-
-              {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}{%- endcapture -%}{%- assign hpm_media = hpm_media | strip -%}
-        {%- if settings.home_promise_image != blank -%}{%- capture hpm_media -%}{% render 'vm-shop-image', image: settings.home_promise_image, width: 1000, class: 'blko-vm-home-promise-photo' %}{%- endcapture -%}{%- endif -%}
-        {%- if hpm_media != blank -%}<div class="blko-vm-home-promise-media" data-vm-reveal="image">{{ hpm_media }}</div>{%- endif -%}
-        <div class="blko-vm-home-promise-side">
-          <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
-{%- if hpm_days > 0 -%}
-                <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{%- if settings.home_promise_swap_title != blank -%}{{ settings.home_promise_swap_title | escape_once }}{%- else -%}{{ 'vm.home_promise.one_free_shade_swap' | t }}{%- endif -%}</h3>
-                  <p>{%- if settings.home_promise_swap_text != blank -%}{{ settings.home_promise_swap_text | escape_once }}{%- else -%}{{ 'vm.home_promise.swap_your_tint_or_concealer' | t: days: hpm_days }}{%- endif -%}</p>
-                </li>
-{%- assign hpm_i = hpm_i | plus: 1 -%}
-{%- endif -%}
-{%- if hpm_credit > 0 -%}
-                <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{%- if settings.home_promise_credit_title != blank -%}{{ settings.home_promise_credit_title | escape_once }}{%- else -%}{{ 'vm.home_promise.8_toward_your_tint' | t: amount: hpm_credit_money }}{%- endif -%}</h3>
-                  <p>{%- if settings.home_promise_credit_text != blank -%}{{ settings.home_promise_credit_text | escape_once }}{%- else -%}{{ 'vm.home_promise.use_the_code_in_your' | t: amount: hpm_credit_money }}{%- endif -%}</p>
-                </li>
-{%- assign hpm_i = hpm_i | plus: 1 -%}
-{%- endif -%}
-{%- if hpm_claim_title != blank -%}
-                <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{{ hpm_claim_title | escape }}</h3>
-                  {%- if hpm_claim_text != blank -%}<p>{{ hpm_claim_text | escape }}</p>{%- endif -%}
-                </li>
-{%- endif -%}
-
-          </ol>
-        </div>
-      </div>
+      <div class="blko-vm-home-promise-grid">{{ hpm_parts[0] }}<div class="blko-vm-home-promise-media" data-vm-reveal="image">{% render 'vm-shop-image', image: image, index: 7, width: 1000, class: 'blko-vm-home-promise-photo' %}</div>{{ hpm_parts[1] }}</div>
     </section>
   </blko-vm-home-promise>
-
 </div>
-{%- else -%}
-{%- liquid
-  # Step 2: real store policies, refund / shipping / contact first. Link goes to the policy page.
-  assign hpm_pol = ''
-  assign hpm_want = 'refund,shipping,contact' | split: ','
-  for hpm_w in hpm_want
-    for hpm_p in shop.policies
-      if hpm_p.handle contains hpm_w
-        assign hpm_pol = hpm_pol | append: hpm_p.handle | append: ','
-        break
-      endif
-    endfor
-  endfor
-  assign hpm_pol = hpm_pol | split: ','
--%}
-{%- if hpm_pol.size > 0 -%}
-<div class="shopify-section">
-{% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
-  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain">
-    <section class="blko-vm-home-promise-inner" aria-label="{{ shop.name | escape }}">
-      <div class="blko-vm-home-promise-grid">
-        <div class="blko-vm-home-promise-media">{% render 'vm-shop-image', image: settings.home_promise_image, index: 7, width: 1000, class: 'blko-vm-home-promise-photo' %}</div>
-        <div class="blko-vm-home-promise-side">
-          <ol class="blko-vm-home-promise-list" role="list">
-{%- for hpm_h in hpm_pol -%}
-{%- for hpm_p in shop.policies -%}{%- if hpm_p.handle == hpm_h -%}
-            <li data-promise-item="{{ forloop.parentloop.index0 }}">
-              <h3><a href="{{ hpm_p.url }}">{{ hpm_p.title | escape_once }}</a></h3>
-              <p>{{ hpm_p.body | strip_html | strip | split: '. ' | first | truncatewords: 20 }}</p>
-            </li>
-{%- endif -%}{%- endfor -%}
-{%- endfor -%}
-          </ol>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-{%- else -%}
-{%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
-{%- if vm_dim != blank -%}
-<div class="shopify-section">
-{% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
-  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true">
-    <section class="blko-vm-home-promise-inner">
-      <div class="blko-vm-home-promise-grid">
-        <div class="blko-vm-home-promise-intro">
-          <h2 class="blko-vm-home-promise-title">{{ settings.home_promise_title | default: 'Shades are chosen on skin, in daylight' | escape_once }}</h2>
-        </div>
-        <div class="blko-vm-home-promise-media">{% render 'vm-shop-image', image: settings.home_promise_image, index: 7, width: 800, class: 'blko-vm-placeholder blko-vm-home-promise-photo' %}</div>
-        <div class="blko-vm-home-promise-side">
-          <ol class="blko-vm-home-promise-list" role="list">
-            <li data-promise-item="0">
-              <h3>{{ settings.home_promise_swap_title | default: 'One free shade swap' | escape_once }}</h3>
-              <p>{{ settings.home_promise_swap_text | default: 'Swap your tint or concealer shade within 30 days, even if you’ve opened it.' | escape_once }}</p>
-            </li>
-            <li data-promise-item="1">
-              <h3>{{ settings.home_promise_credit_title | default: '$8 toward your tint' | escape_once }}</h3>
-              <p>{{ settings.home_promise_credit_text | default: 'Use the code in your sample kit for $8 off your first full-size tint.' | escape_once }}</p>
-            </li>
-            <li data-promise-item="2">
-              <h3>{{ settings.home_promise_claim_title | default: 'Ten shades in daylight' | escape_once }}</h3>
-              <p>{{ settings.home_promise_claim_text | default: 'Each tint shade was checked on three skin depths in daylight.' | escape_once }}</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-{%- endif -%}
-{%- endif -%}
-{%- endif -%}
-{% schema %}
+{%- schema %}
 {
   "name": "t:blko_schema.vm.home_promise.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ]
 }
-{% endschema %}
+{% endschema -%}

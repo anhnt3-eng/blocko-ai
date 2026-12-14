@@ -1,0 +1,30 @@
+{%- doc -%}
+  Self-contained blog post grid (latest 3 articles). Heading and intro are text blocks in the vm-app-blog region. No body outlet.
+{%- enddoc -%}
+{%- liquid
+  # Posts come straight from the store's blog: nothing to fetch, nothing to wait for.
+  assign ab_blog = blogs.news
+  if block.settings.blog_handle != blank and blogs[block.settings.blog_handle] != blank
+    assign ab_blog = blogs[block.settings.blog_handle]
+  endif
+-%}
+<div class="vma__body">
+      <div data-vma-view="main">
+        <ul class="vma__grid">
+          {%- for ab_article in ab_blog.articles limit: 3 -%}
+          <li><a class="vma__post" href="{{ ab_article.url }}">
+            {%- if ab_article.image != blank -%}{{ ab_article.image | image_url: width: 720 | image_tag: widths: '360,540,720', sizes: '(min-width: 900px) 30vw, 90vw', loading: 'lazy', alt: ab_article.image.alt | default: ab_article.title }}{%- endif -%}
+            <span class="vma__muted">{{ ab_article.published_at | date: format: 'abbreviated_date' }}</span><b>{{ ab_article.title | escape_once }}</b></a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+{%- schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    { "type": "text", "id": "blog_handle", "label": "Blog handle (blank = first blog)" }
+  ]
+}
+{% endschema -%}

@@ -1,0 +1,164 @@
+{%- doc -%}
+  Self-contained shoppable clips: the card track with prev/next nav. Clips come from the video settings, else real store products. Heading and intro are text blocks in the region. No body outlet.
+{%- enddoc -%}
+{%- liquid
+  assign sv_rows = ''
+  for sv_n in (1..4)
+    assign sv_key_p = 'home_video_' | append: sv_n | append: '_product'
+    assign sv_key_s = 'home_video_' | append: sv_n | append: '_src'
+    assign sv_key_f = 'home_video_' | append: sv_n | append: '_file'
+    if settings[sv_key_p] != blank and settings[sv_key_f] != blank or settings[sv_key_p] != blank and settings[sv_key_s] != blank
+      assign sv_rows = sv_rows | append: sv_n | append: ','
+    endif
+  endfor
+  assign sv_rows = sv_rows | split: ','
+  # Step 2: no clip is set in the editor, so show real store products (available first), never created data.
+  assign sv_real = false
+  assign sv_real_list = ''
+  if sv_rows.size == 0
+    assign sv_handles = ''
+    for sv_p in collections.all.products
+      if sv_p.available
+        assign sv_handles = sv_handles | append: sv_p.handle | append: ','
+      endif
+    endfor
+    if sv_handles == blank
+      for sv_c in collections limit: 8
+        for sv_p in sv_c.products limit: 6
+          if sv_p.available
+            unless sv_handles contains sv_p.handle
+              assign sv_handles = sv_handles | append: sv_p.handle | append: ','
+            endunless
+          endif
+        endfor
+      endfor
+    endif
+    assign sv_real_list = sv_handles | split: ','
+    assign sv_rows = '1,2,3' | split: ','
+    # Store videos embedded in the store's own pages (main menu and footer menu), used when a product has no video media.
+    assign sv_page_vids = ''
+    assign sv_menu_links = linklists['main-menu'].links | concat: linklists['footer'].links
+    for sv_link in sv_menu_links
+      if sv_link.type == 'page_link' and sv_link.object.content contains '<video'
+        assign sv_vparts = sv_link.object.content | split: '<video'
+        for sv_vpart in sv_vparts offset: 1
+          assign sv_vsrc = sv_vpart | split: '</video>' | first | split: 'src="' | slice: 1 | first | split: '"' | first
+          if sv_vsrc != blank
+            unless sv_page_vids contains sv_vsrc
+              assign sv_page_vids = sv_page_vids | append: sv_vsrc | append: '|'
+            endunless
+          endif
+        endfor
+      endif
+    endfor
+    assign sv_page_vids = sv_page_vids | split: '|'
+    assign sv_real = true
+  endif
+-%}
+{%- capture sv_cards -%}{%- for sv_row in sv_rows -%}
+        {%- liquid
+          assign sv_key_p = 'home_video_' | append: sv_row | append: '_product'
+          assign sv_key_s = 'home_video_' | append: sv_row | append: '_src'
+          assign sv_product = settings[sv_key_p]
+          assign sv_src = settings[sv_key_s]
+          assign sv_key_f = 'home_video_' | append: sv_row | append: '_file'
+          assign sv_file = settings[sv_key_f]
+          if sv_real
+            assign sv_idx = forloop.index0
+            assign sv_product = all_products[sv_real_list[sv_idx]]
+            assign sv_src = sv_page_vids[sv_idx] | default: ''
+          endif
+          assign sv_vtitle = ''
+          assign sv_variant = sv_product.selected_or_first_available_variant
+          if sv_variant.title != 'Default Title'
+            assign sv_vtitle = sv_variant.title
+          endif
+          assign sv_vid = sv_product.media | where: 'media_type', 'video' | first
+          assign sv_xvid = sv_product.media | where: 'media_type', 'external_video' | first
+          assign sv_pos = forloop.index0
+          if sv_pos > 2
+            assign sv_pos = -1
+          endif
+        -%}
+        {%- if sv_product != blank -%}
+      <article data-blko-block="vm-home-shoppable-video" class="blko-vm-home-shoppable-video-card" data-clip data-pos="{{ sv_pos }}" data-clip-title="{{ sv_product.title | escape_once }}"{% if forloop.first %} data-active{% endif %} >
+        <div class="blko-vm-home-shoppable-video-media">
+            {%- if sv_real and sv_vid != blank -%}{{ sv_vid | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
+            {%- elsif sv_real and sv_xvid != blank -%}{{ sv_xvid | external_video_tag }}
+            {%- elsif sv_real and sv_src == blank -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{% render 'vm-shop-image', index: 0, width: 800, class: 'blko-vm-placeholder' %}{%- endif -%}
+            {%- elsif sv_file != blank -%}{{ sv_file | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
+            {%- else -%}<video src="{{ sv_src | escape }}"{% if sv_product.featured_image != blank %} poster="{{ sv_product.featured_image | image_url: width: 540 }}"{% endif %} muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>{%- endif -%}
+            <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
+              <button type="button" data-play aria-label="{{ 'blko_vm.play_video' | t }}"><span aria-hidden="true">▶</span></button>
+            </div>
+          <button type="button" class="blko-vm-home-shoppable-video-select" data-clip-select aria-label="{{ 'blko_vm.show_clip' | t: title: sv_product.title }}" hidden><span aria-hidden="true">▶</span></button>
+        </div>
+          <div class="blko-vm-home-shoppable-video-product">
+            <a class="blko-vm-home-shoppable-video-product-link" href="{{ sv_product.url }}">
+                {%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 1024 | image_tag: width: 1024, height: 1536, alt: '', loading: 'lazy' }}{%- endif -%}
+              <span><strong>{{ sv_product.title | escape_once }}</strong>
+                <span class="blko-vm-home-shoppable-video-shade" data-video-shade-name>{% if sv_real %}{{ sv_vtitle | escape_once }}{% else %}{{ sv_variant.title | escape_once }}{% endif %}</span>
+                <span data-video-price>{% render 'blko-vm-price', variant: sv_variant, plain: true %}</span>
+              </span>
+            </a>
+              <button type="button" class="blko-vm-home-shoppable-video-add" data-video-add aria-label="{{ 'vm.home_shoppable_video.add' | t: title: sv_product.title }}" data-variant="{{ sv_variant.id }}" aria-expanded="false" aria-controls="shoppable-video-clip-{{ forloop.index }}-picker" hidden>+</button>
+              <div class="blko-vm-home-shoppable-video-picker" id="shoppable-video-clip-{{ forloop.index }}-picker" data-video-picker hidden>
+  {%- assign sv_chip_id = forloop.index | prepend: 'shoppable-video-clip-' | append: '-shades' -%}
+  {% render 'blko-vm-shade-chips', product: sv_product, id: sv_chip_id, variant: sv_variant %}
+                <button type="button" class="blko-vm-button" data-video-confirm>{%- if add_label != blank -%}{{ add_label | escape_once }}{%- else -%}{{ 'vm.home_shoppable_video.add_selected_shade' | t }}{%- endif -%}</button>
+              </div>
+            <p role="status" data-video-status></p>
+          </div>
+      </article>
+        {%- endif -%}
+      {%- endfor -%}{%- endcapture -%}
+{%- assign sv_cards = sv_cards | strip -%}
+{%- if sv_cards != blank -%}
+      <div class="blko-vm-home-shoppable-video-track" data-video-track role="region" aria-label="{{ 'vm.home_shoppable_video.see_it_on_skin' | t }}" tabindex="-1">{{ sv_cards }}</div>
+        <div class="blko-vm-home-shoppable-video-nav" data-clip-nav hidden>
+          <button type="button" data-clip-prev aria-label="{{ 'vm.home_shoppable_video.previous_clip' | t }}"><span aria-hidden="true">{{ 'vm.home_shoppable_video.text_2' | t }}</span></button>
+          <button type="button" data-clip-next aria-label="{{ 'vm.home_shoppable_video.next_clip' | t }}"><span aria-hidden="true">{{ 'vm.home_shoppable_video.text_3' | t }}</span></button>
+        </div>
+        <p class="blko-vm-visually-hidden" aria-live="polite" data-clip-live></p>
+{%- else -%}
+{%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
+{%- if vm_dim != blank -%}
+      <div class="blko-vm-home-shoppable-video-track blko-vm-dim" aria-hidden="true">
+        <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="0" data-active>
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 1, width: 800, class: 'blko-vm-placeholder' %}</div>
+          <div class="blko-vm-home-shoppable-video-product">
+            <span class="blko-vm-home-shoppable-video-product-link">
+              {% render 'vm-shop-image', index: 2, width: 800, class: 'blko-vm-placeholder' %}
+              <span><strong>Second skin tint</strong><span class="blko-vm-home-shoppable-video-shade">05 Medium cool</span><span>$38</span></span>
+            </span>
+          </div>
+        </article>
+        <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="1">
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 3, width: 800, class: 'blko-vm-placeholder' %}</div>
+          <div class="blko-vm-home-shoppable-video-product">
+            <span class="blko-vm-home-shoppable-video-product-link">
+              {% render 'vm-shop-image', index: 4, width: 800, class: 'blko-vm-placeholder' %}
+              <span><strong>Soft cover concealer</strong><span class="blko-vm-home-shoppable-video-shade">C1 Fair</span><span>$28</span></span>
+            </span>
+          </div>
+        </article>
+        <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="2">
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 5, width: 800, class: 'blko-vm-placeholder' %}</div>
+          <div class="blko-vm-home-shoppable-video-product">
+            <span class="blko-vm-home-shoppable-video-product-link">
+              {% render 'vm-shop-image', index: 6, width: 800, class: 'blko-vm-placeholder' %}
+              <span><strong>Cheek and lip balm</strong><span class="blko-vm-home-shoppable-video-shade">Rosewood</span><span>$26</span></span>
+            </span>
+          </div>
+        </article>
+      </div>
+{%- endif -%}
+{%- endif -%}
+{%- schema %}
+{
+  "name": "Shoppable clips",
+  "settings": [
+    { "type": "text", "id": "add_label", "label": "Add button label (blank = default)" }
+  ]
+}
+{% endschema -%}

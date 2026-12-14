@@ -1,0 +1,51 @@
+{%- doc -%}
+  Self-contained bestsellers tab strip, one tab per shelf of vm-bestsellers-shelves. No body outlet.
+  @param {string} [handles] - Comma separated collection handles, blank = theme setting, then the first collections with products
+{%- enddoc -%}
+{%- liquid
+  assign bs_list = handles | default: settings.home_bestsellers_handles
+  if bs_list == blank
+    for bs_c in collections limit: 30
+      if bs_c.products_count > 0 and bs_c.handle != 'all'
+        assign bs_list = bs_list | append: bs_c.handle | append: ','
+      endif
+    endfor
+  endif
+  assign bs_handles = bs_list | split: ','
+  if bs_handles.size == 0
+    assign bs_handles = 'all' | split: ','
+  endif
+  assign bs_all_label = 'blko_vm.shop_all' | t
+  assign bs_tabs = ''
+  assign bs_count = 0
+-%}
+{%- for bs_handle in bs_handles limit: 3 -%}
+  {%- liquid
+    assign bs_index = forloop.index
+    assign bs_key = bs_handle | strip
+    assign bs_collection = collections[bs_key]
+    assign bs_label = bs_collection.title
+    assign bs_skip = false
+    if bs_collection.products_count < 1
+      if bs_index > 1
+        assign bs_skip = true
+      endif
+      assign bs_label = bs_all_label
+    endif
+    if bs_key == 'all'
+      assign bs_label = bs_all_label
+    endif
+  -%}
+  {%- unless bs_skip -%}
+    {%- assign bs_count = bs_count | plus: 1 -%}
+    {%- capture bs_tab -%}<button type="button" id="Tab-bestsellers-{{ bs_index }}" data-tab role="tab" aria-selected="{% if bs_count == 1 %}true{% else %}false{% endif %}" tabindex="{% if bs_count == 1 %}0{% else %}-1{% endif %}" aria-controls="Shelf-bestsellers-{{ bs_index }}">{{ bs_label | escape }}</button>{%- endcapture -%}
+    {%- assign bs_tabs = bs_tabs | append: bs_tab -%}
+  {%- endunless -%}
+{%- endfor -%}
+<div class="blko-vm-home-bestsellers-tabs" data-tabs role="tablist" aria-label="{{ 'blko_vm.product_collections' | t }}"{% if bs_count < 2 %} hidden{% endif %}>{{ bs_tabs }}</div>
+{%- schema %}
+{
+  "name": "Bestsellers tabs",
+  "settings": []
+}
+{% endschema -%}

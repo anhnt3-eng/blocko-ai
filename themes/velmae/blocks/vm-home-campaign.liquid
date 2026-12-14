@@ -1,47 +1,19 @@
-{%- liquid
-  assign hc_title = settings.home_campaign_title
-  if hc_title == blank
-    assign hc_title = 'vm.home_campaign.the_one_that_disappears' | t
-  endif
-  assign hc_text = settings.home_campaign_text
-  if hc_text == blank
-    assign hc_text = 'vm.home_campaign.sheer_tint_with_a_soft' | t
-  endif
-  assign hc_label = settings.home_campaign_cta_label
-  if hc_label == blank
-    assign hc_label = 'vm.home_campaign.shop_the_tint' | t
-  endif
-  assign hc_url = settings.home_campaign_product.url
-  if hc_url == blank
-    assign hc_pick = settings.home_campaign_collection.handle
-    capture hc_handle
-      render 'blko-vm-real-collection', pick: hc_pick
-    endcapture
-    assign hc_url = collections[hc_handle].url | default: routes.all_products_collection_url
-  endif
--%}
-{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 1600, override: settings.home_campaign_image %}{%- endcapture -%}
-{%- capture vm_src_m -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 1000, override: settings.home_campaign_image %}{%- endcapture -%}
-{%- capture vm_src_l -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 2000, override: settings.home_campaign_image %}{%- endcapture -%}
+{%- doc -%}
+  Home campaign region: owns the section, frame and photo. Heading, text and link are composed in templates/index.liquid and arrive as {{ content }}. Static, hand-edited.
+  @param {image} [image] - Campaign photo, blank = a store product photo
+{%- enddoc -%}
+{%- capture hc_photo -%}{% render 'vm-shop-image', image: image, index: 2, width: 1600 %}{%- endcapture -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-campaign.css' %}<section data-blko-block="vm-home-campaign" class="blko-vm-home-campaign blko-vm-scheme-porcelain" aria-labelledby="Campaign-campaign">
-  <div class="blko-vm-home-campaign-frame blko-vm-home-campaign-frame--left blko-vm-home-campaign-frame--dark{% if vm_src == blank %} blko-vm-home-campaign-frame--no-media{% endif %}" style="--blko-vm-campaign-focal: 66% 55%; --blko-vm-campaign-focal-mobile: 84% 50%;">
-    {%- if vm_src != blank -%}
-    <div class="blko-vm-home-campaign-media" data-vm-reveal="image">
-      <picture class="blko-vm-home-campaign-photo"><img src="{{ vm_src }}" srcset="{{ vm_src_m }} 1000w, {{ vm_src }} 1600w, {{ vm_src_l }} 2000w" sizes="100vw" alt="{{ hc_title | escape }}" width="1536" height="864" loading="lazy" fetchpriority="auto"></picture>
-    </div>
-    {%- endif -%}
-    <div class="blko-vm-home-campaign-copy">
-      <h2 id="Campaign-campaign" data-vm-reveal="lines">{{ hc_title | escape }}</h2>
-      {%- if hc_text != blank -%}<p data-vm-reveal="up" data-vm-delay="1">{{ hc_text | escape }}</p>{%- endif -%}
-      {%- if hc_label != blank -%}
-        <a class="blko-vm-home-campaign-link" href="{{ hc_url }}" data-vm-reveal="fade" data-vm-delay="2">{{ hc_label | escape }}<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-      {%- endif -%}
-    </div>
+  <div class="blko-vm-home-campaign-frame blko-vm-home-campaign-frame--left blko-vm-home-campaign-frame--dark" style="--blko-vm-campaign-focal: 66% 55%; --blko-vm-campaign-focal-mobile: 84% 50%;">
+    <div class="blko-vm-home-campaign-media" data-vm-reveal="image"><picture class="blko-vm-home-campaign-photo">{{ hc_photo }}</picture></div>
+    <div class="blko-vm-home-campaign-copy">{{ content }}</div>
   </div>
 </section></div>
-{% schema %}
+{%- schema %}
 {
   "name": "t:blko_schema.vm.home_campaign.name",
-  "settings": []
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ]
 }
-{% endschema %}
+{% endschema -%}

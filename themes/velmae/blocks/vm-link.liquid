@@ -1,0 +1,18 @@
+{%- doc -%}
+  Link block. Body is the label, or children composed in the template. Blank link = the href param.
+  @param {string} [class] - Classes for the anchor
+  @param {string} [attributes] - Raw attribute passthrough
+  @param {string} [href] - Fallback url when no link is picked
+{%- enddoc -%}
+{%- liquid
+  assign vl_href = link | default: href | default: routes.root_url
+-%}
+<a href="{{ vl_href }}"{% if class != blank %} class="{{ class }}"{% endif %}{% if attributes != blank %} {{ attributes }}{% endif %}>{{ content }}</a>
+{%- schema %}
+{
+  "name": "Link",
+  "settings": [
+    { "type": "url", "id": "link", "label": "Link" }
+  ]
+}
+{% endschema -%}

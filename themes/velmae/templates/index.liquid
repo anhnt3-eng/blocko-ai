@@ -1,13 +1,100 @@
-{% block 'vm-home-hero' %}{% endblock %}
-{% block 'vm-home-bestsellers' %}{% endblock %}
-{% block 'vm-home-categories' %}{% endblock %}
-{% block 'vm-home-shoppable-video' %}{% endblock %}
-{% block 'vm-home-campaign' %}{% endblock %}
-{% block 'vm-home-programs' %}{% endblock %}
-{% block 'vm-home-promise' %}{% endblock %}
+{%- assign hh_title_attrs = 'id="Hero-hero" data-vm-reveal="lines"' -%}
+{%- assign hh_rise = 'data-hero-rise' -%}
+{% block 'vm-home-hero' %}
+  {% block 'vm-text', tag: 'h1', class: 'blko-vm-home-hero-title', attributes: hh_title_attrs %}{{ shop.name }}{% endblock %}
+  {% block 'vm-text', attributes: hh_rise %}Serum, moisturiser and your tint shade in one set. Choose the shade you wear.{% endblock %}
+  {% block 'vm-group', class: 'blko-vm-home-hero-actions', attributes: hh_rise %}{% block 'vm-link', class: 'blko-vm-home-hero-button', href: routes.all_products_collection_url %}Shop now{% endblock %}{% endblock %}
+{% endblock %}
+{%- assign bs_head_attrs = 'data-vm-reveal="up"' -%}
+{%- assign bs_nav_class = 'blko-vm-home-bestsellers-nav' -%}
+{% block 'vm-home-bestsellers' %}
+  {% block 'vm-group', class: 'blko-vm-home-bestsellers-head' %}
+    {% block 'vm-text', tag: 'h2', class: 'blko-vm-home-bestsellers-title', attributes: bs_head_attrs %}Our favourites{% endblock %}
+    {% block 'vm-group', class: bs_nav_class %}
+      {% block 'vm-bestsellers-tabs' %}{% endblock %}
+      {% block 'vm-link', class: 'blko-vm-home-bestsellers-all', href: routes.all_products_collection_url %}Shop all <span aria-hidden="true">→</span>{% endblock %}
+    {% endblock %}
+  {% endblock %}
+  {% block 'vm-bestsellers-shelves' %}{% endblock %}
+{% endblock %}
+{%- assign cat_title_attrs = 'id="Categories-categories"' -%}
+{%- assign cat_head_attrs = 'data-vm-reveal="up"' -%}
+{% block 'vm-home-categories' %}
+  {% block 'vm-group', class: 'blko-vm-home-categories-head', attributes: cat_head_attrs %}
+    {% block 'vm-text', tag: 'h2', class: 'blko-vm-home-categories-title', attributes: cat_title_attrs %}Shop by collection{% endblock %}
+    {% block 'vm-link', class: 'blko-vm-home-categories-all', href: routes.all_products_collection_url %}Shop all<span aria-hidden="true"> →</span>{% endblock %}
+  {% endblock %}
+  {% block 'vm-categories-list' %}{% endblock %}
+{% endblock %}
+{%- assign sv_head_attrs = 'data-vm-reveal="up"' -%}
+{% block 'vm-home-shoppable-video' %}
+  {% block 'vm-group', class: 'blko-vm-home-shoppable-video-head', attributes: sv_head_attrs %}
+    {% block 'vm-group', class: 'blko-vm-home-shoppable-video-intro' %}
+      {% block 'vm-text', tag: 'h2' %}See it on skin{% endblock %}
+      {% block 'vm-text' %}Each clip shows the shade on skin in daylight, with the product right under it.{% endblock %}
+    {% endblock %}
+  {% endblock %}
+  {% block 'vm-video-clips' %}{% endblock %}
+{% endblock %}
+{%- assign hc_title_attrs = 'id="Campaign-campaign" data-vm-reveal="lines"' -%}
+{%- assign hc_link_attrs = 'data-vm-reveal="fade" data-vm-delay="2"' -%}
+{% block 'vm-home-campaign' %}
+  {% block 'vm-text', tag: 'h2', attributes: hc_title_attrs %}Discover the collection{% endblock %}
+  {% block 'vm-link', class: 'blko-vm-home-campaign-link', attributes: hc_link_attrs, href: routes.all_products_collection_url %}Shop now<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg>{% endblock %}
+{% endblock %}
+{%- assign hp_name = 'blko-vm-home-programs-name' -%}
+{%- assign hp_note = 'blko-vm-home-programs-note' -%}
+{% block 'vm-home-programs' %}
+  {% block 'vm-home-programs-card', index: 1, link: '/pages/subscription-program' %}
+    {% block 'vm-text', tag: 'span', class: hp_name %}Our Skin Care Subscription Program{% endblock %}
+    {% block 'vm-text', tag: 'span', class: hp_note %}NEVER MISS A DROP{% endblock %}
+  {% endblock %}
+  {% block 'vm-home-programs-card', index: 2, link: '/pages/stockists' %}
+    {% block 'vm-text', tag: 'span', class: hp_name %}International Retail Partners{% endblock %}
+    {% block 'vm-text', tag: 'span', class: hp_note %}Find Vintner's Daughter at our international retail partners.{% endblock %}
+  {% endblock %}
+  {% block 'vm-home-programs-card', index: 3, link: '/pages/our-story' %}
+    {% block 'vm-text', tag: 'span', class: hp_name %}Vintner’s Daughter Story: Luxury Skincare Rooted in Craft & Nature{% endblock %}
+    {% block 'vm-text', tag: 'span', class: hp_note %}Vintner's Daughter was founded with a singular goal in mind: to create category-defining skincare{% endblock %}
+  {% endblock %}
+{% endblock %}
+{%- assign pm_title_attrs = 'id="Promise-promise"' -%}
+{%- assign pm_intro_attrs = 'data-vm-reveal="up"' -%}
+{%- assign pm_list_attrs = 'role="list" data-vm-reveal="stagger"' -%}
+{%- assign pm_i0 = 'data-promise-item="0"' -%}
+{%- assign pm_i1 = 'data-promise-item="1"' -%}
+{%- assign pm_i2 = 'data-promise-item="2"' -%}
+{% block 'vm-home-promise' %}
+  {% block 'vm-group', class: 'blko-vm-home-promise-intro', attributes: pm_intro_attrs %}
+    {% block 'vm-text', tag: 'h2', class: 'blko-vm-home-promise-title', attributes: pm_title_attrs %}Shades are chosen on skin, in daylight{% endblock %}
+  {% endblock %}
+  <!--media-->
+  {% block 'vm-group', class: 'blko-vm-home-promise-side' %}
+    {% block 'vm-group', tag: 'ol', class: 'blko-vm-home-promise-list', attributes: pm_list_attrs %}
+      {% block 'vm-group', tag: 'li', attributes: pm_i0 %}
+        {% block 'vm-text', tag: 'h3' %}One free shade swap{% endblock %}
+        {% block 'vm-text' %}Swap your tint or concealer shade within 30 days, even if you’ve opened it.{% endblock %}
+      {% endblock %}
+      {% block 'vm-group', tag: 'li', attributes: pm_i1 %}
+        {% block 'vm-text', tag: 'h3' %}$8 toward your tint{% endblock %}
+        {% block 'vm-text' %}Use the code in your sample kit for $8 off your first full-size tint.{% endblock %}
+      {% endblock %}
+      {% block 'vm-group', tag: 'li', attributes: pm_i2 %}
+        {% block 'vm-text', tag: 'h3' %}Ten shades in daylight{% endblock %}
+        {% block 'vm-text' %}Each tint shade was checked on three skin depths in daylight.{% endblock %}
+      {% endblock %}
+    {% endblock %}
+  {% endblock %}
+{% endblock %}
 {%- assign hr_title_attrs = 'id="Home-reviews-reviews"' -%}
 {% block 'vm-home-reviews' %}
   {% block 'vm-text', tag: 'h2', class: 'blko-vm-home-reviews-title', attributes: hr_title_attrs %}{{ 'vm.home_reviews.worn_in_daylight' | t }}{% endblock %}
   {% block 'vm-reviews-list' %}{% endblock %}
 {% endblock %}
-{% block 'vm-app-blog' %}{% endblock %}
+{%- assign ab_head_class = 'vma__head' -%}
+{% block 'vm-app-blog' %}
+  {% block 'vm-group', tag: 'header', class: ab_head_class %}
+    {% block 'vm-text', tag: 'h2', class: 'vma__title' %}From the journal{% endblock %}
+  {% endblock %}
+  {% block 'vm-blog-posts' %}{% endblock %}
+{% endblock %}

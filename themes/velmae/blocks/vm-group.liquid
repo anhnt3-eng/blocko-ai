@@ -1,0 +1,16 @@
+{%- doc -%}
+  Compositional wrapper. Children are composed in the template and arrive as {{ content }}.
+  @param {string} [tag] - HTML tag, default div
+  @param {string} [class] - Classes for the element
+  @param {string} [attributes] - Raw attribute passthrough, e.g. role="list"
+{%- enddoc -%}
+{%- liquid
+  assign vg_tag = tag | default: 'div'
+-%}
+<{{ vg_tag }}{% if class != blank %} class="{{ class }}"{% endif %}{% if attributes != blank %} {{ attributes }}{% endif %}>{{ content }}</{{ vg_tag }}>
+{%- schema %}
+{
+  "name": "Group",
+  "settings": []
+}
+{% endschema -%}
