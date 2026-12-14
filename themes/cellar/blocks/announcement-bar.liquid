@@ -2,12 +2,22 @@
   assign bs = block.settings
   assign ab_text = bs.text | default: shop.brand.slogan | default: '' | strip
   assign ab_dim = ''
-  if ab_text == blank
-    assign ab_text = 'cellar.dim.text' | t
-    assign ab_dim = ' blko-dim'
-  endif
   assign ab_label = bs.link_label | default: '' | strip
   assign ab_url = bs.link_url | default: ''
+  if ab_text == blank
+    for c in collections
+      if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0
+        assign ab_text = 'cellar.announce.collection' | t: title: c.title
+        assign ab_label = 'cellar.announce.shop_now' | t
+        assign ab_url = c.url
+        break
+      endif
+    endfor
+  endif
+  if ab_text == blank
+    assign ab_text = shop.name
+    assign ab_dim = ' blko-dim'
+  endif
 -%}
 {% render 'cellar-asset', file: 'announcement-bar.css' %}
 {% render 'cellar-asset', file: 'dim.css' %}

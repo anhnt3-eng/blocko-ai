@@ -110,8 +110,14 @@
 
   /* home band */
   if (band) {
+    var bandEmpty = function () {
+      var ul = band.querySelector('[data-rband-list]');
+      ul.textContent = '';
+      ul.appendChild(el('li', 'blko-rcard blko-rcard--empty', msg(band, 'empty')));
+      band.classList.add('blko-dim');
+    };
     get(band.getAttribute('data-endpoint'), 'per_page=3&sort=highest').then(function (s) {
-      if (!s.count || !s.reviews.length) return;
+      if (!s.count || !s.reviews.length) return bandEmpty();
       var sum = band.querySelector('[data-rband-sum]');
       band.querySelector('[data-rband-score]').textContent = s.average;
       var st = band.querySelector('[data-rband-stars]');
@@ -134,7 +140,7 @@
         ul.appendChild(li);
       });
       band.hidden = false;
-    }).catch(function () {});
+    }).catch(bandEmpty);
   }
 
   /* write-a-review dialog */

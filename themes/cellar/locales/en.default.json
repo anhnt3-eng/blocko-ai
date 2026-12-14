@@ -143,7 +143,8 @@
       "js_count_one": "{{ n }} review",
       "js_count_other": "{{ n }} reviews",
       "based_one": "Based on {{ n }} review",
-      "based_other": "Based on {{ n }} reviews"
+      "based_other": "Based on {{ n }} reviews",
+      "empty": "No reviews yet."
     },
     "footer": {
       "news_title": "Stay in touch",
@@ -209,8 +210,8 @@
       "wrong": "The password is not correct."
     },
     "dim": {
-      "text": "Add your own text here in the editor.",
-      "title": "Add a title"
+      "text": "More from us soon.",
+      "title": "Coming soon"
     },
     "search_page": {
       "title": "Search results",
@@ -235,6 +236,10 @@
     },
     "collections_list": {
       "title": "Collections"
+    },
+    "announce": {
+      "collection": "{{ title }} is open.",
+      "shop_now": "Shop now"
     }
   }
 }

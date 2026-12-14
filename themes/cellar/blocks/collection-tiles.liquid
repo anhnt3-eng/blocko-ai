@@ -1,6 +1,7 @@
 {%- liquid
   assign bs = block.settings
-  assign ct_title = bs.heading | default: 'cellar.tiles.heading' | t
+  assign ct_title_fb = 'cellar.tiles.heading' | t
+  assign ct_title = bs.heading | default: ct_title_fb
   assign ct_max = bs.count | default: 5 | plus: 0
   assign ct_n = 0
 -%}

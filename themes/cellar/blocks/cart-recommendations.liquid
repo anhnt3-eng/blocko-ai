@@ -1,6 +1,7 @@
 {%- liquid
   assign bs = block.settings
-  assign cr_title = bs.heading | default: 'cellar.product.related' | t
+  assign cr_title_fb = 'cellar.product.related' | t
+  assign cr_title = bs.heading | default: cr_title_fb
   assign cr_n = 0
 -%}
 {%- capture cr_cards -%}

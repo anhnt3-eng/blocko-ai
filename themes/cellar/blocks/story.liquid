@@ -26,9 +26,12 @@
   if st_title == blank or st_text == blank or st_img == blank
     assign st_dim = true
   endif
-  assign st_title = st_title | default: 'cellar.dim.title' | t
-  assign st_text = st_text | default: 'cellar.dim.text' | t
-  assign st_link_label = bs.link_label | default: 'cellar.story.read_more' | t
+  assign st_title_fb = 'cellar.dim.title' | t
+  assign st_title = st_title | default: st_title_fb
+  assign st_text_fb = 'cellar.dim.text' | t
+  assign st_text = st_text | default: st_text_fb
+  assign st_link_label_fb = 'cellar.story.read_more' | t
+  assign st_link_label = bs.link_label | default: st_link_label_fb
   assign st_link_url = bs.link_url | default: st_page.url | default: routes.root_url
 -%}
 {% render 'cellar-asset', file: 'story.css' %}

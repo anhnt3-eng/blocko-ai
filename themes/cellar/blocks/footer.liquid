@@ -7,8 +7,10 @@
   assign ft_about = settings.about_menu
   assign ft_blog_handle = settings.blog_handle | default: 'news'
   assign ft_blog = blogs[ft_blog_handle]
-  assign ft_news_title = bs.news_heading | default: 'cellar.footer.news_title' | t
-  assign ft_news_text = bs.news_text | default: 'cellar.footer.news_text' | t
+  assign ft_news_title_fb = 'cellar.footer.news_title' | t
+  assign ft_news_title = bs.news_heading | default: ft_news_title_fb
+  assign ft_news_text_fb = 'cellar.footer.news_text' | t
+  assign ft_news_text = bs.news_text | default: ft_news_text_fb
   assign ft_tagline = bs.tagline | default: shop.brand.slogan | default: ''
   assign nl_done = false
   assign ft_year = 'now' | date: '%Y'

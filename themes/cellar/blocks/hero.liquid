@@ -16,7 +16,8 @@
     assign h_lead = 'cellar.dim.text' | t
     assign h_lead_dim = true
   endif
-  assign h_btn_label = bs.button_label | default: 'cellar.hero.shop_all' | t
+  assign h_btn_label_fb = 'cellar.hero.shop_all' | t
+  assign h_btn_label = bs.button_label | default: h_btn_label_fb
   assign h_btn_url = bs.button_url | default: routes.all_products_collection_url
   assign h2_coll = bs.second_collection | default: h_set
   assign h_img = bs.image

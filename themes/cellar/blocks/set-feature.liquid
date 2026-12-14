@@ -18,9 +18,12 @@
   if sf_product == blank or sf_title == blank or sf_text == blank or sf_img == blank
     assign sf_dim = true
   endif
-  assign sf_title = sf_title | default: 'cellar.dim.title' | t
-  assign sf_text = sf_text | default: 'cellar.dim.text' | t
-  assign sf_label = bs.button_label | default: 'cellar.set.view' | t
+  assign sf_title_fb = 'cellar.dim.title' | t
+  assign sf_title = sf_title | default: sf_title_fb
+  assign sf_text_fb = 'cellar.dim.text' | t
+  assign sf_text = sf_text | default: sf_text_fb
+  assign sf_label_fb = 'cellar.set.view' | t
+  assign sf_label = bs.button_label | default: sf_label_fb
   assign sf_url = sf_product.url | default: routes.all_products_collection_url
 -%}
 {% render 'cellar-asset', file: 'story.css' %}

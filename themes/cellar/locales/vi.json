@@ -143,7 +143,8 @@
       "js_count_one": "{{ n }} đánh giá",
       "js_count_other": "{{ n }} đánh giá",
       "based_one": "Dựa trên {{ n }} đánh giá",
-      "based_other": "Dựa trên {{ n }} đánh giá"
+      "based_other": "Dựa trên {{ n }} đánh giá",
+      "empty": "Chưa có đánh giá."
     },
     "footer": {
       "news_title": "Giữ liên lạc",
@@ -209,8 +210,8 @@
       "wrong": "Mật khẩu chưa đúng."
     },
     "dim": {
-      "text": "Thêm nội dung của bạn ở đây trong trình chỉnh sửa.",
-      "title": "Thêm tiêu đề"
+      "text": "Sắp có thêm từ chúng tôi.",
+      "title": "Sắp ra mắt"
     },
     "search_page": {
       "title": "Kết quả tìm kiếm",
@@ -235,6 +236,10 @@
     },
     "collections_list": {
       "title": "Bộ sưu tập"
+    },
+    "announce": {
+      "collection": "{{ title }} đã mở.",
+      "shop_now": "Mua ngay"
     }
   }
 }

@@ -1,6 +1,7 @@
 {%- liquid
   assign bs = block.settings
-  assign rp_title = bs.heading | default: 'cellar.product.related' | t
+  assign rp_title_fb = 'cellar.product.related' | t
+  assign rp_title = bs.heading | default: rp_title_fb
   assign rp_pool = collection.products | default: product.collections.first.products
 -%}
 {%- capture rp_cards -%}
