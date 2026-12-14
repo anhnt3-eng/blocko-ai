@@ -1,0 +1,41 @@
+{%- doc -%}
+  A real store photo for a home block that has no data of its own: the Nth available product image
+  (collections.all first, then each collection, since Canvas can return collections.all empty).
+  Shopify placeholder only when the store has no product image at all.
+  @param {image} [image] - Merchant pick, used first
+  @param {number} [index] - Which store image to use (0-based), default 0
+  @param {number} [width] - Rendered width, default 800
+  @param {string} [class] - Class for the img
+{%- enddoc -%}
+{%- liquid
+  assign si_want = index | default: 0
+  assign si_w = width | default: 800
+  assign si_imgs = ''
+  for si_p in collections.all.products limit: 12
+    if si_p.featured_image != blank
+      assign si_imgs = si_imgs | append: si_p.handle | append: ','
+    endif
+  endfor
+  if si_imgs == blank
+    for si_c in collections limit: 8
+      for si_p in si_c.products limit: 6
+        if si_p.featured_image != blank
+          unless si_imgs contains si_p.handle
+            assign si_imgs = si_imgs | append: si_p.handle | append: ','
+          endunless
+        endif
+      endfor
+    endfor
+  endif
+  assign si_list = si_imgs | split: ','
+  assign si_pick = image
+  if si_pick == blank and si_list.size > 0
+    assign si_i = si_want | modulo: si_list.size
+    assign si_pick = all_products[si_list[si_i]].featured_image
+  endif
+-%}
+{%- if si_pick != blank -%}
+  {{- si_pick | image_url: width: si_w | image_tag: width: si_w, loading: 'lazy', alt: '', class: class -}}
+{%- else -%}
+  {{- 'product-1' | placeholder_svg_tag: class -}}
+{%- endif -%}

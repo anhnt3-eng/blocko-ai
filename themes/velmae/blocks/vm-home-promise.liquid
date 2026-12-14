@@ -27,6 +27,7 @@
               {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-medium.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}
 
               {%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-second-skin-tint--jaw-test-deep.webp' %}{%- endcapture -%}{%- if vm_src != blank -%}<img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ vm_src }}" alt="" width="1229" height="1536" loading="lazy">{%- endif -%}{%- endcapture -%}{%- assign hpm_media = hpm_media | strip -%}
+        {%- if settings.home_promise_image != blank -%}{%- capture hpm_media -%}{% render 'vm-shop-image', image: settings.home_promise_image, width: 1000, class: 'blko-vm-home-promise-photo' %}{%- endcapture -%}{%- endif -%}
         {%- if hpm_media != blank -%}<div class="blko-vm-home-promise-media" data-vm-reveal="image">{{ hpm_media }}</div>{%- endif -%}
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
@@ -79,6 +80,7 @@
   <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain">
     <section class="blko-vm-home-promise-inner" aria-label="{{ shop.name | escape }}">
       <div class="blko-vm-home-promise-grid">
+        <div class="blko-vm-home-promise-media">{% render 'vm-shop-image', image: settings.home_promise_image, index: 7, width: 1000, class: 'blko-vm-home-promise-photo' %}</div>
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list">
 {%- for hpm_h in hpm_pol -%}
@@ -100,13 +102,13 @@
 {%- if vm_dim != blank -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
-  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true" inert>
+  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true">
     <section class="blko-vm-home-promise-inner">
       <div class="blko-vm-home-promise-grid">
         <div class="blko-vm-home-promise-intro">
           <h2 class="blko-vm-home-promise-title">Shades are chosen on skin, in daylight</h2>
         </div>
-        <div class="blko-vm-home-promise-media">{{ 'lifestyle-1' | placeholder_svg_tag: 'blko-vm-placeholder blko-vm-home-promise-photo' }}</div>
+        <div class="blko-vm-home-promise-media">{% render 'vm-shop-image', image: settings.home_promise_image, index: 7, width: 800, class: 'blko-vm-placeholder blko-vm-home-promise-photo' %}</div>
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list">
             <li data-promise-item="0">

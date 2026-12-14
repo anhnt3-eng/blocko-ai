@@ -82,7 +82,7 @@
         <div class="blko-vm-home-shoppable-video-media">
             {%- if sv_real and sv_vid != blank -%}{{ sv_vid | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
             {%- elsif sv_real and sv_xvid != blank -%}{{ sv_xvid | external_video_tag }}
-            {%- elsif sv_real and sv_src == blank -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}{%- endif -%}
+            {%- elsif sv_real and sv_src == blank -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{% render 'vm-shop-image', index: 0, width: 800, class: 'blko-vm-placeholder' %}{%- endif -%}
             {%- elsif sv_file != blank -%}{{ sv_file | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
             {%- else -%}<video src="{{ sv_src | escape }}"{% if sv_product.featured_image != blank %} poster="{{ sv_product.featured_image | image_url: width: 540 }}"{% endif %} muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>{%- endif -%}
             <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
@@ -141,7 +141,7 @@
 {%- if vm_dim != blank -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-home-shoppable-video.css' %}
-  <div data-blko-block="vm-home-shoppable-video" class="blko-vm-home-shoppable-video blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true" inert>
+  <div data-blko-block="vm-home-shoppable-video" class="blko-vm-home-shoppable-video blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true">
     <div class="blko-vm-home-shoppable-video-inner">
       <div class="blko-vm-home-shoppable-video-head">
         <div class="blko-vm-home-shoppable-video-intro" >
@@ -151,28 +151,28 @@
       </div>
       <div class="blko-vm-home-shoppable-video-track">
         <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="0" data-active>
-          <div class="blko-vm-home-shoppable-video-media">{{ 'lifestyle-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}</div>
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 1, width: 800, class: 'blko-vm-placeholder' %}</div>
           <div class="blko-vm-home-shoppable-video-product">
             <span class="blko-vm-home-shoppable-video-product-link">
-              {{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}
+              {% render 'vm-shop-image', index: 2, width: 800, class: 'blko-vm-placeholder' %}
               <span><strong>Second skin tint</strong><span class="blko-vm-home-shoppable-video-shade">05 Medium cool</span><span>$38</span></span>
             </span>
           </div>
         </article>
         <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="1">
-          <div class="blko-vm-home-shoppable-video-media">{{ 'lifestyle-2' | placeholder_svg_tag: 'blko-vm-placeholder' }}</div>
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 3, width: 800, class: 'blko-vm-placeholder' %}</div>
           <div class="blko-vm-home-shoppable-video-product">
             <span class="blko-vm-home-shoppable-video-product-link">
-              {{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}
+              {% render 'vm-shop-image', index: 4, width: 800, class: 'blko-vm-placeholder' %}
               <span><strong>Soft cover concealer</strong><span class="blko-vm-home-shoppable-video-shade">C1 Fair</span><span>$28</span></span>
             </span>
           </div>
         </article>
         <article class="blko-vm-home-shoppable-video-card" data-clip data-pos="2">
-          <div class="blko-vm-home-shoppable-video-media">{{ 'lifestyle-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}</div>
+          <div class="blko-vm-home-shoppable-video-media">{% render 'vm-shop-image', index: 5, width: 800, class: 'blko-vm-placeholder' %}</div>
           <div class="blko-vm-home-shoppable-video-product">
             <span class="blko-vm-home-shoppable-video-product-link">
-              {{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}
+              {% render 'vm-shop-image', index: 6, width: 800, class: 'blko-vm-placeholder' %}
               <span><strong>Cheek and lip balm</strong><span class="blko-vm-home-shoppable-video-shade">Rosewood</span><span>$26</span></span>
             </span>
           </div>

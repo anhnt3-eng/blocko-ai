@@ -12,7 +12,7 @@
     const inner = root.querySelector('.blko-vm-home-reviews-inner');
     const photo = root.querySelector('template[data-vm-dim-photo]');
     if (inner && photo && !inner.querySelector('.blko-vm-home-reviews-photo')) { inner.appendChild(photo.content.cloneNode(true)); inner.classList.remove('blko-vm-home-reviews-inner--text'); }
-    root.classList.add('blko-vm-dim'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('inert', '');
+    root.classList.add('blko-vm-dim'); root.setAttribute('aria-hidden', 'true');
     return true;
   };
   const rated = () => {

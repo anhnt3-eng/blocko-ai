@@ -226,6 +226,12 @@
         "label": "Home promise: heading"
       },
       {
+        "type": "image_picker",
+        "id": "home_promise_image",
+        "label": "Home promise: image",
+        "info": "Blank = a product photo from the store"
+      },
+      {
         "type": "text",
         "id": "home_promise_claim_title",
         "label": "Home promise: extra claim title",
