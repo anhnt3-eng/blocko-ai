@@ -117,7 +117,7 @@
         {%- if ft_about.links.size > 0 -%}
           {%- for link in ft_about.links -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endfor -%}
         {%- else -%}
-          {%- if ft_story != nil -%}<li><a href="{{ ft_story.url }}">{{ ft_story.title | escape_once }}</a></li>{%- endif -%}
+          {%- if ft_story != nil -%}<li><a href="{{ ft_story.url }}">{{ 'cellar.footer.our_story' | t }}</a></li>{%- endif -%}
           {%- if ft_blog != nil -%}<li><a href="{{ ft_blog.url }}">{{ ft_blog.title | escape_once }}</a></li>{%- endif -%}
         {%- endif -%}
       </ul>
