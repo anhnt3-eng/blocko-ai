@@ -6,6 +6,8 @@
 .blko-nav { display: none; min-width: 0; }
 .blko-nav ul { display: flex; flex-wrap: nowrap; gap: var(--space-6); }
 .blko-nav li { flex: none; }
+/* no script (Canvas edit view renders without JS): links that do not fit wrap to a clipped second row */
+.blko-nav:not(.is-fit) ul { flex-wrap: wrap; max-height: var(--tap); overflow: hidden; }
 .blko-nav a { display: inline-flex; white-space: nowrap; align-items: center; min-height: var(--tap); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .blko-nav a:hover, .blko-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .blko-count { position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-content: center; background: var(--blko-btn); color: var(--blko-btn-text); border-radius: 9px; font-size: 11px; font-weight: 600; line-height: 1; }

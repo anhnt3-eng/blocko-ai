@@ -47,6 +47,7 @@
     list.appendChild(more);
     var fit = function () {
       if (!nav.offsetParent) return;
+      nav.classList.add('is-fit');
       det.open = false;
       items.forEach(function (li, i) { li.hidden = false; clones[i].hidden = true; });
       more.hidden = true;
