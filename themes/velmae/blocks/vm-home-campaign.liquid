@@ -1,7 +1,16 @@
 {%- liquid
-  assign hc_title = settings.home_campaign_title | default: 'vm.home_campaign.the_one_that_disappears' | t
-  assign hc_text = settings.home_campaign_text | default: 'vm.home_campaign.sheer_tint_with_a_soft' | t
-  assign hc_label = settings.home_campaign_cta_label | default: 'vm.home_campaign.shop_the_tint' | t
+  assign hc_title = settings.home_campaign_title
+  if hc_title == blank
+    assign hc_title = 'vm.home_campaign.the_one_that_disappears' | t
+  endif
+  assign hc_text = settings.home_campaign_text
+  if hc_text == blank
+    assign hc_text = 'vm.home_campaign.sheer_tint_with_a_soft' | t
+  endif
+  assign hc_label = settings.home_campaign_cta_label
+  if hc_label == blank
+    assign hc_label = 'vm.home_campaign.shop_the_tint' | t
+  endif
   assign hc_url = settings.home_campaign_product.url
   if hc_url == blank
     assign hc_pick = settings.home_campaign_collection.handle

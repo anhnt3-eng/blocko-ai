@@ -5,11 +5,11 @@
   if block.settings.blog_handle != blank and blogs[block.settings.blog_handle] != blank
     assign ab_blog = blogs[block.settings.blog_handle]
   endif
-  assign ab_heading = block.settings.heading
+  assign ab_heading = settings.home_blog_title | default: block.settings.heading
   if ab_heading == blank
     assign ab_heading = 'vm.app_blog.heading' | t
   endif
-  assign ab_lede = block.settings.lede
+  assign ab_lede = settings.home_blog_text | default: block.settings.lede
   assign ab_count = ab_blog.articles_count | plus: 0
 -%}
 {%- if ab_count > 0 -%}

@@ -13,7 +13,7 @@
 {% render 'vm-asset', file: 'blko-vm-home-categories.css' %}
 <div class="shopify-section"><section class="blko-vm-home-categories blko-vm-section blko-vm-scheme-porcelain" aria-labelledby="Categories-categories">
   <div class="blko-vm-container">
-    <div class="blko-vm-home-categories-head" data-vm-reveal="up"><h2 class="blko-vm-home-categories-title" id="Categories-categories">{{ 'vm.home_categories.heading' | t }}</h2><a class="blko-vm-home-categories-all" href="{{ routes.all_products_collection_url }}">{{ 'blko_vm.shop_all' | t }}<span aria-hidden="true"> →</span></a>
+    <div class="blko-vm-home-categories-head" data-vm-reveal="up"><h2 class="blko-vm-home-categories-title" id="Categories-categories">{%- if settings.home_categories_title != blank -%}{{ settings.home_categories_title | escape_once }}{%- else -%}{{ 'vm.home_categories.heading' | t }}{%- endif -%}</h2><a class="blko-vm-home-categories-all" href="{{ routes.all_products_collection_url }}">{%- if settings.home_categories_all_label != blank -%}{{ settings.home_categories_all_label | escape_once }}{%- else -%}{{ 'blko_vm.shop_all' | t }}{%- endif -%}<span aria-hidden="true"> →</span></a>
     </div>
     <ul class="blko-vm-cats-list" role="list" style="--n: {{ cat_rows.size }};">
       {%- for cat_row in cat_rows -%}

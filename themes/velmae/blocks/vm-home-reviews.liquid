@@ -28,10 +28,10 @@
 {% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-home-reviews.js' %}
-  <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true"{% if vm_dim != blank %} data-dim-preview{% endif %} data-star="{{ hr_star | escape }}" data-verified="{{ 'vm.home_reviews.verified' | t | escape }}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
+  <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true"{% if vm_dim != blank %} data-dim-preview{% endif %} data-star="{{ hr_star | escape }}" data-verified="{%- if settings.home_reviews_verified_label != blank -%}{{ settings.home_reviews_verified_label | escape }}{%- else -%}{{ 'vm.home_reviews.verified' | t }}{%- endif -%}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
     <div class="blko-vm-home-reviews-inner">
       <div class="blko-vm-home-reviews-body">
-        <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title">{{ 'vm.home_reviews.worn_in_daylight' | t }}</h2>
+        <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title">{%- if settings.home_reviews_title != blank -%}{{ settings.home_reviews_title | escape_once }}{%- else -%}{{ 'vm.home_reviews.worn_in_daylight' | t }}{%- endif -%}</h2>
         <ul class="blko-vm-home-reviews-list" role="list" data-vm-reviews>{%- for n in (1..3) -%}<li class="blko-vm-c-skel" data-vm-skeleton aria-hidden="true"></li>{%- endfor -%}</ul>
       </div>
         <figure class="blko-vm-home-reviews-photo" data-vm-reveal="image">{{ hr_photo_html }}</figure>

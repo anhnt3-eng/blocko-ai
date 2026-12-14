@@ -102,7 +102,7 @@
               <div class="blko-vm-home-shoppable-video-picker" id="shoppable-video-clip-{{ forloop.index }}-picker" data-video-picker hidden>
   {%- assign sv_chip_id = forloop.index | prepend: 'shoppable-video-clip-' | append: '-shades' -%}
   {% render 'blko-vm-shade-chips', product: sv_product, id: sv_chip_id, variant: sv_variant %}
-                <button type="button" class="blko-vm-button" data-video-confirm>{{ 'vm.home_shoppable_video.add_selected_shade' | t }}</button>
+                <button type="button" class="blko-vm-button" data-video-confirm>{%- if settings.home_video_add_label != blank -%}{{ settings.home_video_add_label | escape_once }}{%- else -%}{{ 'vm.home_shoppable_video.add_selected_shade' | t }}{%- endif -%}</button>
               </div>
             <p role="status" data-video-status></p>
           </div>
@@ -119,8 +119,8 @@
       <div class="blko-vm-home-shoppable-video-head" data-vm-reveal="up">
         
           <div class="blko-vm-home-shoppable-video-intro">
-            <h2>{{ 'vm.home_shoppable_video.see_it_on_skin' | t }}</h2>
-            {%- assign sv_intro = 'vm.home_shoppable_video.each_clip_shows_the_shade' | t -%}{%- if sv_intro != blank -%}<p>{{ sv_intro }}</p>{%- endif -%}
+            <h2>{%- if settings.home_video_title != blank -%}{{ settings.home_video_title | escape_once }}{%- else -%}{{ 'vm.home_shoppable_video.see_it_on_skin' | t }}{%- endif -%}</h2>
+            {%- assign sv_intro = settings.home_video_text -%}{%- if sv_intro == blank -%}{%- assign sv_intro = 'vm.home_shoppable_video.each_clip_shows_the_shade' | t -%}{%- endif -%}{%- if sv_intro != blank -%}<p>{{ sv_intro | escape_once }}</p>{%- endif -%}
           </div>
         
       </div>
@@ -145,8 +145,8 @@
     <div class="blko-vm-home-shoppable-video-inner">
       <div class="blko-vm-home-shoppable-video-head">
         <div class="blko-vm-home-shoppable-video-intro" >
-          <h2>See it on skin</h2>
-          <p>Each clip shows the shade on skin in daylight, with the product right under it.</p>
+          <h2>{{ settings.home_video_title | default: 'See it on skin' | escape_once }}</h2>
+          <p>{{ settings.home_video_text | default: 'Each clip shows the shade on skin in daylight, with the product right under it.' | escape_once }}</p>
         </div>
       </div>
       <div class="blko-vm-home-shoppable-video-track">

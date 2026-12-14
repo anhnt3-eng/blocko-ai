@@ -1,7 +1,10 @@
 {%- liquid
   assign hpm_claim_title = settings.home_promise_claim_title
   assign hpm_claim_text = settings.home_promise_claim_text
-  assign hpm_title = settings.home_promise_title | default: 'vm.home_promise.shades_are_chosen_on_skin' | t
+  assign hpm_title = settings.home_promise_title
+  if hpm_title == blank
+    assign hpm_title = 'vm.home_promise.shades_are_chosen_on_skin' | t
+  endif
   assign hpm_days = settings.shade_swap_days | default: 0 | plus: 0
   assign hpm_credit = settings.sample_kit_credit | default: 0 | plus: 0
   assign hpm_credit_money = hpm_credit | times: 100 | money_without_trailing_zeros
@@ -33,15 +36,15 @@
           <ol class="blko-vm-home-promise-list" role="list" data-vm-reveal="stagger">
 {%- if hpm_days > 0 -%}
                 <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{{ 'vm.home_promise.one_free_shade_swap' | t }}</h3>
-                  <p>{{ 'vm.home_promise.swap_your_tint_or_concealer' | t: days: hpm_days }}</p>
+                  <h3>{%- if settings.home_promise_swap_title != blank -%}{{ settings.home_promise_swap_title | escape_once }}{%- else -%}{{ 'vm.home_promise.one_free_shade_swap' | t }}{%- endif -%}</h3>
+                  <p>{%- if settings.home_promise_swap_text != blank -%}{{ settings.home_promise_swap_text | escape_once }}{%- else -%}{{ 'vm.home_promise.swap_your_tint_or_concealer' | t: days: hpm_days }}{%- endif -%}</p>
                 </li>
 {%- assign hpm_i = hpm_i | plus: 1 -%}
 {%- endif -%}
 {%- if hpm_credit > 0 -%}
                 <li data-promise-item="{{ hpm_i }}" >
-                  <h3>{{ 'vm.home_promise.8_toward_your_tint' | t: amount: hpm_credit_money }}</h3>
-                  <p>{{ 'vm.home_promise.use_the_code_in_your' | t: amount: hpm_credit_money }}</p>
+                  <h3>{%- if settings.home_promise_credit_title != blank -%}{{ settings.home_promise_credit_title | escape_once }}{%- else -%}{{ 'vm.home_promise.8_toward_your_tint' | t: amount: hpm_credit_money }}{%- endif -%}</h3>
+                  <p>{%- if settings.home_promise_credit_text != blank -%}{{ settings.home_promise_credit_text | escape_once }}{%- else -%}{{ 'vm.home_promise.use_the_code_in_your' | t: amount: hpm_credit_money }}{%- endif -%}</p>
                 </li>
 {%- assign hpm_i = hpm_i | plus: 1 -%}
 {%- endif -%}
@@ -106,22 +109,22 @@
     <section class="blko-vm-home-promise-inner">
       <div class="blko-vm-home-promise-grid">
         <div class="blko-vm-home-promise-intro">
-          <h2 class="blko-vm-home-promise-title">Shades are chosen on skin, in daylight</h2>
+          <h2 class="blko-vm-home-promise-title">{{ settings.home_promise_title | default: 'Shades are chosen on skin, in daylight' | escape_once }}</h2>
         </div>
         <div class="blko-vm-home-promise-media">{% render 'vm-shop-image', image: settings.home_promise_image, index: 7, width: 800, class: 'blko-vm-placeholder blko-vm-home-promise-photo' %}</div>
         <div class="blko-vm-home-promise-side">
           <ol class="blko-vm-home-promise-list" role="list">
             <li data-promise-item="0">
-              <h3>One free shade swap</h3>
-              <p>Swap your tint or concealer shade within 30 days, even if you’ve opened it.</p>
+              <h3>{{ settings.home_promise_swap_title | default: 'One free shade swap' | escape_once }}</h3>
+              <p>{{ settings.home_promise_swap_text | default: 'Swap your tint or concealer shade within 30 days, even if you’ve opened it.' | escape_once }}</p>
             </li>
             <li data-promise-item="1">
-              <h3>$8 toward your tint</h3>
-              <p>Use the code in your sample kit for $8 off your first full-size tint.</p>
+              <h3>{{ settings.home_promise_credit_title | default: '$8 toward your tint' | escape_once }}</h3>
+              <p>{{ settings.home_promise_credit_text | default: 'Use the code in your sample kit for $8 off your first full-size tint.' | escape_once }}</p>
             </li>
             <li data-promise-item="2">
-              <h3>Ten shades in daylight</h3>
-              <p>Each tint shade was checked on three skin depths in daylight.</p>
+              <h3>{{ settings.home_promise_claim_title | default: 'Ten shades in daylight' | escape_once }}</h3>
+              <p>{{ settings.home_promise_claim_text | default: 'Each tint shade was checked on three skin depths in daylight.' | escape_once }}</p>
             </li>
           </ol>
         </div>

@@ -255,6 +255,114 @@
         "label": "Home promise: extra claim text"
       },
       {
+        "type": "text",
+        "id": "home_bestsellers_title",
+        "label": "Home shelves: heading",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_bestsellers_all_label",
+        "label": "Home shelves: shop all link label",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_categories_title",
+        "label": "Home categories: heading",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_categories_all_label",
+        "label": "Home categories: shop all link label",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_video_title",
+        "label": "Home videos: heading",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "textarea",
+        "id": "home_video_text",
+        "label": "Home videos: intro text",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_video_add_label",
+        "label": "Home videos: add to cart button label",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_programs_finder_title",
+        "label": "Home programmes: shade finder title",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_programs_finder_text",
+        "label": "Home programmes: shade finder text",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_promise_swap_title",
+        "label": "Home promise: shade swap title",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "textarea",
+        "id": "home_promise_swap_text",
+        "label": "Home promise: shade swap text",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_promise_credit_title",
+        "label": "Home promise: sample credit title",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "textarea",
+        "id": "home_promise_credit_text",
+        "label": "Home promise: sample credit text",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_reviews_title",
+        "label": "Home reviews: heading",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_reviews_verified_label",
+        "label": "Home reviews: verified label",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_blog_title",
+        "label": "Home blog: heading",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_blog_text",
+        "label": "Home blog: intro text",
+        "info": "Blank = theme default text"
+      },
+      {
+        "type": "text",
+        "id": "home_announcement_cta_label",
+        "label": "Home announcement: button label",
+        "info": "Blank = theme default text"
+      },
+      {
         "type": "product",
         "id": "bundle_product",
         "label": "Bundle offer product",

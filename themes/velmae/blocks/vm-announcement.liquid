@@ -24,7 +24,7 @@
   <aside data-blko-block="vm-announcement" class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent" aria-label="{{ 'vm.announcement.store_announcement' | t }}">
     <div class="blko-vm-container blko-vm-announcement-inner">
       <p>{{ ann_text }}</p>
-      <button type="button" popovertarget="blko-vm-offers-panel" class="blko-vm-announcement-link">{{ 'vm.announcement.view_offers' | t }} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></button>
+      <button type="button" popovertarget="blko-vm-offers-panel" class="blko-vm-announcement-link">{%- if settings.home_announcement_cta_label != blank -%}{{ settings.home_announcement_cta_label | escape_once }}{%- else -%}{{ 'vm.announcement.view_offers' | t }}{%- endif -%} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></button>
     </div>
   </aside>
 {%- else -%}
@@ -46,7 +46,7 @@
   <aside data-blko-block="vm-announcement" class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent blko-vm-dim" aria-hidden="true">
     <div class="blko-vm-container blko-vm-announcement-inner">
       <p>Free shipping over $45 and a free shade swap within 30 days</p>
-      <span class="blko-vm-announcement-link">View offers <span aria-hidden="true">→</span></span>
+      <span class="blko-vm-announcement-link">{{ settings.home_announcement_cta_label | default: 'View offers' | escape_once }} <span aria-hidden="true">→</span></span>
     </div>
   </aside>
 {%- endif -%}
