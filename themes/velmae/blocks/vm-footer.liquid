@@ -5,6 +5,11 @@
   assign ft_menu_handle = settings.footer_menu | default: 'footer'
   assign ft_menu = linklists[ft_menu_handle]
   assign ft_urls = ft_menu.links | map: 'url' | join: ' '
+  for ft_top in ft_menu.links
+    for ft_child in ft_top.links
+      assign ft_urls = ft_urls | append: ' ' | append: ft_child.url
+    endfor
+  endfor
   assign ft_journal = blank
   if blogs.news != blank
     unless ft_urls contains blogs.news.url
@@ -88,7 +93,7 @@
       <small class="blko-vm-footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape_once }}</small>
       <nav class="blko-vm-footer-legal" aria-label="{{ 'vm.footer.store_policies' | t }}">
         <ul role="list">
-          {%- for p in shop.policies -%}<li><a href="{{ p.url }}">{{ p.title | escape_once }}</a></li>{%- endfor -%}
+          {%- for p in shop.policies -%}{%- unless ft_urls contains p.url -%}<li><a href="{{ p.url }}">{{ p.title | escape_once }}</a></li>{%- endunless -%}{%- endfor -%}
           {%- if shop.privacy_policy != blank -%}
             <li><a href="{{ shop.privacy_policy.url }}" data-vm-cookie-trigger>{{ 'vm.footer.cookie_settings' | t }}</a></li>
           {%- endif -%}

@@ -92,3 +92,5 @@ html[data-vm-nopop] .vma-dock{display:none}
 .vma__pill{white-space:nowrap}
 .vma__cols>*{min-width:0}
 .vma__choice small{white-space:nowrap}
+/* Home journal: same page container as the other home blocks. */
+.vma[data-blko-app="blog"] .vma__wrap { width: min(calc(100% - 2 * var(--blko-vm-margin)), var(--blko-vm-page-width, 1400px)); max-width: none; padding-inline: 0; }

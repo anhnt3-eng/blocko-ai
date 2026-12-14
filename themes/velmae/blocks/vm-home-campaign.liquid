@@ -11,12 +11,14 @@
     assign hc_url = collections[hc_handle].url | default: routes.all_products_collection_url
   endif
 -%}
-{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', override: settings.home_campaign_image %}{%- endcapture -%}
+{%- capture vm_src -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 1600, override: settings.home_campaign_image %}{%- endcapture -%}
+{%- capture vm_src_m -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 1000, override: settings.home_campaign_image %}{%- endcapture -%}
+{%- capture vm_src_l -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--home--hero.webp', width: 2000, override: settings.home_campaign_image %}{%- endcapture -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-campaign.css' %}<section data-blko-block="vm-home-campaign" class="blko-vm-home-campaign blko-vm-scheme-porcelain" aria-labelledby="Campaign-campaign">
   <div class="blko-vm-home-campaign-frame blko-vm-home-campaign-frame--left blko-vm-home-campaign-frame--dark{% if vm_src == blank %} blko-vm-home-campaign-frame--no-media{% endif %}" style="--blko-vm-campaign-focal: 66% 55%; --blko-vm-campaign-focal-mobile: 84% 50%;">
     {%- if vm_src != blank -%}
     <div class="blko-vm-home-campaign-media" data-vm-reveal="image">
-      <picture class="blko-vm-home-campaign-photo"><img src="{{ vm_src }}" alt="{{ hc_title | escape }}" width="1536" height="864" loading="lazy" fetchpriority="auto"></picture>
+      <picture class="blko-vm-home-campaign-photo"><img src="{{ vm_src }}" srcset="{{ vm_src_m }} 1000w, {{ vm_src }} 1600w, {{ vm_src_l }} 2000w" sizes="100vw" alt="{{ hc_title | escape }}" width="1536" height="864" loading="lazy" fetchpriority="auto"></picture>
     </div>
     {%- endif -%}
     <div class="blko-vm-home-campaign-copy">

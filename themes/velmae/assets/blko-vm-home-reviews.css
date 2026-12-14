@@ -1,6 +1,6 @@
 /* Worn in daylight: a list of written reviews with the shade each customer wears, beside one portrait photo. */
 .blko-vm-home-reviews { --blko-vm-home-pad: clamp(24px, 2.5vw, 40px); --blko-vm-own-gutter: clamp(16px, 1.7vw, 24px); padding-block: var(--blko-vm-home-pad); }
-.blko-vm-home-reviews-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; width: min(1400px, 100% - 2 * var(--blko-vm-own-gutter)); margin-inline: auto; }
+.blko-vm-home-reviews-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; width: min(calc(100% - 2 * var(--blko-vm-margin)), var(--blko-vm-page-width, 1400px)); margin-inline: auto; }
 .blko-vm-home-reviews-inner--text { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
 .blko-vm-home-reviews-body { padding-inline: clamp(0px, 2vw, 32px); }
 .blko-vm-home-reviews-title { margin: 0 0 clamp(20px, 2.4vw, 32px); font: 400 clamp(36px, 3.6vw, 56px)/1.04 var(--blko-vm-font-heading); letter-spacing: -.01em; text-wrap: balance; }

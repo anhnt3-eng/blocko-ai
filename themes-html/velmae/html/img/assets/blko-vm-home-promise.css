@@ -4,7 +4,7 @@
   /* A compact block centred on the page: a ~700px square photo and a narrow list close beside it (about 1000px in all).
      The photo also shrinks so headline + photo + list fit one 1440x900 screen. */
   --vm-promise-photo: min(700px, 56vw, calc(100svh - 236px)); }
-.blko-vm-home-promise-inner { width: min(1400px, 100% - 2 * var(--blko-vm-own-gutter)); margin-inline: auto; }
+.blko-vm-home-promise-inner { width: min(calc(100% - 2 * var(--blko-vm-margin)), var(--blko-vm-page-width, 1400px)); margin-inline: auto; }
 .blko-vm-home-promise-grid { display: grid; grid-template-columns: var(--vm-promise-photo) minmax(0, var(--vm-promise-side)); justify-content: center; column-gap: clamp(28px, 2.6vw, 40px); row-gap: clamp(24px, 2.4vw, 36px); }
 .blko-vm-home-promise-intro { grid-column: 1; display: grid; justify-items: center; gap: 16px; text-align: center; }
 .blko-vm-home-promise-media { grid-column: 1; }

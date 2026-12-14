@@ -4,7 +4,7 @@
 .blko-vm-home-shoppable-video { display: block; overflow-x: clip; padding-block: var(--blko-vm-home-pad); --blko-vm-home-pad: clamp(24px, 2.5vw, 40px); --blko-vm-own-gutter: clamp(16px, 1.7vw, 24px); --color-accent: var(--color-text);
   --vm-cf-w: clamp(300px, 32vw, 480px); --vm-cf-side: .72; --vm-cf-gap: clamp(20px, 2.2vw, 32px); --vm-cf-step: calc(var(--vm-cf-w) * (1 + var(--vm-cf-side)) / 2 + var(--vm-cf-gap));
   --vm-cf-dur: 500ms; --vm-cf-ease: cubic-bezier(.22, 1, .36, 1); }
-.blko-vm-home-shoppable-video-inner { width: min(1400px, 100% - 2 * var(--blko-vm-own-gutter)); margin-inline: auto; }
+.blko-vm-home-shoppable-video-inner { width: min(calc(100% - 2 * var(--blko-vm-margin)), var(--blko-vm-page-width, 1400px)); margin-inline: auto; }
 .blko-vm-home-shoppable-video-head { display: flex; justify-content: center; margin-bottom: clamp(24px, 2.6vw, 40px); text-align: center; }
 .blko-vm-home-shoppable-video-intro { display: grid; justify-items: center; gap: 12px; }
 .blko-vm-home-shoppable-video h2 { margin: 0; font: 400 clamp(36px, 3.8vw, 56px)/1.02 var(--blko-vm-font-heading); letter-spacing: -.01em; }

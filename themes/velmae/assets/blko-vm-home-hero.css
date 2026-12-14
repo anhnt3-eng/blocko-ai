@@ -1,6 +1,7 @@
 /* Campaign hero: a nearly full-bleed rounded photo frame with the heading top left. */
-.blko-vm-home-hero { --blko-vm-frame-gutter: clamp(12px, 1.25vw, 24px); padding: var(--blko-vm-frame-gutter) var(--blko-vm-frame-gutter) 0; background: var(--color-background); color: var(--color-text); }
+.blko-vm-home-hero { --blko-vm-frame-gutter: clamp(12px, 1.25vw, 24px); padding: var(--blko-vm-frame-gutter) 0 0; background: var(--color-background); color: var(--color-text); }
 .blko-vm-home-hero-frame {
+  width: min(calc(100% - 2 * var(--blko-vm-margin)), var(--blko-vm-page-width, 1400px)); margin-inline: auto;
   position: relative; isolation: isolate; overflow: hidden;
   min-height: clamp(520px, 49vw, 940px);
   border-radius: var(--blko-vm-radius-image, 8px);
@@ -19,7 +20,7 @@
 /* Copy reads on a scrim of its own pair (ink on bg, or bg on ink) that covers only the text column (copy is at most 46% wide) and fades out by 72%, so the photo stays clear on the right and the copy keeps 4.5:1 on the brightest pixel. */
 .blko-vm-home-hero--dark .blko-vm-home-hero-media::after, .blko-vm-home-hero--light .blko-vm-home-hero-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--wash) 72%, transparent) 0, color-mix(in srgb, var(--wash) 72%, transparent) 50%, transparent 72%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--wash) 58%, transparent) 0, color-mix(in srgb, var(--wash) 40%, transparent) 30%, transparent 56%);
 }
 .blko-vm-home-hero--dark { --wash: var(--blko-bg); }
 .blko-vm-home-hero--light { --wash: var(--blko-ink); }
@@ -44,7 +45,7 @@ html.vm-motion .blko-vm-home-hero .blko-vm-home-hero-actions { animation-delay: 
 html.vm-motion .blko-vm-home-hero-photo { animation: blko-vm-hero-settle 1800ms cubic-bezier(.22,.61,.36,1) both; }
 
 @media (max-width: 749px) {
-  .blko-vm-home-hero-frame { display: flex; flex-direction: column; min-height: 0; background: var(--color-card); }
+  .blko-vm-home-hero-frame { width: auto; margin-inline: var(--blko-vm-margin); display: flex; flex-direction: column; min-height: 0; background: var(--color-card); }
   .blko-vm-home-hero-media { position: relative; z-index: auto; order: 2; aspect-ratio: 4 / 5; }
   .blko-vm-home-hero-drift { inset: -14px 0; }
   .blko-vm-home-hero-photo { object-position: 70% center; }
