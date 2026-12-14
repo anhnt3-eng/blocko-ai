@@ -29,4 +29,4 @@ HTML = themes-html/velmae/html on a local server. Canvas = theme 169655369798, p
 
 | Behaviour | HTML | Result |
 |---|---|---|
-| Homepage block whose store data is missing (announcement, hero subtitle, shoppable video, programs, promise, reviews) | HTML shows full demo data, so `.blko-vm-dim` is never set here. Liquid in the theme editor / Canvas (`request.design_mode`, snippet `vm-dim-gate`) renders the same markup with this demo text on a faded, inert copy (`opacity .35`, grayscale, `aria-hidden`, `inert`). Live storefront still hides the block | PASS |
+| Homepage block whose store data is missing (announcement, hero subtitle, shoppable video, programs, promise, reviews) | HTML shows full demo data, so `.blko-vm-dim` is never set here. Liquid always renders the same layout with neutral Shopify placeholders and skeleton bars (no product, price or claim) on a faded, inert copy (`opacity .35`, grayscale, `aria-hidden`, `inert`; snippet `vm-dim-gate` is the single switch). Never hidden | PASS |

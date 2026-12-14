@@ -1,5 +1,5 @@
 /* Home reviews from the Blocko proxy (data-endpoint = {root}apps/blocko/reviews). Theme-only file, no HTML twin (the HTML page shows mock cards).
-   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or the whole section hides on empty and on error (in the theme editor / Canvas, data-dim-preview: the dimmed demo list shows instead). */
+   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or the dimmed skeleton preview shows on empty and on error (never hidden; the section only hides if the Liquid carries no preview). */
 (() => {
   const root = document.querySelector('[data-blko-block="vm-home-reviews"][data-endpoint]');
   if (!root) return;
@@ -15,7 +15,7 @@
     root.classList.add('blko-vm-dim'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('inert', '');
     return true;
   };
-  const hide = () => { done(); if (root.hasAttribute('data-dim-preview') && dim()) return; root.hidden = true; };
+  const hide = () => { done(); if (!dim()) root.hidden = true; };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   fetch(root.dataset.endpoint + '?per_page=24', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then((r) => { if (!r.ok) throw new Error('reviews'); return r.json(); })
