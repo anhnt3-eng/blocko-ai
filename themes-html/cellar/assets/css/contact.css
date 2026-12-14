@@ -8,6 +8,7 @@
 .blko-contact__list a { color: var(--blko-link); text-decoration: underline; text-underline-offset: 3px; }
 .blko-contact__form .blko-form-done { max-width: 560px; }
 @media (min-width: 900px) { .blko-contact__in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-9); align-items: start; } }
+
 .blko-contact__policy { margin-top: var(--space-5); color: var(--blko-body); font-size: var(--text-sm); line-height: 1.7; }
 .blko-contact__policy > * + * { margin-top: var(--space-3); }
 .blko-contact__policy a { text-decoration: underline; text-underline-offset: 3px; }
