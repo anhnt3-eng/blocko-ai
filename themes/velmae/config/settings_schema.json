@@ -221,6 +221,18 @@
         "label": "Home programmes: product row"
       },
       {
+        "type": "image_picker",
+        "id": "home_programs_image",
+        "label": "Home programmes: large image",
+        "info": "Blank = a product photo from the store"
+      },
+      {
+        "type": "image_picker",
+        "id": "home_reviews_image",
+        "label": "Home reviews: image",
+        "info": "Blank = a product photo from the store"
+      },
+      {
         "type": "text",
         "id": "home_promise_title",
         "label": "Home promise: heading"
