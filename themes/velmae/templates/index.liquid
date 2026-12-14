@@ -45,15 +45,15 @@
 {%- assign hp_name = 'blko-vm-home-programs-name' -%}
 {%- assign hp_note = 'blko-vm-home-programs-note' -%}
 {% block 'vm-home-programs' %}
-  {% block 'vm-home-programs-card', index: 1, link: '/pages/subscription-program' %}
+  {% block 'vm-home-programs-card', index: 1, href: '/pages/subscription-program' %}
     {% block 'vm-text', tag: 'span', class: hp_name %}Our Skin Care Subscription Program{% endblock %}
     {% block 'vm-text', tag: 'span', class: hp_note %}NEVER MISS A DROP{% endblock %}
   {% endblock %}
-  {% block 'vm-home-programs-card', index: 2, link: '/pages/stockists' %}
+  {% block 'vm-home-programs-card', index: 2, href: '/pages/stockists' %}
     {% block 'vm-text', tag: 'span', class: hp_name %}International Retail Partners{% endblock %}
     {% block 'vm-text', tag: 'span', class: hp_note %}Find Vintner's Daughter at our international retail partners.{% endblock %}
   {% endblock %}
-  {% block 'vm-home-programs-card', index: 3, link: '/pages/our-story' %}
+  {% block 'vm-home-programs-card', index: 3, href: '/pages/our-story' %}
     {% block 'vm-text', tag: 'span', class: hp_name %}Vintner’s Daughter Story: Luxury Skincare Rooted in Craft & Nature{% endblock %}
     {% block 'vm-text', tag: 'span', class: hp_note %}Vintner's Daughter was founded with a singular goal in mind: to create category-defining skincare{% endblock %}
   {% endblock %}

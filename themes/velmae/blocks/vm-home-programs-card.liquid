@@ -1,8 +1,9 @@
 {%- doc -%}
   One programme row: thumbnail, title and note (vm-text blocks composed in the template, arriving as {{ content }}) and an arrow. Link and thumbnail are this block's settings.
   @param {number} [index] - Which store photo to use when no image is picked
+  @param {string} [href] - Fallback url when no link is picked
 {%- enddoc -%}
-{%- assign pc_href = link | default: routes.root_url -%}
+{%- assign pc_href = link | default: href | default: routes.root_url -%}
 <li><a class="blko-vm-home-programs-row" href="{{ pc_href }}">
   <span class="blko-vm-home-programs-media" aria-hidden="true">{% render 'vm-shop-image', image: image, index: index, width: 900 %}</span>
   <span class="blko-vm-home-programs-text">{{ content }}</span>
