@@ -1,5 +1,5 @@
 /* Home reviews from the Blocko proxy (data-endpoint = {root}apps/blocko/reviews). Theme-only file, no HTML twin (the HTML page shows mock cards).
-   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or the dimmed skeleton preview shows on empty and on error (never hidden; the section only hides if the Liquid carries no preview). */
+   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or top-rated products (data-vm-rated) show on empty and on error, else the dimmed preview (never hidden; the section only hides if the Liquid carries no preview). */
 (() => {
   const root = document.querySelector('[data-blko-block="vm-home-reviews"][data-endpoint]');
   if (!root) return;
@@ -15,7 +15,13 @@
     root.classList.add('blko-vm-dim'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('inert', '');
     return true;
   };
-  const hide = () => { done(); if (!dim()) root.hidden = true; };
+  const rated = () => {
+    const t = root.querySelector('template[data-vm-rated]');
+    if (!t) return false;
+    list.appendChild(t.content.cloneNode(true));
+    return true;
+  };
+  const hide = () => { done(); if (!rated() && !dim()) root.hidden = true; };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   fetch(root.dataset.endpoint + '?per_page=24', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then((r) => { if (!r.ok) throw new Error('reviews'); return r.json(); })

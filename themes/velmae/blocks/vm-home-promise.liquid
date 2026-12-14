@@ -59,6 +59,43 @@
 
 </div>
 {%- else -%}
+{%- liquid
+  # Step 2: real store policies, refund / shipping / contact first. Link goes to the policy page.
+  assign hpm_pol = ''
+  assign hpm_want = 'refund,shipping,contact' | split: ','
+  for hpm_w in hpm_want
+    for hpm_p in shop.policies
+      if hpm_p.handle contains hpm_w
+        assign hpm_pol = hpm_pol | append: hpm_p.handle | append: ','
+        break
+      endif
+    endfor
+  endfor
+  assign hpm_pol = hpm_pol | split: ','
+-%}
+{%- if hpm_pol.size > 0 -%}
+<div class="shopify-section">
+{% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
+  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain">
+    <section class="blko-vm-home-promise-inner" aria-label="{{ shop.name | escape }}">
+      <div class="blko-vm-home-promise-grid">
+        <div class="blko-vm-home-promise-side">
+          <ol class="blko-vm-home-promise-list" role="list">
+{%- for hpm_h in hpm_pol -%}
+{%- for hpm_p in shop.policies -%}{%- if hpm_p.handle == hpm_h -%}
+            <li data-promise-item="{{ forloop.parentloop.index0 }}">
+              <h3><a href="{{ hpm_p.url }}">{{ hpm_p.title | escape_once }}</a></h3>
+              <p>{{ hpm_p.body | strip_html | strip | split: '. ' | first | truncatewords: 20 }}</p>
+            </li>
+{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{%- else -%}
 {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
 {%- if vm_dim != blank -%}
 <div class="shopify-section">
@@ -90,6 +127,7 @@
     </section>
   </div>
 </div>
+{%- endif -%}
 {%- endif -%}
 {%- endif -%}
 {% schema %}

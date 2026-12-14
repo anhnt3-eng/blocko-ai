@@ -28,6 +28,18 @@
     </div>
   </aside>
 {%- else -%}
+{%- assign ann_coll = nil -%}
+{%- for ann_c in collections limit: 30 -%}
+  {%- if ann_c.handle != 'all' and ann_c.products_count > 0 -%}{%- assign ann_coll = ann_c -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if ann_coll != blank -%}
+{% render 'vm-asset', file: 'blko-vm-announcement.css' %}
+  <aside data-blko-block="vm-announcement" class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent" aria-label="{{ 'vm.announcement.store_announcement' | t }}">
+    <div class="blko-vm-container blko-vm-announcement-inner">
+      <a href="{{ ann_coll.url }}" class="blko-vm-announcement-link">{{ 'vm.home_hero.shop_collection' | t: title: ann_coll.title }} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></a>
+    </div>
+  </aside>
+{%- else -%}
 {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
 {%- if vm_dim != blank -%}
 {% render 'vm-asset', file: 'blko-vm-announcement.css' %}
@@ -37,6 +49,7 @@
       <span class="blko-vm-announcement-link">View offers <span aria-hidden="true">→</span></span>
     </div>
   </aside>
+{%- endif -%}
 {%- endif -%}
 {%- endif -%}
 

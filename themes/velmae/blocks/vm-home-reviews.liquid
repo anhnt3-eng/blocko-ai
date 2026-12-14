@@ -4,6 +4,19 @@
   assign hr_star = 'vm.home_reviews.text' | t
 -%}
 {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
+{%- liquid
+  # Step 2 when the proxy has no quotes: top-rated store products from the standard review metafields (same source as blko-vm-rating).
+  assign hr_keys = ''
+  for hr_p in collections.all.products limit: 50
+    assign hr_r = hr_p.metafields.reviews.rating.value
+    assign hr_n = hr_p.metafields.reviews.rating_count.value | plus: 0
+    if hr_r.rating != blank and hr_n > 0
+      assign hr_score = hr_r.rating | plus: 0 | times: 10 | round | plus: 1000 | append: ''
+      assign hr_keys = hr_keys | append: hr_score | append: '|' | append: hr_p.handle | append: ','
+    endif
+  endfor
+  assign hr_keys = hr_keys | split: ',' | sort | reverse
+-%}
 {%- capture hr_photo -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}
 <div class="shopify-section">
 
@@ -21,6 +34,17 @@
       {%- endif -%}
     </div>
     {%- if vm_dim != blank -%}
+    {%- if hr_keys.size > 0 -%}
+    <template data-vm-rated>
+{%- for hr_k in hr_keys limit: 3 -%}
+{%- assign hr_parts = hr_k | split: '|' -%}{%- assign hr_prod = all_products[hr_parts[1]] -%}
+      <li class="blko-vm-home-reviews-item">
+        <div class="blko-vm-home-reviews-meta">{% render 'blko-vm-rating', product: hr_prod %}</div>
+        <p class="blko-vm-home-reviews-foot"><a href="{{ hr_prod.url }}">{{ hr_prod.title | escape_once }} <span aria-hidden="true">{{ 'vm.home_reviews.text_2' | t }}</span></a></p>
+      </li>
+{%- endfor -%}
+    </template>
+    {%- endif -%}
     <template data-vm-dim-demo>
       <li class="blko-vm-home-reviews-item">
         <blockquote class="blko-vm-home-reviews-quote"><p>“Two pumps and it just looks like my skin on a good day.”</p></blockquote>

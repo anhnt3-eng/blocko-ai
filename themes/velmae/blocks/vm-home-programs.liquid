@@ -38,6 +38,41 @@
 
 </div>
 {%- else -%}
+{%- liquid
+  # Step 2: real pages that exist, in this order. Images are real store products (a page has no image field).
+  assign hp_pick = 'subscription-program,stockists,our-story' | split: ','
+  assign hp_pages = ''
+  for hp_h in hp_pick
+    if pages[hp_h] != blank
+      assign hp_pages = hp_pages | append: hp_h | append: ','
+    endif
+  endfor
+  assign hp_pages = hp_pages | split: ','
+  assign hp_prods = collections.all.products | where: 'available'
+-%}
+{%- if hp_pages.size > 0 -%}
+<div class="shopify-section">
+{% render 'vm-asset', file: 'blko-vm-home-programs.css' %}<section data-blko-block="vm-home-programs" class="blko-vm-home-programs blko-vm-scheme-porcelain" aria-label="{{ 'vm.home_programs.shade_programmes' | t }}">
+    <div class="blko-vm-container blko-vm-home-programs-layout">{%- assign hp_img = hp_prods[0].featured_image | default: collections.all.products.first.featured_image -%}{%- if hp_img != blank -%}<div class="blko-vm-home-programs-frame">
+          {{ hp_img | image_url: width: 1200 | image_tag: width: 1200, height: 1500, alt: '', loading: 'lazy' }}
+        </div>{%- endif -%}<div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" style="--vm-rows: {{ hp_pages.size }};">
+{%- for hp_h in hp_pages -%}
+{%- assign hp_page = pages[hp_h] -%}
+{%- assign hp_pi = forloop.index | plus: 0 -%}
+{%- assign hp_rimg = hp_prods[hp_pi].featured_image -%}
+<li><a class="blko-vm-home-programs-row" href="{{ hp_page.url }}">
+              <span class="blko-vm-home-programs-media" aria-hidden="true">{%- if hp_rimg != blank -%}{{ hp_rimg | image_url: width: 900 | image_tag: width: 900, height: 1125, alt: '', loading: 'lazy' }}{%- endif -%}</span>
+              <span class="blko-vm-home-programs-text">
+                <span class="blko-vm-home-programs-name">{{ hp_page.title | escape_once }}</span><span class="blko-vm-home-programs-note">{{ hp_page.content | strip_html | strip | truncatewords: 18 }}</span></span>
+              <span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+            </a></li>
+{%- endfor -%}
+</ul>
+      </div>
+    </div>
+  </section>
+</div>
+{%- else -%}
 {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
 {%- if vm_dim != blank -%}
 <div class="shopify-section">
@@ -57,6 +92,7 @@
     </div>
   </section>
 </div>
+{%- endif -%}
 {%- endif -%}
 {%- endif -%}
 {% schema %}
