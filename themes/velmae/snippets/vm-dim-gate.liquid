@@ -1,0 +1,7 @@
+{%- doc -%}
+  One switch for "missing data renders dimmed instead of hiding". Prints "true" when dimmed previews may show, nothing otherwise.
+  Today: only in the theme editor / Canvas (request.design_mode). The live storefront keeps hiding the block.
+  To change the rule later (for example show it everywhere), edit only this file.
+  Use: {%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
+{%- enddoc -%}
+{%- if request.design_mode -%}true{%- endif -%}

@@ -58,6 +58,41 @@
   </blko-vm-home-promise>
 
 </div>
+{%- else -%}
+{%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
+{%- if vm_dim != blank -%}
+<div class="shopify-section">
+{% render 'vm-asset', file: 'blko-vm-home-promise.css' %}
+  <div data-blko-block="vm-home-promise" class="blko-vm-home-promise blko-vm-section blko-vm-scheme-porcelain blko-vm-dim" aria-hidden="true" inert>
+    <section class="blko-vm-home-promise-inner">
+      <div class="blko-vm-home-promise-grid">
+        <div class="blko-vm-home-promise-intro">
+          <h2 class="blko-vm-home-promise-title">Shades are chosen on skin, in daylight</h2>
+        </div>
+        <div class="blko-vm-home-promise-media"><img class="blko-vm-home-promise-photo" data-promise-photo="0" src="{{ 'blko-vm-second-skin-tint--jaw-test-light.webp' | file_url }}" alt="" width="1229" height="1536" loading="lazy">
+          <img class="blko-vm-home-promise-photo" data-promise-photo="1" src="{{ 'blko-vm-second-skin-tint--jaw-test-medium.webp' | file_url }}" alt="" width="1229" height="1536" loading="lazy">
+          <img class="blko-vm-home-promise-photo" data-promise-photo="2" src="{{ 'blko-vm-second-skin-tint--jaw-test-deep.webp' | file_url }}" alt="" width="1229" height="1536" loading="lazy"></div>
+        <div class="blko-vm-home-promise-side">
+          <ol class="blko-vm-home-promise-list" role="list">
+            <li data-promise-item="0">
+              <h3>One free shade swap</h3>
+              <p>Swap your tint or concealer shade within 30 days, even if you’ve opened it.</p>
+            </li>
+            <li data-promise-item="1">
+              <h3>$8 toward your tint</h3>
+              <p>Use the code in your sample kit for $8 off your first full-size tint.</p>
+            </li>
+            <li data-promise-item="2">
+              <h3>Ten shades in daylight</h3>
+              <p>Each tint shade was checked on three skin depths in daylight.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{%- endif -%}
 {%- endif -%}
 {% schema %}
 {

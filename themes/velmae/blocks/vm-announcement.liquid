@@ -27,6 +27,17 @@
       <button type="button" popovertarget="blko-vm-offers-panel" class="blko-vm-announcement-link">{{ 'vm.announcement.view_offers' | t }} <span aria-hidden="true">{{ 'vm.announcement.text' | t }}</span></button>
     </div>
   </aside>
+{%- else -%}
+{%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
+{%- if vm_dim != blank -%}
+{% render 'vm-asset', file: 'blko-vm-announcement.css' %}
+  <aside data-blko-block="vm-announcement" class="blko-vm-announcement blko-vm-scheme-porcelain blko-vm-announcement--accent blko-vm-dim" aria-hidden="true" inert>
+    <div class="blko-vm-container blko-vm-announcement-inner">
+      <p>Free shipping over $45 and a free shade swap within 30 days</p>
+      <span class="blko-vm-announcement-link">View offers <span aria-hidden="true">→</span></span>
+    </div>
+  </aside>
+{%- endif -%}
 {%- endif -%}
 
 </div>

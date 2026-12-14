@@ -1,15 +1,16 @@
 {%- liquid
   # Real reviews only, through the Blocko proxy (/apps/blocko/reviews). No review text lives in the theme and no partner-app metafield is read.
-  # The skeleton clears on every outcome: reviews found = cards, nothing or error = the whole block hides (assets/blko-vm-c-home-reviews.js).
+  # The skeleton clears on every outcome: reviews found = cards, nothing or error = the whole block hides, except in the theme editor / Canvas (data-dim-preview, snippet vm-dim-gate) where it shows the dimmed demo list (assets/blko-vm-c-home-reviews.js).
   assign hr_star = 'vm.home_reviews.text' | t
 -%}
+{%- capture vm_dim -%}{% render 'vm-dim-gate' %}{%- endcapture -%}
 {%- capture hr_photo -%}{% render 'blko-vm-store-img', name: 'blko-vm-_lifestyle--about--natural-light-studio.webp' %}{%- endcapture -%}
 <div class="shopify-section">
 
 {% render 'vm-asset', file: 'blko-vm-home-reviews.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-feeds.css' %}
 {% render 'vm-asset', file: 'blko-vm-c-home-reviews.js' %}
-  <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true" data-star="{{ hr_star | escape }}" data-verified="{{ 'vm.home_reviews.verified' | t | escape }}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
+  <section data-blko-block="vm-home-reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" aria-busy="true"{% if vm_dim != blank %} data-dim-preview{% endif %} data-star="{{ hr_star | escape }}" data-verified="{{ 'vm.home_reviews.verified' | t | escape }}" data-stars-label="{{ 'vm.home_reviews.stars_label' | t: rating: '__N__' | escape }}" data-arrow="{{ 'vm.home_reviews.text_2' | t | escape }}" class="blko-vm-home-reviews blko-vm-scheme-porcelain" aria-labelledby="Home-reviews-reviews">
     <div class="blko-vm-home-reviews-inner{% if hr_photo == blank %} blko-vm-home-reviews-inner--text{% endif %}">
       <div class="blko-vm-home-reviews-body">
         <h2 id="Home-reviews-reviews" class="blko-vm-home-reviews-title" data-vm-reveal="up">{{ 'vm.home_reviews.worn_in_daylight' | t }}</h2>
@@ -19,6 +20,38 @@
         <figure class="blko-vm-home-reviews-photo" data-vm-reveal="image"><img src="{{ hr_photo }}" alt="" width="1229" height="1536" loading="lazy"></figure>
       {%- endif -%}
     </div>
+    {%- if vm_dim != blank -%}
+    <template data-vm-dim-demo>
+      <li class="blko-vm-home-reviews-item">
+        <blockquote class="blko-vm-home-reviews-quote"><p>“Two pumps and it just looks like my skin on a good day.”</p></blockquote>
+        <div class="blko-vm-home-reviews-meta">
+          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #c29170" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>05 Medium cool</span></span>
+          <span class="blko-vm-home-reviews-skin">Medium skin, cool undertone</span>
+          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
+        </div>
+        <p class="blko-vm-home-reviews-foot"><span>Second skin tint <span aria-hidden="true">→</span></span></p>
+      </li>
+      <li class="blko-vm-home-reviews-item">
+        <blockquote class="blko-vm-home-reviews-quote"><p>“Covers the redness around my nose and doesn’t settle into lines.”</p></blockquote>
+        <div class="blko-vm-home-reviews-meta">
+          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #f1d9c9" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>C1 Fair</span></span>
+          <span class="blko-vm-home-reviews-skin">Fair skin, some redness</span>
+          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
+        </div>
+        <p class="blko-vm-home-reviews-foot"><span>Soft cover concealer <span aria-hidden="true">→</span></span></p>
+      </li>
+      <li class="blko-vm-home-reviews-item">
+        <blockquote class="blko-vm-home-reviews-quote"><p>“One shade works on my cheeks and lips. I just tap it in with a finger.”</p></blockquote>
+        <div class="blko-vm-home-reviews-meta">
+          <span class="blko-vm-home-reviews-shade"><span class="blko-vm-care-swatch" style="--blko-vm-swatch: #a8615c" aria-hidden="true"></span><span><span class="blko-vm-visually-hidden">Wears shade </span>Rosewood</span></span>
+          <span class="blko-vm-home-reviews-skin">Deep skin, warm undertone</span>
+          <span class="blko-vm-home-reviews-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
+        </div>
+        <p class="blko-vm-home-reviews-foot"><span>Cheek and lip balm <span aria-hidden="true">→</span></span></p>
+      </li>
+    </template>
+    <template data-vm-dim-photo><figure class="blko-vm-home-reviews-photo"><img src="{{ 'blko-vm-_lifestyle--about--natural-light-studio.webp' | file_url }}" alt="" width="1229" height="1536" loading="lazy"></figure></template>
+    {%- endif -%}
   </section>
 
 </div>

@@ -24,3 +24,9 @@ HTML = themes-html/velmae/html on a local server. Canvas = theme 169655369798, p
 | "Show N products" | count updates in place while ticking; the button applies (mock filters cards by type, price, shade, stock; Shopify submits `filter.*`) | PASS |
 | Search overlay, cart drawer, quick view, wishlist heart, mobile menu (390), accordion, ingredients toggle, localization select | all open or toggle without leaving the page | PASS |
 | JS off (sandboxed iframe, no allow-scripts) | bestsellers shows the first panel only; shoppable video is a plain list, no hidden cards | PASS |
+
+## Missing store data: dimmed state (homepage)
+
+| Behaviour | HTML | Result |
+|---|---|---|
+| Homepage block whose store data is missing (announcement, hero subtitle, shoppable video, programs, promise, reviews) | HTML shows full demo data, so `.blko-vm-dim` is never set here. Liquid in the theme editor / Canvas (`request.design_mode`, snippet `vm-dim-gate`) renders the same markup with this demo text on a faded, inert copy (`opacity .35`, grayscale, `aria-hidden`, `inert`). Live storefront still hides the block | PASS |

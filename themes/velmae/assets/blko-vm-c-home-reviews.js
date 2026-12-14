@@ -1,11 +1,21 @@
 /* Home reviews from the Blocko proxy (data-endpoint = {root}apps/blocko/reviews). Theme-only file, no HTML twin (the HTML page shows mock cards).
-   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or the whole section hides on empty and on error. */
+   Skeleton in the Liquid; cleared on every outcome: cards (3 at most, rating 4 or more, with text), or the whole section hides on empty and on error (in the theme editor / Canvas, data-dim-preview: the dimmed demo list shows instead). */
 (() => {
   const root = document.querySelector('[data-blko-block="vm-home-reviews"][data-endpoint]');
   if (!root) return;
   const list = root.querySelector('[data-vm-reviews]');
   const done = () => { root.removeAttribute('aria-busy'); list.querySelectorAll('[data-vm-skeleton]').forEach((n) => n.remove()); };
-  const hide = () => { done(); root.hidden = true; };
+  const dim = () => {
+    const demo = root.querySelector('template[data-vm-dim-demo]');
+    if (!demo) return false;
+    list.appendChild(demo.content.cloneNode(true));
+    const inner = root.querySelector('.blko-vm-home-reviews-inner');
+    const photo = root.querySelector('template[data-vm-dim-photo]');
+    if (inner && photo && !inner.querySelector('.blko-vm-home-reviews-photo')) { inner.appendChild(photo.content.cloneNode(true)); inner.classList.remove('blko-vm-home-reviews-inner--text'); }
+    root.classList.add('blko-vm-dim'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('inert', '');
+    return true;
+  };
+  const hide = () => { done(); if (root.hasAttribute('data-dim-preview') && dim()) return; root.hidden = true; };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   fetch(root.dataset.endpoint + '?per_page=24', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
     .then((r) => { if (!r.ok) throw new Error('reviews'); return r.json(); })
