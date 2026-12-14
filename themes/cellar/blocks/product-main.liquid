@@ -32,8 +32,7 @@
     {%- endif -%}
   </div>
   <div class="blko-buy">
-    {%- if product.type != blank -%}<span class="blko-eyebrow">{{ product.type | escape_once }}</span>{%- endif -%}
-    <h1>{{ product.title | escape_once }}</h1>
+        <h1>{{ product.title | escape_once }}</h1>
     <p class="blko-rating blko-buy__rating" data-product-rating{% unless pm_rating > 0 and pm_count > 0 %} hidden{% endunless %}>
       {%- if pm_rating > 0 and pm_count > 0 -%}<span class="blko-stars" style="--rating:{{ pm_rating }}" role="img" aria-label="{{ 'cellar.reviews.rated' | t: rating: pm_rating }}"><span></span></span><a href="#reviews">{{ 'cellar.reviews.summary' | t: rating: pm_rating, count: pm_count }}</a>{%- endif -%}
     </p>

@@ -12,7 +12,7 @@
   </div>
   <div class="blko-drawer__body">
     <div data-search-idle>
-      <p class="blko-eyebrow blko-search__label">{{ 'cellar.search.featured' | t }}</p>
+      <p class="blko-search__label">{{ 'cellar.search.featured' | t }}</p>
       <ul class="blko-search__results">
         {%- for product in collections.all.products limit: 4 -%}
           <li><a class="blko-search__row" href="{{ product.url }}">

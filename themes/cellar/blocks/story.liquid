@@ -15,7 +15,6 @@
       break
     endfor
   endif
-  assign st_eyebrow = bs.eyebrow | default: st_page.title | strip
   assign st_title = bs.heading | default: shop.brand.slogan | default: st_page.title
   assign st_text = bs.text | default: st_page.content | strip_html | strip | truncate: 320
   assign st_img = bs.image
@@ -38,7 +37,7 @@
 {% render 'cellar-asset', file: 'dim.css' %}
 <section class="blko-section blko-section--alt{% if st_dim %} blko-dim{% endif %}" data-blko-block="story" aria-labelledby="story-title"><div class="blko-wrap"><div class="blko-duo">
   <div class="blko-duo__media">{%- if st_img != blank -%}{{ st_img | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width: 900px) 45vw, 100vw', alt: st_img.alt | default: st_title, width: 900, height: 900, loading: 'lazy' }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</div>
-  <div class="blko-duo__text"><span class="blko-eyebrow{% if st_eyebrow == blank %} blko-dim{% endif %}">{{ st_eyebrow | escape_once | default: '&nbsp;' }}</span><h2 id="story-title">{{ st_title | escape_once }}</h2>
+  <div class="blko-duo__text"><h2 id="story-title">{{ st_title | escape_once }}</h2>
     <p>{{ st_text | escape_once }}</p>
     <a class="blko-link" href="{{ st_link_url }}">{{ st_link_label | escape_once }}</a></div>
 </div></div></section>
@@ -47,7 +46,6 @@
   "name": "Story",
   "settings": [
     { "type": "page", "id": "page", "label": "Page", "info": "Title and text come from this page when left blank" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "image_picker", "id": "image", "label": "Image" },

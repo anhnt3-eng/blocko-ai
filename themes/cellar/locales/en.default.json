@@ -75,7 +75,6 @@
       "quantity": "Quantity"
     },
     "collection": {
-      "eyebrow": "Collection",
       "products": "Products",
       "count": {
         "one": "{{ count }} product",
@@ -109,7 +108,6 @@
       "show_image": "Show image {{ n }}"
     },
     "reviews": {
-      "eyebrow": "Reviews",
       "band_title": "Words from customers",
       "title": "Reviews",
       "write": "Write a review",
@@ -196,7 +194,6 @@
       "all": "All articles"
     },
     "notfound": {
-      "eyebrow": "Error 404",
       "title": "Page not found",
       "text": "The page may have moved or no longer exists.",
       "start": "Start with our products",

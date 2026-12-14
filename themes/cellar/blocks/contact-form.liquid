@@ -4,7 +4,16 @@
   assign cd_phone = shop.phone
   assign cd_address = shop.address
   assign cd_has = false
-  if cd_email != blank or cd_phone != blank or cd_address.address1 != blank
+  assign cd_policy = nil
+  if cd_email == blank or cd_address.address1 == blank
+    for p in shop.policies
+      if p.url contains 'contact-information' and p.body != blank
+        assign cd_policy = p
+        break
+      endif
+    endfor
+  endif
+  if cd_email != blank or cd_phone != blank or cd_address.address1 != blank or cd_policy != nil
     assign cd_has = true
   endif
 -%}
@@ -47,6 +56,8 @@
     {%- if cd_phone != blank -%}<li><span class="blko-meta">{{ 'cellar.forms.phone' | t }}</span><a href="tel:{{ cd_phone | remove: ' ' }}">{{ cd_phone | escape_once }}</a></li>{%- endif -%}
     {%- if cd_address.address1 != blank -%}<li><span class="blko-meta">{{ 'cellar.contact.address' | t }}</span><div>{{ cd_address | format_address }}</div></li>{%- endif -%}
   </ul>
+  {%- comment -%} email/address not in store settings: show the store's Contact information policy text {%- endcomment -%}
+  {%- if cd_policy != nil -%}<div class="blko-contact__policy">{{ cd_policy.body }}</div>{%- endif -%}
 </div>
 {%- endif -%}
 </div></section>

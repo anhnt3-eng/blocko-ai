@@ -10,7 +10,6 @@
     endfor
   endif
   assign sf_product = sf_product | default: collections.all.products.first
-  assign sf_eyebrow = bs.eyebrow | default: sf_product.type
   assign sf_title = bs.heading | default: sf_product.title
   assign sf_text = bs.text | default: sf_product.description | strip_html | strip | truncate: 240
   assign sf_img = bs.image | default: sf_product.featured_image
@@ -30,7 +29,7 @@
 {% render 'cellar-asset', file: 'dim.css' %}
 <section class="blko-section blko-section--alt{% if sf_dim %} blko-dim{% endif %}" data-blko-block="set-feature" aria-labelledby="set-title"><div class="blko-wrap"><div class="blko-duo">
   <div class="blko-duo__media">{%- if sf_img != blank -%}{{ sf_img | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width: 900px) 45vw, 100vw', alt: sf_img.alt | default: sf_title, width: 900, height: 900, loading: 'lazy' }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</div>
-  <div class="blko-duo__text">{% if sf_eyebrow != blank %}<span class="blko-eyebrow">{{ sf_eyebrow | escape_once }}</span>{% endif %}<h2 id="set-title">{{ sf_title | escape_once }}</h2>
+  <div class="blko-duo__text"><h2 id="set-title">{{ sf_title | escape_once }}</h2>
     <p>{{ sf_text | escape_once }}</p>
     <div class="blko-duo__buy">{%- if sf_product != blank -%}<span class="blko-duo__price">{{ sf_product.price | money }}</span>{%- endif -%}<a class="blko-btn" href="{{ sf_url }}">{{ sf_label | escape_once }}</a></div></div>
 </div></div></section>
@@ -39,7 +38,6 @@
   "name": "Product feature",
   "settings": [
     { "type": "product", "id": "product", "label": "Product", "info": "Blank uses the first product of a collection with set in its handle, then the first product" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Blank uses the product type" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "image_picker", "id": "image", "label": "Image" },

@@ -15,13 +15,12 @@
 </head>
 <body>
   <main id="main"><section class="blko-section"><div class="blko-wrap">
-    <div class="blko-head"><div class="blko-head__text"><span class="blko-eyebrow">{{ shop.name | escape_once }}</span>
-      <h1>{{ 'cellar.gift.title' | t }}</h1>
+    <div class="blko-head"><div class="blko-head__text"><h1>{{ 'cellar.gift.title' | t }}</h1>
       {%- if gift_card.enabled == false -%}<p class="blko-lead">{{ 'cellar.gift.disabled' | t }}</p>{%- endif -%}</div></div>
-    <p class="blko-eyebrow">{{ 'cellar.gift.balance' | t }}</p>
+    <p class="blko-meta">{{ 'cellar.gift.balance' | t }}</p>
     <p class="blko-lead">{{ gift_card.balance | money }}</p>
     {%- if gift_card.expires_on -%}{%- assign gc_date = gift_card.expires_on | date: '%B %d, %Y' -%}<p>{{ 'cellar.gift.expires' | t: date: gc_date }}</p>{%- endif -%}
-    <p class="blko-eyebrow">{{ 'cellar.gift.code' | t }}</p>
+    <p class="blko-meta">{{ 'cellar.gift.code' | t }}</p>
     <p class="blko-lead"><strong>{{ gift_card.code | format_code }}</strong></p>
     <p>{{ 'cellar.gift.use' | t }}</p>
     <div class="blko-head"><a class="blko-btn" href="{{ shop.url }}">{{ 'cellar.gift.shop' | t }}</a> <button class="blko-btn blko-btn--secondary" type="button" onclick="window.print()">{{ 'cellar.gift.print' | t }}</button></div>

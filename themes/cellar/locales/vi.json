@@ -75,7 +75,6 @@
       "quantity": "Số lượng"
     },
     "collection": {
-      "eyebrow": "Bộ sưu tập",
       "products": "Sản phẩm",
       "count": {
         "one": "{{ count }} sản phẩm",
@@ -109,7 +108,6 @@
       "show_image": "Xem ảnh {{ n }}"
     },
     "reviews": {
-      "eyebrow": "Đánh giá",
       "band_title": "Lời từ khách hàng",
       "title": "Đánh giá",
       "write": "Viết đánh giá",
@@ -196,7 +194,6 @@
       "all": "Tất cả bài viết"
     },
     "notfound": {
-      "eyebrow": "Lỗi 404",
       "title": "Không tìm thấy trang",
       "text": "Trang có thể đã chuyển hoặc không còn tồn tại.",
       "start": "Bắt đầu với sản phẩm của chúng tôi",

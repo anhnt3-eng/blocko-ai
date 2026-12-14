@@ -3,7 +3,7 @@
 {% render 'cellar-asset', file: 'product-card.css' %}
 <section class="blko-section" data-blko-block="not-found" aria-labelledby="nf-title">
 <div class="blko-wrap">
-  <div class="blko-head"><div class="blko-head__text"><span class="blko-eyebrow">{{ 'cellar.notfound.eyebrow' | t }}</span>
+  <div class="blko-head"><div class="blko-head__text">
     <h1 id="nf-title">{{ 'cellar.notfound.title' | t }}</h1>
     <p class="blko-lead">{{ 'cellar.notfound.text' | t }}</p></div></div>
   {%- if collections.all.products_count > 0 -%}

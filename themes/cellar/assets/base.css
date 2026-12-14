@@ -36,7 +36,6 @@ hr { border: 0; border-top: 1px solid var(--blko-line); margin: 0; }
 .blko-section--alt { background: var(--blko-bg-alt); }
 .blko-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-.blko-eyebrow { display: inline-flex; width: fit-content; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blko-meta); }
 .blko-lead { font-size: var(--text-lg); color: var(--blko-body); max-width: 52ch; }
 .blko-meta { font-size: var(--text-sm); color: var(--blko-meta); }
 .blko-price { font-weight: 600; color: var(--blko-ink); font-variant-numeric: tabular-nums; }

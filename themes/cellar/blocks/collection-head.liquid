@@ -7,7 +7,7 @@
   <div class="blko-wrap">
     {% render 'cellar-crumbs', current: collection.title %}
     <div class="blko-chead__in">
-      <div class="blko-chead__text"><span class="blko-eyebrow">{{ 'cellar.collection.eyebrow' | t }}</span>
+      <div class="blko-chead__text">
         <h1 id="coll-title">{{ collection.title | escape_once }}</h1>
         {%- if ch_desc != blank -%}<p class="blko-lead">{{ ch_desc | escape_once }}</p>{%- endif -%}</div>
       {%- if ch_img != blank -%}

@@ -1,7 +1,6 @@
 {%- liquid
   assign bs = block.settings
   assign pr_coll = bs.collection | default: collections['all']
-  assign pr_eyebrow = bs.eyebrow | default: pr_coll.title | strip
   assign pr_title_fb = 'cellar.product_row.heading' | t
   assign pr_title = bs.heading | default: pr_title_fb
   assign pr_count = bs.count | default: 4 | plus: 0
@@ -10,7 +9,7 @@
 {% render 'cellar-asset', file: 'product-grid.css' %}
 {% render 'cellar-asset', file: 'product-card.css' %}
 <section class="blko-section" data-blko-block="product-row" aria-labelledby="row-title"><div class="blko-wrap">
-  <div class="blko-head"><div class="blko-head__text"><span class="blko-eyebrow{% if pr_eyebrow == blank %} blko-dim{% endif %}">{{ pr_eyebrow | escape_once | default: '&nbsp;' }}</span><h2 id="row-title">{{ pr_title | escape_once }}</h2></div><a class="blko-link" href="{{ pr_coll.url }}">{{ 'cellar.general.shop_all' | t }}</a></div>
+  <div class="blko-head"><div class="blko-head__text"><h2 id="row-title">{{ pr_title | escape_once }}</h2></div><a class="blko-link" href="{{ pr_coll.url }}">{{ 'cellar.general.shop_all' | t }}</a></div>
   <ul class="blko-grid blko-grid--4">
     {%- for product in pr_coll.products limit: pr_count -%}{% render 'cellar-product-card', product: product %}{%- endfor -%}
   </ul>
@@ -21,7 +20,6 @@
 {
   "name": "Product row",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Blank uses the collection title" },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Blank shows all products" },
     { "type": "range", "id": "count", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }

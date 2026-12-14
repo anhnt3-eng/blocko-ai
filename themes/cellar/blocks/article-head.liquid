@@ -7,7 +7,7 @@
 <div class="blko-wrap">
 {% render 'cellar-crumbs', current: article.title, parent_title: blog.title, parent_url: blog.url %}
 <div class="blko-article__top" data-blko-block="article-head">
-<div class="blko-article__head">{%- if article.tags.size > 0 -%}<span class="blko-eyebrow">{{ article.tags.first | escape_once }}</span>{%- endif -%}
+<div class="blko-article__head">
 <h1>{{ article.title | escape_once }}</h1>
 {%- if ah_lead != blank -%}<p class="blko-lead">{{ ah_lead | escape_once }}</p>{%- endif -%}
 <p class="blko-meta">{% if article.author != blank %}{{ 'cellar.blog.by' | t: author: article.author }}, {% endif %}<time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | time_tag: format: 'date' }}</time>, {{ 'cellar.blog.min_read' | t: count: ah_mins }}</p></div>

@@ -7,7 +7,7 @@
 <div class="blko-wrap">
   {% render 'cellar-crumbs', current: blog.title %}
   <div class="blko-bhead__in">
-    <div class="blko-bhead__text"><span class="blko-eyebrow">{{ blog.title | escape_once }}</span>
+    <div class="blko-bhead__text">
       <h1 id="blog-title">{{ blog.title | escape_once }}</h1>
       {%- if bh_first != blank -%}<a class="blko-link" href="{{ bh_first.url }}">{{ 'cellar.blog.read' | t: title: bh_first.title }}</a>{%- endif -%}</div>
     {%- if bh_img != blank -%}
