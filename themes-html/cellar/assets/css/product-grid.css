@@ -1,0 +1,8 @@
+.blko-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4) var(--space-6); margin-bottom: var(--space-7); }
+.blko-head__text { display: grid; gap: var(--space-3); }
+.blko-grid { --cols: 2; --gx: var(--space-5); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6) var(--gx); }
+.blko-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }
+@media (min-width: 900px) { .blko-grid--4 { --cols: 4; } .blko-grid--3 { --cols: 3; } }
+@media (max-width: 420px) { .blko-grid { --gx: var(--space-3); row-gap: var(--space-5); } .blko-card__title { font-size: var(--text-lg); } }
+/* Result grids (collection) start at the left; showcase grids keep the centred short row. */
+[data-blko-block="collection-grid"] .blko-grid { justify-content: flex-start; }

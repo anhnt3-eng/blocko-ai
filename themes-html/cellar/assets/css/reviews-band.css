@@ -1,0 +1,9 @@
+.blko-rband__sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.blko-rband__score { font-family: var(--blko-heading-font); font-size: var(--text-3xl); color: var(--blko-ink); line-height: 1; }
+.blko-rband__list { display: grid; gap: var(--space-5); }
+@media (min-width: 900px) { .blko-rband__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.blko-rcard { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--blko-line); border-radius: var(--blko-radius); }
+.blko-rcard h3 { font-size: var(--text-xl); }
+.blko-rcard p { color: var(--blko-body); }
+.blko-rcard__by { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-sm); color: var(--blko-meta); display: grid; gap: 2px; }
+.blko-rcard__by strong { color: var(--blko-ink); font-weight: 600; }

@@ -1,0 +1,10 @@
+/* image + text feature, image always on the left */
+.blko-duo { display: grid; gap: var(--space-7); align-items: center; }
+.blko-duo__media { aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--blko-radius); background: var(--blko-band); }
+.blko-duo__media img { width: 100%; height: 100%; object-fit: cover; }
+.blko-duo__text { display: grid; gap: var(--space-4); justify-items: start; }
+.blko-duo__text h2 { font-size: var(--text-3xl); }
+.blko-duo__facts { display: grid; gap: var(--space-1); color: var(--blko-body); }
+.blko-duo__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-top: var(--space-3); }
+.blko-duo__price { font-family: var(--blko-heading-font); font-size: var(--text-2xl); color: var(--blko-ink); }
+@media (min-width: 900px) { .blko-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-9); } .blko-duo__text { padding-right: var(--space-6); } }

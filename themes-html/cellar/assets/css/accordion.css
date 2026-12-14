@@ -1,0 +1,8 @@
+.blko-acc { border-top: 1px solid var(--blko-line); }
+.blko-acc:last-of-type { border-bottom: 1px solid var(--blko-line); }
+.blko-acc summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 56px; cursor: pointer; list-style: none; font-family: var(--blko-heading-font); font-size: var(--text-xl); color: var(--blko-ink); }
+.blko-acc summary::-webkit-details-marker { display: none; }
+.blko-acc summary:hover { color: var(--blko-link); }
+.blko-acc summary .blko-icon { transition: transform .2s; }
+.blko-acc[open] summary .blko-icon { transform: rotate(180deg); }
+.blko-acc__body { padding-bottom: var(--space-5); display: grid; gap: var(--space-3); }

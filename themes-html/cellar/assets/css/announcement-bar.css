@@ -1,0 +1,4 @@
+.blko-announce { background: var(--blko-band); color: var(--blko-band-text); }
+.blko-announce__in { display: flex; align-items: center; justify-content: center; min-height: 40px; padding-block: var(--space-1); font-size: var(--text-sm); text-align: center; }
+.blko-announce a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; margin-left: var(--space-2); }
+.blko-announce a:hover { text-decoration-thickness: 2px; }

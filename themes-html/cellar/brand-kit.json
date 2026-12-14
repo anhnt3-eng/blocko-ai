@@ -1,0 +1,20 @@
+{
+  "name": "Vintner's Daughter Cellar",
+  "slogan": "Few formulas, made slowly",
+  "description": "Vintner's Daughter makes a small set of botanical skincare: serums, an essence, a cleanser and a mask, each made in small batches.",
+  "voice": "Quiet, assured, exact. Do: name the formula, its size and how to use it, in short lines. Don't: promise results or stack adjectives.",
+  "colors": {
+    "primary": "#C9A46A",
+    "secondary": "#3A2E26",
+    "accent": "#8E3B2F",
+    "background": "#15110E",
+    "text": "#F1E8DA",
+    "buttonText": "#15110E"
+  },
+  "fonts": {
+    "heading": "Cormorant Garamond",
+    "body": "Manrope"
+  },
+  "radius": 2,
+  "buttonStyle": "solid"
+}

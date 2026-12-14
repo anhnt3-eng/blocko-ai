@@ -1,0 +1,135 @@
+/* product data from store-data.json (visible products), ratings are mock */
+window.BLKO_CATALOG = [
+ {
+  "title": "Active Botanical Serum®",
+  "price": 215,
+  "type": "Serum",
+  "sizes": "30ml, 50ml",
+  "img": "../assets/img/pack-active-botanical-serum.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.8,
+  "count": 42,
+  "badge": ""
+ },
+ {
+  "title": "Active Treatment Essence®",
+  "price": 230,
+  "type": "Essence",
+  "sizes": "50ml",
+  "img": "../assets/img/pack-active-treatment-essence.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.7,
+  "count": 31,
+  "badge": ""
+ },
+ {
+  "title": "The Signature Set",
+  "price": 415,
+  "type": "Skincare Set",
+  "sizes": "50ml + 30ml",
+  "img": "../assets/img/pack-the-signature-set.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.9,
+  "count": 18,
+  "badge": "Set"
+ },
+ {
+  "title": "The Ultimate Set",
+  "price": 510,
+  "type": "Skincare Set",
+  "sizes": "115ml + 50ml + 30ml",
+  "img": "../assets/img/pack-the-ultimate-set.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.8,
+  "count": 12,
+  "badge": "Set"
+ },
+ {
+  "title": "The Radiance Amplified Set",
+  "price": 270,
+  "type": "Skincare Set",
+  "sizes": "30ml + 10ml",
+  "img": "../assets/img/pack-the-radiance-amplified-set.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.6,
+  "count": 9,
+  "badge": "Set"
+ },
+ {
+  "title": "Active Renewal Cleanser®",
+  "price": 105,
+  "type": "Cleanser",
+  "sizes": "115ml",
+  "img": "../assets/img/pack-active-renewal-cleanser-1.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.7,
+  "count": 26,
+  "badge": ""
+ },
+ {
+  "title": "The Discovery Set",
+  "price": 175,
+  "type": "Skincare Set",
+  "sizes": "26ml + 10ml + 5ml",
+  "img": "../assets/img/pack-the-discovery-set.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.8,
+  "count": 22,
+  "badge": "Set"
+ },
+ {
+  "title": "Understory Vol. 4",
+  "price": 255,
+  "type": "Perfume Oil",
+  "sizes": "10ml",
+  "img": "../assets/img/pack-understory-vol-4.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.5,
+  "count": 6,
+  "badge": "Final sale"
+ },
+ {
+  "title": "Active Refining Mask",
+  "price": 295,
+  "type": "Mask",
+  "sizes": "250ml",
+  "img": "../assets/img/pack-active-refining-mask.jpg",
+  "w": 900,
+  "h": 900,
+  "rating": 4.6,
+  "count": 14,
+  "badge": ""
+ },
+ {
+  "title": "Collector’s Edition Active Botanical Serum",
+  "price": 375,
+  "type": "Serum",
+  "sizes": "50ml",
+  "img": "../assets/img/pack-collectors-edition-active-botanical-serum.jpg",
+  "w": 900,
+  "h": 747,
+  "rating": 4.9,
+  "count": 5,
+  "badge": ""
+ },
+ {
+  "title": "The Modern Heirloom Scarf",
+  "price": 270,
+  "type": "Accessory",
+  "sizes": "One size",
+  "img": "../assets/img/pack-modern-heirloom-scarf.jpg",
+  "w": 900,
+  "h": 784,
+  "rating": 4.7,
+  "count": 4,
+  "badge": ""
+ }
+];

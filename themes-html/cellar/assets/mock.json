@@ -1,0 +1,85 @@
+{
+  "_note": "All review content is mock. Marked data-blko-mock in the markup; Liquid reads the real reviews app data instead.",
+  "ratings": {
+    "Active Botanical Serum®": {
+      "rating": 4.8,
+      "count": 42
+    },
+    "Active Treatment Essence®": {
+      "rating": 4.7,
+      "count": 31
+    },
+    "The Signature Set": {
+      "rating": 4.9,
+      "count": 18
+    },
+    "The Ultimate Set": {
+      "rating": 4.8,
+      "count": 12
+    },
+    "The Radiance Amplified Set": {
+      "rating": 4.6,
+      "count": 9
+    },
+    "Active Renewal Cleanser®": {
+      "rating": 4.7,
+      "count": 26
+    },
+    "The Discovery Set": {
+      "rating": 4.8,
+      "count": 22
+    },
+    "Understory Vol. 4": {
+      "rating": 4.5,
+      "count": 6
+    },
+    "Active Refining Mask": {
+      "rating": 4.6,
+      "count": 14
+    },
+    "Collector’s Edition Active Botanical Serum": {
+      "rating": 4.9,
+      "count": 5
+    },
+    "The Modern Heirloom Scarf": {
+      "rating": 4.7,
+      "count": 4
+    }
+  },
+  "reviews": {
+    "Active Renewal Cleanser®": [
+      {
+        "rating": 5,
+        "title": "Clean rinse",
+        "body": "A soft cream that rinses off without a film. The pump gives a measured amount, and one pump is enough for me.",
+        "author": "Marta L.",
+        "date": "2026-11-18",
+        "verified": true
+      },
+      {
+        "rating": 5,
+        "title": "Quiet scent",
+        "body": "The scent is herbal and faint. I use it morning and night and it stays out of the way.",
+        "author": "Daniel R.",
+        "date": "2026-11-02",
+        "verified": true
+      },
+      {
+        "rating": 4,
+        "title": "Good size",
+        "body": "The 115ml bottle lasts a good while with daily use. I would like a refill option.",
+        "author": "Priya S.",
+        "date": "2026-10-27",
+        "verified": true
+      },
+      {
+        "rating": 3,
+        "title": "Fine, not for me",
+        "body": "The texture is richer than I like in summer. The packaging is lovely.",
+        "author": "Jonas B.",
+        "date": "2026-10-09",
+        "verified": true
+      }
+    ]
+  }
+}
