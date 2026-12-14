@@ -1,0 +1,31 @@
+{% render 'cellar-asset', file: 'reviews.css' %}
+<section class="blko-section blko-section--alt" id="reviews" data-blko-block="reviews" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ product.id }}" data-msg-none="{{ 'cellar.reviews.none' | t }}" data-msg-rated="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}" data-msg-count-one="{{ 'cellar.reviews.js_count_one' | t: n: '__N__' }}" data-msg-count-other="{{ 'cellar.reviews.js_count_other' | t: n: '__N__' }}" data-msg-star="{{ 'cellar.reviews.star_row' | t: n: '__N__' }}" data-msg-verified="{{ 'cellar.reviews.verified' | t }}" data-msg-showing="{{ 'cellar.reviews.showing' | t: a: '__A__', b: '__B__' }}" data-msg-summary="{{ 'cellar.reviews.summary_js' | t: rating: '__R__', n: '__N__' }}" aria-labelledby="rev-title" aria-busy="true" hidden>
+<div class="blko-wrap blko-reviews">
+  <div class="blko-reviews__top">
+    <div class="blko-reviews__score"><h2 id="rev-title">{{ 'cellar.reviews.title' | t }}</h2><span class="blko-reviews__big" data-rev-avg></span><span class="blko-stars" data-rev-stars role="img" hidden><span></span></span><span class="blko-meta" data-rev-count></span></div>
+    <ul class="blko-bars" data-rev-bars></ul>
+    <button class="blko-btn blko-btn--secondary" type="button" data-open="review-dialog">{{ 'cellar.reviews.write' | t }}</button>
+  </div>
+  <div>
+    <div class="blko-reviews__bar">
+      <p class="blko-meta" data-rev-showing></p>
+      <div class="blko-reviews__sort">
+        <label class="blko-meta" for="rsort">{{ 'cellar.collection.sort_by' | t }}</label>
+        <select class="blko-select" id="rsort" data-review-sort>
+          <option value="recent">{{ 'cellar.reviews.sort_recent' | t }}</option>
+          <option value="highest">{{ 'cellar.reviews.sort_highest' | t }}</option>
+          <option value="lowest">{{ 'cellar.reviews.sort_lowest' | t }}</option>
+        </select>
+      </div>
+    </div>
+    <ul data-review-list></ul>
+    <button class="blko-btn blko-btn--secondary" type="button" data-rev-more hidden>{{ 'cellar.reviews.more' | t }}</button>
+  </div>
+</div></section>
+{% render 'cellar-asset', file: 'reviews.js' %}
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": []
+}
+{% endschema %}

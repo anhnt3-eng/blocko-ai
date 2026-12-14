@@ -1,0 +1,23 @@
+{%- liquid
+  assign bh_first = blog.articles.first
+  assign bh_img = bh_first.image
+-%}
+{% render 'cellar-asset', file: 'blog.css' %}
+<section class="blko-bhead" data-blko-block="blog-head" aria-labelledby="blog-title">
+<div class="blko-wrap">
+  {% render 'cellar-crumbs', current: blog.title %}
+  <div class="blko-bhead__in">
+    <div class="blko-bhead__text"><span class="blko-eyebrow">{{ blog.title | escape_once }}</span>
+      <h1 id="blog-title">{{ blog.title | escape_once }}</h1>
+      {%- if bh_first != blank -%}<a class="blko-link" href="{{ bh_first.url }}">{{ 'cellar.blog.read' | t: title: bh_first.title }}</a>{%- endif -%}</div>
+    {%- if bh_img != blank -%}
+    <div class="blko-bhead__media">{{ bh_img | image_url: width: 900 | image_tag: widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw', alt: bh_img.alt | default: bh_first.title, width: 900, height: 747, loading: 'eager', fetchpriority: 'high' }}</div>
+    {%- endif -%}
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Blog head",
+  "settings": []
+}
+{% endschema %}

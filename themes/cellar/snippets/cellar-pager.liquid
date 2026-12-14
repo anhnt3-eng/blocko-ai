@@ -1,0 +1,18 @@
+{%- doc -%}
+  Pagination nav (collection, blog).
+  @param {object} paginate - the paginate object
+  @param {string} base_url - url of the list without page param
+{%- enddoc -%}
+{%- assign pg_from = paginate.current_offset | plus: 1 -%}
+{%- assign pg_to = paginate.current_offset | plus: paginate.current_items.size -%}
+<nav class="blko-pager" aria-label="{{ 'cellar.collection.pagination' | t }}" data-pager>
+  <p class="blko-meta blko-pager__count">{{ 'cellar.collection.showing' | t: from: pg_from, to: pg_to, total: paginate.items }}</p>
+  {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" rel="prev" aria-label="{{ 'cellar.collection.prev' | t }}">{% render 'cellar-icon', name: 'prev' %}</a>{%- else -%}<a href="{{ base_url }}" aria-disabled="true" tabindex="-1" aria-label="{{ 'cellar.collection.prev' | t }}">{% render 'cellar-icon', name: 'prev' %}</a>{%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- assign pg_part = part.title | plus: 0 -%}
+    {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+    {%- elsif pg_part == paginate.current_page -%}<a href="{{ base_url }}?page={{ part.title }}" aria-current="page">{{ part.title }}</a>
+    {%- else -%}<span class="blko-pager__cur">{{ part.title }}</span>{%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}<a href="{{ paginate.next.url }}" rel="next" aria-label="{{ 'cellar.collection.next' | t }}">{% render 'cellar-icon', name: 'next' %}</a>{%- else -%}<a href="{{ base_url }}" aria-disabled="true" tabindex="-1" aria-label="{{ 'cellar.collection.next' | t }}">{% render 'cellar-icon', name: 'next' %}</a>{%- endif -%}
+</nav>

@@ -1,0 +1,23 @@
+{%- liquid
+  assign rl_n = 0
+-%}
+{%- capture rl_cards -%}
+  {%- for a in blog.articles limit: 4 -%}
+    {%- if a.id != article.id and rl_n < 3 -%}{%- assign rl_n = rl_n | plus: 1 -%}{% render 'cellar-post-card', article: a %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if rl_n > 0 -%}
+{% render 'cellar-asset', file: 'blog.css' %}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+<section class="blko-section blko-section--alt" data-blko-block="related-posts" aria-labelledby="more-title">
+<div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><h2 id="more-title">{{ 'cellar.blog.keep_reading' | t }}</h2></div><a class="blko-link" href="{{ blog.url }}">{{ 'cellar.blog.all' | t }}</a></div>
+  <ul class="blko-grid blko-grid--3">{{ rl_cards }}</ul>
+</div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Related posts",
+  "settings": []
+}
+{% endschema %}

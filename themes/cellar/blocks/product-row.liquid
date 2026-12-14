@@ -1,0 +1,32 @@
+{%- liquid
+  assign bs = block.settings
+  assign pr_coll = bs.collection | default: collections['all']
+  assign pr_eyebrow = bs.eyebrow | default: '' | strip
+  assign pr_title = bs.heading | default: pr_coll.title
+  if bs.collection == blank
+    assign pr_title = bs.heading | default: 'cellar.product_row.heading' | t
+  endif
+  assign pr_count = bs.count | default: 4 | plus: 0
+-%}
+{%- if pr_coll.products_count > 0 -%}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+<section class="blko-section" data-blko-block="product-row" aria-labelledby="row-title"><div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text">{% if pr_eyebrow != blank %}<span class="blko-eyebrow">{{ pr_eyebrow | escape_once }}</span>{% endif %}<h2 id="row-title">{{ pr_title | escape_once }}</h2></div><a class="blko-link" href="{{ pr_coll.url }}">{{ 'cellar.general.shop_all' | t }}</a></div>
+  <ul class="blko-grid blko-grid--4">
+    {%- for product in pr_coll.products limit: pr_count -%}{% render 'cellar-product-card', product: product %}{%- endfor -%}
+  </ul>
+</div></section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Product row",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Blank uses the collection title" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Blank shows all products" },
+    { "type": "range", "id": "count", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

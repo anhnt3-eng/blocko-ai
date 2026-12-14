@@ -1,0 +1,43 @@
+{%- doc -%}
+  The one product card (home, collection, product, cart, 404). Rating is filled by the reviews proxy or the reviews metafield.
+  @param {product} product
+  @param {boolean} [lazy] - false for an above-the-fold card
+{%- enddoc -%}
+{%- liquid
+  assign card_loading = 'lazy'
+  if lazy == false
+    assign card_loading = 'eager'
+  endif
+  assign cc_alt = product.featured_image.alt | default: product.title
+  assign cc_rating = product.metafields.reviews.rating.value | default: 0 | plus: 0
+  assign cc_count = product.metafields.reviews.rating_count | default: 0 | plus: 0
+  assign cc_opt = product.options_with_values.first
+  assign cc_meta = ''
+  if product.has_only_default_variant == false and cc_opt.values.size > 0
+    assign cc_meta = cc_opt.values | join: ', '
+  endif
+  assign cc_badge = ''
+  if product.available == false
+    assign cc_badge = 'cellar.general.sold_out' | t
+  elsif product.compare_at_price > product.price
+    assign cc_badge = 'cellar.general.sale' | t
+  endif
+-%}
+<li class="blko-card" data-blko-block="product-card" data-type="{{ product.type | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" data-title="{{ product.title | escape_once }}">
+  <div class="blko-card__media">
+    {%- if cc_badge != blank -%}<span class="blko-badge blko-card__badge">{{ cc_badge }}</span>{%- endif -%}
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: cc_alt, loading: card_loading, width: 900, height: 900 }}
+    {%- endif -%}
+  </div>
+  <div class="blko-card__body">
+    {%- if cc_rating > 0 and cc_count > 0 -%}
+      <span class="blko-rating" data-product-id="{{ product.id }}"><span class="blko-stars" style="--rating:{{ cc_rating }}" role="img" aria-label="{{ 'cellar.reviews.rated' | t: rating: cc_rating }}"><span></span></span><span>{{ cc_rating }} ({{ cc_count }})</span></span>
+    {%- else -%}
+      <span class="blko-rating" data-product-id="{{ product.id }}" data-label="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}" hidden></span>
+    {%- endif -%}
+    <h3 class="blko-card__title"><a href="{{ product.url }}">{{ product.title | escape_once }}</a></h3>
+    {%- if cc_meta != blank -%}<p class="blko-card__meta">{{ cc_meta | escape_once }}</p>{%- endif -%}
+    <div class="blko-card__foot">{% render 'cellar-price', price: product.price, compare: product.compare_at_price %}</div>
+  </div>
+</li>

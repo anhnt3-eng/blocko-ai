@@ -1,0 +1,24 @@
+{%- liquid
+  for p in shop.policies
+    if p.url == request.path
+      assign pl_policy = p
+    endif
+  endfor
+-%}
+{% render 'cellar-asset', file: 'policy.css' %}
+{%- if pl_policy != blank -%}
+<div class="blko-wrap">{% render 'cellar-crumbs', current: pl_policy.title %}</div>
+<div class="shopify-policy__container" data-blko-block="policy">
+<div class="shopify-policy__title">
+<h1>{{ pl_policy.title | escape_once }}</h1></div>
+<div class="shopify-policy__body">
+<div class="rte">
+{{ pl_policy.body }}
+</div></div></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Policy",
+  "settings": []
+}
+{% endschema %}

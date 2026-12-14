@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- render 'cellar-seo-meta' -%}
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">
+    {%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Manrope:wght@400;600&amp;display=swap">
+    {{ 'tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    {%- if template.name == 'index' -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": {{ shop.name | json }},
+            "url": {{ shop.url | json }}
+            {%- if shop.brand.logo != blank -%},
+            "logo": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }}
+            {%- endif -%}
+            {%- if shop.description != blank -%},
+            "description": {{ shop.description | json }}
+            {%- endif -%}
+          },
+          {
+            "@type": "WebSite",
+            "name": {{ shop.name | json }},
+            "url": {{ shop.url | json }}
+          }
+        ]
+      }
+      </script>
+    {%- elsif template.name == 'product' -%}
+      {%- render 'cellar-json-ld-product', product: product -%}
+    {%- elsif template.name == 'article' -%}
+      {%- render 'cellar-json-ld-article', article: article -%}
+    {%- endif -%}
+  </head>
+  <body>
+    <a class="blko-skip" href="#main">{{ 'cellar.general.skip' | t }}</a>
+    {%- render 'cellar-sprite' -%}
+    {%- block 'announcement-bar' -%}{%- endblock -%}
+    {%- block 'header' -%}{%- endblock -%}
+    <main id="main">
+      {%- if request.page_type == 'policy' -%}
+        {%- block 'policy' -%}{%- endblock -%}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
+    </main>
+    {%- block 'footer' -%}{%- endblock -%}
+    {%- block 'cart-drawer' -%}{%- endblock -%}
+    {%- block 'search-overlay' -%}{%- endblock -%}
+    {%- block 'mobile-menu' -%}{%- endblock -%}
+    {%- render 'cellar-asset', file: 'header.js' -%}
+    {%- render 'cellar-asset', file: 'footer.js' -%}
+    {%- render 'cellar-asset', file: 'newsletter.js' -%}
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{%- liquid
+  assign hd_menu = settings.main_menu
+  if hd_menu == blank
+    assign hd_menu = linklists['main-menu']
+  endif
+-%}
+{% render 'cellar-asset', file: 'header.css' %}
+<header class="blko-header" data-blko-block="header"><div class="blko-wrap blko-header__in">
+  <div class="blko-header__left">
+    <button class="blko-icon-btn blko-header__menu" type="button" data-open="mobile-menu" aria-label="{{ 'cellar.header.open_menu' | t }}">{% render 'cellar-icon', name: 'menu' %}</button>
+    <nav class="blko-nav" aria-label="{{ 'cellar.header.main' | t }}"><ul>
+      {%- for link in hd_menu.links -%}
+        <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape_once }}</a></li>
+      {%- endfor -%}
+    </ul></nav>
+  </div>
+  <a class="blko-logo" href="{{ routes.root_url }}">{{ shop.name | escape_once }}</a>
+  <div class="blko-header__tools">
+    <button class="blko-icon-btn" type="button" data-open="search-overlay" aria-label="{{ 'cellar.header.search' | t }}">{% render 'cellar-icon', name: 'search' %}</button>
+    <a class="blko-icon-btn" href="{{ routes.cart_url }}" data-open="cart-drawer" data-cart-label data-label-one="{{ 'cellar.header.bag' | t: count: 1 }}" data-label-other="{{ 'cellar.header.bag' | t: count: 2 }}" aria-label="{{ 'cellar.header.bag' | t: count: cart.item_count }}">{% render 'cellar-icon', name: 'bag' %}<span class="blko-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+  </div>
+</div></header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

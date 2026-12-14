@@ -1,0 +1,64 @@
+/* Generated from brand-kit.json (Cellar). Change the kit, regenerate. Only file allowed to hold colours and font names. */
+:root {
+  color-scheme: dark;
+
+  /* kit roles (brand-kit-tokens.md) */
+  --blko-bg: #15110E;
+  --blko-bg-alt: #1E1A16;
+  --blko-ink: #F1E8DA;
+  --blko-body: #D2CABD;
+  --blko-meta: #B3ACA1;
+  --blko-line: #342F2B;
+  --blko-line-strong: #7A746C;
+  --blko-link: #C9A46A;
+  --blko-btn: #C9A46A;
+  --blko-btn-hover: #D0B07E;
+  --blko-btn-text: #15110E;
+  --blko-band: #3A2E26;
+  --blko-band-text: #F1E8DA;
+  --blko-accent: #8E3B2F;
+  --blko-accent-text: #F1E8DA;
+  --blko-accent-ink: #BD8C7F;
+  --blko-accent-soft: #241612;
+  --blko-header-bg: #15110E;
+  --blko-header-ink: #F1E8DA;
+  --blko-field: #24201C;
+  --blko-error: #E8907F;
+  --blko-success: #93C79F;
+  --blko-warning: #D9B35F;
+  --blko-focus: #C9A46A;
+  --blko-overlay: rgba(10, 8, 6, 0.72);
+  --blko-font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --blko-heading-font: "Cormorant Garamond", "Times New Roman", serif;
+  --blko-radius: 2px;
+  --blko-radius-btn: 2px;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 120px;
+
+  /* type scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-4xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem);
+
+  /* layout */
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --control-h: 52px;
+  --tap: 44px;
+  --header-h: 76px;
+}

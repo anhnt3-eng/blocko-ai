@@ -1,0 +1,22 @@
+{% render 'cellar-asset', file: 'blog.css' %}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+<section class="blko-section" data-blko-block="post-list" aria-labelledby="posts-title">
+<div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><h2 id="posts-title">{{ 'cellar.blog.more' | t }}</h2></div></div>
+  {%- paginate blog.articles by 9 -%}
+  {%- if blog.articles.size > 0 -%}
+  <ul class="blko-grid blko-grid--3">
+    {%- for article in blog.articles -%}{% render 'cellar-post-card', article: article %}{%- endfor -%}
+  </ul>
+  {%- else -%}
+  <div class="blko-empty"><p class="blko-lead">{{ 'cellar.blog.none' | t }}</p></div>
+  {%- endif -%}
+  {%- if paginate.pages > 1 -%}{% render 'cellar-pager', paginate: paginate, base_url: blog.url %}{%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% schema %}
+{
+  "name": "Post list",
+  "settings": []
+}
+{% endschema %}

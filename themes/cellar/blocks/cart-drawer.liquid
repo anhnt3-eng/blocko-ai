@@ -1,0 +1,36 @@
+{% render 'cellar-asset', file: 'cart-drawer.css' %}
+{% render 'cellar-asset', file: 'accordion.css' %}
+<dialog class="blko-drawer" id="cart-drawer" data-blko-block="cart-drawer" data-blko-cart aria-labelledby="cart-title">
+  <div class="blko-drawer__head">
+    <h2 id="cart-title">{{ 'cellar.cart.title' | t }} (<span data-cart-title-count>{{ cart.item_count }}</span>)</h2>
+    <button class="blko-icon-btn" type="button" data-close aria-label="{{ 'cellar.cart.close' | t }}">{% render 'cellar-icon', name: 'close' %}</button>
+  </div>
+  <div class="blko-drawer__body">
+    <div data-cart-filled{% if cart.item_count == 0 %} hidden{% endif %}>
+      {% render 'cellar-cart-lines', size: 88 %}
+      <details class="blko-acc blko-cart-note">
+        <summary>{{ 'cellar.cart.add_note' | t }}{% render 'cellar-icon', name: 'chevron' %}</summary>
+        <div class="blko-acc__body"><label class="blko-sr" for="drawer-note">{{ 'cellar.cart.note' | t }}</label><textarea class="blko-textarea" id="drawer-note" name="note" form="cart-drawer-form" rows="3" placeholder="{{ 'cellar.cart.note_placeholder' | t }}">{{ cart.note }}</textarea></div>
+      </details>
+    </div>
+    <div class="blko-cart-empty" data-cart-empty{% if cart.item_count > 0 %} hidden{% endif %}>
+      <p>{{ 'cellar.cart.empty' | t }}</p>
+      <a class="blko-btn" href="{{ routes.all_products_collection_url }}">{{ 'cellar.cart.shop' | t }}</a>
+    </div>
+  </div>
+  <div class="blko-drawer__foot" data-cart-filled{% if cart.item_count == 0 %} hidden{% endif %}>
+    <p class="blko-sum"><span>{{ 'cellar.cart.subtotal' | t }}</span><span data-cart-subtotal>{{ cart.total_price | money }}</span></p>
+    <p class="blko-meta">{{ 'cellar.cart.shipping_note' | t }}</p>
+    <form id="cart-drawer-form" action="{{ routes.cart_url }}" method="post">
+      <button class="blko-btn blko-btn--block" type="submit" name="checkout">{{ 'cellar.cart.checkout' | t }}</button>
+    </form>
+    <a class="blko-link" href="{{ routes.cart_url }}">{{ 'cellar.cart.view' | t }}</a>
+  </div>
+</dialog>
+{% render 'cellar-asset', file: 'cart-drawer.js' %}
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

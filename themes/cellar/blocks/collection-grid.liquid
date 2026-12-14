@@ -1,0 +1,109 @@
+{%- liquid
+  assign bs = block.settings
+  assign cg_per = bs.per_page | default: 12 | plus: 0
+  assign cg_active = 0
+  for f in collection.filters
+    if f.type == 'price_range'
+      if f.min_value.value != blank or f.max_value.value != blank
+        assign cg_active = cg_active | plus: 1
+      endif
+    else
+      assign cg_active = cg_active | plus: f.active_values.size
+    endif
+  endfor
+-%}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+{% render 'cellar-asset', file: 'collection.css' %}
+{% render 'cellar-asset', file: 'filter-drawer.css' %}
+{% render 'cellar-asset', file: 'accordion.css' %}
+<section class="blko-section" data-blko-block="collection-grid" aria-labelledby="grid-title">
+<div class="blko-wrap">
+  <h2 class="blko-sr" id="grid-title">{{ 'cellar.collection.products' | t }}</h2>
+  {%- paginate collection.products by cg_per -%}
+  <form id="cellar-filter-form" action="{{ collection.url }}" method="get">
+    {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+  </form>
+  <div class="blko-toolbar">
+    <div class="blko-toolbar__left">
+      {%- if collection.filters.size > 0 -%}
+      <details class="blko-filter" data-blko-block="filter-drawer" data-filter>
+        <summary>{% render 'cellar-icon', name: 'sliders' %}{{ 'cellar.filter.title' | t }}</summary>
+        <div class="blko-filter__panel">
+          <div class="blko-filter__head"><p>{{ 'cellar.filter.title' | t }}</p><button class="blko-icon-btn" type="button" data-filter-close aria-label="{{ 'cellar.filter.close' | t }}">{% render 'cellar-icon', name: 'close' %}</button></div>
+          <div class="blko-filter__body">
+            {%- for filter in collection.filters -%}
+              <details class="blko-facet" open>
+                <summary>{{ filter.label | escape_once }}{% render 'cellar-icon', name: 'chevron' %}</summary>
+                <ul>
+                  {%- if filter.type == 'price_range' -%}
+                    <li class="blko-field"><label for="filter-min">{{ 'cellar.filter.from' | t }}</label><input class="blko-input" id="filter-min" type="number" form="cellar-filter-form" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value != blank %}{{ filter.min_value.value | money_without_currency | replace: ',', '' }}{% endif %}" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}" inputmode="decimal" placeholder="0"></li>
+                    <li class="blko-field"><label for="filter-max">{{ 'cellar.filter.to' | t }}</label><input class="blko-input" id="filter-max" type="number" form="cellar-filter-form" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value != blank %}{{ filter.max_value.value | money_without_currency | replace: ',', '' }}{% endif %}" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}" inputmode="decimal" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"></li>
+                  {%- else -%}
+                    {%- for value in filter.values -%}
+                      <li><label class="blko-check"><input type="checkbox" form="cellar-filter-form" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}><span>{{ value.label | escape_once }}</span><small>{{ value.count }}</small></label></li>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </ul>
+              </details>
+            {%- endfor -%}
+          </div>
+          <div class="blko-filter__foot">
+            <button class="blko-btn blko-btn--block" type="submit" form="cellar-filter-form" data-show>{{ 'cellar.filter.show' | t }}</button>
+            <button class="blko-btn blko-btn--secondary blko-btn--block" type="button" data-clear-all data-url="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}"{% if cg_active == 0 %} hidden{% endif %}>{{ 'cellar.filter.clear_all' | t }}</button>
+          </div>
+        </div>
+      </details>
+      {%- endif -%}
+      <p class="blko-meta" data-count aria-live="polite">{{ 'cellar.collection.count' | t: count: collection.products_count }}</p>
+      <div class="blko-chips" data-chips>
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+              <button type="button" data-chip-url="{{ filter.url_to_remove }}"><span>{{ filter.label | escape_once }}</span>{% render 'cellar-icon', name: 'close' %}<span class="blko-sr"> {{ 'cellar.filter.remove' | t }}</span></button>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              <button type="button" data-chip-url="{{ value.url_to_remove }}"><span>{{ value.label | escape_once }}</span>{% render 'cellar-icon', name: 'close' %}<span class="blko-sr"> {{ 'cellar.filter.remove' | t }}</span></button>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <button class="blko-link" type="button" data-clear-all data-url="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}"{% if cg_active == 0 %} hidden{% endif %}>{{ 'cellar.filter.clear_all' | t }}</button>
+    </div>
+    {%- if collection.sort_options.size > 0 -%}
+    <div class="blko-toolbar__sort">
+      <label class="blko-meta" for="sort">{{ 'cellar.collection.sort_by' | t }}</label>
+      <select class="blko-select" id="sort" data-sort>
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}"{% if option.value == collection.sort_by %} selected{% endif %}>{{ option.name | escape_once }}</option>
+        {%- endfor -%}
+      </select>
+    </div>
+    {%- endif -%}
+  </div>
+
+  {%- if collection.products.size > 0 -%}
+  <ul class="blko-grid blko-grid--4" data-grid>
+    {%- for product in collection.products -%}{% render 'cellar-product-card', product: product %}{%- endfor -%}
+  </ul>
+  {%- else -%}
+  <div class="blko-empty" data-none>
+    <p class="blko-lead">{{ 'cellar.collection.none' | t }}</p>
+    {%- if cg_active > 0 -%}<button class="blko-btn blko-btn--secondary" type="button" data-clear-all data-url="{{ collection.url }}">{{ 'cellar.filter.clear_all' | t }}</button>{%- endif -%}
+  </div>
+  {%- endif -%}
+
+  {%- if paginate.pages > 1 -%}{% render 'cellar-pager', paginate: paginate, base_url: collection.url %}{%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}
+{% render 'cellar-asset', file: 'filters.js' %}
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

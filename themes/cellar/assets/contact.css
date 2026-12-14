@@ -1,0 +1,10 @@
+.blko-contact { padding-block: var(--space-8) var(--space-10); }
+.blko-contact__in { display: grid; gap: var(--space-8); }
+.blko-contact__fields { display: grid; gap: var(--space-5); max-width: 560px; }
+.blko-contact__fields .blko-btn { justify-self: start; }
+.blko-contact__info h2 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+.blko-contact__list { display: grid; gap: var(--space-4); }
+.blko-contact__list li { display: grid; gap: var(--space-1); }
+.blko-contact__list a { color: var(--blko-link); text-decoration: underline; text-underline-offset: 3px; }
+.blko-contact__form .blko-form-done { max-width: 560px; }
+@media (min-width: 900px) { .blko-contact__in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-9); align-items: start; } }

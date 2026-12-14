@@ -1,0 +1,28 @@
+{% render 'cellar-asset', file: 'cart-page.css' %}
+{% render 'cellar-asset', file: 'cart-drawer.css' %}
+<section class="blko-section" data-blko-block="cart-page" data-blko-cart aria-label="{{ 'cellar.cart.title' | t }}">
+<div class="blko-wrap blko-cartpage">
+  <div>
+    <div data-cart-filled{% if cart.item_count == 0 %} hidden{% endif %}>
+      {% render 'cellar-cart-lines', size: 112 %}
+    </div>
+    <div class="blko-cart-empty" data-cart-empty{% if cart.item_count > 0 %} hidden{% endif %}>
+      <p class="blko-lead">{{ 'cellar.cart.empty' | t }}</p>
+      <a class="blko-btn" href="{{ routes.all_products_collection_url }}">{{ 'cellar.cart.shop' | t }}</a>
+    </div>
+  </div>
+  <div class="blko-cartpage__sum" data-cart-filled{% if cart.item_count == 0 %} hidden{% endif %}>
+    <p class="blko-sum"><span>{{ 'cellar.cart.subtotal' | t }}</span><span data-cart-subtotal>{{ cart.total_price | money }}</span></p>
+    <p class="blko-meta">{{ 'cellar.cart.shipping_note' | t }}</p>
+    <form id="cart-page-form" action="{{ routes.cart_url }}" method="post">
+      <button class="blko-btn blko-btn--block" type="submit" name="checkout">{{ 'cellar.cart.checkout' | t }}</button>
+    </form>
+    <a class="blko-link" href="{{ routes.all_products_collection_url }}">{{ 'cellar.cart.continue' | t }}</a>
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": []
+}
+{% endschema %}

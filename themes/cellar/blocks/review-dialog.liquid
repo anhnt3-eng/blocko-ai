@@ -1,0 +1,31 @@
+<dialog class="blko-modal" id="review-dialog" data-blko-block="review-dialog" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}" data-msg-rating="{{ 'cellar.reviews.err_rating' | t }}" data-msg-name="{{ 'cellar.forms.name_required' | t }}" data-msg-email_required="{{ 'cellar.forms.email_required' | t }}" data-msg-email_invalid="{{ 'cellar.forms.email_invalid' | t }}" data-msg-body="{{ 'cellar.reviews.err_body' | t }}" data-msg-failed="{{ 'cellar.reviews.failed' | t }}" aria-labelledby="review-title">
+  <div class="blko-modal__head"><h2 id="review-title">{{ 'cellar.reviews.write' | t }}</h2><button class="blko-icon-btn" type="button" data-close aria-label="{{ 'cellar.general.close' | t }}">{% render 'cellar-icon', name: 'close' %}</button></div>
+  <div class="blko-modal__body">
+    <p class="blko-meta">{{ 'cellar.reviews.reviewing' | t: title: product.title }}</p>
+    <form novalidate action="{{ product.url }}" method="get" class="blko-modal__grid">
+      <fieldset class="blko-field blko-field--set"><legend>{{ 'cellar.reviews.rating' | t }}</legend>
+        <div class="blko-rate">
+          {%- for n in (1..5) reversed -%}
+            <input type="radio" name="rating" id="rate-{{ n }}" value="{{ n }}"><label for="rate-{{ n }}" title="{{ 'cellar.reviews.stars' | t: count: n }}"><span class="blko-sr">{{ 'cellar.reviews.stars' | t: count: n }}</span>{% render 'cellar-icon', name: 'star' %}</label>
+          {%- endfor -%}
+        </div>
+        <p class="blko-error-text" data-err="rating" role="alert"></p>
+      </fieldset>
+      <div class="blko-modal__pair">
+        <div class="blko-field"><label for="rv-name">{{ 'cellar.forms.name' | t }}</label><input class="blko-input" id="rv-name" name="name" type="text" autocomplete="given-name"><p class="blko-error-text" data-err="name" role="alert"></p></div>
+        <div class="blko-field"><label for="rv-email">{{ 'cellar.forms.email' | t }}</label><input class="blko-input" id="rv-email" name="email" type="email" autocomplete="email"><p class="blko-error-text" data-err="email" role="alert"></p></div>
+      </div>
+      <div class="blko-field"><label for="rv-title">{{ 'cellar.reviews.field_title' | t }}</label><input class="blko-input" id="rv-title" name="title" type="text"></div>
+      <div class="blko-field"><label for="rv-body">{{ 'cellar.reviews.field_body' | t }}</label><textarea class="blko-textarea" id="rv-body" name="body" rows="4"></textarea><p class="blko-error-text" data-err="body" role="alert"></p></div>
+      <div class="blko-modal__actions"><button class="blko-btn" type="submit">{{ 'cellar.reviews.submit' | t }}</button><button class="blko-btn blko-btn--secondary" type="button" data-close>{{ 'cellar.general.cancel' | t }}</button></div>
+    </form>
+    <div class="blko-form-done" data-review-done hidden tabindex="-1" role="status"><strong>{{ 'cellar.forms.thanks' | t }}</strong><span>{{ 'cellar.reviews.done' | t }}</span><button class="blko-btn blko-btn--secondary" type="button" data-close>{{ 'cellar.general.close' | t }}</button></div>
+  </div>
+</dialog>
+{% render 'cellar-asset', file: 'reviews.js' %}
+{% schema %}
+{
+  "name": "Review dialog",
+  "settings": []
+}
+{% endschema %}

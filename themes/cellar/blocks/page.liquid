@@ -1,0 +1,10 @@
+{% render 'cellar-asset', file: 'prose.css' %}
+<div class="blko-prose" data-blko-block="page">
+{{ page.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}
+</div>
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

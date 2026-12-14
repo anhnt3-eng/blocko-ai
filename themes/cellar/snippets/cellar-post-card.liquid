@@ -1,0 +1,12 @@
+{%- doc -%}
+  The one blog post card (blog, article).
+  @param {article} article
+{%- enddoc -%}
+{%- assign pc_mins = article.content | strip_html | split: ' ' | size | divided_by: 200 | plus: 1 -%}
+{%- assign pc_alt = article.image.alt | default: article.title -%}
+<li class="blko-post" data-blko-block="post-card">
+  {%- if article.image != blank -%}<div class="blko-post__media">{{ article.image | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 900px) 30vw, 100vw', alt: pc_alt, width: 900, height: 900, loading: 'lazy' }}</div>{%- endif -%}
+  <span class="blko-meta"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | time_tag: format: 'date' }}</time>, {{ 'cellar.blog.min_read' | t: count: pc_mins }}</span>
+  <h3><a href="{{ article.url }}">{{ article.title | escape_once }}</a></h3>
+  {%- if article.excerpt_or_content != blank -%}<p>{{ article.excerpt_or_content | strip_html | truncate: 140 | escape_once }}</p>{%- endif -%}
+</li>

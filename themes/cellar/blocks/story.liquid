@@ -1,0 +1,33 @@
+{%- liquid
+  assign bs = block.settings
+  assign st_page = bs.page
+  assign st_eyebrow = bs.eyebrow | default: '' | strip
+  assign st_title = bs.heading | default: st_page.title
+  assign st_text = bs.text | default: st_page.content | strip_html | truncate: 320
+  assign st_img = bs.image
+  assign st_link_label = bs.link_label | default: 'cellar.story.read_more' | t
+  assign st_link_url = bs.link_url | default: st_page.url
+-%}
+{%- if st_title != blank and st_text != blank -%}
+{% render 'cellar-asset', file: 'story.css' %}
+<section class="blko-section blko-section--alt" data-blko-block="story" aria-labelledby="story-title"><div class="blko-wrap"><div class="blko-duo">
+  {%- if st_img != blank -%}<div class="blko-duo__media">{{ st_img | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width: 900px) 45vw, 100vw', alt: st_img.alt | default: st_title, width: 900, height: 900, loading: 'lazy' }}</div>{%- endif -%}
+  <div class="blko-duo__text">{% if st_eyebrow != blank %}<span class="blko-eyebrow">{{ st_eyebrow | escape_once }}</span>{% endif %}<h2 id="story-title">{{ st_title | escape_once }}</h2>
+    <p>{{ st_text | escape_once }}</p>
+    {%- if st_link_url != blank -%}<a class="blko-link" href="{{ st_link_url }}">{{ st_link_label | escape_once }}</a>{%- endif -%}</div>
+</div></div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Story",
+  "settings": [
+    { "type": "page", "id": "page", "label": "Page", "info": "Title and text come from this page when left blank" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{%- liquid
+  assign bs = block.settings
+  assign h_eyebrow = bs.eyebrow | default: '' | strip
+  assign h_title = bs.heading | default: shop.brand.slogan | default: shop.name
+  assign h_lead = bs.text | default: shop.brand.short_description | default: shop.description
+  assign h_btn_label = bs.button_label | default: 'cellar.hero.shop_all' | t
+  assign h_btn_url = bs.button_url | default: routes.all_products_collection_url
+  assign h2_coll = bs.second_collection
+  assign h_img = bs.image
+  if h_img == blank
+    assign h_img = bs.collection.image | default: collections.all.products.first.featured_image
+  endif
+  assign h_alt = h_img.alt | default: shop.name
+-%}
+{% render 'cellar-asset', file: 'hero.css' %}
+<section class="blko-hero" data-blko-block="hero" aria-labelledby="hero-title">
+  <div class="blko-hero__text">
+    {%- if h_eyebrow != blank -%}<span class="blko-eyebrow">{{ h_eyebrow | escape_once }}</span>{%- endif -%}
+    <h1 id="hero-title">{{ h_title | escape_once }}</h1>
+    {%- if h_lead != blank -%}<p class="blko-lead">{{ h_lead | strip_html | truncate: 220 | escape_once }}</p>{%- endif -%}
+    <div class="blko-hero__actions"><a class="blko-btn" href="{{ h_btn_url }}">{{ h_btn_label | escape_once }}</a>{% if h2_coll != blank %}<a class="blko-link" href="{{ h2_coll.url }}">{{ 'cellar.hero.shop_collection' | t: title: h2_coll.title }}</a>{% endif %}</div>
+  </div>
+  {%- if h_img != blank -%}
+  <div class="blko-hero__media">{{ h_img | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 960px) 50vw, 100vw', alt: h_alt, width: 900, height: 900, loading: 'eager', fetchpriority: 'high' }}</div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Blank uses the brand slogan, then the shop name" },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Blank uses the brand short description" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Blank uses the collection image, then the first product image" },
+    { "type": "collection", "id": "collection", "label": "Collection for the image" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "collection", "id": "second_collection", "label": "Second link collection" }
+  ]
+}
+{% endschema %}

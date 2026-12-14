@@ -1,0 +1,10 @@
+{%- doc -%}
+  Loads one theme CSS or JS file from a block, so a block works on any template.
+  Duplicates are harmless: the browser fetches one URL once.
+  @param {string} file - exact asset file name, e.g. 'hero.css'
+{%- enddoc -%}
+{%- if file contains '.css' -%}
+  {{ file | asset_url | stylesheet_tag }}
+{%- else -%}
+  <script src="{{ file | asset_url }}" defer></script>
+{%- endif -%}

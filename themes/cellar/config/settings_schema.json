@@ -1,0 +1,35 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "cellar",
+    "theme_version": "1.0.0",
+    "theme_author": "Blocko",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Navigation",
+    "settings": [
+      { "type": "link_list", "id": "main_menu", "label": "Main menu", "info": "Blank uses the main-menu list" },
+      { "type": "link_list", "id": "help_menu", "label": "Help menu", "info": "Blank uses the footer list, then the shop policies" },
+      { "type": "link_list", "id": "about_menu", "label": "About menu", "info": "Blank links the blog" },
+      { "type": "text", "id": "blog_handle", "label": "Blog handle", "info": "Blank uses news" }
+    ]
+  },
+  {
+    "name": "Social links",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+    ]
+  }
+]

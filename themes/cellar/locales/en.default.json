@@ -1,0 +1,211 @@
+{
+  "cellar": {
+    "general": {
+      "skip": "Skip to content",
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "shop_all": "Shop all",
+      "sold_out": "Sold out",
+      "sale": "Sale",
+      "close": "Close",
+      "cancel": "Cancel",
+      "page_n": "Page {{ n }}"
+    },
+    "header": {
+      "open_menu": "Open menu",
+      "close_menu": "Close menu",
+      "main": "Main",
+      "menu": "Menu",
+      "search": "Search",
+      "your_bag": "Your bag",
+      "bag": {
+        "one": "Bag, {{ count }} item",
+        "other": "Bag, {{ count }} items"
+      }
+    },
+    "hero": {
+      "shop_all": "Shop all products",
+      "shop_collection": "Shop {{ title }}"
+    },
+    "product_row": {
+      "heading": "Featured products"
+    },
+    "story": {
+      "read_more": "Read more"
+    },
+    "tiles": {
+      "heading": "Shop by collection",
+      "products": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
+    "set": {
+      "view": "View product"
+    },
+    "search": {
+      "title": "Search",
+      "label": "Search the shop",
+      "placeholder": "Search products",
+      "clear": "Clear",
+      "submit": "Search",
+      "close": "Close search",
+      "featured": "Featured",
+      "none_before": "No results for “",
+      "none_after": "”. Check the spelling or use a different word or phrase."
+    },
+    "cart": {
+      "title": "Your bag",
+      "page_title": "Your bag",
+      "close": "Close bag",
+      "empty": "Your bag is empty.",
+      "shop": "Shop the collection",
+      "subtotal": "Subtotal",
+      "shipping_note": "Shipping and taxes are calculated at checkout.",
+      "checkout": "Check out",
+      "view": "View bag",
+      "continue": "Continue shopping",
+      "add_note": "Add a note",
+      "note": "Order note",
+      "note_placeholder": "Anything we should know",
+      "remove": "Remove",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "quantity": "Quantity"
+    },
+    "collection": {
+      "eyebrow": "Collection",
+      "products": "Products",
+      "count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "sort_by": "Sort by",
+      "none": "No products match these filters.",
+      "pagination": "Pagination",
+      "showing": "Showing {{ from }} to {{ to }} of {{ total }}",
+      "prev": "Previous page",
+      "next": "Next page"
+    },
+    "filter": {
+      "title": "Filter",
+      "close": "Close filters",
+      "show": "Show products",
+      "clear_all": "Clear all",
+      "remove": "Remove filter",
+      "from": "From",
+      "to": "To"
+    },
+    "product": {
+      "label": "Product",
+      "add": "Add to bag",
+      "added": "Added to your bag.",
+      "description": "Description",
+      "how_to_use": "How to use",
+      "ingredients": "Ingredients",
+      "returns": "Returns and refunds",
+      "related": "You may also like",
+      "show_image": "Show image {{ n }}"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "band_title": "Words from customers",
+      "title": "Reviews",
+      "write": "Write a review",
+      "reviewing": "Reviewing {{ title }}",
+      "rating": "Rating",
+      "stars": {
+        "one": "{{ count }} star",
+        "other": "{{ count }} stars"
+      },
+      "star_row": "{{ n }} star",
+      "field_title": "Title",
+      "field_body": "Review",
+      "submit": "Submit review",
+      "done": "Your review will appear once it has been checked.",
+      "err_rating": "Choose a rating.",
+      "err_body": "Write a few words.",
+      "failed": "Your review could not be sent. Try again later.",
+      "sort_recent": "Most recent",
+      "sort_highest": "Highest rating",
+      "sort_lowest": "Lowest rating",
+      "more": "Show more reviews",
+      "none": "No reviews yet",
+      "verified": "Verified buyer",
+      "showing": "Showing {{ a }} of {{ b }} reviews",
+      "rated": "Rated {{ rating }} out of 5",
+      "summary": {
+        "one": "{{ rating }} ({{ count }} review)",
+        "other": "{{ rating }} ({{ count }} reviews)"
+      },
+      "summary_js": "{{ rating }} ({{ n }})",
+      "js_count_one": "{{ n }} review",
+      "js_count_other": "{{ n }} reviews",
+      "based_one": "Based on {{ n }} review",
+      "based_other": "Based on {{ n }} reviews"
+    },
+    "footer": {
+      "news_title": "Stay in touch",
+      "news_text": "New products and journal notes, sent rarely.",
+      "email": "Email address",
+      "sign_up": "Sign up",
+      "done": "You are on the list.",
+      "consent": "By signing up you agree to receive emails from us. Unsubscribe at any time.",
+      "shop": "Shop",
+      "all_products": "All products",
+      "help": "Help",
+      "about": "About",
+      "country": "Country and currency",
+      "language": "Language",
+      "payment": "Accepted payment methods"
+    },
+    "forms": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "send": "Send",
+      "thanks": "Thank you.",
+      "name_required": "Enter your name.",
+      "email_required": "Enter your email address.",
+      "email_invalid": "Enter an email address like name@domain.com.",
+      "message_required": "Enter a message."
+    },
+    "contact": {
+      "lead": "Questions? Write to us and we will reply by email.",
+      "details": "Our details",
+      "address": "Address",
+      "done_title": "Thanks for contacting us.",
+      "done_text": "We'll get back to you as soon as possible."
+    },
+    "blog": {
+      "more": "More from the journal",
+      "none": "No articles yet.",
+      "read": "Read: {{ title }}",
+      "by": "By {{ author }}",
+      "min_read": {
+        "one": "{{ count }} min read",
+        "other": "{{ count }} min read"
+      },
+      "keep_reading": "Keep reading",
+      "all": "All articles"
+    },
+    "notfound": {
+      "eyebrow": "Error 404",
+      "title": "Page not found",
+      "text": "The page may have moved or no longer exists.",
+      "start": "Start with our products",
+      "home": "Back to home"
+    },
+    "password": {
+      "title": "Opening soon",
+      "text": "The shop is closed for now. Leave your email and we will write when it opens.",
+      "notify": "Notify me",
+      "done": "We will write when the shop opens.",
+      "enter": "Enter with a password",
+      "label": "Password",
+      "submit": "Enter",
+      "wrong": "The password is not correct."
+    }
+  }
+}

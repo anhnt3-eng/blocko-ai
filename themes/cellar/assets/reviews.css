@@ -1,0 +1,39 @@
+.blko-reviews { display: grid; gap: var(--space-7); }
+.blko-reviews__top { display: grid; gap: var(--space-6); }
+.blko-reviews__score { display: grid; gap: var(--space-2); align-content: start; }
+.blko-reviews__big { font-family: var(--blko-heading-font); font-size: var(--text-4xl); line-height: 1; color: var(--blko-ink); }
+.blko-bars { display: grid; gap: var(--space-2); align-content: start; }
+.blko-bars li { white-space: nowrap; display: grid; grid-template-columns: 56px 1fr 32px; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--blko-meta); }
+.blko-bars i { display: block; height: 6px; background: var(--blko-line); border-radius: 3px; overflow: hidden; }
+.blko-bars i > b { display: block; height: 100%; width: calc(var(--share) * 1%); background: var(--blko-accent-ink); }
+.blko-reviews__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); }
+.blko-reviews__sort { display: flex; align-items: center; gap: var(--space-3); }
+.blko-reviews__sort .blko-select { width: 200px; }
+.blko-review { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--blko-line); }
+.blko-review h3 { font-size: var(--text-xl); }
+.blko-review p { max-width: 70ch; }
+.blko-review__by { font-size: var(--text-sm); color: var(--blko-meta); }
+.blko-review__by strong { color: var(--blko-ink); font-weight: 600; }
+@media (min-width: 900px) { .blko-reviews__top { grid-template-columns: 240px minmax(0, 360px) 1fr; align-items: start; } .blko-reviews__top .blko-btn { justify-self: end; } }
+
+/* write-a-review dialog */
+dialog.blko-modal { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; background: var(--blko-bg-alt); color: var(--blko-body); border: 1px solid var(--blko-line-strong); border-radius: var(--blko-radius); overflow: hidden; }
+dialog.blko-modal[open] { display: flex; flex-direction: column; }
+dialog.blko-modal::backdrop { background: var(--blko-overlay); }
+.blko-modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5); border-bottom: 1px solid var(--blko-line); }
+.blko-modal__head h2 { font-size: var(--text-2xl); }
+.blko-modal__body { min-height: 0; overflow-y: auto; padding: var(--space-5); display: grid; gap: var(--space-4); }
+.blko-modal__pair { display: grid; gap: var(--space-4); }
+@media (min-width: 560px) { .blko-modal__pair { grid-template-columns: 1fr 1fr; } }
+.blko-modal__body .blko-textarea { min-height: 96px; }
+.blko-modal__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.blko-rate { position: relative; display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; width: fit-content; }
+.blko-rate input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.blko-rate label { display: grid; place-content: center; width: var(--tap); height: var(--tap); cursor: pointer; color: var(--blko-line-strong); }
+.blko-rate label svg { width: 28px; height: 28px; fill: currentColor; }
+.blko-rate input:checked ~ label, .blko-rate label:hover, .blko-rate label:hover ~ label { color: var(--blko-accent-ink); }
+.blko-rate input:focus-visible + label { outline: 2px solid var(--blko-focus); outline-offset: -2px; }
+
+.blko-modal__grid { display: grid; gap: var(--space-4); }
+.blko-field--set { border: 0; padding: 0; margin: 0; min-width: 0; }
+.blko-field--set legend { padding: 0; margin-bottom: var(--space-2); }

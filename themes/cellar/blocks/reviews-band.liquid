@@ -1,0 +1,21 @@
+{%- liquid
+  assign bs = block.settings
+  assign rb_eyebrow = bs.eyebrow | default: 'cellar.reviews.eyebrow' | t
+  assign rb_title = bs.heading | default: 'cellar.reviews.band_title' | t
+-%}
+{% render 'cellar-asset', file: 'reviews-band.css' %}
+<section class="blko-section" data-blko-block="reviews-band" data-blko-app="reviews" data-endpoint="{{ routes.root_url }}apps/blocko/reviews" data-msg-rated="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}" data-msg-based-one="{{ 'cellar.reviews.based_one' | t: n: '__N__' }}" data-msg-based-other="{{ 'cellar.reviews.based_other' | t: n: '__N__' }}" aria-labelledby="rband-title" hidden><div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><span class="blko-eyebrow">{{ rb_eyebrow | escape_once }}</span><h2 id="rband-title">{{ rb_title | escape_once }}</h2></div>
+    <div class="blko-rband__sum" data-rband-sum hidden><span class="blko-rband__score" data-rband-score></span><span class="blko-stars" data-rband-stars role="img"><span></span></span><span class="blko-meta" data-rband-count></span></div></div>
+  <ul class="blko-rband__list" data-rband-list></ul>
+</div></section>
+{% render 'cellar-asset', file: 'reviews.js' %}
+{% schema %}
+{
+  "name": "Reviews band",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ]
+}
+{% endschema %}

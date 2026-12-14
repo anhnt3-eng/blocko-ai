@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "../blocks/**/*.liquid";
+@source "../snippets/**/*.liquid";
+@source "../templates/**/*.liquid";
+@source "../layout/**/*.liquid";
+/* cellar styles live in the plain css assets (tokens.css, base.css and one css file per component). Canvas compiles this file into assets/styles.min.css. */

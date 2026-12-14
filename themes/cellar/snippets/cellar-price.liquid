@@ -1,0 +1,7 @@
+{%- doc -%}
+  Price of a variant (or a product's lowest price). Compare-at price shown struck when higher.
+  @param {number} price - price in cents
+  @param {number} [compare] - compare-at price in cents
+{%- enddoc -%}
+<span class="blko-price">{{ price | money }}</span>
+{%- if compare > price %} <s class="blko-meta">{{ compare | money }}</s>{% endif -%}

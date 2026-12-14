@@ -1,0 +1,30 @@
+{%- liquid
+  assign bs = block.settings
+  assign cr_title = bs.heading | default: 'cellar.product.related' | t
+  assign cr_n = 0
+-%}
+{%- capture cr_cards -%}
+  {%- for p in collections.all.products limit: 8 -%}
+    {%- assign cr_in = false -%}
+    {%- for item in cart.items -%}{%- if item.product_id == p.id -%}{%- assign cr_in = true -%}{%- endif -%}{%- endfor -%}
+    {%- if cr_in == false and cr_n < 4 -%}{%- assign cr_n = cr_n | plus: 1 -%}{% render 'cellar-product-card', product: p %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cr_n > 0 -%}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+{% render 'cellar-asset', file: 'cart-page.css' %}
+<section class="blko-wrap blko-recs" data-blko-block="cart-recommendations" aria-labelledby="recs-title">
+<div class="blko-head"><div class="blko-head__text"><h2 id="recs-title">{{ cr_title | escape_once }}</h2></div></div>
+<ul class="blko-grid blko-grid--4">{{ cr_cards }}</ul>
+</section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Cart recommendations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+{%- liquid
+  assign ch_img = collection.image | default: collection.products.first.featured_image
+  assign ch_desc = collection.description | strip_html | truncate: 260
+-%}
+{% render 'cellar-asset', file: 'collection-head.css' %}
+<section class="blko-chead" data-blko-block="collection-head" aria-labelledby="coll-title">
+  <div class="blko-wrap">
+    {% render 'cellar-crumbs', current: collection.title %}
+    <div class="blko-chead__in">
+      <div class="blko-chead__text"><span class="blko-eyebrow">{{ 'cellar.collection.eyebrow' | t }}</span>
+        <h1 id="coll-title">{{ collection.title | escape_once }}</h1>
+        {%- if ch_desc != blank -%}<p class="blko-lead">{{ ch_desc | escape_once }}</p>{%- endif -%}</div>
+      {%- if ch_img != blank -%}
+      <div class="blko-chead__media">{{ ch_img | image_url: width: 900 | image_tag: widths: '450, 700, 900', sizes: '(min-width: 900px) 40vw, 100vw', alt: ch_img.alt | default: collection.title, width: 900, height: 900, loading: 'eager', fetchpriority: 'high' }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection head",
+  "settings": []
+}
+{% endschema %}

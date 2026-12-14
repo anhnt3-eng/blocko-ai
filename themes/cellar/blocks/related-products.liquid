@@ -1,0 +1,29 @@
+{%- liquid
+  assign bs = block.settings
+  assign rp_title = bs.heading | default: 'cellar.product.related' | t
+  assign rp_pool = collection.products | default: product.collections.first.products
+-%}
+{%- capture rp_cards -%}
+  {%- assign rp_n = 0 -%}
+  {%- for p in rp_pool -%}
+    {%- if p.id != product.id and rp_n < 4 -%}{%- assign rp_n = rp_n | plus: 1 -%}{% render 'cellar-product-card', product: p %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if rp_n > 0 -%}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+<section class="blko-section" data-blko-block="related-products" aria-labelledby="rel-title">
+<div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><h2 id="rel-title">{{ rp_title | escape_once }}</h2></div><a class="blko-link" href="{{ routes.all_products_collection_url }}">{{ 'cellar.general.shop_all' | t }}</a></div>
+  <ul class="blko-grid blko-grid--4">{{ rp_cards }}</ul>
+</div></section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ]
+}
+{% endschema %}

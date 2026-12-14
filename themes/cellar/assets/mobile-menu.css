@@ -1,0 +1,6 @@
+.blko-menu__list { display: grid; }
+.blko-menu__list a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-bottom: 1px solid var(--blko-line); font-family: var(--blko-heading-font); font-size: var(--text-2xl); color: var(--blko-ink); }
+.blko-menu__list a:hover { color: var(--blko-link); }
+.blko-menu__sub { margin-top: var(--space-6); display: grid; gap: var(--space-1); }
+.blko-menu__sub a { display: flex; align-items: center; min-height: var(--tap); font-size: var(--text-sm); color: var(--blko-body); }
+.blko-menu__sub a:hover { color: var(--blko-ink); text-decoration: underline; text-underline-offset: 3px; }

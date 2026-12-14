@@ -1,0 +1,22 @@
+{%- liquid
+  assign ph_title = page.title
+  assign ph_lead = ''
+  if template.name == 'cart'
+    assign ph_title = 'cellar.cart.page_title' | t
+  elsif template.name == 'page' and template.suffix == 'contact'
+    assign ph_lead = 'cellar.contact.lead' | t
+  endif
+  assign ph_title = ph_title | default: page_title
+-%}
+{% render 'cellar-asset', file: 'prose.css' %}
+<div class="blko-wrap">{% render 'cellar-crumbs', current: ph_title %}</div>
+<section class="blko-phead" data-blko-block="page-head">
+<div class="blko-wrap blko-phead__in">
+<h1>{{ ph_title | escape_once }}</h1>
+{%- if ph_lead != blank -%}<p class="blko-lead">{{ ph_lead | escape_once }}</p>{%- endif -%}</div></section>
+{% schema %}
+{
+  "name": "Page head",
+  "settings": []
+}
+{% endschema %}

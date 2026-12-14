@@ -1,0 +1,30 @@
+{%- doc -%}
+  Cart lines, shared by the cart drawer and the cart page (one markup).
+  @param {number} size - image edge in px (88 drawer, 112 page)
+{%- enddoc -%}
+<ul class="blko-lines">
+  {%- for item in cart.items -%}
+    <li class="blko-line" data-key="{{ item.key }}" data-id="{{ item.variant_id }}" data-line="{{ forloop.index }}">
+      {%- if item.image != blank -%}
+        {{ item.image | image_url: width: 224 | image_tag: width: size, height: size, alt: item.product.title, loading: 'lazy' }}
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+      <div class="blko-line__main">
+        <a class="blko-line__title" href="{{ item.url }}">{{ item.product.title | escape_once }}</a>
+        {%- unless item.product.has_only_default_variant -%}<span class="blko-meta" data-line-variant>{{ item.variant.title | escape_once }}</span>{%- endunless -%}
+        <div class="blko-line__row">
+          <div class="blko-qty">
+            <button type="button" data-qty-minus aria-label="{{ 'cellar.cart.decrease' | t }}">{% render 'cellar-icon', name: 'minus' %}</button>
+            <input type="number" value="{{ item.quantity }}" min="0" max="99" inputmode="numeric" aria-label="{{ 'cellar.cart.quantity' | t }}">
+            <button type="button" data-qty-plus aria-label="{{ 'cellar.cart.increase' | t }}">{% render 'cellar-icon', name: 'plus' %}</button>
+          </div>
+          <div class="blko-line__side">
+            <span class="blko-price" data-line-total>{{ item.final_line_price | money }}</span>
+            <button class="blko-line__remove" type="button" data-line-remove>{{ 'cellar.cart.remove' | t }}</button>
+          </div>
+        </div>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

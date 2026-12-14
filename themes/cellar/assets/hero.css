@@ -1,0 +1,11 @@
+.blko-hero { display: grid; background: var(--blko-bg); }
+.blko-hero__text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-5); padding: var(--space-8) var(--gutter); }
+.blko-hero__text .blko-lead { margin-bottom: var(--space-2); }
+.blko-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+.blko-hero__media { position: relative; aspect-ratio: 1 / 1; background: var(--blko-band); overflow: hidden; }
+.blko-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+@media (min-width: 900px) {
+  .blko-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(78vh, 760px); }
+  .blko-hero__text { padding: var(--space-9) var(--space-8) var(--space-9) max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
+  .blko-hero__media { aspect-ratio: auto; }
+}

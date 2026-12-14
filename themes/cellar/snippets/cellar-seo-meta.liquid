@@ -1,0 +1,57 @@
+{%- doc -%}
+  Head SEO block: title, description, canonical, robots, Open Graph, Twitter. Rendered once from layout/theme.liquid.
+{%- enddoc -%}
+{%- liquid
+  assign meta_title = page_title
+  assign meta_desc = page_description | default: shop.description
+  assign og_kind = 'website'
+  assign meta_image = page_image
+  if template.name == 'product'
+    assign og_kind = 'product'
+    if meta_desc == blank
+      assign meta_desc = product.description | strip_html
+    endif
+    assign meta_image = product.featured_image | default: meta_image
+  elsif template.name == 'article'
+    assign og_kind = 'article'
+    if meta_desc == blank
+      assign meta_desc = article.excerpt_or_content | strip_html
+    endif
+    assign meta_image = article.image | default: meta_image
+  elsif template.name == 'collection'
+    if meta_desc == blank
+      assign meta_desc = collection.description | strip_html
+    endif
+    assign meta_image = collection.image | default: meta_image
+  endif
+  if meta_image == blank
+    assign meta_image = shop.brand.logo
+  endif
+  assign noindex = false
+  if template.name == 'cart' or template.name == 'password' or template.name == '404'
+    assign noindex = true
+  endif
+-%}
+<title>{{ meta_title | strip | escape_once }}{% unless meta_title contains shop.name %} | {{ shop.name | escape_once }}{% endunless %}{% if current_page > 1 %} | {{ 'cellar.general.page_n' | t: n: current_page }}{% endif %}</title>
+{%- if meta_desc != blank %}
+<meta name="description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape_once }}">
+{%- endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<meta property="og:type" content="{{ og_kind }}">
+<meta property="og:site_name" content="{{ shop.name | escape_once }}">
+<meta property="og:title" content="{{ meta_title | strip | escape_once }}">
+{%- if meta_desc != blank %}
+<meta property="og:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape_once }}">
+{%- endif %}
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if meta_image != blank %}
+<meta property="og:image" content="https:{{ meta_image | image_url: width: 1200 }}">
+{%- endif %}
+<meta name="twitter:card" content="{% if meta_image != blank %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ meta_title | strip | escape_once }}">
+{%- if meta_desc != blank %}
+<meta name="twitter:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 | escape_once }}">
+{%- endif %}

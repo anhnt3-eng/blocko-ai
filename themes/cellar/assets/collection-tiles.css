@@ -1,0 +1,8 @@
+.blko-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.blko-tile { position: relative; flex: 1 1 200px; max-width: 100%; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); padding: var(--space-5); background: var(--blko-band); color: var(--blko-band-text); border-radius: var(--blko-radius); transition: background .2s; }
+@media (min-width: 700px) { .blko-tile { max-width: calc(33.333% - var(--space-4)); } }
+@media (min-width: 1100px) { .blko-tile { max-width: calc(20% - var(--space-4)); } }
+.blko-tile:hover { background: var(--blko-bg); outline: 1px solid var(--blko-line-strong); }
+.blko-tile h3 { color: var(--blko-band-text); font-size: var(--text-2xl); }
+.blko-tile h3 a::after { content: ""; position: absolute; inset: 0; }
+.blko-tile__foot { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-sm); }

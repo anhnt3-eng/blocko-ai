@@ -1,0 +1,136 @@
+{%- liquid
+  assign bs = block.settings
+  assign ft_help = settings.help_menu
+  if ft_help == blank
+    assign ft_help = linklists['footer']
+  endif
+  assign ft_about = settings.about_menu
+  assign ft_blog_handle = settings.blog_handle | default: 'news'
+  assign ft_blog = blogs[ft_blog_handle]
+  assign ft_news_title = bs.news_heading | default: 'cellar.footer.news_title' | t
+  assign ft_news_text = bs.news_text | default: 'cellar.footer.news_text' | t
+  assign ft_tagline = bs.tagline | default: shop.brand.slogan | default: ''
+  assign nl_done = false
+  assign ft_year = 'now' | date: '%Y'
+  assign ft_locales = localization.available_countries.size
+  assign ft_langs = localization.available_languages.size
+  assign ft_pay = shop.enabled_payment_types
+-%}
+{% render 'cellar-asset', file: 'footer.css' %}
+{% render 'cellar-asset', file: 'accordion.css' %}
+<footer class="blko-footer" data-blko-block="footer">
+  <div class="blko-footer__news"><div class="blko-wrap blko-footer__news-in">
+    <div><h2>{{ ft_news_title | escape_once }}</h2><p>{{ ft_news_text | escape_once }}</p></div>
+    <div>
+      {%- assign nl_invalid = 'cellar.forms.email_invalid' | t -%}
+      {%- assign nl_required = 'cellar.forms.email_required' | t -%}
+      {%- form 'customer', class: 'blko-inline-form', novalidate: 'novalidate', data-blko-newsletter: 'true', data-msg-invalid: nl_invalid, data-msg-required: nl_required -%}
+        {%- if form.posted_successfully? -%}{%- assign nl_done = true -%}{%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="blko-sr" for="news-email">{{ 'cellar.footer.email' | t }}</label>
+        <input class="blko-input" id="news-email" type="email" name="contact[email]" placeholder="{{ 'cellar.footer.email' | t }}" autocomplete="email" value="{{ form.email }}">
+        <button class="blko-btn" type="submit">{{ 'cellar.footer.sign_up' | t }}</button>
+        <p class="blko-error-text" data-error role="alert">{% if form.errors %}{{ 'cellar.forms.email_invalid' | t }}{% endif %}</p>
+      {%- endform -%}
+      <div class="blko-form-done" data-done{% unless nl_done %} hidden{% endunless %} tabindex="-1" role="status"><strong>{{ 'cellar.forms.thanks' | t }}</strong><span>{{ 'cellar.footer.done' | t }}</span></div>
+      <p class="blko-form-note">{{ 'cellar.footer.consent' | t }}</p>
+    </div>
+  </div></div>
+  <div class="blko-wrap blko-footer__grid">
+    <div class="blko-footer__brand">
+      <a class="blko-logo" href="{{ routes.root_url }}">{{ shop.name | escape_once }}</a>
+      {%- if ft_tagline != blank -%}<p>{{ ft_tagline | escape_once }}</p>{%- endif -%}
+    </div>
+    <div class="blko-footer__col">
+      <h2>{{ 'cellar.footer.shop' | t }}</h2>
+      <ul>
+        <li><a href="{{ routes.all_products_collection_url }}">{{ 'cellar.footer.all_products' | t }}</a></li>
+        {%- assign ft_k = 0 -%}
+        {%- for c in collections -%}
+          {%- if c.handle != 'all' and c.products_count > 0 and ft_k < 4 -%}
+            <li><a href="{{ c.url }}">{{ c.title | escape_once }}</a></li>
+            {%- assign ft_k = ft_k | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="blko-footer__col">
+      <h2>{{ 'cellar.footer.help' | t }}</h2>
+      <ul>
+        {%- if ft_help.links.size > 0 -%}
+          {%- for link in ft_help.links -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape_once }}</a></li>{%- endfor -%}
+          {%- if pages['contact'] != blank -%}<li><a href="{{ pages['contact'].url }}">{{ pages['contact'].title | escape_once }}</a></li>{%- endif -%}
+          {%- if pages['accessibility'] != blank -%}<li><a href="{{ pages['accessibility'].url }}">{{ pages['accessibility'].title | escape_once }}</a></li>{%- endif -%}
+        {%- endif -%}
+      </ul>
+    </div>
+    {%- if ft_about.links.size > 0 or ft_blog != blank -%}
+    <div class="blko-footer__col">
+      <h2>{{ 'cellar.footer.about' | t }}</h2>
+      <ul>
+        {%- if ft_about.links.size > 0 -%}
+          {%- for link in ft_about.links -%}<li><a href="{{ link.url }}">{{ link.title | escape_once }}</a></li>{%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ ft_blog.url }}">{{ ft_blog.title | escape_once }}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+    {%- endif -%}
+  </div>
+  <div class="blko-wrap">
+    <div class="blko-footer__bar">
+      <div class="blko-footer__legal">
+        <span>© {{ ft_year }} {{ shop.name | escape_once }}</span>
+        <ul class="blko-social">
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" aria-label="Instagram" rel="noopener">{% render 'cellar-icon', name: 'instagram' %}</a></li>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" aria-label="Facebook" rel="noopener">{% render 'cellar-icon', name: 'facebook' %}</a></li>{%- endif -%}
+          {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" aria-label="Pinterest" rel="noopener">{% render 'cellar-icon', name: 'pinterest' %}</a></li>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" aria-label="TikTok" rel="noopener">{% render 'cellar-icon', name: 'tiktok' %}</a></li>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" aria-label="YouTube" rel="noopener">{% render 'cellar-icon', name: 'youtube' %}</a></li>{%- endif -%}
+        </ul>
+      </div>
+      <div class="blko-footer__pay">
+        {%- if ft_locales > 1 or ft_langs > 1 -%}
+          {%- form 'localization', id: 'cellar-locale-form' -%}{%- endform -%}
+        {%- endif -%}
+        {%- if ft_locales > 1 -%}
+        <details class="blko-locale">
+          <summary aria-label="{{ 'cellar.footer.country' | t }}"><span data-locale-label>{{ localization.country.name | escape_once }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})</span>{% render 'cellar-icon', name: 'chevron' %}</summary>
+          <ul>
+            {%- for country in localization.available_countries -%}
+              <li><button type="submit" form="cellar-locale-form" name="country_code" value="{{ country.iso_code }}" data-locale="{{ country.name | escape_once }}"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %}>{{ country.name | escape_once }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</button></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+        {%- endif -%}
+        {%- if ft_langs > 1 -%}
+        <details class="blko-locale">
+          <summary aria-label="{{ 'cellar.footer.language' | t }}"><span>{{ localization.language.endonym_name | escape_once }}</span>{% render 'cellar-icon', name: 'chevron' %}</summary>
+          <ul>
+            {%- for language in localization.available_languages -%}
+              <li><button type="submit" form="cellar-locale-form" name="language_code" value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ language.endonym_name | escape_once }}</button></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+        {%- endif -%}
+        {%- if ft_pay.size > 0 -%}
+        <ul class="blko-pay" role="list" aria-label="{{ 'cellar.footer.payment' | t }}">
+          {%- for type in ft_pay -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "info": "Blank uses the brand slogan from Settings > Brand" },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading" },
+    { "type": "textarea", "id": "news_text", "label": "Newsletter text" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{% render 'cellar-asset', file: 'search-page.css' %}
+{% render 'cellar-asset', file: 'product-grid.css' %}
+{% render 'cellar-asset', file: 'product-card.css' %}
+<section class="blko-section" data-blko-block="not-found" aria-labelledby="nf-title">
+<div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><span class="blko-eyebrow">{{ 'cellar.notfound.eyebrow' | t }}</span>
+    <h1 id="nf-title">{{ 'cellar.notfound.title' | t }}</h1>
+    <p class="blko-lead">{{ 'cellar.notfound.text' | t }}</p></div></div>
+  {%- if collections.all.products_count > 0 -%}
+  <h2 class="blko-nf__title">{{ 'cellar.notfound.start' | t }}</h2>
+  <ul class="blko-grid blko-grid--4">
+    {%- for product in collections.all.products limit: 4 -%}{% render 'cellar-product-card', product: product %}{%- endfor -%}
+  </ul>
+  {%- endif -%}
+  <div class="blko-head"><a class="blko-btn blko-btn--secondary" href="{{ routes.root_url }}">{{ 'cellar.notfound.home' | t }}</a></div>
+</div></section>
+{% render 'cellar-asset', file: 'card-ratings.js' %}
+{% schema %}
+{
+  "name": "Not found",
+  "settings": []
+}
+{% endschema %}

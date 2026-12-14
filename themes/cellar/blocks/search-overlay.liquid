@@ -1,0 +1,37 @@
+{% render 'cellar-asset', file: 'search-overlay.css' %}
+<dialog class="blko-drawer" id="search-overlay" data-blko-block="search-overlay" data-search-url="{{ routes.predictive_search_url }}" data-currency="{{ cart.currency.iso_code }}" aria-label="{{ 'cellar.search.title' | t }}">
+  <div class="blko-drawer__head">
+    <form class="blko-search__form" role="search">
+      {% render 'cellar-icon', name: 'search', class: 'blko-search__ico' %}
+      <label class="blko-sr" for="search-q">{{ 'cellar.search.label' | t }}</label>
+      <input class="blko-input" id="search-q" name="q" type="search" placeholder="{{ 'cellar.search.placeholder' | t }}" autocomplete="off" data-autofocus>
+      <button class="blko-search__clear" type="button" data-search-clear hidden>{{ 'cellar.search.clear' | t }}</button>
+      <button class="blko-sr" type="submit">{{ 'cellar.search.submit' | t }}</button>
+    </form>
+    <button class="blko-icon-btn" type="button" data-close aria-label="{{ 'cellar.search.close' | t }}">{% render 'cellar-icon', name: 'close' %}</button>
+  </div>
+  <div class="blko-drawer__body">
+    <div data-search-idle>
+      <p class="blko-eyebrow blko-search__label">{{ 'cellar.search.featured' | t }}</p>
+      <ul class="blko-search__results">
+        {%- for product in collections.all.products limit: 4 -%}
+          <li><a class="blko-search__row" href="{{ product.url }}">
+            {%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 128 | image_tag: width: 64, height: 64, alt: '', loading: 'lazy' }}{%- endif -%}
+            <span><strong>{{ product.title | escape_once }}</strong>{% if product.type != blank %}<span class="blko-meta">{{ product.type | escape_once }}</span>{% endif %}</span>
+            <span class="blko-price">{{ product.price | money }}</span></a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div data-search-out hidden>
+      <ul class="blko-search__results" data-search-results></ul>
+      <p class="blko-search__empty" data-search-none hidden>{{ 'cellar.search.none_before' | t }}<span data-search-q></span>{{ 'cellar.search.none_after' | t }}</p>
+    </div>
+  </div>
+</dialog>
+{% render 'cellar-asset', file: 'search-overlay.js' %}
+{% schema %}
+{
+  "name": "Search overlay",
+  "settings": []
+}
+{% endschema %}

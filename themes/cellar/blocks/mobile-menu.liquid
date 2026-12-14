@@ -1,0 +1,33 @@
+{%- liquid
+  assign mm_menu = settings.main_menu
+  if mm_menu == blank
+    assign mm_menu = linklists['main-menu']
+  endif
+-%}
+{% render 'cellar-asset', file: 'mobile-menu.css' %}
+<dialog class="blko-drawer blko-drawer--left blko-menu" id="mobile-menu" data-blko-block="mobile-menu" aria-label="{{ 'cellar.header.menu' | t }}">
+  <div class="blko-drawer__head"><a class="blko-logo" href="{{ routes.root_url }}">{{ shop.name | escape_once }}</a><button class="blko-icon-btn" type="button" data-close aria-label="{{ 'cellar.header.close_menu' | t }}">{% render 'cellar-icon', name: 'close' %}</button></div>
+  <div class="blko-drawer__body">
+    <ul class="blko-menu__list">
+      {%- for link in mm_menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title | escape_once }} {% render 'cellar-icon', name: 'arrow' %}</a></li>
+      {%- endfor -%}
+    </ul>
+    <div class="blko-menu__sub">
+      {%- assign mm_n = 0 -%}
+      {%- for c in collections -%}
+        {%- if c.handle != 'all' and c.products_count > 0 and mm_n < 3 -%}
+          <a href="{{ c.url }}">{{ c.title | escape_once }}</a>
+          {%- assign mm_n = mm_n | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a href="{{ routes.cart_url }}">{{ 'cellar.header.your_bag' | t }}</a>
+    </div>
+  </div>
+</dialog>
+{% schema %}
+{
+  "name": "Mobile menu",
+  "settings": []
+}
+{% endschema %}

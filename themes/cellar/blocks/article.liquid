@@ -1,0 +1,10 @@
+{% render 'cellar-asset', file: 'prose.css' %}
+<article class="blko-prose" data-blko-block="article">
+{{ article.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}
+</article>
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

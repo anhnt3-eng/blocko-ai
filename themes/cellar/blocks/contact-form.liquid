@@ -1,0 +1,59 @@
+{%- liquid
+  assign cf_done = false
+  assign cd_email = shop.email
+  assign cd_phone = shop.phone
+  assign cd_address = shop.address
+  assign cd_has = false
+  if cd_email != blank or cd_phone != blank or cd_address.address1 != blank
+    assign cd_has = true
+  endif
+-%}
+{% render 'cellar-asset', file: 'contact.css' %}
+<section class="blko-contact" data-blko-block="contact-form">
+<div class="blko-wrap blko-contact__in">
+<div class="blko-contact__form" id="contact_form">
+  {%- assign cf_invalid = 'cellar.forms.email_invalid' | t -%}
+  {%- assign cf_required = 'cellar.forms.email_required' | t -%}
+  {%- assign cf_message = 'cellar.forms.message_required' | t -%}
+  {%- form 'contact', class: 'blko-contact__fields', novalidate: 'novalidate', data-blko-contact: 'true', data-msg-invalid: cf_invalid, data-msg-required: cf_required, data-msg-message: cf_message -%}
+    {%- if form.posted_successfully? -%}{%- assign cf_done = true -%}{%- endif -%}
+    <div class="blko-field">
+      <label for="contact-name">{{ 'cellar.forms.name' | t }}</label>
+      <input class="blko-input" id="contact-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+    </div>
+    <div class="blko-field">
+      <label for="contact-email">{{ 'cellar.forms.email' | t }}</label>
+      <input class="blko-input" id="contact-email" type="email" name="contact[email]" autocomplete="email" required aria-describedby="contact-email-err" value="{{ form.email }}">
+      <p class="blko-error-text" id="contact-email-err" data-error="email" role="alert">{% if form.errors contains 'email' %}{{ 'cellar.forms.email_invalid' | t }}{% endif %}</p>
+    </div>
+    <div class="blko-field">
+      <label for="contact-phone">{{ 'cellar.forms.phone' | t }}</label>
+      <input class="blko-input" id="contact-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+    </div>
+    <div class="blko-field">
+      <label for="contact-body">{{ 'cellar.forms.message' | t }}</label>
+      <textarea class="blko-textarea" id="contact-body" name="contact[body]" rows="6" required aria-describedby="contact-body-err">{{ form.body }}</textarea>
+      <p class="blko-error-text" id="contact-body-err" data-error="body" role="alert">{% if form.errors contains 'body' %}{{ 'cellar.forms.message_required' | t }}{% endif %}</p>
+    </div>
+    <button class="blko-btn" type="submit">{{ 'cellar.forms.send' | t }}</button>
+  {%- endform -%}
+  <div class="blko-form-done" data-done{% unless cf_done %} hidden{% endunless %} tabindex="-1" role="status"><strong>{{ 'cellar.contact.done_title' | t }}</strong><span>{{ 'cellar.contact.done_text' | t }}</span></div>
+</div>
+{%- if cd_has -%}
+<div class="blko-contact__info" data-blko-block="contact-details">
+  <h2>{{ 'cellar.contact.details' | t }}</h2>
+  <ul class="blko-contact__list">
+    {%- if cd_email != blank -%}<li><span class="blko-meta">{{ 'cellar.forms.email' | t }}</span><a href="mailto:{{ cd_email }}">{{ cd_email | escape_once }}</a></li>{%- endif -%}
+    {%- if cd_phone != blank -%}<li><span class="blko-meta">{{ 'cellar.forms.phone' | t }}</span><a href="tel:{{ cd_phone | remove: ' ' }}">{{ cd_phone | escape_once }}</a></li>{%- endif -%}
+    {%- if cd_address.address1 != blank -%}<li><span class="blko-meta">{{ 'cellar.contact.address' | t }}</span><div>{{ cd_address | format_address }}</div></li>{%- endif -%}
+  </ul>
+</div>
+{%- endif -%}
+</div></section>
+{% render 'cellar-asset', file: 'newsletter.js' %}
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": []
+}
+{% endschema %}

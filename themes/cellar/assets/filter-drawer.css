@@ -1,0 +1,22 @@
+/* plain <details> drawer: works without JS. summary::before is the backdrop. */
+.blko-filter { position: relative; }
+.blko-filter > summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h); padding: 0 var(--space-5); border: 1px solid var(--blko-line-strong); border-radius: var(--blko-radius-btn); color: var(--blko-ink); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.blko-filter > summary::-webkit-details-marker { display: none; }
+.blko-filter > summary:hover { background: var(--blko-band); }
+.blko-filter[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 60; background: var(--blko-overlay); cursor: default; }
+.blko-filter__panel { position: fixed; inset: 0 auto 0 0; z-index: 61; width: min(400px, 100%); height: 100dvh; display: flex; flex-direction: column; background: var(--blko-bg-alt); border-right: 1px solid var(--blko-line); }
+.blko-filter__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--blko-line); }
+.blko-filter__head p { font-family: var(--blko-heading-font); font-size: var(--text-2xl); color: var(--blko-ink); }
+.blko-filter__body { flex: 1; overflow-y: auto; padding: var(--space-2) var(--space-5); }
+.blko-facet { border-bottom: 1px solid var(--blko-line); }
+.blko-facet > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; color: var(--blko-ink); }
+.blko-facet > summary::-webkit-details-marker { display: none; }
+.blko-facet > summary .blko-icon { transition: transform .2s; }
+.blko-facet[open] > summary .blko-icon { transform: rotate(180deg); }
+.blko-facet ul { padding-bottom: var(--space-3); }
+.blko-facet .blko-check { justify-content: flex-start; }
+.blko-facet .blko-check span { flex: 1; }
+.blko-facet .blko-check small { color: var(--blko-meta); font-size: var(--text-sm); }
+.blko-facet .blko-check:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.blko-facet .blko-check input:disabled { cursor: not-allowed; }
+.blko-filter__foot { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--blko-line); }

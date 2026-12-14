@@ -1,0 +1,12 @@
+/* minimal pages: page head + readable rich text (page, article) */
+.blko-phead { padding-block: var(--space-7) var(--space-6); border-bottom: 1px solid var(--blko-line); }
+.blko-phead__in { display: grid; gap: var(--space-4); justify-items: start; }
+.blko-phead h1 { font-size: var(--text-4xl); }
+.blko-prose { width: 100%; max-width: calc(720px + 2 * var(--gutter)); margin-left: max(0px, calc((100% - var(--wrap)) / 2)); padding: var(--space-8) var(--gutter) var(--space-10); font-size: var(--text-lg); line-height: 1.75; color: var(--blko-body); }
+.blko-prose > * + * { margin-top: var(--space-4); }
+.blko-prose h2 { font-size: var(--text-2xl); margin-top: var(--space-7); }
+.blko-prose a:not(.blko-btn) { color: var(--blko-link); text-decoration: underline; text-underline-offset: 3px; }
+.blko-prose ul { list-style: disc; padding-left: var(--space-5); }
+.blko-prose li + li { margin-top: var(--space-2); }
+.blko-prose blockquote { margin-block: var(--space-6); padding-left: var(--space-5); border-left: 2px solid var(--blko-btn); font-family: var(--blko-heading-font); font-size: var(--text-2xl); line-height: 1.3; color: var(--blko-ink); }
+.blko-prose .blko-btn { margin-top: var(--space-6); }

@@ -1,0 +1,30 @@
+{%- liquid
+  assign bs = block.settings
+  assign ct_title = bs.heading | default: 'cellar.tiles.heading' | t
+  assign ct_max = bs.count | default: 5 | plus: 0
+  assign ct_n = 0
+-%}
+{% render 'cellar-asset', file: 'collection-tiles.css' %}
+{%- capture ct_items -%}
+  {%- for c in collections -%}
+    {%- if c.handle != 'all' and c.products_count > 0 and ct_n < ct_max -%}
+      {%- assign ct_n = ct_n | plus: 1 -%}
+      <li class="blko-tile"><h3><a href="{{ c.url }}">{{ c.title | escape_once }}</a></h3><span class="blko-tile__foot"><span>{{ 'cellar.tiles.products' | t: count: c.products_count }}</span>{% render 'cellar-icon', name: 'arrow' %}</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if ct_n > 0 -%}
+<section class="blko-section" data-blko-block="collection-tiles" aria-labelledby="tiles-title"><div class="blko-wrap">
+  <div class="blko-head"><div class="blko-head__text"><h2 id="tiles-title">{{ ct_title | escape_once }}</h2></div></div>
+  <ul class="blko-tiles">{{ ct_items }}</ul>
+</div></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Collection tiles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "range", "id": "count", "label": "Collections", "min": 2, "max": 8, "step": 1, "default": 5 }
+  ]
+}
+{% endschema %}

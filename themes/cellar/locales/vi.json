@@ -1,0 +1,211 @@
+{
+  "cellar": {
+    "general": {
+      "skip": "Chuyển đến nội dung",
+      "home": "Trang chủ",
+      "breadcrumb": "Đường dẫn",
+      "shop_all": "Xem tất cả",
+      "sold_out": "Hết hàng",
+      "sale": "Giảm giá",
+      "close": "Đóng",
+      "cancel": "Hủy",
+      "page_n": "Trang {{ n }}"
+    },
+    "header": {
+      "open_menu": "Mở menu",
+      "close_menu": "Đóng menu",
+      "main": "Chính",
+      "menu": "Menu",
+      "search": "Tìm kiếm",
+      "your_bag": "Giỏ hàng",
+      "bag": {
+        "one": "Giỏ hàng, {{ count }} sản phẩm",
+        "other": "Giỏ hàng, {{ count }} sản phẩm"
+      }
+    },
+    "hero": {
+      "shop_all": "Xem tất cả sản phẩm",
+      "shop_collection": "Xem {{ title }}"
+    },
+    "product_row": {
+      "heading": "Sản phẩm nổi bật"
+    },
+    "story": {
+      "read_more": "Xem thêm"
+    },
+    "tiles": {
+      "heading": "Mua theo bộ sưu tập",
+      "products": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      }
+    },
+    "set": {
+      "view": "Xem sản phẩm"
+    },
+    "search": {
+      "title": "Tìm kiếm",
+      "label": "Tìm trong cửa hàng",
+      "placeholder": "Tìm sản phẩm",
+      "clear": "Xóa",
+      "submit": "Tìm",
+      "close": "Đóng tìm kiếm",
+      "featured": "Nổi bật",
+      "none_before": "Không có kết quả cho “",
+      "none_after": "”. Kiểm tra chính tả hoặc thử từ khác."
+    },
+    "cart": {
+      "title": "Giỏ hàng",
+      "page_title": "Giỏ hàng",
+      "close": "Đóng giỏ hàng",
+      "empty": "Giỏ hàng trống.",
+      "shop": "Xem bộ sưu tập",
+      "subtotal": "Tạm tính",
+      "shipping_note": "Phí vận chuyển và thuế được tính khi thanh toán.",
+      "checkout": "Thanh toán",
+      "view": "Xem giỏ hàng",
+      "continue": "Tiếp tục mua sắm",
+      "add_note": "Thêm ghi chú",
+      "note": "Ghi chú đơn hàng",
+      "note_placeholder": "Điều bạn muốn chúng tôi biết",
+      "remove": "Xóa",
+      "decrease": "Giảm số lượng",
+      "increase": "Tăng số lượng",
+      "quantity": "Số lượng"
+    },
+    "collection": {
+      "eyebrow": "Bộ sưu tập",
+      "products": "Sản phẩm",
+      "count": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      },
+      "sort_by": "Sắp xếp",
+      "none": "Không có sản phẩm phù hợp bộ lọc.",
+      "pagination": "Phân trang",
+      "showing": "Hiển thị {{ from }} đến {{ to }} trong {{ total }}",
+      "prev": "Trang trước",
+      "next": "Trang sau"
+    },
+    "filter": {
+      "title": "Bộ lọc",
+      "close": "Đóng bộ lọc",
+      "show": "Hiển thị sản phẩm",
+      "clear_all": "Xóa tất cả",
+      "remove": "Bỏ bộ lọc",
+      "from": "Từ",
+      "to": "Đến"
+    },
+    "product": {
+      "label": "Sản phẩm",
+      "add": "Thêm vào giỏ",
+      "added": "Đã thêm vào giỏ hàng.",
+      "description": "Mô tả",
+      "how_to_use": "Cách dùng",
+      "ingredients": "Thành phần",
+      "returns": "Đổi trả và hoàn tiền",
+      "related": "Có thể bạn cũng thích",
+      "show_image": "Xem ảnh {{ n }}"
+    },
+    "reviews": {
+      "eyebrow": "Đánh giá",
+      "band_title": "Lời từ khách hàng",
+      "title": "Đánh giá",
+      "write": "Viết đánh giá",
+      "reviewing": "Đánh giá {{ title }}",
+      "rating": "Xếp hạng",
+      "stars": {
+        "one": "{{ count }} sao",
+        "other": "{{ count }} sao"
+      },
+      "star_row": "{{ n }} sao",
+      "field_title": "Tiêu đề",
+      "field_body": "Đánh giá",
+      "submit": "Gửi đánh giá",
+      "done": "Đánh giá của bạn sẽ hiển thị sau khi được duyệt.",
+      "err_rating": "Chọn số sao.",
+      "err_body": "Viết vài lời.",
+      "failed": "Không gửi được đánh giá. Thử lại sau.",
+      "sort_recent": "Mới nhất",
+      "sort_highest": "Điểm cao nhất",
+      "sort_lowest": "Điểm thấp nhất",
+      "more": "Xem thêm đánh giá",
+      "none": "Chưa có đánh giá",
+      "verified": "Đã mua hàng",
+      "showing": "Hiển thị {{ a }} trong {{ b }} đánh giá",
+      "rated": "Đánh giá {{ rating }} trên 5",
+      "summary": {
+        "one": "{{ rating }} ({{ count }} đánh giá)",
+        "other": "{{ rating }} ({{ count }} đánh giá)"
+      },
+      "summary_js": "{{ rating }} ({{ n }})",
+      "js_count_one": "{{ n }} đánh giá",
+      "js_count_other": "{{ n }} đánh giá",
+      "based_one": "Dựa trên {{ n }} đánh giá",
+      "based_other": "Dựa trên {{ n }} đánh giá"
+    },
+    "footer": {
+      "news_title": "Giữ liên lạc",
+      "news_text": "Sản phẩm mới và bài viết, gửi thưa.",
+      "email": "Địa chỉ email",
+      "sign_up": "Đăng ký",
+      "done": "Bạn đã có trong danh sách.",
+      "consent": "Khi đăng ký, bạn đồng ý nhận email từ chúng tôi. Có thể hủy bất cứ lúc nào.",
+      "shop": "Cửa hàng",
+      "all_products": "Tất cả sản phẩm",
+      "help": "Hỗ trợ",
+      "about": "Giới thiệu",
+      "country": "Quốc gia và tiền tệ",
+      "language": "Ngôn ngữ",
+      "payment": "Phương thức thanh toán"
+    },
+    "forms": {
+      "name": "Tên",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "message": "Lời nhắn",
+      "send": "Gửi",
+      "thanks": "Cảm ơn bạn.",
+      "name_required": "Nhập tên của bạn.",
+      "email_required": "Nhập địa chỉ email.",
+      "email_invalid": "Nhập email dạng name@domain.com.",
+      "message_required": "Nhập lời nhắn."
+    },
+    "contact": {
+      "lead": "Có câu hỏi? Hãy viết cho chúng tôi, chúng tôi sẽ trả lời qua email.",
+      "details": "Thông tin liên hệ",
+      "address": "Địa chỉ",
+      "done_title": "Cảm ơn bạn đã liên hệ.",
+      "done_text": "Chúng tôi sẽ phản hồi sớm nhất có thể."
+    },
+    "blog": {
+      "more": "Thêm từ nhật ký",
+      "none": "Chưa có bài viết.",
+      "read": "Đọc: {{ title }}",
+      "by": "Bởi {{ author }}",
+      "min_read": {
+        "one": "đọc {{ count }} phút",
+        "other": "đọc {{ count }} phút"
+      },
+      "keep_reading": "Đọc tiếp",
+      "all": "Tất cả bài viết"
+    },
+    "notfound": {
+      "eyebrow": "Lỗi 404",
+      "title": "Không tìm thấy trang",
+      "text": "Trang có thể đã chuyển hoặc không còn tồn tại.",
+      "start": "Bắt đầu với sản phẩm của chúng tôi",
+      "home": "Về trang chủ"
+    },
+    "password": {
+      "title": "Sắp mở cửa",
+      "text": "Cửa hàng đang đóng. Để lại email, chúng tôi sẽ viết khi mở cửa.",
+      "notify": "Báo cho tôi",
+      "done": "Chúng tôi sẽ viết khi cửa hàng mở.",
+      "enter": "Vào bằng mật khẩu",
+      "label": "Mật khẩu",
+      "submit": "Vào",
+      "wrong": "Mật khẩu chưa đúng."
+    }
+  }
+}

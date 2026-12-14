@@ -1,0 +1,25 @@
+/* Shopify policy markup: .shopify-policy__container > .shopify-policy__title + .shopify-policy__body > .rte */
+.shopify-policy__container { width: 100%; max-width: calc(760px + 2 * var(--gutter)); margin-left: max(0px, calc((100% - var(--wrap)) / 2)); padding: var(--space-7) var(--gutter) var(--space-10); }
+.shopify-policy__title { margin-bottom: var(--space-7); padding-bottom: var(--space-5); border-bottom: 1px solid var(--blko-line); }
+.shopify-policy__title h1 { font-size: var(--text-4xl); overflow-wrap: anywhere; }
+.shopify-policy__body { color: var(--blko-body); }
+.shopify-policy__body .rte { font-size: var(--text-base); line-height: 1.75; overflow-wrap: anywhere; }
+.shopify-policy__body .rte > * + * { margin-top: var(--space-4); }
+.shopify-policy__body .rte p { max-width: 70ch; }
+.shopify-policy__body .rte h2 { font-size: var(--text-2xl); margin-top: var(--space-7); }
+.shopify-policy__body .rte h3 { font-size: var(--text-xl); margin-top: var(--space-6); }
+.shopify-policy__body .rte h4 { font-size: var(--text-lg); margin-top: var(--space-5); }
+.shopify-policy__body .rte ul, .shopify-policy__body .rte ol { padding-left: var(--space-5); max-width: 70ch; }
+.shopify-policy__body .rte ul { list-style: disc; }
+.shopify-policy__body .rte ol { list-style: decimal; }
+.shopify-policy__body .rte li + li { margin-top: var(--space-2); }
+.shopify-policy__body .rte li > ul, .shopify-policy__body .rte li > ol { margin-top: var(--space-2); }
+.shopify-policy__body .rte li::marker { color: var(--blko-meta); }
+.shopify-policy__body .rte a { color: var(--blko-link); text-decoration: underline; text-underline-offset: 3px; }
+.shopify-policy__body .rte a:hover { text-decoration-thickness: 2px; }
+.shopify-policy__body .rte strong, .shopify-policy__body .rte b { color: var(--blko-ink); font-weight: 600; }
+.shopify-policy__body .rte table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.5; }
+.shopify-policy__body .rte td, .shopify-policy__body .rte th { padding: var(--space-3); border: 1px solid var(--blko-line-strong); vertical-align: top; text-align: left; min-width: 120px; }
+.shopify-policy__body .rte th { color: var(--blko-ink); font-weight: 600; background: var(--blko-bg-alt); }
+.shopify-policy__body .rte blockquote { padding-left: var(--space-5); border-left: 2px solid var(--blko-btn); }
+.shopify-policy__body .rte hr { margin-block: var(--space-6); }
