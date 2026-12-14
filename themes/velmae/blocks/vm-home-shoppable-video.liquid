@@ -3,7 +3,8 @@
   for sv_n in (1..4)
     assign sv_key_p = 'home_video_' | append: sv_n | append: '_product'
     assign sv_key_s = 'home_video_' | append: sv_n | append: '_src'
-    if settings[sv_key_p] != blank and settings[sv_key_s] != blank
+    assign sv_key_f = 'home_video_' | append: sv_n | append: '_file'
+    if settings[sv_key_p] != blank and settings[sv_key_f] != blank or settings[sv_key_p] != blank and settings[sv_key_s] != blank
       assign sv_rows = sv_rows | append: sv_n | append: ','
     endif
   endfor
@@ -57,6 +58,8 @@
           assign sv_key_s = 'home_video_' | append: sv_row | append: '_src'
           assign sv_product = settings[sv_key_p]
           assign sv_src = settings[sv_key_s]
+          assign sv_key_f = 'home_video_' | append: sv_row | append: '_file'
+          assign sv_file = settings[sv_key_f]
           if sv_real
             assign sv_idx = forloop.index0
             assign sv_product = all_products[sv_real_list[sv_idx]]
@@ -80,6 +83,7 @@
             {%- if sv_real and sv_vid != blank -%}{{ sv_vid | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
             {%- elsif sv_real and sv_xvid != blank -%}{{ sv_xvid | external_video_tag }}
             {%- elsif sv_real and sv_src == blank -%}{%- if sv_product.featured_image != blank -%}{{ sv_product.featured_image | image_url: width: 540 | image_tag: width: 540, height: 720, alt: '', loading: 'lazy' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'blko-vm-placeholder' }}{%- endif -%}
+            {%- elsif sv_file != blank -%}{{ sv_file | video_tag: image_size: '540x', muted: true, loop: true, playsinline: true, preload: 'none' }}
             {%- else -%}<video src="{{ sv_src | escape }}"{% if sv_product.featured_image != blank %} poster="{{ sv_product.featured_image | image_url: width: 540 }}"{% endif %} muted loop playsinline preload="none" width="540" height="720" aria-label="{{ 'vm.home_shoppable_video.on_skin' | t: title: sv_product.title }}"></video>{%- endif -%}
             <div class="blko-vm-home-shoppable-video-controls" data-video-controls hidden>
               <button type="button" data-play aria-label="{{ 'blko_vm.play_video' | t }}"><span aria-hidden="true">▶</span></button>

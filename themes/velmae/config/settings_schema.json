@@ -254,10 +254,16 @@
         "label": "Home video 1: product"
       },
       {
+        "type": "video",
+        "id": "home_video_1_file",
+        "label": "Home video 1: video",
+        "info": "Pick a video from Files. Blank = store videos, then product images"
+      },
+      {
         "type": "text",
         "id": "home_video_1_src",
-        "label": "Home video 1: video file URL",
-        "info": "mp4 URL. Section hides without at least one product and URL"
+        "label": "Home video 1: video URL (instead of a file)",
+        "info": "mp4 URL, used only when no video is picked"
       },
       {
         "type": "product",
@@ -265,10 +271,16 @@
         "label": "Home video 2: product"
       },
       {
+        "type": "video",
+        "id": "home_video_2_file",
+        "label": "Home video 2: video",
+        "info": "Pick a video from Files. Blank = store videos, then product images"
+      },
+      {
         "type": "text",
         "id": "home_video_2_src",
-        "label": "Home video 2: video file URL",
-        "info": "mp4 URL. Section hides without at least one product and URL"
+        "label": "Home video 2: video URL (instead of a file)",
+        "info": "mp4 URL, used only when no video is picked"
       },
       {
         "type": "product",
@@ -276,10 +288,16 @@
         "label": "Home video 3: product"
       },
       {
+        "type": "video",
+        "id": "home_video_3_file",
+        "label": "Home video 3: video",
+        "info": "Pick a video from Files. Blank = store videos, then product images"
+      },
+      {
         "type": "text",
         "id": "home_video_3_src",
-        "label": "Home video 3: video file URL",
-        "info": "mp4 URL. Section hides without at least one product and URL"
+        "label": "Home video 3: video URL (instead of a file)",
+        "info": "mp4 URL, used only when no video is picked"
       },
       {
         "type": "product",
@@ -287,10 +305,16 @@
         "label": "Home video 4: product"
       },
       {
+        "type": "video",
+        "id": "home_video_4_file",
+        "label": "Home video 4: video",
+        "info": "Pick a video from Files. Blank = store videos, then product images"
+      },
+      {
         "type": "text",
         "id": "home_video_4_src",
-        "label": "Home video 4: video file URL",
-        "info": "mp4 URL. Section hides without at least one product and URL"
+        "label": "Home video 4: video URL (instead of a file)",
+        "info": "mp4 URL, used only when no video is picked"
       }
     ]
   },
