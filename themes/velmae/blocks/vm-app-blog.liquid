@@ -1,15 +1,40 @@
 {%- doc -%}
-  Blog region: owns the section and wrapper. Head (heading, intro) and the posts (vm-blog-posts) are composed in templates/index.liquid and arrive as {{ content }}.
+  Blog: one self-contained block. Owns the section, heading and the latest 3 articles. Copy is text settings.
+  @param {string} [blog_handle] - Blog handle, blank = the first blog
 {%- enddoc -%}
+{%- assign ab_title = heading | default: 'From the journal' -%}
+{%- liquid
+  # Posts come straight from the store's blog: nothing to fetch, nothing to wait for.
+  assign ab_handle = blog_handle | default: blank
+  assign ab_blog = blogs.news
+  if ab_handle != blank and blogs[ab_handle] != blank
+    assign ab_blog = blogs[ab_handle]
+  endif
+-%}
 {% render 'vm-asset', file: 'blko-vm-apps.css' %}
 <div class="shopify-section">
 <section class="vma" data-blko-block="vm-app-blog" data-blko-app="blog" data-state="filled">
-  <div class="vma__wrap">{{ content }}</div>
+  <div class="vma__wrap"><header class="vma__head"><h2 class="vma__title">{{ ab_title | escape }}</h2></header><div class="vma__body">
+      <div data-vma-view="main">
+        <ul class="vma__grid">
+          {%- for ab_article in ab_blog.articles limit: 3 -%}
+          <li><a class="vma__post" href="{{ ab_article.url }}">
+            {%- if ab_article.image != blank -%}{{ ab_article.image | image_url: width: 720 | image_tag: widths: '360,540,720', sizes: '(min-width: 900px) 30vw, 90vw', loading: 'lazy', alt: ab_article.image.alt | default: ab_article.title }}{%- endif -%}
+            <span class="vma__muted">{{ ab_article.published_at | date: format: 'abbreviated_date' }}</span><b>{{ ab_article.title | escape_once }}</b></a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div></div>
 </section>
 </div>
 {%- schema %}
 {
   "name": "t:blko_schema.vm.app_blog.name",
-  "settings": []
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From the journal" },
+    { "type": "header", "content": "Posts" },
+    { "type": "text", "id": "blog_handle", "label": "Blog handle (blank = first blog)" }
+  ]
 }
 {% endschema -%}

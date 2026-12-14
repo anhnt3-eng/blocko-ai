@@ -1,18 +1,33 @@
 {%- doc -%}
-  Home hero region: owns the section, frame and photo. Heading, subtitle and button are composed in templates/index.liquid and arrive as {{ content }}. Static, hand-edited.
+  Home hero: one self-contained block. Owns the section, frame, photo, heading, subtitle and button. Copy is text settings.
   @param {image} [image] - Hero photo, blank = a store product photo
+  @param {string} [title] - Heading, blank = shop name
+  @param {string} [subtitle] - Subtitle
+  @param {string} [button_label] - Button label
+  @param {string} [button_link] - Button link, blank = all products
 {%- enddoc -%}
-{%- capture hh_photo -%}{% render 'vm-shop-image', image: image, index: 0, width: 2400, class: 'blko-vm-home-hero-photo' %}{%- endcapture -%}
+{%- assign hh_title = title | default: shop.name -%}
+{%- assign hh_sub = subtitle | default: 'Serum, moisturiser and your tint shade in one set. Choose the shade you wear.' -%}
+{%- assign hh_label = button_label | default: 'Shop now' -%}
+{%- assign hh_image = image | default: blank -%}
+{%- assign hh_href = button_link | default: routes.all_products_collection_url -%}
+{%- capture hh_photo -%}{% render 'vm-shop-image', image: hh_image, index: 0, width: 2400, class: 'blko-vm-home-hero-photo' %}{%- endcapture -%}
 <div class="shopify-section">{% render 'vm-asset', file: 'blko-vm-home-hero.css' %}
 <section data-blko-block="vm-home-hero" class="blko-vm-home-hero blko-vm-scheme-porcelain blko-vm-home-hero--dark" aria-labelledby="Hero-hero">
-  <div class="blko-vm-home-hero-frame"><div class="blko-vm-home-hero-media"><picture class="blko-vm-home-hero-drift" data-vm-parallax>{{ hh_photo }}</picture></div><div class="blko-vm-home-hero-copy">{{ content }}</div></div>
+  <div class="blko-vm-home-hero-frame"><div class="blko-vm-home-hero-media"><picture class="blko-vm-home-hero-drift" data-vm-parallax>{{ hh_photo }}</picture></div><div class="blko-vm-home-hero-copy"><h1 class="blko-vm-home-hero-title" id="Hero-hero" data-vm-reveal="lines">{{ hh_title | escape }}</h1><p data-hero-rise>{{ hh_sub | escape }}</p><div class="blko-vm-home-hero-actions" data-hero-rise><a href="{{ hh_href }}" class="blko-vm-home-hero-button">{{ hh_label | escape }}</a></div></div></div>
 </section>
 </div>
 {%- schema %}
 {
   "name": "t:blko_schema.vm.home_hero.name",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" }
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "title", "label": "Heading (blank = shop name)" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Serum, moisturiser and your tint shade in one set. Choose the shade you wear." },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
   ]
 }
 {% endschema -%}

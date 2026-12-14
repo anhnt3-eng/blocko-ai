@@ -1,11 +1,42 @@
 {%- doc -%}
-  Home programmes region: owns the section, the large photo and the list. Cards (vm-home-programs-card) are composed in templates/index.liquid and arrive as {{ content }}. Static, hand-edited.
+  Home programmes: one self-contained block. Owns the section, the large photo and three programme rows. Copy is text settings.
   @param {image} [image] - Large photo, blank = a store product photo
+  @param {image} [card_1_image] - Row 1 thumbnail, blank = a store product photo
+  @param {string} [card_1_link] - Row 1 link, blank = /pages/subscription-program
+  @param {image} [card_2_image] - Row 2 thumbnail, blank = a store product photo
+  @param {string} [card_2_link] - Row 2 link, blank = /pages/stockists
+  @param {image} [card_3_image] - Row 3 thumbnail, blank = a store product photo
+  @param {string} [card_3_link] - Row 3 link, blank = /pages/our-story
 {%- enddoc -%}
-{%- assign hp_rows = content | split: '<li' | size | minus: 1 -%}
+{%- assign hp_t1 = card_1_title | default: 'Our Skin Care Subscription Program' -%}
+{%- assign hp_b1 = card_1_note | default: 'NEVER MISS A DROP' -%}
+{%- assign hp_t2 = card_2_title | default: 'International Retail Partners' -%}
+{%- assign hp_b2 = card_2_note | default: "Find Vintner's Daughter at our international retail partners." -%}
+{%- assign hp_t3 = card_3_title | default: 'Vintner’s Daughter Story: Luxury Skincare Rooted in Craft & Nature' -%}
+{%- assign hp_b3 = card_3_note | default: "Vintner's Daughter was founded with a singular goal in mind: to create category-defining skincare" -%}
+{%- assign hp_image = image | default: blank -%}
+{%- assign hp_img_1 = card_1_image | default: blank -%}
+{%- assign hp_img_2 = card_2_image | default: blank -%}
+{%- assign hp_img_3 = card_3_image | default: blank -%}
+{%- assign hp_href_1 = card_1_link | default: '/pages/subscription-program' -%}
+{%- assign hp_href_2 = card_2_link | default: '/pages/stockists' -%}
+{%- assign hp_href_3 = card_3_link | default: '/pages/our-story' -%}
+{%- capture hp_arrow -%}<span class="blko-vm-home-programs-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>{%- endcapture -%}
 <div class="shopify-section">
 {% render 'vm-asset', file: 'blko-vm-home-programs.css' %}<section data-blko-block="vm-home-programs" class="blko-vm-home-programs blko-vm-scheme-porcelain" aria-label="{{ 'vm.home_programs.shade_programmes' | t }}">
-    <div class="blko-vm-container blko-vm-home-programs-layout"><div class="blko-vm-home-programs-frame" data-vm-reveal="up">{% render 'vm-shop-image', image: image, index: 0, width: 1200 %}</div><div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" data-vm-reveal="stagger" style="--vm-rows: {{ hp_rows }};">{{ content }}</ul></div>
+    <div class="blko-vm-container blko-vm-home-programs-layout"><div class="blko-vm-home-programs-frame" data-vm-reveal="up">{% render 'vm-shop-image', image: hp_image, index: 0, width: 1200 %}</div><div class="blko-vm-home-programs-side"><ul class="blko-vm-home-programs-list" role="list" data-vm-reveal="stagger" style="--vm-rows: 3;"><li><a class="blko-vm-home-programs-row" href="{{ hp_href_1 }}">
+  <span class="blko-vm-home-programs-media" aria-hidden="true">{% render 'vm-shop-image', image: hp_img_1, index: 1, width: 900 %}</span>
+  <span class="blko-vm-home-programs-text"><span class="blko-vm-home-programs-name">{{ hp_t1 | escape }}</span><span class="blko-vm-home-programs-note">{{ hp_b1 | escape }}</span></span>
+  {{ hp_arrow }}
+</a></li><li><a class="blko-vm-home-programs-row" href="{{ hp_href_2 }}">
+  <span class="blko-vm-home-programs-media" aria-hidden="true">{% render 'vm-shop-image', image: hp_img_2, index: 2, width: 900 %}</span>
+  <span class="blko-vm-home-programs-text"><span class="blko-vm-home-programs-name">{{ hp_t2 | escape }}</span><span class="blko-vm-home-programs-note">{{ hp_b2 | escape }}</span></span>
+  {{ hp_arrow }}
+</a></li><li><a class="blko-vm-home-programs-row" href="{{ hp_href_3 }}">
+  <span class="blko-vm-home-programs-media" aria-hidden="true">{% render 'vm-shop-image', image: hp_img_3, index: 3, width: 900 %}</span>
+  <span class="blko-vm-home-programs-text"><span class="blko-vm-home-programs-name">{{ hp_t3 | escape }}</span><span class="blko-vm-home-programs-note">{{ hp_b3 | escape }}</span></span>
+  {{ hp_arrow }}
+</a></li></ul></div>
     </div>
   </section>
 </div>
@@ -13,7 +44,22 @@
 {
   "name": "t:blko_schema.vm.home_programs.name",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" }
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "header", "content": "Card 1" },
+    { "type": "image_picker", "id": "card_1_image", "label": "Card 1 image" },
+    { "type": "url", "id": "card_1_link", "label": "Card 1 link" },
+    { "type": "text", "id": "card_1_title", "label": "Card 1 title", "default": "Our Skin Care Subscription Program" },
+    { "type": "textarea", "id": "card_1_note", "label": "Card 1 note", "default": "NEVER MISS A DROP" },
+    { "type": "header", "content": "Card 2" },
+    { "type": "image_picker", "id": "card_2_image", "label": "Card 2 image" },
+    { "type": "url", "id": "card_2_link", "label": "Card 2 link" },
+    { "type": "text", "id": "card_2_title", "label": "Card 2 title", "default": "International Retail Partners" },
+    { "type": "textarea", "id": "card_2_note", "label": "Card 2 note", "default": "Find Vintner's Daughter at our international retail partners." },
+    { "type": "header", "content": "Card 3" },
+    { "type": "image_picker", "id": "card_3_image", "label": "Card 3 image" },
+    { "type": "url", "id": "card_3_link", "label": "Card 3 link" },
+    { "type": "text", "id": "card_3_title", "label": "Card 3 title", "default": "Vintner’s Daughter Story: Luxury Skincare Rooted in Craft & Nature" },
+    { "type": "textarea", "id": "card_3_note", "label": "Card 3 note", "default": "Vintner's Daughter was founded with a singular goal in mind: to create category-defining skincare" }
   ]
 }
 {% endschema -%}
