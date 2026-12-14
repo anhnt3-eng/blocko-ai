@@ -18,6 +18,17 @@
         assign sv_handles = sv_handles | append: sv_p.handle | append: ','
       endif
     endfor
+    if sv_handles == blank
+      for sv_c in collections limit: 8
+        for sv_p in sv_c.products limit: 6
+          if sv_p.available
+            unless sv_handles contains sv_p.handle
+              assign sv_handles = sv_handles | append: sv_p.handle | append: ','
+            endunless
+          endif
+        endfor
+      endfor
+    endif
     assign sv_real_list = sv_handles | split: ','
     assign sv_rows = '1,2,3' | split: ','
     # Store videos embedded in the store's own pages (main menu and footer menu), used when a product has no video media.

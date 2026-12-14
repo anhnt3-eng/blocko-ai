@@ -458,7 +458,8 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 .blko-vm-media-placeholder { display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--color-text-muted); }
 
 /* Missing store data: the block keeps its approved design but shows faded and inert (theme editor / Canvas only, gate = snippet vm-dim-gate). The HTML never sets this class. */
-.blko-vm-dim { opacity: .6; filter: grayscale(.4); pointer-events: none; user-select: none; }
+.blko-vm-dim { opacity: .6; filter: grayscale(.4); }
+.blko-vm-dim :is(a, button, input, video) { pointer-events: none; }
 
 /* Neutral Shopify placeholder (placeholder_svg_tag) in dimmed previews: muted surface, covers its frame. */
 .blko-vm-placeholder { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--color-bg-alt); fill: color-mix(in srgb, var(--color-text) 28%, transparent); }
