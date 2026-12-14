@@ -9,6 +9,8 @@
 .blko-gallery__thumbs button[aria-current="true"] { opacity: 1; border-color: var(--blko-btn); }
 .blko-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .blko-buy { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+/* Liquid product form holds only the hidden variant id (controls use form="..."): keep it out of the grid so it adds no gap */
+.blko-buy > form { display: none; }
 .blko-buy h1 { font-size: var(--text-3xl); }
 .blko-buy__price { font-family: var(--blko-heading-font); font-size: var(--text-2xl); color: var(--blko-ink); }
 .blko-buy__rating a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; }
