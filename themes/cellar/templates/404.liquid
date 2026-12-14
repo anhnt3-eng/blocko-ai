@@ -1,1 +1,26 @@
+{%- comment -%}
+  Canvas Preview opens /policies/<handle> with this 404 template. Show the matching shop policy there so policy pages can be checked before publish.
+  On a live store Shopify renders real policy pages itself and never reaches this branch.
+{%- endcomment -%}
+{%- liquid
+  assign nf_policy = nil
+  if request.path contains '/policies/'
+    assign nf_handle = request.path | split: '/' | last
+    for p in shop.policies
+      assign p_handle = p.url | split: '/' | last
+      if p_handle == nf_handle
+        assign nf_policy = p
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if nf_policy != nil -%}
+{% render 'cellar-asset', file: 'policy.css' %}
+<style>[data-blko-block="not-found"] { display: none; }</style>
+<div class="shopify-policy__container" data-blko-block="policy-preview">
+  <div class="shopify-policy__title"><h1>{{ nf_policy.title | escape_once }}</h1></div>
+  <div class="shopify-policy__body"><div class="rte">{{ nf_policy.body }}</div></div>
+</div>
+{%- endif -%}
 {% block 'not-found' %}{% endblock %}
