@@ -110,10 +110,8 @@
 
   /* home band */
   if (band) {
-    var bandEmpty = function () {
-      band.querySelectorAll('[data-rband-skel]').forEach(function (li) { li.classList.remove('blko-skel'); });
-      band.classList.add('blko-dim');
-    };
+    /* no reviews or no answer: the band stays hidden (user 2026-12-14) */
+    var bandEmpty = function () { band.hidden = true; };
     get(band.getAttribute('data-endpoint'), 'per_page=3&sort=highest').then(function (s) {
       if (!s.count || !s.reviews.length) return bandEmpty();
       var sum = band.querySelector('[data-rband-sum]');

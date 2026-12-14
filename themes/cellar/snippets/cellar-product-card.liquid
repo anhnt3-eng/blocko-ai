@@ -37,7 +37,7 @@
     {%- if cc_rating > 0 and cc_count > 0 -%}
       <span class="blko-rating" data-product-id="{{ product.id }}"><span class="blko-stars" style="--rating:{{ cc_rating }}" role="img" aria-label="{{ 'cellar.reviews.rated' | t: rating: cc_rating }}"><span></span></span><span>{{ cc_rating }} ({{ cc_count }})</span></span>
     {%- else -%}
-      <span class="blko-rating blko-dim" data-product-id="{{ product.id }}" data-pending data-label="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}"><span class="blko-stars" style="--rating:0" aria-hidden="true"><span></span></span></span>
+      <span class="blko-rating" data-product-id="{{ product.id }}" hidden data-pending data-label="{{ 'cellar.reviews.rated' | t: rating: '__R__' }}"><span class="blko-stars" style="--rating:0" aria-hidden="true"><span></span></span></span>
     {%- endif -%}
     <h3 class="blko-card__title"><a href="{{ product.url }}">{{ product.title | escape_once }}</a></h3>
     <p class="blko-card__meta{% if cc_meta == blank %} blko-dim{% endif %}">{{ cc_meta | escape_once | default: '&nbsp;' }}</p>

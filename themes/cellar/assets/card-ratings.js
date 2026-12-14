@@ -1,4 +1,4 @@
-/* product cards: ratings from the Blocko reviews proxy (one request for up to 24 cards). Cards without ratings stay dimmed. */
+/* product cards: ratings from the Blocko reviews proxy (one request for up to 24 cards). Cards without reviews show no stars (user 2026-12-14). */
 (function () {
   var slots = Array.prototype.slice.call(document.querySelectorAll('.blko-rating[data-product-id][data-pending]'));
   if (!slots.length) return;
@@ -23,7 +23,7 @@
         s.textContent = '';
         s.appendChild(stars);
         s.appendChild(label);
-        s.classList.remove('blko-dim');
+        s.hidden = false;
         s.removeAttribute('data-pending');
       });
     })

@@ -1,8 +1,9 @@
 .blko-pdp { display: grid; gap: var(--space-7); padding-bottom: var(--space-8); }
-.blko-gallery { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.blko-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; min-width: 0; }
 .blko-gallery__main { aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--blko-radius); background: var(--blko-band); }
 .blko-gallery__main img { width: 100%; height: 100%; object-fit: cover; }
-.blko-gallery__thumbs { display: flex; gap: var(--space-3); }
+.blko-gallery__thumbs { display: flex; gap: var(--space-3); min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.blko-gallery__thumbs button { flex: none; }
 .blko-gallery__thumbs button { position: relative; width: 80px; height: 80px; padding: 0; border: 1px solid var(--blko-line); border-radius: var(--blko-radius); overflow: hidden; background: var(--blko-band); opacity: .75; }
 .blko-gallery__thumbs button:hover { opacity: 1; }
 .blko-gallery__thumbs button[aria-current="true"] { opacity: 1; border-color: var(--blko-btn); }
