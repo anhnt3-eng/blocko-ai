@@ -23,3 +23,10 @@
 .shopify-policy__body .rte th { color: var(--blko-ink); font-weight: 600; background: var(--blko-bg-alt); }
 .shopify-policy__body .rte blockquote { padding-left: var(--space-5); border-left: 2px solid var(--blko-btn); }
 .shopify-policy__body .rte hr { margin-block: var(--space-6); }
+/* store policy text is often pasted from a word processor with inline colours, backgrounds and fonts: keep the theme look */
+.shopify-policy__body .rte * { background: transparent !important; color: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.shopify-policy__body .rte :is(p, span, li, td, div) { font-size: inherit !important; }
+.shopify-policy__body .rte :is(h1, h2, h3, h4) { color: var(--blko-ink) !important; font-family: var(--blko-heading-font) !important; text-align: left !important; }
+.shopify-policy__body .rte :is(p, li) { text-align: left !important; }
+.shopify-policy__body .rte p:empty, .shopify-policy__body .rte p:has(> br:only-child) { display: none; }
+.shopify-policy__body .rte a { color: var(--blko-link, var(--blko-ink)) !important; }
